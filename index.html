@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>jkusa87-art – darmowe programy z rodziny Paker</title>
+<meta name="description" content="jkusa87-art – wydawca darmowych programów bez reklam z rodziny Paker: Paker (archiwizator ZIP, RAR, 7z), PDF Reader by Paker i Print to PDF by Paker.">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+  :root{
+    --bg:#f7f5f2; --card:#ffffff; --ink:#1d1d1f; --muted:#5d5d63; --line:#e6e2dc;
+    --accent:#f08a24; --accent-ink:#8a4a07; --link:#b85f0c;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#17171a; --card:#222226; --ink:#f2f2f4; --muted:#a6a6ad; --line:#34343a; --accent:#f39a3f; --accent-ink:#ffd2a3; --link:#f6a95a; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  a{color:var(--link)}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  header{padding:40px 0 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  header img{width:72px;height:72px}
+  header h1{margin:0;font-size:1.9rem;letter-spacing:-.01em}
+  header p{margin:2px 0 0;color:var(--muted)}
+  .lang{margin-left:auto;display:flex;gap:6px}
+  .lang button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer;font:inherit;font-size:.9rem}
+  .lang button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .intro{font-size:1.08rem;max-width:720px;margin:0 0 28px}
+  .apps{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));margin-bottom:40px}
+  .app{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column}
+  .app img{width:96px;height:96px;margin-bottom:10px}
+  .app h2{margin:0 0 4px;font-size:1.2rem}
+  .tag{color:var(--accent-ink);font-weight:600;font-size:.92rem;margin:0 0 10px}
+  .app p{margin:0 0 12px;color:var(--muted)}
+  .plat{font-size:.88rem;color:var(--muted);margin-bottom:14px}
+  .links{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
+  .btn{display:inline-block;text-decoration:none;padding:8px 14px;border-radius:10px;font-weight:600;font-size:.92rem;border:1px solid var(--line);color:var(--ink);background:transparent}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .small{font-size:.85rem;margin-top:10px}
+  section.info{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:24px}
+  section.info h2{margin:0 0 10px;font-size:1.15rem}
+  ul.points{margin:0;padding-left:20px}
+  footer{color:var(--muted);font-size:.88rem;padding:10px 0 40px}
+  [data-lang="en"] .pl, [data-lang="pl"] .en{display:none}
+</style>
+</head>
+<body data-lang="pl">
+<div class="wrap">
+
+<header>
+  <img src="img/paker.png" alt="Paker">
+  <div>
+    <h1>jkusa87-art</h1>
+    <p class="pl">Darmowe programy z rodziny Paker – bez reklam, bez kont, bez śledzenia.</p>
+    <p class="en">Free apps from the Paker family – no ads, no accounts, no tracking.</p>
+  </div>
+  <div class="lang" role="group" aria-label="Język / Language">
+    <button type="button" data-set="pl" aria-pressed="true">PL</button>
+    <button type="button" data-set="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<p class="intro pl">Tworzymy proste, darmowe programy na Windows, Androida i Linuxa – darmowe dla wszystkich, także dla firm, szkół i urzędów. Kod źródłowy jest otwarty (licencja MIT) i dostępny na GitHubie.</p>
+<p class="intro en">We make simple, free apps for Windows, Android and Linux – free for everyone, including businesses, schools and public offices. The source code is open (MIT license) and available on GitHub.</p>
+
+<div class="apps">
+
+  <article class="app">
+    <img src="img/paker.png" alt="Paker">
+    <h2>Paker</h2>
+    <p class="tag pl">Archiwizator ZIP, RAR, 7z</p>
+    <p class="tag en">ZIP, RAR, 7z archiver</p>
+    <p class="pl">Darmowy zamiennik WinRAR-a i WinZipa. Rozpakowuje ZIP, RAR i 7z, pakuje do ZIP (z hasłem AES-256) i 7z, przesyła pliki między urządzeniami w sieci domowej.</p>
+    <p class="en">A free alternative to WinRAR and WinZip. Extracts ZIP, RAR and 7z, creates ZIP (with AES-256 password) and 7z, and sends files between devices on your home network.</p>
+    <div class="plat">Windows · Android · Linux · SteamOS · <span class="pl">przeglądarka</span><span class="en">web</span></div>
+    <div class="links">
+      <a class="btn primary" href="https://github.com/jkusa87-art/Paker/releases/latest"><span class="pl">Pobierz</span><span class="en">Download</span></a>
+      <a class="btn" href="https://apps.microsoft.com/detail/9nngtrhjcnmq">Microsoft Store</a>
+      <a class="btn" href="https://jkusa87-art.github.io/Paker/"><span class="pl">W przeglądarce</span><span class="en">In browser</span></a>
+      <a class="btn" href="https://github.com/jkusa87-art/Paker">GitHub</a>
+    </div>
+    <div class="small"><a href="https://github.com/jkusa87-art/Paker/blob/main/PRIVACY.md"><span class="pl">Polityka prywatności</span><span class="en">Privacy policy</span></a></div>
+  </article>
+
+  <article class="app">
+    <img src="img/pdf-reader.png" alt="PDF Reader by Paker">
+    <h2>PDF Reader by Paker</h2>
+    <p class="tag pl">Czytnik PDF bez reklam</p>
+    <p class="tag en">Ad-free PDF reader</p>
+    <p class="pl">Czytanie, wyszukiwanie, druk, wypełnianie formularzy, zakreślanie i podpis odręczny. Bez reklam i bez płatnych subskrypcji.</p>
+    <p class="en">Read, search, print, fill in forms, highlight and sign by hand. No ads and no paid subscriptions.</p>
+    <div class="plat">Windows · Android · Linux</div>
+    <div class="links">
+      <a class="btn primary" href="https://github.com/jkusa87-art/PDF-Reader-by-Paker/releases/latest"><span class="pl">Pobierz</span><span class="en">Download</span></a>
+      <a class="btn" href="https://apps.microsoft.com/detail/9P5SSN0FFCNV">Microsoft Store</a>
+      <a class="btn" href="https://github.com/jkusa87-art/PDF-Reader-by-Paker">GitHub</a>
+    </div>
+    <div class="small"><a href="https://github.com/jkusa87-art/PDF-Reader-by-Paker/blob/main/PRIVACY.md"><span class="pl">Polityka prywatności</span><span class="en">Privacy policy</span></a></div>
+  </article>
+
+  <article class="app">
+    <img src="img/print-to-pdf.png" alt="Print to PDF by Paker">
+    <h2>Print to PDF by Paker</h2>
+    <p class="tag pl">Wirtualna drukarka PDF</p>
+    <p class="tag en">Virtual PDF printer</p>
+    <p class="pl">Drukuj do PDF z każdego programu i łącz wydruki, pliki PDF oraz zdjęcia w jeden dokument. Darmowy zamiennik PDFCreatora.</p>
+    <p class="en">Print to PDF from any program and merge printouts, PDF files and images into one document. A free alternative to PDFCreator.</p>
+    <div class="plat">Windows 10 / 11</div>
+    <div class="links">
+      <a class="btn primary" href="https://github.com/jkusa87-art/Print-to-PDF-by-Paker/releases/latest"><span class="pl">Pobierz</span><span class="en">Download</span></a>
+      <a class="btn" href="https://github.com/jkusa87-art/Print-to-PDF-by-Paker">GitHub</a>
+    </div>
+  </article>
+
+</div>
+
+<section class="info">
+  <h2 class="pl">Nasze zasady</h2>
+  <h2 class="en">Our principles</h2>
+  <ul class="points pl">
+    <li>Bez reklam, bez kont i bez analityki – programy nie zbierają danych osobowych.</li>
+    <li>Pliki są przetwarzane tylko na Twoim urządzeniu.</li>
+    <li>Darmowe dla wszystkich, także do użytku komercyjnego.</li>
+  </ul>
+  <ul class="points en">
+    <li>No ads, no accounts and no analytics – the apps do not collect personal data.</li>
+    <li>Your files are processed only on your device.</li>
+    <li>Free for everyone, including commercial use.</li>
+  </ul>
+</section>
+
+<section class="info">
+  <h2 class="pl">Kontakt</h2>
+  <h2 class="en">Contact</h2>
+  <p style="margin:0">
+    <span class="pl">Błędy, pytania i pomysły zgłaszaj na GitHubie, w zakładce „Issues” wybranego programu:</span>
+    <span class="en">Report bugs, questions and ideas on GitHub, in the “Issues” tab of the app:</span>
+    <a href="https://github.com/jkusa87-art">github.com/jkusa87-art</a>
+  </p>
+</section>
+
+<footer>© 2026 jkusa87-art</footer>
+</div>
+
+<script>
+(function(){
+  var saved = null;
+  try { saved = localStorage.getItem('lang'); } catch(e){}
+  var lang = saved || ((navigator.language||'').toLowerCase().indexOf('pl') === 0 ? 'pl' : 'en');
+  function set(l){
+    document.body.setAttribute('data-lang', l);
+    document.documentElement.lang = l;
+    document.querySelectorAll('.lang button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.set === l); });
+    try { localStorage.setItem('lang', l); } catch(e){}
+  }
+  document.querySelectorAll('.lang button').forEach(function(b){ b.addEventListener('click', function(){ set(b.dataset.set); }); });
+  set(lang);
+})();
+</script>
+</body>
+</html>
