@@ -42,6 +42,8 @@
   section.info h2{margin:0 0 10px;font-size:1.15rem}
   ul.points{margin:0;padding-left:20px}
   footer{color:var(--muted);font-size:.88rem;padding:10px 0 40px}
+    .app img{transition:transform .2s}
+  .app:hover img,.app:focus-within img{transform:scale(1.05)}
   [data-lang="en"] .pl, [data-lang="pl"] .en{display:none}
 </style>
 </head>
@@ -49,7 +51,7 @@
 <div class="wrap">
 
 <header>
-  <img src="img/paker.png" alt="Paker">
+  <img src="img/paker.png" data-anim="img/paker-anim.webp" alt="Paker">
   <div>
     <h1>jkusa87-art</h1>
     <p class="pl">Darmowe programy z rodziny Paker – bez reklam, bez kont, bez śledzenia.</p>
@@ -67,7 +69,7 @@
 <div class="apps">
 
   <article class="app">
-    <img src="img/paker.png" alt="Paker">
+    <img src="img/paker.png" data-anim="img/paker-anim.webp" alt="Paker">
     <h2>Paker</h2>
     <p class="tag pl">Archiwizator ZIP, RAR, 7z</p>
     <p class="tag en">ZIP, RAR, 7z archiver</p>
@@ -84,7 +86,7 @@
   </article>
 
   <article class="app">
-    <img src="img/pdf-reader.png" alt="PDF Reader by Paker">
+    <img src="img/pdf-reader.png" data-anim="img/pdf-reader-anim.webp" alt="PDF Reader by Paker">
     <h2>PDF Reader by Paker</h2>
     <p class="tag pl">Czytnik PDF bez reklam</p>
     <p class="tag en">Ad-free PDF reader</p>
@@ -100,7 +102,7 @@
   </article>
 
   <article class="app">
-    <img src="img/print-to-pdf.png" alt="Print to PDF by Paker">
+    <img src="img/print-to-pdf.png" data-anim="img/print-to-pdf-anim.webp" alt="Print to PDF by Paker">
     <h2>Print to PDF by Paker</h2>
     <p class="tag pl">Wirtualna drukarka PDF</p>
     <p class="tag en">Virtual PDF printer</p>
@@ -158,6 +160,22 @@
   }
   document.querySelectorAll('.lang button').forEach(function(b){ b.addEventListener('click', function(){ set(b.dataset.set); }); });
   set(lang);
+})();
+</script>
+<script>
+/* Animacja ikon po najechaniu na kartę (i po dotknięciu na telefonie) */
+(function(){
+  var imgs=document.querySelectorAll('img[data-anim]');
+  imgs.forEach(function(img){
+    var still=img.getAttribute('src'), anim=img.getAttribute('data-anim');
+    new Image().src=anim; // wstępne ładowanie
+    var host=img.closest('.app')||img;
+    function on(){ img.src=anim+'?t='+Date.now(); }   // ?t= restartuje animację od pierwszej klatki
+    function off(){ img.src=still; }
+    host.addEventListener('mouseenter',on); host.addEventListener('mouseleave',off);
+    host.addEventListener('focusin',on); host.addEventListener('focusout',off);
+    host.addEventListener('touchstart',on,{passive:true});
+  });
 })();
 </script>
 </body>
