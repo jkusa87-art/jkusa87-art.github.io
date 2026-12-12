@@ -1,0 +1,21 @@
+{
+  "name": "PDF Editor by Paker",
+  "short_name": "PDF Editor",
+  "description": "Darmowy edytor PDF w przeglądarce: strony, łączenie, podział, numery, znak wodny, hasło. Pliki nie opuszczają Twojego urządzenia.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#FA0F00",
+  "lang": "pl",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    { "src": "icons/icon-192.png?v=1", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png?v=1", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png?v=1", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "file_handlers": [
+    { "action": "./", "accept": { "application/pdf": [".pdf"], "image/jpeg": [".jpg", ".jpeg"], "image/png": [".png"] }, "launch_type": "single-client" }
+  ]
+}
