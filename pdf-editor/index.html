@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>PDF Editor by Paker</title>
+<meta name="description" content="Darmowy edytor PDF w przeglądarce – obracaj, usuwaj i przestawiaj strony, łącz i dziel pliki, zamieniaj zdjęcia na PDF, dodawaj numery stron, znak wodny i hasło. Pliki nie opuszczają Twojego urządzenia.">
+<meta name="theme-color" content="#FA0F00">
+<link rel="manifest" href="manifest.webmanifest?v=1">
+<link rel="icon" href="icons/favicon-32.png?v=1" sizes="32x32">
+<link rel="icon" href="img/logo.svg?v=1" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=1">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="no-doc">
+
+<!-- ikony (własne; nie są objęte GPL – patrz NOTICE.md) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-open" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v1H7.5a2 2 0 0 0-1.9 1.4L3 19z"/><path d="M3 19l2.6-7.6A2 2 0 0 1 7.5 10H22l-2.7 7.7A2 2 0 0 1 17.4 19z"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v5h8V3M7 21v-7h10v7"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></symbol>
+    <symbol id="i-add" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9 14h6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-rot-r" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></symbol>
+    <symbol id="i-rot-l" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2.3 5.7"/><path d="M4 4v7h7"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-blank" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></symbol>
+    <symbol id="i-extract" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/><path d="M14 3v5h5v3M15 17h7M19 14l3 3-3 3"/></symbol>
+    <symbol id="i-split" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1L20 20M14.5 14.5L20 4M8.1 15.9l3.4-3.4"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></symbol>
+    <symbol id="i-number" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M10 18h4M12 13v5M11 14l1-1"/></symbol>
+    <symbol id="i-stamp" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M8 17l8-6"/></symbol>
+    <symbol id="i-compress" viewBox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4M12 15v2"/></symbol>
+    <symbol id="i-select" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></symbol>
+    <symbol id="i-update" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
+    <symbol id="i-reader" viewBox="0 0 24 24"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></symbol>
+  </defs>
+</svg>
+
+<header id="toolbar" role="toolbar">
+  <div class="group">
+    <button id="btnOpen" class="icon" data-t="openTip"><svg><use href="#i-open"/></svg><span class="lbl" data-l="open"></span></button>
+    <button id="btnSave" class="icon needs-doc" data-t="saveTip"><svg><use href="#i-save"/></svg><span class="lbl" data-l="save"></span><i id="dirtyDot" hidden></i></button>
+    <button id="btnAdd" class="icon needs-doc" data-t="addTip"><svg><use href="#i-add"/></svg><span class="lbl wide-only" data-l="add"></span></button>
+    <button id="btnShare" class="icon needs-doc only-android" data-t="share"><svg><use href="#i-share"/></svg></button>
+  </div>
+
+  <div id="docTitle" class="title"></div>
+
+  <div class="group needs-doc">
+    <button id="btnUndo" class="icon" data-t="undo"><svg><use href="#i-undo"/></svg></button>
+    <button id="btnRedo" class="icon" data-t="redo"><svg><use href="#i-redo"/></svg></button>
+    <span class="sep wide-only"></span>
+    <button id="btnZoomOut" class="icon wide-only" data-t="smaller"><svg><use href="#i-minus"/></svg></button>
+    <input id="zoomRange" class="wide-only" type="range" min="90" max="320" step="10" data-t="thumbSize">
+    <button id="btnZoomIn" class="icon wide-only" data-t="bigger"><svg><use href="#i-plus"/></svg></button>
+  </div>
+
+  <div class="group">
+    <button id="btnMore" class="icon" data-t="more"><svg><use href="#i-more"/></svg></button>
+  </div>
+</header>
+
+<!-- narzędzia stron (na telefonie pasek na dole) -->
+<nav id="tools" class="needs-doc" role="toolbar">
+  <button class="tool" data-act="selectAll" data-t="selectAllTip"><svg><use href="#i-select"/></svg><span data-l="selectAllShort"></span></button>
+  <span class="sep"></span>
+  <button class="tool needs-sel" data-act="rotL" data-t="rotLTip"><svg><use href="#i-rot-l"/></svg><span data-l="rotLShort"></span></button>
+  <button class="tool needs-sel" data-act="rotR" data-t="rotRTip"><svg><use href="#i-rot-r"/></svg><span data-l="rotRShort"></span></button>
+  <button class="tool needs-sel" data-act="delete" data-t="deleteTip"><svg><use href="#i-trash"/></svg><span data-l="deleteShort"></span></button>
+  <button class="tool needs-sel" data-act="duplicate" data-t="duplicateTip"><svg><use href="#i-copy"/></svg><span data-l="duplicateShort"></span></button>
+  <button class="tool" data-act="blank" data-t="blankTip"><svg><use href="#i-blank"/></svg><span data-l="blankShort"></span></button>
+  <button class="tool needs-sel" data-act="extract" data-t="extractTip"><svg><use href="#i-extract"/></svg><span data-l="extractShort"></span></button>
+  <span class="sep"></span>
+  <button class="tool" data-act="split" data-t="splitTip"><svg><use href="#i-split"/></svg><span data-l="splitShort"></span></button>
+  <button class="tool" data-act="images" data-t="imagesTip"><svg><use href="#i-image"/></svg><span data-l="imagesShort"></span></button>
+  <button class="tool" data-act="numbers" data-t="numbersTip"><svg><use href="#i-number"/></svg><span data-l="numbersShort"></span></button>
+  <button class="tool" data-act="watermark" data-t="watermarkTip"><svg><use href="#i-stamp"/></svg><span data-l="watermarkShort"></span></button>
+  <button class="tool" data-act="compress" data-t="compressTip"><svg><use href="#i-compress"/></svg><span data-l="compressShort"></span></button>
+  <button class="tool" data-act="password" data-t="passwordTip"><svg><use href="#i-lock"/></svg><span data-l="passwordShort"></span><i id="lockDot" hidden></i></button>
+</nav>
+
+<div id="selBar" hidden>
+  <span id="selInfo"></span>
+  <button id="selClear" class="link" data-l="selClear"></button>
+</div>
+
+<main>
+  <div id="gridWrap" tabindex="0">
+    <div id="grid"></div>
+    <p id="gridHint" class="muted" data-l="gridHint"></p>
+  </div>
+</main>
+
+<!-- ekran startowy -->
+<section id="welcome">
+  <div class="card">
+    <img src="img/logo.svg" alt="" class="logo">
+    <h1>PDF Editor <small>by Paker</small></h1>
+    <p class="tag" data-l="tagline"></p>
+    <button id="btnOpenBig" class="primary"><svg><use href="#i-open"/></svg><span data-l="openPdf"></span></button>
+    <p class="muted drop-hint" data-l="dropHint"></p>
+    <ul class="features">
+      <li><svg><use href="#i-rot-r"/></svg><span data-l="feat1"></span></li>
+      <li><svg><use href="#i-split"/></svg><span data-l="feat2"></span></li>
+      <li><svg><use href="#i-image"/></svg><span data-l="feat3"></span></li>
+      <li><svg><use href="#i-number"/></svg><span data-l="feat4"></span></li>
+      <li><svg><use href="#i-compress"/></svg><span data-l="feat5"></span></li>
+      <li><svg><use href="#i-lock"/></svg><span data-l="feat6"></span></li>
+    </ul>
+    <div id="recentWrap" hidden>
+      <h2 data-l="recent"></h2>
+      <ul id="recentList"></ul>
+    </div>
+    <div class="links">
+      <button class="link" data-go="feedback"><svg><use href="#i-chat"/></svg><span data-l="feedback"></span></button>
+      <button class="link" data-go="github"><svg><use href="#i-github"/></svg><span>GitHub</span></button>
+    </div>
+  </div>
+</section>
+
+<div id="loading" hidden><div class="spinner"></div><span data-l="loading"></span></div>
+<div id="dropOverlay" hidden><span data-l="dropHere"></span></div>
+
+<!-- menu ⋮ -->
+<div id="moreMenu" class="menu" hidden>
+  <button data-act="saveAs" class="needs-doc"><svg><use href="#i-save"/></svg><span data-l="saveAs"></span></button>
+  <button data-act="add" class="needs-doc"><svg><use href="#i-add"/></svg><span data-l="addMenu"></span></button>
+  <button data-act="props" class="needs-doc"><svg><use href="#i-info"/></svg><span data-l="properties"></span></button>
+  <button data-act="reader" class="needs-doc only-reader"><svg><use href="#i-reader"/></svg><span data-l="openInReader"></span></button>
+  <button data-act="close" class="needs-doc"><svg><use href="#i-close"/></svg><span data-l="closeDoc"></span></button>
+  <hr class="needs-doc">
+  <button data-act="checkUpdate" class="needs-host needs-updater"><svg><use href="#i-update"/></svg><span data-l="checkUpdate"></span></button>
+  <button data-act="feedback"><svg><use href="#i-chat"/></svg><span data-l="feedback"></span></button>
+  <button data-act="github"><svg><use href="#i-github"/></svg><span data-l="github"></span></button>
+  <hr>
+  <button data-act="settings"><svg><use href="#i-gear"/></svg><span data-l="settings"></span></button>
+  <button data-act="about"><img src="img/logo.svg" alt=""><span data-l="about"></span></button>
+</div>
+
+<!-- menu strony (prawy przycisk) -->
+<div id="ctxMenu" class="menu" hidden>
+  <button data-act="preview"><svg><use href="#i-eye"/></svg><span data-l="preview"></span></button>
+  <hr>
+  <button data-act="rotL"><svg><use href="#i-rot-l"/></svg><span data-l="rotLTip"></span></button>
+  <button data-act="rotR"><svg><use href="#i-rot-r"/></svg><span data-l="rotRTip"></span></button>
+  <button data-act="duplicate"><svg><use href="#i-copy"/></svg><span data-l="duplicateTip"></span></button>
+  <button data-act="blank"><svg><use href="#i-blank"/></svg><span data-l="blankTip"></span></button>
+  <button data-act="extract"><svg><use href="#i-extract"/></svg><span data-l="extractTip"></span></button>
+  <button data-act="images"><svg><use href="#i-image"/></svg><span data-l="imagesSel"></span></button>
+  <hr>
+  <button data-act="delete" class="danger-item"><svg><use href="#i-trash"/></svg><span data-l="deleteTip"></span></button>
+</div>
+
+<!-- okna -->
+<dialog id="dlgPassword" class="dlg">
+  <form method="dialog">
+    <h3 data-l="pwdTitle"></h3>
+    <p id="pwdMsg" class="muted"></p>
+    <input id="pwdInput" type="password" autocomplete="off">
+    <div class="buttons"><button value="cancel" data-l="cancel"></button><button value="ok" class="primary" data-l="ok"></button></div>
+  </form>
+</dialog>
+
+<dialog id="dlgSplit" class="dlg">
+  <form method="dialog">
+    <h3 data-l="splitTitle"></h3>
+    <p class="muted small" data-l="splitText"></p>
+    <label class="radio"><input type="radio" name="splitMode" value="each" checked><span data-l="splitEach"></span></label>
+    <label class="radio"><input type="radio" name="splitMode" value="every"><span data-l="splitEvery"></span>
+      <input id="splitN" type="number" min="1" value="2" class="num"><span data-l="splitEveryPages"></span></label>
+    <label class="radio"><input type="radio" name="splitMode" value="ranges"><span data-l="splitRanges"></span></label>
+    <input id="splitRanges" type="text" placeholder="1-3, 4-7, 8" autocomplete="off">
+    <p id="splitPreview" class="muted small"></p>
+    <div class="buttons"><button value="cancel" data-l="cancel"></button><button value="ok" class="primary" data-l="splitGo"></button></div>
+  </form>
+</dialog>
+
+<dialog id="dlgImages" class="dlg">
+  <form method="dialog">
+    <h3 data-l="imagesTitle"></h3>
+    <label class="field"><span data-l="imgFormat"></span>
+      <select id="imgFormat"><option value="jpg">JPG</option><option value="png">PNG</option></select></label>
+    <label class="field"><span data-l="imgQuality"></span>
+      <select id="imgDpi"><option value="96" data-l="dpi96"></option><option value="150" data-l="dpi150" selected></option><option value="300" data-l="dpi300"></option></select></label>
+    <label class="field"><span data-l="pagesWhich"></span>
+      <select id="imgPages"><option value="all" data-l="pagesAll"></option><option value="sel" data-l="pagesSel"></option></select></label>
+    <div class="buttons"><button value="cancel" data-l="cancel"></button><button value="ok" class="primary" data-l="imagesGo"></button></div>
+  </form>
+</dialog>
+
+<dialog id="dlgNumbers" class="dlg wide">
+  <form method="dialog">
+    <h3 data-l="numbersTitle"></h3>
+    <div class="cols">
+      <div>
+        <label class="field"><span data-l="numPos"></span>
+          <select id="numPos">
+            <option value="bc" data-l="posBC"></option><option value="br" data-l="posBR"></option><option value="bl" data-l="posBL"></option>
+            <option value="tc" data-l="posTC"></option><option value="tr" data-l="posTR"></option><option value="tl" data-l="posTL"></option>
+          </select></label>
+        <label class="field"><span data-l="numFormat"></span>
+          <select id="numFormat"><option value="n">1</option><option value="nN">1 / 10</option><option value="word" data-l="fmtWord"></option><option value="dash">- 1 -</option></select></label>
+        <div class="row2">
+          <label class="field"><span data-l="numStart"></span><input id="numStart" type="number" min="0" value="1"></label>
+          <label class="field"><span data-l="numSize"></span><input id="numSize" type="number" min="6" max="48" value="11"></label>
+        </div>
+        <label class="chk"><input id="numSkipFirst" type="checkbox"><span data-l="numSkipFirst"></span></label>
+      </div>
+      <div class="pv"><canvas id="numPreview" width="210" height="297"></canvas></div>
+    </div>
+    <div class="buttons"><button value="cancel" data-l="cancel"></button><button value="ok" class="primary" data-l="apply"></button></div>
+  </form>
+</dialog>
+
+<dialog id="dlgWatermark" class="dlg wide">
+  <form method="dialog">
+    <h3 data-l="watermarkTitle"></h3>
+    <div class="cols">
+      <div>
+        <label class="field"><span data-l="wmText"></span><input id="wmText" type="text" autocomplete="off"></label>
+        <div class="row2">
+          <label class="field"><span data-l="wmSize"></span><input id="wmSize" type="range" min="20" max="140" value="64"></label>
+          <label class="field"><span data-l="wmOpacity"></span><input id="wmOpacity" type="range" min="5" max="80" value="18"></label>
+        </div>
+        <div class="row2">
+          <label class="field"><span data-l="wmAngle"></span>
+            <select id="wmAngle"><option value="45" data-l="angleDiag"></option><option value="0" data-l="angleFlat"></option></select></label>
+          <label class="field"><span data-l="wmColor"></span><span id="wmColors" class="swatches"></span></label>
+        </div>
+        <label class="field"><span data-l="pagesWhich"></span>
+          <select id="wmPages"><option value="all" data-l="pagesAll"></option><option value="sel" data-l="pagesSel"></option></select></label>
+      </div>
+      <div class="pv"><canvas id="wmPreview" width="210" height="297"></canvas></div>
+    </div>
+    <div class="buttons"><button value="cancel" data-l="cancel"></button><button value="ok" class="primary" data-l="apply"></button></div>
+  </form>
+</dialog>
+
+<dialog id="dlgCompress" class="dlg">
+  <form method="dialog">
+    <h3 data-l="compressTitle"></h3>
+    <p class="muted small" data-l="compressText"></p>
+    <label class="radio"><input type="radio" name="cmpLevel" value="light"><span><b data-l="cmpLight"></b><br><span class="muted small" data-l="cmpLightText"></span></span></label>
+    <label class="radio"><input type="radio" name="cmpLevel" value="medium" checked><span><b data-l="cmpMedium"></b><br><span class="muted small" data-l="cmpMediumText"></span></span></label>
+    <label class="radio"><input type="radio" name="cmpLevel" value="strong"><span><b data-l="cmpStrong"></b><br><span class="muted small" data-l="cmpStrongText"></span></span></label>
+    <div class="buttons"><button value="cancel" data-l="cancel"></button><button value="ok" class="primary" data-l="compressGo"></button></div>
+  </form>
+</dialog>
+
+<dialog id="dlgSetPassword" class="dlg">
+  <form method="dialog">
+    <h3 data-l="setPwdTitle"></h3>
+    <p id="setPwdState" class="muted small"></p>
+    <label class="field"><span data-l="newPwd"></span><input id="newPwd1" type="password" autocomplete="new-password"></label>
+    <label class="field"><span data-l="newPwd2"></span><input id="newPwd2" type="password" autocomplete="new-password"></label>
+    <label class="chk"><input id="pwdShow" type="checkbox"><span data-l="pwdShow"></span></label>
+    <p class="muted small" data-l="pwdNote"></p>
+    <div class="buttons">
+      <button value="remove" id="pwdRemove" class="link-btn" data-l="pwdRemove"></button>
+      <button value="cancel" data-l="cancel"></button><button value="ok" class="primary" data-l="pwdSet"></button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlgProps" class="dlg">
+  <form method="dialog">
+    <h3 data-l="properties"></h3>
+    <label class="field"><span data-l="propTitle"></span><input id="propTitle" type="text"></label>
+    <label class="field"><span data-l="propAuthor"></span><input id="propAuthor" type="text"></label>
+    <label class="field"><span data-l="propSubject"></span><input id="propSubject" type="text"></label>
+    <label class="field"><span data-l="propKeywords"></span><input id="propKeywords" type="text"></label>
+    <table id="propsTable"></table>
+    <div class="buttons"><button value="cancel" data-l="cancel"></button><button value="ok" class="primary" data-l="ok"></button></div>
+  </form>
+</dialog>
+
+<dialog id="dlgPreview" class="dlg preview">
+  <form method="dialog">
+    <div class="pvbar">
+      <button type="button" id="pvPrev" class="icon" data-t="prevPage"><svg><use href="#i-prev"/></svg></button>
+      <span id="pvInfo"></span>
+      <button type="button" id="pvNext" class="icon" data-t="nextPage"><svg><use href="#i-next"/></svg></button>
+      <span class="grow"></span>
+      <button value="close" class="icon" data-t="close"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div id="pvBox"><img id="pvImg" alt=""></div>
+  </form>
+</dialog>
+
+<dialog id="dlgSettings" class="dlg">
+  <form method="dialog">
+    <h3 data-l="settings"></h3>
+    <label class="field"><span data-l="language"></span>
+      <select id="setLang"><option value="auto" data-l="langAuto"></option><option value="pl">Polski</option><option value="en">English</option></select></label>
+    <label class="field"><span data-l="theme"></span>
+      <select id="setTheme"><option value="auto" data-l="themeAuto"></option><option value="light" data-l="themeLight"></option><option value="dark" data-l="themeDark"></option></select></label>
+    <label class="field"><span data-l="imagePage"></span>
+      <select id="setImagePage"><option value="a4" data-l="imgA4"></option><option value="fit" data-l="imgFit"></option></select></label>
+    <label class="chk needs-host needs-updater"><input id="setAutoUpdate" type="checkbox"><span data-l="autoUpdate"></span></label>
+    <div class="buttons"><button value="ok" class="primary" data-l="close"></button></div>
+  </form>
+</dialog>
+
+<dialog id="dlgAbout" class="dlg">
+  <form method="dialog" class="about">
+    <img src="img/logo.svg" alt="" class="logo">
+    <h3>PDF Editor by Paker</h3>
+    <p id="aboutVersion" class="muted"></p>
+    <p data-l="aboutText"></p>
+    <p class="muted small" data-l="aboutLicense"></p>
+    <div class="links">
+      <button type="button" class="link" data-go="github"><svg><use href="#i-github"/></svg><span data-l="github"></span></button>
+      <button type="button" class="link" data-go="feedback"><svg><use href="#i-chat"/></svg><span data-l="feedback"></span></button>
+      <button type="button" class="link needs-host needs-updater" data-go="checkUpdate"><svg><use href="#i-update"/></svg><span data-l="checkUpdate"></span></button>
+    </div>
+    <div class="buttons"><button value="ok" class="primary" data-l="close"></button></div>
+  </form>
+</dialog>
+
+<dialog id="dlgUpdate" class="dlg">
+  <form method="dialog">
+    <h3 id="updTitle"></h3>
+    <p id="updText" class="muted"></p>
+    <div id="updNotes"></div>
+    <div id="updProgress" hidden><div class="bar"><i></i></div><span class="muted small"></span></div>
+    <div class="buttons">
+      <button value="skip" id="updSkip" class="link-btn" data-l="skipVersion"></button>
+      <button value="later" id="updLater" data-l="later"></button>
+      <button value="go" id="updGo" class="primary"></button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlgConfirm" class="dlg">
+  <form method="dialog">
+    <h3 id="confirmTitle"></h3>
+    <p id="confirmText"></p>
+    <div class="buttons" id="confirmButtons"></div>
+  </form>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<input id="fileInput" type="file" accept="application/pdf,.pdf" hidden>
+<input id="addInput" type="file" accept="application/pdf,.pdf,image/*" multiple hidden>
+
+<script src="app.js" type="module"></script>
+<script src="pwa.js" type="module"></script>
+</body>
+</html>
