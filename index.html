@@ -88,7 +88,7 @@
   </div>
 
   <article class="mgr">
-    <img src="img/menedzer.png" alt="Menedżer aplikacji Paker">
+    <img src="img/menedzer.png" data-anim="img/menedzer-anim.webp" alt="Menedżer aplikacji Paker">
     <div>
       <h2><span class="pl">Menedżer aplikacji Paker</span><span class="en">Paker App Manager</span></h2>
       <p class="tag pl">Cała rodzina Paker w jednym miejscu</p>
@@ -284,7 +284,7 @@
   imgs.forEach(function(img){
     var still=img.getAttribute('src'), anim=img.getAttribute('data-anim');
     new Image().src=anim; // wstępne ładowanie
-    var host=img.closest('.app')||img;
+    var host=img.closest(".app,.mgr")||img;
     function on(){ img.src=anim+'?t='+Date.now(); }   // ?t= restartuje animację od pierwszej klatki
     function off(){ img.src=still; }
     host.addEventListener('mouseenter',on); host.addEventListener('mouseleave',off);
