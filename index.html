@@ -79,10 +79,10 @@
     <p class="en">A free alternative to WinRAR and WinZip. Extracts ZIP, RAR and 7z, creates ZIP (with AES-256 password) and 7z, and sends files between devices on your home network.</p>
     <div class="plat">Windows · Android · Linux · SteamOS · <span class="pl">przeglądarka</span><span class="en">web</span></div>
     <div class="links">
-      <a class="btn primary" href="https://github.com/jkusa87-art/Paker/releases/latest"><span class="pl">Pobierz</span><span class="en">Download</span></a>
+      <a class="btn primary dl" data-repo="Paker" href="https://github.com/jkusa87-art/Paker/releases/latest"><span class="pl">Pobierz</span><span class="en">Download</span></a>
       <a class="btn" href="https://apps.microsoft.com/detail/9nngtrhjcnmq">Microsoft Store</a>
       <a class="btn" href="https://jkusa87-art.github.io/Paker/"><span class="pl">W przeglądarce</span><span class="en">In browser</span></a>
-      <a class="btn" href="https://github.com/jkusa87-art/Paker">GitHub</a>
+      <a class="btn" href="https://github.com/jkusa87-art/Paker/releases/latest" title="Wszystkie systemy i wersje / All platforms and versions">GitHub</a>
     </div>
     <div class="small"><a href="https://github.com/jkusa87-art/Paker/blob/main/PRIVACY.md"><span class="pl">Polityka prywatności</span><span class="en">Privacy policy</span></a></div>
   </article>
@@ -96,9 +96,9 @@
     <p class="en">Read, search, print, fill in forms, highlight and sign by hand. No ads and no paid subscriptions.</p>
     <div class="plat">Windows · Android · Linux</div>
     <div class="links">
-      <a class="btn primary" href="https://github.com/jkusa87-art/PDF-Reader-by-Paker/releases/latest"><span class="pl">Pobierz</span><span class="en">Download</span></a>
+      <a class="btn primary dl" data-repo="PDF-Reader-by-Paker" href="https://github.com/jkusa87-art/PDF-Reader-by-Paker/releases/latest"><span class="pl">Pobierz</span><span class="en">Download</span></a>
       <a class="btn" href="https://apps.microsoft.com/detail/9P5SSN0FFCNV">Microsoft Store</a>
-      <a class="btn" href="https://github.com/jkusa87-art/PDF-Reader-by-Paker">GitHub</a>
+      <a class="btn" href="https://github.com/jkusa87-art/PDF-Reader-by-Paker/releases/latest" title="Wszystkie systemy i wersje / All platforms and versions">GitHub</a>
     </div>
     <div class="small"><a href="https://github.com/jkusa87-art/PDF-Reader-by-Paker/blob/main/PRIVACY.md"><span class="pl">Polityka prywatności</span><span class="en">Privacy policy</span></a></div>
   </article>
@@ -112,9 +112,9 @@
     <p class="en">Print to PDF from any program and merge printouts, PDF files and images into one document. A free alternative to PDFCreator.</p>
     <div class="plat">Windows 10 / 11</div>
     <div class="links">
-      <a class="btn primary" href="https://github.com/jkusa87-art/Print-to-PDF-by-Paker/releases/latest"><span class="pl">Pobierz</span><span class="en">Download</span></a>
+      <a class="btn primary dl" data-repo="Print-to-PDF-by-Paker" href="https://github.com/jkusa87-art/Print-to-PDF-by-Paker/releases/latest"><span class="pl">Pobierz</span><span class="en">Download</span></a>
       <a class="btn" href="https://apps.microsoft.com/detail/9NG607LMFVL6">Microsoft Store</a>
-      <a class="btn" href="https://github.com/jkusa87-art/Print-to-PDF-by-Paker">GitHub</a>
+      <a class="btn" href="https://github.com/jkusa87-art/Print-to-PDF-by-Paker/releases/latest" title="Wszystkie systemy i wersje / All platforms and versions">GitHub</a>
     </div>
     <div class="small"><a href="https://github.com/jkusa87-art/Print-to-PDF-by-Paker/blob/main/PRIVACY.md"><span class="pl">Polityka prywatności</span><span class="en">Privacy policy</span></a></div>
   </article>
@@ -162,6 +162,72 @@
   }
   document.querySelectorAll('.lang button').forEach(function(b){ b.addEventListener('click', function(){ set(b.dataset.set); }); });
   set(lang);
+})();
+</script>
+<script>
+/* „Pobierz” pobiera od razu plik dla systemu, na którym otwarto stronę.
+   Pliki o stałych nazwach z najnowszego wydania (…/releases/latest/download/…).
+   Gdy dla systemu nie ma wersji, przycisk prowadzi do strony wydania na GitHubie. */
+(function(){
+  var GH='https://github.com/jkusa87-art/';
+  var FILES={
+    'Paker':{windows:'Paker-Windows.exe',android:'Paker-Android.apk',linux:'Paker-Linux.AppImage',
+             'mac-arm':'Paker-macOS-AppleSilicon.dmg','mac-x86':'Paker-macOS-Intel.dmg'},
+    'PDF-Reader-by-Paker':{windows:'PDFReader-Windows.exe',android:'PDFReader-Android.apk',linux:'PDFReader-Linux.AppImage'},
+    'Print-to-PDF-by-Paker':{windows:/^PakerPDF-Setup-.*\.exe$/}   // nazwa z numerem wersji – szukana w API
+  };
+  var NAMES={windows:['Windows','Windows'],android:['Androida','Android'],linux:['Linuksa','Linux'],
+             'mac-arm':['macOS','macOS'],'mac-x86':['macOS','macOS']};
+
+  function detect(){
+    var ua=navigator.userAgent||'', p=((navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'').toLowerCase();
+    if(/android/i.test(ua)) return 'android';
+    if(/iphone|ipad|ipod/i.test(ua) || (p==='macintel' && navigator.maxTouchPoints>1)) return 'ios';
+    if(/win/.test(p) || /windows/i.test(ua)) return 'windows';
+    if(/mac/.test(p) || /mac os x/i.test(ua)) return 'mac';
+    if(/linux|cros|x11/.test(p) || /linux|cros/i.test(ua)) return 'linux';
+    return '';
+  }
+  function macArch(){
+    // Chrome/Edge podają architekturę wprost; w Safari po karcie graficznej
+    return new Promise(function(res){
+      var ch=navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues;
+      if(ch){ navigator.userAgentData.getHighEntropyValues(['architecture']).then(function(v){
+        res(v.architecture==='arm'?'mac-arm':v.architecture==='x86'?'mac-x86':gpu()); }, function(){ res(gpu()); }); }
+      else res(gpu());
+    });
+    function gpu(){
+      try{ var gl=document.createElement('canvas').getContext('webgl'), e=gl&&gl.getExtension('WEBGL_debug_renderer_info');
+        var r=e?gl.getParameter(e.UNMASKED_RENDERER_WEBGL):'';
+        if(/apple m\d|apple gpu/i.test(r)) return 'mac-arm';
+        if(/intel|amd|radeon|nvidia/i.test(r)) return 'mac-x86';
+      }catch(_){}
+      return 'mac';
+    }
+  }
+  function setBtn(a,url,os,file){
+    a.href=url;
+    if(file){ a.setAttribute('download',''); a.removeAttribute('target'); }
+    var n=NAMES[os]; if(!n) return;
+    a.querySelector('.pl').textContent=file?'Pobierz dla '+n[0]:'Pobierz';
+    a.querySelector('.en').textContent=file?'Download for '+n[1]:'Download';
+  }
+  function apply(os){
+    document.querySelectorAll('a.dl[data-repo]').forEach(function(a){
+      var repo=a.dataset.repo, f=FILES[repo]||{}, want=f[os], base=GH+repo+'/releases/latest';
+      if(!want){ setBtn(a,base,os,null); return; }           // brak wersji dla tego systemu
+      if(typeof want==='string'){ setBtn(a,base+'/download/'+want,os,want); return; }
+      // nazwa pliku z numerem wersji: odczyt z API GitHuba, w razie błędu strona wydania
+      setBtn(a,base,os,null);
+      fetch('https://api.github.com/repos/jkusa87-art/'+repo+'/releases/latest')
+        .then(function(r){ return r.ok?r.json():null; })
+        .then(function(j){ var as=(j&&j.assets)||[];
+          for(var i=0;i<as.length;i++) if(want.test(as[i].name)){ setBtn(a,as[i].browser_download_url,os,as[i].name); return; } })
+        .catch(function(){});
+    });
+  }
+  var os=detect();
+  if(os==='mac') macArch().then(apply); else apply(os);
 })();
 </script>
 <script>
