@@ -3,6 +3,8 @@ import * as pdfjsLib from "./lib/pdfjs/pdf.min.mjs";
 import { t, setLang, detectLang, getLang, translatePage } from "./i18n.js";
 import { host } from "./bridge.js";
 import * as ops from "./pdfops.js";
+import * as eops from "./editops.js";
+import * as edit from "./edit.js";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = new URL("./lib/pdfjs/pdf.worker.min.mjs", import.meta.url).href;
 const BASE = new URL("./lib/pdfjs/", import.meta.url).href;
@@ -115,11 +117,12 @@ const COLORS = ["#d4140a", "#1e88e5", "#43a047", "#fb8c00", "#8e24aa", "#00897b"
 
 const newKey = () => "p" + (++keySeq);
 
+const cloneP = p => (p.ov ? { ...p, ov: p.ov.map(o => JSON.parse(JSON.stringify(o))) } : { ...p });
 function snapshot() {
-  return { pages: pages.map(p => ({ ...p })), meta: meta && { ...meta }, outPassword, mainSrc: doc.mainSrc };
+  return { pages: pages.map(cloneP), meta: meta && { ...meta }, outPassword, mainSrc: doc.mainSrc };
 }
 function restore(s) {
-  pages = s.pages.map(p => ({ ...p }));
+  pages = s.pages.map(cloneP);
   meta = s.meta && { ...s.meta };
   outPassword = s.outPassword;
   doc.mainSrc = s.mainSrc;
@@ -434,6 +437,7 @@ const io = new IntersectionObserver(entries => {
     io.unobserve(el);
     const p = pages.find(x => x.key === el.dataset.key);
     if (!p) continue;
+    if (el.osig) { refreshThumb(el, p); continue; }
     thumbUrl(p.src, p.idx).then(url => {
       const img = el.querySelector("img");
       img.src = url;
@@ -442,6 +446,22 @@ const io = new IntersectionObserver(entries => {
   }
 }, { root: wrap, rootMargin: "400px" });
 
+/** Miniatura strony ze zmianami (tekst, obrazy) – albo zwykła, gdy zmian już nie ma. */
+async function refreshThumb(el, p) {
+  const sig = el.osig;
+  const imgEl = el.querySelector("img");
+  try {
+    let url;
+    if (sig) {
+      const page = await sources.get(p.src).pdf.getPage(p.idx + 1);
+      const vp0 = page.getViewport({ scale: 1 });
+      const k = THUMB_PX / Math.max(vp0.width, vp0.height) * Math.min(2, window.devicePixelRatio || 1);
+      const c = await renderPageCanvas({ ...p, rot: 0 }, k);
+      url = URL.createObjectURL(await new Promise(r => c.toBlob(r, "image/jpeg", 0.85)));
+    } else url = await thumbUrl(p.src, p.idx);
+    if (el.osig === sig) { imgEl.src = url; imgEl.classList.add("ready"); }
+  } catch (e) { console.error(e); }
+}
 function makeCard(p) {
   const el = document.createElement("div");
   el.className = "pg";
@@ -503,6 +523,9 @@ function render() {
     dot.title = s.name;
     el.classList.toggle("sel", selected.has(p.key));
     layoutCard(el, p);
+    const osig = p.ov?.length ? JSON.stringify(p.ov) : "";
+    el.classList.toggle("edited", !!osig);
+    if (osig !== (el.osig || "")) { el.osig = osig; refreshThumb(el, p); }
     // kolejność w DOM
     const want = prev ? prev.nextSibling : grid.firstChild;
     if (want !== el) grid.insertBefore(el, want);
@@ -562,25 +585,27 @@ async function updateBig() {
   if (!isPageView()) return;
   const p = pages.find(x => x.key === curKey);
   const img = $("bigImg");
-  if (!p) { img.removeAttribute("src"); $("bigInfo").textContent = ""; bigSig = ""; return; }
+  if (!p) { img.removeAttribute("src"); $("bigInfo").textContent = ""; bigSig = ""; editor.refresh(); return; }
   const i = pages.indexOf(p);
   $("bigInfo").textContent = t("pageOf", { n: i + 1, t: pages.length });
   $("bigPrev").disabled = i === 0;
   $("bigNext").disabled = i === pages.length - 1;
   const sig = [p.key, p.rot, p.src, p.idx, innerWidth > 1400 ? 2 : 1].join("|");
-  if (sig === bigSig) return;
+  if (sig === bigSig) { editor.refresh(); return; }
   bigSig = sig;
   const tok = ++bigTok;
   const s = sources.get(p.src).sizes[p.idx];
   const longest = Math.max(s.w, s.h);
   const target = Math.min(2600, Math.max(1200, Math.max(innerWidth, innerHeight)) * (window.devicePixelRatio || 1));
   try {
-    const c = await renderPageCanvas(p, target / longest);
+    editor.refresh(); // pola edycji mają od razu właściwy rozmiar i układ
+    const c = await renderPageCanvas({ ...p, pure: true }, target / longest);
     if (tok !== bigTok) return;
     const blob = await new Promise(r => c.toBlob(r, "image/jpeg", 0.92));
     if (tok !== bigTok) return;
     if (img.src.startsWith("blob:")) URL.revokeObjectURL(img.src);
     img.src = URL.createObjectURL(blob);
+    img.onload = () => editor.rebuild();
   } catch (e) { console.error(e); bigSig = ""; }
 }
 function setCur(key, sel = true) {
@@ -595,6 +620,12 @@ function goPage(d) {
 }
 $("bigPrev").onclick = () => goPage(-1);
 $("bigNext").onclick = () => goPage(1);
+const editor = edit.initEdit({
+  t, toast, sources,
+  curPage: () => pages.find(p => p.key === curKey) || null,
+  pushUndo,
+  changed: () => render(),
+});
 function applyView() {
   body.classList.toggle("pageview", settings.view !== "grid");
   const pv = isPageView();
@@ -816,7 +847,7 @@ function duplicateSel() {
   const added = [];
   for (const p of pages) {
     out.push(p);
-    if (selected.has(p.key)) { const c = { ...p, key: newKey() }; out.push(c); added.push(c.key); }
+    if (selected.has(p.key)) { const c = { ...cloneP(p), key: newKey() }; out.push(c); added.push(c.key); }
   }
   pages = out;
   selected.clear();
@@ -877,7 +908,9 @@ async function getSource(id) {
 }
 /** Składa PDF z podanych stron (domyślnie – cały dokument). */
 async function buildDoc(list = pages) {
-  return ops.assemble(list.map(p => ({ src: p.src, idx: p.idx, rot: p.rot })), getSource, doc.mainSrc);
+  const d = await ops.assemble(list.map(p => ({ src: p.src, idx: p.idx, rot: p.rot })), getSource, doc.mainSrc);
+  if (list.some(p => p.ov?.length)) await eops.applyEdits(d, list.map(p => ({ ov: p.ov })), await edit.editIO());
+  return d;
 }
 async function finalBytes(list = pages, opts = {}) {
   const d = await buildDoc(list);
@@ -1021,6 +1054,7 @@ async function renderPageCanvas(p, scale) {
   ctx.fillStyle = "#fff";
   ctx.fillRect(0, 0, c.width, c.height);
   await page.render({ canvas: c, canvasContext: ctx, viewport: vp, intent: "print" }).promise;
+  if (p.ov?.length && !p.pure) await edit.paintOverlays(ctx, p, vp);
   return c;
 }
 async function exportImages(onlySel) {
@@ -1396,7 +1430,7 @@ $("btnShare").onclick = async () => {
 window.addEventListener("keydown", e => {
   const mod = e.ctrlKey || e.metaKey;
   const k = e.key.toLowerCase();
-  if (e.target.closest?.("input, textarea, select, dialog")) return;
+  if (e.target.closest?.("input, textarea, select, dialog, [contenteditable=true], [contenteditable=plaintext-only]")) return;
   if (mod && k === "o") { e.preventDefault(); openFileDialog(false); return; }
   if (!pages.length) return;
   if (mod && k === "s") { e.preventDefault(); save(e.shiftKey); return; }
@@ -1407,6 +1441,7 @@ window.addEventListener("keydown", e => {
   if (mod && k === "w") { e.preventDefault(); confirmDiscard().then(ok => ok && closeDocument()); return; }
   if (mod && (k === "+" || k === "=")) { e.preventDefault(); setThumb(settings.thumb + 30); return; }
   if (mod && k === "-") { e.preventDefault(); setThumb(settings.thumb - 30); return; }
+  if ((e.key === "Delete" || e.key === "Backspace") && isPageView() && editor.hasSel()) { e.preventDefault(); editor.deleteSel(); return; }
   if (e.key === "Delete" || e.key === "Backspace") { if (selected.size) { e.preventDefault(); deletePages([...selected]); } return; }
   if (k === "r" && !mod) { e.preventDefault(); rotateSel(e.shiftKey ? -90 : 90); return; }
   if (e.key === "Escape") { selected.clear(); updateSel(); return; }
