@@ -239,7 +239,7 @@ export function initEdit(api) {
     if (!same) { selId = null; if (editing) finishEdit(); }
     if (!fit()) return;
     if (mode === "select") await loadImgs(c, p);
-    if (mode === "text" || mode === "mark") await loadItems(c);
+    if (mode === "text" || mode === "mark" || mode === "select") await loadItems(c);
     if (mode === "form") await loadFields(c);
     if (api.curPage() !== p) return;
     await ensureFacesFor(p.ov);
@@ -315,8 +315,10 @@ export function initEdit(api) {
       }
     }
     // teksty z pliku – tylko w trybie „Tekst”
-    if (mode === "text" && C.items) {
+    if ((mode === "text" || mode === "select") && C.items) {
       C.items.forEach((it, n) => {
+        const cx = (it.bbox[0] + it.bbox[2]) / 2, cy = (it.bbox[1] + it.bbox[3]) / 2;
+        if (ov.some(o => o.t === "text" && o.cover && cx >= o.cover.x0 && cx <= o.cover.x1 && cy >= o.cover.y0 && cy <= o.cover.y1)) return;
         const d = add("txhit", "t:" + n);
         setBox(d, boxPx(...it.bbox));
       });
@@ -388,7 +390,9 @@ export function initEdit(api) {
       const col = mk("input", { type: "color", value: o.color, title: t("pColor") });
       col.oninput = () => { o.color = col.value; const d = layer.querySelector(`[data-id="${o.id}"]`); if (d) d.style.color = o.color; };
       col.onchange = () => upd(o, { color: col.value });
-      bar.append(fs, sz, b, i, col, del);
+      const rt = mk("button", { textContent: "⟳", title: t("pRotate"), style: "font-size:16px" });
+      rt.onclick = () => upd(o, { rot: (((o.rot || 0) + 90) % 360) });
+      bar.append(fs, sz, b, i, col, rt, del);
     } else if (o?.t === "rect") {
       const sw = (c, a, title) => { const bt = mk("button", { className: "sw" + (o.color === c && (o.alpha ?? 1) === a ? " on" : ""), title }); bt.style.background = c; bt.onclick = () => upd(o, { color: c, alpha: a }); return bt; };
       const col = mk("input", { type: "color", value: o.color, title: t("pColor") });
@@ -563,8 +567,9 @@ export function initEdit(api) {
       beginDrag(e, "move", id, px, py);
       return;
     }
-    // tekst z pliku
-    if (mode === "text") {
+    // tekst z pliku (w trybie „Tekst”, a we „Wskaźniku” – po kliknięciu w napis)
+    const onTx = el?.dataset.id?.startsWith("t:");
+    if (mode === "text" || (mode === "select" && onTx)) {
       const tx = el?.dataset.id?.startsWith("t:") ? C.items[+el.dataset.id.slice(2)] : null;
       e.preventDefault();
       api.pushUndo();
