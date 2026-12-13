@@ -48,6 +48,7 @@
     <symbol id="i-update" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
     <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-view-page" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></symbol>
     <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
     <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
     <symbol id="i-reader" viewBox="0 0 24 24"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></symbol>
@@ -68,9 +69,10 @@
     <button id="btnUndo" class="icon" data-t="undo"><svg><use href="#i-undo"/></svg></button>
     <button id="btnRedo" class="icon" data-t="redo"><svg><use href="#i-redo"/></svg></button>
     <span class="sep wide-only"></span>
-    <button id="btnZoomOut" class="icon wide-only" data-t="smaller"><svg><use href="#i-minus"/></svg></button>
-    <input id="zoomRange" class="wide-only" type="range" min="90" max="320" step="10" data-t="thumbSize">
-    <button id="btnZoomIn" class="icon wide-only" data-t="bigger"><svg><use href="#i-plus"/></svg></button>
+    <button id="btnView" class="icon" data-t="viewGridTip"><svg><use href="#i-select"/></svg></button>
+    <button id="btnZoomOut" class="icon wide-only zoomctl" data-t="smaller"><svg><use href="#i-minus"/></svg></button>
+    <input id="zoomRange" class="wide-only zoomctl" type="range" min="90" max="320" step="10" data-t="thumbSize">
+    <button id="btnZoomIn" class="icon wide-only zoomctl" data-t="bigger"><svg><use href="#i-plus"/></svg></button>
   </div>
 
   <div class="group">
@@ -103,6 +105,12 @@
 </div>
 
 <main>
+  <section id="bigView" class="needs-doc">
+    <button id="bigPrev" class="icon big-nav" data-t="prevPage"><svg><use href="#i-prev"/></svg></button>
+    <div id="bigBox"><img id="bigImg" alt="" draggable="false"></div>
+    <button id="bigNext" class="icon big-nav" data-t="nextPage"><svg><use href="#i-next"/></svg></button>
+    <div id="bigInfo"></div>
+  </section>
   <div id="gridWrap" tabindex="0">
     <div id="grid"></div>
     <p id="gridHint" class="muted" data-l="gridHint"></p>
