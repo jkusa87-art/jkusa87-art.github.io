@@ -149,7 +149,7 @@
         "en": "Wi-Fi scanner: signal, channels, security, channel recommendation and router finder. Also on Android and in the browser."
       },
       "repo": "jkusa87-art/WiFi-Scanner-by-Paker",
-      "asset": "WiFiScanner-Setup-{version}.exe",
+      "asset": "WiFiScanner-Windows.exe",
       "silentArgs": "/S",
       "uninstallKey": "PakerWiFiScanner",
       "exe": "WiFi Scanner by Paker.exe",
