@@ -1,0 +1,256 @@
+// PDF Editor by Paker – edycja zawartości stron: własny tekst, prostokąty, wstawione obrazy oraz
+// przesuwanie / zmiana rozmiaru / usuwanie obrazów, które już są w pliku. Bez interfejsu – można testować w Node.
+import {
+  PDFName, PDFDict, PDFArray, PDFRawStream, rgb, degrees, decodePDFRawStream, LineCapStyle,
+} from "./lib/pdf-lib.esm.min.js";
+import { imageKind } from "./pdfops.js";
+
+const N = s => PDFName.of(s);
+
+/** Współczynniki: linia tekstu = 1.164 × rozmiar, linia bazowa 0.928 × rozmiar poniżej góry (czcionki DejaVu). */
+export const LINE = 1.164;
+export const ASC = 0.928;
+
+export const FONT_FILES = {
+  "sans": "DejaVuSans.ttf", "sans-b": "DejaVuSans-Bold.ttf", "sans-i": "DejaVuSans-Oblique.ttf", "sans-bi": "DejaVuSans-BoldOblique.ttf",
+  "serif": "DejaVuSerif.ttf", "serif-b": "DejaVuSerif-Bold.ttf", "serif-i": "DejaVuSerif-Italic.ttf", "serif-bi": "DejaVuSerif-BoldItalic.ttf",
+  "mono": "DejaVuSansMono.ttf", "mono-b": "DejaVuSansMono-Bold.ttf", "mono-i": "DejaVuSansMono-Oblique.ttf", "mono-bi": "DejaVuSansMono-BoldOblique.ttf",
+};
+export const fontKey = (family, b, i) => `${family}${b && i ? "-bi" : b ? "-b" : i ? "-i" : ""}`;
+
+// ───────── macierze 2D (PDF: wiersze [a b c d e f]; mul(A, B) = najpierw A, potem B) ─────────
+export const mul = (A, B) => [
+  A[0] * B[0] + A[1] * B[2], A[0] * B[1] + A[1] * B[3],
+  A[2] * B[0] + A[3] * B[2], A[2] * B[1] + A[3] * B[3],
+  A[4] * B[0] + A[5] * B[2] + B[4], A[4] * B[1] + A[5] * B[3] + B[5],
+];
+export function inv(M) {
+  const det = M[0] * M[3] - M[1] * M[2];
+  if (!det) return null;
+  const a = M[3] / det, b = -M[1] / det, c = -M[2] / det, d = M[0] / det;
+  return [a, b, c, d, -(M[4] * a + M[5] * c), -(M[4] * b + M[5] * d)];
+}
+const ap = (M, x, y) => [M[0] * x + M[2] * y + M[4], M[1] * x + M[3] * y + M[5]];
+
+// ───────── odczyt treści strony ─────────
+const toStr = u8 => { let s = ""; for (let i = 0; i < u8.length; i += 8192) s += String.fromCharCode.apply(null, u8.subarray(i, i + 8192)); return s; };
+const toBytes = s => { const u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i) & 255; return u; };
+
+function pageContent(doc, leaf) {
+  const parts = [];
+  const add = o => {
+    const v = doc.context.lookup(o);
+    if (!v) return;
+    if (v instanceof PDFArray) { for (let i = 0; i < v.size(); i++) add(v.get(i)); return; }
+    try { parts.push(toStr(v instanceof PDFRawStream ? decodePDFRawStream(v).decode() : v.getContents())); } catch { /* pomiń uszkodzony strumień */ }
+  };
+  const c = leaf.get(N("Contents"));
+  if (c) add(c);
+  return parts.join("\n");
+}
+
+/** Rozbija strumień treści na operatory (z położeniem w tekście – do wycinania i podmiany). */
+function parseOps(s) {
+  const ops = [];
+  const n = s.length;
+  let i = 0, args = [];
+  const ws = c => c === 32 || c === 10 || c === 13 || c === 9 || c === 12 || c === 0;
+  const isDelim = c => c === 40 || c === 41 || c === 60 || c === 62 || c === 91 || c === 93 || c === 123 || c === 125 || c === 47 || c === 37;
+  const skipStr = () => { // i wskazuje na „(”
+    let depth = 1; i++;
+    while (i < n && depth) { const d = s.charCodeAt(i); if (d === 92) i += 2; else { if (d === 40) depth++; else if (d === 41) depth--; i++; } }
+  };
+  while (i < n) {
+    const c = s.charCodeAt(i);
+    if (ws(c)) { i++; continue; }
+    if (c === 37) { while (i < n && s.charCodeAt(i) !== 10 && s.charCodeAt(i) !== 13) i++; continue; }
+    const start = i;
+    let tok;
+    if (c === 40) { skipStr(); tok = { t: "str" }; }
+    else if (c === 60 && s.charCodeAt(i + 1) === 60) {
+      let depth = 1; i += 2;
+      while (i < n && depth) {
+        if (s.startsWith("<<", i)) { depth++; i += 2; }
+        else if (s.startsWith(">>", i)) { depth--; i += 2; }
+        else if (s.charCodeAt(i) === 40) skipStr();
+        else i++;
+      }
+      tok = { t: "dict" };
+    } else if (c === 60) { const e = s.indexOf(">", i); i = e < 0 ? n : e + 1; tok = { t: "hex" }; }
+    else if (c === 91) {
+      let depth = 1; i++;
+      while (i < n && depth) { const d = s.charCodeAt(i); if (d === 40) skipStr(); else { if (d === 91) depth++; else if (d === 93) depth--; i++; } }
+      tok = { t: "arr" };
+    } else if (c === 47) {
+      i++; while (i < n && !ws(s.charCodeAt(i)) && !isDelim(s.charCodeAt(i))) i++;
+      tok = { t: "name", v: s.slice(start + 1, i) };
+    } else if (c === 41 || c === 62 || c === 93 || c === 123 || c === 125) { i++; continue; }
+    else {
+      while (i < n && !ws(s.charCodeAt(i)) && !isDelim(s.charCodeAt(i))) i++;
+      const w = s.slice(start, i);
+      tok = /^[+-]?(\d+\.?\d*|\.\d+)$/.test(w) ? { t: "num", v: parseFloat(w) } : { t: "op", v: w };
+    }
+    tok.start = start; tok.end = i;
+    if (tok.t !== "op") { args.push(tok); continue; }
+    if (tok.v === "BI") { // obraz w treści: BI … ID <dane> EI
+      const id = s.slice(i).search(/[\s]ID[\s]/);
+      let end = n;
+      if (id >= 0) {
+        const from = i + id + 4;
+        const m = /[\s]EI(?=[\s]|$)/g; m.lastIndex = from;
+        const r = m.exec(s);
+        end = r ? r.index + 3 : n;
+      }
+      i = end;
+      ops.push({ op: "BI", args: [], start, end: i });
+      args = [];
+      continue;
+    }
+    ops.push({ op: tok.v, args, start: args.length ? args[0].start : start, end: i });
+    args = [];
+  }
+  return ops;
+}
+
+/**
+ * Obrazy narysowane bezpośrednio na stronie (kolejność jak w pliku).
+ * Zwraca { text, images: [{ k, kind, name, ctm, bbox: [x0, y0, x1, y1], start, end }] }; bbox w układzie strony PDF.
+ */
+export function scanImages(doc, leaf) {
+  const text = pageContent(doc, leaf);
+  const res = leaf.getInheritableAttribute?.(N("Resources")) ?? leaf.get(N("Resources"));
+  const resDict = res ? doc.context.lookupMaybe(res, PDFDict) : null;
+  const xo = resDict ? doc.context.lookupMaybe(resDict.get(N("XObject")), PDFDict) : null;
+  const images = [];
+  let ctm = [1, 0, 0, 1, 0, 0];
+  const stack = [];
+  const put = (kind, name, o) => {
+    const pts = [[0, 0], [1, 0], [0, 1], [1, 1]].map(([x, y]) => ap(ctm, x, y));
+    const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+    images.push({ k: images.length, kind, name, ctm: [...ctm], bbox: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], start: o.start, end: o.end });
+  };
+  for (const o of parseOps(text)) {
+    if (o.op === "q") stack.push([...ctm]);
+    else if (o.op === "Q") { if (stack.length) ctm = stack.pop(); }
+    else if (o.op === "cm" && o.args.length === 6 && o.args.every(a => a.t === "num")) ctm = mul(o.args.map(a => a.v), ctm);
+    else if (o.op === "Do" && o.args[0]?.t === "name" && xo) {
+      const obj = doc.context.lookup(xo.get(N(o.args[0].v)));
+      const sub = obj?.dict?.get(N("Subtype"));
+      if (sub === N("Image")) put("xobj", o.args[0].v, o);
+    } else if (o.op === "BI") put("inline", null, o);
+  }
+  return { text, images };
+}
+
+/**
+ * Zmienia obrazy na stronie: edits = [{ k, del: true } | { k, bbox: [x0, y0, x1, y1] }] (k z scanImages).
+ * Obraz „usunięty” znika z treści strony, „przesunięty/zmieniony” dostaje dodatkową macierz.
+ */
+export function applyImageEdits(doc, leaf, edits) {
+  const { text, images } = scanImages(doc, leaf);
+  const list = [];
+  for (const e of edits) {
+    const im = images[e.k];
+    if (!im) continue;
+    if (e.del) { list.push({ start: im.start, end: im.end, rep: "" }); continue; }
+    const [bx0, by0, bx1, by1] = im.bbox, [nx0, ny0, nx1, ny1] = e.bbox;
+    const bw = bx1 - bx0, bh = by1 - by0;
+    if (bw <= 0 || bh <= 0) continue;
+    const sx = (nx1 - nx0) / bw, sy = (ny1 - ny0) / bh;
+    const T = [sx, 0, 0, sy, nx0 - sx * bx0, ny0 - sy * by0]; // w układzie strony: stary prostokąt → nowy
+    const ci = inv(im.ctm);
+    if (!ci) continue;
+    const M = mul(mul(im.ctm, T), ci); // macierz „na miejscu” – dodawana tuż przed rysowaniem obrazu
+    const f = v => (Math.abs(v) < 1e-9 ? 0 : +v.toFixed(5));
+    list.push({ start: im.start, end: im.end, rep: `q ${M.map(f).join(" ")} cm ${text.slice(im.start, im.end)} Q` });
+  }
+  if (!list.length) return false;
+  list.sort((a, b) => b.start - a.start);
+  let out = text;
+  for (const r of list) out = out.slice(0, r.start) + r.rep + out.slice(r.end);
+  const ref = doc.context.register(doc.context.flateStream(toBytes(out)));
+  leaf.set(N("Contents"), ref);
+  return true;
+}
+
+const hexRgb = h => {
+  const m = /^#?([0-9a-f]{6})$/i.exec(h || "");
+  const v = m ? parseInt(m[1], 16) : 0;
+  return rgb(((v >> 16) & 255) / 255, ((v >> 8) & 255) / 255, (v & 255) / 255);
+};
+
+/**
+ * Nanosi zmiany na gotowy dokument. list[i].ov dotyczy strony i (patrz app.js: p.ov).
+ * io: { fontkit, loadFont(nazwaPliku) → Uint8Array, imageBytes(id) → Uint8Array }
+ */
+export async function applyEdits(doc, list, io) {
+  const pages = doc.getPages();
+  const fonts = new Map();
+  const images = new Map();
+  let kitDone = false;
+  const getFont = async (family, b, i) => {
+    const key = fontFileKey(family, b, i);
+    const file = FONT_FILES[key];
+    if (!fonts.has(file)) {
+      if (!kitDone) { doc.registerFontkit(io.fontkit); kitDone = true; }
+      fonts.set(file, await doc.embedFont(await io.loadFont(file), { subset: true }));
+    }
+    return fonts.get(file);
+  };
+  for (let i = 0; i < list.length; i++) {
+    const ov = list[i].ov;
+    if (!ov?.length) continue;
+    const page = pages[i];
+    const ie = ov.filter(o => o.t === "imgedit").map(o => (o.del ? { k: o.k, del: true } : { k: o.k, bbox: o.bbox }));
+    if (ie.length) applyImageEdits(doc, page.node, ie);
+    // wypełnione pola formularza: usuń widżet spod nowego tekstu (zostaje tylko tekst na stronie)
+    const fr = ov.filter(o => o.t === "text" && o.fieldRect).map(o => o.fieldRect);
+    if (fr.length) {
+      const an = page.node.lookup(PDFName.of("Annots"), PDFArray);
+      if (an) {
+        for (let k = an.size() - 1; k >= 0; k--) {
+          const ad = an.lookup(k);
+          if (!(ad instanceof PDFDict)) continue;
+          if (ad.get(PDFName.of("Subtype"))?.toString() !== "/Widget") continue;
+          const r = ad.lookup(PDFName.of("Rect"), PDFArray);
+          if (!r) continue;
+          const v = [0, 1, 2, 3].map(n => r.lookup(n).asNumber());
+          const b = [Math.min(v[0], v[2]), Math.min(v[1], v[3]), Math.max(v[0], v[2]), Math.max(v[1], v[3])];
+          if (fr.some(f => f.every((x, n) => Math.abs(x - b[n]) < 0.6))) an.remove(k);
+        }
+      }
+    }
+    for (const o of ov) {
+      if (o.t === "text") {
+        if (o.cover) {
+          const c = o.cover;
+          page.drawRectangle({ x: c.x0, y: c.y0, width: c.x1 - c.x0, height: c.y1 - c.y0, color: hexRgb(c.color) });
+        }
+        if (!o.text) continue;
+        const font = await getFont(o.font, o.b, o.i);
+        page.drawText(o.text, {
+          x: o.x, y: o.y, size: o.size, font, color: hexRgb(o.color), lineHeight: o.size * LINE,
+          rotate: degrees(o.rot || 0),
+        });
+      } else if (o.t === "rect") {
+        page.drawRectangle({
+          x: Math.min(o.x0, o.x1), y: Math.min(o.y0, o.y1), width: Math.abs(o.x1 - o.x0), height: Math.abs(o.y1 - o.y0),
+          color: hexRgb(o.color), opacity: o.alpha ?? 1,
+        });
+      } else if (o.t === "ink") {
+        const c = hexRgb(o.color);
+        const pts = o.pts.length === 1 ? [o.pts[0], [o.pts[0][0] + 0.01, o.pts[0][1]]] : o.pts;
+        for (let k = 1; k < pts.length; k++) {
+          page.drawLine({ start: { x: pts[k - 1][0], y: pts[k - 1][1] }, end: { x: pts[k][0], y: pts[k][1] }, thickness: o.w, color: c, lineCap: LineCapStyle.Round });
+        }
+      } else if (o.t === "img") {
+        if (!images.has(o.data)) {
+          const bytes = io.imageBytes(o.data);
+          images.set(o.data, imageKind(bytes) === "jpg" ? await doc.embedJpg(bytes) : await doc.embedPng(bytes));
+        }
+        page.drawImage(images.get(o.data), { x: Math.min(o.x0, o.x1), y: Math.min(o.y0, o.y1), width: Math.abs(o.x1 - o.x0), height: Math.abs(o.y1 - o.y0) });
+      }
+    }
+  }
+}
+function fontFileKey(family, b, i) { return fontKey(family, !!b, !!i); }

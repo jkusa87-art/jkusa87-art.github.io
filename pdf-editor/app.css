@@ -424,3 +424,59 @@ body.pageview #tools { left: calc(50% + 84px); }
   .big-nav { display: none; }
   body.pageview #selBar { bottom: calc(176px + env(safe-area-inset-bottom)); }
 }
+
+/* ── edycja zawartości strony ── */
+#bigStage { position: relative; line-height: 0; flex: none; }
+#bigStage #bigImg { max-width: none; max-height: none; display: block; }
+#ovLayer { position: absolute; inset: 0; overflow: hidden; touch-action: none; user-select: none; }
+#ovLayer.m-text { cursor: text; } #ovLayer.m-rect { cursor: crosshair; } #ovLayer.m-image { cursor: copy; }
+#modeBar {
+  position: absolute; z-index: 5; left: 50%; transform: translateX(-50%); top: 10px; display: flex; gap: 2px; padding: 3px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow);
+}
+#modeBar button.mode { display: flex; align-items: center; gap: 6px; padding: 5px 10px; border: 0; background: none; border-radius: 9px; cursor: pointer; color: var(--text); font: inherit; font-size: 13px; }
+#modeBar button.mode:hover { background: var(--hover); }
+#modeBar button.mode.on { background: var(--active); color: var(--accent); font-weight: 600; }
+#modeBar svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#propBar {
+  position: absolute; z-index: 5; left: 50%; transform: translateX(-50%); bottom: 34px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; max-width: calc(100% - 20px);
+  padding: 6px 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); line-height: 1.2; font-size: 13px;
+}
+#propBar[hidden] { display: none; }
+#propBar select, #propBar input[type=number] { font: inherit; padding: 4px 6px; border: 1px solid var(--border); border-radius: 7px; background: var(--bg); color: var(--text); }
+#propBar input[type=number] { width: 62px; }
+#propBar input[type=color] { width: 32px; height: 28px; padding: 0; border: 1px solid var(--border); border-radius: 7px; background: none; cursor: pointer; }
+#propBar button { border: 1px solid var(--border); background: var(--bg); color: var(--text); border-radius: 7px; min-width: 30px; height: 30px; cursor: pointer; font: inherit; display: inline-flex; align-items: center; justify-content: center; padding: 0 6px; }
+#propBar button.on { background: var(--active); color: var(--accent); border-color: var(--accent); }
+#propBar button.sw { width: 26px; min-width: 26px; height: 26px; border-radius: 50%; }
+#propBar svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ov { position: absolute; box-sizing: border-box; line-height: 1; }
+.ov.hit { cursor: move; }
+.ov.cover, .ov.imgcut { pointer-events: none; }
+.ov.sel { outline: 2px solid var(--accent); outline-offset: 1px; }
+#ovLayer.m-select .ov.hit:hover:not(.sel), #ovLayer.m-text .ov.txhit:hover { outline: 1.5px dashed var(--accent); outline-offset: 1px; }
+.ov.txhit { cursor: text; }
+.ov.ovtext { white-space: pre; transform-origin: 0 0; cursor: move; min-width: 4px; }
+.ov.ovtext.editing { cursor: text; outline: 2px solid var(--accent); background: rgba(255, 255, 255, .55); }
+.ov .rh { position: absolute; width: 14px; height: 14px; background: var(--accent); border: 2px solid #fff; border-radius: 50%; box-sizing: border-box; cursor: nwse-resize; z-index: 3; touch-action: none; }
+
+.pg.edited .cap .num::after { content: " ✎"; color: var(--accent); font-size: 11px; }
+body.pageview:not(.no-doc) #bigView { padding: 124px 64px 70px; }
+#modeBar { top: 66px; }
+@media (max-width: 860px) {
+  body.pageview:not(.no-doc) #bigView { padding: 52px 6px 64px; }
+  #modeBar { top: 6px; max-width: calc(100% - 12px); overflow-x: auto; scrollbar-width: none; }
+  #modeBar button.mode { padding: 5px 8px; }
+  #propBar { bottom: 28px; }
+}
+
+#signPad { width: 100%; height: auto; aspect-ratio: 520/220; background: #fff; border: 1px dashed var(--border); border-radius: 10px; touch-action: none; cursor: crosshair; display: block; margin: 6px 0 10px; }
+.ov.ink { inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.ov.ink path.hitp { pointer-events: stroke; stroke: transparent; fill: none; cursor: move; }
+.ov.ink.sel { outline: none; }
+.ov.ink.sel path.vis { filter: drop-shadow(0 0 3px var(--accent)); }
+#ovLayer.m-pen { cursor: crosshair; } #ovLayer.m-mark { cursor: text; } #ovLayer.m-form { cursor: pointer; }
+.ov.rubber { background: rgba(255, 220, 0, .25); border: 1px solid #d9a400; pointer-events: none; }
+.ov.fld { border: 1.5px solid rgba(37, 99, 235, .7); background: rgba(37, 99, 235, .1); cursor: pointer; }
+.ov.fld:hover { background: rgba(37, 99, 235, .22); }
+#propBar button.sw.on { outline: 2px solid var(--accent); outline-offset: 1px; }
