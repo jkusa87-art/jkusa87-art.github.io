@@ -13,7 +13,7 @@ const coarse = matchMedia("(pointer: coarse)").matches;
 
 // ───────── ustawienia ─────────
 const settings = Object.assign(
-  { lang: "auto", theme: "auto", autoUpdate: true, thumb: 170, imagePage: "a4" },
+  { lang: "auto", theme: "auto", autoUpdate: true, thumb: 170, imagePage: "a4", view: "page" },
   (() => { try { return JSON.parse(localStorage.getItem("paker.editor.settings")) || {}; } catch { return {}; } })()
 );
 function saveSettings() {
@@ -482,7 +482,12 @@ function layoutCard(el, p) {
   img.style.transform = el.vis ? `rotate(${el.vis}deg)` : "";
 }
 
+let curKey = null, lastIdx = 0;
+const isPageView = () => body.classList.contains("pageview");
 function render() {
+  if (!pages.some(p => p.key === curKey)) curKey = pages[Math.min(lastIdx, pages.length - 1)]?.key ?? null;
+  lastIdx = Math.max(0, pages.findIndex(p => p.key === curKey));
+  if (isPageView() && !selected.size && curKey) selected.add(curKey);
   const multi = new Set(pages.map(p => p.src)).size > 1;
   grid.classList.toggle("multi", multi);
   const keep = new Set(pages.map(p => p.key));
@@ -504,6 +509,8 @@ function render() {
     prev = el;
   });
   updateSel();
+  updateCur();
+  scheduleBig();
   $("btnUndo").disabled = !undoStack.length;
   $("btnRedo").disabled = !redoStack.length;
   $("lockDot").hidden = !outPassword;
@@ -512,7 +519,7 @@ function render() {
 function updateSel() {
   const n = selected.size;
   body.classList.toggle("has-sel", n > 0);
-  $("selBar").hidden = n === 0;
+  $("selBar").hidden = n === 0 || (isPageView() && n === 1);
   $("selInfo").textContent = t("selInfo", { n });
   for (const [k, el] of cards) el.classList.toggle("sel", selected.has(k));
 }
@@ -521,6 +528,7 @@ function updateSel() {
 let thumbSize = settings.thumb;
 function effThumb() {
   const w = document.documentElement.clientWidth;
+  if (isPageView()) return w > 860 ? 104 : 52;
   if (w >= 860) return settings.thumb;
   const cols = w < 520 ? 2 : 3;
   return Math.floor((w - 16 - (cols - 1) * 6) / cols) - 16;
@@ -539,6 +547,69 @@ $("zoomRange").addEventListener("input", e => setThumb(+e.target.value));
 $("btnZoomIn").onclick = () => setThumb(settings.thumb + 30);
 $("btnZoomOut").onclick = () => setThumb(settings.thumb - 30);
 
+
+// ───────── widok dużej strony ─────────
+function updateCur() {
+  for (const [k, el] of cards) el.classList.toggle("cur", k === curKey);
+}
+let bigTok = 0, bigSig = "", bigTimer = null;
+function scheduleBig(force) {
+  if (force) bigSig = "";
+  clearTimeout(bigTimer);
+  bigTimer = setTimeout(updateBig, 30);
+}
+async function updateBig() {
+  if (!isPageView()) return;
+  const p = pages.find(x => x.key === curKey);
+  const img = $("bigImg");
+  if (!p) { img.removeAttribute("src"); $("bigInfo").textContent = ""; bigSig = ""; return; }
+  const i = pages.indexOf(p);
+  $("bigInfo").textContent = t("pageOf", { n: i + 1, t: pages.length });
+  $("bigPrev").disabled = i === 0;
+  $("bigNext").disabled = i === pages.length - 1;
+  const sig = [p.key, p.rot, p.src, p.idx, innerWidth > 1400 ? 2 : 1].join("|");
+  if (sig === bigSig) return;
+  bigSig = sig;
+  const tok = ++bigTok;
+  const s = sources.get(p.src).sizes[p.idx];
+  const longest = Math.max(s.w, s.h);
+  const target = Math.min(2600, Math.max(1200, Math.max(innerWidth, innerHeight)) * (window.devicePixelRatio || 1));
+  try {
+    const c = await renderPageCanvas(p, target / longest);
+    if (tok !== bigTok) return;
+    const blob = await new Promise(r => c.toBlob(r, "image/jpeg", 0.92));
+    if (tok !== bigTok) return;
+    if (img.src.startsWith("blob:")) URL.revokeObjectURL(img.src);
+    img.src = URL.createObjectURL(blob);
+  } catch (e) { console.error(e); bigSig = ""; }
+}
+function setCur(key, sel = true) {
+  curKey = key; lastIdx = Math.max(0, pages.findIndex(p => p.key === key));
+  if (sel) { selectOnly(key); }
+  updateCur(); updateSel(); scheduleBig();
+  cards.get(key)?.scrollIntoView({ block: "nearest", inline: "nearest" });
+}
+function goPage(d) {
+  const i = pages.findIndex(p => p.key === curKey) + d;
+  if (i >= 0 && i < pages.length) setCur(pages[i].key);
+}
+$("bigPrev").onclick = () => goPage(-1);
+$("bigNext").onclick = () => goPage(1);
+function applyView() {
+  body.classList.toggle("pageview", settings.view !== "grid");
+  const pv = isPageView();
+  $("btnView").querySelector("use").setAttribute("href", pv ? "#i-select" : "#i-view-page");
+  $("btnView").dataset.t = pv ? "viewGridTip" : "viewPageTip";
+  $("btnView").title = t(pv ? "viewGridTip" : "viewPageTip");
+  setThumb(settings.thumb);
+  if (pv && !selected.size && curKey) { selected.add(curKey); updateSel(); }
+  updateCur();
+  scheduleBig(true);
+}
+$("btnView").onclick = () => { settings.view = isPageView() ? "grid" : "page"; saveSettings(); applyView(); };
+applyView();
+addEventListener("resize", () => scheduleBig(true));
+
 // ───────── zaznaczanie ─────────
 function selectOnly(key) { selected.clear(); selected.add(key); anchorKey = key; updateSel(); }
 function clickCard(key, e) {
@@ -553,7 +624,10 @@ function clickCard(key, e) {
     if (selected.size === 1 && selected.has(key)) { /* zostaw */ } else selectOnly(key);
     anchorKey = key;
   }
+  curKey = key; lastIdx = Math.max(0, pages.findIndex(p => p.key === key));
   updateSel();
+  updateCur();
+  scheduleBig();
 }
 function selectAll() {
   if (selected.size === pages.length) selected.clear();
@@ -637,7 +711,9 @@ function moveDrag(e) {
   dropAt = null;
   if (card) {
     const r = card.getBoundingClientRect();
-    const after = e.clientX > r.left + r.width / 2;
+    const col = isPageView() && innerWidth > 860;
+    grid.classList.toggle("col", col);
+    const after = col ? e.clientY > r.top + r.height / 2 : e.clientX > r.left + r.width / 2;
     card.classList.add(after ? "drop-after" : "drop-before");
     const i = pages.findIndex(p => p.key === card.dataset.key);
     dropAt = after ? i + 1 : i;
@@ -687,7 +763,7 @@ grid.addEventListener("dblclick", e => {
   if (card) preview(card.dataset.key);
 });
 wrap.addEventListener("pointerdown", e => {
-  if (!e.target.closest(".pg") && e.target.closest("#gridWrap") && e.button === 0) { selected.clear(); updateSel(); }
+  if (!isPageView() && !e.target.closest(".pg") && e.target.closest("#gridWrap") && e.button === 0) { selected.clear(); updateSel(); }
 });
 
 // menu strony (prawy przycisk)
@@ -1334,7 +1410,15 @@ window.addEventListener("keydown", e => {
   if (e.key === "Delete" || e.key === "Backspace") { if (selected.size) { e.preventDefault(); deletePages([...selected]); } return; }
   if (k === "r" && !mod) { e.preventDefault(); rotateSel(e.shiftKey ? -90 : 90); return; }
   if (e.key === "Escape") { selected.clear(); updateSel(); return; }
-  if (e.key === " " && selected.size === 1) { e.preventDefault(); preview([...selected][0]); return; }
+  if (e.key === " " && selected.size === 1 && !isPageView()) { e.preventDefault(); preview([...selected][0]); return; }
+  if (isPageView() && ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"].includes(e.key)) {
+    e.preventDefault();
+    const n = pages.length, i = Math.max(0, pages.findIndex(p => p.key === curKey));
+    const j = e.key === "Home" ? 0 : e.key === "End" ? n - 1 : Math.min(n - 1, Math.max(0, i + (["ArrowLeft", "ArrowUp", "PageUp"].includes(e.key) ? -1 : 1)));
+    if (e.shiftKey) { clickCard(pages[j].key, { shiftKey: true }); cards.get(pages[j].key)?.scrollIntoView({ block: "nearest" }); }
+    else setCur(pages[j].key);
+    return;
+  }
   if (["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) {
     e.preventDefault();
     let i = anchorKey ? pages.findIndex(p => p.key === anchorKey) : -1;

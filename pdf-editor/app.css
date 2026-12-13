@@ -386,3 +386,41 @@ dialog.preview form { display: flex; flex-direction: column; height: 100%; }
 body.no-doc #gridWrap, body.no-doc #selBar { display: none; }
 #selBar { white-space: nowrap; }
 #selBar button.link { white-space: nowrap; }
+
+/* ── widok dużej strony (domyślny) ── */
+#bigView { display: none; }
+body.pageview:not(.no-doc) #bigView {
+  display: flex; align-items: center; justify-content: center;
+  position: fixed; z-index: 1; left: 168px; right: 0; bottom: 0;
+  top: calc(var(--bar-h) + env(safe-area-inset-top));
+  padding: 74px 64px 38px; box-sizing: border-box; background: var(--bg);
+}
+#bigBox { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; justify-content: center; }
+#bigImg { max-width: 100%; max-height: 100%; background: #fff; box-shadow: 0 2px 16px rgba(0, 0, 0, .28); object-fit: contain; }
+#bigImg:not([src]) { visibility: hidden; }
+#bigInfo { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; font-size: 12px; color: var(--muted); }
+.big-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50% !important; background: var(--surface); border: 1px solid var(--border) !important; box-shadow: var(--shadow); z-index: 2; }
+#bigPrev { left: 10px; } #bigNext { right: 10px; }
+body.pageview .zoomctl, body.pageview #gridHint { display: none !important; }
+body.pageview #gridWrap {
+  position: fixed; z-index: 2; left: 0; top: calc(var(--bar-h) + env(safe-area-inset-top)); bottom: 0; width: 168px; inset-inline-end: auto; right: auto;
+  padding: 10px 6px 20px; background: var(--surface); border-right: 1px solid var(--border);
+}
+body.pageview #grid { grid-template-columns: 1fr; gap: 6px; justify-content: stretch; }
+body.pageview .pg { justify-self: center; padding: 8px 8px 4px; }
+.pg.cur { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--accent) 55%, transparent); }
+body.pageview #tools { left: calc(50% + 84px); }
+#grid.col .pg.drop-before::before, #grid.col .pg.drop-after::after { left: 8px; right: 8px; width: auto; height: 4px; top: auto; bottom: auto; }
+#grid.col .pg.drop-before::before { top: -5px; }
+#grid.col .pg.drop-after::after { bottom: -5px; right: 8px; }
+@media (max-width: 860px) {
+  body.pageview #gridWrap {
+    top: auto; left: 0; right: 0; width: auto; height: 100px; bottom: calc(64px + env(safe-area-inset-bottom));
+    padding: 4px 6px; overflow-x: auto; overflow-y: hidden; border-right: 0; border-top: 1px solid var(--border);
+  }
+  body.pageview #grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: max-content; gap: 4px; justify-content: start; }
+  body.pageview:not(.no-doc) #bigView { left: 0; bottom: calc(164px + env(safe-area-inset-bottom)); padding: 6px 6px 26px; }
+  body.pageview #tools { left: 0; }
+  .big-nav { display: none; }
+  body.pageview #selBar { bottom: calc(176px + env(safe-area-inset-bottom)); }
+}

@@ -3,7 +3,7 @@ const T = {
   pl: {
     open: "Otwórz", openTip: "Otwórz plik PDF (Ctrl+O)", save: "Zapisz", saveTip: "Zapisz (Ctrl+S)", saveAs: "Zapisz jako…",
     add: "Dodaj pliki", addTip: "Dołącz inne pliki PDF lub zdjęcia", addMenu: "Dodaj pliki PDF lub zdjęcia…", share: "Udostępnij",
-    undo: "Cofnij (Ctrl+Z)", redo: "Ponów (Ctrl+Y)", smaller: "Mniejsze miniatury", bigger: "Większe miniatury", thumbSize: "Rozmiar miniatur",
+    undo: "Cofnij (Ctrl+Z)", redo: "Ponów (Ctrl+Y)", smaller: "Mniejsze miniatury", bigger: "Większe miniatury", thumbSize: "Rozmiar miniatur", viewGridTip: "Pokaż wszystkie strony jako siatkę", viewPageTip: "Pokaż dużą stronę", prevPage: "Poprzednia strona", nextPage: "Następna strona",
     more: "Więcej", close: "Zamknij", prevPage: "Poprzednia strona", nextPage: "Następna strona",
     selectAllTip: "Zaznacz wszystkie strony (Ctrl+A)", selectAllShort: "Wszystkie",
     rotLTip: "Obróć w lewo", rotLShort: "W lewo", rotRTip: "Obróć w prawo (R)", rotRShort: "W prawo",
@@ -75,7 +75,7 @@ const T = {
   en: {
     open: "Open", openTip: "Open a PDF file (Ctrl+O)", save: "Save", saveTip: "Save (Ctrl+S)", saveAs: "Save as…",
     add: "Add files", addTip: "Append other PDF files or pictures", addMenu: "Add PDF files or pictures…", share: "Share",
-    undo: "Undo (Ctrl+Z)", redo: "Redo (Ctrl+Y)", smaller: "Smaller thumbnails", bigger: "Bigger thumbnails", thumbSize: "Thumbnail size",
+    undo: "Undo (Ctrl+Z)", redo: "Redo (Ctrl+Y)", smaller: "Smaller thumbnails", bigger: "Bigger thumbnails", thumbSize: "Thumbnail size", viewGridTip: "Show all pages as a grid", viewPageTip: "Show the large page", prevPage: "Previous page", nextPage: "Next page",
     more: "More", close: "Close", prevPage: "Previous page", nextPage: "Next page",
     selectAllTip: "Select all pages (Ctrl+A)", selectAllShort: "All",
     rotLTip: "Rotate left", rotLShort: "Left", rotRTip: "Rotate right (R)", rotRShort: "Right",
