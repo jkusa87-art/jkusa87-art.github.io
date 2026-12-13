@@ -489,3 +489,6 @@ body:not(.pageview) #zoomBar, body.no-doc #zoomBar { display: none; }
 @media (max-width: 860px) { #zoomBar { right: 8px; bottom: 2px; } body.pageview:not(.no-doc) #bigView { padding-top: 52px; } }
 #zoomBar button:hover { background: rgba(128,128,128,.18); }
 #ovLayer.m-select .txhit:hover { outline: 1.5px dashed rgba(37,99,235,.75); background: rgba(37,99,235,.08); cursor: text; }
+.ov .rot { position: absolute; left: 50%; top: -28px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #fff; border: 2px solid var(--accent); cursor: grab; box-sizing: border-box; line-height: 0; pointer-events: auto; }
+.ov .rot::after { content: ""; position: absolute; left: 4px; top: 10px; width: 2px; height: 14px; background: var(--accent); }
+.ov.ovtext.sel { outline-offset: 2px; }

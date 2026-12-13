@@ -1460,6 +1460,7 @@ window.addEventListener("keydown", e => {
   if (mod && k === "w") { e.preventDefault(); confirmDiscard().then(ok => ok && closeDocument()); return; }
   if (mod && (k === "+" || k === "=")) { e.preventDefault(); setThumb(settings.thumb + 30); return; }
   if (mod && k === "-") { e.preventDefault(); setThumb(settings.thumb - 30); return; }
+  if (isPageView() && editor.hasSel() && editor.key(e)) { e.preventDefault(); return; }
   if ((e.key === "Delete" || e.key === "Backspace") && isPageView() && editor.hasSel()) { e.preventDefault(); editor.deleteSel(); return; }
   if (e.key === "Delete" || e.key === "Backspace") { if (selected.size) { e.preventDefault(); deletePages([...selected]); } return; }
   if (k === "r" && !mod) { e.preventDefault(); rotateSel(e.shiftKey ? -90 : 90); return; }

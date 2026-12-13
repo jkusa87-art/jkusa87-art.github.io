@@ -1,7 +1,7 @@
 // PDF Editor by Paker – edycja zawartości strony w widoku dużej strony:
 // dopisywanie i zmiana tekstu, prostokąty, wstawianie obrazów oraz przesuwanie / zmiana rozmiaru / usuwanie obrazów z pliku.
 // Zmiany trzymane są w p.ov (lista obiektów strony, w układzie współrzędnych PDF) i nanoszone na plik przy zapisie (editops.js).
-import { LINE, ASC, FONT_FILES, fontKey, scanImages } from "./editops.js";
+import { LINE, ASC, FONT_FILES, fontKey, scanImages, arrowSegs, frameOf } from "./editops.js";
 import { imageKind, loadLib } from "./pdfops.js";
 
 const $ = id => document.getElementById(id);
@@ -59,6 +59,13 @@ export async function paintOverlays(ctx, p, vp) {
     const xs = q.map(a => a[0]), ys = q.map(a => a[1]);
     return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
   };
+  const rotBox = (l, t, r, b, rot, draw) => { // rysuje w ramce (widok) obróconej o rot° (przeciwnie do ruchu wskazówek)
+    ctx.save();
+    ctx.translate((l + r) / 2, (t + b) / 2);
+    if (rot) ctx.rotate((-rot * Math.PI) / 180);
+    draw(-(r - l) / 2, -(b - t) / 2, r - l, b - t);
+    ctx.restore();
+  };
   // wycinki przesuwanych obrazów – zanim cokolwiek zostanie zakryte
   const cuts = new Map();
   for (const o of ov) {
@@ -84,19 +91,27 @@ export async function paintOverlays(ctx, p, vp) {
   for (const o of ov) {
     if (o.t === "imgedit" && !o.del) {
       const [l, t, r, b] = aabb(...o.bbox);
-      ctx.drawImage(cuts.get(o), l, t, r - l, b - t);
+      rotBox(l, t, r, b, o.rot, (x, y, w, h) => ctx.drawImage(cuts.get(o), x, y, w, h));
     } else if (o.t === "rect") {
       const [l, t, r, b] = aabb(o.x0, o.y0, o.x1, o.y1);
-      ctx.globalAlpha = o.alpha ?? 1; ctx.fillStyle = o.color; ctx.fillRect(l, t, r - l, b - t); ctx.globalAlpha = 1;
+      const fill = o.fill !== false, sw = (o.sw || 2) * scale;
+      rotBox(l, t, r, b, o.rot, (x, y, w, h) => {
+        ctx.globalAlpha = o.alpha ?? 1;
+        ctx.fillStyle = o.color; ctx.strokeStyle = o.color; ctx.lineWidth = sw;
+        if (o.kind === "ellipse") { ctx.beginPath(); ctx.ellipse(0, 0, Math.max(1, w / 2 - (fill ? 0 : sw / 2)), Math.max(1, h / 2 - (fill ? 0 : sw / 2)), 0, 0, 7); fill ? ctx.fill() : ctx.stroke(); }
+        else if (fill) ctx.fillRect(x, y, w, h); else ctx.strokeRect(x + sw / 2, y + sw / 2, w - sw, h - sw);
+        ctx.globalAlpha = 1;
+      });
     } else if (o.t === "ink") {
       ctx.strokeStyle = o.color; ctx.fillStyle = o.color; ctx.lineWidth = o.w * scale; ctx.lineCap = "round"; ctx.lineJoin = "round";
       ctx.beginPath();
       o.pts.forEach(([x, y], k) => { const [qx, qy] = px(x, y); if (k) ctx.lineTo(qx, qy); else ctx.moveTo(qx, qy); });
       if (o.pts.length === 1) { const [qx, qy] = px(o.pts[0][0], o.pts[0][1]); ctx.arc(qx, qy, o.w * scale / 2, 0, 7); ctx.fill(); } else ctx.stroke();
+      if (o.arrow) for (const sg of arrowSegs(o.pts, o.w)) { ctx.beginPath(); sg.forEach(([x, y], k) => { const [qx, qy] = px(x, y); if (k) ctx.lineTo(qx, qy); else ctx.moveTo(qx, qy); }); ctx.stroke(); }
     } else if (o.t === "img") {
       const [l, t, r, b] = aabb(o.x0, o.y0, o.x1, o.y1);
       const el = await imgEl(o.data);
-      if (el) ctx.drawImage(el, l, t, r - l, b - t);
+      if (el) rotBox(l, t, r, b, o.rot, (x, y, w, h) => ctx.drawImage(el, x, y, w, h));
     } else if (o.t === "text" && o.text) {
       const [ax, ay] = px(o.x, o.y);
       ctx.save();
@@ -128,6 +143,8 @@ export function initEdit(api) {
   let last = { ...DEFAULTS };
   let drag = null, editing = null;
   let markKind = "hl", markColor = "#ffeb3b", penColor = "#1d4ed8", penW = 2;
+  let shapeKind = "rect", shapeFill = true, shapeColor = "#ffeb3b", shapeW = 2;
+  let clip = null;
   const layer = $("ovLayer"), stage = $("bigStage"), img = $("bigImg");
   const srcLibs = new Map(); // src → Promise<PDFDocument> (do wykrywania obrazów w pliku)
   const ctxCache = new Map();
@@ -265,7 +282,7 @@ export function initEdit(api) {
         if (ov.some(o => o.t === "imgedit" && o.k === im.k)) continue;
         const d = add("hit imgsrc", "s:" + im.k);
         setBox(d, boxPx(...im.bbox));
-        if (selId === "s:" + im.k) { d.classList.add("sel"); addHandle(d, "s:" + im.k); }
+        if (selId === "s:" + im.k) { d.classList.add("sel"); addHandle(d, "s:" + im.k, true); }
       }
     }
     for (const o of ov) {
@@ -279,10 +296,15 @@ export function initEdit(api) {
         d.style.backgroundSize = `${stageW * kx}px ${stageH * ky}px`;
         d.style.backgroundPosition = `${-ob.l * kx}px ${-ob.t * ky}px`;
         d.style.backgroundRepeat = "no-repeat";
+        rotStyle(d, o);
       } else if (o.t === "rect") {
         d = add("hit", o.id);
         setBox(d, boxPx(o.x0, o.y0, o.x1, o.y1));
-        d.style.background = o.color; d.style.opacity = o.alpha ?? 1;
+        d.style.opacity = o.alpha ?? 1;
+        if (o.fill !== false) d.style.background = o.color;
+        else { d.style.border = `${Math.max(1, (o.sw || 2) * scale)}px solid ${o.color}`; d.style.boxSizing = "border-box"; }
+        if (o.kind === "ellipse") d.style.borderRadius = "50%";
+        rotStyle(d, o);
       } else if (o.t === "ink") {
         const NS = "http://www.w3.org/2000/svg";
         d = document.createElementNS(NS, "svg");
@@ -298,12 +320,13 @@ export function initEdit(api) {
         d.className = "ov hit"; d.dataset.id = o.id; d.src = imgStore.get(o.data)?.url || ""; d.draggable = false;
         layer.append(d);
         setBox(d, boxPx(o.x0, o.y0, o.x1, o.y1));
+        rotStyle(d, o);
       } else if (o.t === "text" && (o.text || o._fresh || editing?.id === o.id)) {
         d = add("hit ovtext", o.id);
         styleText(d, o);
         d.textContent = o.text;
       }
-      if (d && selId === o.id) { d.classList.add("sel"); if (o.t !== "text" && o.t !== "ink") addHandle(d, o.id); }
+      if (d && selId === o.id) { d.classList.add("sel"); if (o.t !== "ink") addHandle(d, o.id, o.t !== "text"); }
     }
     // pola formularza
     if (mode === "form" && C.fields) {
@@ -345,11 +368,40 @@ export function initEdit(api) {
     hp.setAttribute("d", dd); hp.setAttribute("stroke-width", Math.max(12, o.w * scale));
     vp.setAttribute("d", dd); vp.setAttribute("stroke", o.color); vp.setAttribute("stroke-width", Math.max(1, o.w * scale));
   }
-  function addHandle(d, id) {
-    const h = document.createElement("i");
-    h.className = "rh"; h.dataset.h = id;
-    h.style.right = "-8px"; h.style.bottom = "-8px";
-    d.append(h);
+  function addHandle(d, id, resizable = true) {
+    if (resizable) {
+      const h = document.createElement("i");
+      h.className = "rh"; h.dataset.h = id;
+      h.style.right = "-8px"; h.style.bottom = "-8px";
+      d.append(h);
+    }
+    const r = document.createElement("i");
+    r.className = "rot"; r.dataset.r = id; r.title = t("pRotate");
+    d.append(r);
+  }
+  const rotStyle = (d, o) => { d.style.transform = o.rot ? `rotate(${-o.rot}deg)` : ""; };
+  /** Ramka (środek, wymiary, kąt) obiektu z prostokątem: rect, img, imgedit. */
+  const frameFor = o => (o.t === "imgedit" ? frameOf({ x0: o.bbox[0], y0: o.bbox[1], x1: o.bbox[2], y1: o.bbox[3], rot: o.rot }) : frameOf(o));
+  function setFrame(o, f) {
+    const x0 = f.cx - f.w / 2, x1 = f.cx + f.w / 2, y0 = f.cy - f.h / 2, y1 = f.cy + f.h / 2;
+    if (o.t === "imgedit") o.bbox = [x0, y0, x1, y1]; else { o.x0 = x0; o.x1 = x1; o.y0 = y0; o.y1 = y1; }
+  }
+  const rotXY = (x, y, th) => [x * Math.cos(th) - y * Math.sin(th), x * Math.sin(th) + y * Math.cos(th)];
+  const norm = a => { a = ((a + 180) % 360 + 360) % 360 - 180; return Math.round(a * 10) / 10; };
+  /** Środek napisu w układzie PDF (napis obraca się wokół środka, nie wokół punktu zakotwiczenia). */
+  function textLocal(o) {
+    const el = layer.querySelector(`[data-id="${o.id}"]`);
+    const w = el ? el.offsetWidth / scale : 40, h = el ? el.offsetHeight / scale : o.size * LINE;
+    return [w / 2, ASC * o.size - h / 2];
+  }
+  function setRot(o, deg) {
+    deg = norm(deg);
+    if (o.t === "text") {
+      const [lx, ly] = textLocal(o);
+      const a0 = rotXY(lx, ly, ((o.rot || 0) * Math.PI) / 180), a1 = rotXY(lx, ly, (deg * Math.PI) / 180);
+      o.x += a0[0] - a1[0]; o.y += a0[1] - a1[1];
+    }
+    o.rot = deg;
   }
 
   // ── pasek właściwości ──
@@ -371,10 +423,27 @@ export function initEdit(api) {
         const w = mk("input", { type: "number", min: 0.5, max: 30, step: 0.5, value: penW, title: t("pWidth") });
         w.onchange = () => { penW = Math.max(0.5, Math.min(30, +w.value || 2)); };
         bar.append(w);
+      } else if (mode === "rect") {
+        bar.hidden = false;
+        for (const [k, g] of [["rect", "▭"], ["ellipse", "◯"], ["line", "╱"], ["arrow", "➚"]]) { const b = mk("button", { textContent: g, className: shapeKind === k ? "on" : "", style: "font-size:17px" }); b.onclick = () => { shapeKind = k; buildProps(); }; bar.append(b); }
+        const fb = mk("button", { textContent: shapeFill ? "■" : "□", title: t(shapeFill ? "pFill" : "pOutline"), style: "font-size:17px" });
+        fb.onclick = () => { shapeFill = !shapeFill; if (!shapeFill && shapeColor === "#ffeb3b") shapeColor = "#d32f2f"; buildProps(); };
+        bar.append(fb);
+        for (const c of ["#ffeb3b", "#ffffff", "#000000", "#d32f2f", "#1d4ed8", "#16a34a"]) { const sw = mk("button", { className: "sw" + (shapeColor === c ? " on" : "") }); sw.style.background = c; sw.onclick = () => { shapeColor = c; buildProps(); }; bar.append(sw); }
+        const w = mk("input", { type: "number", min: 0.5, max: 40, step: 0.5, value: shapeW, title: t("pWidth") });
+        w.onchange = () => { shapeW = Math.max(0.5, Math.min(40, +w.value || 2)); };
+        bar.append(w);
       } else bar.hidden = true;
       return;
     }
     bar.hidden = false;
+    const angle = ob => {
+      const a = mk("input", { type: "number", min: -180, max: 180, step: 1, value: Math.round((ob.rot || 0) * 10) / 10, title: t("pAngle"), style: "width:64px" });
+      a.onchange = () => { api.pushUndo(); setRot(ob, +a.value || 0); api.changed(); build(); };
+      const r = mk("button", { textContent: "⟳", title: t("pRotate"), style: "font-size:16px" });
+      r.onclick = () => { api.pushUndo(); setRot(ob, (ob.rot || 0) + 90); api.changed(); build(); };
+      return [a, r];
+    };
     const del = mk("button", { title: t("pDelete"), innerHTML: '<svg><use href="#i-trash"/></svg>' });
     del.onclick = () => deleteSel();
     if (o?.t === "text") {
@@ -390,19 +459,25 @@ export function initEdit(api) {
       const col = mk("input", { type: "color", value: o.color, title: t("pColor") });
       col.oninput = () => { o.color = col.value; const d = layer.querySelector(`[data-id="${o.id}"]`); if (d) d.style.color = o.color; };
       col.onchange = () => upd(o, { color: col.value });
-      const rt = mk("button", { textContent: "⟳", title: t("pRotate"), style: "font-size:16px" });
-      rt.onclick = () => upd(o, { rot: (((o.rot || 0) + 90) % 360) });
-      bar.append(fs, sz, b, i, col, rt, del);
+      bar.append(fs, sz, b, i, col, ...angle(o), del);
     } else if (o?.t === "rect") {
       const sw = (c, a, title) => { const bt = mk("button", { className: "sw" + (o.color === c && (o.alpha ?? 1) === a ? " on" : ""), title }); bt.style.background = c; bt.onclick = () => upd(o, { color: c, alpha: a }); return bt; };
       const col = mk("input", { type: "color", value: o.color, title: t("pColor") });
       col.onchange = () => upd(o, { color: col.value });
-      bar.append(sw("#ffeb3b", 0.4, t("pHighlight")), sw("#ffffff", 1, t("pWhite")), sw("#000000", 1, t("pBlack")), col, del);
+      const fb = mk("button", { textContent: o.fill !== false ? "■" : "□", title: t(o.fill !== false ? "pFill" : "pOutline"), style: "font-size:17px" });
+      fb.onclick = () => upd(o, o.fill !== false ? { fill: false, alpha: 1 } : { fill: true });
+      const parts = [sw("#ffeb3b", 0.4, t("pHighlight")), sw("#ffffff", 1, t("pWhite")), sw("#000000", 1, t("pBlack")), col, fb];
+      if (o.fill === false) { const w = mk("input", { type: "number", min: 0.5, max: 40, step: 0.5, value: o.sw || 2, title: t("pWidth") }); w.onchange = () => upd(o, { sw: Math.max(0.5, +w.value || 2) }); parts.push(w); }
+      bar.append(...parts, ...angle(o), del);
     } else if (o?.t === "ink") {
       for (const c of ["#000000", "#1d4ed8", "#d32f2f", "#16a34a"]) { const sw = mk("button", { className: "sw" + (o.color === c ? " on" : "") }); sw.style.background = c; sw.onclick = () => upd(o, { color: c }); bar.append(sw); }
       const w = mk("input", { type: "number", min: 0.5, max: 30, step: 0.5, value: o.w, title: t("pWidth") });
       w.onchange = () => upd(o, { w: Math.max(0.5, Math.min(30, +w.value || o.w)) });
-      bar.append(w, del);
+      const extra = [];
+      if (o.pts.length === 2) { const ab = mk("button", { textContent: "➚", className: o.arrow ? "on" : "", style: "font-size:17px" }); ab.onclick = () => upd(o, { arrow: !o.arrow }); extra.push(ab); }
+      bar.append(w, ...extra, del);
+    } else if (o && (o.t === "img" || o.t === "imgedit")) {
+      bar.append(...angle(o), del);
     } else {
       bar.append(del);
     }
@@ -549,8 +624,10 @@ export function initEdit(api) {
     else if (editing) return; // klik w edytowanym tekście
     const [px, py] = pt(e);
     const handle = e.target.closest(".rh");
+    const rh = e.target.closest(".rot");
     const el = e.target.closest(".ov[data-id]");
-    const id = handle ? handle.dataset.h : el?.dataset.id;
+    const id = handle ? handle.dataset.h : rh ? rh.dataset.r : el?.dataset.id;
+    if (rh) { e.preventDefault(); beginDrag(e, "rotate", id, px, py); return; }
 
     // uchwyt zmiany rozmiaru
     if (handle) {
@@ -642,13 +719,22 @@ export function initEdit(api) {
       startEdit(o);
       return;
     }
-    // prostokąt
+    // kształty: prostokąt, elipsa, linia, strzałka
     if (mode === "rect") {
       e.preventDefault();
-      const o = { id: newId(), t: "rect", x0: 0, y0: 0, x1: 0, y1: 0, color: "#ffeb3b", alpha: 0.4 };
       const a = toPdf(px, py);
-      o.x0 = o.x1 = a[0]; o.y0 = o.y1 = a[1];
       api.pushUndo();
+      if (shapeKind === "line" || shapeKind === "arrow") {
+        const o = { id: newId(), t: "ink", pts: [a, [...a]], color: shapeColor === "#ffeb3b" ? "#d32f2f" : shapeColor, w: shapeW, arrow: shapeKind === "arrow" };
+        (P.ov ||= []).push(o);
+        selId = o.id;
+        build();
+        beginDrag(e, "line", o.id, px, py);
+        drag.moved = true;
+        return;
+      }
+      const fill = shapeFill;
+      const o = { id: newId(), t: "rect", kind: shapeKind, fill, sw: shapeW, x0: a[0], x1: a[0], y0: a[1], y1: a[1], color: shapeColor, alpha: fill && shapeColor === "#ffeb3b" ? 0.4 : 1 };
       (P.ov ||= []).push(o);
       selId = o.id;
       build();
@@ -704,12 +790,26 @@ export function initEdit(api) {
       if (drag.id.startsWith("s:")) { const o = ensureImgEdit(drag.id); drag.id = o.id; selId = o.id; build(); }
       const o = find(drag.id);
       drag.start = o ? JSON.parse(JSON.stringify(o)) : null;
+      if (o && drag.kind === "rotate") {
+        const el = layer.querySelector(`[data-id="${o.id}"]`), r = el.getBoundingClientRect(), lr = layer.getBoundingClientRect();
+        drag.center = [r.left + r.width / 2 - lr.left, r.top + r.height / 2 - lr.top];
+        if (o.t === "text") { const [lx, ly] = textLocal(o); const a = rotXY(lx, ly, ((o.rot || 0) * Math.PI) / 180); drag.cpdf = [o.x + a[0], o.y + a[1]]; }
+      }
+      if (o && drag.kind === "resize" && o.t !== "text" && o.t !== "ink") drag.f0 = frameFor(o);
     }
     if (drag.kind === "pen") {
       const o = find(drag.id); if (!o) return;
       const q = toPdf(px, py), l = o.pts[o.pts.length - 1];
       if (Math.hypot(q[0] - l[0], q[1] - l[1]) * scale < 1.5) return;
       o.pts.push(q);
+      const dv = layer.querySelector(`[data-id="${o.id}"]`); if (dv) inkPath(dv, o);
+      return;
+    }
+    if (drag.kind === "line") {
+      const o = find(drag.id); if (!o) return;
+      let q = toPdf(px, py);
+      if (e.shiftKey) { const a = o.pts[0], ang = Math.round(Math.atan2(q[1] - a[1], q[0] - a[0]) / (Math.PI / 12)) * (Math.PI / 12), L = Math.hypot(q[0] - a[0], q[1] - a[1]); q = [a[0] + L * Math.cos(ang), a[1] + L * Math.sin(ang)]; }
+      o.pts[1] = q;
       const dv = layer.querySelector(`[data-id="${o.id}"]`); if (dv) inkPath(dv, o);
       return;
     }
@@ -722,6 +822,19 @@ export function initEdit(api) {
     const o = find(drag.id);
     if (!o || !drag.start) return;
     const s = drag.start;
+    if (drag.kind === "rotate") {
+      const [cx, cy] = drag.center;
+      let rot = (Math.atan2(-(py - cy), px - cx) * 180) / Math.PI - 90 + C.vp.rotation;
+      rot = norm(rot);
+      if (e.shiftKey) rot = Math.round(rot / 15) * 15;
+      else for (const k of [-180, -90, 0, 90, 180]) if (Math.abs(rot - k) < 3) rot = k;
+      if (o.t === "text") {
+        const [lx, ly] = textLocal(o), a = rotXY(lx, ly, (rot * Math.PI) / 180);
+        o.rot = rot; o.x = drag.cpdf[0] - a[0]; o.y = drag.cpdf[1] - a[1];
+      } else o.rot = rot;
+      liveUpdate(o);
+      return;
+    }
     const p0 = toPdf(drag.px, drag.py), p1 = toPdf(px, py);
     const ddx = p1[0] - p0[0], ddy = p1[1] - p0[1];
     if (drag.kind === "move") {
@@ -731,15 +844,12 @@ export function initEdit(api) {
       else { o.x0 = s.x0 + ddx; o.x1 = s.x1 + ddx; o.y0 = s.y0 + ddy; o.y1 = s.y1 + ddy; }
     } else if (drag.kind === "draw") {
       o.x1 = drag.anchor[0] + ddx; o.y1 = drag.anchor[1] + ddy;
-    } else if (drag.kind === "resize") {
-      // narożnik (x1, y0) w układzie PDF; obrazy zachowują proporcje
-      if (o.t === "imgedit" || o.t === "img") {
-        const b = o.t === "imgedit" ? s.bbox : [s.x0, s.y0, s.x1, s.y1];
-        const w0 = b[2] - b[0], h0 = b[3] - b[1];
-        let w = Math.max(6, w0 + ddx), h = h0 * (w / w0);
-        const nb = [b[0], b[3] - h, b[0] + w, b[3]];
-        if (o.t === "imgedit") o.bbox = nb; else [o.x0, o.y0, o.x1, o.y1] = nb;
-      } else { o.x1 = s.x1 + ddx; o.y0 = s.y0 + ddy; }
+    } else if (drag.kind === "resize" && drag.f0) {
+      const f0 = drag.f0, c = Math.cos(f0.th), sn = Math.sin(f0.th);
+      const dxl = ddx * c + ddy * sn, dyl = -ddx * sn + ddy * c;
+      const w1 = Math.max(6, f0.w + dxl), h1 = (o.t === "img" || o.t === "imgedit") ? f0.h * (w1 / f0.w) : Math.max(6, f0.h - dyl);
+      const tl = rotXY(-f0.w / 2, f0.h / 2, f0.th), br = rotXY(w1 / 2, -h1 / 2, f0.th);
+      setFrame(o, { cx: f0.cx + tl[0] + br[0], cy: f0.cy + tl[1] + br[1], w: w1, h: h1 });
     }
     liveUpdate(o);
   });
@@ -767,21 +877,27 @@ export function initEdit(api) {
     if (!d) return;
     if (o.t === "text") styleText(d, o);
     else if (o.t === "ink") inkPath(d, o);
-    else if (o.t === "rect") setBox(d, boxPx(o.x0, o.y0, o.x1, o.y1));
-    else if (o.t === "img") setBox(d, boxPx(o.x0, o.y0, o.x1, o.y1));
+    else if (o.t === "rect" || o.t === "img") { setBox(d, boxPx(o.x0, o.y0, o.x1, o.y1)); rotStyle(d, o); }
     else if (o.t === "imgedit") {
       const nb = boxPx(...o.bbox), ob = boxPx(...o.bbox0);
       setBox(d, nb);
       const kx = nb.w / Math.max(1, ob.w), ky = nb.h / Math.max(1, ob.h);
       d.style.backgroundSize = `${stageW * kx}px ${stageH * ky}px`;
       d.style.backgroundPosition = `${-ob.l * kx}px ${-ob.t * ky}px`;
+      rotStyle(d, o);
     }
+    if (o.t === "text") d.style.transform = `rotate(${C.vp.rotation - (o.rot || 0)}deg) translateY(${-ASC * o.size * scale}px)`;
   }
   const endDrag = e => {
     if (!drag || (e && e.pointerId !== drag.pid)) return;
     const d = drag; drag = null;
     if (d.kind === "mark") { d.rb.remove(); if (d.cur) applyMark(d.px, d.py, d.cur[0], d.cur[1]); return; }
     if (d.kind === "pen") { api.changed(); build(); return; }
+    if (d.kind === "line") {
+      const o = find(d.id);
+      if (o && Math.hypot(o.pts[1][0] - o.pts[0][0], o.pts[1][1] - o.pts[0][1]) * scale < 4) { P.ov = P.ov.filter(x => x !== o); selId = null; }
+      api.changed(); build(); return;
+    }
     if (d.kind === "draw") {
       const o = find(d.id);
       if (o && Math.abs(o.x1 - o.x0) < 3 && Math.abs(o.y1 - o.y0) < 3) { P.ov = P.ov.filter(x => x !== o); selId = null; }
@@ -798,8 +914,53 @@ export function initEdit(api) {
 
   addEventListener("resize", () => { if (fit()) { build(); api.fitted?.(); } });
 
+  // ── klawiatura: strzałki przesuwają, Ctrl+C/V/D kopiują ──
+  function shiftObj(o, dx, dy) {
+    if (o.t === "text") { o.x += dx; o.y += dy; }
+    else if (o.t === "ink") o.pts = o.pts.map(([x, y]) => [x + dx, y + dy]);
+    else if (o.t === "imgedit") o.bbox = [o.bbox[0] + dx, o.bbox[1] + dy, o.bbox[2] + dx, o.bbox[3] + dy];
+    else { o.x0 += dx; o.x1 += dx; o.y0 += dy; o.y1 += dy; }
+  }
+  function pasteClip(off) {
+    if (!clip || !P) return false;
+    const o = JSON.parse(JSON.stringify(clip));
+    o.id = newId(); delete o.field; delete o.fieldRect; o.cover = null;
+    shiftObj(o, off, -off);
+    api.pushUndo();
+    (P.ov ||= []).push(o);
+    clip = JSON.parse(JSON.stringify(o));
+    selId = o.id;
+    api.changed(); build();
+    return true;
+  }
+  function key(e) {
+    if (editing || !selId || !P) return false;
+    const mod = e.ctrlKey || e.metaKey;
+    if (mod && ["c", "d", "v", "x"].includes(e.key.toLowerCase())) {
+      const o = find(selId);
+      const k = e.key.toLowerCase();
+      if (k === "v") return pasteClip(12);
+      if (!o || o.t === "imgedit") return false;
+      clip = JSON.parse(JSON.stringify(o));
+      if (k === "d") return pasteClip(12);
+      if (k === "x") return deleteSel() || true;
+      return true;
+    }
+    const dirs = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+    const dv = dirs[e.key];
+    if (!dv || mod) return false;
+    const step = (e.shiftKey ? 10 : 1) * scale;
+    const o = ensureImgEdit(selId);
+    if (!o) return false;
+    const p0 = toPdf(0, 0), p1 = toPdf(dv[0] * step, dv[1] * step);
+    api.pushUndo();
+    shiftObj(o, p1[0] - p0[0], p1[1] - p0[1]);
+    if (selId.startsWith("s:")) selId = o.id;
+    api.changed(); build();
+    return true;
+  }
   return {
-    refresh, hasSel: () => !!selId && !editing, deleteSel,
+    key, paste: () => pasteClip(12), refresh, hasSel: () => !!selId && !editing, deleteSel,
     editing: () => !!editing,
     resetPage: () => { selId = null; },
     fit,
