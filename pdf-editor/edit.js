@@ -206,10 +206,10 @@ export function initEdit(api) {
   // ── układ ──
   function fit() {
     const box = $("bigBox");
-    const bw = box.clientWidth, bh = box.clientHeight;
-    if (!C || !bw || !bh) return false;
+    const bw = box.offsetWidth - 1, bh = box.offsetHeight - 1;
+    if (!C || bw < 10 || bh < 10) return false;
     const r = C.vp.width / C.vp.height;
-    stageW = Math.min(bw, bh * r); stageH = stageW / r;
+    stageW = Math.min(bw, bh * r) * (api.zoom?.() || 1); stageH = stageW / r;
     stage.style.width = stageW + "px"; stage.style.height = stageH + "px";
     img.style.width = stageW + "px"; img.style.height = stageH + "px";
     scale = stageW / C.vp.width;
@@ -244,6 +244,7 @@ export function initEdit(api) {
     if (api.curPage() !== p) return;
     await ensureFacesFor(p.ov);
     build();
+    api.fitted?.();
   }
 
   function build() {
@@ -790,7 +791,7 @@ export function initEdit(api) {
     if (o?.t === "text" && !editing) { select(o.id); startEdit(o); }
   });
 
-  addEventListener("resize", () => { if (fit()) build(); });
+  addEventListener("resize", () => { if (fit()) { build(); api.fitted?.(); } });
 
   return {
     refresh, hasSel: () => !!selId && !editing, deleteSel,
@@ -799,5 +800,7 @@ export function initEdit(api) {
     fit,
     /** Po zmianie obrazu w tle (np. obrót) trzeba przebudować pola. */
     rebuild: () => { if (C && fit()) build(); },
+    /** Skala wyświetlania w % (1 pt PDF = 1 px przy 100%). */
+    percent: () => (C ? Math.round((stageW / C.vp.width) * 100) : 100),
   };
 }

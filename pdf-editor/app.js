@@ -590,13 +590,16 @@ async function updateBig() {
   $("bigInfo").textContent = t("pageOf", { n: i + 1, t: pages.length });
   $("bigPrev").disabled = i === 0;
   $("bigNext").disabled = i === pages.length - 1;
-  const sig = [p.key, p.rot, p.src, p.idx, innerWidth > 1400 ? 2 : 1].join("|");
+  const bb = $("bigBox");
+  const need = Math.min(4200, Math.max(1200, Math.max(bb.offsetWidth, bb.offsetHeight) * bigZoom * (window.devicePixelRatio || 1)));
+  const bucket = Math.ceil(need / 400) * 400;
+  const sig = [p.key, p.rot, p.src, p.idx, bucket].join("|");
   if (sig === bigSig) { editor.refresh(); return; }
   bigSig = sig;
   const tok = ++bigTok;
   const s = sources.get(p.src).sizes[p.idx];
   const longest = Math.max(s.w, s.h);
-  const target = Math.min(2600, Math.max(1200, Math.max(innerWidth, innerHeight)) * (window.devicePixelRatio || 1));
+  const target = bucket;
   try {
     editor.refresh(); // pola edycji mają od razu właściwy rozmiar i układ
     const c = await renderPageCanvas({ ...p, pure: true }, target / longest);
@@ -605,7 +608,7 @@ async function updateBig() {
     if (tok !== bigTok) return;
     if (img.src.startsWith("blob:")) URL.revokeObjectURL(img.src);
     img.src = URL.createObjectURL(blob);
-    img.onload = () => editor.rebuild();
+    img.onload = () => { editor.rebuild(); zoomLabel(); };
   } catch (e) { console.error(e); bigSig = ""; }
 }
 function setCur(key, sel = true) {
@@ -620,7 +623,23 @@ function goPage(d) {
 }
 $("bigPrev").onclick = () => goPage(-1);
 $("bigNext").onclick = () => goPage(1);
+let bigZoom = 1;
+const ZMIN = 0.5, ZMAX = 8;
+function setZoom(z, keepCenter = true) {
+  z = Math.min(ZMAX, Math.max(ZMIN, z));
+  if (Math.abs(z - bigZoom) < 0.001) return;
+  const box = $("bigBox");
+  const cx = (box.scrollLeft + box.clientWidth / 2) / Math.max(1, box.scrollWidth), cy = (box.scrollTop + box.clientHeight / 2) / Math.max(1, box.scrollHeight);
+  bigZoom = z;
+  editor.rebuild();
+  if (keepCenter) { box.scrollLeft = cx * box.scrollWidth - box.clientWidth / 2; box.scrollTop = cy * box.scrollHeight - box.clientHeight / 2; }
+  zoomLabel();
+  scheduleBig();
+}
+function zoomLabel() { $("zoomLabel").textContent = editor.percent() + "%"; }
 const editor = edit.initEdit({
+  zoom: () => bigZoom,
+  fitted: () => zoomLabel(),
   t, toast, sources,
   curPage: () => pages.find(p => p.key === curKey) || null,
   pushUndo,
@@ -1578,3 +1597,19 @@ window.__editor = {
   get pages() { return pages; }, get selected() { return selected; }, get dirty() { return dirty; },
   get outPassword() { return outPassword; }, sources, ops,
 };
+
+// ── powiększanie widoku strony ──
+$("zoomIn").onclick = () => setZoom(bigZoom * 1.25);
+$("zoomOut").onclick = () => setZoom(bigZoom / 1.25);
+$("zoomFit").onclick = () => setZoom(1);
+$("bigBox").addEventListener("wheel", e => {
+  if (!(e.ctrlKey || e.metaKey)) return;
+  e.preventDefault();
+  setZoom(bigZoom * (e.deltaY < 0 ? 1.12 : 1 / 1.12));
+}, { passive: false });
+addEventListener("keydown", e => {
+  if (!isPageView() || !(e.ctrlKey || e.metaKey) || e.target.closest?.("input, textarea, select, [contenteditable=true], [contenteditable=plaintext-only]")) return;
+  if (e.key === "+" || e.key === "=") { e.preventDefault(); setZoom(bigZoom * 1.25); }
+  else if (e.key === "-") { e.preventDefault(); setZoom(bigZoom / 1.25); }
+  else if (e.key === "0") { e.preventDefault(); setZoom(1); }
+});
