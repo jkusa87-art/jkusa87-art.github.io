@@ -157,7 +157,11 @@ export function applyImageEdits(doc, leaf, edits) {
     const bw = bx1 - bx0, bh = by1 - by0;
     if (bw <= 0 || bh <= 0) continue;
     const sx = (nx1 - nx0) / bw, sy = (ny1 - ny0) / bh;
-    const T = [sx, 0, 0, sy, nx0 - sx * bx0, ny0 - sy * by0]; // w układzie strony: stary prostokąt → nowy
+    let T = [sx, 0, 0, sy, nx0 - sx * bx0, ny0 - sy * by0]; // w układzie strony: stary prostokąt → nowy
+    if (e.rot) { // obrót wokół środka nowego prostokąta
+      const th = (e.rot * Math.PI) / 180, c = Math.cos(th), s = Math.sin(th), cx = (nx0 + nx1) / 2, cy = (ny0 + ny1) / 2;
+      T = mul(T, [c, s, -s, c, cx - cx * c + cy * s, cy - cx * s - cy * c]);
+    }
     const ci = inv(im.ctm);
     if (!ci) continue;
     const M = mul(mul(im.ctm, T), ci); // macierz „na miejscu” – dodawana tuż przed rysowaniem obrazu
@@ -171,6 +175,73 @@ export function applyImageEdits(doc, leaf, edits) {
   const ref = doc.context.register(doc.context.flateStream(toBytes(out)));
   leaf.set(N("Contents"), ref);
   return true;
+}
+
+/** Dwa odcinki grotu strzałki na końcu łamanej pts ([[x, y], …]). */
+export function arrowSegs(pts, w) {
+  if (!pts || pts.length < 2) return [];
+  const [x1, y1] = pts[pts.length - 1];
+  let k = pts.length - 2, x0 = pts[k][0], y0 = pts[k][1];
+  while (k > 0 && Math.hypot(x1 - x0, y1 - y0) < 1) { k--; x0 = pts[k][0]; y0 = pts[k][1]; }
+  const a = Math.atan2(y1 - y0, x1 - x0), L = Math.max(8, w * 4.5), sp = 0.45;
+  return [0, 1].map(s => { const b = a + Math.PI + (s ? sp : -sp); return [[x1, y1], [x1 + L * Math.cos(b), y1 + L * Math.sin(b)]]; });
+}
+
+/** Ramka obiektu (środek, wymiary, kąt w radianach) ↔ prostokąt bez obrotu x0..y1. */
+export const frameOf = o => {
+  const x0 = Math.min(o.x0, o.x1), x1 = Math.max(o.x0, o.x1), y0 = Math.min(o.y0, o.y1), y1 = Math.max(o.y0, o.y1);
+  return { cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, w: x1 - x0, h: y1 - y0, th: ((o.rot || 0) * Math.PI) / 180 };
+};
+
+/**
+ * Ukrywa tekst z pliku (tryb renderowania 3 – niewidoczny, położenie reszty tekstu bez zmian) tam, gdzie
+ * jego początek leży w którymś z prostokątów rects. Zwraca zbiór indeksów prostokątów, w których coś ukryto.
+ * Tekst w obiektach formularza (Form XObject) nie jest ruszany.
+ */
+export function hideText(doc, leaf, rects) {
+  const text = pageContent(doc, leaf);
+  const ops = parseOps(text);
+  const I = [1, 0, 0, 1, 0, 0];
+  let ctm = I, tm = I, tlm = I, tl = 0, tr = 0, last = -1, positioned = true;
+  const stack = [];
+  const hit = (m) => {
+    const [x, y] = ap(mul(m, ctm), 0, 0);
+    return rects.findIndex(r => x >= r.x0 - 1 && x <= r.x1 + 1 && y >= r.y0 - 1 && y <= r.y1 + 1);
+  };
+  const edits = [], matched = new Set();
+  const nums = o => o.args.map(a => a.v);
+  for (const o of ops) {
+    const a = o.args;
+    switch (o.op) {
+      case "q": stack.push([ctm, tr]); break;
+      case "Q": if (stack.length) [ctm, tr] = stack.pop(); break;
+      case "cm": if (a.length === 6) ctm = mul(nums(o), ctm); break;
+      case "BT": tm = tlm = I; positioned = true; break;
+      case "Tm": if (a.length === 6) { tm = tlm = nums(o); positioned = true; } break;
+      case "Td": case "TD": if (a.length === 2) { const [tx, ty] = nums(o); if (o.op === "TD") tl = -ty; tlm = mul([1, 0, 0, 1, tx, ty], tlm); tm = tlm; positioned = true; } break;
+      case "TL": if (a.length === 1) tl = a[0].v; break;
+      case "T*": tlm = mul([1, 0, 0, 1, 0, -tl], tlm); tm = tlm; positioned = true; break;
+      case "Tr": if (a.length === 1) tr = a[0].v; break;
+      case "Tj": case "TJ": case "'": case '"': {
+        if (o.op === "'" || o.op === '"') { tlm = mul([1, 0, 0, 1, 0, -tl], tlm); tm = tlm; positioned = true; }
+        if (positioned) last = hit(tm);
+        positioned = false;
+        if (last >= 0) {
+          matched.add(last);
+          edits.push({ start: o.start, end: o.end, rep: `3 Tr ${text.slice(o.start, o.end)} ${tr} Tr` });
+        }
+        break;
+      }
+      default: break;
+    }
+  }
+  if (edits.length) {
+    edits.sort((x, y) => y.start - x.start);
+    let out = text;
+    for (const r of edits) out = out.slice(0, r.start) + r.rep + out.slice(r.end);
+    leaf.set(N("Contents"), doc.context.register(doc.context.flateStream(toBytes(out))));
+  }
+  return matched;
 }
 
 const hexRgb = h => {
@@ -201,7 +272,7 @@ export async function applyEdits(doc, list, io) {
     const ov = list[i].ov;
     if (!ov?.length) continue;
     const page = pages[i];
-    const ie = ov.filter(o => o.t === "imgedit").map(o => (o.del ? { k: o.k, del: true } : { k: o.k, bbox: o.bbox }));
+    const ie = ov.filter(o => o.t === "imgedit").map(o => (o.del ? { k: o.k, del: true } : { k: o.k, bbox: o.bbox, rot: o.rot || 0 }));
     if (ie.length) applyImageEdits(doc, page.node, ie);
     // wypełnione pola formularza: usuń widżet spod nowego tekstu (zostaje tylko tekst na stronie)
     const fr = ov.filter(o => o.t === "text" && o.fieldRect).map(o => o.fieldRect);
@@ -220,9 +291,11 @@ export async function applyEdits(doc, list, io) {
         }
       }
     }
+    const covers = ov.filter(o => o.t === "text" && o.cover);
+    const done = covers.length ? hideText(doc, page.node, covers.map(o => o.cover)) : new Set();
     for (const o of ov) {
       if (o.t === "text") {
-        if (o.cover) {
+        if (o.cover && !done.has(covers.indexOf(o))) {
           const c = o.cover;
           page.drawRectangle({ x: c.x0, y: c.y0, width: c.x1 - c.x0, height: c.y1 - c.y0, color: hexRgb(c.color) });
         }
@@ -233,22 +306,29 @@ export async function applyEdits(doc, list, io) {
           rotate: degrees(o.rot || 0),
         });
       } else if (o.t === "rect") {
-        page.drawRectangle({
-          x: Math.min(o.x0, o.x1), y: Math.min(o.y0, o.y1), width: Math.abs(o.x1 - o.x0), height: Math.abs(o.y1 - o.y0),
-          color: hexRgb(o.color), opacity: o.alpha ?? 1,
-        });
+        const f = frameOf(o), c = Math.cos(f.th), s = Math.sin(f.th), fill = o.fill !== false;
+        const col = hexRgb(o.color), op = o.alpha ?? 1;
+        if (o.kind === "ellipse") {
+          page.drawEllipse({ x: f.cx, y: f.cy, xScale: f.w / 2, yScale: f.h / 2, rotate: degrees(o.rot || 0),
+            ...(fill ? { color: col, opacity: op } : { borderColor: col, borderWidth: o.sw || 2, borderOpacity: op }) });
+        } else {
+          page.drawRectangle({ x: f.cx - (f.w / 2) * c + (f.h / 2) * s, y: f.cy - (f.w / 2) * s - (f.h / 2) * c, width: f.w, height: f.h, rotate: degrees(o.rot || 0),
+            ...(fill ? { color: col, opacity: op } : { borderColor: col, borderWidth: o.sw || 2, borderOpacity: op }) });
+        }
       } else if (o.t === "ink") {
         const c = hexRgb(o.color);
         const pts = o.pts.length === 1 ? [o.pts[0], [o.pts[0][0] + 0.01, o.pts[0][1]]] : o.pts;
         for (let k = 1; k < pts.length; k++) {
           page.drawLine({ start: { x: pts[k - 1][0], y: pts[k - 1][1] }, end: { x: pts[k][0], y: pts[k][1] }, thickness: o.w, color: c, lineCap: LineCapStyle.Round });
         }
+        if (o.arrow) for (const [p0, p1] of arrowSegs(o.pts, o.w)) page.drawLine({ start: { x: p0[0], y: p0[1] }, end: { x: p1[0], y: p1[1] }, thickness: o.w, color: c, lineCap: LineCapStyle.Round });
       } else if (o.t === "img") {
         if (!images.has(o.data)) {
           const bytes = io.imageBytes(o.data);
           images.set(o.data, imageKind(bytes) === "jpg" ? await doc.embedJpg(bytes) : await doc.embedPng(bytes));
         }
-        page.drawImage(images.get(o.data), { x: Math.min(o.x0, o.x1), y: Math.min(o.y0, o.y1), width: Math.abs(o.x1 - o.x0), height: Math.abs(o.y1 - o.y0) });
+        const f = frameOf(o), c = Math.cos(f.th), s = Math.sin(f.th);
+        page.drawImage(images.get(o.data), { x: f.cx - (f.w / 2) * c + (f.h / 2) * s, y: f.cy - (f.w / 2) * s - (f.h / 2) * c, width: f.w, height: f.h, rotate: degrees(o.rot || 0) });
       }
     }
   }
