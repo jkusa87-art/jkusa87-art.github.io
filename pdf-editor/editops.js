@@ -1,11 +1,12 @@
 // PDF Editor by Paker – edycja zawartości stron: własny tekst, prostokąty, wstawione obrazy oraz
 // przesuwanie / zmiana rozmiaru / usuwanie obrazów, które już są w pliku. Bez interfejsu – można testować w Node.
 import {
-  PDFName, PDFDict, PDFArray, PDFRawStream, rgb, degrees, decodePDFRawStream, LineCapStyle,
+  PDFName, PDFDict, PDFArray, PDFRawStream, PDFNumber, PDFDocument, rgb, degrees, decodePDFRawStream, LineCapStyle,
 } from "./lib/pdf-lib.esm.min.js";
 import { imageKind } from "./pdfops.js";
 
 const N = s => PDFName.of(s);
+const PDFNumberCls = PDFNumber;
 
 /** Wymiary czcionek (ułamki rozmiaru): ascent a, descent d, odstęp między wierszami gap (Arimo, Tinos, Cousine). */
 export const FM = {
@@ -215,18 +216,121 @@ export const frameOf = o => {
   return { cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, w: x1 - x0, h: y1 - y0, th: ((o.rot || 0) * Math.PI) / 180 };
 };
 
+// ───────── prawdziwe usuwanie tekstu z treści strony ─────────
+const numOf = o => { try { return o && typeof o.asNumber === "function" ? o.asNumber() : NaN; } catch { return NaN; } };
+
+/** Odczytuje argument operatora pokazania tekstu: lista kodów znaków i przesunięć (TJ). */
+function readShow(text, o) {
+  const items = [];
+  const a = o.args[0];
+  if (!a) return items;
+  const src = text.slice(a.start, a.end);
+  const readStr = (i) => { // i na „(”
+    const codes = []; let depth = 1; i++;
+    while (i < src.length && depth) {
+      const c = src[i];
+      if (c === "\\") {
+        const n = src[i + 1];
+        if (/[0-7]/.test(n)) { let m = /^[0-7]{1,3}/.exec(src.slice(i + 1))[0]; codes.push(parseInt(m, 8) & 255); i += 1 + m.length; continue; }
+        const map = { n: 10, r: 13, t: 9, b: 8, f: 12 };
+        if (n === "\n" || n === "\r") { i += 2; continue; }
+        codes.push(n in map ? map[n] : n.charCodeAt(0) & 255); i += 2; continue;
+      }
+      if (c === "(") depth++; else if (c === ")") { depth--; if (!depth) { i++; break; } }
+      codes.push(c.charCodeAt(0) & 255); i++;
+    }
+    return [codes, i];
+  };
+  const readHex = (i) => {
+    const e = src.indexOf(">", i); const h = src.slice(i + 1, e < 0 ? src.length : e).replace(/\s+/g, "");
+    const codes = []; for (let k = 0; k < h.length; k += 2) codes.push(parseInt(h.substr(k, 2).padEnd(2, "0"), 16));
+    return [codes, e < 0 ? src.length : e + 1];
+  };
+  if (a.t === "str") items.push({ codes: readStr(0)[0] });
+  else if (a.t === "hex") items.push({ codes: readHex(0)[0] });
+  else if (a.t === "arr") {
+    let i = 1;
+    while (i < src.length) {
+      const c = src[i];
+      if (c === "(") { const [codes, n] = readStr(i); items.push({ codes }); i = n; }
+      else if (c === "<") { const [codes, n] = readHex(i); items.push({ codes }); i = n; }
+      else if (/[-+.\d]/.test(c)) { const m = /^[-+]?(\d+\.?\d*|\.\d+)/.exec(src.slice(i)); if (!m) { i++; continue; } items.push({ num: parseFloat(m[0]) }); i += m[0].length; }
+      else i++;
+    }
+  }
+  return items;
+}
+
+/** Szerokości znaków czcionki (1/1000 rozmiaru) albo null, gdy nie da się ich ustalić. */
+async function fontInfo(doc, fd, std) {
+  const ctx = doc.context;
+  const sub = fd.get(N("Subtype"))?.toString();
+  if (sub === "/Type0") {
+    const enc = fd.get(N("Encoding"))?.toString();
+    if (enc !== "/Identity-H") return null;
+    const arr = ctx.lookupMaybe(fd.get(N("DescendantFonts")), PDFArray);
+    const df = arr && ctx.lookupMaybe(arr.get(0), PDFDict);
+    if (!df) return null;
+    const dw = numOf(ctx.lookupMaybe(df.get(N("DW")), PDFNumberCls)) || 1000;
+    const W = ctx.lookupMaybe(df.get(N("W")), PDFArray);
+    const map = new Map();
+    if (W) {
+      for (let i = 0; i < W.size();) {
+        const c = numOf(ctx.lookup(W.get(i)));
+        const nx = ctx.lookup(W.get(i + 1));
+        if (nx instanceof PDFArray) { for (let k = 0; k < nx.size(); k++) map.set(c + k, numOf(ctx.lookup(nx.get(k)))); i += 2; }
+        else { const c2 = numOf(nx), w = numOf(ctx.lookup(W.get(i + 2))); for (let k = c; k <= c2 && k - c < 70000; k++) map.set(k, w); i += 3; }
+      }
+    }
+    return { two: true, width: code => map.get(code) ?? dw };
+  }
+  const widths = ctx.lookupMaybe(fd.get(N("Widths")), PDFArray);
+  if (widths) {
+    const fc = numOf(ctx.lookupMaybe(fd.get(N("FirstChar")), PDFNumberCls)) || 0;
+    const arr = []; for (let i = 0; i < widths.size(); i++) arr.push(numOf(ctx.lookup(widths.get(i))));
+    const desc = ctx.lookupMaybe(fd.get(N("FontDescriptor")), PDFDict);
+    const mw = (desc && numOf(ctx.lookupMaybe(desc.get(N("MissingWidth")), PDFNumberCls))) || 0;
+    return { two: false, width: code => { const w = arr[code - fc]; return code >= fc && Number.isFinite(w) ? w : mw; } };
+  }
+  const base = (fd.get(N("BaseFont"))?.toString() || "").replace(/^\/([A-Z]{6}\+)?/, "");
+  const bold = /Bold|Black|Heavy/i.test(base), ital = /Italic|Oblique/i.test(base);
+  let name = null;
+  if (/Courier|Mono/i.test(base)) name = bold && ital ? "Courier-BoldOblique" : bold ? "Courier-Bold" : ital ? "Courier-Oblique" : "Courier";
+  else if (/Times|Serif/i.test(base) && !/Sans/i.test(base)) name = bold && ital ? "Times-BoldItalic" : bold ? "Times-Bold" : ital ? "Times-Italic" : "Times-Roman";
+  else if (/Helvetica|Arial/i.test(base)) name = bold && ital ? "Helvetica-BoldOblique" : bold ? "Helvetica-Bold" : ital ? "Helvetica-Oblique" : "Helvetica";
+  if (!name) return null;
+  if (!std.has(name)) std.set(name, await std.doc.embedFont(name));
+  const f = std.get(name);
+  return { two: false, width: code => (code >= 32 && code < 127 ? f.widthOfTextAtSize(String.fromCharCode(code), 1000) : 556) };
+}
+
 /**
- * Ukrywa tekst z pliku (tryb renderowania 3 – niewidoczny, położenie reszty tekstu bez zmian) tam, gdzie
- * jego początek leży w którymś z prostokątów rects. Zwraca zbiór indeksów prostokątów, w których coś ukryto.
- * Tekst w obiektach formularza (Form XObject) nie jest ruszany.
+ * Usuwa z treści strony tekst, którego początek leży w którymś z prostokątów rects (układ PDF).
+ * Gdy da się ustalić szerokości znaków, polecenie pokazania tekstu jest zastępowane samym przesunięciem
+ * (reszta tekstu zostaje na swoim miejscu). W pozostałych przypadkach tekst jest ukrywany (tryb 3 – niewidoczny).
+ * Zwraca zbiór indeksów prostokątów, w których coś zmieniono. Tekst w obiektach formularza (Form XObject) nie jest ruszany.
  */
-export function hideText(doc, leaf, rects) {
+export async function removeText(doc, leaf, rects) {
   const text = pageContent(doc, leaf);
   const ops = parseOps(text);
   const I = [1, 0, 0, 1, 0, 0];
-  let ctm = I, tm = I, tlm = I, tl = 0, tr = 0, last = -1, positioned = true;
+  const res = leaf.getInheritableAttribute?.(N("Resources")) ?? leaf.get(N("Resources"));
+  const resDict = res ? doc.context.lookupMaybe(res, PDFDict) : null;
+  const fonts = resDict ? doc.context.lookupMaybe(resDict.get(N("Font")), PDFDict) : null;
+  const std = new Map(); std.doc = await PDFDocument.create();
+  const infos = new Map();
+  const getInfo = async name => {
+    if (!infos.has(name)) {
+      let inf = null;
+      try { const fd = fonts && doc.context.lookupMaybe(fonts.get(N(name)), PDFDict); if (fd) inf = await fontInfo(doc, fd, std); } catch { inf = null; }
+      infos.set(name, inf);
+    }
+    return infos.get(name);
+  };
+  let ctm = I, tm = I, tlm = I, tl = 0, last = -1, positioned = true;
+  let g = { tr: 0, font: null, fs: 0, tc: 0, tw: 0, tz: 100 };
   const stack = [];
-  const hit = (m) => {
+  const hit = m => {
     const [x, y] = ap(mul(m, ctm), 0, 0);
     return rects.findIndex(r => x >= r.x0 - 1 && x <= r.x1 + 1 && y >= r.y0 - 1 && y <= r.y1 + 1);
   };
@@ -235,23 +339,51 @@ export function hideText(doc, leaf, rects) {
   for (const o of ops) {
     const a = o.args;
     switch (o.op) {
-      case "q": stack.push([ctm, tr]); break;
-      case "Q": if (stack.length) [ctm, tr] = stack.pop(); break;
+      case "q": stack.push([ctm, { ...g }]); break;
+      case "Q": if (stack.length) [ctm, g] = stack.pop(); break;
       case "cm": if (a.length === 6) ctm = mul(nums(o), ctm); break;
       case "BT": tm = tlm = I; positioned = true; break;
       case "Tm": if (a.length === 6) { tm = tlm = nums(o); positioned = true; } break;
       case "Td": case "TD": if (a.length === 2) { const [tx, ty] = nums(o); if (o.op === "TD") tl = -ty; tlm = mul([1, 0, 0, 1, tx, ty], tlm); tm = tlm; positioned = true; } break;
       case "TL": if (a.length === 1) tl = a[0].v; break;
       case "T*": tlm = mul([1, 0, 0, 1, 0, -tl], tlm); tm = tlm; positioned = true; break;
-      case "Tr": if (a.length === 1) tr = a[0].v; break;
+      case "Tr": if (a.length === 1) g.tr = a[0].v; break;
+      case "Tf": if (a.length === 2 && a[0].t === "name") { g.font = a[0].v; g.fs = a[1].v; } break;
+      case "Tc": if (a.length === 1) g.tc = a[0].v; break;
+      case "Tw": if (a.length === 1) g.tw = a[0].v; break;
+      case "Tz": if (a.length === 1) g.tz = a[0].v; break;
       case "Tj": case "TJ": case "'": case '"': {
-        if (o.op === "'" || o.op === '"') { tlm = mul([1, 0, 0, 1, 0, -tl], tlm); tm = tlm; positioned = true; }
-        if (positioned) last = hit(tm);
-        positioned = false;
-        if (last >= 0) {
-          matched.add(last);
-          edits.push({ start: o.start, end: o.end, rep: `3 Tr ${text.slice(o.start, o.end)} ${tr} Tr` });
+        const simple = o.op === "Tj" || o.op === "TJ";
+        if (!simple) { tlm = mul([1, 0, 0, 1, 0, -tl], tlm); tm = tlm; positioned = true; }
+        // szerokość pokazywanego tekstu (jeśli da się ją ustalić)
+        let tx = null;
+        if (g.font && g.fs) {
+          const inf = await getInfo(g.font);
+          if (inf) {
+            const th = g.tz / 100;
+            tx = 0;
+            for (const it of readShow(text, o)) {
+              if (it.num !== undefined) tx -= (it.num / 1000) * g.fs * th;
+              else if (inf.two) for (let k = 0; k + 1 < it.codes.length; k += 2) tx += ((inf.width((it.codes[k] << 8) | it.codes[k + 1]) / 1000) * g.fs + g.tc) * th;
+              else for (const c of it.codes) tx += ((inf.width(c) / 1000) * g.fs + g.tc + (c === 32 ? g.tw : 0)) * th;
+            }
+            if (!Number.isFinite(tx)) tx = null;
+          }
         }
+        const idx = (positioned || tx !== null) ? hit(tm) : last;
+        positioned = false;
+        const adv = tx;
+        if (idx >= 0) {
+          matched.add(idx);
+          let rep;
+          if (simple && adv !== null) {
+            const adj = (-adv * 1000) / (g.fs * (g.tz / 100));
+            rep = Math.abs(adj) < 1e-6 ? "" : `[${adj.toFixed(3)}] TJ`;
+          } else rep = `3 Tr ${text.slice(o.start, o.end)} ${g.tr} Tr`;
+          edits.push({ start: o.start, end: o.end, rep });
+        }
+        last = idx;
+        if (adv !== null) tm = mul([1, 0, 0, 1, adv, 0], tm);
         break;
       }
       default: break;
@@ -314,7 +446,7 @@ export async function applyEdits(doc, list, io) {
       }
     }
     const covers = ov.filter(o => o.t === "text" && o.cover);
-    const done = covers.length ? hideText(doc, page.node, covers.map(o => o.cover)) : new Set();
+    const done = covers.length ? await removeText(doc, page.node, covers.map(o => o.cover)) : new Set();
     for (const o of ov) {
       if (o.t === "text") {
         if (o.cover && !done.has(covers.indexOf(o))) {
