@@ -562,12 +562,84 @@ export function initEdit(api) {
     return true;
   }
 
+  // ── OCR: rozpoznawanie tekstu na stronach, które są obrazem (np. wydruk „Microsoft Print to PDF”) ──
+  let ocrWorker = null, ocrBusy = false;
+  const loadScript = src => new Promise((res, rej) => { const el = document.createElement("script"); el.src = src; el.onload = res; el.onerror = () => rej(new Error("script " + src)); document.head.appendChild(el); });
+  async function getOcr() {
+    if (ocrWorker) return ocrWorker;
+    if (!window.Tesseract) await loadScript(new URL("lib/ocr/tesseract.min.js", location.href).href);
+    const base = new URL("lib/ocr/", location.href).href;
+    ocrWorker = await window.Tesseract.createWorker("pol+eng", 1, {
+      workerPath: base + "worker.min.js", corePath: base + "core", langPath: base + "lang", workerBlobURL: false, gzip: true,
+      logger: m => { if (m.status === "recognizing text" && ocrBusy) toast(t("ocrBusy") + " " + Math.round((m.progress || 0) * 100) + "%", 60000); },
+    });
+    return ocrWorker;
+  }
+  async function runOcr() {
+    if (ocrBusy) return;
+    const p = P, c = C;
+    if (!p || !c) return;
+    if (c.vp.rotation % 360 !== 0) { toast(t("ocrRot"), 5000); return; }
+    ocrBusy = true;
+    toast(t("ocrBusy") + " 0%", 60000);
+    try {
+      const k = Math.min(4, Math.max(1.5, 2600 / c.vp.width));
+      const vp = c.page.getViewport({ scale: k, rotation: c.vp.rotation });
+      const cv = document.createElement("canvas"); cv.width = Math.ceil(vp.width); cv.height = Math.ceil(vp.height);
+      const cx = cv.getContext("2d", { willReadFrequently: true });
+      cx.fillStyle = "#fff"; cx.fillRect(0, 0, cv.width, cv.height);
+      await c.page.render({ canvasContext: cx, viewport: vp, canvas: cv }).promise;
+      const w = await getOcr();
+      const res = await w.recognize(cv, {}, { blocks: true });
+      await ensureFace("sans", 0, 0);
+      const mc = document.createElement("canvas").getContext("2d");
+      mc.font = "400 100px " + FAMILY.sans;
+      const items = [];
+      const segs = [];
+      for (const bl of res.data.blocks || []) for (const pa of bl.paragraphs || []) for (const ln of pa.lines || []) {
+        const ws = (ln.words || []).filter(w => (w.text || "").trim() && w.bbox);
+        if (!ws.length) { if (ln.text && ln.bbox) segs.push({ text: ln.text, bbox: ln.bbox, baseline: ln.baseline, conf: ln.confidence ?? 100 }); continue; }
+        const hpx = Math.max(1, ln.bbox.y1 - ln.bbox.y0);
+        let cur = null;
+        for (const w of ws) {
+          if (cur && w.bbox.x0 - cur.bbox.x1 <= 1.6 * hpx) { cur.text += " " + w.text.trim(); cur.bbox.x1 = Math.max(cur.bbox.x1, w.bbox.x1); cur.bbox.y0 = Math.min(cur.bbox.y0, w.bbox.y0); cur.bbox.y1 = Math.max(cur.bbox.y1, w.bbox.y1); cur.n++; cur.cs += w.confidence ?? 100; }
+          else { if (cur) segs.push(cur); cur = { text: w.text.trim(), bbox: { ...w.bbox }, baseline: ln.baseline, n: 1, cs: w.confidence ?? 100 }; }
+        }
+        if (cur) segs.push(cur);
+        for (const sg of segs) if (sg.conf === undefined) sg.conf = sg.cs / sg.n;
+      }
+      for (const sg of segs) {
+        const str = (sg.text || "").replace(/\s+/g, " ").trim();
+        if (!str || (sg.conf ?? 100) < 35 || !/[\p{L}\p{N}]/u.test(str)) continue;
+        const b = sg.bbox;
+        const a0 = c.vp.convertToPdfPoint(b.x0 / k, b.y1 / k), a1 = c.vp.convertToPdfPoint(b.x1 / k, b.y0 / k);
+        const wPt = Math.abs(a1[0] - a0[0]);
+        const m100 = mc.measureText(str).width;
+        if (!m100 || wPt < 2) continue;
+        const size = Math.min(200, Math.max(4, (wPt / m100) * 100));
+        const bl0 = sg.baseline;
+        let by = b.y1 - (b.y1 - b.y0) * 0.2;
+        if (bl0 && Number.isFinite(bl0.y0) && bl0.y0 >= b.y0 && bl0.y0 <= b.y1) by = bl0.y0;
+        const bp = c.vp.convertToPdfPoint(b.x0 / k, by / k);
+        const pad = 0.1 * size;
+        items.push({ str, wd: wPt, x: Math.min(a0[0], a1[0]), y: bp[1], size, rot: 0, fam: "sans", bold: 0, ital: 0,
+          bbox: [Math.min(a0[0], a1[0]) - pad, Math.min(a0[1], a1[1]) - pad, Math.max(a0[0], a1[0]) + pad, Math.max(a0[1], a1[1]) + pad] });
+      }
+      if (!items.length) { toast(t("ocrNone"), 6000); return; }
+      c.items = items; c.blocks = buildBlocks(items); c.ocr = true;
+      if (mode !== "text") setMode("text"); else build();
+      toast(t("ocrDone").replace("{n}", c.blocks.length), 8000);
+    } catch (err) { console.error(err); toast(t("ocrFail"), 7000); }
+    finally { ocrBusy = false; }
+  }
+
   // ── tryby ──
   function setMode(m) {
     if (editing) finishEdit();
     mode = m;
     for (const b of document.querySelectorAll("#modeBar .mode")) b.classList.toggle("on", b.dataset.mode === m);
     if (m === "sign") { mode = "select"; for (const b of document.querySelectorAll("#modeBar .mode")) b.classList.toggle("on", b.dataset.mode === "select"); openSign(); refresh(); return; }
+    if (m === "ocr") { mode = "select"; for (const b of document.querySelectorAll("#modeBar .mode")) b.classList.toggle("on", b.dataset.mode === "select"); runOcr(); refresh(); return; }
     if (m === "image") { $("imgFile").value = ""; $("imgFile").click(); mode = "select"; for (const b of document.querySelectorAll("#modeBar .mode")) b.classList.toggle("on", b.dataset.mode === "select"); }
     else if (m !== "select") selId = null;
     refresh();
@@ -710,6 +782,7 @@ export function initEdit(api) {
         toast(t("editHintCover"), 7000);
       } else {
         // nowy tekst: lewy górny róg pola w klikniętym miejscu
+        if (!C.blocks?.length && !C.ocr && mode !== "form") toast(t("ocrHint"), 7000);
         const size = last.size;
         const a = toPdf(px, py + baseTop({ font: last.font, size }) * scale);
         o = { id: newId(), t: "text", x: a[0], y: a[1], size, font: last.font, b: last.b, i: last.i, color: last.color, text: "", rot: C.vp.rotation, _fresh: true };
