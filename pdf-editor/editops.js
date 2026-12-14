@@ -7,14 +7,36 @@ import { imageKind } from "./pdfops.js";
 
 const N = s => PDFName.of(s);
 
-/** Współczynniki: linia tekstu = 1.164 × rozmiar, linia bazowa 0.928 × rozmiar poniżej góry (czcionki DejaVu). */
-export const LINE = 1.164;
-export const ASC = 0.928;
+/** Wymiary czcionek (ułamki rozmiaru): ascent a, descent d, odstęp między wierszami gap (Arimo, Tinos, Cousine). */
+export const FM = {
+  sans: { a: 0.905, d: 0.212, gap: 0.033 },
+  serif: { a: 0.891, d: 0.216, gap: 0.042 },
+  mono: { a: 0.833, d: 0.3, gap: 0 },
+};
+const fm = o => FM[o.font] || FM.sans;
+/** Wysokość wiersza napisu w jednostkach PDF (domyślna albo o.lh × rozmiar). */
+export const lineH = o => (o.lh || fm(o).a + fm(o).d + fm(o).gap) * o.size;
+/** Odległość linii bazowej pierwszego wiersza od góry pola tekstu (tak jak układa to przeglądarka). */
+export const baseTop = o => (lineH(o) - (fm(o).a + fm(o).d) * o.size) / 2 + fm(o).a * o.size;
+/** Dzieli tekst na wiersze: twarde łamanie po \n i zawijanie po spacjach do szerokości w (measure(tekst) → szerokość). */
+export function wrapLines(text, w, measure) {
+  const out = [];
+  for (const para of String(text).split("\n")) {
+    if (!w) { out.push(para); continue; }
+    let line = "";
+    for (const word of para.split(/(?<= )/)) {
+      const t = line + word;
+      if (line && measure(t.replace(/ +$/, "")) > w) { out.push(line.replace(/ +$/, "")); line = word; } else line = t;
+    }
+    out.push(line.replace(/ +$/, ""));
+  }
+  return out;
+}
 
 export const FONT_FILES = {
-  "sans": "DejaVuSans.ttf", "sans-b": "DejaVuSans-Bold.ttf", "sans-i": "DejaVuSans-Oblique.ttf", "sans-bi": "DejaVuSans-BoldOblique.ttf",
-  "serif": "DejaVuSerif.ttf", "serif-b": "DejaVuSerif-Bold.ttf", "serif-i": "DejaVuSerif-Italic.ttf", "serif-bi": "DejaVuSerif-BoldItalic.ttf",
-  "mono": "DejaVuSansMono.ttf", "mono-b": "DejaVuSansMono-Bold.ttf", "mono-i": "DejaVuSansMono-Oblique.ttf", "mono-bi": "DejaVuSansMono-BoldOblique.ttf",
+  "sans": "Arimo_400Regular.ttf", "sans-b": "Arimo_700Bold.ttf", "sans-i": "Arimo_400Regular_Italic.ttf", "sans-bi": "Arimo_700Bold_Italic.ttf",
+  "serif": "Tinos_400Regular.ttf", "serif-b": "Tinos_700Bold.ttf", "serif-i": "Tinos_400Regular_Italic.ttf", "serif-bi": "Tinos_700Bold_Italic.ttf",
+  "mono": "Cousine_400Regular.ttf", "mono-b": "Cousine_700Bold.ttf", "mono-i": "Cousine_400Regular_Italic.ttf", "mono-bi": "Cousine_700Bold_Italic.ttf",
 };
 export const fontKey = (family, b, i) => `${family}${b && i ? "-bi" : b ? "-b" : i ? "-i" : ""}`;
 
@@ -275,7 +297,7 @@ export async function applyEdits(doc, list, io) {
     const ie = ov.filter(o => o.t === "imgedit").map(o => (o.del ? { k: o.k, del: true } : { k: o.k, bbox: o.bbox, rot: o.rot || 0 }));
     if (ie.length) applyImageEdits(doc, page.node, ie);
     // wypełnione pola formularza: usuń widżet spod nowego tekstu (zostaje tylko tekst na stronie)
-    const fr = ov.filter(o => o.t === "text" && o.fieldRect).map(o => o.fieldRect);
+    const fr = ov.filter(o => o.fieldRect).map(o => o.fieldRect);
     if (fr.length) {
       const an = page.node.lookup(PDFName.of("Annots"), PDFArray);
       if (an) {
@@ -301,8 +323,9 @@ export async function applyEdits(doc, list, io) {
         }
         if (!o.text) continue;
         const font = await getFont(o.font, o.b, o.i);
-        page.drawText(o.text, {
-          x: o.x, y: o.y, size: o.size, font, color: hexRgb(o.color), lineHeight: o.size * LINE,
+        const lines = wrapLines(o.text, o.w, t => font.widthOfTextAtSize(t, o.size));
+        page.drawText(lines.join("\n"), {
+          x: o.x, y: o.y, size: o.size, font, color: hexRgb(o.color), lineHeight: lineH(o),
           rotate: degrees(o.rot || 0),
         });
       } else if (o.t === "rect") {

@@ -591,7 +591,7 @@ async function updateBig() {
   $("bigPrev").disabled = i === 0;
   $("bigNext").disabled = i === pages.length - 1;
   const bb = $("bigBox");
-  const need = Math.min(4200, Math.max(1200, Math.max(bb.offsetWidth, bb.offsetHeight) * bigZoom * (window.devicePixelRatio || 1)));
+  const need = Math.min(4200, Math.max(1200, bb.offsetWidth * 1.45 * bigZoom * (window.devicePixelRatio || 1)));
   const bucket = Math.ceil(need / 400) * 400;
   const sig = [p.key, p.rot, p.src, p.idx, bucket].join("|");
   if (sig === bigSig) { editor.refresh(); return; }
@@ -612,6 +612,7 @@ async function updateBig() {
   } catch (e) { console.error(e); bigSig = ""; }
 }
 function setCur(key, sel = true) {
+  if (!pendingBottom && key !== curKey) { const bx = document.getElementById("bigBox"); if (bx) bx.scrollTop = 0; }
   curKey = key; lastIdx = Math.max(0, pages.findIndex(p => p.key === key));
   if (sel) { selectOnly(key); }
   updateCur(); updateSel(); scheduleBig();
@@ -623,7 +624,8 @@ function goPage(d) {
 }
 $("bigPrev").onclick = () => goPage(-1);
 $("bigNext").onclick = () => goPage(1);
-let bigZoom = 1;
+let bigZoom = 1, flipAt = 0, pendingBottom = false;
+const curIndex = () => pages.findIndex(p => p.key === curKey);
 const ZMIN = 0.5, ZMAX = 8;
 function setZoom(z, keepCenter = true) {
   z = Math.min(ZMAX, Math.max(ZMIN, z));
@@ -639,7 +641,7 @@ function setZoom(z, keepCenter = true) {
 function zoomLabel() { $("zoomLabel").textContent = editor.percent() + "%"; }
 const editor = edit.initEdit({
   zoom: () => bigZoom,
-  fitted: () => zoomLabel(),
+  fitted: () => { zoomLabel(); afterFit(); },
   t, toast, sources,
   curPage: () => pages.find(p => p.key === curKey) || null,
   pushUndo,
@@ -1604,10 +1606,15 @@ $("zoomIn").onclick = () => setZoom(bigZoom * 1.25);
 $("zoomOut").onclick = () => setZoom(bigZoom / 1.25);
 $("zoomFit").onclick = () => setZoom(1);
 $("bigBox").addEventListener("wheel", e => {
-  if (!(e.ctrlKey || e.metaKey)) return;
-  e.preventDefault();
-  setZoom(bigZoom * (e.deltaY < 0 ? 1.12 : 1 / 1.12));
+  if (e.ctrlKey || e.metaKey) { e.preventDefault(); setZoom(bigZoom * (e.deltaY < 0 ? 1.12 : 1 / 1.12)); return; }
+  // przewijanie za koniec strony przechodzi na następną (i za początek – na poprzednią)
+  const box = $("bigBox"), now = Date.now();
+  if (now - flipAt < 450 || Math.abs(e.deltaY) < 2) return;
+  const atBottom = box.scrollTop + box.clientHeight >= box.scrollHeight - 2, atTop = box.scrollTop <= 1;
+  if (e.deltaY > 0 && atBottom && curIndex() < pages.length - 1) { flipAt = now; e.preventDefault(); goPage(1); box.scrollTop = 0; }
+  else if (e.deltaY < 0 && atTop && curIndex() > 0) { flipAt = now; e.preventDefault(); pendingBottom = true; goPage(-1); }
 }, { passive: false });
+function afterFit() { if (pendingBottom) { pendingBottom = false; const box = $("bigBox"); box.scrollTop = box.scrollHeight; } }
 addEventListener("keydown", e => {
   if (!isPageView() || !(e.ctrlKey || e.metaKey) || e.target.closest?.("input, textarea, select, [contenteditable=true], [contenteditable=plaintext-only]")) return;
   if (e.key === "+" || e.key === "=") { e.preventDefault(); setZoom(bigZoom * 1.25); }

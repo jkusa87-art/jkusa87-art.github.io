@@ -1,7 +1,7 @@
 // PDF Editor by Paker – edycja zawartości strony w widoku dużej strony:
 // dopisywanie i zmiana tekstu, prostokąty, wstawianie obrazów oraz przesuwanie / zmiana rozmiaru / usuwanie obrazów z pliku.
 // Zmiany trzymane są w p.ov (lista obiektów strony, w układzie współrzędnych PDF) i nanoszone na plik przy zapisie (editops.js).
-import { LINE, ASC, FONT_FILES, fontKey, scanImages, arrowSegs, frameOf } from "./editops.js";
+import { lineH, baseTop, wrapLines, FONT_FILES, fontKey, scanImages, arrowSegs, frameOf } from "./editops.js";
 import { imageKind, loadLib } from "./pdfops.js";
 
 const $ = id => document.getElementById(id);
@@ -120,7 +120,8 @@ export async function paintOverlays(ctx, p, vp) {
       ctx.fillStyle = o.color;
       ctx.textBaseline = "alphabetic";
       ctx.font = `${o.i ? "italic " : ""}${o.b ? "700 " : "400 "}${o.size * scale}px ${FAMILY[o.font]}`;
-      o.text.split("\n").forEach((ln, k) => ctx.fillText(ln, 0, k * LINE * o.size * scale));
+      ctx.fontKerning = "none";
+      wrapLines(o.text, o.w ? o.w * scale : 0, tx => ctx.measureText(tx).width).forEach((ln, k) => ctx.fillText(ln, 0, k * lineH(o) * scale));
       ctx.restore();
     }
   }
@@ -186,9 +187,50 @@ export function initEdit(api) {
         if (/times|serif(?!.*sans)|georgia|garamond|cambria|palatino|minion|book/i.test(nm) && !/sans/i.test(nm)) fam = "serif";
         if (/courier|mono|consolas|typewriter/i.test(nm)) fam = "mono";
       } catch { /* domyślna czcionka */ }
-      c.items.push({ str: it.str, x: e, y: f, size, rot: (th * 180) / Math.PI, bbox: [Math.min(...xs) - 0.5, Math.min(...ys) - 0.5, Math.max(...xs) + 0.5, Math.max(...ys) + 0.5], fam, bold, ital });
+      c.items.push({ str: it.str, wd: it.width, x: e, y: f, size, rot: (th * 180) / Math.PI, bbox: [Math.min(...xs) - 0.5, Math.min(...ys) - 0.5, Math.max(...xs) + 0.5, Math.max(...ys) + 0.5], fam, bold, ital });
     }
+    c.blocks = buildBlocks(c.items);
     return c.items;
+  }
+  /** Łączy fragmenty tekstu w wiersze, a wiersze w akapity (bloki), żeby poprawiać cały akapit naraz. */
+  function buildBlocks(items) {
+    const flat = items.filter(i => Math.abs(i.rot) < 1).sort((a, b) => (b.y - a.y) || (a.x - b.x));
+    const lines = [];
+    for (const it of flat) {
+      let ln = null;
+      for (let k = lines.length - 1; k >= 0 && k >= lines.length - 40; k--) {
+        const L = lines[k];
+        if (Math.abs(L.y - it.y) < 0.3 * it.size && Math.abs(L.size - it.size) <= 0.15 * it.size && it.x - L.x1 > -0.6 * it.size && it.x - L.x1 < 1.2 * it.size) { ln = L; break; }
+      }
+      if (ln) {
+        const gap = it.x - ln.x1, sp = gap > 0.15 * it.size && !/ $/.test(ln.str) && !/^ /.test(it.str);
+        ln.str += (sp ? " " : "") + it.str; ln.x1 = it.x + it.wd;
+        ln.bbox = [Math.min(ln.bbox[0], it.bbox[0]), Math.min(ln.bbox[1], it.bbox[1]), Math.max(ln.bbox[2], it.bbox[2]), Math.max(ln.bbox[3], it.bbox[3])];
+      } else lines.push({ str: it.str, x: it.x, x1: it.x + it.wd, y: it.y, size: it.size, bbox: [...it.bbox], fam: it.fam, bold: it.bold, ital: it.ital });
+    }
+    const blocks = [];
+    const mk = L => ({ lines: [L], left: L.x, right: L.x1, fam: L.fam, bold: L.bold, ital: L.ital });
+    for (const L of lines) {
+      let best = null, bd = 1e9;
+      for (let k = blocks.length - 1; k >= 0 && k >= blocks.length - 30; k--) {
+        const b = blocks[k], P1 = b.lines[b.lines.length - 1], dy = P1.y - L.y;
+        if (dy < 0.8 * L.size || dy > 1.8 * L.size || Math.abs(P1.size - L.size) > 0.08 * P1.size) continue;
+        if (b.fam !== L.fam || b.bold !== L.bold) continue;
+        const okLeft = Math.abs(L.x - b.left) <= 0.4 * L.size || (b.lines.length === 1 && Math.abs(L.x - b.left) <= 3 * L.size);
+        if (!okLeft || !(L.x < b.right && L.x1 > b.left) || P1.x1 < b.right - Math.max(6 * L.size, 0.15 * (b.right - b.left))) continue;
+        if (dy < bd) { bd = dy; best = b; }
+      }
+      if (best) { best.lines.push(L); best.left = Math.min(best.left, L.x); best.right = Math.max(best.right, L.x1); } else blocks.push(mk(L));
+    }
+    const out = blocks.map(b => {
+      const f = b.lines[0], n = b.lines.length;
+      const bb = b.lines.reduce((a, l) => [Math.min(a[0], l.bbox[0]), Math.min(a[1], l.bbox[1]), Math.max(a[2], l.bbox[2]), Math.max(a[3], l.bbox[3])], [1e9, 1e9, -1e9, -1e9]);
+      let lh;
+      if (n > 1) { const ds = b.lines.slice(1).map((l, i) => (b.lines[i].y - l.y) / f.size).sort((x, y) => x - y); lh = ds[Math.floor(ds.length / 2)]; }
+      return { str: b.lines.map(l => l.str.replace(/\s+$/, "")).join(" "), x: b.left, y: f.y, size: f.size, rot: 0, bbox: bb, fam: b.fam, bold: b.bold, ital: b.ital, w: (b.right - b.left) * 1.03, lh, n };
+    });
+    for (const it of items) if (Math.abs(it.rot) >= 1) out.push({ str: it.str, x: it.x, y: it.y, size: it.size, rot: it.rot, bbox: it.bbox, fam: it.fam, bold: it.bold, ital: it.ital, n: 1 });
+    return out;
   }
   async function loadFields(c) {
     if (c.fields) return c.fields;
@@ -223,10 +265,12 @@ export function initEdit(api) {
   // ── układ ──
   function fit() {
     const box = $("bigBox");
-    const bw = box.offsetWidth - 1, bh = box.offsetHeight - 1;
+    const bw = box.offsetWidth - 22, bh = box.offsetHeight - 1;
     if (!C || bw < 10 || bh < 10) return false;
     const r = C.vp.width / C.vp.height;
-    stageW = Math.min(bw, bh * r) * (api.zoom?.() || 1); stageH = stageW / r;
+    // domyślnie strona na całą szerokość okna (jak w PDF Reader); niskie, szerokie strony mieszczą się w całości
+    stageW = Math.min(bw, Math.max(bh * r, bw * 0)) ; stageW = r >= 1 ? Math.min(bw, bh * r) : bw;
+    stageW *= api.zoom?.() || 1; stageH = stageW / r;
     stage.style.width = stageW + "px"; stage.style.height = stageH + "px";
     img.style.width = stageW + "px"; img.style.height = stageH + "px";
     scale = stageW / C.vp.width;
@@ -333,13 +377,13 @@ export function initEdit(api) {
       if (!C.fields.length) toast(t("formNone"), 5000);
       for (const f of C.fields) {
         const d = add("fld", f.id); setBox(d, boxPx(...f.bbox));
-        const done = ov.find(o => o.t === "text" && o.field === f.id);
+        const done = ov.find(o => o.field === f.id);
         if (done) d.style.display = "none";
       }
     }
     // teksty z pliku – tylko w trybie „Tekst”
-    if ((mode === "text" || mode === "select") && C.items) {
-      C.items.forEach((it, n) => {
+    if ((mode === "text" || mode === "select") && C.blocks) {
+      C.blocks.forEach((it, n) => {
         const cx = (it.bbox[0] + it.bbox[2]) / 2, cy = (it.bbox[1] + it.bbox[3]) / 2;
         if (ov.some(o => o.t === "text" && o.cover && cx >= o.cover.x0 && cx <= o.cover.x1 && cy >= o.cover.y0 && cy <= o.cover.y1)) return;
         const d = add("txhit", "t:" + n);
@@ -354,11 +398,14 @@ export function initEdit(api) {
     d.style.fontWeight = o.b ? "700" : "400";
     d.style.fontStyle = o.i ? "italic" : "normal";
     d.style.fontSize = o.size * scale + "px";
-    d.style.lineHeight = String(LINE);
+    d.style.lineHeight = lineH(o) * scale + "px";
+    d.style.whiteSpace = o.w ? "pre-wrap" : "pre";
+    d.style.width = o.w ? o.w * scale + "px" : "";
+    d.style.fontKerning = "none"; d.style.fontVariantLigatures = "none";
     d.style.color = o.color;
     const [ax, ay] = toPx(o.x, o.y);
     d.style.left = ax + "px"; d.style.top = ay + "px";
-    d.style.transform = `rotate(${C.vp.rotation - (o.rot || 0)}deg) translateY(${-ASC * o.size * scale}px)`;
+    d.style.transform = `rotate(${C.vp.rotation - (o.rot || 0)}deg) translateY(${-baseTop(o) * scale}px)`;
   }
   function inkPath(d, o) {
     const pts = o.pts.map(([x, y]) => toPx(x, y));
@@ -391,8 +438,8 @@ export function initEdit(api) {
   /** Środek napisu w układzie PDF (napis obraca się wokół środka, nie wokół punktu zakotwiczenia). */
   function textLocal(o) {
     const el = layer.querySelector(`[data-id="${o.id}"]`);
-    const w = el ? el.offsetWidth / scale : 40, h = el ? el.offsetHeight / scale : o.size * LINE;
-    return [w / 2, ASC * o.size - h / 2];
+    const w = el ? el.offsetWidth / scale : 40, h = el ? el.offsetHeight / scale : lineH(o);
+    return [w / 2, baseTop(o) - h / 2];
   }
   function setRot(o, deg) {
     deg = norm(deg);
@@ -647,7 +694,7 @@ export function initEdit(api) {
     // tekst z pliku (w trybie „Tekst”, a we „Wskaźniku” – po kliknięciu w napis)
     const onTx = el?.dataset.id?.startsWith("t:");
     if (mode === "text" || (mode === "select" && onTx)) {
-      const tx = el?.dataset.id?.startsWith("t:") ? C.items[+el.dataset.id.slice(2)] : null;
+      const tx = el?.dataset.id?.startsWith("t:") ? C.blocks[+el.dataset.id.slice(2)] : null;
       e.preventDefault();
       api.pushUndo();
       let o;
@@ -655,13 +702,14 @@ export function initEdit(api) {
         const bb = boxPx(...tx.bbox);
         const col = sample(bb);
         o = { id: newId(), t: "text", x: tx.x, y: tx.y, size: Math.round(tx.size * 10) / 10, font: tx.fam, b: tx.bold, i: tx.ital, color: col.fg, text: tx.str, rot: tx.rot, _fresh: true,
+          w: tx.n > 1 ? tx.w : undefined, lh: tx.n > 1 ? Math.round(tx.lh * 1000) / 1000 : undefined,
           cover: { x0: tx.bbox[0], y0: tx.bbox[1], x1: tx.bbox[2], y1: tx.bbox[3], color: col.bg } };
         await ensureFace(o.font, o.b, o.i);
         toast(t("editHintCover"), 7000);
       } else {
         // nowy tekst: lewy górny róg pola w klikniętym miejscu
         const size = last.size;
-        const a = toPdf(px, py + ASC * size * scale);
+        const a = toPdf(px, py + baseTop({ font: last.font, size }) * scale);
         o = { id: newId(), t: "text", x: a[0], y: a[1], size, font: last.font, b: last.b, i: last.i, color: last.color, text: "", rot: C.vp.rotation, _fresh: true };
         await ensureFace(o.font, o.b, o.i);
       }
@@ -702,10 +750,11 @@ export function initEdit(api) {
       let o;
       api.pushUndo();
       if (fd.check) {
-        const sz = Math.max(6, Math.min(y1 - y0, x1 - x0) * 0.85);
-        o = { id: newId(), t: "text", field: fd.id, fieldRect: [...fd.bbox], x: x0 + (x1 - x0 - sz * 0.75) / 2, y: y0 + (y1 - y0 - sz * 0.73) / 2 + sz * 0.1, size: sz, font: "sans", b: 0, i: 0, color: "#000000", text: "✓", rot: C.vp.rotation };
-        // obrót strony: pole jest w układzie PDF, tekst też – wystarczy rot strony
-        await ensureFace("sans", 0, 0);
+        const ex = P.ov?.find(o => o.field === fd.id);
+        if (ex) { P.ov = P.ov.filter(o => o !== ex); api.changed(); build(); return; } // drugie kliknięcie zdejmuje ptaszek
+        const w = x1 - x0, h = y1 - y0, m = Math.min(w, h);
+        o = { id: newId(), t: "ink", field: fd.id, fieldRect: [...fd.bbox], color: "#000000", w: Math.max(1, m * 0.1),
+          pts: [[x0 + w * 0.2, y0 + h * 0.5], [x0 + w * 0.42, y0 + h * 0.22], [x0 + w * 0.8, y0 + h * 0.78]] };
         (P.ov ||= []).push(o);
         selId = o.id; api.changed(); build();
         return;
@@ -886,7 +935,7 @@ export function initEdit(api) {
       d.style.backgroundPosition = `${-ob.l * kx}px ${-ob.t * ky}px`;
       rotStyle(d, o);
     }
-    if (o.t === "text") d.style.transform = `rotate(${C.vp.rotation - (o.rot || 0)}deg) translateY(${-ASC * o.size * scale}px)`;
+    if (o.t === "text") d.style.transform = `rotate(${C.vp.rotation - (o.rot || 0)}deg) translateY(${-baseTop(o) * scale}px)`;
   }
   const endDrag = e => {
     if (!drag || (e && e.pointerId !== drag.pid)) return;
