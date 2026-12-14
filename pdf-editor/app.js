@@ -644,6 +644,7 @@ const editor = edit.initEdit({
   fitted: () => { zoomLabel(); afterFit(); },
   t, toast, sources,
   curPage: () => pages.find(p => p.key === curKey) || null,
+  allPages: () => pages.slice(),
   pushUndo,
   changed: () => render(),
 });
