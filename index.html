@@ -60,6 +60,11 @@
   .mgr .links{margin-top:6px}
   @media (max-width:820px){ .hero{grid-template-columns:1fr} }
   @media (max-width:520px){ .mgr{flex-direction:column} .mgr img{width:88px} }
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+  .tabs a{padding:9px 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:600}
+  .tabs a[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .apps.off{display:none}
+  @media (max-width:520px){ .tabs{gap:6px;flex-wrap:nowrap} .tabs a{flex:1;text-align:center;padding:9px 6px} }
   [data-lang="en"] .pl, [data-lang="pl"] .en{display:none}
 </style>
 </head>
@@ -112,7 +117,13 @@
   </article>
 </div>
 
-<div class="apps">
+<nav class="tabs" aria-label="Kategorie / Categories">
+  <a href="#biurowe"><span class="pl">Biurowe</span><span class="en">Office</span></a>
+  <a href="#narzedzia"><span class="pl">Narzędzia</span><span class="en">Tools</span></a>
+  <a href="#rozrywka"><span class="pl">Rozrywka</span><span class="en">Games</span></a>
+</nav>
+
+<div class="apps" id="biurowe">
 
   <article class="app">
     <img src="img/paker.png" data-anim="img/paker-anim.webp" alt="Paker">
@@ -195,6 +206,10 @@
     </div>
     <div class="small"><a href="https://github.com/jkusa87-art/Print-to-PDF-by-Paker/blob/main/PRIVACY.md"><span class="pl">Polityka prywatności</span><span class="en">Privacy policy</span></a></div>
   </article>
+
+</div>
+
+<div class="apps" id="narzedzia">
 
   <article class="app">
     <img src="img/wifi-scanner.png" data-anim="img/wifi-scanner-anim.webp" alt="WiFi Scanner by Paker">
@@ -294,6 +309,127 @@
       <a class="btn primary dl" data-repo="HardCheck-by-Paker" href="https://github.com/jkusa87-art/HardCheck-by-Paker/releases/latest"><span class="pl">Pobierz</span><span class="en">Download</span></a>
       <a class="btn" href="https://jkusa87-art.github.io/hardcheck/"><span class="pl">W przeglądarce</span><span class="en">In browser</span></a>
       <a class="btn" href="https://github.com/jkusa87-art/HardCheck-by-Paker/releases/latest" title="Wszystkie wersje / All versions">GitHub</a>
+    </div>
+  </article>
+
+</div>
+
+<div class="apps" id="rozrywka">
+
+  <article class="app">
+    <img src="gry/img/pasjans.png" alt="Pasjans">
+    <h2><span class="pl">Pasjans</span><span class="en">Solitaire</span></h2>
+    <p class="tag pl">Klasyczny Klondike</p>
+    <p class="tag en">Classic Klondike</p>
+    <p class="pl">Układaj karty od asa do króla. Dobieranie po 1 lub po 3, cofanie ruchów.</p>
+    <p class="en">Build from ace to king. Draw 1 or 3, unlimited undo.</p>
+    <div class="plat"><span class="pl">Komputer i telefon · w przeglądarce</span><span class="en">Computer and phone · in the browser</span></div>
+    <div class="links">
+      <a class="btn primary" href="gry/#pasjans"><span class="pl">Graj</span><span class="en">Play</span></a>
+    </div>
+  </article>
+
+  <article class="app">
+    <img src="gry/img/pajak.png" alt="Pająk">
+    <h2><span class="pl">Pająk</span><span class="en">Spider</span></h2>
+    <p class="tag pl">Układaj ciągi od króla do asa</p>
+    <p class="tag en">Build king-to-ace runs</p>
+    <p class="pl">Pasjans pająk w trzech poziomach: 1, 2 lub 4 kolory.</p>
+    <p class="en">Spider solitaire with 1, 2 or 4 suits.</p>
+    <div class="plat"><span class="pl">Komputer i telefon · w przeglądarce</span><span class="en">Computer and phone · in the browser</span></div>
+    <div class="links">
+      <a class="btn primary" href="gry/#pajak"><span class="pl">Graj</span><span class="en">Play</span></a>
+    </div>
+  </article>
+
+  <article class="app">
+    <img src="gry/img/freecell.png" alt="FreeCell">
+    <h2><span class="pl">FreeCell</span><span class="en">FreeCell</span></h2>
+    <p class="tag pl">Wszystkie karty odkryte</p>
+    <p class="tag en">All cards visible</p>
+    <p class="pl">Pasjans dla myślących – cztery wolne pola i żadnych zakrytych kart.</p>
+    <p class="en">The thinking player's solitaire – four free cells, no hidden cards.</p>
+    <div class="plat"><span class="pl">Komputer i telefon · w przeglądarce</span><span class="en">Computer and phone · in the browser</span></div>
+    <div class="links">
+      <a class="btn primary" href="gry/#freecell"><span class="pl">Graj</span><span class="en">Play</span></a>
+    </div>
+  </article>
+
+  <article class="app">
+    <img src="gry/img/saper.png" alt="Saper">
+    <h2><span class="pl">Saper</span><span class="en">Minesweeper</span></h2>
+    <p class="tag pl">Nie wejdź na minę</p>
+    <p class="tag en">Don't step on a mine</p>
+    <p class="pl">Trzy poziomy trudności, pierwsze kliknięcie zawsze bezpieczne.</p>
+    <p class="en">Three levels, the first click is always safe.</p>
+    <div class="plat"><span class="pl">Komputer i telefon · w przeglądarce</span><span class="en">Computer and phone · in the browser</span></div>
+    <div class="links">
+      <a class="btn primary" href="gry/#saper"><span class="pl">Graj</span><span class="en">Play</span></a>
+    </div>
+  </article>
+
+  <article class="app">
+    <img src="gry/img/kierki.png" alt="Kierki">
+    <h2><span class="pl">Kierki</span><span class="en">Hearts</span></h2>
+    <p class="tag pl">Unikaj kierów i damy pik</p>
+    <p class="tag en">Avoid hearts and the queen of spades</p>
+    <p class="pl">Gra karciana dla czterech osób – trzech rywali to komputer.</p>
+    <p class="en">Four-player card game against three computer opponents.</p>
+    <div class="plat"><span class="pl">Komputer i telefon · w przeglądarce</span><span class="en">Computer and phone · in the browser</span></div>
+    <div class="links">
+      <a class="btn primary" href="gry/#kierki"><span class="pl">Graj</span><span class="en">Play</span></a>
+    </div>
+  </article>
+
+  <article class="app">
+    <img src="gry/img/piramida.png" alt="Piramida">
+    <h2><span class="pl">Piramida</span><span class="en">Pyramid</span></h2>
+    <p class="tag pl">Zbieraj pary do 13</p>
+    <p class="tag en">Pair up to 13</p>
+    <p class="pl">Zdejmij całą piramidę, łącząc karty, które razem dają 13.</p>
+    <p class="en">Clear the pyramid by pairing cards that add up to 13.</p>
+    <div class="plat"><span class="pl">Komputer i telefon · w przeglądarce</span><span class="en">Computer and phone · in the browser</span></div>
+    <div class="links">
+      <a class="btn primary" href="gry/#piramida"><span class="pl">Graj</span><span class="en">Play</span></a>
+    </div>
+  </article>
+
+  <article class="app">
+    <img src="gry/img/tripeaks.png" alt="TriPeaks">
+    <h2><span class="pl">TriPeaks</span><span class="en">TriPeaks</span></h2>
+    <p class="tag pl">Trzy szczyty, długie serie</p>
+    <p class="tag en">Three peaks, long streaks</p>
+    <p class="pl">Zbieraj karty o jeden wyższe lub niższe – im dłuższa seria, tym więcej punktów.</p>
+    <p class="en">Collect cards one higher or lower – longer streaks score more.</p>
+    <div class="plat"><span class="pl">Komputer i telefon · w przeglądarce</span><span class="en">Computer and phone · in the browser</span></div>
+    <div class="links">
+      <a class="btn primary" href="gry/#tripeaks"><span class="pl">Graj</span><span class="en">Play</span></a>
+    </div>
+  </article>
+
+  <article class="app">
+    <img src="gry/img/sudoku.png" alt="Sudoku">
+    <h2><span class="pl">Sudoku</span><span class="en">Sudoku</span></h2>
+    <p class="tag pl">Cyfry od 1 do 9</p>
+    <p class="tag en">Digits 1 to 9</p>
+    <p class="pl">Trzy poziomy, notatki, każda plansza ma jedno rozwiązanie.</p>
+    <p class="en">Three levels, notes, every puzzle has a single solution.</p>
+    <div class="plat"><span class="pl">Komputer i telefon · w przeglądarce</span><span class="en">Computer and phone · in the browser</span></div>
+    <div class="links">
+      <a class="btn primary" href="gry/#sudoku"><span class="pl">Graj</span><span class="en">Play</span></a>
+    </div>
+  </article>
+
+  <article class="app">
+    <img src="gry/img/mahjong.png" alt="Mahjong">
+    <h2><span class="pl">Mahjong</span><span class="en">Mahjong</span></h2>
+    <p class="tag pl">Znajdź pary kostek</p>
+    <p class="tag en">Find matching tiles</p>
+    <p class="pl">Klasyczny Żółw i mały układ na telefon, podpowiedzi i tasowanie.</p>
+    <p class="en">Classic Turtle and a small layout for phones, hints and shuffle.</p>
+    <div class="plat"><span class="pl">Komputer i telefon · w przeglądarce</span><span class="en">Computer and phone · in the browser</span></div>
+    <div class="links">
+      <a class="btn primary" href="gry/#mahjong"><span class="pl">Graj</span><span class="en">Play</span></a>
     </div>
   </article>
 
@@ -433,6 +569,22 @@
     host.addEventListener('focusin',on); host.addEventListener('focusout',off);
     host.addEventListener('touchstart',on,{passive:true});
   });
+})();
+</script>
+<script>
+/* Zakładki kategorii; wybrana jest w adresie (#biurowe, #narzedzia, #rozrywka), więc można do niej linkować. */
+(function(){
+  var panels=[].slice.call(document.querySelectorAll('.apps')), links=[].slice.call(document.querySelectorAll('.tabs a'));
+  function show(){
+    var id=location.hash.slice(1);
+    if(!panels.some(function(p){ return p.id===id; })) id='biurowe';
+    panels.forEach(function(p){ p.classList.toggle('off', p.id!==id); });
+    links.forEach(function(a){ a.setAttribute('aria-current', a.hash==='#'+id); });
+  }
+  // bez przewijania strony po kliknięciu zakładki
+  links.forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); history.replaceState(null,'',a.hash); show(); }); });
+  window.addEventListener('hashchange', show);
+  show();
 })();
 </script>
 </body>
