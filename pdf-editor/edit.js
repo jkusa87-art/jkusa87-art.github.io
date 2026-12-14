@@ -5,7 +5,7 @@ import { lineH, baseTop, wrapLines, FONT_FILES, fontKey, scanImages, arrowSegs, 
 import { imageKind, loadLib } from "./pdfops.js";
 
 const $ = id => document.getElementById(id);
-const FAMILY = { sans: "PakerSans", serif: "PakerSerif", mono: "PakerMono" };
+const FAMILY = { sans: "PakerSans", serif: "PakerSerif", mono: "PakerMono", calibri: "PakerCalibri", cambria: "PakerCambria" };
 const DEFAULTS = { font: "sans", size: 14, color: "#000000", b: 0, i: 0 };
 
 // ───────── czcionki (do podglądu w oknie i do pliku PDF – te same pliki) ─────────
@@ -184,8 +184,10 @@ export function initEdit(api) {
         const nm = (fo?.name || tc.styles[it.fontName]?.fontFamily || "") + "";
         if (/bold|black|heavy|semibold/i.test(nm)) bold = 1;
         if (/italic|oblique/i.test(nm)) ital = 1;
-        if (/times|serif(?!.*sans)|georgia|garamond|cambria|palatino|minion|book/i.test(nm) && !/sans/i.test(nm)) fam = "serif";
-        if (/courier|mono|consolas|typewriter/i.test(nm)) fam = "mono";
+        if (/calibri|carlito/i.test(nm)) fam = "calibri";
+        else if (/cambria|caladea/i.test(nm)) fam = "cambria";
+        else if (/times|serif(?!.*sans)|georgia|garamond|palatino|minion|book/i.test(nm) && !/sans/i.test(nm)) fam = "serif";
+        if (fam !== "calibri" && fam !== "cambria" && /courier|mono|consolas|typewriter/i.test(nm)) fam = "mono";
       } catch { /* domyślna czcionka */ }
       c.items.push({ str: it.str, wd: it.width, x: e, y: f, size, rot: (th * 180) / Math.PI, bbox: [Math.min(...xs) - 0.5, Math.min(...ys) - 0.5, Math.max(...xs) + 0.5, Math.max(...ys) + 0.5], fam, bold, ital });
     }
@@ -494,7 +496,7 @@ export function initEdit(api) {
     const del = mk("button", { title: t("pDelete"), innerHTML: '<svg><use href="#i-trash"/></svg>' });
     del.onclick = () => deleteSel();
     if (o?.t === "text") {
-      const fs = mk("select", { title: t("pFont") }, [["sans", "pSans"], ["serif", "pSerif"], ["mono", "pMono"]].map(([v, k]) => mk("option", { value: v, textContent: t(k) })));
+      const fs = mk("select", { title: t("pFont") }, [["sans", "pSans"], ["serif", "pSerif"], ["mono", "pMono"], ["calibri", "pCalibri"], ["cambria", "pCambria"]].map(([v, k]) => mk("option", { value: v, textContent: t(k) })));
       fs.value = o.font;
       fs.onchange = async () => { await ensureFace(fs.value, o.b, o.i); upd(o, { font: fs.value }); };
       const sz = mk("input", { type: "number", min: 4, max: 400, step: 1, value: Math.round(o.size * 10) / 10, title: t("pSize") });
