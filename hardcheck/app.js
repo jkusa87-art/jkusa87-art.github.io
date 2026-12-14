@@ -209,6 +209,6 @@ $('#repClear').addEventListener('click', () => {
 
 renderHome();
 
-if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !window.__TAURI__) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
