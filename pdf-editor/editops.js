@@ -13,6 +13,8 @@ export const FM = {
   sans: { a: 0.905, d: 0.212, gap: 0.033 },
   serif: { a: 0.891, d: 0.216, gap: 0.042 },
   mono: { a: 0.833, d: 0.3, gap: 0 },
+  calibri: { a: 0.952, d: 0.269, gap: 0 },
+  cambria: { a: 0.9, d: 0.25, gap: 0 },
 };
 const fm = o => FM[o.font] || FM.sans;
 /** Wysokość wiersza napisu w jednostkach PDF (domyślna albo o.lh × rozmiar). */
@@ -37,6 +39,8 @@ export function wrapLines(text, w, measure) {
 export const FONT_FILES = {
   "sans": "Arimo_400Regular.ttf", "sans-b": "Arimo_700Bold.ttf", "sans-i": "Arimo_400Regular_Italic.ttf", "sans-bi": "Arimo_700Bold_Italic.ttf",
   "serif": "Tinos_400Regular.ttf", "serif-b": "Tinos_700Bold.ttf", "serif-i": "Tinos_400Regular_Italic.ttf", "serif-bi": "Tinos_700Bold_Italic.ttf",
+  "calibri": "Carlito_400Regular.ttf", "calibri-b": "Carlito_700Bold.ttf", "calibri-i": "Carlito_400Regular_Italic.ttf", "calibri-bi": "Carlito_700Bold_Italic.ttf",
+  "cambria": "Caladea_400Regular.ttf", "cambria-b": "Caladea_700Bold.ttf", "cambria-i": "Caladea_400Regular_Italic.ttf", "cambria-bi": "Caladea_700Bold_Italic.ttf",
   "mono": "Cousine_400Regular.ttf", "mono-b": "Cousine_700Bold.ttf", "mono-i": "Cousine_400Regular_Italic.ttf", "mono-bi": "Cousine_700Bold_Italic.ttf",
 };
 export const fontKey = (family, b, i) => `${family}${b && i ? "-bi" : b ? "-b" : i ? "-i" : ""}`;
