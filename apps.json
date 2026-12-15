@@ -289,6 +289,22 @@
       "category": "narzedzia"
     },
     {
+      "id": "gamepad-calibration",
+      "name": "Gamepad Calibration by Paker",
+      "tagline": {
+        "pl": "skalibruje każdy pad",
+        "en": "calibrates any gamepad"
+      },
+      "description": {
+        "pl": "Narzędzie w przeglądarce: test i kalibracja padów Xbox, PS3, PS4, PS5 i Switch – drift, martwa strefa, zakres drążków, triggery, wibracje.",
+        "en": "Browser tool: test and calibrate Xbox, PS3, PS4, PS5 and Switch gamepads – drift, deadzone, stick range, triggers, rumble."
+      },
+      "webOnly": true,
+      "web": "https://jkusa87-art.github.io/Gamepad-Calibration-by-Paker/",
+      "icon": "https://jkusa87-art.github.io/img/gamepad-calibration.png",
+      "category": "narzedzia"
+    },
+    {
       "id": "pasjans",
       "name": "Pasjans",
       "nameEn": "Solitaire",
