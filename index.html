@@ -43,6 +43,9 @@
   section.info{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:24px}
   section.info h2{margin:0 0 10px;font-size:1.15rem}
   ul.points{margin:0;padding-left:20px}
+  .note{font-size:.9rem;color:var(--muted);align-self:center;padding:8px 0;font-style:italic}
+  .loading{color:var(--muted)}
+  [hidden]{display:none!important}
   footer{color:var(--muted);font-size:.88rem;padding:10px 0 40px}
     .app img{transition:transform .2s}
   .app:hover img,.app:focus-within img{transform:scale(1.05)}
@@ -110,692 +113,22 @@
         <li>updates them from GitHub every time it starts,</li>
         <li>new programs appear in it automatically.</li>
       </ul>
-      <div class="plat">Windows 10 / 11</div>
+      <div class="plat">Windows 10 / 11 · Android</div>
       <div class="links">
-        <a class="btn primary dl" data-repo="Paker-Menedzer" href="https://github.com/jkusa87-art/Paker-Menedzer/releases/latest"><span class="pl">Pobierz</span><span class="en">Download</span></a>
+        <a class="btn primary" id="mgr-dl" href="https://github.com/jkusa87-art/Paker-Menedzer/releases/latest"><span class="pl">Pobierz</span><span class="en">Download</span></a>
         <a class="btn" href="https://github.com/jkusa87-art/Paker-Menedzer/releases/latest" title="Wszystkie wersje / All versions">GitHub</a>
       </div>
     </div>
   </article>
 </div>
 
-<nav class="tabs" aria-label="Kategorie / Categories">
-  <a href="#biurowe"><span class="pl">Biurowe</span><span class="en">Office</span></a>
-  <a href="#narzedzia"><span class="pl">Narzędzia</span><span class="en">Tools</span></a>
-  <a href="#rozrywka"><span class="pl">Rozrywka</span><span class="en">Games</span></a>
-</nav>
+<nav class="tabs" id="tabs" aria-label="Kategorie / Categories"></nav>
 
-<div class="apps" id="biurowe">
-
-  <article class="app">
-    <img src="img/paker.png" data-anim="img/paker-anim.webp" alt="Paker">
-    <h2>Paker</h2>
-    <p class="tag pl">Archiwizator ZIP, RAR, 7z</p>
-    <p class="tag en">ZIP, RAR, 7z archiver</p>
-    <p class="pl">Darmowy zamiennik WinRAR-a i WinZipa. Rozpakowuje ZIP, RAR i 7z, pakuje do ZIP (z hasłem AES-256) i 7z, przesyła pliki między urządzeniami w sieci domowej.</p>
-    <p class="en">A free alternative to WinRAR and WinZip. Extracts ZIP, RAR and 7z, creates ZIP (with AES-256 password) and 7z, and sends files between devices on your home network.</p>
-    <div class="plat">Windows · Android · Linux · SteamOS · <span class="pl">przeglądarka</span><span class="en">web</span></div>
-    <div class="links">
-      <a class="btn primary dl" data-repo="Paker" href="https://github.com/jkusa87-art/Paker/releases/latest"><span class="pl">Pobierz</span><span class="en">Download</span></a>
-      <a class="btn" href="https://apps.microsoft.com/detail/9nngtrhjcnmq">Microsoft Store</a>
-      <a class="btn" href="https://jkusa87-art.github.io/Paker/"><span class="pl">W przeglądarce</span><span class="en">In browser</span></a>
-      <a class="btn" href="https://github.com/jkusa87-art/Paker/releases/latest" title="Wszystkie systemy i wersje / All platforms and versions">GitHub</a>
-    </div>
-    <div class="small"><a href="https://github.com/jkusa87-art/Paker/blob/main/PRIVACY.md"><span class="pl">Polityka prywatności</span><span class="en">Privacy policy</span></a></div>
-  </article>
-
-  <article class="app">
-    <img src="img/pdf-reader.png" data-anim="img/pdf-reader-anim.webp" alt="PDF Reader by Paker">
-    <h2>PDF Reader by Paker</h2>
-    <p class="tag pl">Czytnik PDF bez reklam</p>
-    <p class="tag en">Ad-free PDF reader</p>
-    <p class="pl">Czytanie, wyszukiwanie, druk, wypełnianie formularzy, zakreślanie i podpis odręczny. Bez reklam i bez płatnych subskrypcji.</p>
-    <p class="en">Read, search, print, fill in forms, highlight and sign by hand. No ads and no paid subscriptions.</p>
-    <div class="plat">Windows · Android · Linux · <span class="pl">przeglądarka</span><span class="en">web</span></div>
-    <div class="links">
-      <a class="btn primary dl" data-repo="PDF-Reader-by-Paker" href="https://github.com/jkusa87-art/PDF-Reader-by-Paker/releases/latest"><span class="pl">Pobierz</span><span class="en">Download</span></a>
-      <a class="btn" href="https://apps.microsoft.com/detail/9P5SSN0FFCNV">Microsoft Store</a>
-      <a class="btn" href="https://jkusa87-art.github.io/pdf-reader/"><span class="pl">W przeglądarce</span><span class="en">In browser</span></a>
-      <a class="btn" href="https://github.com/jkusa87-art/PDF-Reader-by-Paker/releases/latest" title="Wszystkie systemy i wersje / All platforms and versions">GitHub</a>
-    </div>
-    <div class="small"><a href="https://github.com/jkusa87-art/PDF-Reader-by-Paker/blob/main/PRIVACY.md"><span class="pl">Polityka prywatności</span><span class="en">Privacy policy</span></a></div>
-  </article>
-
-  <article class="app">
-    <img src="img/office.png" alt="Office by Paker">
-    <h2>Office by Paker</h2>
-    <p class="tag pl">Pakiet biurowy</p>
-    <p class="tag en">Office suite</p>
-    <p class="pl">Napisze, policzy i pokaże: Dokumenty, Tabele i Prezentacje w jednej aplikacji. Otwiera i zapisuje DOCX, XLSX, PPTX oraz ODT, ODS, ODP bez rozjeżdżania się formatowania, zapisuje do PDF i otwiera pliki z hasłem. Ma opcjonalnego asystenta AI z własnym kluczem. Pliki są przetwarzane lokalnie.</p>
-    <p class="en">Writes, calculates and presents: Documents, Spreadsheets and Presentations in one app. Opens and saves DOCX, XLSX, PPTX and ODT, ODS, ODP without breaking the layout, exports to PDF and opens password-protected files. Has an optional AI assistant with your own key. Files are processed locally.</p>
-    <div class="plat">Windows · Android · Linux · <span class="pl">przeglądarka</span><span class="en">web</span></div>
-    <div class="links">
-      <a class="btn primary dl" data-repo="Office-by-Paker" href="https://github.com/jkusa87-art/Office-by-Paker/releases/latest"><span class="pl">Pobierz</span><span class="en">Download</span></a>
-      <a class="btn" href="https://jkusa87-art.github.io/Office-by-Paker/"><span class="pl">W przeglądarce</span><span class="en">In browser</span></a>
-      <a class="btn" href="https://github.com/jkusa87-art/Office-by-Paker/releases/latest" title="Wszystkie systemy i wersje / All platforms and versions">GitHub</a>
-    </div>
-  </article>
-
-  <article class="app">
-    <img src="img/pdf-editor.png" alt="PDF Editor by Paker">
-    <h2>PDF Editor by Paker</h2>
-    <p class="tag pl">Darmowy edytor PDF</p>
-    <p class="tag en">Free PDF editor</p>
-    <p class="pl">Obracanie, usuwanie i przestawianie stron, łączenie i dzielenie plików, zdjęcia na PDF i PDF na obrazy, numery stron, znak wodny, hasło i zmniejszanie rozmiaru. Wszystko na Twoim urządzeniu.</p>
-    <p class="en">Rotate, delete and reorder pages, merge and split files, turn pictures into PDFs and PDFs into pictures, add page numbers, watermarks and passwords, and reduce file size. Everything stays on your device.</p>
-    <div class="plat">Windows · macOS · Android · Linux · <span class="pl">przeglądarka</span><span class="en">web</span></div>
-    <div class="links">
-      <a class="btn primary dl" data-repo="PDF-Editor-by-Paker" href="https://github.com/jkusa87-art/PDF-Editor-by-Paker/releases/latest"><span class="pl">Pobierz</span><span class="en">Download</span></a>
-      <a class="btn" href="https://jkusa87-art.github.io/pdf-editor/"><span class="pl">W przeglądarce</span><span class="en">In browser</span></a>
-      <a class="btn" href="https://github.com/jkusa87-art/PDF-Editor-by-Paker/releases/latest" title="Wszystkie systemy i wersje / All platforms and versions">GitHub</a>
-    </div>
-    <div class="small"><a href="https://github.com/jkusa87-art/PDF-Editor-by-Paker/blob/main/PRIVACY.md"><span class="pl">Polityka prywatności</span><span class="en">Privacy policy</span></a></div>
-  </article>
-
-  <article class="app">
-    <img src="img/print-to-pdf.png" data-anim="img/print-to-pdf-anim.webp" alt="Print to PDF by Paker">
-    <h2>Print to PDF by Paker</h2>
-    <p class="tag pl">Wirtualna drukarka PDF</p>
-    <p class="tag en">Virtual PDF printer</p>
-    <p class="pl">Drukuj do PDF z każdego programu i łącz wydruki, pliki PDF oraz zdjęcia w jeden dokument. Darmowy zamiennik PDFCreatora.</p>
-    <p class="en">Print to PDF from any program and merge printouts, PDF files and images into one document. A free alternative to PDFCreator.</p>
-    <div class="plat">Windows 10 / 11 · <span class="pl">przeglądarka</span><span class="en">web</span></div>
-    <div class="links">
-      <a class="btn primary dl" data-repo="Print-to-PDF-by-Paker" href="https://github.com/jkusa87-art/Print-to-PDF-by-Paker/releases/latest"><span class="pl">Pobierz</span><span class="en">Download</span></a>
-      <a class="btn" href="https://apps.microsoft.com/detail/9NG607LMFVL6">Microsoft Store</a>
-      <a class="btn" href="https://jkusa87-art.github.io/print-to-pdf/"><span class="pl">W przeglądarce</span><span class="en">In browser</span></a>
-      <a class="btn" href="https://github.com/jkusa87-art/Print-to-PDF-by-Paker/releases/latest" title="Wszystkie systemy i wersje / All platforms and versions">GitHub</a>
-    </div>
-    <div class="small"><a href="https://github.com/jkusa87-art/Print-to-PDF-by-Paker/blob/main/PRIVACY.md"><span class="pl">Polityka prywatności</span><span class="en">Privacy policy</span></a></div>
-  </article>
-
+<div id="panels">
+  <p class="loading"><span class="pl">Wczytywanie listy programów…</span><span class="en">Loading the program list…</span></p>
 </div>
+<noscript><p><a href="https://github.com/jkusa87-art?tab=repositories">Wszystkie programy na GitHubie / All apps on GitHub</a></p></noscript>
 
-<div class="apps" id="narzedzia">
-
-  <article class="app">
-    <img src="img/wifi-scanner.png" data-anim="img/wifi-scanner-anim.webp" alt="WiFi Scanner by Paker">
-    <h2>WiFi Scanner by Paker</h2>
-    <p class="tag pl">Skaner sieci Wi-Fi</p>
-    <p class="tag en">Wi-Fi scanner</p>
-    <p class="pl">Znajdzie każdą sieć: sygnał, kanały, zabezpieczenia i rekomendacja najlepszego kanału. Tryb „Szukaj routera” z licznikiem i dźwiękiem. Nic nie jest wysyłane z Twojego urządzenia.</p>
-    <p class="en">Finds every network: signal, channels, security and a best-channel recommendation. "Find router" mode with a live meter and sound. Nothing leaves your device.</p>
-    <div class="plat">Windows · Android · Linux · <span class="pl">przeglądarka</span><span class="en">web</span></div>
-    <div class="links">
-      <a class="btn primary dl" data-repo="WiFi-Scanner-by-Paker" href="https://github.com/jkusa87-art/WiFi-Scanner-by-Paker/releases/latest"><span class="pl">Pobierz</span><span class="en">Download</span></a>
-      <a class="btn" href="https://jkusa87-art.github.io/WiFi-Scanner-by-Paker/"><span class="pl">W przeglądarce</span><span class="en">In browser</span></a>
-      <a class="btn" href="https://github.com/jkusa87-art/WiFi-Scanner-by-Paker/releases/latest" title="Wszystkie systemy i wersje / All platforms and versions">GitHub</a>
-    </div>
-  </article>
-
-  <article class="app">
-    <img src="img/disk-tools.png" alt="Disk Tools by Paker">
-    <h2>Disk Tools by Paker</h2>
-    <p class="tag pl">Sprawdzi każdy dysk</p>
-    <p class="tag en">Checks every drive</p>
-    <p class="pl">SMART, prędkość i pliki różnej wielkości, bufor SLC, skan powierzchni oraz test prawdziwej pojemności pendrive'ów i kart, który wykrywa podróbki. Nic nie jest wysyłane z Twojego komputera.</p>
-    <p class="en">SMART, speed and file-size tests, SLC cache, surface scan and a real-capacity test for USB sticks and cards that detects fakes. Nothing leaves your computer.</p>
-    <div class="plat">Windows · Linux</div>
-    <div class="links">
-      <a class="btn primary dl" data-repo="Disk-Tools-by-Paker" href="https://github.com/jkusa87-art/Disk-Tools-by-Paker/releases/latest"><span class="pl">Pobierz</span><span class="en">Download</span></a>
-      <a class="btn" href="https://github.com/jkusa87-art/Disk-Tools-by-Paker/releases/latest" title="Wszystkie systemy i wersje / All platforms and versions">GitHub</a>
-    </div>
-  </article>
-
-  <article class="app">
-    <img src="img/partition-tools.png" alt="Partition Tools by Paker">
-    <h2>Partition Tools by Paker</h2>
-    <p class="tag pl">Twoje dyski jak na dłoni</p>
-    <p class="tag en">Your drives at a glance</p>
-    <p class="pl">Mapa dysków i partycji, zajętość, typ, BitLocker, podpowiedź, co blokuje powiększenie partycji, i raport tekstowy. Wersja 0.1 tylko odczytuje dyski – niczego na nich nie zmienia.</p>
-    <p class="en">A map of drives and partitions with usage, type, BitLocker, a hint about what blocks extending a partition, and a text report. Version 0.1 only reads your drives – it changes nothing. Polish interface.</p>
-    <div class="plat">Windows</div>
-    <div class="links">
-      <a class="btn primary dl" data-repo="Partition-Tools-by-Paker" href="https://github.com/jkusa87-art/Partition-Tools-by-Paker/releases/latest"><span class="pl">Pobierz</span><span class="en">Download</span></a>
-      <a class="btn" href="https://github.com/jkusa87-art/Partition-Tools-by-Paker/releases/latest" title="Wszystkie wersje / All versions">GitHub</a>
-    </div>
-  </article>
-
-  <article class="app">
-    <img src="img/qr.png" data-anim="img/qr-anim.webp" alt="QR by Paker">
-    <h2>QR by Paker</h2>
-    <p class="tag pl">Skaner i generator kodów QR</p>
-    <p class="tag en">QR code scanner and generator</p>
-    <p class="pl">Zeskanuje i zrobi każdy kod: odczyt kamerą, ze zdjęcia i z ekranu oraz tworzenie kodów (link, Wi-Fi, kontakt, SMS…) z własnymi kolorami i logo. Nic nie jest wysyłane z Twojego urządzenia.</p>
-    <p class="en">Scans and makes every code: scan with the camera, from a picture or from the screen, and create codes (link, Wi-Fi, contact, SMS…) with your own colors and logo. Nothing leaves your device.</p>
-    <div class="plat">Windows · Android · Linux · <span class="pl">przeglądarka</span><span class="en">web</span></div>
-    <div class="links">
-      <a class="btn primary dl" data-repo="QR-by-Paker" href="https://github.com/jkusa87-art/QR-by-Paker/releases/latest"><span class="pl">Pobierz</span><span class="en">Download</span></a>
-      <a class="btn" href="https://jkusa87-art.github.io/QR-by-Paker/"><span class="pl">W przeglądarce</span><span class="en">In browser</span></a>
-      <a class="btn" href="https://github.com/jkusa87-art/QR-by-Paker/releases/latest" title="Wszystkie systemy i wersje / All platforms and versions">GitHub</a>
-    </div>
-  </article>
-
-  <article class="app">
-    <img src="img/ip-scanner.png" data-anim="img/ip-scanner-anim.webp" alt="IP Scanner by Paker">
-    <h2>IP Scanner by Paker</h2>
-    <p class="tag pl">Darmowy skaner sieci lokalnej</p>
-    <p class="tag en">Free local network scanner</p>
-    <p class="pl">Znajduje urządzenia w sieci: adresy IP i MAC, nazwy, producentów i otwarte porty. Wykrywa nowe urządzenia, budzi komputery przez sieć (Wake-on-LAN) i eksportuje wyniki do Excela. Skanuj tylko własne sieci.</p>
-    <p class="en">Finds the devices on your network: IP and MAC addresses, names, vendors and open ports. Spots new devices, wakes computers over the network (Wake-on-LAN) and exports results to Excel. Only scan your own networks.</p>
-    <div class="plat">Windows 10 / 11</div>
-    <div class="links">
-      <a class="btn primary dl" data-repo="IP-Scanner-by-Paker" href="https://github.com/jkusa87-art/IP-Scanner-by-Paker/releases/latest"><span class="pl">Pobierz</span><span class="en">Download</span></a>
-      <a class="btn" href="https://github.com/jkusa87-art/IP-Scanner-by-Paker/releases/latest" title="Wszystkie wersje / All versions">GitHub</a>
-    </div>
-  </article>
-
-  <article class="app">
-    <img src="img/cleaner-pro.png" data-anim="img/cleaner-pro-anim.webp" alt="Cleaner Pro by Paker">
-    <h2>Cleaner Pro by Paker</h2>
-    <p class="tag pl">Czyści i przyspiesza Windows</p>
-    <p class="tag en">Cleans and speeds up Windows</p>
-    <p class="pl">Darmowy zamiennik CCleanera: czyści pliki tymczasowe i rejestr (z kopią zapasową), zarządza autostartem i programami, usuwa dodatki z przeglądarek, blokuje reklamy, wyłącza telemetrię i powiadomienia oraz usuwa zbędne aplikacje Windows. Bez reklam i bez konta.</p>
-    <p class="en">A free CCleaner alternative: cleans temp files and the registry (with a backup), manages startup items and programs, removes browser extensions, blocks ads, turns off telemetry and notifications, and removes bloatware apps. No ads, no account.</p>
-    <div class="plat">Windows 10 / 11</div>
-    <div class="links">
-      <a class="btn primary dl" data-repo="Cleaner-Pro-by-Paker" href="https://github.com/jkusa87-art/Cleaner-Pro-by-Paker/releases/latest"><span class="pl">Pobierz</span><span class="en">Download</span></a>
-      <a class="btn" href="https://github.com/jkusa87-art/Cleaner-Pro-by-Paker/releases/latest" title="Wszystkie wersje / All versions">GitHub</a>
-    </div>
-  </article>
-
-  <article class="app">
-    <img src="img/battery-info.png" data-anim="img/battery-info-anim.webp" alt="Battery Info by Paker">
-    <h2>Battery Info by Paker</h2>
-    <p class="tag pl">Zbada każdą baterię</p>
-    <p class="tag en">Checks every battery</p>
-    <p class="pl">Darmowy zamiennik BatteryInfo i Ampere: prąd ładowania i poboru w mA, moc w W, napięcie, poziom, zdrowie i zużycie baterii, liczba cykli, pojemność, temperatura oraz wykres na żywo. Działa na laptopie z Windows i na telefonie z Androidem. Nic nie jest wysyłane z Twojego urządzenia.</p>
-    <p class="en">A free alternative to BatteryInfo and Ampere: charge and discharge current in mA, power in W, voltage, level, battery health and wear, cycle count, capacity, temperature and a live graph. Works on Windows laptops and Android phones. Nothing leaves your device.</p>
-    <div class="plat">Windows 10 / 11 · Android · Linux</div>
-    <div class="links">
-      <a class="btn primary dl" data-repo="Battery-Info-by-Paker" href="https://github.com/jkusa87-art/Battery-Info-by-Paker/releases/latest"><span class="pl">Pobierz</span><span class="en">Download</span></a>
-      <a class="btn" href="https://github.com/jkusa87-art/Battery-Info-by-Paker/releases/latest" title="Wszystkie wersje / All versions">GitHub</a>
-    </div>
-  </article>
-
-  <article class="app">
-    <img src="img/hardcheck.png" alt="HardCheck by Paker">
-    <h2>HardCheck</h2>
-    <p class="tag pl">Test sprzętu przed zakupem</p>
-    <p class="tag en">Hardware test before you buy</p>
-    <p class="pl">Sprawdzi matrycę (martwe piksele, plamy), dotyk, klawiaturę, kamerę, mikrofon, głośniki, baterię, czujniki, procesor i kartę graficzną. Zrobi wszystkie testy naraz albo tylko wybrany, a na końcu da raport. Działa w przeglądarce na telefonie i komputerze, nic nie jest wysyłane z Twojego urządzenia.</p>
-    <p class="en">Checks the display (dead pixels, stains), touch, keyboard, camera, microphone, speakers, battery, sensors, CPU and GPU. Run every test at once or just one, then get a report. Works in the browser on phone and computer, nothing leaves your device.</p>
-    <div class="plat">Windows 10 / 11 · <span class="pl">przeglądarka</span><span class="en">web</span> · Android · Linux · macOS</div>
-    <div class="links">
-      <a class="btn primary dl" data-repo="HardCheck-by-Paker" href="https://github.com/jkusa87-art/HardCheck-by-Paker/releases/latest"><span class="pl">Pobierz</span><span class="en">Download</span></a>
-      <a class="btn" href="https://jkusa87-art.github.io/hardcheck/"><span class="pl">W przeglądarce</span><span class="en">In browser</span></a>
-      <a class="btn" href="https://github.com/jkusa87-art/HardCheck-by-Paker/releases/latest" title="Wszystkie wersje / All versions">GitHub</a>
-    </div>
-  </article>
-
-</div>
-
-<div class="apps" id="rozrywka">
-  <h3 class="cat"><span class="pl">Karciane</span><span class="en">Card games</span></h3>
-  <article class="app">
-    <img src="gry/img/pasjans.png" data-anim="gry/img/pasjans-anim.webp" alt="Pasjans" loading="lazy">
-    <h2><span class="pl">Pasjans</span><span class="en">Solitaire</span></h2>
-    <p class="tag pl">Klasyczny Klondike</p>
-    <p class="tag en">Classic Klondike</p>
-    <p class="pl">Układaj karty od asa do króla. Dobieranie po 1 lub po 3, cofanie ruchów.</p>
-    <p class="en">Build from ace to king. Draw 1 or 3, unlimited undo.</p>
-    <div class="plat"><span class="pl">Komputer i telefon · w przeglądarce</span><span class="en">Computer and phone · in the browser</span></div>
-    <div class="links">
-      <a class="btn primary" href="gry/#pasjans"><span class="pl">Graj</span><span class="en">Play</span></a>
-    </div>
-  </article>
-  <article class="app">
-    <img src="gry/img/pajak.png" data-anim="gry/img/pajak-anim.webp" alt="Pająk" loading="lazy">
-    <h2><span class="pl">Pająk</span><span class="en">Spider</span></h2>
-    <p class="tag pl">1, 2 lub 4 kolory</p>
-    <p class="tag en">1, 2 or 4 suits</p>
-    <p class="pl">Pasjans pająk w trzech poziomach: 1, 2 lub 4 kolory.</p>
-    <p class="en">Spider solitaire with 1, 2 or 4 suits.</p>
-    <div class="plat"><span class="pl">Komputer i telefon · w przeglądarce</span><span class="en">Computer and phone · in the browser</span></div>
-    <div class="links">
-      <a class="btn primary" href="gry/#pajak"><span class="pl">Graj</span><span class="en">Play</span></a>
-    </div>
-  </article>
-  <article class="app">
-    <img src="gry/img/freecell.png" data-anim="gry/img/freecell-anim.webp" alt="FreeCell" loading="lazy">
-    <h2><span class="pl">FreeCell</span><span class="en">FreeCell</span></h2>
-    <p class="tag pl">Wszystkie karty odkryte</p>
-    <p class="tag en">All cards visible</p>
-    <p class="pl">Pasjans dla myślących – cztery wolne pola i żadnych zakrytych kart.</p>
-    <p class="en">Solitaire for thinkers – four free cells and no hidden cards.</p>
-    <div class="plat"><span class="pl">Komputer i telefon · w przeglądarce</span><span class="en">Computer and phone · in the browser</span></div>
-    <div class="links">
-      <a class="btn primary" href="gry/#freecell"><span class="pl">Graj</span><span class="en">Play</span></a>
-    </div>
-  </article>
-  <article class="app">
-    <img src="gry/img/kierki.png" data-anim="gry/img/kierki-anim.webp" alt="Kierki" loading="lazy">
-    <h2><span class="pl">Kierki</span><span class="en">Hearts</span></h2>
-    <p class="tag pl">Z trzema graczami komputerowymi</p>
-    <p class="tag en">Against three computer players</p>
-    <p class="pl">Gra karciana dla czterech osób – trzech rywali to komputer.</p>
-    <p class="en">A four-player trick game – three rivals are computer players.</p>
-    <div class="plat"><span class="pl">Komputer i telefon · w przeglądarce</span><span class="en">Computer and phone · in the browser</span></div>
-    <div class="links">
-      <a class="btn primary" href="gry/#kierki"><span class="pl">Graj</span><span class="en">Play</span></a>
-    </div>
-  </article>
-  <article class="app">
-    <img src="gry/img/piramida.png" data-anim="gry/img/piramida-anim.webp" alt="Piramida" loading="lazy">
-    <h2><span class="pl">Piramida</span><span class="en">Pyramid</span></h2>
-    <p class="tag pl">Zbieraj pary do 13</p>
-    <p class="tag en">Pair up to 13</p>
-    <p class="pl">Zdejmij całą piramidę, łącząc karty, które razem dają 13.</p>
-    <p class="en">Clear the pyramid by pairing cards that add up to 13.</p>
-    <div class="plat"><span class="pl">Komputer i telefon · w przeglądarce</span><span class="en">Computer and phone · in the browser</span></div>
-    <div class="links">
-      <a class="btn primary" href="gry/#piramida"><span class="pl">Graj</span><span class="en">Play</span></a>
-    </div>
-  </article>
-  <article class="app">
-    <img src="gry/img/tripeaks.png" data-anim="gry/img/tripeaks-anim.webp" alt="TriPeaks" loading="lazy">
-    <h2><span class="pl">TriPeaks</span><span class="en">TriPeaks</span></h2>
-    <p class="tag pl">Trzy szczyty, długie serie</p>
-    <p class="tag en">Three peaks, long streaks</p>
-    <p class="pl">Zbieraj karty o jeden wyższe lub niższe – im dłuższa seria, tym więcej punktów.</p>
-    <p class="en">Play cards one higher or lower – the longer the streak, the more points.</p>
-    <div class="plat"><span class="pl">Komputer i telefon · w przeglądarce</span><span class="en">Computer and phone · in the browser</span></div>
-    <div class="links">
-      <a class="btn primary" href="gry/#tripeaks"><span class="pl">Graj</span><span class="en">Play</span></a>
-    </div>
-  </article>
-  <article class="app">
-    <img src="gry/img/oko.png" alt="Oko" loading="lazy">
-    <h2><span class="pl">Oko</span><span class="en">Blackjack</span></h2>
-    <p class="tag pl">Kto bliżej 21</p>
-    <p class="tag en">Closest to 21</p>
-    <p class="pl">Blackjack przeciwko krupierowi: dobieraj, pasuj albo podwajaj stawkę.</p>
-    <p class="en">Blackjack against the dealer: hit, stand or double down.</p>
-    <div class="plat"><span class="pl">Komputer i telefon · w przeglądarce</span><span class="en">Computer and phone · in the browser</span></div>
-    <div class="links">
-      <a class="btn primary" href="gry/#oko"><span class="pl">Graj</span><span class="en">Play</span></a>
-    </div>
-  </article>
-  <article class="app">
-    <img src="gry/img/wojna.png" alt="Wojna" loading="lazy">
-    <h2><span class="pl">Wojna</span><span class="en">War</span></h2>
-    <p class="tag pl">Wyższa karta wygrywa</p>
-    <p class="tag en">Higher card wins</p>
-    <p class="pl">Prosta gra karciana dla relaksu – odkrywaj karty i zbieraj cały stos.</p>
-    <p class="en">A relaxing card game – flip cards and collect the whole pile.</p>
-    <div class="plat"><span class="pl">Komputer i telefon · w przeglądarce</span><span class="en">Computer and phone · in the browser</span></div>
-    <div class="links">
-      <a class="btn primary" href="gry/#wojna"><span class="pl">Graj</span><span class="en">Play</span></a>
-    </div>
-  </article>
-  <h3 class="cat"><span class="pl">Planszowe</span><span class="en">Board games</span></h3>
-  <article class="app">
-    <img src="gry/img/kolko.png" alt="Kółko i krzyżyk" loading="lazy">
-    <h2><span class="pl">Kółko i krzyżyk</span><span class="en">Tic-tac-toe</span></h2>
-    <p class="tag pl">3×3 i 5 w rzędzie</p>
-    <p class="tag en">3×3 and five in a row</p>
-    <p class="pl">Klasyczna gra z komputerem, także duża plansza na pięć w rzędzie.</p>
-    <p class="en">The classic against the computer, plus a big board for five in a row.</p>
-    <div class="plat"><span class="pl">Komputer i telefon · w przeglądarce</span><span class="en">Computer and phone · in the browser</span></div>
-    <div class="links">
-      <a class="btn primary" href="gry/#kolko"><span class="pl">Graj</span><span class="en">Play</span></a>
-    </div>
-  </article>
-  <article class="app">
-    <img src="gry/img/czworki.png" alt="Czwórki" loading="lazy">
-    <h2><span class="pl">Czwórki</span><span class="en">Connect 4</span></h2>
-    <p class="tag pl">Cztery w jednej linii</p>
-    <p class="tag en">Four in a line</p>
-    <p class="pl">Wrzucaj krążki i połącz cztery w poziomie, pionie lub po skosie.</p>
-    <p class="en">Drop discs and connect four in any direction.</p>
-    <div class="plat"><span class="pl">Komputer i telefon · w przeglądarce</span><span class="en">Computer and phone · in the browser</span></div>
-    <div class="links">
-      <a class="btn primary" href="gry/#czworki"><span class="pl">Graj</span><span class="en">Play</span></a>
-    </div>
-  </article>
-  <article class="app">
-    <img src="gry/img/statki.png" alt="Statki" loading="lazy">
-    <h2><span class="pl">Statki</span><span class="en">Battleship</span></h2>
-    <p class="tag pl">Zatop flotę komputera</p>
-    <p class="tag en">Sink the computer fleet</p>
-    <p class="pl">Ustaw flotę i zgadnij, gdzie ukrył się przeciwnik.</p>
-    <p class="en">Place your fleet and guess where the enemy hides.</p>
-    <div class="plat"><span class="pl">Komputer i telefon · w przeglądarce</span><span class="en">Computer and phone · in the browser</span></div>
-    <div class="links">
-      <a class="btn primary" href="gry/#statki"><span class="pl">Graj</span><span class="en">Play</span></a>
-    </div>
-  </article>
-  <article class="app">
-    <img src="gry/img/warcaby.png" alt="Warcaby" loading="lazy">
-    <h2><span class="pl">Warcaby</span><span class="en">Checkers</span></h2>
-    <p class="tag pl">Bicie obowiązkowe</p>
-    <p class="tag en">Captures are mandatory</p>
-    <p class="pl">Warcaby z komputerem na trzech poziomach trudności.</p>
-    <p class="en">Checkers against the computer on three levels.</p>
-    <div class="plat"><span class="pl">Komputer i telefon · w przeglądarce</span><span class="en">Computer and phone · in the browser</span></div>
-    <div class="links">
-      <a class="btn primary" href="gry/#warcaby"><span class="pl">Graj</span><span class="en">Play</span></a>
-    </div>
-  </article>
-  <article class="app">
-    <img src="gry/img/szachy.png" alt="Szachy" loading="lazy">
-    <h2><span class="pl">Szachy</span><span class="en">Chess</span></h2>
-    <p class="tag pl">Pełne zasady, z komputerem</p>
-    <p class="tag en">Full rules, vs the computer</p>
-    <p class="pl">Szachy z roszadą, biciem w przelocie i promocją. Trzy poziomy komputera.</p>
-    <p class="en">Chess with castling, en passant and promotion. Three computer levels.</p>
-    <div class="plat"><span class="pl">Komputer i telefon · w przeglądarce</span><span class="en">Computer and phone · in the browser</span></div>
-    <div class="links">
-      <a class="btn primary" href="gry/#szachy"><span class="pl">Graj</span><span class="en">Play</span></a>
-    </div>
-  </article>
-  <h3 class="cat"><span class="pl">Logiczne</span><span class="en">Logic & puzzles</span></h3>
-  <article class="app">
-    <img src="gry/img/saper.png" data-anim="gry/img/saper-anim.webp" alt="Saper" loading="lazy">
-    <h2><span class="pl">Saper</span><span class="en">Minesweeper</span></h2>
-    <p class="tag pl">Trzy poziomy</p>
-    <p class="tag en">Three levels</p>
-    <p class="pl">Trzy poziomy trudności, pierwsze kliknięcie zawsze bezpieczne.</p>
-    <p class="en">Three levels, the first click is always safe.</p>
-    <div class="plat"><span class="pl">Komputer i telefon · w przeglądarce</span><span class="en">Computer and phone · in the browser</span></div>
-    <div class="links">
-      <a class="btn primary" href="gry/#saper"><span class="pl">Graj</span><span class="en">Play</span></a>
-    </div>
-  </article>
-  <article class="app">
-    <img src="gry/img/sudoku.png" data-anim="gry/img/sudoku-anim.webp" alt="Sudoku" loading="lazy">
-    <h2><span class="pl">Sudoku</span><span class="en">Sudoku</span></h2>
-    <p class="tag pl">Cyfry od 1 do 9</p>
-    <p class="tag en">Digits 1 to 9</p>
-    <p class="pl">Trzy poziomy, notatki, każda plansza ma jedno rozwiązanie.</p>
-    <p class="en">Three levels, notes, every puzzle has one solution.</p>
-    <div class="plat"><span class="pl">Komputer i telefon · w przeglądarce</span><span class="en">Computer and phone · in the browser</span></div>
-    <div class="links">
-      <a class="btn primary" href="gry/#sudoku"><span class="pl">Graj</span><span class="en">Play</span></a>
-    </div>
-  </article>
-  <article class="app">
-    <img src="gry/img/mahjong.png" data-anim="gry/img/mahjong-anim.webp" alt="Mahjong" loading="lazy">
-    <h2><span class="pl">Mahjong</span><span class="en">Mahjong</span></h2>
-    <p class="tag pl">Znajdź pary kostek</p>
-    <p class="tag en">Find matching tiles</p>
-    <p class="pl">Klasyczny Żółw i mały układ na telefon, podpowiedzi i tasowanie.</p>
-    <p class="en">Classic Turtle and a small layout for phones, hints and shuffle.</p>
-    <div class="plat"><span class="pl">Komputer i telefon · w przeglądarce</span><span class="en">Computer and phone · in the browser</span></div>
-    <div class="links">
-      <a class="btn primary" href="gry/#mahjong"><span class="pl">Graj</span><span class="en">Play</span></a>
-    </div>
-  </article>
-  <article class="app">
-    <img src="gry/img/2048.png" alt="2048" loading="lazy">
-    <h2><span class="pl">2048</span><span class="en">2048</span></h2>
-    <p class="tag pl">Łącz te same liczby</p>
-    <p class="tag en">Merge equal numbers</p>
-    <p class="pl">Przesuwaj kafelki i łącz je, aż powstanie 2048.</p>
-    <p class="en">Slide tiles and merge them until you reach 2048.</p>
-    <div class="plat"><span class="pl">Komputer i telefon · w przeglądarce</span><span class="en">Computer and phone · in the browser</span></div>
-    <div class="links">
-      <a class="btn primary" href="gry/#2048"><span class="pl">Graj</span><span class="en">Play</span></a>
-    </div>
-  </article>
-  <article class="app">
-    <img src="gry/img/hanoi.png" alt="Wieże Hanoi" loading="lazy">
-    <h2><span class="pl">Wieże Hanoi</span><span class="en">Tower of Hanoi</span></h2>
-    <p class="tag pl">Przenieś wszystkie krążki</p>
-    <p class="tag en">Move every disc</p>
-    <p class="pl">Przenieś wieżę na inny słupek, nigdy nie kładąc większego na mniejszym.</p>
-    <p class="en">Move the tower to another peg, never putting a larger disc on a smaller one.</p>
-    <div class="plat"><span class="pl">Komputer i telefon · w przeglądarce</span><span class="en">Computer and phone · in the browser</span></div>
-    <div class="links">
-      <a class="btn primary" href="gry/#hanoi"><span class="pl">Graj</span><span class="en">Play</span></a>
-    </div>
-  </article>
-  <article class="app">
-    <img src="gry/img/lights.png" alt="Lights Out" loading="lazy">
-    <h2><span class="pl">Lights Out</span><span class="en">Lights Out</span></h2>
-    <p class="tag pl">Zgaś wszystkie światła</p>
-    <p class="tag en">Switch all lights off</p>
-    <p class="pl">Kliknięcie zmienia pole i jego sąsiadów. Zgaś całą planszę.</p>
-    <p class="en">A click toggles a cell and its neighbours. Turn the whole board off.</p>
-    <div class="plat"><span class="pl">Komputer i telefon · w przeglądarce</span><span class="en">Computer and phone · in the browser</span></div>
-    <div class="links">
-      <a class="btn primary" href="gry/#lights"><span class="pl">Graj</span><span class="en">Play</span></a>
-    </div>
-  </article>
-  <article class="app">
-    <img src="gry/img/nonogram.png" alt="Nonogram" loading="lazy">
-    <h2><span class="pl">Nonogram</span><span class="en">Nonogram</span></h2>
-    <p class="tag pl">Obrazek z liczb</p>
-    <p class="tag en">A picture from numbers</p>
-    <p class="pl">Zamalowuj pola według liczb przy wierszach i kolumnach.</p>
-    <p class="en">Fill cells according to the numbers beside each row and column.</p>
-    <div class="plat"><span class="pl">Komputer i telefon · w przeglądarce</span><span class="en">Computer and phone · in the browser</span></div>
-    <div class="links">
-      <a class="btn primary" href="gry/#nonogram"><span class="pl">Graj</span><span class="en">Play</span></a>
-    </div>
-  </article>
-  <article class="app">
-    <img src="gry/img/kakuro.png" alt="Kakuro" loading="lazy">
-    <h2><span class="pl">Kakuro</span><span class="en">Kakuro</span></h2>
-    <p class="tag pl">Krzyżówka z sum</p>
-    <p class="tag en">A crossword of sums</p>
-    <p class="pl">Wpisz cyfry 1–9 tak, by dawały podane sumy i się nie powtarzały.</p>
-    <p class="en">Enter digits 1–9 that make the given sums without repeating.</p>
-    <div class="plat"><span class="pl">Komputer i telefon · w przeglądarce</span><span class="en">Computer and phone · in the browser</span></div>
-    <div class="links">
-      <a class="btn primary" href="gry/#kakuro"><span class="pl">Graj</span><span class="en">Play</span></a>
-    </div>
-  </article>
-  <article class="app">
-    <img src="gry/img/memory.png" alt="Memory" loading="lazy">
-    <h2><span class="pl">Memory</span><span class="en">Memory</span></h2>
-    <p class="tag pl">Znajdź pary obrazków</p>
-    <p class="tag en">Find matching pairs</p>
-    <p class="pl">Odkrywaj karty i szukaj par. Trzy rozmiary planszy.</p>
-    <p class="en">Flip cards and find pairs. Three board sizes.</p>
-    <div class="plat"><span class="pl">Komputer i telefon · w przeglądarce</span><span class="en">Computer and phone · in the browser</span></div>
-    <div class="links">
-      <a class="btn primary" href="gry/#memory"><span class="pl">Graj</span><span class="en">Play</span></a>
-    </div>
-  </article>
-  <article class="app">
-    <img src="gry/img/flow.png" alt="Pętla" loading="lazy">
-    <h2><span class="pl">Pętla</span><span class="en">Flow</span></h2>
-    <p class="tag pl">Połącz pary kolorów</p>
-    <p class="tag en">Connect the colours</p>
-    <p class="pl">Połącz pary kropek ścieżkami, które się nie przecinają.</p>
-    <p class="en">Connect matching dots with paths that never cross.</p>
-    <div class="plat"><span class="pl">Komputer i telefon · w przeglądarce</span><span class="en">Computer and phone · in the browser</span></div>
-    <div class="links">
-      <a class="btn primary" href="gry/#flow"><span class="pl">Graj</span><span class="en">Play</span></a>
-    </div>
-  </article>
-  <article class="app">
-    <img src="gry/img/mastermind.png" alt="Mastermind" loading="lazy">
-    <h2><span class="pl">Mastermind</span><span class="en">Mastermind</span></h2>
-    <p class="tag pl">Odgadnij kod</p>
-    <p class="tag en">Crack the code</p>
-    <p class="pl">Odgadnij ukryty kod z kolorów na podstawie podpowiedzi.</p>
-    <p class="en">Crack the hidden colour code using the feedback pegs.</p>
-    <div class="plat"><span class="pl">Komputer i telefon · w przeglądarce</span><span class="en">Computer and phone · in the browser</span></div>
-    <div class="links">
-      <a class="btn primary" href="gry/#mastermind"><span class="pl">Graj</span><span class="en">Play</span></a>
-    </div>
-  </article>
-  <h3 class="cat"><span class="pl">Słowne</span><span class="en">Word games</span></h3>
-  <article class="app">
-    <img src="gry/img/wisielec.png" alt="Wisielec" loading="lazy">
-    <h2><span class="pl">Wisielec</span><span class="en">Hangman</span></h2>
-    <p class="tag pl">Zgadnij słowo</p>
-    <p class="tag en">Guess the word</p>
-    <p class="pl">Odgaduj litery, zanim skończą się szanse.</p>
-    <p class="en">Guess letters before you run out of tries.</p>
-    <div class="plat"><span class="pl">Komputer i telefon · w przeglądarce</span><span class="en">Computer and phone · in the browser</span></div>
-    <div class="links">
-      <a class="btn primary" href="gry/#wisielec"><span class="pl">Graj</span><span class="en">Play</span></a>
-    </div>
-  </article>
-  <article class="app">
-    <img src="gry/img/wordle.png" alt="Wordle po polsku" loading="lazy">
-    <h2><span class="pl">Wordle po polsku</span><span class="en">Polish Wordle</span></h2>
-    <p class="tag pl">Pięć liter, sześć prób</p>
-    <p class="tag en">Five letters, six tries</p>
-    <p class="pl">Odgadnij polskie słowo – kolory podpowiadają, które litery pasują.</p>
-    <p class="en">Guess the Polish word – colours show which letters fit.</p>
-    <div class="plat"><span class="pl">Komputer i telefon · w przeglądarce</span><span class="en">Computer and phone · in the browser</span></div>
-    <div class="links">
-      <a class="btn primary" href="gry/#wordle"><span class="pl">Graj</span><span class="en">Play</span></a>
-    </div>
-  </article>
-  <article class="app">
-    <img src="gry/img/krzyzowka.png" alt="Krzyżówka" loading="lazy">
-    <h2><span class="pl">Krzyżówka</span><span class="en">Crossword</span></h2>
-    <p class="tag pl">Hasła i krzyżujące się słowa</p>
-    <p class="tag en">Clues and crossing words</p>
-    <p class="pl">Rozwiąż małą krzyżówkę z podpowiedziami po polsku.</p>
-    <p class="en">Solve a small crossword with Polish clues.</p>
-    <div class="plat"><span class="pl">Komputer i telefon · w przeglądarce</span><span class="en">Computer and phone · in the browser</span></div>
-    <div class="links">
-      <a class="btn primary" href="gry/#krzyzowka"><span class="pl">Graj</span><span class="en">Play</span></a>
-    </div>
-  </article>
-  <article class="app">
-    <img src="gry/img/wyszukiwanie.png" alt="Wyszukiwanie słów" loading="lazy">
-    <h2><span class="pl">Wyszukiwanie słów</span><span class="en">Word search</span></h2>
-    <p class="tag pl">Znajdź ukryte słowa</p>
-    <p class="tag en">Find hidden words</p>
-    <p class="pl">Znajdź na planszy wszystkie słowa z listy.</p>
-    <p class="en">Find every word from the list on the grid.</p>
-    <div class="plat"><span class="pl">Komputer i telefon · w przeglądarce</span><span class="en">Computer and phone · in the browser</span></div>
-    <div class="links">
-      <a class="btn primary" href="gry/#wyszukiwanie"><span class="pl">Graj</span><span class="en">Play</span></a>
-    </div>
-  </article>
-  <h3 class="cat"><span class="pl">Zręcznościowe</span><span class="en">Arcade</span></h3>
-  <article class="app">
-    <img src="gry/img/waz.png" alt="Wąż" loading="lazy">
-    <h2><span class="pl">Wąż</span><span class="en">Snake</span></h2>
-    <p class="tag pl">Zjadaj i rośnij</p>
-    <p class="tag en">Eat and grow</p>
-    <p class="pl">Steruj wężem, zbieraj jedzenie i nie uderz w ścianę ani w siebie.</p>
-    <p class="en">Steer the snake, eat food and avoid walls and yourself.</p>
-    <div class="plat"><span class="pl">Komputer i telefon · w przeglądarce</span><span class="en">Computer and phone · in the browser</span></div>
-    <div class="links">
-      <a class="btn primary" href="gry/#waz"><span class="pl">Graj</span><span class="en">Play</span></a>
-    </div>
-  </article>
-  <article class="app">
-    <img src="gry/img/tetris.png" alt="Tetris" loading="lazy">
-    <h2><span class="pl">Tetris</span><span class="en">Tetris</span></h2>
-    <p class="tag pl">Układaj klocki</p>
-    <p class="tag en">Stack the blocks</p>
-    <p class="pl">Układaj spadające klocki w pełne linie.</p>
-    <p class="en">Stack falling blocks into complete lines.</p>
-    <div class="plat"><span class="pl">Komputer i telefon · w przeglądarce</span><span class="en">Computer and phone · in the browser</span></div>
-    <div class="links">
-      <a class="btn primary" href="gry/#tetris"><span class="pl">Graj</span><span class="en">Play</span></a>
-    </div>
-  </article>
-  <article class="app">
-    <img src="gry/img/breakout.png" alt="Arkanoid" loading="lazy">
-    <h2><span class="pl">Arkanoid</span><span class="en">Breakout</span></h2>
-    <p class="tag pl">Rozbij wszystkie cegły</p>
-    <p class="tag en">Smash all the bricks</p>
-    <p class="pl">Odbijaj piłkę paletką i rozbijaj cegły.</p>
-    <p class="en">Bounce the ball with the paddle and smash the bricks.</p>
-    <div class="plat"><span class="pl">Komputer i telefon · w przeglądarce</span><span class="en">Computer and phone · in the browser</span></div>
-    <div class="links">
-      <a class="btn primary" href="gry/#breakout"><span class="pl">Graj</span><span class="en">Play</span></a>
-    </div>
-  </article>
-  <article class="app">
-    <img src="gry/img/pong.png" alt="Pong" loading="lazy">
-    <h2><span class="pl">Pong</span><span class="en">Pong</span></h2>
-    <p class="tag pl">Pojedynek z komputerem</p>
-    <p class="tag en">Duel the computer</p>
-    <p class="pl">Klasyczny pojedynek paletek do siedmiu punktów.</p>
-    <p class="en">The classic paddle duel to seven points.</p>
-    <div class="plat"><span class="pl">Komputer i telefon · w przeglądarce</span><span class="en">Computer and phone · in the browser</span></div>
-    <div class="links">
-      <a class="btn primary" href="gry/#pong"><span class="pl">Graj</span><span class="en">Play</span></a>
-    </div>
-  </article>
-  <article class="app">
-    <img src="gry/img/invaders.png" alt="Kosmiczni najeźdźcy" loading="lazy">
-    <h2><span class="pl">Kosmiczni najeźdźcy</span><span class="en">Space Invaders</span></h2>
-    <p class="tag pl">Obroń Ziemię</p>
-    <p class="tag en">Defend the Earth</p>
-    <p class="pl">Zestrzeliwuj fale kosmitów, zanim dotrą na dół.</p>
-    <p class="en">Shoot down waves of aliens before they reach the bottom.</p>
-    <div class="plat"><span class="pl">Komputer i telefon · w przeglądarce</span><span class="en">Computer and phone · in the browser</span></div>
-    <div class="links">
-      <a class="btn primary" href="gry/#invaders"><span class="pl">Graj</span><span class="en">Play</span></a>
-    </div>
-  </article>
-  <article class="app">
-    <img src="gry/img/flappy.png" alt="Latający ptak" loading="lazy">
-    <h2><span class="pl">Latający ptak</span><span class="en">Flappy bird</span></h2>
-    <p class="tag pl">Omijaj rury</p>
-    <p class="tag en">Dodge the pipes</p>
-    <p class="pl">Dotykaj, by ptak trzepotał skrzydłami i przeleciał między rurami.</p>
-    <p class="en">Tap to flap and fly between the pipes.</p>
-    <div class="plat"><span class="pl">Komputer i telefon · w przeglądarce</span><span class="en">Computer and phone · in the browser</span></div>
-    <div class="links">
-      <a class="btn primary" href="gry/#flappy"><span class="pl">Graj</span><span class="en">Play</span></a>
-    </div>
-  </article>
-  <article class="app">
-    <img src="gry/img/doodle.png" alt="Skoczek" loading="lazy">
-    <h2><span class="pl">Skoczek</span><span class="en">Doodle jump</span></h2>
-    <p class="tag pl">Skacz coraz wyżej</p>
-    <p class="tag en">Jump ever higher</p>
-    <p class="pl">Skacz po platformach jak najwyżej i nie spadnij.</p>
-    <p class="en">Jump up the platforms and do not fall.</p>
-    <div class="plat"><span class="pl">Komputer i telefon · w przeglądarce</span><span class="en">Computer and phone · in the browser</span></div>
-    <div class="links">
-      <a class="btn primary" href="gry/#doodle"><span class="pl">Graj</span><span class="en">Play</span></a>
-    </div>
-  </article>
-  <article class="app">
-    <img src="gry/img/tanki.png" alt="Tanki" loading="lazy">
-    <h2><span class="pl">Tanki</span><span class="en">Tanks</span></h2>
-    <p class="tag pl">Broń bazy przed czołgami</p>
-    <p class="tag en">Defend your base from tanks</p>
-    <p class="pl">Broń bazy i zniszcz 20 wrogich czołgów na każdym poziomie. Cegły się kruszą, stal nie.</p>
-    <p class="en">Defend your base and destroy 20 enemy tanks on every level. Bricks break, steel does not.</p>
-    <div class="plat"><span class="pl">Komputer i telefon · w przeglądarce</span><span class="en">Computer and phone · in the browser</span></div>
-    <div class="links">
-      <a class="btn primary" href="gry/#tanki"><span class="pl">Graj</span><span class="en">Play</span></a>
-    </div>
-  </article>
-</div>
-
-<section class="info">
-  <h2 class="pl">Nasze zasady</h2>
-  <h2 class="en">Our principles</h2>
-  <ul class="points pl">
-    <li>Bez reklam, bez kont i bez analityki – programy nie zbierają danych osobowych.</li>
-    <li>Pliki są przetwarzane tylko na Twoim urządzeniu.</li>
-    <li>Darmowe dla wszystkich, także do użytku komercyjnego.</li>
-  </ul>
-  <ul class="points en">
-    <li>No ads, no accounts and no analytics – the apps do not collect personal data.</li>
-    <li>Your files are processed only on your device.</li>
-    <li>Free for everyone, including commercial use.</li>
-  </ul>
-</section>
-
-<section class="info">
-  <h2 class="pl">Kontakt</h2>
-  <h2 class="en">Contact</h2>
-  <p style="margin:0">
-    <span class="pl">Błędy, pytania i pomysły zgłaszaj na GitHubie, w zakładce „Issues” wybranego programu:</span>
-    <span class="en">Report bugs, questions and ideas on GitHub, in the “Issues” tab of the app:</span>
-    <a href="https://github.com/jkusa87-art">github.com/jkusa87-art</a>
-  </p>
-</section>
-
-<footer>© 2026 jkusa87-art</footer>
 </div>
 
 <script>
@@ -814,31 +147,15 @@
 })();
 </script>
 <script>
-/* „Pobierz” pobiera od razu plik dla systemu, na którym otwarto stronę.
-   Pliki o stałych nazwach z najnowszego wydania (…/releases/latest/download/…).
-   Gdy dla systemu nie ma wersji, przycisk prowadzi do strony wydania na GitHubie. */
+/* Karty programów powstają z apps.json – tej samej listy, z której korzysta Menedżer na Windows i na Androida.
+   Nowy program = nowy wpis w apps.json; tej strony nie trzeba edytować. */
 (function(){
-  var GH='https://github.com/jkusa87-art/';
-  var FILES={
-    'Paker':{windows:'Paker-Windows.exe',android:'Paker-Android.apk',linux:'Paker-Linux.AppImage',
-             'mac-arm':'Paker-macOS-AppleSilicon.dmg','mac-x86':'Paker-macOS-Intel.dmg'},
-    'PDF-Reader-by-Paker':{windows:'PDFReader-Windows.exe',android:'PDFReader-Android.apk',linux:'PDFReader-Linux.AppImage'},
-    'PDF-Editor-by-Paker':{windows:'PDFEditor-Windows.exe',android:'PDFEditor-Android.apk',linux:'PDFEditor-Linux.AppImage',
-             'mac-arm':'PDFEditor-macOS-AppleSilicon.dmg','mac-x86':'PDFEditor-macOS-Intel.dmg'},
-    'Print-to-PDF-by-Paker':{windows:/^PakerPDF-Setup-.*\.exe$/},   // nazwa z numerem wersji – szukana w API
-    'WiFi-Scanner-by-Paker':{windows:'WiFiScanner-Windows.exe',android:'WiFiScanner-Android.apk',linux:'WiFiScanner-Linux.AppImage'},
-    'Office-by-Paker':{windows:'Office-Windows.exe',android:'Office-Android.apk',linux:'Office-Linux.AppImage'},
-    'QR-by-Paker':{windows:'QR-Windows.exe',android:'QR-Android.apk',linux:'QR-Linux.AppImage'},
-    'IP-Scanner-by-Paker':{windows:'IPScanner-Windows.exe'},
-    'Paker-Menedzer':{windows:'Paker-Menedzer-Windows.exe'},
-    'Cleaner-Pro-by-Paker':{windows:'CleanerPro-Windows.exe'},
-    'Disk-Tools-by-Paker':{windows:'DiskTools-Windows.exe',linux:'DiskTools-Linux.AppImage'},
-    'Partition-Tools-by-Paker':{windows:'PartitionTools-Windows.exe'},
-    'Battery-Info-by-Paker':{windows:'BatteryInfo-Windows.exe',android:'BatteryInfo-Android.apk'},
-    'HardCheck-by-Paker':{windows:'HardCheck-Windows.exe'}
-  };
+  var GH='https://github.com/', SITE='https://jkusa87-art.github.io/';
   var NAMES={windows:['Windows','Windows'],android:['Androida','Android'],linux:['Linuksa','Linux'],
              'mac-arm':['macOS','macOS'],'mac-x86':['macOS','macOS']};
+  var ON={windows:['na Windows','on Windows'],android:['na Androida','on Android'],linux:['na Linuksa','on Linux'],
+          'mac-arm':['na macOS','on macOS'],'mac-x86':['na macOS','on macOS']};
+  var TABS={biuro:'biurowe'};   // adresy zakładek zostają jak dotąd (#biurowe)
 
   function detect(){
     var ua=navigator.userAgent||'', p=((navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'').toLowerCase();
@@ -866,61 +183,148 @@
       return 'mac';
     }
   }
-  function setBtn(a,url,os,file){
-    a.href=url;
-    if(file){ a.setAttribute('download',''); a.removeAttribute('target'); }
-    var n=NAMES[os]; if(!n) return;
-    a.querySelector('.pl').textContent=file?'Pobierz dla '+n[0]:'Pobierz';
-    a.querySelector('.en').textContent=file?'Download for '+n[1]:'Download';
+
+  function el(tag,cls,text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+  function both(parent,tag,cls,pl,en){
+    parent.appendChild(el(tag,((cls||'')+' pl').trim(),pl));
+    parent.appendChild(el(tag,((cls||'')+' en').trim(),en||pl));
   }
-  function apply(os){
-    document.querySelectorAll('a.dl[data-repo]').forEach(function(a){
-      var repo=a.dataset.repo, f=FILES[repo]||{}, want=f[os], base=GH+repo+'/releases/latest';
-      if(!want){ setBtn(a,base,os,null); return; }           // brak wersji dla tego systemu
-      if(typeof want==='string'){ setBtn(a,base+'/download/'+want,os,want); return; }
-      // nazwa pliku z numerem wersji: odczyt z API GitHuba, w razie błędu strona wydania
-      setBtn(a,base,os,null);
-      fetch('https://api.github.com/repos/jkusa87-art/'+repo+'/releases/latest')
-        .then(function(r){ return r.ok?r.json():null; })
-        .then(function(j){ var as=(j&&j.assets)||[];
-          for(var i=0;i<as.length;i++) if(want.test(as[i].name)){ setBtn(a,as[i].browser_download_url,os,as[i].name); return; } })
-        .catch(function(){});
+  function label(a,pl,en){ a.textContent=''; both(a,'span','',pl,en); }
+  function button(parent,href,pl,en,primary){
+    var a=el('a','btn'+(primary?' primary':'')); a.href=href; label(a,pl,en); parent.appendChild(a); return a;
+  }
+  function cap(s){ return s ? s.charAt(0).toUpperCase()+s.slice(1) : ''; }
+  /* adresy z naszej domeny jako względne – strona działa też z kopii lokalnej */
+  function local(u){ return u && u.indexOf(SITE)===0 ? u.slice(SITE.length)||'./' : u; }
+
+  /* Pliki do pobrania: Windows z „asset”, Android z „android.asset”, pozostałe z „downloads”. */
+  function filesOf(app){
+    var f={}, k;
+    for(k in (app.downloads||{})) f[k]={repo:app.repo, name:app.downloads[k]};
+    if(app.asset && app.repo) f.windows={repo:app.repo, name:app.asset};
+    var an=app.android;
+    if(an && (an.repo||app.repo)) f.android={repo:an.repo||app.repo, name:an.asset||null};
+    return f;
+  }
+
+  /* Przycisk pobierania dla systemu, na którym otwarto stronę (plik z najnowszego wydania). */
+  function download(a,os,file){
+    var base=GH+file.repo+'/releases/latest', n=NAMES[os];
+    function set(url){ a.href=url; a.setAttribute('download',''); label(a,'Pobierz dla '+n[0],'Download for '+n[1]); }
+    a.href=base;
+    if(file.name && file.name.indexOf('{version}')<0){ set(base+'/download/'+file.name); return; }
+    // nazwa pliku z numerem wersji (albo nieznana): odczyt z API GitHuba, w razie błędu strona wydania
+    var want=file.name ? new RegExp('^'+file.name.replace(/[.+*?^$()|[\]\\]/g,'\\$&').replace('{version}','.*')+'$') : /\.apk$/i;
+    fetch('https://api.github.com/repos/'+file.repo+'/releases/latest')
+      .then(function(r){ return r.ok?r.json():null; })
+      .then(function(j){ var as=(j&&j.assets)||[];
+        for(var i=0;i<as.length;i++) if(want.test(as[i].name)){ set(as[i].browser_download_url); return; } })
+      .catch(function(){});
+  }
+
+  function card(app,os){
+    var box=el('article','app'), isGame=!!app.game;
+    var img=el('img'); img.src=local(app.icon)||'img/paker.png'; img.alt=app.name; img.loading='lazy';
+    if(app.anim) img.setAttribute('data-anim',local(app.anim));
+    box.appendChild(img);
+    var h2=el('h2'); both(h2,'span','',app.name,app.nameEn); box.appendChild(h2);
+    var tag=app.tagline||{}, about=app.about||app.description||{};
+    both(box,'p','tag',cap(tag.pl),cap(tag.en));
+    both(box,'p','',about.pl,about.en);
+
+    var files=filesOf(app), web=app.web, plat=el('div','plat'), pf=app.platforms;
+    if(!pf){
+      if(isGame) pf={pl:'Komputer i telefon · w przeglądarce', en:'Computer and phone · in the browser'};
+      else {
+        var l=[]; if(files.windows) l.push('Windows'); if(files.android) l.push('Android'); if(files.linux) l.push('Linux');
+        pf={pl:l.concat(web?['przeglądarka']:[]).join(' · '), en:l.concat(web?['web']:[]).join(' · ')};
+      }
+    }
+    both(plat,'span','',pf.pl,pf.en); box.appendChild(plat);
+
+    var links=el('div','links'), mine=files[os], any=files.windows||files.android||files.linux;
+    if(isGame) button(links,local(web),'Graj','Play',true);
+    else {
+      if(mine) download(button(links,'#','Pobierz','Download',true),os,mine);
+      // brak stałego pliku: nieznany system albo program opisany jako działający na tym systemie -> strona wydania
+      var listed=!web && NAMES[os] && (app.platforms||{}).en && app.platforms.en.indexOf(NAMES[os][1])>=0;
+      if(!mine && any && (!os || listed)) button(links,GH+app.repo+'/releases/latest','Pobierz','Download',true);
+      if(app.store && os==='windows') button(links,app.store,'Microsoft Store','Microsoft Store');
+      if(web) button(links,local(web),'W przeglądarce','In browser',!mine);
+      if(!mine && any && os && !listed){   // program do instalacji, ale nie na ten system
+        var where=files.windows&&files.android ? ['na Windows i Androida','on Windows and Android']
+                 : files.windows ? ON.windows : files.android ? ON.android : ON.linux;
+        links.appendChild(el('span','note pl','Instalacja tylko '+where[0]));
+        links.appendChild(el('span','note en','Install only '+where[1]));
+      }
+      if(app.repo){ var g=button(links,GH+app.repo+'/releases/latest','GitHub','GitHub'); g.title='Wszystkie systemy i wersje / All platforms and versions'; }
+    }
+    box.appendChild(links);
+    if(app.privacy){ var s=el('div','small'), p=el('a'); p.href=app.privacy; label(p,'Polityka prywatności','Privacy policy'); s.appendChild(p); box.appendChild(s); }
+    return box;
+  }
+
+  function render(data,os){
+    var tabs=document.getElementById('tabs'), host=document.getElementById('panels');
+    host.textContent='';
+    var panels=[], links=[];
+    data.categories.forEach(function(c){
+      var apps=data.apps.filter(function(a){ return a.category===c.id; });
+      if(!apps.length) return;
+      var id=TABS[c.id]||c.id, t=el('a'); t.href='#'+id; label(t,c.name.pl,c.name.en); tabs.appendChild(t); links.push(t);
+      var panel=el('div','apps'); panel.id=id; host.appendChild(panel); panels.push(panel);
+      var group='';
+      apps.forEach(function(a){
+        if(a.group && a.group.pl!==group){ group=a.group.pl; var h3=el('h3','cat'); both(h3,'span','',a.group.pl,a.group.en); panel.appendChild(h3); }
+        panel.appendChild(card(a,os));
+      });
+    });
+    /* Zakładka jest w adresie, więc można do niej linkować. */
+    function show(){
+      var id=location.hash.slice(1);
+      if(!panels.some(function(p){ return p.id===id; })) id=panels.length?panels[0].id:'';
+      panels.forEach(function(p){ p.classList.toggle('off', p.id!==id); });
+      links.forEach(function(a){ a.setAttribute('aria-current', a.hash==='#'+id); });
+    }
+    // bez przewijania strony po kliknięciu zakładki
+    links.forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); history.replaceState(null,'',a.hash); show(); }); });
+    window.addEventListener('hashchange', show);
+    show();
+  }
+
+  /* Animacja ikon po najechaniu na kartę (i po dotknięciu na telefonie) */
+  function animate(){
+    document.querySelectorAll('img[data-anim]').forEach(function(img){
+      var still=img.getAttribute('src'), anim=img.getAttribute('data-anim'), host=img.closest('.app,.mgr')||img;
+      function on(){ img.src=anim+'?t='+Date.now(); }   // ?t= restartuje animację od pierwszej klatki
+      function off(){ img.src=still; }
+      host.addEventListener('mouseenter',on); host.addEventListener('mouseleave',off);
+      host.addEventListener('focusin',on); host.addEventListener('focusout',off);
+      host.addEventListener('touchstart',on,{passive:true});
     });
   }
-  var os=detect();
-  if(os==='mac') macArch().then(apply); else apply(os);
-})();
-</script>
-<script>
-/* Animacja ikon po najechaniu na kartę (i po dotknięciu na telefonie) */
-(function(){
-  var imgs=document.querySelectorAll('img[data-anim]');
-  imgs.forEach(function(img){
-    var still=img.getAttribute('src'), anim=img.getAttribute('data-anim');
-    new Image().src=anim; // wstępne ładowanie
-    var host=img.closest(".app,.mgr")||img;
-    function on(){ img.src=anim+'?t='+Date.now(); }   // ?t= restartuje animację od pierwszej klatki
-    function off(){ img.src=still; }
-    host.addEventListener('mouseenter',on); host.addEventListener('mouseleave',off);
-    host.addEventListener('focusin',on); host.addEventListener('focusout',off);
-    host.addEventListener('touchstart',on,{passive:true});
-  });
-})();
-</script>
-<script>
-/* Zakładki kategorii; wybrana jest w adresie (#biurowe, #narzedzia, #rozrywka), więc można do niej linkować. */
-(function(){
-  var panels=[].slice.call(document.querySelectorAll('.apps')), links=[].slice.call(document.querySelectorAll('.tabs a'));
-  function show(){
-    var id=location.hash.slice(1);
-    if(!panels.some(function(p){ return p.id===id; })) id='biurowe';
-    panels.forEach(function(p){ p.classList.toggle('off', p.id!==id); });
-    links.forEach(function(a){ a.setAttribute('aria-current', a.hash==='#'+id); });
+
+  function manager(os){
+    var a=document.getElementById('mgr-dl'), repo='jkusa87-art/Paker-Menedzer';
+    var f={windows:'Paker-Menedzer-Windows.exe', android:'Paker-Menedzer-Android.apk'};
+    if(f[os]) download(a,os,{repo:repo, name:f[os]});
+    else if(os){ a.hidden=true; var n=el('span','note'); both(n,'span','','Tylko na Windows i Androida','Windows and Android only'); a.parentNode.insertBefore(n,a); }
   }
-  // bez przewijania strony po kliknięciu zakładki
-  links.forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); history.replaceState(null,'',a.hash); show(); }); });
-  window.addEventListener('hashchange', show);
-  show();
+
+  function start(os){
+    manager(os);
+    fetch('apps.json',{cache:'no-cache'})
+      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(data){ render(data,os); animate(); })
+      .catch(function(){
+        var host=document.getElementById('panels'); host.textContent='';
+        var p=el('p'), a=el('a'); a.href='https://github.com/jkusa87-art?tab=repositories';
+        label(a,'Nie udało się wczytać listy – zobacz programy na GitHubie','Could not load the list – see the apps on GitHub');
+        p.appendChild(a); host.appendChild(p); animate();
+      });
+  }
+  var os=detect();
+  if(os==='mac') macArch().then(start); else start(os);
 })();
 </script>
 </body>
