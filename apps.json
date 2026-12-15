@@ -299,10 +299,14 @@
         "pl": "Narzędzie w przeglądarce: test i kalibracja padów Xbox, PS3, PS4, PS5 i Switch – drift, martwa strefa, zakres drążków, triggery, wibracje.",
         "en": "Browser tool: test and calibrate Xbox, PS3, PS4, PS5 and Switch gamepads – drift, deadzone, stick range, triggers, rumble."
       },
-      "webOnly": true,
       "web": "https://jkusa87-art.github.io/Gamepad-Calibration-by-Paker/",
       "icon": "https://jkusa87-art.github.io/img/gamepad-calibration.png",
-      "category": "narzedzia"
+      "category": "narzedzia",
+      "repo": "jkusa87-art/Gamepad-Calibration-by-Paker",
+      "asset": "GamepadCalibration-Windows.exe",
+      "silentArgs": "/S",
+      "uninstallKey": "PakerGamepad",
+      "exe": "Gamepad Calibration by Paker.exe"
     },
     {
       "id": "pasjans",
