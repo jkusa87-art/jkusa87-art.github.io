@@ -252,6 +252,27 @@
       "category": "narzedzia"
     },
     {
+      "id": "hardcheck",
+      "name": "HardCheck by Paker",
+      "tagline": {
+        "pl": "sprawdzi sprzęt przed zakupem",
+        "en": "checks hardware before you buy"
+      },
+      "description": {
+        "pl": "Test sprzętu przed zakupem: pełna specyfikacja, zdrowie dysków i SMART, bateria, porty USB i monitory, test RAM i procesora.",
+        "en": "Hardware check before buying: full specification, disk health and SMART, battery, USB ports and monitors, RAM and CPU tests."
+      },
+      "repo": "jkusa87-art/HardCheck-by-Paker",
+      "asset": "HardCheck-Windows.exe",
+      "silentArgs": "/S",
+      "uninstallKey": "HardCheck",
+      "exe": "HardCheck.exe",
+      "icon": "https://jkusa87-art.github.io/img/hardcheck.png",
+      "page": "https://jkusa87-art.github.io/",
+      "web": "https://jkusa87-art.github.io/hardcheck/",
+      "category": "narzedzia"
+    },
+    {
       "id": "debloat-pro",
       "name": "Debloat Pro for Android by Paker",
       "tagline": {
