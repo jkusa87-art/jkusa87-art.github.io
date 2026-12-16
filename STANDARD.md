@@ -39,7 +39,8 @@ Wymagania techniczne:
 - `Unicode true`, kompresja `/SOLID lzma`, tylko 64-bit (komunikat i przerwanie na 32-bit).
 - **Pierwszy `MUI_LANGUAGE` to `English`.** Gdy języka systemu nie ma w instalatorze, NSIS bierze pierwszy zadeklarowany. Tylko tak działa zasada „brak języka = angielski”.
 - Wszystkie 14 języków w `MUI_LANGUAGE` i wszystkie teksty instalatora (`LangString`) w 14 językach.
-- `langpage.nsh` w jednej wersji, identycznej we wszystkich repozytoriach, bez znaku BOM.
+- Wszystkie pliki `.nsi` i `.nsh` w UTF-8 **z** BOM. Bez BOM NSIS czyta polskie litery w złej stronie kodowej.
+- `langpage.nsh` w jednej wersji, identycznej we wszystkich repozytoriach.
 - Metadane pliku: `CompanyName` = Paker, `LegalCopyright` = „Copyright © 2026 jkusa87-art – licencja …”, `FileDescription` = „Instalator <Nazwa>”.
 - Cichy tryb `/S` (używa go Menedżer) i klucz deinstalacji zgodny z `uninstallKey` w `apps.json`.
 - Nazwa pliku wydania: `<Nazwa>-Windows.exe`, bez numeru wersji, zgodnie z polem `asset` w `apps.json`.
