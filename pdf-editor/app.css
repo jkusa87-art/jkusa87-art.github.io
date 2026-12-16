@@ -112,7 +112,7 @@ button.tool.active { background: var(--accent); color: var(--accent-ink); }
 main { flex: 1; display: flex; min-height: 0; position: relative; }
 /* ── ekran startowy ── */
 #welcome {
-  position: fixed; inset: var(--bar-h) 0 0 0;
+  position: fixed; inset: var(--bar-h) 0 var(--paker-ad-h,0px) 0;
   display: flex; align-items: center; justify-content: center;
   padding: 20px; overflow: auto;
 }
@@ -366,7 +366,7 @@ dialog.preview form { display: flex; flex-direction: column; height: 100%; }
   #toolbar { gap: 0; padding: 0 2px; padding-top: env(safe-area-inset-top); }
   #docTitle { text-align: left; font-size: 15px; padding: 0 4px; }
   #tools {
-    top: auto; bottom: 0; left: 0; right: 0; transform: none;
+    top: auto; bottom: var(--paker-ad-h,0px); left: 0; right: 0; transform: none;
     border-radius: 0; border-width: 1px 0 0; box-shadow: none;
     justify-content: flex-start; overflow-x: auto; scrollbar-width: none;
     padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
@@ -375,7 +375,7 @@ dialog.preview form { display: flex; flex-direction: column; height: 100%; }
   button.tool { min-width: 58px; flex: none; }
   #gridWrap { padding: 14px 8px 140px; }
   #selBar { bottom: calc(70px + env(safe-area-inset-bottom)); }
-  #welcome { inset: calc(var(--bar-h) + env(safe-area-inset-top)) 0 0 0; }
+  #welcome { inset: calc(var(--bar-h) + env(safe-area-inset-top)) 0 var(--paker-ad-h,0px) 0; }
   #welcome .card { border: 0; box-shadow: none; background: transparent; padding: 12px; }
   .features { grid-template-columns: 1fr; }
   .cols { grid-template-columns: 1fr; }
@@ -391,7 +391,7 @@ body.no-doc #gridWrap, body.no-doc #selBar { display: none; }
 #bigView { display: none; }
 body.pageview:not(.no-doc) #bigView {
   display: flex; align-items: center; justify-content: center;
-  position: fixed; z-index: 1; left: 168px; right: 0; bottom: 0;
+  position: fixed; z-index: 1; left: 168px; right: 0; bottom: var(--paker-ad-h,0px);
   top: calc(var(--bar-h) + env(safe-area-inset-top));
   padding: 74px 64px 38px; box-sizing: border-box; background: var(--bg);
 }
@@ -403,7 +403,7 @@ body.pageview:not(.no-doc) #bigView {
 #bigPrev { left: 10px; } #bigNext { right: 10px; }
 body.pageview .zoomctl, body.pageview #gridHint { display: none !important; }
 body.pageview #gridWrap {
-  position: fixed; z-index: 2; left: 0; top: calc(var(--bar-h) + env(safe-area-inset-top)); bottom: 0; width: 168px; inset-inline-end: auto; right: auto;
+  position: fixed; z-index: 2; left: 0; top: calc(var(--bar-h) + env(safe-area-inset-top)); bottom: var(--paker-ad-h,0px); width: 168px; inset-inline-end: auto; right: auto;
   padding: 10px 6px 20px; background: var(--surface); border-right: 1px solid var(--border);
 }
 body.pageview #grid { grid-template-columns: 1fr; gap: 6px; justify-content: stretch; }
