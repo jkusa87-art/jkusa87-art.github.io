@@ -1,6 +1,6 @@
 // PDF Editor by Paker – wersja w przeglądarce. Działa offline po pierwszym otwarciu.
 // Pliki z pamięci podawane są od razu, a w tle pobierana jest ich nowa wersja (widoczna przy następnym otwarciu).
-const CACHE = 'pdf-editor-web-11';
+const CACHE = 'pdf-editor-web-12';
 const CORE = ['paker-ads.js', 
   './', 'index.html', 'app.css', 'app.js', 'bridge.js', 'i18n.js', 'pdfops.js', 'edit.js', 'editops.js', 'lib/fontkit.esm.js', 'pwa.js', 'manifest.webmanifest',
   'img/logo.svg', 'lib/pdf-lib.esm.min.js', 'lib/pdfjs/pdf.min.mjs', 'lib/pdfjs/pdf.worker.min.mjs',
@@ -13,6 +13,7 @@ self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  if (/^\/banners?(\.json|\/)/.test(new URL(req.url).pathname)) return; // baner zawsze świeży
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
     const hit = await cache.match(req, { ignoreSearch: true });
