@@ -1,0 +1,146 @@
+{
+  "format": 1,
+  "banners": [
+    {
+      "id": "paker",
+      "title": "Paker by Paker",
+      "text": {
+        "pl": "spakuje wszystko",
+        "en": "packs everything"
+      },
+      "icon": "banner/paker.png",
+      "url": "https://jkusa87-art.github.io/Paker/",
+      "platforms": [
+        "windows",
+        "android",
+        "linux",
+        "web"
+      ]
+    },
+    {
+      "id": "pdf-reader",
+      "title": "PDF Reader by Paker",
+      "text": {
+        "pl": "czyta każdy PDF",
+        "en": "reads any PDF"
+      },
+      "icon": "banner/pdf-reader.png",
+      "url": "https://jkusa87-art.github.io/pdf-reader/",
+      "platforms": [
+        "windows",
+        "android",
+        "linux",
+        "web"
+      ]
+    },
+    {
+      "id": "office",
+      "title": "Office by Paker",
+      "text": {
+        "pl": "napisze, policzy i pokaże",
+        "en": "writes, calculates and presents"
+      },
+      "icon": "banner/office.png",
+      "url": "https://jkusa87-art.github.io/Office-by-Paker/",
+      "platforms": [
+        "windows",
+        "android",
+        "linux",
+        "web"
+      ]
+    },
+    {
+      "id": "pdf-editor",
+      "title": "PDF Editor by Paker",
+      "text": {
+        "pl": "przerobi każdy PDF",
+        "en": "reworks every PDF"
+      },
+      "icon": "banner/pdf-editor.png",
+      "url": "https://jkusa87-art.github.io/pdf-editor/",
+      "platforms": [
+        "windows",
+        "android",
+        "linux",
+        "web"
+      ]
+    },
+    {
+      "id": "print-to-pdf",
+      "title": "Print to PDF by Paker",
+      "text": {
+        "pl": "drukuje i konwertuje do PDF",
+        "en": "prints and converts to PDF"
+      },
+      "icon": "banner/print-to-pdf.png",
+      "url": "https://jkusa87-art.github.io/print-to-pdf/",
+      "platforms": [
+        "windows",
+        "android",
+        "web"
+      ]
+    },
+    {
+      "id": "qr",
+      "title": "QR by Paker",
+      "text": {
+        "pl": "zeskanuje i zrobi każdy kod",
+        "en": "scans and makes every code"
+      },
+      "icon": "banner/qr.png",
+      "url": "https://jkusa87-art.github.io/QR-by-Paker/",
+      "platforms": [
+        "windows",
+        "android",
+        "linux",
+        "web"
+      ]
+    },
+    {
+      "id": "wifi-scanner",
+      "title": "WiFi Scanner by Paker",
+      "text": {
+        "pl": "znajdzie każdą sieć",
+        "en": "finds every network"
+      },
+      "icon": "banner/wifi-scanner.png",
+      "url": "https://jkusa87-art.github.io/WiFi-Scanner-by-Paker/",
+      "platforms": [
+        "windows",
+        "android",
+        "linux",
+        "web"
+      ]
+    },
+    {
+      "id": "battery-info",
+      "title": "Battery Info by Paker",
+      "text": {
+        "pl": "zbada każdą baterię",
+        "en": "checks every battery"
+      },
+      "icon": "banner/battery-info.png",
+      "url": "https://jkusa87-art.github.io/",
+      "platforms": [
+        "windows",
+        "android",
+        "web"
+      ]
+    },
+    {
+      "id": "hardcheck",
+      "title": "HardCheck by Paker",
+      "text": {
+        "pl": "sprawdzi sprzęt przed zakupem",
+        "en": "checks hardware before you buy"
+      },
+      "icon": "banner/hardcheck.png",
+      "url": "https://jkusa87-art.github.io/hardcheck/",
+      "platforms": [
+        "windows",
+        "android",
+        "web"
+      ]
+    }
+  ]
+}
