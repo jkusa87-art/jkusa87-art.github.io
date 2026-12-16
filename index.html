@@ -28,6 +28,7 @@
   .lang{margin-left:auto;display:flex;gap:6px}
   .lang button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer;font:inherit;font-size:.9rem}
   .lang button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .lang select{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 10px;border-radius:999px;font:inherit;font-size:.9rem}
   .intro{font-size:1.08rem;max-width:720px;margin:0 0 28px}
   .apps{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));margin-bottom:40px}
   .app{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column}
@@ -68,18 +69,16 @@
   .tabs a[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
   .apps.off{display:none}
   @media (max-width:520px){ .tabs{gap:6px;flex-wrap:nowrap} .tabs a{flex:1;text-align:center;padding:9px 6px} }
-  [data-lang="en"] .pl, [data-lang="pl"] .en{display:none}
   h3.cat{grid-column:1/-1;margin:14px 0 0;font-size:1.15rem;color:var(--accent-ink)}
   h3.cat:first-child{margin-top:0}
 </style>
 </head>
-<body data-lang="pl">
+<body>
 <div class="wrap">
 
 <div class="topbar">
-  <div class="lang" role="group" aria-label="Język / Language">
-    <button type="button" data-set="pl" aria-pressed="true">PL</button>
-    <button type="button" data-set="en" aria-pressed="false">EN</button>
+  <div class="lang">
+    <select id="lang" data-i-label="language" aria-label="Język / Language"></select>
   </div>
 </div>
 
@@ -89,72 +88,108 @@
       <img src="img/paker.png" data-anim="img/paker-anim.webp" alt="Paker">
       <div>
         <h1>jkusa87-art</h1>
-        <p class="pl">Darmowe programy z rodziny Paker – bez opłat i bez kont.</p>
-        <p class="en">Free apps from the Paker family – free of charge, no accounts.</p>
+        <p data-i="sub">Darmowe programy z rodziny Paker – bez opłat i bez kont.</p>
       </div>
     </header>
-    <p class="intro pl">Tworzymy proste, darmowe programy na Windows, Androida i Linuxa – darmowe dla wszystkich, także dla firm, szkół i urzędów. Kod źródłowy jest otwarty (licencja GNU GPL v3) i dostępny na GitHubie.</p>
-    <p class="intro en">We make simple, free apps for Windows, Android and Linux – free for everyone, including businesses, schools and public offices. The source code is open (GNU GPL v3 license) and available on GitHub.</p>
+    <p class="intro" data-i="intro">Tworzymy proste, darmowe programy na Windows, Androida i Linuxa – darmowe dla wszystkich, także dla firm, szkół i urzędów. Kod źródłowy jest otwarty (licencja GNU GPL v3) i dostępny na GitHubie.</p>
   </div>
 
   <article class="mgr">
-    <img src="img/menedzer.png" data-anim="img/menedzer-anim.webp" alt="Menedżer aplikacji Paker">
+    <img src="img/menedzer.png" data-anim="img/menedzer-anim.webp" data-i-alt="mgr" alt="Menedżer aplikacji Paker">
     <div>
-      <h2><span class="pl">Menedżer aplikacji Paker</span><span class="en">Paker App Manager</span></h2>
-      <p class="tag pl">Cała rodzina Paker w jednym miejscu</p>
-      <p class="tag en">The whole Paker family in one place</p>
-      <ul class="pl">
-        <li>instaluje programy z rodziny, których jeszcze nie masz – jednym kliknięciem,</li>
-        <li>przy każdym uruchomieniu sam aktualizuje je z GitHuba,</li>
-        <li>nowe programy pojawiają się w nim automatycznie.</li>
-      </ul>
-      <ul class="en">
-        <li>installs the family programs you don't have yet – in one click,</li>
-        <li>updates them from GitHub every time it starts,</li>
-        <li>new programs appear in it automatically.</li>
+      <h2 data-i="mgr">Menedżer aplikacji Paker</h2>
+      <p class="tag" data-i="mgrTag">Cała rodzina Paker w jednym miejscu</p>
+      <ul>
+        <li data-i="mgr1"></li>
+        <li data-i="mgr2"></li>
+        <li data-i="mgr3"></li>
       </ul>
       <div class="plat">Windows 10 / 11 · Android</div>
       <div class="links">
-        <a class="btn primary" id="mgr-dl" href="https://github.com/jkusa87-art/Paker-Menedzer/releases/latest"><span class="pl">Pobierz</span><span class="en">Download</span></a>
-        <a class="btn" href="https://github.com/jkusa87-art/Paker-Menedzer/releases/latest" title="Wszystkie wersje / All versions">GitHub</a>
+        <span class="note" id="mgr-only" data-i="winAndroidOnly" hidden></span>
+        <a class="btn primary" id="mgr-dl" href="https://github.com/jkusa87-art/Paker-Menedzer/releases/latest">Pobierz</a>
+        <a class="btn" href="https://github.com/jkusa87-art/Paker-Menedzer/releases/latest" data-i-title="allVersions">GitHub</a>
       </div>
     </div>
   </article>
 </div>
 
-<nav class="tabs" id="tabs" aria-label="Kategorie / Categories"></nav>
+<nav class="tabs" id="tabs" data-i-label="cats"></nav>
 
 <div id="panels">
-  <p class="loading"><span class="pl">Wczytywanie listy programów…</span><span class="en">Loading the program list…</span></p>
+  <p class="loading" data-i="loading">Wczytywanie listy programów…</p>
 </div>
 <noscript><p><a href="https://github.com/jkusa87-art?tab=repositories">Wszystkie programy na GitHubie / All apps on GitHub</a></p></noscript>
 
 </div>
 
 <script>
-(function(){
-  var saved = null;
-  try { saved = localStorage.getItem('lang'); } catch(e){}
-  var lang = saved || ((navigator.language||'').toLowerCase().indexOf('pl') === 0 ? 'pl' : 'en');
-  function set(l){
-    document.body.setAttribute('data-lang', l);
-    document.documentElement.lang = l;
-    document.querySelectorAll('.lang button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.set === l); });
-    try { localStorage.setItem('lang', l); } catch(e){}
-  }
-  document.querySelectorAll('.lang button').forEach(function(b){ b.addEventListener('click', function(){ set(b.dataset.set); }); });
-  set(lang);
-})();
-</script>
-<script>
 /* Karty programów powstają z apps.json – tej samej listy, z której korzysta Menedżer na Windows i na Androida.
-   Nowy program = nowy wpis w apps.json; tej strony nie trzeba edytować. */
+   Nowy program = nowy wpis w apps.json; tej strony nie trzeba edytować.
+   Strona w 14 językach: język wybrany ręcznie, inaczej systemowy, a gdy go nie ma – angielski. */
 (function(){
+  /* Teksty strony w 14 językach. Kolejność w tablicach jak w CODES. */
+  var CODES=['pl','en','de','fr','es','it','pt','nl','cs','sk','uk','ru','tr','zh'];
+  var LANG_NAMES={pl:'Polski',en:'English',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',pt:'Português',nl:'Nederlands',cs:'Čeština',sk:'Slovenčina',uk:'Українська',ru:'Русский',tr:'Türkçe',zh:'中文'};
+  var UI={
+    title:['jkusa87-art – darmowe programy z rodziny Paker','jkusa87-art – free apps from the Paker family','jkusa87-art – kostenlose Programme der Paker-Familie','jkusa87-art – logiciels gratuits de la famille Paker','jkusa87-art – programas gratuitos de la familia Paker','jkusa87-art – programmi gratuiti della famiglia Paker','jkusa87-art – programas gratuitos da família Paker','jkusa87-art – gratis programma’s van de Paker-familie','jkusa87-art – bezplatné programy z rodiny Paker','jkusa87-art – bezplatné programy z rodiny Paker','jkusa87-art – безкоштовні програми родини Paker','jkusa87-art – бесплатные программы семейства Paker','jkusa87-art – Paker ailesinden ücretsiz programlar','jkusa87-art – Paker 系列免费软件'],
+    sub:['Darmowe programy z rodziny Paker – bez opłat i bez kont.','Free apps from the Paker family – free of charge, no accounts.','Kostenlose Programme der Paker-Familie – ohne Gebühren und ohne Konto.','Logiciels gratuits de la famille Paker – sans frais et sans compte.','Programas gratuitos de la familia Paker: sin pagos y sin cuentas.','Programmi gratuiti della famiglia Paker – senza costi e senza account.','Programas gratuitos da família Paker – sem custos e sem contas.','Gratis programma’s van de Paker-familie – zonder kosten en zonder account.','Bezplatné programy z rodiny Paker – bez poplatků a bez účtů.','Bezplatné programy z rodiny Paker – bez poplatkov a bez účtov.','Безкоштовні програми родини Paker – без оплати й без облікових записів.','Бесплатные программы семейства Paker – без оплаты и без учётных записей.','Paker ailesinden ücretsiz programlar – ücret yok, hesap yok.','Paker 系列免费软件——不收费,无需账户。'],
+    intro:['Tworzymy proste, darmowe programy na Windows, Androida i Linuxa – darmowe dla wszystkich, także dla firm, szkół i urzędów. Kod źródłowy jest otwarty (licencja GNU GPL v3) i dostępny na GitHubie.','We make simple, free apps for Windows, Android and Linux – free for everyone, including businesses, schools and public offices. The source code is open (GNU GPL v3 license) and available on GitHub.','Wir entwickeln einfache, kostenlose Programme für Windows, Android und Linux – kostenlos für alle, auch für Firmen, Schulen und Behörden. Der Quellcode ist offen (Lizenz GNU GPL v3) und auf GitHub verfügbar.','Nous créons des logiciels simples et gratuits pour Windows, Android et Linux – gratuits pour tous, y compris les entreprises, les écoles et les administrations. Le code source est ouvert (licence GNU GPL v3) et disponible sur GitHub.','Creamos programas sencillos y gratuitos para Windows, Android y Linux, gratis para todos, también para empresas, escuelas y administraciones. El código fuente es abierto (licencia GNU GPL v3) y está en GitHub.','Creiamo programmi semplici e gratuiti per Windows, Android e Linux – gratis per tutti, anche per aziende, scuole ed enti pubblici. Il codice sorgente è aperto (licenza GNU GPL v3) e disponibile su GitHub.','Criamos programas simples e gratuitos para Windows, Android e Linux – grátis para todos, inclusive empresas, escolas e órgãos públicos. O código-fonte é aberto (licença GNU GPL v3) e está no GitHub.','We maken eenvoudige, gratis programma’s voor Windows, Android en Linux – gratis voor iedereen, ook voor bedrijven, scholen en overheden. De broncode is open (GNU GPL v3-licentie) en staat op GitHub.','Tvoříme jednoduché bezplatné programy pro Windows, Android a Linux – zdarma pro všechny, i pro firmy, školy a úřady. Zdrojový kód je otevřený (licence GNU GPL v3) a je na GitHubu.','Tvoríme jednoduché bezplatné programy pre Windows, Android a Linux – zadarmo pre všetkých, aj pre firmy, školy a úrady. Zdrojový kód je otvorený (licencia GNU GPL v3) a je na GitHube.','Ми створюємо прості безкоштовні програми для Windows, Android і Linux – безкоштовні для всіх, зокрема для компаній, шкіл і установ. Вихідний код відкритий (ліцензія GNU GPL v3) і доступний на GitHub.','Мы создаём простые бесплатные программы для Windows, Android и Linux – бесплатные для всех, в том числе для компаний, школ и учреждений. Исходный код открыт (лицензия GNU GPL v3) и доступен на GitHub.','Windows, Android ve Linux için basit, ücretsiz programlar yapıyoruz – şirketler, okullar ve kamu kurumları dahil herkes için ücretsiz. Kaynak kodu açıktır (GNU GPL v3 lisansı) ve GitHub’dadır.','我们为 Windows、Android 和 Linux 制作简单的免费软件——对所有人免费,包括企业、学校和政府机构。源代码开放(GNU GPL v3 许可证),可在 GitHub 上获取。'],
+    mgr:['Menedżer aplikacji Paker','Paker App Manager','Paker-App-Manager','Gestionnaire d’applis Paker','Gestor de aplicaciones Paker','Gestore app Paker','Gerenciador de apps Paker','Paker-appbeheer','Správce aplikací Paker','Správca aplikácií Paker','Менеджер застосунків Paker','Менеджер приложений Paker','Paker Uygulama Yöneticisi','Paker 应用管理器'],
+    mgrTag:['Cała rodzina Paker w jednym miejscu','The whole Paker family in one place','Die ganze Paker-Familie an einem Ort','Toute la famille Paker au même endroit','Toda la familia Paker en un solo lugar','Tutta la famiglia Paker in un unico posto','Toda a família Paker num só lugar','De hele Paker-familie op één plek','Celá rodina Paker na jednom místě','Celá rodina Paker na jednom mieste','Уся родина Paker в одному місці','Всё семейство Paker в одном месте','Tüm Paker ailesi tek yerde','整个 Paker 系列,一处搞定'],
+    mgr1:['instaluje programy z rodziny, których jeszcze nie masz – jednym kliknięciem,','installs the family programs you don’t have yet – in one click,','installiert die Programme der Familie, die Ihnen noch fehlen – mit einem Klick,','installe les logiciels de la famille que vous n’avez pas encore – en un clic,','instala los programas de la familia que aún no tienes, con un clic,','installa con un clic i programmi della famiglia che ancora non hai,','instala os programas da família que você ainda não tem – com um clique,','installeert de programma’s van de familie die je nog niet hebt – met één klik,','nainstaluje programy z rodiny, které ještě nemáte – jedním kliknutím,','nainštaluje programy z rodiny, ktoré ešte nemáte – jedným kliknutím,','встановлює програми родини, яких у вас ще немає, – одним кліком,','устанавливает программы семейства, которых у вас ещё нет, – одним щелчком,','aileden henüz sahip olmadığınız programları tek tıkla kurar,','一键安装您还没有的 Paker 系列软件,'],
+    mgr2:['przy każdym uruchomieniu sam aktualizuje je z GitHuba,','updates them from GitHub every time it starts,','aktualisiert sie bei jedem Start von GitHub,','les met à jour depuis GitHub à chaque démarrage,','los actualiza desde GitHub cada vez que se abre,','li aggiorna da GitHub a ogni avvio,','atualiza-os a partir do GitHub sempre que é aberto,','werkt ze bij elke start bij vanaf GitHub,','při každém spuštění je sám aktualizuje z GitHubu,','pri každom spustení ich sám aktualizuje z GitHubu,','під час кожного запуску сам оновлює їх із GitHub,','при каждом запуске сам обновляет их с GitHub,','her açılışta onları GitHub’dan günceller,','每次启动时自动从 GitHub 更新它们,'],
+    mgr3:['nowe programy pojawiają się w nim automatycznie.','new programs appear in it automatically.','neue Programme erscheinen darin automatisch.','les nouveaux logiciels y apparaissent automatiquement.','los programas nuevos aparecen en él automáticamente.','i nuovi programmi vi compaiono automaticamente.','novos programas aparecem nele automaticamente.','nieuwe programma’s verschijnen er automatisch in.','nové programy se v něm objevují automaticky.','nové programy sa v ňom objavujú automaticky.','нові програми з’являються в ньому автоматично.','новые программы появляются в нём автоматически.','yeni programlar içinde kendiliğinden görünür.','新软件会自动出现在其中。'],
+    download:['Pobierz','Download','Herunterladen','Télécharger','Descargar','Scarica','Baixar','Downloaden','Stáhnout','Stiahnuť','Завантажити','Скачать','İndir','下载'],
+    downloadFor:['Pobierz dla {os}','Download for {os}','Für {os} herunterladen','Télécharger pour {os}','Descargar para {os}','Scarica per {os}','Baixar para {os}','Downloaden voor {os}','Stáhnout pro {os}','Stiahnuť pre {os}','Завантажити для {os}','Скачать для {os}','{os} için indir','下载 {os} 版'],
+    allVersions:['Wszystkie wersje','All versions','Alle Versionen','Toutes les versions','Todas las versiones','Tutte le versioni','Todas as versões','Alle versies','Všechny verze','Všetky verzie','Усі версії','Все версии','Tüm sürümler','所有版本'],
+    allPlatforms:['Wszystkie systemy i wersje','All platforms and versions','Alle Systeme und Versionen','Tous les systèmes et versions','Todos los sistemas y versiones','Tutti i sistemi e le versioni','Todos os sistemas e versões','Alle systemen en versies','Všechny systémy a verze','Všetky systémy a verzie','Усі системи й версії','Все системы и версии','Tüm sistemler ve sürümler','所有系统和版本'],
+    cats:['Kategorie','Categories','Kategorien','Catégories','Categorías','Categorie','Categorias','Categorieën','Kategorie','Kategórie','Категорії','Категории','Kategoriler','分类'],
+    loading:['Wczytywanie listy programów…','Loading the program list…','Programmliste wird geladen…','Chargement de la liste des logiciels…','Cargando la lista de programas…','Caricamento dell’elenco dei programmi…','Carregando a lista de programas…','Programmalijst laden…','Načítání seznamu programů…','Načítava sa zoznam programov…','Завантаження списку програм…','Загрузка списка программ…','Program listesi yükleniyor…','正在加载软件列表…'],
+    play:['Graj','Play','Spielen','Jouer','Jugar','Gioca','Jogar','Spelen','Hrát','Hrať','Грати','Играть','Oyna','开始游戏'],
+    inBrowser:['W przeglądarce','In browser','Im Browser','Dans le navigateur','En el navegador','Nel browser','No navegador','In de browser','V prohlížeči','V prehliadači','У браузері','В браузере','Tarayıcıda','在浏览器中打开'],
+    browser:['przeglądarka','web','Web','web','web','web','web','web','prohlížeč','prehliadač','браузер','браузер','tarayıcı','网页版'],
+    gamePlat:['Komputer i telefon · w przeglądarce','Computer and phone · in the browser','Computer und Handy · im Browser','Ordinateur et téléphone · dans le navigateur','Ordenador y móvil · en el navegador','Computer e telefono · nel browser','Computador e celular · no navegador','Computer en telefoon · in de browser','Počítač a telefon · v prohlížeči','Počítač a telefón · v prehliadači','Комп’ютер і телефон · у браузері','Компьютер и телефон · в браузере','Bilgisayar ve telefon · tarayıcıda','电脑和手机 · 浏览器中运行'],
+    installOnly:['Instalacja tylko {where}','Install only {where}','Installation nur {where}','Installation uniquement {where}','Instalación solo {where}','Installazione solo {where}','Instalação só {where}','Alleen te installeren {where}','Instalace jen {where}','Inštalácia len {where}','Встановлення лише {where}','Установка только {where}','Yalnızca {where} kurulur','仅可安装于 {where}'],
+    onWindows:['na Windows','on Windows','unter Windows','sous Windows','en Windows','su Windows','no Windows','op Windows','na Windows','na Windows','на Windows','на Windows','Windows’a','Windows'],
+    onAndroid:['na Androida','on Android','auf Android','sur Android','en Android','su Android','no Android','op Android','na Android','na Android','на Android','на Android','Android’e','Android'],
+    onLinux:['na Linuksa','on Linux','unter Linux','sous Linux','en Linux','su Linux','no Linux','op Linux','na Linux','na Linux','на Linux','на Linux','Linux’a','Linux'],
+    onWinAndroid:['na Windows i Androida','on Windows and Android','unter Windows und Android','sous Windows et Android','en Windows y Android','su Windows e Android','no Windows e Android','op Windows en Android','na Windows a Android','na Windows a Android','на Windows і Android','на Windows и Android','Windows ve Android’e','Windows 和 Android'],
+    winAndroidOnly:['Tylko na Windows i Androida','Windows and Android only','Nur für Windows und Android','Uniquement pour Windows et Android','Solo para Windows y Android','Solo per Windows e Android','Só para Windows e Android','Alleen voor Windows en Android','Jen pro Windows a Android','Len pre Windows a Android','Лише для Windows і Android','Только для Windows и Android','Yalnızca Windows ve Android','仅支持 Windows 和 Android'],
+    privacy:['Polityka prywatności','Privacy policy','Datenschutzerklärung','Politique de confidentialité','Política de privacidad','Informativa sulla privacy','Política de privacidade','Privacybeleid','Zásady ochrany soukromí','Zásady ochrany súkromia','Політика конфіденційності','Политика конфиденциальности','Gizlilik politikası','隐私政策'],
+    loadFail:['Nie udało się wczytać listy – zobacz programy na GitHubie','Could not load the list – see the apps on GitHub','Liste konnte nicht geladen werden – Programme auf GitHub ansehen','Impossible de charger la liste – voir les logiciels sur GitHub','No se pudo cargar la lista: mira los programas en GitHub','Impossibile caricare l’elenco – guarda i programmi su GitHub','Não foi possível carregar a lista – veja os programas no GitHub','Kan de lijst niet laden – bekijk de programma’s op GitHub','Seznam se nepodařilo načíst – podívejte se na programy na GitHubu','Zoznam sa nepodarilo načítať – pozrite si programy na GitHube','Не вдалося завантажити список – перегляньте програми на GitHub','Не удалось загрузить список – посмотрите программы на GitHub','Liste yüklenemedi – programları GitHub’da görün','无法加载列表——请在 GitHub 上查看软件'],
+    language:['Język','Language','Sprache','Langue','Idioma','Lingua','Idioma','Taal','Jazyk','Jazyk','Мова','Язык','Dil','语言']
+  };
+  /* Nazwy systemów w zdaniu „Pobierz dla …” – tylko polski je odmienia. */
+  var OS_PL={android:'Androida',linux:'Linuksa'};
+
+  /* Język: wybrany ręcznie, inaczej systemowy, a gdy go nie ma na liście – angielski. */
+  function pick(){
+    var saved=null; try{ saved=localStorage.getItem('lang'); }catch(e){}
+    if(saved && LANG_NAMES[saved]) return saved;
+    var list=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en'];
+    for(var i=0;i<list.length;i++){ var c=String(list[i]).toLowerCase().split(/[-_]/)[0]; if(LANG_NAMES[c]) return c; }
+    return 'en';
+  }
+  var lang=pick();
+  function t(key,vars){
+    var a=UI[key], s=a ? (a[CODES.indexOf(lang)]||a[1]) : key;
+    if(vars) s=s.replace(/\{(\w+)\}/g,function(m,k){ return k in vars ? vars[k] : m; });
+    return s;
+  }
+  /* Tekst z apps.json: {pl, en, de, …} – w języku strony, inaczej po angielsku. */
+  function tx(o){ if(!o) return ''; if(typeof o==='string') return o; return o[lang]||o.en||o.pl||''; }
+  function nameOf(app){ return tx(app.names) || (lang==='pl' ? app.name : app.nameEn||app.name); }
+  function translateStatic(){
+    document.documentElement.lang=lang;
+    document.title=t('title');
+    document.querySelectorAll('[data-i]').forEach(function(e){ e.textContent=t(e.getAttribute('data-i')); });
+    document.querySelectorAll('[data-i-title]').forEach(function(e){ e.title=t(e.getAttribute('data-i-title')); });
+    document.querySelectorAll('[data-i-label]').forEach(function(e){ e.setAttribute('aria-label',t(e.getAttribute('data-i-label'))); });
+    document.querySelectorAll('[data-i-alt]').forEach(function(e){ e.alt=t(e.getAttribute('data-i-alt')); });
+  }
   var GH='https://github.com/', SITE='https://jkusa87-art.github.io/';
-  var NAMES={windows:['Windows','Windows'],android:['Androida','Android'],linux:['Linuksa','Linux'],
-             'mac-arm':['macOS','macOS'],'mac-x86':['macOS','macOS']};
-  var ON={windows:['na Windows','on Windows'],android:['na Androida','on Android'],linux:['na Linuksa','on Linux'],
-          'mac-arm':['na macOS','on macOS'],'mac-x86':['na macOS','on macOS']};
+  var NAMES={windows:'Windows',android:'Android',linux:'Linux','mac-arm':'macOS','mac-x86':'macOS'};
   var TABS={biuro:'biurowe'};   // adresy zakładek zostają jak dotąd (#biurowe)
 
   function detect(){
@@ -185,13 +220,8 @@
   }
 
   function el(tag,cls,text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
-  function both(parent,tag,cls,pl,en){
-    parent.appendChild(el(tag,((cls||'')+' pl').trim(),pl));
-    parent.appendChild(el(tag,((cls||'')+' en').trim(),en||pl));
-  }
-  function label(a,pl,en){ a.textContent=''; both(a,'span','',pl,en); }
-  function button(parent,href,pl,en,primary){
-    var a=el('a','btn'+(primary?' primary':'')); a.href=href; label(a,pl,en); parent.appendChild(a); return a;
+  function button(parent,href,text,primary){
+    var a=el('a','btn'+(primary?' primary':''),text); a.href=href; parent.appendChild(a); return a;
   }
   function cap(s){ return s ? s.charAt(0).toUpperCase()+s.slice(1) : ''; }
   /* adresy z naszej domeny jako względne – strona działa też z kopii lokalnej */
@@ -209,8 +239,8 @@
 
   /* Przycisk pobierania dla systemu, na którym otwarto stronę (plik z najnowszego wydania). */
   function download(a,os,file){
-    var base=GH+file.repo+'/releases/latest', n=NAMES[os];
-    function set(url){ a.href=url; a.setAttribute('download',''); label(a,'Pobierz dla '+n[0],'Download for '+n[1]); }
+    var base=GH+file.repo+'/releases/latest';
+    function set(url){ a.href=url; a.setAttribute('download',''); a.textContent=t('downloadFor',{os:(lang==='pl'&&OS_PL[os])||NAMES[os]}); }
     a.href=base;
     if(file.name && file.name.indexOf('{version}')<0){ set(base+'/download/'+file.name); return; }
     // nazwa pliku z numerem wersji (albo nieznana): odczyt z API GitHuba, w razie błędu strona wydania
@@ -224,58 +254,55 @@
 
   function card(app,os){
     var box=el('article','app'), isGame=!!app.game;
-    var img=el('img'); img.src=local(app.icon)||'img/paker.png'; img.alt=app.name; img.loading='lazy';
+    var name=nameOf(app), img=el('img'); img.src=local(app.icon)||'img/paker.png'; img.alt=name; img.loading='lazy';
     if(app.anim) img.setAttribute('data-anim',local(app.anim));
     box.appendChild(img);
-    var h2=el('h2'); both(h2,'span','',app.name,app.nameEn); box.appendChild(h2);
-    var tag=app.tagline||{}, about=app.about||app.description||{};
-    both(box,'p','tag',cap(tag.pl),cap(tag.en));
-    both(box,'p','',about.pl,about.en);
+    box.appendChild(el('h2','',name));
+    box.appendChild(el('p','tag',cap(tx(app.tagline))));
+    box.appendChild(el('p','',tx(app.about||app.description)));
 
-    var files=filesOf(app), web=app.web, plat=el('div','plat'), pf=app.platforms;
+    var files=filesOf(app), web=app.web, pf=app.platforms ? tx(app.platforms) : '';
     if(!pf){
-      if(isGame) pf={pl:'Komputer i telefon · w przeglądarce', en:'Computer and phone · in the browser'};
+      if(isGame) pf=t('gamePlat');
       else {
         var l=[]; if(files.windows) l.push('Windows'); if(files.android) l.push('Android'); if(files.linux) l.push('Linux');
-        pf={pl:l.concat(web?['przeglądarka']:[]).join(' · '), en:l.concat(web?['web']:[]).join(' · ')};
+        pf=l.concat(web?[t('browser')]:[]).join(' · ');
       }
     }
-    both(plat,'span','',pf.pl,pf.en); box.appendChild(plat);
+    box.appendChild(el('div','plat',pf));
 
     var links=el('div','links'), mine=files[os], any=files.windows||files.android||files.linux;
-    if(isGame) button(links,local(web),'Graj','Play',true);
+    if(isGame) button(links,local(web),t('play'),true);
     else {
-      if(mine) download(button(links,'#','Pobierz','Download',true),os,mine);
+      if(mine) download(button(links,'#',t('download'),true),os,mine);
       // brak stałego pliku: nieznany system albo program opisany jako działający na tym systemie -> strona wydania
-      var listed=!web && NAMES[os] && (app.platforms||{}).en && app.platforms.en.indexOf(NAMES[os][1])>=0;
-      if(!mine && any && (!os || listed)) button(links,GH+app.repo+'/releases/latest','Pobierz','Download',true);
-      if(app.store && os==='windows') button(links,app.store,'Microsoft Store','Microsoft Store');
-      if(web) button(links,local(web),'W przeglądarce','In browser',!mine);
+      var listed=!web && NAMES[os] && (app.platforms||{}).en && app.platforms.en.indexOf(NAMES[os])>=0;
+      if(!mine && any && (!os || listed)) button(links,GH+app.repo+'/releases/latest',t('download'),true);
+      if(app.store && os==='windows') button(links,app.store,'Microsoft Store');
+      if(web) button(links,local(web),t('inBrowser'),!mine);
       if(!mine && any && os && !listed){   // program do instalacji, ale nie na ten system
-        var where=files.windows&&files.android ? ['na Windows i Androida','on Windows and Android']
-                 : files.windows ? ON.windows : files.android ? ON.android : ON.linux;
-        links.appendChild(el('span','note pl','Instalacja tylko '+where[0]));
-        links.appendChild(el('span','note en','Install only '+where[1]));
+        var where=files.windows&&files.android ? 'onWinAndroid' : files.windows ? 'onWindows' : files.android ? 'onAndroid' : 'onLinux';
+        links.appendChild(el('span','note',t('installOnly',{where:t(where)})));
       }
-      if(app.repo){ var g=button(links,GH+app.repo+'/releases/latest','GitHub','GitHub'); g.title='Wszystkie systemy i wersje / All platforms and versions'; }
+      if(app.repo){ var g=button(links,GH+app.repo+'/releases/latest','GitHub'); g.title=t('allPlatforms'); }
     }
     box.appendChild(links);
-    if(app.privacy){ var s=el('div','small'), p=el('a'); p.href=app.privacy; label(p,'Polityka prywatności','Privacy policy'); s.appendChild(p); box.appendChild(s); }
+    if(app.privacy){ var s=el('div','small'), p=el('a','',t('privacy')); p.href=app.privacy; s.appendChild(p); box.appendChild(s); }
     return box;
   }
 
   function render(data,os){
     var tabs=document.getElementById('tabs'), host=document.getElementById('panels');
-    host.textContent='';
+    tabs.textContent=''; host.textContent='';
     var panels=[], links=[];
     data.categories.forEach(function(c){
       var apps=data.apps.filter(function(a){ return a.category===c.id; });
       if(!apps.length) return;
-      var id=TABS[c.id]||c.id, t=el('a'); t.href='#'+id; label(t,c.name.pl,c.name.en); tabs.appendChild(t); links.push(t);
+      var id=TABS[c.id]||c.id, tab=el('a','',tx(c.name)); tab.href='#'+id; tabs.appendChild(tab); links.push(tab);
       var panel=el('div','apps'); panel.id=id; host.appendChild(panel); panels.push(panel);
       var group='';
       apps.forEach(function(a){
-        if(a.group && a.group.pl!==group){ group=a.group.pl; var h3=el('h3','cat'); both(h3,'span','',a.group.pl,a.group.en); panel.appendChild(h3); }
+        if(a.group && a.group.pl!==group){ group=a.group.pl; panel.appendChild(el('h3','cat',tx(a.group))); }
         panel.appendChild(card(a,os));
       });
     });
@@ -288,7 +315,7 @@
     }
     // bez przewijania strony po kliknięciu zakładki
     links.forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); history.replaceState(null,'',a.hash); show(); }); });
-    window.addEventListener('hashchange', show);
+    window.onhashchange=show;
     show();
   }
 
@@ -301,28 +328,41 @@
       host.addEventListener('mouseenter',on); host.addEventListener('mouseleave',off);
       host.addEventListener('focusin',on); host.addEventListener('focusout',off);
       host.addEventListener('touchstart',on,{passive:true});
+      img.removeAttribute('data-anim');
     });
   }
 
   function manager(os){
     var a=document.getElementById('mgr-dl'), repo='jkusa87-art/Paker-Menedzer';
+    a.textContent=t('download');
     var f={windows:'Paker-Menedzer-Windows.exe', android:'Paker-Menedzer-Android.apk'};
     if(f[os]) download(a,os,{repo:repo, name:f[os]});
-    else if(os){ a.hidden=true; var n=el('span','note'); both(n,'span','','Tylko na Windows i Androida','Windows and Android only'); a.parentNode.insertBefore(n,a); }
+    else if(os){ a.hidden=true; var n=document.getElementById('mgr-only'); n.hidden=false; }
   }
 
+  var DATA=null, OS='', FAILED=false;
+  function fail(){
+    var host=document.getElementById('panels'); host.textContent='';
+    var p=el('p'), a=el('a','',t('loadFail')); a.href='https://github.com/jkusa87-art?tab=repositories';
+    p.appendChild(a); host.appendChild(p);
+  }
+  function refresh(){
+    translateStatic();
+    manager(OS);
+    if(DATA) render(DATA,OS); else if(FAILED) fail();
+    animate();
+  }
   function start(os){
-    manager(os);
+    OS=os; refresh();
     fetch('apps.json',{cache:'no-cache'})
       .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function(data){ render(data,os); animate(); })
-      .catch(function(){
-        var host=document.getElementById('panels'); host.textContent='';
-        var p=el('p'), a=el('a'); a.href='https://github.com/jkusa87-art?tab=repositories';
-        label(a,'Nie udało się wczytać listy – zobacz programy na GitHubie','Could not load the list – see the apps on GitHub');
-        p.appendChild(a); host.appendChild(p); animate();
-      });
+      .then(function(data){ DATA=data; refresh(); })
+      .catch(function(){ FAILED=true; refresh(); });
   }
+  var sel=document.getElementById('lang');
+  CODES.forEach(function(c){ var o=el('option','',LANG_NAMES[c]); o.value=c; sel.appendChild(o); });
+  sel.value=lang;
+  sel.addEventListener('change',function(){ lang=sel.value; try{ localStorage.setItem('lang',lang); }catch(e){} refresh(); });
   var os=detect();
   if(os==='mac') macArch().then(start); else start(os);
 })();
