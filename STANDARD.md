@@ -1,0 +1,109 @@
+# Standard programów Paker
+
+Każdy program z rodziny Paker wygląda, instaluje się i zachowuje tak samo. Ten dokument jest obowiązujący: nowy program i każda zmiana w istniejącym muszą się z nim zgadzać.
+
+## 1. Zasady ogólne
+
+1. **Jedno źródło prawdy.** Nazwa, opis, ikona, animacja, platformy i linki programu są zapisane raz, w `apps.json` na tej stronie. Strona, Menedżer Paker na Windows i Menedżer na Androida czytają ten sam plik. Zmiana w jednym miejscu zmienia wszystko.
+2. **Nazwa.** Zawsze „<Nazwa> by Paker”, przetłumaczona na 14 języków w polu `names`. Wyjątek stały: po polsku „QR Skaner i Generator by Paker”.
+3. **Autor.** Jedynym autorem jest jkusa87-art. W kodzie, plikach, opisach, licencjach, instalatorach i historii commitów nie ma innych autorów ani współautorów.
+4. **E-mail w commitach.** Wyłącznie adres noreply GitHuba: `282698470+jkusa87-art@users.noreply.github.com`. Nigdy adres prywatny.
+5. **Platformy.** Każdy program powstaje na Windows i Androida; macOS tam, gdzie się da; Linux (AppImage) i wersja w przeglądarce jako dodatek, jeśli technologia na to pozwala.
+6. **Bez konta i bez opłat.** Programy są darmowe, działają bez logowania, a dane zostają na urządzeniu użytkownika.
+7. **Ten sam wygląd.** Ta sama ikona, ta sama animacja, ten sam pasek banerowy na dole, ten sam przełącznik motywu i języka w każdym programie.
+
+## 2. Ikona i animacja
+
+- Pliki na stronie: `img/<id>.png` (ikona, przezroczyste tło) i `img/<id>-anim.webp` (animacja, przezroczyste klatki). W `apps.json` pola `icon` i `anim` wskazują na te pliki.
+- Strona i Menedżery: po najechaniu na kafelek programu ikona zamienia się na animację. Tak samo na stronie, w Menedżerze na Windows i w Menedżerze na Androidzie (dotknięcie lub przytrzymanie).
+- Środek okna programu: jeśli program pokazuje swoją ikonę na środku okna (ekran startowy, pusty stan typu „przeciągnij plik tutaj”), ta ikona też jest animowana, tą samą animacją.
+- Instalator: pierwszy ekran pokazuje tę samą animację.
+- Ikona `.exe`, skrótu i Androida jest generowana z tego samego PNG (`.ico` i ikony adaptacyjne), bez ręcznie rysowanych wariantów.
+- Zmiana ikony: podmieniasz `img/<id>.png` i `img/<id>-anim.webp` na stronie, a przy najbliższym wydaniu programu odświeżasz `.ico`, klatki instalatora i ikonę Androida z tych samych plików. Pasek banerowy bierze ikonę z tego samego miejsca.
+
+## 3. Instalator Windows
+
+Wszystkie instalatory to NSIS (Modern UI 2). Wzorzec: instalator QR Skaner i Generator by Paker.
+
+Kolejność ekranów:
+
+1. Powitanie z animacją: po lewej animowana ikona programu (klatki `welcome-1…4.bmp`, kolejność 1-2-3-4-3-2, co 250 ms), tytuł i krótki opis w języku systemu.
+2. Wybór języka: lista 14 języków (`langpage.nsh`), domyślnie zaznaczony język systemu. Zmiana języka uruchamia instalator ponownie z `/LANG=<id>`, wtedy ten ekran jest pomijany.
+3. Licencja (`license.txt`).
+4. Folder instalacji, domyślnie `Program Files\<Nazwa> by Paker`.
+5. Instalacja (pasek postępu).
+6. Zakończenie: ta sama grafika z boku, opcja „Uruchom program” (jako zwykły użytkownik, nie administrator).
+
+Wymagania techniczne:
+
+- `Unicode true`, kompresja `/SOLID lzma`, tylko 64-bit (komunikat i przerwanie na 32-bit).
+- **Pierwszy `MUI_LANGUAGE` to `English`.** Gdy języka systemu nie ma w instalatorze, NSIS bierze pierwszy zadeklarowany. Tylko tak działa zasada „brak języka = angielski”.
+- Wszystkie 14 języków w `MUI_LANGUAGE` i wszystkie teksty instalatora (`LangString`) w 14 językach.
+- `langpage.nsh` w jednej wersji, identycznej we wszystkich repozytoriach, bez znaku BOM.
+- Metadane pliku: `CompanyName` = Paker, `LegalCopyright` = „Copyright © 2026 jkusa87-art – licencja …”, `FileDescription` = „Instalator <Nazwa>”.
+- Cichy tryb `/S` (używa go Menedżer) i klucz deinstalacji zgodny z `uninstallKey` w `apps.json`.
+- Nazwa pliku wydania: `<Nazwa>-Windows.exe`, bez numeru wersji, zgodnie z polem `asset` w `apps.json`.
+- Deinstalator: ta sama ikona, te same 14 języków, usuwa skróty i wpis w „Aplikacjach”.
+
+Android: pierwsze uruchomienie to ekran z animowaną ikoną, potem wybór języka (domyślnie język systemu). macOS: obraz `.dmg` z ikoną programu.
+
+## 4. Języki
+
+Każdy program, jego instalator i jego wpis na stronie mają te same 14 języków: `en`, `pl`, `de`, `fr`, `es`, `it`, `pt`, `nl`, `cs`, `sk`, `uk`, `ru`, `tr`, `zh`.
+
+Kolejność wyboru języka przy uruchomieniu:
+
+1. Język wybrany ręcznie w programie (zapamiętany w ustawieniach).
+2. Język systemu operacyjnego, jeśli jest na liście.
+3. Angielski.
+
+Zasady:
+
+- W programie jest przełącznik języka (nazwy języków w ich własnym języku).
+- Tłumaczony jest cały program: menu, okna, komunikaty, nazwa programu, pasek banerowy, „O programie”.
+- Wzorzec kodu: `shared/i18n.js` w QR-by-Paker (programy webowe i Electron); w C# klasa `Lang.cs` jak w PDF Reader; na Androidzie foldery `values-<kod>` (13 plus domyślny angielski).
+- Nowy tekst dostaje od razu wszystkie 14 tłumaczeń. Brakujące tłumaczenie pokazuje się po angielsku, nigdy po polsku.
+
+## 5. Motyw jasny i ciemny
+
+Trzy ustawienia: **Jak w systemie**, **Jasny**, **Ciemny**. Domyślnie, dopóki użytkownik niczego nie zmieni, jest „Jak w systemie”.
+
+- „Jak w systemie” śledzi system na żywo: zmiana motywu w systemie od razu zmienia program, bez restartu.
+- Wybór jest zapamiętany w ustawieniach programu.
+- Przełącznik jest w tym samym miejscu i ma te same nazwy (w 14 językach) w każdym programie.
+- Źródło systemu: Windows `AppsUseLightTheme`; Electron `nativeTheme.themeSource = 'system'`; strony `prefers-color-scheme`; Android `MODE_NIGHT_FOLLOW_SYSTEM`.
+- Ikona, animacja i pasek banerowy wyglądają dobrze w obu motywach (przezroczyste tło).
+
+## 6. Pasek banerowy i katalog
+
+Na dole każdego programu, Menedżera i strony jest ten sam pasek banerowy z innymi programami Paker. Lista i grafiki pochodzą wyłącznie ze strony.
+
+- Lista: `banners.json`; program pobiera ją przy starcie.
+- Program nie pokazuje sam siebie (filtr po `id`).
+- Platformy w polu `platforms`: `windows`, `android`, `linux`, `web`; wydania ze Sklepu Play pokazują tylko pozycje z polem `play`.
+- Tekst w 14 językach (`titles`, `text`).
+- Grafiki tylko ze strony (PNG do 200 kB, tylko adresy https). Ikona banera to docelowo ta sama `img/<id>.png` co w katalogu.
+- Wspólny kod paska: `paker-ads.js` oraz odpowiedniki w C# i Kotlinie, z tym samym wyglądem i wysokością.
+
+Wpis w `apps.json` ma pola: `id`, `name`, `nameEn`, `names`, `tagline`, `description`, `about`, `platforms` (wszystkie w 14 językach), `icon`, `anim`, `category`, `repo`, `asset`, `silentArgs`, `uninstallKey`, `exe`, `android`, `downloads`, `web`, `privacy`, `store`. Repozytorium programu trzyma swój wpis w `wpis-do-apps.json`.
+
+## 7. Repozytorium i wydania
+
+- Nazwa repozytorium: `<Nazwa>-by-Paker`.
+- Pliki w katalogu głównym: `README.md` (polski), `README.en.md` (angielski), `LICENSE.txt`, `PRIVACY.md`, `NOTICE.md` i `THIRD-PARTY-NOTICES.txt` (gdy są biblioteki obce), `wpis-do-apps.json`.
+- Układ folderów: `shared/` (kod wspólny), `desktop/`, `android/`, `web/`, `installer/`, `art/`.
+- Jedna licencja dla całej rodziny.
+- Pliki wydania o stałych nazwach: `<Nazwa>-Windows.exe`, `<Nazwa>-Android.apk`, `<Nazwa>-Linux.AppImage`, `<Nazwa>-macOS-AppleSilicon.dmg`.
+- Ta sama wersja w programie, instalatorze, APK i wydaniu.
+- „O programie”: nazwa, wersja, autor jkusa87-art, licencja, link do strony i repozytorium.
+- Commity: autor i commiter jkusa87-art z adresem noreply GitHuba, opisy po polsku, bez linii `Co-Authored-By`.
+
+## 8. Lista kontrolna przed wydaniem
+
+- [ ] Ikona i animacja na stronie, w `apps.json`, w instalatorze i na środku okna programu
+- [ ] Instalator: animacja, wybór języka, 14 języków, `English` pierwszy w `MUI_LANGUAGE`
+- [ ] Program startuje w języku systemu, a gdy go nie ma na liście, po angielsku
+- [ ] Motyw: Jak w systemie (domyślnie), Jasny, Ciemny
+- [ ] Pasek banerowy na dole
+- [ ] Windows, Android (macOS, Linux tam, gdzie się da)
+- [ ] Autor tylko jkusa87-art, adres noreply, brak innych autorów w plikach i historii
