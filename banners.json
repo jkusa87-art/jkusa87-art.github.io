@@ -9,7 +9,7 @@
         "en": "packs everything"
       },
       "icon": "banner/paker.png",
-      "url": "https://jkusa87-art.github.io/Paker/",
+      "url": "https://jkusa87-art.github.io/",
       "platforms": [
         "windows",
         "android",
@@ -25,7 +25,7 @@
         "en": "reads any PDF"
       },
       "icon": "banner/pdf-reader.png",
-      "url": "https://jkusa87-art.github.io/pdf-reader/",
+      "url": "https://jkusa87-art.github.io/",
       "platforms": [
         "windows",
         "android",
@@ -41,7 +41,7 @@
         "en": "writes, calculates and presents"
       },
       "icon": "banner/office.png",
-      "url": "https://jkusa87-art.github.io/Office-by-Paker/",
+      "url": "https://jkusa87-art.github.io/",
       "platforms": [
         "windows",
         "android",
@@ -57,7 +57,7 @@
         "en": "reworks every PDF"
       },
       "icon": "banner/pdf-editor.png",
-      "url": "https://jkusa87-art.github.io/pdf-editor/",
+      "url": "https://jkusa87-art.github.io/",
       "platforms": [
         "windows",
         "android",
@@ -73,7 +73,7 @@
         "en": "prints and converts to PDF"
       },
       "icon": "banner/print-to-pdf.png",
-      "url": "https://jkusa87-art.github.io/print-to-pdf/",
+      "url": "https://jkusa87-art.github.io/",
       "platforms": [
         "windows",
         "android",
@@ -88,7 +88,7 @@
         "en": "scans and makes every code"
       },
       "icon": "banner/qr.png",
-      "url": "https://jkusa87-art.github.io/QR-by-Paker/",
+      "url": "https://jkusa87-art.github.io/",
       "platforms": [
         "windows",
         "android",
@@ -104,7 +104,7 @@
         "en": "finds every network"
       },
       "icon": "banner/wifi-scanner.png",
-      "url": "https://jkusa87-art.github.io/WiFi-Scanner-by-Paker/",
+      "url": "https://jkusa87-art.github.io/",
       "platforms": [
         "windows",
         "android",
@@ -135,7 +135,7 @@
         "en": "checks hardware before you buy"
       },
       "icon": "banner/hardcheck.png",
-      "url": "https://jkusa87-art.github.io/hardcheck/",
+      "url": "https://jkusa87-art.github.io/",
       "platforms": [
         "windows",
         "android",
