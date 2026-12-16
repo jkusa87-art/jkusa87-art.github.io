@@ -429,6 +429,7 @@
       "uninstallKey": "PakerEditor",
       "exe": "PakerEditor.exe",
       "icon": "https://jkusa87-art.github.io/img/pdf-editor.png",
+      "anim": "https://jkusa87-art.github.io/img/pdf-editor-anim.webp",
       "page": "https://jkusa87-art.github.io/",
       "web": "https://jkusa87-art.github.io/pdf-editor/",
       "category": "biuro",
