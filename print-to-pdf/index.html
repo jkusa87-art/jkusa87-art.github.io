@@ -16,22 +16,28 @@
   <img src="img/logo.png" data-anim="img/anim.webp" alt="" class="logo" width="56" height="56">
   <div class="brand">
     <h1>Print to PDF <span class="by">by Paker</span></h1>
-    <p data-i18n="tagline">zamienia pliki w PDF – w przeglądarce</p>
+    <p data-i18n="tagline">drukuje i konwertuje do PDF</p>
   </div>
   <div class="top-actions">
     <button id="langBtn" class="ghost" aria-label="Language">EN</button>
+    <button id="settingsBtn" class="ghost" aria-label="Settings" hidden>⚙</button>
   </div>
 </header>
 
 <main>
+  <section id="printer" class="printer" hidden>
+    <strong data-i18n="printerTitle"></strong>
+    <p class="muted small" data-i18n="printerText"></p>
+    <button id="printerBtn" class="ghost" data-i18n="printerBtn"></button>
+  </section>
   <section id="drop" class="drop" tabindex="0">
     <div class="drop-icon" aria-hidden="true">⇩</div>
     <h2 data-i18n="dropTitle">Upuść tutaj pliki</h2>
     <p class="muted" data-i18n="dropText">Zdjęcia, dokumenty i pliki PDF – zrobię z nich jeden PDF</p>
     <button id="pickBtn" class="primary big" data-i18n="pick">Wybierz pliki</button>
-    <p class="formats">PDF · JPG · PNG · WebP · GIF · BMP · AVIF · SVG · Word (DOCX) · TXT · HTML · CSV · Markdown</p>
+    <p class="formats">PDF · JPG · PNG · WebP · GIF · BMP · HEIC · SVG · DOCX · XLSX · PPTX · ODT · ODS · ODP · RTF · TXT · HTML · CSV</p>
     <input id="fileInput" type="file" multiple hidden
-      accept=".pdf,.jpg,.jpeg,.png,.webp,.gif,.bmp,.avif,.svg,.docx,.txt,.text,.md,.csv,.log,.json,.xml,.html,.htm,.ini,.cfg,.yml,.yaml,image/*,application/pdf,text/*">
+      accept="*/*">
   </section>
 
   <section id="work" hidden>
@@ -74,6 +80,12 @@
       <button id="clearBtn" class="ghost" data-i18n="clear">Wyczyść listę</button>
     </div>
     <p id="status" class="status" role="status" aria-live="polite"></p>
+    <div id="result" class="result" hidden>
+      <button id="saveBtn" class="primary" data-i18n="saveAs"></button>
+      <button id="shareBtn" class="ghost" data-i18n="share"></button>
+      <button id="openBtn" class="ghost" data-i18n="openPdf"></button>
+      <button id="printBtn" class="ghost" data-i18n="printPdf"></button>
+    </div>
   </section>
 
   <p class="note">🔒 <span data-i18n="privacy">Wszystko dzieje się na Twoim urządzeniu – pliki nie są nigdzie wysyłane. Po pierwszym otwarciu działa też bez internetu.</span></p>
@@ -86,6 +98,26 @@
   <p class="muted small"><span data-i18n="free">Darmowy dla wszystkich – także firm, szkół i urzędów.</span>
     pdf-lib (MIT), fontkit (MIT), mammoth (BSD), DejaVu (Bitstream Vera). Print to PDF Web <span id="ver"></span></p>
 </footer>
+
+<dialog id="settings">
+  <h2 data-i18n="settings"></h2>
+  <label><span data-i18n="language"></span><select id="setLang"><option value="pl">Polski</option><option value="en">English</option></select></label>
+  <label><span data-i18n="theme"></span><select id="setTheme"><option value="system" data-i18n="themeSystem"></option><option value="light" data-i18n="themeLight"></option><option value="dark" data-i18n="themeDark"></option></select></label>
+  <button id="updBtn" class="ghost" data-i18n="checkUpdate"></button>
+  <p id="updMsg" class="muted small"></p>
+  <button id="fbBtn" class="ghost" data-i18n="feedback"></button>
+  <button id="projBtn" class="ghost" data-i18n="project"></button>
+  <p class="muted small">Print to PDF by Paker <span id="setVer"></span></p>
+  <button id="setClose" class="primary" data-i18n="close"></button>
+</dialog>
+<dialog id="fb">
+  <h2 data-i18n="feedback"></h2>
+  <p class="muted small" data-i18n="fbText"></p>
+  <textarea id="fbInput" rows="5"></textarea>
+  <button id="fbMail" class="primary" data-i18n="fbMail"></button>
+  <button id="fbGit" class="ghost" data-i18n="fbGit"></button>
+  <button id="fbClose" class="ghost" data-i18n="close"></button>
+</dialog>
 
 <div id="dropOverlay" class="overlay" hidden><div data-i18n="dropOverlay">Upuść pliki, aby dodać je do PDF</div></div>
 

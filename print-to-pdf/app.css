@@ -71,3 +71,16 @@ footer { text-align: center; padding: 8px 16px 32px; color: var(--muted); font-s
   .drop { padding: 32px 16px; }
   #work { padding: 16px; }
 }
+
+:root[data-theme="light"] { --bg: #f6f5f3; --card: #fff; --ink: #1d1d1f; --muted: #66666d; --line: #e4e1dc; --graphite: #2b2d33; color-scheme: light; }
+:root[data-theme="dark"] { --bg: #17171a; --card: #222226; --ink: #f2f2f4; --muted: #a6a6ad; --line: #34343a; --graphite: #e9e9ee; color-scheme: dark; }
+.printer { background: var(--card); border: 1px solid var(--accent); border-radius: 18px; padding: 14px 18px; margin-bottom: 14px; }
+.printer p { margin: 4px 0 8px; }
+.result { display: flex; gap: 8px; flex-wrap: wrap; }
+dialog { border: 1px solid var(--line); border-radius: 18px; background: var(--card); color: var(--ink); width: min(360px, 92vw); }
+dialog[open] { display: flex; flex-direction: column; gap: 10px; }
+dialog h2 { margin: 0; font-size: 1.2rem; }
+dialog label { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+dialog select, dialog textarea { padding: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); font: inherit; }
+body.app footer { display: none; }
+body.app .brand h1 .by { display: block; }

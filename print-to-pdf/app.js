@@ -1,7 +1,11 @@
 // Print to PDF by Paker – wersja w przeglądarce.
 // Zamienia zdjęcia, dokumenty Word (DOCX), pliki tekstowe, HTML i PDF w jeden plik PDF.
 // Wszystko liczone na urządzeniu użytkownika (pdf-lib, fontkit, mammoth) – pliki nigdzie nie są wysyłane.
-export const VERSION = '1.0.0';
+import { officeToHtml, OFFICE_EXT } from './office.js';
+export const VERSION = '1.1.0';
+// aplikacja na Androida udostępnia most PakerHost (zapis, udostępnianie, druk, wydruki z drukarki)
+const host = window.PakerHost || null;
+const send = m => host.postMessage(JSON.stringify(m));
 
 const { PDFDocument, rgb } = window.PDFLib;
 const $ = id => document.getElementById(id);
@@ -9,7 +13,7 @@ const $ = id => document.getElementById(id);
 // ───────────────────────── teksty ─────────────────────────
 const T = {
   pl: {
-    tagline: 'zamienia pliki w PDF – w przeglądarce', dropTitle: 'Upuść tutaj pliki',
+    tagline: 'drukuje i konwertuje do PDF', dropTitle: 'Upuść tutaj pliki',
     dropText: 'Zdjęcia, dokumenty i pliki PDF – zrobię z nich jeden PDF', pick: 'Wybierz pliki',
     filesTitle: 'Pliki do PDF', addMore: '+ Dodaj pliki', orderHint: 'Strony powstaną w tej kolejności. Strzałkami zmienisz kolejność.',
     pageSize: 'Rozmiar strony', sizeA4: 'A4', sizeLetter: 'Letter (USA)', sizeFit: 'Jak zdjęcie (bez marginesów)',
@@ -20,15 +24,20 @@ const T = {
     fullVersion: 'Pełna wersja – wirtualna drukarka PDF dla każdego programu w Windows:',
     free: 'Darmowy dla wszystkich – także firm, szkół i urzędów.', dropOverlay: 'Upuść pliki, aby dodać je do PDF',
     up: 'W górę', down: 'W dół', remove: 'Usuń',
-    kPdf: 'PDF', kImage: 'Zdjęcie / obraz', kDocx: 'Dokument Word', kText: 'Plik tekstowy', kHtml: 'Strona HTML',
+    kPdf: 'PDF', kImage: 'Zdjęcie / obraz', kDocx: 'Dokument Word', kText: 'Plik tekstowy', kHtml: 'Strona HTML', kOffice: 'Dokument', kPrint: 'Wydruk',
+    saveAs: 'Zapisz…', share: 'Udostępnij', openPdf: 'Otwórz', printPdf: 'Drukuj', made: 'PDF gotowy: {f} ({p} str.)', saved: 'Zapisano: {f}',
+    printerTitle: 'Drukarka w każdej aplikacji', printerText: 'Wybierz Drukuj i drukarkę „Print to PDF by Paker”. Nie ma jej na liście? Włącz ją w ustawieniach drukowania.', printerBtn: 'Ustawienia drukowania',
+    settings: 'Ustawienia', theme: 'Motyw', themeSystem: 'Systemowy', themeLight: 'Jasny', themeDark: 'Ciemny', language: 'Język', close: 'Zamknij',
+    feedback: 'Prześlij uwagi', fbText: 'Napisz, co poprawić. Zrzut ekranu dołączy się sam do e-maila.', fbMail: 'E-mail (Gmail)', fbGit: 'GitHub', checkUpdate: 'Sprawdź aktualizacje', project: 'Projekt na GitHubie',
+    upToDate: 'Masz najnowszą wersję ({v})', updAvail: 'Nowa wersja {v} – zaktualizować?', updating: 'Pobieranie… {p}%', updFail: 'Nie udało się sprawdzić aktualizacji', allowInstall: 'Włącz zgodę na instalowanie i spróbuj ponownie',
     unsupported: 'Tego formatu nie da się zamienić w przeglądarce – pominięty',
-    unsupportedOffice: 'Excel, PowerPoint, starsze .doc i ODT – użyj programu Print to PDF by Paker (drukuj do PDF z Office) – pominięty',
+    unsupportedOffice: 'Starszy format .doc/.xls/.ppt – otwórz plik i wydrukuj go na drukarce Print to PDF by Paker – pominięty',
     working: 'Tworzę PDF… {i} z {n}: {f}', done: 'Gotowe: {f} ({p} str.) – plik został pobrany.',
     nothing: 'Żaden plik nie nadaje się do PDF.', failedFile: 'Nie udało się dodać pliku {f}: {e}',
     encrypted: 'PDF chroniony hasłem – pominięty', combined: 'Polaczone',
   },
   en: {
-    tagline: 'turns files into PDF – in your browser', dropTitle: 'Drop files here',
+    tagline: 'prints and converts to PDF', dropTitle: 'Drop files here',
     dropText: 'Photos, documents and PDF files – I will make one PDF out of them', pick: 'Choose files',
     filesTitle: 'Files for the PDF', addMore: '+ Add files', orderHint: 'Pages are created in this order. Use the arrows to reorder.',
     pageSize: 'Page size', sizeA4: 'A4', sizeLetter: 'Letter (US)', sizeFit: 'Same as image (no margins)',
@@ -39,9 +48,14 @@ const T = {
     fullVersion: 'Full version – a virtual PDF printer for every Windows program:',
     free: 'Free for everyone – including companies, schools and public offices.', dropOverlay: 'Drop files to add them to the PDF',
     up: 'Up', down: 'Down', remove: 'Remove',
-    kPdf: 'PDF', kImage: 'Photo / image', kDocx: 'Word document', kText: 'Text file', kHtml: 'HTML page',
+    kPdf: 'PDF', kImage: 'Photo / image', kDocx: 'Word document', kText: 'Text file', kHtml: 'HTML page', kOffice: 'Document', kPrint: 'Printout',
+    saveAs: 'Save…', share: 'Share', openPdf: 'Open', printPdf: 'Print', made: 'PDF ready: {f} ({p} pages)', saved: 'Saved: {f}',
+    printerTitle: 'A printer in every app', printerText: 'Choose Print and the “Print to PDF by Paker” printer. Not on the list? Enable it in printing settings.', printerBtn: 'Printing settings',
+    settings: 'Settings', theme: 'Theme', themeSystem: 'System', themeLight: 'Light', themeDark: 'Dark', language: 'Language', close: 'Close',
+    feedback: 'Send feedback', fbText: 'Tell us what to improve. A screenshot is attached to the e-mail automatically.', fbMail: 'E-mail (Gmail)', fbGit: 'GitHub', checkUpdate: 'Check for updates', project: 'Project on GitHub',
+    upToDate: 'You have the latest version ({v})', updAvail: 'New version {v} – update?', updating: 'Downloading… {p}%', updFail: 'Could not check for updates', allowInstall: 'Allow installing and try again',
     unsupported: 'This format cannot be converted in the browser – skipped',
-    unsupportedOffice: 'Excel, PowerPoint, old .doc and ODT – use the Print to PDF by Paker program (print to PDF from Office) – skipped',
+    unsupportedOffice: 'Old .doc/.xls/.ppt format – open the file and print it to the Print to PDF by Paker printer – skipped',
     working: 'Creating PDF… {i} of {n}: {f}', done: 'Done: {f} ({p} pages) – the file has been downloaded.',
     nothing: 'None of the files can be turned into a PDF.', failedFile: 'Could not add {f}: {e}',
     encrypted: 'Password-protected PDF – skipped', combined: 'Combined',
@@ -67,13 +81,14 @@ function kindOf(f) {
   const n = f.name, ty = f.type || '';
   if (/\.pdf$/i.test(n) || ty === 'application/pdf') return 'pdf';
   if (/\.docx$/i.test(n)) return 'docx';
+  if (OFFICE_EXT.test(n)) return 'sheet';
   if (/\.html?$/i.test(n) || ty === 'text/html') return 'html';
   if (IMG.test(n) || ty.startsWith('image/')) return 'image';
   if (TEXT.test(n) || ty.startsWith('text/')) return 'text';
   if (OFFICE.test(n)) return 'office';
   return 'other';
 }
-const KIND_LABEL = { pdf: 'kPdf', image: 'kImage', docx: 'kDocx', text: 'kText', html: 'kHtml' };
+const KIND_LABEL = { pdf: 'kPdf', image: 'kImage', docx: 'kDocx', text: 'kText', html: 'kHtml', sheet: 'kOffice' };
 
 // ───────────────────────── lista plików ─────────────────────────
 let items = []; // {file, kind, url?}
@@ -82,13 +97,14 @@ const fmtSize = b => b < 1024 ? b + ' B' : b < 1048576 ? (b / 1024).toFixed(0) +
 function addFiles(files) {
   for (const f of files) {
     const kind = kindOf(f);
-    items.push({ file: f, kind, url: kind === 'image' ? URL.createObjectURL(f) : null });
+    items.push({ file: f, kind, url: kind === 'image' ? URL.createObjectURL(f) : null, queueId: f.queueId });
   }
   if (!$('optName').value && items.length) {
     const base = items.length === 1 ? items[0].file.name.replace(/\.[^.]+$/, '') : t('combined');
     $('optName').value = base + '.pdf';
   }
   $('status').textContent = '';
+  $('result').hidden = true;
   render();
 }
 function render() {
@@ -115,7 +131,7 @@ function render() {
     const mk = (txt, title, fn, dis) => { const b = document.createElement('button'); b.textContent = txt; b.title = title; b.setAttribute('aria-label', title); b.disabled = !!dis; b.onclick = fn; btns.append(b); };
     mk('↑', t('up'), () => { [items[i - 1], items[i]] = [items[i], items[i - 1]]; render(); }, i === 0);
     mk('↓', t('down'), () => { [items[i + 1], items[i]] = [items[i], items[i + 1]]; render(); }, i === items.length - 1);
-    mk('✕', t('remove'), () => { if (it.url) URL.revokeObjectURL(it.url); items.splice(i, 1); if (!items.length) $('optName').value = ''; render(); });
+    mk('✕', t('remove'), () => { dropQueued(it); if (it.url) URL.revokeObjectURL(it.url); items.splice(i, 1); if (!items.length) $('optName').value = ''; render(); });
     li.append(btns);
     ol.append(li);
   });
@@ -124,7 +140,7 @@ function render() {
 $('pickBtn').onclick = () => $('fileInput').click();
 $('addBtn').onclick = () => $('fileInput').click();
 $('fileInput').onchange = e => { addFiles([...e.target.files]); e.target.value = ''; };
-$('clearBtn').onclick = () => { items.forEach(it => it.url && URL.revokeObjectURL(it.url)); items = []; $('optName').value = ''; $('status').textContent = ''; render(); };
+$('clearBtn').onclick = () => { items.forEach(it => { dropQueued(it); it.url && URL.revokeObjectURL(it.url); }); items = []; $('result').hidden = true; $('optName').value = ''; $('status').textContent = ''; render(); };
 $('drop').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('fileInput').click(); } });
 
 let dragDepth = 0;
@@ -209,6 +225,7 @@ async function addPdf(doc, file) {
 }
 
 // Prosty skład tekstu: akapity, nagłówki, listy, obrazy – z zawijaniem wierszy
+const clean = s => String(s).replace(/\s+/g, ' ').replace(/[\u0000-\u001F\u007F]/g, '');
 class Writer {
   constructor(doc, f, opts) {
     this.doc = doc; this.f = f;
@@ -246,6 +263,39 @@ class Writer {
     }
     this.y -= gap;
   }
+  table(rows) {
+    const cols = Math.max(0, ...rows.map(r => r.length));
+    if (!cols) return;
+    const size = cols > 8 ? 7 : cols > 5 ? 8 : 9.5, pad = 3, lh = size * 1.3, font = this.f.reg;
+    const full = this.W - 2 * this.m;
+    const want = Array.from({ length: cols }, (_, i) => Math.min(220, Math.max(24, ...rows.slice(0, 200).map(r => font.widthOfTextAtSize(clean(r[i] || ''), size) + 2 * pad))));
+    const k = Math.min(1, full / want.reduce((a, b) => a + b, 0));
+    const widths = want.map(x => x * k);
+    const wrap = (s, max) => {
+      const out = []; let line = '';
+      for (const ch of clean(s)) {
+        if (font.widthOfTextAtSize(line + ch, size) <= max || !line) { line += ch; continue; }
+        const cut = line.lastIndexOf(' ');
+        if (cut > 0) { out.push(line.slice(0, cut)); line = line.slice(cut + 1) + ch; } else { out.push(line); line = ch; }
+      }
+      out.push(line);
+      return out;
+    };
+    for (const r of rows) {
+      const cells = widths.map((wd, i) => wrap(r[i] || '', wd - 2 * pad));
+      const maxLines = Math.floor((this.H - 2 * this.m - 2 * pad) / lh);
+      const hgt = Math.min(maxLines, Math.max(...cells.map(c => c.length))) * lh + 2 * pad;
+      this.ensure(hgt);
+      let x = this.m;
+      cells.forEach((c, i) => {
+        this.page.drawRectangle({ x, y: this.y - hgt, width: widths[i], height: hgt, borderWidth: 0.5, borderColor: rgb(0.7, 0.7, 0.72) });
+        c.slice(0, maxLines).forEach((l, j) => l && this.page.drawText(l, { x: x + pad, y: this.y - pad - size - j * lh, size, font, color: rgb(0.1, 0.1, 0.12) }));
+        x += widths[i];
+      });
+      this.y -= hgt;
+    }
+    this.y -= 8;
+  }
   async image(bytes, jpeg, w, h) {
     const emb = jpeg ? await this.doc.embedJpg(bytes) : await this.doc.embedPng(bytes);
     const maxW = this.W - 2 * this.m, maxH = this.H - 2 * this.m;
@@ -255,6 +305,8 @@ class Writer {
     this.y -= h * s + 8;
   }
 }
+
+function dropQueued(it) { if (host && it.queueId) send({ cmd: 'drop', id: it.queueId }); }
 
 async function addText(doc, file, opts, f) {
   const w = new Writer(doc, f, opts);
@@ -286,11 +338,8 @@ async function writeDom(w, root, f) {
         w.space(4); continue;
       }
       if (tag === 'TABLE') {
-        for (const tr of n.querySelectorAll('tr')) {
-          const cells = [...tr.children].map(c => c.textContent.replace(/\s+/g, ' ').trim());
-          w.text(cells.join('   |   '), { size: 10, gap: 2 });
-        }
-        w.space(6); continue;
+        w.table([...n.querySelectorAll('tr')].map(tr => [...tr.children].map(c => c.textContent.trim())));
+        continue;
       }
       if (tag === 'BR') { w.space(6); continue; }
       if (tag === 'HR') { w.space(8); continue; }
@@ -340,6 +389,18 @@ async function addHtml(doc, file, opts, f) {
   await writeDom(w, dom.body, f);
 }
 
+async function addOffice(doc, file, opts, f) {
+  const html = await officeToHtml(file.name, await file.arrayBuffer());
+  const dom = new DOMParser().parseFromString(`<body>${html}</body>`, 'text/html');
+  const parts = dom.body.querySelectorAll(':scope > section');
+  for (const part of parts.length ? parts : [dom.body]) {
+    const wide = Math.max(0, ...[...part.querySelectorAll('tr')].map(r => r.children.length)) > 6 || /\.(pptx|ppsx|odp)$/i.test(file.name);
+    const w = new Writer(doc, f, { ...opts, orient: opts.orient === 'auto' && wide ? 'landscape' : opts.orient });
+    w.newPage();
+    await writeDom(w, part, f);
+  }
+}
+
 async function make() {
   const usable = items.filter(it => KIND_LABEL[it.kind]);
   const st = $('status');
@@ -362,6 +423,7 @@ async function make() {
           f ||= await fonts(doc);
           if (it.kind === 'docx') await addDocx(doc, it.file, opts, f);
           else if (it.kind === 'html') await addHtml(doc, it.file, opts, f);
+          else if (it.kind === 'sheet') await addOffice(doc, it.file, opts, f);
           else await addText(doc, it.file, opts, f);
         }
       } catch (e) { console.error(e); errors.push(t('failedFile', { f: it.file.name, e: e.message || e })); }
@@ -370,6 +432,12 @@ async function make() {
     const bytes = await doc.save();
     let name = ($('optName').value || t('combined') + '.pdf').trim().replace(/[\\/:*?"<>|]+/g, '_');
     if (!/\.pdf$/i.test(name)) name += '.pdf';
+    if (host) {
+      showResult(bytes, name);
+      st.textContent = t('made', { f: name, p: doc.getPageCount() }) + (errors.length ? ' ' + errors.join(' ') : '');
+      if (errors.length) st.className = 'status err';
+      return;
+    }
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
     a.download = name; document.body.append(a); a.click(); a.remove();
@@ -383,7 +451,70 @@ async function make() {
 $('makeBtn').onclick = make;
 
 // ───────────────────────── aplikacja ─────────────────────────
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+let result = null;
+function showResult(bytes, name) { result = { bytes, name }; $('result').hidden = false; $('result').scrollIntoView({ block: 'nearest' }); }
+function output(action) {
+  if (!result) return;
+  const id = 'r' + Date.now(), { bytes, name } = result;
+  for (let i = 0; i < bytes.length; i += 0x30000) {
+    let s = '';
+    const part = bytes.subarray(i, i + 0x30000);
+    for (let j = 0; j < part.length; j += 0x8000) s += String.fromCharCode(...part.subarray(j, j + 0x8000));
+    send({ cmd: 'chunk', id, data: btoa(s) });
+  }
+  send({ cmd: action, id, name });
+}
+function setTheme(v) {
+  if (v === 'system') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = v;
+  try { localStorage.setItem('theme', v); } catch {}
+}
+let version = '';
+window.PakerPdf = {
+  async receive(json) {
+    const m = JSON.parse(json);
+    if (m.event === 'files') {
+      const files = [];
+      for (const x of m.files) {
+        const blob = await (await fetch(x.url)).blob();
+        const file = new File([blob], x.name, { type: x.type || blob.type });
+        if (x.queueId) file.queueId = x.queueId;
+        files.push(file);
+      }
+      addFiles(files);
+    } else if (m.event === 'saved') $('status').textContent = t('saved', { f: m.name });
+    else if (m.event === 'info') { version = m.version; $('setVer').textContent = m.version; }
+    else if (m.event === 'upToDate') $('updMsg').textContent = t('upToDate', { v: version });
+    else if (m.event === 'update') { $('updMsg').textContent = ''; if (confirm(t('updAvail', { v: m.version }))) send({ cmd: 'updateInstall' }); }
+    else if (m.event === 'updateProgress') $('updMsg').textContent = t('updating', { p: m.percent });
+    else if (m.event === 'updateFailed') $('updMsg').textContent = t('updFail');
+    else if (m.event === 'updateNeedsPermission') $('updMsg').textContent = t('allowInstall');
+    else if (m.event === 'error') { $('status').textContent = m.message; $('status').className = 'status err'; }
+  },
+};
+if (host) {
+  document.body.classList.add('app');
+  for (const id of ['printer', 'settingsBtn']) $(id).hidden = false;
+  $('langBtn').hidden = true;
+  $('saveBtn').onclick = () => output('save');
+  $('shareBtn').onclick = () => output('share');
+  $('openBtn').onclick = () => output('open');
+  $('printBtn').onclick = () => output('print');
+  $('printerBtn').onclick = () => send({ cmd: 'printSettings' });
+  $('settingsBtn').onclick = () => $('settings').showModal();
+  $('setClose').onclick = () => $('settings').close();
+  $('setLang').value = lang;
+  $('setLang').onchange = e => { lang = e.target.value; try { localStorage.setItem('lang', lang); } catch {} applyLang(); };
+  let theme = 'system'; try { theme = localStorage.getItem('theme') || 'system'; } catch {}
+  $('setTheme').value = theme; setTheme(theme);
+  $('setTheme').onchange = e => setTheme(e.target.value);
+  $('updBtn').onclick = () => send({ cmd: 'checkUpdate' });
+  $('projBtn').onclick = () => send({ cmd: 'link', url: 'https://github.com/jkusa87-art/Print-to-PDF-by-Paker' });
+  $('fbBtn').onclick = () => { $('settings').close(); setTimeout(() => { send({ cmd: 'screenshot' }); setTimeout(() => $('fb').showModal(), 150); }, 150); };
+  $('fbClose').onclick = () => $('fb').close();
+  $('fbMail').onclick = () => { send({ cmd: 'feedbackMail', text: $('fbInput').value }); $('fb').close(); };
+  $('fbGit').onclick = () => { send({ cmd: 'link', url: 'https://github.com/jkusa87-art/Print-to-PDF-by-Paker/issues/new?body=' + encodeURIComponent($('fbInput').value) }); $('fb').close(); };
+}
+if (!host && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 if ('launchQueue' in window) {
   window.launchQueue.setConsumer(async p => {
     if (!p.files?.length) return;
@@ -402,3 +533,4 @@ if ('launchQueue' in window) {
 }
 applyLang();
 window.__print = { addFiles, make, get items() { return items; } };
+if (host) send({ cmd: 'ready' });

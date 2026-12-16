@@ -183,8 +183,8 @@
       "id": "print-to-pdf",
       "name": "Print to PDF by Paker",
       "tagline": {
-        "pl": "drukuje do PDF z każdego programu",
-        "en": "prints to PDF from any program"
+        "pl": "drukuje i konwertuje do PDF",
+        "en": "prints and converts to PDF"
       },
       "description": {
         "pl": "Wirtualna drukarka PDF – łączy wydruki, pliki PDF i zdjęcia w jeden dokument.",
@@ -199,13 +199,17 @@
       "page": "https://jkusa87-art.github.io/",
       "web": "https://jkusa87-art.github.io/print-to-pdf/",
       "category": "biuro",
+      "android": {
+        "package": "io.github.jkusa87art.printtopdf",
+        "asset": "PrintToPDF-Android.apk"
+      },
       "about": {
         "pl": "Drukuj do PDF z każdego programu i łącz wydruki, pliki PDF oraz zdjęcia w jeden dokument. Darmowy zamiennik PDFCreatora.",
         "en": "Print to PDF from any program and merge printouts, PDF files and images into one document. A free alternative to PDFCreator."
       },
       "platforms": {
-        "pl": "Windows 10 / 11 · przeglądarka",
-        "en": "Windows 10 / 11 · web"
+        "pl": "Windows 10 / 11 · Android · przeglądarka",
+        "en": "Windows 10 / 11 · Android · web"
       },
       "store": "https://apps.microsoft.com/detail/9NG607LMFVL6",
       "privacy": "https://github.com/jkusa87-art/Print-to-PDF-by-Paker/blob/main/PRIVACY.md",
