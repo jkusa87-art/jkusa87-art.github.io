@@ -1639,7 +1639,7 @@
       "exe": "Prosty Skaner Dokumentów by Paker.exe",
       "icon": "https://jkusa87-art.github.io/img/scan.png",
       "page": "https://github.com/jkusa87-art/Scan-by-Paker",
-      "category": "narzedzia",
+      "category": "biuro",
       "about": {
         "pl": "Prosty program do skanowania: wybierasz skaner, robisz podgląd i zaznaczasz obszar, ustawiasz rozdzielczość i tryb koloru, a skany trafiają do wybranego na stałe folderu. Możesz łączyć kilka skanów oraz istniejące pliki PDF i obrazy w jeden PDF. Nic nie jest wysyłane z Twojego komputera.",
         "en": "A simple scanning program: pick a scanner, preview and select an area, set resolution and color mode, and scans go to a permanently chosen folder. Merge several scans and existing PDF files or images into one PDF. Nothing leaves your computer.",
