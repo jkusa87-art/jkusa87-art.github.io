@@ -75,6 +75,14 @@ Trzy ustawienia: **Jak w systemie**, **Jasny**, **Ciemny**. Domyślnie, dopóki 
 - Źródło systemu: Windows `AppsUseLightTheme`; Electron `nativeTheme.themeSource = 'system'`; strony `prefers-color-scheme`; Android `MODE_NIGHT_FOLLOW_SYSTEM`.
 - Ikona, animacja i pasek banerowy wyglądają dobrze w obu motywach (przezroczyste tło).
 
+## Przełącznik motywu (ikona w prawym górnym rogu)
+
+- Każdy program ma w prawym górnym rogu jedną ikonę przełączającą motyw. Kliknięcie przełącza po kolei: **jak w systemie** (domyślnie), **jasny**, **ciemny**. Podpowiedź przy ikonie jest w 14 językach.
+- Ikony: półksiężyc w kole (jak w systemie), słońce (jasny), księżyc (ciemny).
+- Wybór jest zapamiętywany w `localStorage` pod kluczem `paker-theme`. Skrypt `paker-theme.js` ustawia `data-theme="light|dark"` na `<html>`, a program ma dwie palety kolorów (`:root` i `:root[data-theme="light"]`).
+- Wykresy rysowane na płótnie (canvas) biorą kolory ze zmiennych CSS i przerysowują się po zmianie motywu.
+- Wzorcowy plik: `paker-theme.js` w repozytorium QR-by-Paker (`shared/`). Kopiuje się go do każdego programu tak jak `paker-ads.js`.
+
 ## Listy na ekranie startowym
 
 Dotyczy listy „Ostatnio otwierane” i każdej podobnej listy plików lub pozycji w oknie programu.
@@ -114,7 +122,7 @@ Wpis w `apps.json` ma pola: `id`, `name`, `nameEn`, `names`, `tagline`, `descrip
 - [ ] Ikona i animacja na stronie, w `apps.json`, w instalatorze i na środku okna programu
 - [ ] Instalator: animacja, wybór języka, 14 języków, `English` pierwszy w `MUI_LANGUAGE`
 - [ ] Program startuje w języku systemu, a gdy go nie ma na liście, po angielsku
-- [ ] Motyw: Jak w systemie (domyślnie), Jasny, Ciemny
+- [ ] Motyw: ikona w prawym górnym rogu, przełącza jak w systemie (domyślnie) / jasny / ciemny
 - [ ] „Ostatnio otwierane” i podobne listy: 3 pozycje, reszta pod „Pokaż więcej”
 - [ ] Pasek banerowy na dole
 - [ ] Windows, Android (macOS, Linux tam, gdzie się da)
