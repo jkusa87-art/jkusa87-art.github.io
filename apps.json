@@ -4896,6 +4896,79 @@
         "tr": "Arcade",
         "zh": "街机游戏"
       }
+    },
+    {
+      "id": "lochy",
+      "name": "Lochy",
+      "nameEn": "Dungeon",
+      "names": {
+        "pl": "Lochy",
+        "en": "Dungeon",
+        "de": "Verlies",
+        "fr": "Donjon",
+        "es": "Mazmorra",
+        "it": "Segrete",
+        "pt": "Masmorra",
+        "nl": "Kerker",
+        "cs": "Kobky",
+        "sk": "Kobky",
+        "uk": "Підземелля",
+        "ru": "Подземелье",
+        "tr": "Zindan",
+        "zh": "地下城"
+      },
+      "tagline": {
+        "pl": "przygoda z mieczem i kluczami",
+        "en": "sword, keys and a guardian",
+        "de": "Schwert, Schlüssel und ein Wächter",
+        "fr": "épée, clés et un gardien",
+        "es": "espada, llaves y un guardián",
+        "it": "spada, chiavi e un guardiano",
+        "pt": "espada, chaves e um guardião",
+        "nl": "zwaard, sleutels en een bewaker",
+        "cs": "meč, klíče a strážce",
+        "sk": "meč, kľúče a strážca",
+        "uk": "меч, ключі й вартовий",
+        "ru": "меч, ключи и страж",
+        "tr": "kılıç, anahtarlar ve bir muhafız",
+        "zh": "宝剑、钥匙与守卫"
+      },
+      "description": {
+        "pl": "Robot Paker schodzi do lochów. Oczyść pokoje z potworów, znajdź klucz w skrzyni i pokonaj strażnika na każdym poziomie.",
+        "en": "The Paker robot descends into the dungeon. Clear rooms of monsters, find the key in a chest and defeat the guardian on every level.",
+        "de": "Der Paker-Roboter steigt ins Verlies hinab. Säubere Räume von Monstern, finde den Schlüssel in einer Truhe und besiege den Wächter.",
+        "fr": "Le robot Paker descend dans le donjon. Videz les salles de leurs monstres, trouvez la clé dans un coffre et battez le gardien.",
+        "es": "El robot Paker baja a la mazmorra. Limpia las salas de monstruos, encuentra la llave en un cofre y vence al guardián.",
+        "it": "Il robot Paker scende nelle segrete. Libera le stanze dai mostri, trova la chiave in uno scrigno e sconfiggi il guardiano.",
+        "pt": "O robô Paker desce à masmorra. Limpe as salas de monstros, ache a chave num baú e derrote o guardião.",
+        "nl": "De Paker-robot daalt af in de kerker. Ruim kamers vol monsters op, vind de sleutel in een kist en versla de bewaker.",
+        "cs": "Robot Paker sestupuje do kobek. Vyčistěte místnosti od příšer, najděte klíč v truhle a porazte strážce.",
+        "sk": "Robot Paker zostupuje do kobiek. Vyčistite miestnosti od príšer, nájdite kľúč v truhlici a porazte strážcu.",
+        "uk": "Робот Пакер спускається в підземелля. Очищайте кімнати від монстрів, знайдіть ключ у скрині й здолайте вартового.",
+        "ru": "Робот Пакер спускается в подземелье. Очищайте комнаты от монстров, найдите ключ в сундуке и победите стража.",
+        "tr": "Paker robotu zindana iniyor. Odaları canavarlardan temizleyin, sandıkta anahtarı bulun ve muhafızı yenin.",
+        "zh": "Paker 机器人深入地下城。清除房间里的怪物,在宝箱中找到钥匙,击败每层的守卫。"
+      },
+      "game": "lochy",
+      "web": "https://jkusa87-art.github.io/gry/#lochy",
+      "icon": "https://jkusa87-art.github.io/gry/img/lochy.png",
+      "category": "rozrywka",
+      "group": {
+        "pl": "Zręcznościowe",
+        "en": "Arcade",
+        "de": "Arcade",
+        "fr": "Arcade",
+        "es": "Arcade",
+        "it": "Arcade",
+        "pt": "Arcade",
+        "nl": "Arcade",
+        "cs": "Akční hry",
+        "sk": "Akčné hry",
+        "uk": "Аркади",
+        "ru": "Аркады",
+        "tr": "Arcade",
+        "zh": "街机游戏"
+      }
     }
   ]
 }
