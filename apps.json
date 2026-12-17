@@ -4569,6 +4569,79 @@
         "tr": "Arcade",
         "zh": "街机游戏"
       }
+    },
+    {
+      "id": "galaktyka",
+      "name": "Galaktyka",
+      "nameEn": "Galaxy",
+      "names": {
+        "pl": "Galaktyka",
+        "en": "Galaxy",
+        "de": "Galaxie",
+        "fr": "Galaxie",
+        "es": "Galaxia",
+        "it": "Galassia",
+        "pt": "Galáxia",
+        "nl": "Melkweg",
+        "cs": "Galaxie",
+        "sk": "Galaxia",
+        "uk": "Галактика",
+        "ru": "Галактика",
+        "tr": "Galaksi",
+        "zh": "银河战机"
+      },
+      "tagline": {
+        "pl": "fale obcych i nurkowania",
+        "en": "alien waves and dives",
+        "de": "Alien-Wellen und Sturzflüge",
+        "fr": "vagues d’aliens en piqué",
+        "es": "oleadas de alienígenas en picado",
+        "it": "ondate di alieni in picchiata",
+        "pt": "ondas de alienígenas em mergulho",
+        "nl": "golven duikende aliens",
+        "cs": "vlny útočících vetřelců",
+        "sk": "vlny útočiacich votrelcov",
+        "uk": "хвилі прибульців, що пікірують",
+        "ru": "волны пикирующих пришельцев",
+        "tr": "dalış yapan uzaylı dalgaları",
+        "zh": "外星人编队俯冲"
+      },
+      "description": {
+        "pl": "Obcy wlatują falami, ustawiają się w formację i nurkują na twój statek. Zestrzel wszystkich i przejdź do kolejnego etapu.",
+        "en": "Aliens fly in waves, line up in formation and dive at your ship. Shoot them all to reach the next stage.",
+        "de": "Aliens fliegen in Wellen ein, bilden eine Formation und stürzen sich auf dein Schiff. Schieß alle ab, um die nächste Stufe zu erreichen.",
+        "fr": "Les aliens arrivent par vagues, se mettent en formation et plongent sur votre vaisseau. Abattez-les tous pour passer à l’étape suivante.",
+        "es": "Los alienígenas llegan en oleadas, forman filas y se lanzan contra tu nave. Derríbalos a todos para pasar a la siguiente fase.",
+        "it": "Gli alieni arrivano a ondate, si mettono in formazione e piombano sulla tua nave. Abbattili tutti per passare alla fase successiva.",
+        "pt": "Os alienígenas chegam em ondas, formam fileiras e mergulham na sua nave. Derrube todos para avançar de fase.",
+        "nl": "Aliens komen in golven, vormen een formatie en duiken op je schip. Schiet ze allemaal neer om naar de volgende ronde te gaan.",
+        "cs": "Vetřelci přilétají ve vlnách, řadí se do formace a útočí na vaši loď. Sestřelte všechny a postupte do další etapy.",
+        "sk": "Votrelci prilietajú vo vlnách, radia sa do formácie a útočia na vašu loď. Zostreľte všetkých a postúpte do ďalšej etapy.",
+        "uk": "Прибульці налітають хвилями, шикуються й пікірують на ваш корабель. Збийте всіх, щоб перейти до наступного етапу.",
+        "ru": "Пришельцы налетают волнами, выстраиваются и пикируют на ваш корабль. Собейте всех, чтобы перейти на следующий этап.",
+        "tr": "Uzaylılar dalgalar hâlinde gelir, dizilir ve geminize dalış yapar. Sonraki aşamaya geçmek için hepsini vurun.",
+        "zh": "外星人成波来袭,排成编队并俯冲攻击你的战机。全部击落即可进入下一关。"
+      },
+      "game": "galaktyka",
+      "web": "https://jkusa87-art.github.io/gry/#galaktyka",
+      "icon": "https://jkusa87-art.github.io/gry/img/galaktyka.png",
+      "category": "rozrywka",
+      "group": {
+        "pl": "Zręcznościowe",
+        "en": "Arcade",
+        "de": "Arcade",
+        "fr": "Arcade",
+        "es": "Arcade",
+        "it": "Arcade",
+        "pt": "Arcade",
+        "nl": "Arcade",
+        "cs": "Akční hry",
+        "sk": "Akčné hry",
+        "uk": "Аркади",
+        "ru": "Аркады",
+        "tr": "Arcade",
+        "zh": "街机游戏"
+      }
     }
   ]
 }
