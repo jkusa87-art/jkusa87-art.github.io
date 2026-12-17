@@ -453,6 +453,7 @@ body.pageview #tools { left: calc(50% + 84px); }
 .ov { position: absolute; box-sizing: border-box; line-height: 1; }
 .ov.hit { cursor: move; }
 .ov.cover, .ov.imgcut { pointer-events: none; }
+#ovLayer.m-select .ov.imgcut { pointer-events: auto; } /* poprawiony wcześniej obraz musi dać się znów zaznaczyć, przesunąć i zmienić */
 .ov.sel { outline: 2px solid var(--accent); outline-offset: 1px; }
 #ovLayer.m-select .ov.hit:hover:not(.sel), #ovLayer.m-text .ov.txhit:hover { outline: 1.5px dashed var(--accent); outline-offset: 1px; }
 .ov.txhit { cursor: text; }
@@ -492,3 +493,6 @@ body:not(.pageview) #zoomBar, body.no-doc #zoomBar { display: none; }
 .ov .rot { position: absolute; left: 50%; top: -28px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #fff; border: 2px solid var(--accent); cursor: grab; box-sizing: border-box; line-height: 0; pointer-events: auto; }
 .ov .rot::after { content: ""; position: absolute; left: 4px; top: 10px; width: 2px; height: 14px; background: var(--accent); }
 .ov.ovtext.sel { outline-offset: 2px; }
+
+#recentMore { display: block; margin: 4px auto 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 6px; cursor: pointer; }
+#recentMore:hover { background: var(--hover); }

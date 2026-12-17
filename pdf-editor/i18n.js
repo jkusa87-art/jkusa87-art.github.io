@@ -1,6 +1,11 @@
-// PDF Editor by Paker – teksty interfejsu (PL/EN)
+// PDF Editor by Paker – teksty interfejsu (14 języków)
+import { CODES, MORE } from "./i18n-more.js";
+
+export const NAMES = { pl: "Polski", en: "English", de: "Deutsch", fr: "Français", es: "Español", it: "Italiano", pt: "Português", nl: "Nederlands", cs: "Čeština", sk: "Slovenčina", uk: "Українська", ru: "Русский", tr: "Türkçe", zh: "中文" };
+
 const T = {
   pl: {
+    appName: "Edytor PDF by Paker", appShort: "Edytor PDF",
     open: "Otwórz", openTip: "Otwórz plik PDF (Ctrl+O)", save: "Zapisz", saveTip: "Zapisz (Ctrl+S)", saveAs: "Zapisz jako…",
     add: "Dodaj pliki", addTip: "Dołącz inne pliki PDF lub zdjęcia", addMenu: "Dodaj pliki PDF lub zdjęcia…", share: "Udostępnij",
     undo: "Cofnij (Ctrl+Z)", redo: "Ponów (Ctrl+Y)", smaller: "Mniejsze miniatury", bigger: "Większe miniatury", modeSelect: "Wskaźnik", modeSelectTip: "Zaznaczaj, przesuwaj i usuwaj teksty, obrazy i prostokąty (także te, które już są w pliku)",
@@ -34,6 +39,7 @@ const T = {
     feat1: "Obracaj, usuwaj i przestawiaj strony", feat2: "Łącz pliki i dziel PDF na części", feat3: "Zdjęcia → PDF i PDF → JPG",
     feat4: "Numery stron i znak wodny", feat5: "Zmniejszanie rozmiaru pliku", feat6: "Hasło do PDF – dodaj lub usuń",
     recent: "Ostatnio otwierane", loading: "Wczytywanie…", working: "Pracuję… {p}%",
+    showMore: "Pokaż więcej", showLess: "Pokaż mniej",
     properties: "Właściwości dokumentu", closeDoc: "Zamknij dokument", openInReader: "Otwórz w PDF Reader",
     settings: "Ustawienia", about: "O programie",
     pwdTitle: "Dokument chroniony hasłem", pwdAsk: "Wpisz hasło, aby otworzyć „{n}”.", pwdWrong: "Nieprawidłowe hasło. Spróbuj ponownie.",
@@ -78,14 +84,15 @@ const T = {
     updateTitle: "Nowa wersja: {v}", updateText: "Masz wersję {c}. Nowa wersja jest gotowa do pobrania.", later: "Później", download: "Pobierz",
     updateNow: "Zaktualizuj", skipVersion: "Pomiń tę wersję", updDownloading: "Pobieranie… {p}%", updCancel: "Przerwij",
     updInstalling: "Instalowanie… Program uruchomi się ponownie.", updHanded: "Gotowe – dokończ instalację w oknie systemu.",
-    updPermission: "Włącz „Zezwalaj z tego źródła” dla PDF Editor by Paker, wróć i kliknij „Zaktualizuj” jeszcze raz.",
+    updPermission: "Włącz „Zezwalaj z tego źródła” dla aplikacji „Edytor PDF by Paker”, wróć i kliknij „Zaktualizuj” jeszcze raz.",
     updError: "Nie udało się pobrać aktualizacji: {e}", upToDate: "Masz najnowszą wersję ({v}).", upToDateStore: "Aktualizacje instaluje sklep z aplikacjami.",
     updFailed: "Nie udało się sprawdzić aktualizacji (brak internetu?).", updChecking: "Sprawdzanie aktualizacji…",
     checkUpdate: "Sprawdź aktualizacje", autoUpdate: "Automatycznie sprawdzaj aktualizacje",
     github: "Strona programu", feedback: "Wyślij opinię / zgłoś błąd",
-    readerMissing: "Do czytania, podpisywania i wypełniania formularzy służy darmowy „PDF Reader by Paker”. Otworzyć stronę pobierania?",
+    readerMissing: "Do czytania, podpisywania i wypełniania formularzy służy darmowy „Czytnik PDF by Paker”. Otworzyć stronę pobierania?",
   },
   en: {
+    appName: "PDF Editor by Paker", appShort: "PDF Editor",
     open: "Open", openTip: "Open a PDF file (Ctrl+O)", save: "Save", saveTip: "Save (Ctrl+S)", saveAs: "Save as…",
     add: "Add files", addTip: "Append other PDF files or pictures", addMenu: "Add PDF files or pictures…", share: "Share",
     undo: "Undo (Ctrl+Z)", redo: "Redo (Ctrl+Y)", smaller: "Smaller thumbnails", bigger: "Bigger thumbnails", modeSelect: "Pointer", modeSelectTip: "Select, move and delete texts, pictures and rectangles (including those already in the file)",
@@ -119,6 +126,7 @@ const T = {
     feat1: "Rotate, delete and reorder pages", feat2: "Merge files and split PDFs", feat3: "Pictures → PDF and PDF → JPG",
     feat4: "Page numbers and watermarks", feat5: "Reduce the file size", feat6: "PDF password – add or remove",
     recent: "Recent files", loading: "Loading…", working: "Working… {p}%",
+    showMore: "Show more", showLess: "Show less",
     properties: "Document properties", closeDoc: "Close document", openInReader: "Open in PDF Reader",
     settings: "Settings", about: "About",
     pwdTitle: "Password-protected document", pwdAsk: "Enter the password to open “{n}”.", pwdWrong: "Wrong password. Please try again.",
@@ -172,12 +180,19 @@ const T = {
   },
 };
 
+CODES.forEach((c, i) => { T[c] = Object.fromEntries(Object.entries(MORE).map(([k, v]) => [k, v[i]])); });
+
 let lang = "pl";
 
+// Język: wybrany ręcznie, inaczej systemowy, a gdy go nie ma na liście – angielski.
 export function detectLang(setting) {
-  if (setting === "pl" || setting === "en") return setting;
-  const l = (navigator.languages?.[0] || navigator.language || "pl").toLowerCase();
-  return l.startsWith("pl") ? "pl" : "en";
+  if (NAMES[setting]) return setting;
+  const list = navigator.languages?.length ? navigator.languages : [navigator.language || "en"];
+  for (const tag of list) {
+    const c = String(tag).toLowerCase().split(/[-_]/)[0];
+    if (NAMES[c]) return c;
+  }
+  return "en";
 }
 
 export function setLang(l) {

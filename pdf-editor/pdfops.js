@@ -214,15 +214,25 @@ export function numberLabel(format, n, total, pageWord) {
   }
 }
 
-/** Dodaje numery stron. o = {pos:"bc", format, start, size, skipFirst, pageWord} */
+/** Dodaje numery stron. o = {pos:"bc", format, start, size, skipFirst, pageWord, io}
+ *  io = {fontkit, loadFont(plik)} – czcionka Arimo dla liter spoza Helvetiki (cyrylica, czeskie, tureckie…). */
 export async function addPageNumbers(doc, o) {
-  const font = await doc.embedFont(StandardFonts.Helvetica);
   const pages = doc.getPages();
   const total = o.start + pages.length - 1;
+  // Helvetica zna tylko znaki zachodnie (polskie zamieniamy na zbliżone); inne alfabety – osadzona Arimo
+  const sample = numberLabel(o.format, total, total, o.pageWord);
+  let font, fix = toWinAnsi, format = o.format;
+  if (/^[\x20-\x7e\u00a0-\u00ff€–—‘’“”…]*$/.test(toWinAnsi(sample)) || !o.io) font = await doc.embedFont(StandardFonts.Helvetica);
+  else {
+    doc.registerFontkit(o.io.fontkit);
+    font = await doc.embedFont(await o.io.loadFont("Arimo_400Regular.ttf"), { subset: true });
+    fix = s => s;
+    // pismo bez liter w Arimo (np. chińskie) – sam numer „n / razem”
+    if (format === "word" && [...sample].some(c => !font.getCharacterSet().includes(c.codePointAt(0)))) format = "nN";
+  }
   pages.forEach((page, i) => {
     if (o.skipFirst && i === 0) return;
-    // Helvetica zna tylko znaki zachodnie – inne zamieniamy na zbliżone
-    const label = toWinAnsi(numberLabel(o.format, o.start + i, total, o.pageWord));
+    const label = fix(numberLabel(format, o.start + i, total, o.pageWord));
     const f = pageFrame(page);
     const vw = f.rot % 180 ? f.h : f.w, vh = f.rot % 180 ? f.w : f.h;
     const size = o.size;

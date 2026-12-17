@@ -1,6 +1,6 @@
 // Print to PDF by Paker – wersja w przeglądarce. Działa offline po pierwszym otwarciu.
 // Pliki z pamięci podawane od razu, nowa wersja pobierana w tle (widoczna przy następnym otwarciu).
-const CACHE = 'print-to-pdf-web-4';
+const CACHE = 'print-to-pdf-web-5';
 const CORE = ['paker-ads.js', './', 'index.html', 'app.css', 'app.js', 'office.js', 'manifest.webmanifest', 'img/logo.png', 'img/anim.webp',
   'lib/pdf-lib.min.js', 'lib/fontkit.umd.min.js', 'icons/icon-192.png', 'icons/favicon-32.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });

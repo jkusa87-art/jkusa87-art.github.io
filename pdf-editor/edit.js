@@ -1,7 +1,8 @@
 // PDF Editor by Paker – edycja zawartości strony w widoku dużej strony:
 // dopisywanie i zmiana tekstu, prostokąty, wstawianie obrazów oraz przesuwanie / zmiana rozmiaru / usuwanie obrazów z pliku.
 // Zmiany trzymane są w p.ov (lista obiektów strony, w układzie współrzędnych PDF) i nanoszone na plik przy zapisie (editops.js).
-import { lineH, baseTop, wrapLines, FONT_FILES, fontKey, scanImages, arrowSegs, frameOf } from "./editops.js";
+import { prepareSrcFont } from "./fontfix.js";
+import { lineH, baseTop, wrapLines, FONT_FILES, FM, fontKey, fontFile, isSrc, pageFonts, scanImages, scanRules, arrowSegs, frameOf } from "./editops.js";
 import { imageKind, loadLib } from "./pdfops.js";
 
 const $ = id => document.getElementById(id);
@@ -9,9 +10,16 @@ const FAMILY = { sans: "PakerSans", serif: "PakerSerif", mono: "PakerMono", cali
 const DEFAULTS = { font: "sans", size: 14, color: "#000000", b: 0, i: 0 };
 
 // ───────── czcionki (do podglądu w oknie i do pliku PDF – te same pliki) ─────────
+// czcionki wyjęte z otwartych PDF-ów (edycja tekstu zachowuje ich wygląd): id „src:N” → { css, bytes, name, mono }
+const srcFonts = new Map();
+let srcSeq = 0;
+// zamiennik dla znaków, których brakuje w czcionce z pliku: krój o podobnym charakterze
+const srcFb = id => { const f = srcFonts.get(id); if (!f) return "sans"; if (f.mono) return "mono"; return (/serif/i.test(f.name) && !/sans/i.test(f.name)) || /times|georgia|garamond|palatino|tinos|roman/i.test(f.name) ? "serif" : "sans"; };
+const famCss = f => FAMILY[f] || srcFonts.get(f)?.css || FAMILY.sans;
 const fontBytes = new Map();
 const fontLoading = new Map();
 export function loadFontBytes(file) {
+  if (srcFonts.has(file)) return Promise.resolve(srcFonts.get(file).bytes);
   if (!fontLoading.has(file)) {
     fontLoading.set(file, fetch(new URL("./lib/fonts/" + file, import.meta.url)).then(async r => {
       if (!r.ok) throw new Error("font " + file);
@@ -27,9 +35,10 @@ export async function ensureFace(family, b, i) {
   const key = fontKey(family, !!b, !!i);
   if (faceDone.has(key)) return;
   faceDone.add(key);
+  if (isSrc(family)) await ensureFace(srcFb(family), b, i); // zamiennik dla znaków, których nie ma w czcionce z pliku
   try {
-    const buf = (await loadFontBytes(FONT_FILES[key])).slice().buffer;
-    const ff = new FontFace(FAMILY[family], buf, { weight: b ? "700" : "400", style: i ? "italic" : "normal" });
+    const buf = (await loadFontBytes(fontFile(key))).slice().buffer;
+    const ff = new FontFace(famCss(family), buf, { weight: b ? "700" : "400", style: i ? "italic" : "normal" });
     await ff.load();
     document.fonts.add(ff);
   } catch (e) { console.error(e); faceDone.delete(key); }
@@ -44,7 +53,34 @@ const imgStore = new Map(); // id → { bytes, url, el }
 let idSeq = 0;
 const newId = () => "o" + Date.now().toString(36) + (++idSeq);
 export const imageBytes = id => imgStore.get(id)?.bytes;
-export const editIO = async () => ({ fontkit: await getFontkit(), loadFont: loadFontBytes, imageBytes });
+let mctx = null;
+/** Przy zapisie przepisujemy tylko zmienione kawałki akapitu; wiersze, których nie ruszono, zostają w pliku nietknięte (z oryginalnym kerningiem i odstępami).
+ *  Zwraca kopię nakładki – podczas pracy nakładka obejmuje cały blok, więc ponowna edycja działa jak zawsze. */
+export function splitOv(src) {
+  if (src.t !== "text" || !src.pieces || !src.cover || src.text === src.orig) return src;
+  const o = { ...src }; delete o.pieces; delete o.orig;
+  const old = src.pieces, nw = String(src.text).split("\n");
+  let p = 0;
+  while (p < old.length && p < nw.length && nw[p] === old[p].str) p++;
+  let s = 0;
+  while (s < old.length - p && s < nw.length - p && nw[nw.length - 1 - s] === old[old.length - 1 - s].str) s++;
+  let midOld = old.slice(p, old.length - s), midNew = nw.slice(p, nw.length - s);
+  if (!midOld.length) return o;
+  if (s) { // kawałki pod zmianą zostają tylko wtedy, gdy zmiana nie przesunęła ich w pionie
+    mctx ||= document.createElement("canvas").getContext("2d");
+    mctx.font = `${o.i ? "italic " : ""}${o.b ? "700 " : "400 "}${o.size}px ${famCss(o.font)}${isSrc(o.font) ? ", " + FAMILY[srcFb(o.font)] : ""}, sans-serif`;
+    const m = tx => mctx.measureText(tx).width;
+    const newLines = midNew.reduce((a, t) => a + wrapLines(t, o.w || 0, m).length, 0);
+    if (newLines !== midOld.reduce((a, q) => a + q.n, 0)) { s = 0; midOld = old.slice(p); midNew = nw.slice(p); }
+  }
+  if (p === 0 && s === 0) return o;
+  const bb = midOld.reduce((a, q) => [Math.min(a[0], q.bbox[0]), Math.min(a[1], q.bbox[1]), Math.max(a[2], q.bbox[2]), Math.max(a[3], q.bbox[3])], [1e9, 1e9, -1e9, -1e9]);
+  o.text = midNew.join("\n");
+  o.y = midOld[0].y;
+  o.cover = { x0: bb[0], y0: bb[1], x1: bb[2], y1: bb[3], color: src.cover.color };
+  return o;
+}
+export const editIO = async () => ({ fontkit: await getFontkit(), loadFont: loadFontBytes, imageBytes, srcFallback: srcFb });
 
 // ───────── malowanie zmian na płótnie (eksport do JPG/PNG, podgląd, miniatury) ─────────
 export async function paintOverlays(ctx, p, vp) {
@@ -119,7 +155,7 @@ export async function paintOverlays(ctx, p, vp) {
       ctx.rotate(((vp.rotation - (o.rot || 0)) * Math.PI) / 180);
       ctx.fillStyle = o.color;
       ctx.textBaseline = "alphabetic";
-      ctx.font = `${o.i ? "italic " : ""}${o.b ? "700 " : "400 "}${o.size * scale}px ${FAMILY[o.font]}`;
+      ctx.font = `${o.i ? "italic " : ""}${o.b ? "700 " : "400 "}${o.size * scale}px ${famCss(o.font)}${isSrc(o.font) ? ", " + FAMILY[srcFb(o.font)] : ""}, sans-serif`;
       ctx.fontKerning = "none";
       wrapLines(o.text, o.w ? o.w * scale : 0, tx => ctx.measureText(tx).width).forEach((ln, k) => ctx.fillText(ln, 0, k * lineH(o) * scale));
       ctx.restore();
@@ -147,7 +183,8 @@ export function initEdit(api) {
   let shapeKind = "rect", shapeFill = true, shapeColor = "#ffeb3b", shapeW = 2;
   let clip = null;
   const layer = $("ovLayer"), stage = $("bigStage"), img = $("bigImg");
-  const srcLibs = new Map(); // src → Promise<PDFDocument> (do wykrywania obrazów w pliku)
+  const srcLibs = new Map(); // src → Promise<PDFDocument> (do wykrywania obrazów i czcionek w pliku)
+  const srcKeys = new Map(); // plik|czcionka → id „src:N” albo null (nie do użycia)
   const ctxCache = new Map();
 
   // ── kontekst strony: widok, teksty i obrazy ──
@@ -158,16 +195,61 @@ export function initEdit(api) {
       const s = api.sources.get(p.src);
       const page = await s.pdf.getPage(p.idx + 1);
       const vp = page.getViewport({ scale: 1, rotation: (page.rotate + p.rot) % 360 });
-      const c = { page, vp, items: null, imgs: null, key };
+      const c = { page, vp, items: null, imgs: null, key, p };
       return c;
     })();
     ctxCache.set(key, pr);
     if (ctxCache.size > 40) ctxCache.delete(ctxCache.keys().next().value);
     return pr;
   }
+  /** Czcionki osadzone w pliku, które nadają się do edycji: nazwa (bez przedrostka podzbioru) → id „src:N”. */
+  async function loadSrcFonts(c) {
+    if (c.srcMap) return c.srcMap;
+    c.srcMap = new Map();
+    try {
+      const p = c.p, s = api.sources.get(p.src);
+      if (!srcLibs.has(p.src)) srcLibs.set(p.src, loadLib(s.bytes, s.password));
+      const lib = await srcLibs.get(p.src);
+      const fk = await getFontkit();
+      for (const f of pageFonts(lib, lib.getPages()[p.idx].node)) {
+        const norm = f.base.replace(/^[A-Z]{6}\+/, "").toLowerCase();
+        const key = p.src + "|" + f.base + "|" + f.bytes.length;
+        if (!srcKeys.has(key)) {
+          let id = null;
+          try {
+            const ready = prepareSrcFont(f, fk);
+            if (ready) {
+              const { bytes, font } = ready;
+              id = "src:" + (++srcSeq);
+              srcFonts.set(id, { css: "PakerSrc" + srcSeq, bytes, name: f.base.replace(/^[A-Z]{6}\+/, ""), mono: f.fixed });
+              FM[id] = { a: Math.abs(font.ascent) / font.unitsPerEm, d: Math.abs(font.descent) / font.unitsPerEm, gap: Math.abs(font.lineGap || 0) / font.unitsPerEm };
+            }
+          } catch (e) { console.warn("czcionka z pliku:", e); }
+          srcKeys.set(key, id);
+        }
+        const id = srcKeys.get(key);
+        if (id && !c.srcMap.has(norm)) c.srcMap.set(norm, id);
+      }
+    } catch (e) { console.warn(e); }
+    return c.srcMap;
+  }
+  /** Linie narysowane na stronie (ramki tabel) – komórki tabeli to osobne teksty. */
+  async function loadRules(c) {
+    if (c.rules) return c.rules;
+    c.rules = { h: [], v: [] };
+    try {
+      const p = c.p, s = api.sources.get(p.src);
+      if (!srcLibs.has(p.src)) srcLibs.set(p.src, loadLib(s.bytes, s.password));
+      const lib = await srcLibs.get(p.src);
+      c.rules = scanRules(lib, lib.getPages()[p.idx].node);
+    } catch (e) { console.error(e); }
+    return c.rules;
+  }
   async function loadItems(c) {
     if (c.items) return c.items;
     const tc = await c.page.getTextContent();
+    await loadRules(c);
+    const srcMap = await loadSrcFonts(c);
     c.items = [];
     for (const it of tc.items) {
       if (!it.str || !it.str.trim()) continue;
@@ -188,21 +270,28 @@ export function initEdit(api) {
         else if (/cambria|caladea/i.test(nm)) fam = "cambria";
         else if (/times|serif(?!.*sans)|georgia|garamond|palatino|minion|book/i.test(nm) && !/sans/i.test(nm)) fam = "serif";
         if (fam !== "calibri" && fam !== "cambria" && /courier|mono|consolas|typewriter/i.test(nm)) fam = "mono";
+        const own = srcMap.get(nm.replace(/^[A-Z]{6}\+/, "").toLowerCase());
+        if (own) { fam = own; bold = 0; ital = 0; } // prawdziwa czcionka z pliku ma już swój krój
       } catch { /* domyślna czcionka */ }
       c.items.push({ str: it.str, wd: it.width, x: e, y: f, size, rot: (th * 180) / Math.PI, bbox: [Math.min(...xs) - 0.5, Math.min(...ys) - 0.5, Math.max(...xs) + 0.5, Math.max(...ys) + 0.5], fam, bold, ital });
     }
-    c.blocks = buildBlocks(c.items);
+    c.blocks = buildBlocks(c.items, c.rules);
     return c.items;
   }
   /** Łączy fragmenty tekstu w wiersze, a wiersze w akapity (bloki), żeby poprawiać cały akapit naraz. */
-  function buildBlocks(items) {
+  function buildBlocks(items, rules = { h: [], v: [] }) {
     const flat = items.filter(i => Math.abs(i.rot) < 1).sort((a, b) => (b.y - a.y) || (a.x - b.x));
     const lines = [];
     for (const it of flat) {
       let ln = null;
       for (let k = lines.length - 1; k >= 0 && k >= lines.length - 40; k--) {
         const L = lines[k];
-        if (Math.abs(L.y - it.y) < 0.3 * it.size && Math.abs(L.size - it.size) <= 0.15 * it.size && it.x - L.x1 > -0.6 * it.size && it.x - L.x1 < 1.2 * it.size) { ln = L; break; }
+        if (Math.abs(L.y - it.y) < 0.3 * it.size && Math.abs(L.size - it.size) <= 0.15 * it.size && it.x - L.x1 > -0.6 * it.size && it.x - L.x1 < 1.2 * it.size) {
+          // inna komórka tabeli (pionowa linia między nimi) albo inny krój przy większym odstępie (np. numer i nazwa w osobnych kolumnach) – osobny tekst
+          if (rules.v.some(r => r.x > L.x1 - 0.5 && r.x < it.x + 0.5 && it.y >= r.y0 - 1 && it.y <= r.y1 + 1)) continue;
+          if ((L.fam !== it.fam || L.bold !== it.bold || L.ital !== it.ital) && it.x - L.x1 > 0.5 * it.size) continue;
+          ln = L; break;
+        }
       }
       if (ln) {
         const gap = it.x - ln.x1, sp = gap > 0.15 * it.size && !/ $/.test(ln.str) && !/^ /.test(it.str);
@@ -218,6 +307,7 @@ export function initEdit(api) {
         const b = blocks[k], P1 = b.lines[b.lines.length - 1], dy = P1.y - L.y;
         if (dy < 0.8 * L.size || dy > 1.8 * L.size || Math.abs(P1.size - L.size) > 0.08 * P1.size) continue;
         if (b.fam !== L.fam || b.bold !== L.bold) continue;
+        if (rules.h.some(r => r.y < P1.y - 0.1 * L.size && r.y > L.y + 0.3 * L.size && r.x0 <= L.x1 && r.x1 >= L.x)) continue; // linia tabeli między wierszami – to inne komórki
         const okLeft = Math.abs(L.x - b.left) <= 0.4 * L.size || (b.lines.length === 1 && Math.abs(L.x - b.left) <= 3 * L.size);
         if (!okLeft || !(L.x < b.right && L.x1 > b.left) || P1.x1 < b.right - Math.max(6 * L.size, 0.15 * (b.right - b.left))) continue;
         if (dy < bd) { bd = dy; best = b; }
@@ -229,7 +319,20 @@ export function initEdit(api) {
       const bb = b.lines.reduce((a, l) => [Math.min(a[0], l.bbox[0]), Math.min(a[1], l.bbox[1]), Math.max(a[2], l.bbox[2]), Math.max(a[3], l.bbox[3])], [1e9, 1e9, -1e9, -1e9]);
       let lh;
       if (n > 1) { const ds = b.lines.slice(1).map((l, i) => (b.lines[i].y - l.y) / f.size).sort((x, y) => x - y); lh = ds[Math.floor(ds.length / 2)]; }
-      return { str: b.lines.map(l => l.str.replace(/\s+$/, "")).join(" "), x: b.left, y: f.y, size: f.size, rot: 0, bbox: bb, fam: b.fam, bold: b.bold, ital: b.ital, w: (b.right - b.left) * 1.03, lh, n };
+      const pieces = []; // kawałki oddzielone twardym podziałem – do przepisywania tylko zmienionych wierszy
+      let str = "";
+      b.lines.forEach((l, i) => {
+        const t = l.str.replace(/\s+$/, "");
+        const nx = b.lines[i + 1];
+        const cur = pieces[pieces.length - 1] && !pieces[pieces.length - 1].done ? pieces[pieces.length - 1] : (pieces.push({ str: "", n: 0, y: l.y, bbox: [1e9, 1e9, -1e9, -1e9] }), pieces[pieces.length - 1]);
+        cur.str += (cur.n ? " " : "") + t; cur.n++;
+        cur.bbox = [Math.min(cur.bbox[0], l.bbox[0]), Math.min(cur.bbox[1], l.bbox[1]), Math.max(cur.bbox[2], l.bbox[2]), Math.max(cur.bbox[3], l.bbox[3])];
+        if (!nx) { str += t; return; }
+        const hard = true; // każdy oryginalny wiersz zostaje osobnym wierszem – pisanie nie przeskakuje do następnego, układ strony się nie zmienia
+        if (hard) cur.done = true;
+        str += t + (hard ? "\n" : " ");
+      });
+      return { str, pieces: n > 1 ? pieces : undefined, x: b.left, y: f.y, size: f.size, rot: 0, bbox: bb, fam: b.fam, bold: b.bold, ital: b.ital, w: (b.right - b.left) * 1.03, lh, n };
     });
     for (const it of items) if (Math.abs(it.rot) >= 1) out.push({ str: it.str, x: it.x, y: it.y, size: it.size, rot: it.rot, bbox: it.bbox, fam: it.fam, bold: it.bold, ital: it.ital, n: 1 });
     return out;
@@ -396,7 +499,7 @@ export function initEdit(api) {
   }
 
   function styleText(d, o) {
-    d.style.fontFamily = FAMILY[o.font] + ", sans-serif";
+    d.style.fontFamily = famCss(o.font) + (isSrc(o.font) ? ", " + FAMILY[srcFb(o.font)] : "") + ", sans-serif";
     d.style.fontWeight = o.b ? "700" : "400";
     d.style.fontStyle = o.i ? "italic" : "normal";
     d.style.fontSize = o.size * scale + "px";
@@ -497,6 +600,7 @@ export function initEdit(api) {
     del.onclick = () => deleteSel();
     if (o?.t === "text") {
       const fs = mk("select", { title: t("pFont") }, [["sans", "pSans"], ["serif", "pSerif"], ["mono", "pMono"], ["calibri", "pCalibri"], ["cambria", "pCambria"]].map(([v, k]) => mk("option", { value: v, textContent: t(k) })));
+      if (isSrc(o.font)) fs.prepend(mk("option", { value: o.font, textContent: srcFonts.get(o.font)?.name || "PDF" }));
       fs.value = o.font;
       fs.onchange = async () => { await ensureFace(fs.value, o.b, o.i); upd(o, { font: fs.value }); };
       const sz = mk("input", { type: "number", min: 4, max: 400, step: 1, value: Math.round(o.size * 10) / 10, title: t("pSize") });
@@ -793,8 +897,9 @@ export function initEdit(api) {
       if (tx) {
         const bb = boxPx(...tx.bbox);
         const col = sample(bb);
-        o = { id: newId(), t: "text", x: tx.x, y: tx.y, size: Math.round(tx.size * 10) / 10, font: tx.fam, b: tx.bold, i: tx.ital, color: col.fg, text: tx.str, rot: tx.rot, _fresh: true,
-          w: tx.n > 1 ? tx.w : undefined, lh: tx.n > 1 ? Math.round(tx.lh * 1000) / 1000 : undefined,
+        o = { id: newId(), t: "text", x: tx.x, y: tx.y, size: Math.round(tx.size * 10) / 10, font: tx.fam, b: tx.bold, i: tx.ital, color: col.fg, text: tx.str, orig: tx.str, pieces: tx.pieces, rot: tx.rot, _fresh: true,
+          w: tx.n > 1 ? (tx.pieces?.length > 1 && !C.vp.rotation ? Math.max(tx.w, C.vp.width - tx.x - 36) : tx.w) : undefined, // wiersze rozdzielone twardym podziałem: pisanie do marginesu strony, nie tylko do końca najdłuższego wiersza
+          lh: tx.n > 1 ? Math.round(tx.lh * 1000) / 1000 : undefined,
           cover: { x0: tx.bbox[0], y0: tx.bbox[1], x1: tx.bbox[2], y1: tx.bbox[3], color: col.bg } };
         await ensureFace(o.font, o.b, o.i);
         toast(t("editHintCover"), 7000);
