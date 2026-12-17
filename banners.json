@@ -437,6 +437,50 @@
         "linux",
         "web"
       ]
+    },
+    {
+      "id": "video",
+      "title": "Video by Paker",
+      "titles": {
+        "pl": "Wideo by Paker",
+        "en": "Video by Paker",
+        "de": "Video by Paker",
+        "fr": "Vidéo by Paker",
+        "es": "Vídeo by Paker",
+        "it": "Video by Paker",
+        "pt": "Vídeo by Paker",
+        "nl": "Video by Paker",
+        "cs": "Video by Paker",
+        "sk": "Video by Paker",
+        "uk": "Відео by Paker",
+        "ru": "Видео by Paker",
+        "tr": "Video by Paker",
+        "zh": "视频 by Paker"
+      },
+      "text": {
+        "pl": "YouTube w oknie Paker",
+        "en": "YouTube in a Paker window",
+        "de": "YouTube im Paker-Fenster",
+        "fr": "YouTube dans une fenêtre Paker",
+        "es": "YouTube en una ventana Paker",
+        "it": "YouTube in una finestra Paker",
+        "pt": "YouTube numa janela Paker",
+        "nl": "YouTube in een Paker-venster",
+        "cs": "YouTube v okně Paker",
+        "sk": "YouTube v okne Paker",
+        "uk": "YouTube у вікні Paker",
+        "ru": "YouTube в окне Paker",
+        "tr": "Paker penceresinde YouTube",
+        "zh": "Paker 窗口中的 YouTube"
+      },
+      "icon": "banner/video.png",
+      "url": "https://jkusa87-art.github.io/wideo/",
+      "platforms": [
+        "windows",
+        "android",
+        "linux",
+        "web"
+      ]
     }
   ]
 }
