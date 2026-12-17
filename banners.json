@@ -393,6 +393,50 @@
         "android",
         "web"
       ]
+    },
+    {
+      "id": "remote",
+      "title": "Remote Help by Paker",
+      "titles": {
+        "pl": "Pomoc Zdalna by Paker",
+        "en": "Remote Help by Paker",
+        "de": "Fernhilfe by Paker",
+        "fr": "Assistance à distance by Paker",
+        "es": "Asistencia remota by Paker",
+        "it": "Assistenza remota by Paker",
+        "pt": "Ajuda remota by Paker",
+        "nl": "Hulp op afstand by Paker",
+        "cs": "Vzdálená pomoc by Paker",
+        "sk": "Vzdialená pomoc by Paker",
+        "uk": "Віддалена допомога by Paker",
+        "ru": "Удалённая помощь by Paker",
+        "tr": "Uzaktan Yardım by Paker",
+        "zh": "远程协助 by Paker"
+      },
+      "text": {
+        "pl": "połącz się i pomóż – albo poproś o pomoc",
+        "en": "connect and help – or ask for help",
+        "de": "verbinden und helfen – oder um Hilfe bitten",
+        "fr": "connectez-vous et aidez – ou demandez de l’aide",
+        "es": "conéctate y ayuda, o pide ayuda",
+        "it": "collegati e aiuta, oppure chiedi aiuto",
+        "pt": "conecte-se e ajude – ou peça ajuda",
+        "nl": "verbind en help – of vraag om hulp",
+        "cs": "připojte se a pomozte – nebo požádejte o pomoc",
+        "sk": "pripojte sa a pomôžte – alebo požiadajte o pomoc",
+        "uk": "підключіться й допоможіть – або попросіть допомоги",
+        "ru": "подключитесь и помогите – или попросите помощи",
+        "tr": "bağlan ve yardım et – ya da yardım iste",
+        "zh": "连接并协助,或请求协助"
+      },
+      "icon": "banner/remote.png",
+      "url": "https://jkusa87-art.github.io/",
+      "platforms": [
+        "windows",
+        "android",
+        "linux",
+        "web"
+      ]
     }
   ]
 }
