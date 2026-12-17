@@ -75,6 +75,16 @@ Trzy ustawienia: **Jak w systemie**, **Jasny**, **Ciemny**. Domyślnie, dopóki 
 - Źródło systemu: Windows `AppsUseLightTheme`; Electron `nativeTheme.themeSource = 'system'`; strony `prefers-color-scheme`; Android `MODE_NIGHT_FOLLOW_SYSTEM`.
 - Ikona, animacja i pasek banerowy wyglądają dobrze w obu motywach (przezroczyste tło).
 
+## Listy na ekranie startowym
+
+Dotyczy listy „Ostatnio otwierane” i każdej podobnej listy plików lub pozycji w oknie programu.
+
+- Domyślnie widoczne są **3 pozycje**. Okno startowe nie rozciąga się i nie wymaga przewijania z powodu tej listy.
+- Gdy pozycji jest więcej niż 3, pod listą jest przycisk **Pokaż więcej**. Po rozwinięciu zmienia się na **Pokaż mniej**.
+- Gdy pozycji jest 3 lub mniej, przycisku nie ma.
+- Napisy przycisku są w 14 językach, tak jak reszta programu.
+- Przycisk ma ten sam wygląd w każdym programie: tekst w kolorze akcentu, wyśrodkowany pod listą.
+
 ## 6. Pasek banerowy i katalog
 
 Na dole każdego programu, Menedżera i strony jest ten sam pasek banerowy z innymi programami Paker. Lista i grafiki pochodzą wyłącznie ze strony.
@@ -105,6 +115,7 @@ Wpis w `apps.json` ma pola: `id`, `name`, `nameEn`, `names`, `tagline`, `descrip
 - [ ] Instalator: animacja, wybór języka, 14 języków, `English` pierwszy w `MUI_LANGUAGE`
 - [ ] Program startuje w języku systemu, a gdy go nie ma na liście, po angielsku
 - [ ] Motyw: Jak w systemie (domyślnie), Jasny, Ciemny
+- [ ] „Ostatnio otwierane” i podobne listy: 3 pozycje, reszta pod „Pokaż więcej”
 - [ ] Pasek banerowy na dole
 - [ ] Windows, Android (macOS, Linux tam, gdzie się da)
 - [ ] Autor tylko jkusa87-art, adres noreply, brak innych autorów w plikach i historii
