@@ -4423,6 +4423,79 @@
         "tr": "Arcade",
         "zh": "街机游戏"
       }
+    },
+    {
+      "id": "labirynt",
+      "name": "Labirynt 3D",
+      "nameEn": "Maze 3D",
+      "names": {
+        "pl": "Labirynt 3D",
+        "en": "Maze 3D",
+        "de": "Labyrinth 3D",
+        "fr": "Labyrinthe 3D",
+        "es": "Laberinto 3D",
+        "it": "Labirinto 3D",
+        "pt": "Labirinto 3D",
+        "nl": "Doolhof 3D",
+        "cs": "Labyrint 3D",
+        "sk": "Labyrint 3D",
+        "uk": "Лабіринт 3D",
+        "ru": "Лабиринт 3D",
+        "tr": "Labirent 3D",
+        "zh": "3D 迷宫"
+      },
+      "tagline": {
+        "pl": "strzelanka z robotami w 3D",
+        "en": "3D shooter against robots",
+        "de": "3D-Shooter gegen Roboter",
+        "fr": "jeu de tir 3D contre des robots",
+        "es": "shooter 3D contra robots",
+        "it": "sparatutto 3D contro i robot",
+        "pt": "jogo de tiro 3D contra robôs",
+        "nl": "3D-shooter tegen robots",
+        "cs": "3D střílečka proti robotům",
+        "sk": "3D strieľačka proti robotom",
+        "uk": "3D-шутер проти роботів",
+        "ru": "3D-шутер против роботов",
+        "tr": "robotlara karşı 3D nişancı",
+        "zh": "对抗机器人的 3D 射击"
+      },
+      "description": {
+        "pl": "Zbuntowane roboty opanowały magazyn. Znajdź kartę dostępu i ucieknij drzwiami wyjścia. Każdy poziom jest inny.",
+        "en": "Rogue robots have taken over the warehouse. Find the access card and escape through the exit door. Every level is different.",
+        "de": "Abtrünnige Roboter haben das Lager übernommen. Finde die Zugangskarte und entkomme durch die Ausgangstür. Jede Stufe ist anders.",
+        "fr": "Des robots rebelles ont pris l’entrepôt. Trouvez la carte d’accès et fuyez par la porte de sortie. Chaque niveau est différent.",
+        "es": "Robots rebeldes han tomado el almacén. Encuentra la tarjeta de acceso y escapa por la puerta de salida. Cada nivel es distinto.",
+        "it": "Robot ribelli hanno occupato il magazzino. Trova la tessera d’accesso e fuggi dalla porta d’uscita. Ogni livello è diverso.",
+        "pt": "Robôs rebeldes tomaram o armazém. Encontre o cartão de acesso e fuja pela porta de saída. Cada nível é diferente.",
+        "nl": "Opstandige robots hebben het magazijn ingenomen. Vind de toegangskaart en ontsnap door de uitgang. Elk niveau is anders.",
+        "cs": "Vzbouření roboti ovládli sklad. Najděte přístupovou kartu a utečte výstupními dveřmi. Každá úroveň je jiná.",
+        "sk": "Vzbúrení roboti ovládli sklad. Nájdite prístupovú kartu a utečte výstupnými dverami. Každá úroveň je iná.",
+        "uk": "Бунтівні роботи захопили склад. Знайдіть картку доступу й утечіть через двері виходу. Кожен рівень інший.",
+        "ru": "Взбунтовавшиеся роботы захватили склад. Найдите карту доступа и сбегите через дверь выхода. Каждый уровень другой.",
+        "tr": "Asi robotlar depoyu ele geçirdi. Erişim kartını bulun ve çıkış kapısından kaçın. Her seviye farklıdır.",
+        "zh": "叛变的机器人占领了仓库。找到门禁卡,从出口逃离。每一关都不一样。"
+      },
+      "game": "labirynt",
+      "web": "https://jkusa87-art.github.io/gry/#labirynt",
+      "icon": "https://jkusa87-art.github.io/gry/img/labirynt.png",
+      "category": "rozrywka",
+      "group": {
+        "pl": "Zręcznościowe",
+        "en": "Arcade",
+        "de": "Arcade",
+        "fr": "Arcade",
+        "es": "Arcade",
+        "it": "Arcade",
+        "pt": "Arcade",
+        "nl": "Arcade",
+        "cs": "Akční hry",
+        "sk": "Akčné hry",
+        "uk": "Аркади",
+        "ru": "Аркады",
+        "tr": "Arcade",
+        "zh": "街机游戏"
+      }
     }
   ]
 }
