@@ -369,7 +369,8 @@
       },
       "downloads": {
         "linux": "Office-Linux.AppImage"
-      }
+      },
+      "anim": "https://jkusa87-art.github.io/img/office-anim.webp"
     },
     {
       "id": "pdf-editor",
@@ -773,7 +774,8 @@
       },
       "downloads": {
         "linux": "DiskTools-Linux.AppImage"
-      }
+      },
+      "anim": "https://jkusa87-art.github.io/img/disk-tools-anim.webp"
     },
     {
       "id": "partition-tools",
@@ -866,7 +868,8 @@
         "ru": "Windows",
         "tr": "Windows",
         "zh": "Windows"
-      }
+      },
+      "anim": "https://jkusa87-art.github.io/img/partition-tools-anim.webp"
     },
     {
       "id": "qr",
@@ -1352,7 +1355,8 @@
         "ru": "Windows 10 / 11 · браузер · Android · Linux · macOS",
         "tr": "Windows 10 / 11 · tarayıcı · Android · Linux · macOS",
         "zh": "Windows 10 / 11 · 网页版 · Android · Linux · macOS"
-      }
+      },
+      "anim": "https://jkusa87-art.github.io/img/hardcheck-anim.webp"
     },
     {
       "id": "debloat-pro",
@@ -1425,7 +1429,8 @@
         "ru": "браузер (Chrome, Edge) на компьютере · телефон Android через USB",
         "tr": "bilgisayarda tarayıcı (Chrome, Edge) · USB ile Android telefon",
         "zh": "电脑浏览器(Chrome、Edge)· 通过 USB 连接的 Android 手机"
-      }
+      },
+      "anim": "https://jkusa87-art.github.io/img/debloat-pro-anim.webp"
     },
     {
       "id": "phone-backup",
@@ -1502,7 +1507,8 @@
         "ru": "Android · браузер",
         "tr": "Android · tarayıcı",
         "zh": "Android · 网页版"
-      }
+      },
+      "anim": "https://jkusa87-art.github.io/img/phone-backup-anim.webp"
     },
     {
       "id": "gamepad-calibration",
@@ -1579,7 +1585,8 @@
         "ru": "Windows · браузер",
         "tr": "Windows · tarayıcı",
         "zh": "Windows · 网页版"
-      }
+      },
+      "anim": "https://jkusa87-art.github.io/img/gamepad-calibration-anim.webp"
     },
     {
       "id": "scan",
