@@ -4496,6 +4496,79 @@
         "tr": "Arcade",
         "zh": "街机游戏"
       }
+    },
+    {
+      "id": "przygoda",
+      "name": "Przygoda robota",
+      "nameEn": "Robot Adventure",
+      "names": {
+        "pl": "Przygoda robota",
+        "en": "Robot Adventure",
+        "de": "Roboter-Abenteuer",
+        "fr": "L’aventure du robot",
+        "es": "Aventura del robot",
+        "it": "L’avventura del robot",
+        "pt": "Aventura do robô",
+        "nl": "Robotavontuur",
+        "cs": "Robotí dobrodružství",
+        "sk": "Robotie dobrodružstvo",
+        "uk": "Пригоди робота",
+        "ru": "Приключения робота",
+        "tr": "Robot Macerası",
+        "zh": "机器人大冒险"
+      },
+      "tagline": {
+        "pl": "platformówka: skacz i zbieraj",
+        "en": "platformer: jump and collect",
+        "de": "Jump’n’Run: springen und sammeln",
+        "fr": "jeu de plateforme : sautez et ramassez",
+        "es": "plataformas: salta y recoge",
+        "it": "platform: salta e raccogli",
+        "pt": "plataforma: pule e colete",
+        "nl": "platformspel: springen en verzamelen",
+        "cs": "plošinovka: skákej a sbírej",
+        "sk": "plošinovka: skáč a zbieraj",
+        "uk": "платформер: стрибай і збирай",
+        "ru": "платформер: прыгай и собирай",
+        "tr": "platform oyunu: zıpla ve topla",
+        "zh": "平台跳跃:跳跃与收集"
+      },
+      "description": {
+        "pl": "Przeprowadź robota Pakera do portalu na końcu poziomu. Skacz na roboty, zbieraj monety i ulepszenia z bloków.",
+        "en": "Guide the Paker robot to the portal at the end of each level. Jump on robots, collect coins and power-ups from blocks.",
+        "de": "Führe den Paker-Roboter zum Portal am Ende jeder Stufe. Springe auf Roboter, sammle Münzen und Extras aus Blöcken.",
+        "fr": "Guidez le robot Paker jusqu’au portail au bout de chaque niveau. Sautez sur les robots, ramassez pièces et bonus.",
+        "es": "Lleva al robot Paker hasta el portal al final de cada nivel. Salta sobre robots y recoge monedas y mejoras.",
+        "it": "Porta il robot Paker al portale alla fine di ogni livello. Salta sui robot, raccogli monete e potenziamenti.",
+        "pt": "Leve o robô Paker até o portal no fim de cada nível. Pule nos robôs e colete moedas e melhorias.",
+        "nl": "Breng de Paker-robot naar het portaal aan het eind van elk niveau. Spring op robots, verzamel munten en power-ups.",
+        "cs": "Doveďte robota Pakera k portálu na konci úrovně. Skákejte na roboty, sbírejte mince a vylepšení z bloků.",
+        "sk": "Doveďte robota Pakera k portálu na konci úrovne. Skáčte na robotov, zbierajte mince a vylepšenia z blokov.",
+        "uk": "Доведіть робота Пакера до порталу в кінці рівня. Стрибайте на роботів, збирайте монети й підсилення.",
+        "ru": "Доведите робота Пакера до портала в конце уровня. Прыгайте на роботов, собирайте монеты и усиления.",
+        "tr": "Paker robotunu her seviyenin sonundaki portala götürün. Robotların üstüne zıplayın, para ve güçlendirme toplayın.",
+        "zh": "带领 Paker 机器人抵达每关终点的传送门。踩扁机器人,收集金币和道具。"
+      },
+      "game": "przygoda",
+      "web": "https://jkusa87-art.github.io/gry/#przygoda",
+      "icon": "https://jkusa87-art.github.io/gry/img/przygoda.png",
+      "category": "rozrywka",
+      "group": {
+        "pl": "Zręcznościowe",
+        "en": "Arcade",
+        "de": "Arcade",
+        "fr": "Arcade",
+        "es": "Arcade",
+        "it": "Arcade",
+        "pt": "Arcade",
+        "nl": "Arcade",
+        "cs": "Akční hry",
+        "sk": "Akčné hry",
+        "uk": "Аркади",
+        "ru": "Аркады",
+        "tr": "Arcade",
+        "zh": "街机游戏"
+      }
     }
   ]
 }
