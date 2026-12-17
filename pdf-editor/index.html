@@ -147,8 +147,8 @@
 <!-- ekran startowy -->
 <section id="welcome">
   <div class="card">
-    <img src="img/logo.svg" alt="" class="logo">
-    <h1>PDF Editor <small>by Paker</small></h1>
+    <img src="img/logo.png" alt="" class="logo" data-anim="img/logo-anim.webp">
+    <h1><span data-l="appShort">PDF Editor</span> <small>by Paker</small></h1>
     <p class="tag" data-l="tagline"></p>
     <button id="btnOpenBig" class="primary"><svg><use href="#i-open"/></svg><span data-l="openPdf"></span></button>
     <p class="muted drop-hint" data-l="dropHint"></p>
@@ -163,6 +163,7 @@
     <div id="recentWrap" hidden>
       <h2 data-l="recent"></h2>
       <ul id="recentList"></ul>
+      <button id="recentMore" class="recent-more" hidden></button>
     </div>
     <div class="links">
       <button class="link" data-go="feedback"><svg><use href="#i-chat"/></svg><span data-l="feedback"></span></button>
@@ -352,7 +353,7 @@
   <form method="dialog">
     <h3 data-l="settings"></h3>
     <label class="field"><span data-l="language"></span>
-      <select id="setLang"><option value="auto" data-l="langAuto"></option><option value="pl">Polski</option><option value="en">English</option></select></label>
+      <select id="setLang"><option value="auto" data-l="langAuto"></option></select></label>
     <label class="field"><span data-l="theme"></span>
       <select id="setTheme"><option value="auto" data-l="themeAuto"></option><option value="light" data-l="themeLight"></option><option value="dark" data-l="themeDark"></option></select></label>
     <label class="field"><span data-l="imagePage"></span>
@@ -364,8 +365,8 @@
 
 <dialog id="dlgAbout" class="dlg">
   <form method="dialog" class="about">
-    <img src="img/logo.svg" alt="" class="logo">
-    <h3>PDF Editor by Paker</h3>
+    <img src="img/logo.png" alt="" class="logo" data-anim="img/logo-anim.webp">
+    <h3 data-l="appName">PDF Editor by Paker</h3>
     <p id="aboutVersion" class="muted"></p>
     <p data-l="aboutText"></p>
     <p class="muted small" data-l="aboutLicense"></p>
@@ -404,6 +405,8 @@
 <input id="fileInput" type="file" accept="application/pdf,.pdf" hidden>
 <input id="addInput" type="file" accept="application/pdf,.pdf,image/*" multiple hidden>
 
+<script src="logo-anim.js" defer></script>
+<script src="paker-theme.js"></script>
 <script src="app.js" type="module"></script>
 <script src="pwa.js" type="module"></script>
 <script src="paker-ads.js" data-app="pdf-editor" defer></script>

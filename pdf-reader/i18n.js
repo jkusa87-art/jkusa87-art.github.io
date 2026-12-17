@@ -1,14 +1,19 @@
-// PDF Reader by Paker – teksty interfejsu (PL/EN)
+// PDF Reader by Paker – teksty interfejsu (14 języków)
+import { CODES, MORE } from "./i18n-more.js";
+
+export const NAMES = { pl: "Polski", en: "English", de: "Deutsch", fr: "Français", es: "Español", it: "Italiano", pt: "Português", nl: "Nederlands", cs: "Čeština", sk: "Slovenčina", uk: "Українська", ru: "Русский", tr: "Türkçe", zh: "中文" };
+
 const T = {
   pl: {
+    appName: "Czytnik PDF by Paker", appShort: "Czytnik PDF",
     sidebar: "Miniatury stron i spis treści", open: "Otwórz", save: "Zapisz", saveAs: "Zapisz jako…", print: "Drukuj", share: "Udostępnij",
     prevPage: "Poprzednia strona", nextPage: "Następna strona", zoomOut: "Pomniejsz", zoomIn: "Powiększ", zoom: "Powiększenie",
     zoomAuto: "Automatycznie", zoomWidth: "Do szerokości", zoomFit: "Cała strona", zoomActual: "Rzeczywisty rozmiar",
     find: "Szukaj w dokumencie (Ctrl+F)", findPrev: "Poprzednie wystąpienie", findNext: "Następne wystąpienie", close: "Zamknij",
     findPlaceholder: "Szukaj w dokumencie…", matchCase: "Wielkość liter", wholeWords: "Całe słowa", notFound: "Nie znaleziono",
     matchCount: "{c} z {t}", matchMany: "ponad {t}",
-    merge: "Połącz z innymi PDF", mergeHint: "Otwiera „Print to PDF by Paker”, w którym dołożysz kolejne pliki PDF i zdjęcia.",
-    mergeMissing: "Do łączenia plików potrzebny jest darmowy program „Print to PDF by Paker”. Otworzyć stronę pobierania?",
+    merge: "Połącz z innymi PDF", mergeHint: "Otwiera „Drukuj do PDF by Paker”, w którym dołożysz kolejne pliki PDF i zdjęcia.",
+    mergeMissing: "Do łączenia plików potrzebny jest darmowy program „Drukuj do PDF by Paker”. Otworzyć stronę pobierania?",
     more: "Więcej", toolSelect: "Zaznaczanie tekstu i wypełnianie formularzy", toolHand: "Przesuwanie strony (rączka)",
     toolHighlight: "Zakreślacz – zaznacz tekst, aby go podświetlić", toolText: "Dodaj tekst – kliknij w miejscu na stronie",
     toolDraw: "Rysowanie odręczne", toolImage: "Wstaw obraz", toolSign: "Podpis odręczny",
@@ -20,6 +25,7 @@ const T = {
     tagline: "czyta każdy PDF",
     openPdf: "Otwórz plik PDF", dropHint: "albo przeciągnij plik PDF w to okno", dropHere: "Upuść plik PDF, aby go otworzyć",
     recent: "Ostatnio otwierane", setDefault: "Ustaw jako domyślny program do PDF", loading: "Otwieranie…",
+    showMore: "Pokaż więcej", showLess: "Pokaż mniej",
     rotate: "Obróć strony", nightPages: "Tryb nocny dla stron", properties: "Właściwości dokumentu", closeDoc: "Zamknij dokument",
     settings: "Ustawienia", about: "O programie",
     pwdTitle: "Dokument chroniony hasłem", pwdAsk: "Wpisz hasło, aby otworzyć ten plik PDF.", pwdWrong: "Nieprawidłowe hasło. Spróbuj ponownie.",
@@ -46,13 +52,15 @@ const T = {
     updateTitle: "Nowa wersja: {v}", updateText: "Masz wersję {c}. Nowa wersja jest gotowa do pobrania.", later: "Później", download: "Pobierz",
     updateNow: "Zaktualizuj", skipVersion: "Pomiń tę wersję", updDownloading: "Pobieranie… {p}%", updCancel: "Przerwij",
     updInstalling: "Instalowanie… Program uruchomi się ponownie.", updHanded: "Gotowe – dokończ instalację w oknie systemu.",
-    updPermission: "Włącz „Zezwalaj z tego źródła” dla PDF Reader by Paker, wróć i kliknij „Zaktualizuj” jeszcze raz.",
+    updPermission: "Włącz „Zezwalaj z tego źródła” dla aplikacji „Czytnik PDF by Paker”, wróć i kliknij „Zaktualizuj” jeszcze raz.",
     updError: "Nie udało się pobrać aktualizacji: {e}", upToDate: "Masz najnowszą wersję ({v}).", upToDateStore: "Aktualizacje instaluje Sklep Google Play.",
     updFailed: "Nie udało się sprawdzić aktualizacji (brak internetu?).", updChecking: "Sprawdzanie aktualizacji…",
     checkUpdate: "Sprawdź aktualizacje", autoUpdate: "Automatycznie sprawdzaj aktualizacje",
     github: "Strona programu", feedback: "Wyślij opinię / zgłoś błąd",
+    ctxCopy: "Kopiuj", ctxCut: "Wytnij", ctxPaste: "Wklej", ctxSelectAll: "Zaznacz wszystko", ctxFind: "Szukaj zaznaczonego tekstu", copied: "Skopiowano do schowka",
   },
   en: {
+    appName: "PDF Reader by Paker", appShort: "PDF Reader",
     sidebar: "Page thumbnails and outline", open: "Open", save: "Save", saveAs: "Save as…", print: "Print", share: "Share",
     prevPage: "Previous page", nextPage: "Next page", zoomOut: "Zoom out", zoomIn: "Zoom in", zoom: "Zoom",
     zoomAuto: "Automatic", zoomWidth: "Page width", zoomFit: "Whole page", zoomActual: "Actual size",
@@ -72,6 +80,7 @@ const T = {
     tagline: "reads every PDF",
     openPdf: "Open a PDF file", dropHint: "or drag a PDF file into this window", dropHere: "Drop the PDF file to open it",
     recent: "Recent files", setDefault: "Set as the default PDF program", loading: "Opening…",
+    showMore: "Show more", showLess: "Show less",
     rotate: "Rotate pages", nightPages: "Night mode for pages", properties: "Document properties", closeDoc: "Close document",
     settings: "Settings", about: "About",
     pwdTitle: "Password-protected document", pwdAsk: "Enter the password to open this PDF file.", pwdWrong: "Wrong password. Please try again.",
@@ -103,15 +112,23 @@ const T = {
     updFailed: "Could not check for updates (no internet?).", updChecking: "Checking for updates…",
     checkUpdate: "Check for updates", autoUpdate: "Check for updates automatically",
     github: "Program website", feedback: "Send feedback / report a bug",
+    ctxCopy: "Copy", ctxCut: "Cut", ctxPaste: "Paste", ctxSelectAll: "Select all", ctxFind: "Find selected text", copied: "Copied to clipboard",
   },
 };
 
+CODES.forEach((c, i) => { T[c] = Object.fromEntries(Object.entries(MORE).map(([k, v]) => [k, v[i]])); });
+
 let lang = "pl";
 
+// Język: wybrany ręcznie, inaczej systemowy, a gdy go nie ma na liście – angielski.
 export function detectLang(setting) {
-  if (setting === "pl" || setting === "en") return setting;
-  const l = (navigator.languages?.[0] || navigator.language || "pl").toLowerCase();
-  return l.startsWith("pl") ? "pl" : "en";
+  if (NAMES[setting]) return setting;
+  const list = navigator.languages?.length ? navigator.languages : [navigator.language || "en"];
+  for (const tag of list) {
+    const c = String(tag).toLowerCase().split(/[-_]/)[0];
+    if (NAMES[c]) return c;
+  }
+  return "en";
 }
 
 export function setLang(l) {

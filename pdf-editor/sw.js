@@ -1,6 +1,6 @@
 // PDF Editor by Paker – wersja w przeglądarce. Działa offline po pierwszym otwarciu.
 // Pliki z pamięci podawane są od razu, a w tle pobierana jest ich nowa wersja (widoczna przy następnym otwarciu).
-const CACHE = 'pdf-editor-web-12';
+const CACHE = 'pdf-editor-web-13';
 const CORE = ['paker-ads.js', 
   './', 'index.html', 'app.css', 'app.js', 'bridge.js', 'i18n.js', 'pdfops.js', 'edit.js', 'editops.js', 'lib/fontkit.esm.js', 'pwa.js', 'manifest.webmanifest',
   'img/logo.svg', 'lib/pdf-lib.esm.min.js', 'lib/pdfjs/pdf.min.mjs', 'lib/pdfjs/pdf.worker.min.mjs',
