@@ -4823,6 +4823,79 @@
         "tr": "Arcade",
         "zh": "街机游戏"
       }
+    },
+    {
+      "id": "komando",
+      "name": "Komando",
+      "nameEn": "Commando",
+      "names": {
+        "pl": "Komando",
+        "en": "Commando",
+        "de": "Kommando",
+        "fr": "Commando",
+        "es": "Comando",
+        "it": "Commando",
+        "pt": "Comando",
+        "nl": "Commando",
+        "cs": "Komando",
+        "sk": "Komando",
+        "uk": "Командо",
+        "ru": "Коммандос",
+        "tr": "Komando",
+        "zh": "突击队"
+      },
+      "tagline": {
+        "pl": "strzelaj w biegu, pokonaj bossa",
+        "en": "run, gun and beat the boss",
+        "de": "laufen, schießen, Boss besiegen",
+        "fr": "courez, tirez, battez le boss",
+        "es": "corre, dispara y vence al jefe",
+        "it": "corri, spara e batti il boss",
+        "pt": "corra, atire e vença o chefe",
+        "nl": "rennen, schieten, de baas verslaan",
+        "cs": "běž, střílej a poraz bosse",
+        "sk": "bež, strieľaj a poraz bossa",
+        "uk": "біжи, стріляй, здолай боса",
+        "ru": "беги, стреляй, победи босса",
+        "tr": "koş, ateş et, boss’u yen",
+        "zh": "边跑边射,击败首领"
+      },
+      "description": {
+        "pl": "Przebij się przez bazę zbuntowanych robotów. Strzelaj w 8 kierunkach, zdobywaj bronie z kapsuł i zniszcz rdzeń bossa.",
+        "en": "Fight through the rogue robot base. Fire in 8 directions, grab weapons from capsules and destroy the boss’s core.",
+        "de": "Kämpfe dich durch die Basis abtrünniger Roboter. Schieß in 8 Richtungen, hol dir Waffen aus Kapseln und zerstöre den Boss-Kern.",
+        "fr": "Traversez la base des robots rebelles. Tirez dans 8 directions, récupérez des armes et détruisez le noyau du boss.",
+        "es": "Atraviesa la base de los robots rebeldes. Dispara en 8 direcciones, consigue armas de cápsulas y destruye el núcleo del jefe.",
+        "it": "Attraversa la base dei robot ribelli. Spara in 8 direzioni, prendi armi dalle capsule e distruggi il nucleo del boss.",
+        "pt": "Atravesse a base dos robôs rebeldes. Atire em 8 direções, pegue armas das cápsulas e destrua o núcleo do chefe.",
+        "nl": "Vecht je door de basis van opstandige robots. Schiet in 8 richtingen, pak wapens uit capsules en vernietig de kern van de baas.",
+        "cs": "Probijte se základnou vzbouřených robotů. Střílejte do 8 směrů, berte zbraně z kapslí a zničte jádro bosse.",
+        "sk": "Prebite sa základňou vzbúrených robotov. Strieľajte do 8 smerov, berte zbrane z kapsúl a zničte jadro bossa.",
+        "uk": "Прорвіться крізь базу бунтівних роботів. Стріляйте у 8 напрямках, беріть зброю з капсул і знищте ядро боса.",
+        "ru": "Прорвитесь через базу взбунтовавшихся роботов. Стреляйте в 8 направлениях, берите оружие из капсул и уничтожьте ядро босса.",
+        "tr": "Asi robotların üssünü yarıp geçin. 8 yöne ateş edin, kapsüllerden silah alın ve boss’un çekirdeğini yok edin.",
+        "zh": "杀穿叛变机器人基地。八方向射击,从胶囊中获取武器,摧毁首领核心。"
+      },
+      "game": "komando",
+      "web": "https://jkusa87-art.github.io/gry/#komando",
+      "icon": "https://jkusa87-art.github.io/gry/img/komando.png",
+      "category": "rozrywka",
+      "group": {
+        "pl": "Zręcznościowe",
+        "en": "Arcade",
+        "de": "Arcade",
+        "fr": "Arcade",
+        "es": "Arcade",
+        "it": "Arcade",
+        "pt": "Arcade",
+        "nl": "Arcade",
+        "cs": "Akční hry",
+        "sk": "Akčné hry",
+        "uk": "Аркади",
+        "ru": "Аркады",
+        "tr": "Arcade",
+        "zh": "街机游戏"
+      }
     }
   ]
 }
