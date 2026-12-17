@@ -78,13 +78,15 @@ Trzy ustawienia: **Jak w systemie**, **Jasny**, **Ciemny**. Domyślnie, dopóki 
 - Źródło systemu: Windows `AppsUseLightTheme`; Electron `nativeTheme.themeSource = 'system'`; strony `prefers-color-scheme`; Android `MODE_NIGHT_FOLLOW_SYSTEM`.
 - Ikona, animacja i pasek banerowy wyglądają dobrze w obu motywach (przezroczyste tło).
 
-## Przełącznik motywu (ikona w prawym górnym rogu)
+## Pasek w prawym górnym rogu (jeden dla wszystkich programów)
 
-- Każdy program ma w prawym górnym rogu jedną ikonę przełączającą motyw. Kliknięcie przełącza po kolei: **jak w systemie** (domyślnie), **jasny**, **ciemny**. Podpowiedź przy ikonie jest w 14 językach.
-- Ikony: półksiężyc w kole (jak w systemie), słońce (jasny), księżyc (ciemny).
-- Wybór jest zapamiętywany w `localStorage` pod kluczem `paker-theme`. Skrypt `paker-theme.js` ustawia `data-theme="light|dark"` na `<html>`, a program ma dwie palety kolorów (`:root` i `:root[data-theme="light"]`).
-- Wykresy rysowane na płótnie (canvas) biorą kolory ze zmiennych CSS i przerysowują się po zmianie motywu.
-- Wzorcowy plik: `paker-theme.js` w repozytorium QR-by-Paker (`shared/`). Kopiuje się go do każdego programu tak jak `paker-ads.js`.
+Wszystkie programy, aplikacje i strony mają ten sam pasek okrągłych przycisków 36 px, 8 px od góry i 12 px od prawej krawędzi. Wspólny kod: `paker-theme.js` (+ `paker-theme.css` dla stron z restrykcyjnym CSP), w programach WinForms `FlagButtons.cs`.
+
+- **Programy (Windows, Android, Electron):** od prawej **ustawienia** (koło zębate), **tryb** (jak w systemie / jasny / ciemny), **język** (flaga kraju). Zębatka otwiera okno z motywem, językiem i linkiem do strony programu.
+- **Strony i aplikacje webowe:** od prawej **tryb**, **język**, **dodaj do ulubionych** (gwiazdka; pokazuje skrót Ctrl+D / ⌘+D, bo przeglądarka nie pozwala dodać zakładki jednym kliknięciem).
+- Język: lista 14 języków z flagami i pozycją „Język systemu”; tryb domyślnie „jak w systemie”.
+- W nagłówku zostaje wolne miejsce na pasek, w wąskich oknach (do 560 px) treść schodzi pod pasek.
+- Nowy program dołącza `paker-theme.js` i nie rysuje własnych przełączników motywu ani języka.
 
 ## Listy na ekranie startowym
 
@@ -125,7 +127,7 @@ Wpis w `apps.json` ma pola: `id`, `name`, `nameEn`, `names`, `tagline`, `descrip
 - [ ] Ikona i animacja na stronie, w `apps.json`, w instalatorze i na środku okna programu
 - [ ] Instalator: animacja, wybór języka, 14 języków, `English` pierwszy w `MUI_LANGUAGE`
 - [ ] Program startuje w języku systemu, a gdy go nie ma na liście, po angielsku
-- [ ] Motyw: ikona w prawym górnym rogu, przełącza jak w systemie (domyślnie) / jasny / ciemny
+- [ ] Pasek w prawym górnym rogu: ustawienia (programy) / ulubione (web), tryb, język – okrągłe 36 px, to samo miejsce
 - [ ] „Ostatnio otwierane” i podobne listy: 3 pozycje, reszta pod „Pokaż więcej”
 - [ ] Pasek banerowy na dole
 - [ ] Windows, Android (macOS, Linux tam, gdzie się da)
