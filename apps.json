@@ -4642,6 +4642,79 @@
         "tr": "Arcade",
         "zh": "街机游戏"
       }
+    },
+    {
+      "id": "wyscig",
+      "name": "Wyścig",
+      "nameEn": "Race",
+      "names": {
+        "pl": "Wyścig",
+        "en": "Race",
+        "de": "Rennen",
+        "fr": "Course",
+        "es": "Carrera",
+        "it": "Corsa",
+        "pt": "Corrida",
+        "nl": "Race",
+        "cs": "Závod",
+        "sk": "Pretek",
+        "uk": "Перегони",
+        "ru": "Гонка",
+        "tr": "Yarış",
+        "zh": "极速赛车"
+      },
+      "tagline": {
+        "pl": "jazda z czasem w 3D",
+        "en": "3D race against the clock",
+        "de": "3D-Rennen gegen die Zeit",
+        "fr": "course 3D contre la montre",
+        "es": "carrera 3D contrarreloj",
+        "it": "corsa 3D contro il tempo",
+        "pt": "corrida 3D contra o relógio",
+        "nl": "3D-race tegen de klok",
+        "cs": "3D závod s časem",
+        "sk": "3D pretek s časom",
+        "uk": "3D-перегони на час",
+        "ru": "3D-гонка на время",
+        "tr": "zamana karşı 3D yarış",
+        "zh": "3D 计时赛车"
+      },
+      "description": {
+        "pl": "Pędź przez pustynię, miasto nocą, las i śnieg. Omijaj auta i zdążaj do bram z punktami kontrolnymi, zanim skończy się czas.",
+        "en": "Speed through desert, night city, forest and snow. Dodge cars and reach the checkpoint gates before time runs out.",
+        "de": "Rase durch Wüste, nächtliche Stadt, Wald und Schnee. Weiche Autos aus und erreiche die Kontrolltore, bevor die Zeit abläuft.",
+        "fr": "Foncez à travers désert, ville de nuit, forêt et neige. Évitez les voitures et atteignez les portes de contrôle avant la fin du temps.",
+        "es": "Corre por el desierto, la ciudad de noche, el bosque y la nieve. Esquiva coches y llega a los puntos de control antes de que acabe el tiempo.",
+        "it": "Sfreccia tra deserto, città notturna, bosco e neve. Evita le auto e raggiungi i checkpoint prima che scada il tempo.",
+        "pt": "Acelere pelo deserto, cidade à noite, floresta e neve. Desvie dos carros e chegue aos postos de controle antes que o tempo acabe.",
+        "nl": "Race door woestijn, nachtelijke stad, bos en sneeuw. Ontwijk auto’s en haal de controlepoorten voordat de tijd op is.",
+        "cs": "Řiťte se pouští, nočním městem, lesem i sněhem. Vyhýbejte se autům a dojeďte ke kontrolním branám, než vyprší čas.",
+        "sk": "Uháňajte púšťou, nočným mestom, lesom aj snehom. Vyhýbajte sa autám a dojdite ku kontrolným bránam, kým vyprší čas.",
+        "uk": "Мчіть пустелею, нічним містом, лісом і снігом. Оминайте авто й встигайте до контрольних воріт, поки не скінчився час.",
+        "ru": "Мчитесь через пустыню, ночной город, лес и снег. Объезжайте машины и успевайте к контрольным воротам, пока не вышло время.",
+        "tr": "Çölde, gece şehirde, ormanda ve karda hız yapın. Arabalardan kaçının ve süre bitmeden kontrol kapılarına ulaşın.",
+        "zh": "驰骋沙漠、夜城、森林与雪地。避开车辆,在时间耗尽前抵达检查点。"
+      },
+      "game": "wyscig",
+      "web": "https://jkusa87-art.github.io/gry/#wyscig",
+      "icon": "https://jkusa87-art.github.io/gry/img/wyscig.png",
+      "category": "rozrywka",
+      "group": {
+        "pl": "Zręcznościowe",
+        "en": "Arcade",
+        "de": "Arcade",
+        "fr": "Arcade",
+        "es": "Arcade",
+        "it": "Arcade",
+        "pt": "Arcade",
+        "nl": "Arcade",
+        "cs": "Akční hry",
+        "sk": "Akčné hry",
+        "uk": "Аркади",
+        "ru": "Аркады",
+        "tr": "Arcade",
+        "zh": "街机游戏"
+      }
     }
   ]
 }
