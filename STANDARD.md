@@ -63,6 +63,9 @@ Zasady:
 - W programie jest przełącznik języka (nazwy języków w ich własnym języku).
 - Tłumaczony jest cały program: menu, okna, komunikaty, nazwa programu, pasek banerowy, „O programie”.
 - Wzorzec kodu: `shared/i18n.js` w QR-by-Paker (programy webowe i Electron); w C# klasa `Lang.cs` jak w PDF Reader; na Androidzie foldery `values-<kod>` (13 plus domyślny angielski).
+- Programy webowe i Electron (WiFi, HardCheck, Disk, Cleaner, Partition, Gamepad, Office): jeden plik `i18n.js` generowany z szablonu i słownika `pl|en|de|fr|es|it|pt|nl|cs|sk|uk|ru|tr|zh`. Kluczem jest polski tekst, wybór języka zapisuje się w `localStorage` (`paker-lang`), a w nagłówku jest `<select id="lang" data-notr>`. Przy ścisłym CSP (`style-src 'self'`) stylowanie selecta idzie przez klasę w `style.css`, nie przez `style`. Treść dokumentu użytkownika (edytor, siatka, slajdy) nie jest tłumaczona.
+- Programy natywne w C++ (System Repair): `i18n.cpp` ze słownikiem w `i18n_data.inc`, język z `GetUserDefaultUILanguage`, brak języka = angielski.
+- Znane braki: długie teksty pomocy i komunikaty zwracane przez system mogą być po polsku; Debloat Pro i Phone Backup mają jeszcze tylko PL/EN.
 - Nowy tekst dostaje od razu wszystkie 14 tłumaczeń. Brakujące tłumaczenie pokazuje się po angielsku, nigdy po polsku.
 
 ## 5. Motyw jasny i ciemny
