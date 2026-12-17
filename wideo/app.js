@@ -1,0 +1,537 @@
+/* Wideo by Paker – YouTube w oknie Paker. GPL-3.0, (C) 2026 jkusa87-art
+   Filmy odtwarza oficjalny odtwarzacz YouTube (IFrame Player API), listy pochodzą z YouTube Data API v3.
+   Logowanie: konto Google (OAuth, tylko odczyt: subskrypcje, playlisty, polubione).
+   Ten sam kod działa w przeglądarce, w programie na Windows (Electron) i na Androidzie (WebView). */
+(function () {
+  'use strict';
+  const CFG = window.PAKER_VIDEO_CONFIG || {};
+  const desktop = !!window.paker, android = !!window.PakerAndroid;
+  const $ = (s, r) => (r || document).querySelector(s);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem('paker-video-' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem('paker-video-' + k, JSON.stringify(v)); } catch (e) { /* brak pamięci */ } },
+    del(k) { try { localStorage.removeItem('paker-video-' + k); } catch (e) { /* brak pamięci */ } },
+  };
+
+  /* ====================== język ====================== */
+  const I = window.PakerI18n;
+  let saved = '';
+  try { saved = localStorage.getItem('paker-lang') || ''; } catch (e) { /* brak pamięci */ }
+  const LANG = I.pick(saved, navigator.languages && navigator.languages.length ? navigator.languages : navigator.language);
+  const T = I.translator(LANG);
+  const NAME = I.APP_NAMES[LANG] || I.APP_NAMES.en;
+  document.documentElement.lang = LANG;
+  document.title = NAME;
+  if (android && window.PakerAndroid.setLang) try { window.PakerAndroid.setLang(LANG); } catch (e) { /* stary most */ }
+  const REGION = (() => {
+    const tags = [].concat(navigator.languages || navigator.language || []);
+    for (const t of tags) { const m = /^[a-z]{2,3}[-_]([A-Z]{2})$/i.exec(t); if (m) return m[1].toUpperCase(); }
+    return { pl: 'PL', en: 'US', de: 'DE', fr: 'FR', es: 'ES', it: 'IT', pt: 'BR', nl: 'NL', cs: 'CZ', sk: 'SK', uk: 'UA', ru: 'RU', tr: 'TR', zh: 'TW' }[LANG] || 'US';
+  })();
+  const NUM = new Intl.NumberFormat(LANG, { notation: 'compact', maximumFractionDigits: 1 });
+  const DATE = new Intl.DateTimeFormat(LANG, { dateStyle: 'medium' });
+
+  /* ====================== ikony ====================== */
+  const ic = (d, f) => `<svg viewBox="0 0 24 24" width="20" height="20" fill="${f ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const ICO = {
+    home: ic('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/>'),
+    subs: ic('<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M7 3h10"/><path d="M10.5 9.8v5.4l4.5-2.7z" fill="currentColor"/>'),
+    pl: ic('<path d="M4 6h11M4 11h11M4 16h7"/><path d="M16 14.5v6l5-3z" fill="currentColor"/>'),
+    like: ic('<path d="M7 11v9H4v-9z"/><path d="M7 11l4-7a2 2 0 0 1 3 2l-1 4h6a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 17.8 20H7"/>'),
+    hist: ic('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/>'),
+    later: ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+    search: ic('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'),
+    prev: ic('<path d="M15 5l-7 7 7 7"/>'),
+    next: ic('<path d="M9 5l7 7-7 7"/>'),
+    ext: ic('<path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>'),
+    link: ic('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'),
+    plus: ic('<path d="M12 5v14M5 12h14"/>'),
+    check: ic('<path d="M5 12l5 5 9-10"/>'),
+    trash: ic('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'),
+    user: ic('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'),
+  };
+
+  /* ====================== logowanie (OAuth, przepływ „token”) ====================== */
+  const SCOPE = 'https://www.googleapis.com/auth/youtube.readonly';
+  const REDIRECT = 'https://jkusa87-art.github.io/wideo/auth.html';
+  let auth = store.get('auth', null);
+  if (auth && auth.exp < Date.now() + 60e3) { auth = null; store.del('auth'); }
+  const signedIn = () => !!(auth && auth.exp > Date.now());
+  function takeAuth(q) {
+    const p = new URLSearchParams(String(q || '').replace(/^[?#]/, ''));
+    const tok = p.get('access_token'); if (!tok) return;
+    const want = store.get('nonce', ''); const st = (p.get('state') || '').split('.')[1] || '';
+    if (want && st !== want) return; // odpowiedź nie z naszego logowania
+    store.del('nonce');
+    auth = { token: tok, exp: Date.now() + (parseInt(p.get('expires_in'), 10) || 3600) * 1000 };
+    store.set('auth', auth);
+    profile = null; loadProfile().then(() => { renderAccount(); go(view.name === 'home' ? 'subs' : view.name, view.arg, true); });
+  }
+  window.PakerVideoAuth = takeAuth; // wywołują programy na Windows i Androidzie
+  window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data && e.data.pakerVideoAuth) takeAuth(e.data.pakerVideoAuth); });
+  try { const q = localStorage.getItem('paker-video-auth-in'); if (q) { localStorage.removeItem('paker-video-auth-in'); setTimeout(() => takeAuth(q), 0); } } catch (e) { /* brak pamięci */ }
+  window.addEventListener('storage', (e) => { if (e.key === 'paker-video-auth-in' && e.newValue) { localStorage.removeItem('paker-video-auth-in'); takeAuth(e.newValue); } });
+
+  function signIn() {
+    if (!CFG.CLIENT_ID) { toast(T('Logowanie nie jest jeszcze włączone w tej wersji.')); return; }
+    const mode = desktop ? 'desktop' : android ? 'android' : 'web';
+    const nonce = Math.random().toString(36).slice(2) + Date.now().toString(36);
+    store.set('nonce', nonce);
+    const u = 'https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({
+      client_id: CFG.CLIENT_ID, redirect_uri: REDIRECT, response_type: 'token', scope: SCOPE,
+      include_granted_scopes: 'true', prompt: 'select_account', state: mode + '.' + nonce,
+    });
+    if (desktop) { window.paker.openExternal(u); toast(T('Dokończ logowanie w przeglądarce.')); return; }
+    if (android) { window.PakerAndroid.openUrl(u); return; }
+    const w = window.open(u, 'paker-video-auth', 'width=500,height=640');
+    if (!w) location.href = u;
+  }
+  function signOut() {
+    if (auth) fetch('https://oauth2.googleapis.com/revoke?token=' + encodeURIComponent(auth.token), { method: 'POST' }).catch(() => {});
+    auth = null; profile = null; store.del('auth'); renderAccount(); go('home');
+  }
+
+  /* ====================== YouTube Data API ====================== */
+  const canApi = () => signedIn() || !!CFG.API_KEY;
+  async function api(path, params) {
+    const q = new URLSearchParams(params);
+    const h = {};
+    if (signedIn()) h.Authorization = 'Bearer ' + auth.token; else if (CFG.API_KEY) q.set('key', CFG.API_KEY);
+    else throw new Error('nokey');
+    const r = await fetch('https://www.googleapis.com/youtube/v3/' + path + '?' + q, { headers: h });
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 401 && signedIn()) { auth = null; store.del('auth'); renderAccount(); throw new Error('expired'); }
+    if (!r.ok) { const re = j.error && j.error.errors && j.error.errors[0] && j.error.errors[0].reason; throw new Error(re === 'quotaExceeded' || re === 'dailyLimitExceeded' ? 'quota' : 'api'); }
+    return j;
+  }
+  const best = (th) => th && (th.medium || th.high || th.default || {}).url || '';
+  function dur(iso) {
+    const m = /PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(iso || ''); if (!m) return '';
+    const h = +m[1] || 0, mi = +m[2] || 0, s = +m[3] || 0;
+    if (!h && !mi && !s) return T('NA ŻYWO');
+    return (h ? h + ':' + String(mi).padStart(2, '0') : mi) + ':' + String(s).padStart(2, '0');
+  }
+  function vItem(v) { // z videos.list
+    const s = v.snippet || {};
+    return { kind: 'video', id: v.id, title: s.title, ch: s.channelTitle, chId: s.channelId, thumb: best(s.thumbnails), date: s.publishedAt,
+      views: v.statistics && v.statistics.viewCount, dur: v.contentDetails ? dur(v.contentDetails.duration) : '', live: s.liveBroadcastContent === 'live' };
+  }
+  async function enrich(items) { // czasy trwania i wyświetlenia (1 jednostka na 50 filmów)
+    const ids = items.filter((x) => x.kind === 'video').map((x) => x.id);
+    if (!ids.length) return items;
+    try {
+      const j = await api('videos', { part: 'snippet,contentDetails,statistics', id: ids.join(','), hl: LANG });
+      const m = {}; (j.items || []).forEach((v) => { m[v.id] = vItem(v); });
+      return items.map((x) => (x.kind === 'video' && m[x.id] ? Object.assign({}, x, m[x.id], { thumb: x.thumb || m[x.id].thumb }) : x));
+    } catch (e) { return items; }
+  }
+
+  /* ====================== źródła list (paginowane) ====================== */
+  const SRC = {
+    home: () => ({ title: T('Na czasie'), needs: 'api', async page(tok) {
+      const j = await api('videos', { part: 'snippet,contentDetails,statistics', chart: 'mostPopular', regionCode: REGION, maxResults: 50, hl: LANG, pageToken: tok || '' });
+      return { items: (j.items || []).map(vItem), next: j.nextPageToken };
+    } }),
+    search: (q) => ({ title: T('Wyniki: „{q}”', { q }), needs: 'api', async page(tok) {
+      const j = await api('search', { part: 'snippet', q, type: 'video,channel,playlist', maxResults: 25, safeSearch: 'moderate', relevanceLanguage: LANG, regionCode: REGION, pageToken: tok || '' });
+      const items = (j.items || []).map((x) => {
+        const s = x.snippet || {}, k = x.id.kind.split('#')[1];
+        if (k === 'channel') return { kind: 'channel', id: x.id.channelId, title: s.title, thumb: best(s.thumbnails), desc: s.description };
+        if (k === 'playlist') return { kind: 'playlist', id: x.id.playlistId, title: s.title, ch: s.channelTitle, chId: s.channelId, thumb: best(s.thumbnails) };
+        return { kind: 'video', id: x.id.videoId, title: s.title, ch: s.channelTitle, chId: s.channelId, thumb: best(s.thumbnails), date: s.publishedAt, live: s.liveBroadcastContent === 'live' };
+      });
+      return { items: await enrich(items), next: j.nextPageToken };
+    } }),
+    subs: () => ({ title: T('Subskrypcje'), needs: 'login', tabs: [['subs', T('Najnowsze filmy')], ['channels', T('Kanały')]], async page(tok) {
+      if (tok) return { items: [] };
+      const subs = await allSubs();
+      const top = subs.slice(0, 25);
+      const lists = await Promise.all(top.map((c) => api('playlistItems', { part: 'snippet,contentDetails', playlistId: 'UU' + c.id.slice(2), maxResults: 6 })
+        .then((j) => j.items || []).catch(() => [])));
+      let items = [].concat(...lists).filter((x) => x.contentDetails && x.snippet.title !== 'Private video' && x.snippet.title !== 'Deleted video')
+        .map((x) => ({ kind: 'video', id: x.contentDetails.videoId, title: x.snippet.title, ch: x.snippet.channelTitle, chId: x.snippet.channelId, thumb: best(x.snippet.thumbnails), date: x.contentDetails.videoPublishedAt || x.snippet.publishedAt }));
+      items.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+      items = items.slice(0, 100);
+      return { items: await enrich(items) };
+    } }),
+    channels: () => ({ title: T('Subskrypcje'), needs: 'login', tabs: [['subs', T('Najnowsze filmy')], ['channels', T('Kanały')]], async page(tok) {
+      if (tok) return { items: [] };
+      return { items: await allSubs() };
+    } }),
+    playlists: () => ({ title: T('Playlisty'), needs: 'login', async page(tok) {
+      const j = await api('playlists', { part: 'snippet,contentDetails', mine: 'true', maxResults: 50, pageToken: tok || '', hl: LANG });
+      return { items: (j.items || []).map((p) => ({ kind: 'playlist', id: p.id, title: p.snippet.title, ch: p.snippet.channelTitle, thumb: best(p.snippet.thumbnails), count: p.contentDetails && p.contentDetails.itemCount })), next: j.nextPageToken };
+    } }),
+    playlist: (id) => ({ title: T('Playlista'), needs: 'api', playAll: id, async page(tok) {
+      const j = await api('playlistItems', { part: 'snippet,contentDetails', playlistId: id, maxResults: 50, pageToken: tok || '' });
+      const items = (j.items || []).filter((x) => x.contentDetails && x.snippet.title !== 'Private video' && x.snippet.title !== 'Deleted video')
+        .map((x) => ({ kind: 'video', id: x.contentDetails.videoId, list: id, title: x.snippet.title, ch: x.snippet.videoOwnerChannelTitle || '', chId: x.snippet.videoOwnerChannelId, thumb: best(x.snippet.thumbnails), date: x.contentDetails.videoPublishedAt }));
+      return { items: await enrich(items), next: j.nextPageToken };
+    } }),
+    liked: () => ({ title: T('Polubione'), needs: 'login', async page(tok) {
+      const j = await api('videos', { part: 'snippet,contentDetails,statistics', myRating: 'like', maxResults: 50, pageToken: tok || '', hl: LANG });
+      return { items: (j.items || []).map(vItem), next: j.nextPageToken };
+    } }),
+    channel: (id) => ({ title: T('Kanał'), needs: 'api', async page(tok) {
+      if (!tok) {
+        const c = await api('channels', { part: 'snippet,statistics,contentDetails', id, hl: LANG });
+        const ch = c.items && c.items[0];
+        if (ch) { chInfo = { id, title: ch.snippet.title, thumb: best(ch.snippet.thumbnails), subs: ch.statistics && !ch.statistics.hiddenSubscriberCount ? ch.statistics.subscriberCount : null, videos: ch.statistics && ch.statistics.videoCount }; renderHead(); }
+      }
+      const j = await api('playlistItems', { part: 'snippet,contentDetails', playlistId: 'UU' + id.slice(2), maxResults: 50, pageToken: tok || '' });
+      const items = (j.items || []).filter((x) => x.contentDetails).map((x) => ({ kind: 'video', id: x.contentDetails.videoId, title: x.snippet.title, ch: x.snippet.channelTitle, chId: id, thumb: best(x.snippet.thumbnails), date: x.contentDetails.videoPublishedAt }));
+      return { items: await enrich(items), next: j.nextPageToken };
+    } }),
+    history: () => ({ title: T('Historia'), local: 'history', note: T('Historia oglądania jest zapisana tylko na tym urządzeniu.'), async page() { return { items: store.get('history', []) }; } }),
+    later: () => ({ title: T('Do obejrzenia'), local: 'later', note: T('Lista „Do obejrzenia” jest zapisana tylko na tym urządzeniu.'), async page() { return { items: store.get('later', []) }; } }),
+  };
+  let subsCache = null;
+  async function allSubs() {
+    if (subsCache) return subsCache;
+    let out = [], tok = '';
+    for (let i = 0; i < 10; i++) {
+      const j = await api('subscriptions', { part: 'snippet', mine: 'true', maxResults: 50, order: 'alphabetical', pageToken: tok });
+      out = out.concat((j.items || []).map((s) => ({ kind: 'channel', id: s.snippet.resourceId.channelId, title: s.snippet.title, thumb: best(s.snippet.thumbnails), desc: s.snippet.description })));
+      tok = j.nextPageToken; if (!tok) break;
+    }
+    subsCache = out; return out;
+  }
+
+  /* ====================== układ ====================== */
+  const NAV = [['home', 'home', 'Na czasie'], ['subs', 'subs', 'Subskrypcje'], ['playlists', 'pl', 'Playlisty'], ['liked', 'like', 'Polubione'], ['later', 'later', 'Do obejrzenia'], ['history', 'hist', 'Historia']];
+  $('#app').innerHTML = `
+  <header>
+    <img class="logo" id="logo" src="icon.png" alt="">
+    <div class="ttl"><h1>${esc(NAME)}</h1><small>${T('YouTube w oknie Paker')}</small></div>
+    <form id="sf" class="sf" role="search"><input id="q" type="search" autocomplete="off" placeholder="${T('Szukaj albo wklej link do filmu')}" aria-label="${T('Szukaj')}"><button class="ib" title="${T('Szukaj')}" aria-label="${T('Szukaj')}">${ICO.search}</button></form>
+    <div id="acct" class="acct"></div>
+    <select id="lang" hidden aria-label="${T('Język')}">${Object.keys(I.NAMES).map((c) => `<option value="${c}"${c === LANG ? ' selected' : ''}>${I.NAMES[c]}</option>`).join('')}</select>
+  </header>
+  <div class="body">
+    <nav id="nav" class="nav">${NAV.map(([id, ico, lbl]) => `<button data-v="${id}" title="${T(lbl)}">${ICO[ico]}<span>${T(lbl)}</span></button>`).join('')}</nav>
+    <main id="main"></main>
+  </div>
+  <div class="foot">${T('Filmy odtwarza oficjalny odtwarzacz YouTube.')} <a href="https://jkusa87-art.github.io/" target="_blank" rel="noopener">${T('Program z rodziny Paker')}</a> · ${T('YouTube jest znakiem towarowym Google LLC.')} <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">${T('Warunki YouTube')}</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">${T('Prywatność Google')}</a></div>`;
+  $('#lang').onchange = (e) => { try { localStorage.setItem('paker-lang', e.target.value); } catch (er) { /* brak */ } location.reload(); };
+
+  /* linki zewnętrzne w programach otwiera system */
+  function openExt(u) {
+    if (desktop) window.paker.openExternal(u);
+    else if (android) window.PakerAndroid.openUrl(u);
+    else window.open(u, '_blank', 'noopener');
+  }
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[target=_blank]');
+    if (a && (desktop || android)) { e.preventDefault(); openExt(a.href); }
+  });
+
+  let toastT;
+  function toast(msg) {
+    const old = $('.toast'); if (old) old.remove();
+    const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; t.setAttribute('role', 'status');
+    document.body.appendChild(t); clearTimeout(toastT); toastT = setTimeout(() => t.remove(), 3200);
+  }
+
+  /* ====================== konto ====================== */
+  let profile = null;
+  async function loadProfile() {
+    if (!signedIn()) return;
+    try { const j = await api('channels', { part: 'snippet', mine: 'true' }); const c = j.items && j.items[0]; profile = c ? { name: c.snippet.title, thumb: best(c.snippet.thumbnails) } : { name: T('Konto Google') }; }
+    catch (e) { profile = { name: T('Konto Google') }; }
+  }
+  function renderAccount() {
+    const a = $('#acct');
+    if (signedIn()) {
+      a.innerHTML = `<button class="who" id="who" title="${esc(profile ? profile.name : '')}">${profile && profile.thumb ? `<img src="${esc(profile.thumb)}" alt="" referrerpolicy="no-referrer">` : ICO.user}<span>${esc(profile ? profile.name : T('Konto Google'))}</span></button>`;
+      $('#who').onclick = () => {
+        if ($('.menu')) { $('.menu').remove(); return; }
+        const m = document.createElement('div'); m.className = 'menu';
+        m.innerHTML = `<button id="mYt">${ICO.ext} ${T('Moje konto na YouTube')}</button><button id="mOut">${T('Wyloguj się')}</button>`;
+        a.appendChild(m);
+        $('#mYt').onclick = () => { m.remove(); openExt('https://www.youtube.com/account'); };
+        $('#mOut').onclick = () => { m.remove(); signOut(); };
+        setTimeout(() => document.addEventListener('click', function off(e) { if (!m.contains(e.target)) { m.remove(); document.removeEventListener('click', off); } }), 0);
+      };
+    } else {
+      a.innerHTML = `<button class="btn pri" id="signin">${ICO.user}<span>${T('Zaloguj się')}</span></button>`;
+      $('#signin').onclick = signIn;
+    }
+  }
+
+  /* ====================== widoki ====================== */
+  let view = { name: 'home', arg: null }, src = null, items = [], nextTok = null, pageIx = 0, perPage = 12, loading = false, chInfo = null, player = null, curVideo = null;
+  const main = $('#main');
+
+  function go(name, arg, replace) {
+    if (player && name !== 'watch') { try { player.destroy(); } catch (e) { /* nic */ } player = null; }
+    view = { name, arg: arg == null ? null : arg };
+    const st = { v: name, a: view.arg };
+    try { if (replace) history.replaceState(st, ''); else history.pushState(st, ''); } catch (e) { /* bez historii */ }
+    document.querySelectorAll('#nav button').forEach((b) => b.classList.toggle('on', b.dataset.v === (name === 'channels' ? 'subs' : name)));
+    if (name === 'watch') { openWatch(arg); return; }
+    chInfo = null;
+    src = SRC[name](arg); items = []; nextTok = null; pageIx = 0;
+    renderList(true);
+  }
+  window.addEventListener('popstate', (e) => { const s = e.state; if (s && s.v) go(s.v, s.a, true); });
+  document.querySelectorAll('#nav button').forEach((b) => { b.onclick = () => go(b.dataset.v); });
+  $('#logo').onclick = () => go('home');
+
+  function renderHead() {
+    const h = $('#lh'); if (!h) return;
+    let t = `<h2>${esc(chInfo ? chInfo.title : src.title)}</h2>`;
+    if (chInfo) t = `${chInfo.thumb ? `<img class="cav" src="${esc(chInfo.thumb)}" alt="">` : ''}<div><h2>${esc(chInfo.title)}</h2><small>${[chInfo.subs != null ? T('{n} subskrybentów', { n: NUM.format(chInfo.subs) }) : '', chInfo.videos ? T('{n} filmów', { n: NUM.format(chInfo.videos) }) : ''].filter(Boolean).join(' · ')}</small></div>`;
+    if (src.tabs) t += `<div class="seg">${src.tabs.map(([id, l]) => `<button data-t="${id}" class="${view.name === id ? 'on' : ''}">${esc(l)}</button>`).join('')}</div>`;
+    t += '<span class="sp"></span>';
+    if (src.playAll) t += `<button class="btn pri sm" id="playAll">${T('Odtwórz wszystko')}</button>`;
+    if (chInfo) t += `<button class="btn sm" id="chYt">${ICO.ext}<span>${T('Otwórz na YouTube')}</span></button>`;
+    if (src.local) t += `<button class="btn sm danger" id="clr">${ICO.trash}<span>${T('Wyczyść')}</span></button>`;
+    h.innerHTML = t;
+    h.querySelectorAll('.seg button').forEach((b) => { b.onclick = () => go(b.dataset.t, null, true); });
+    if ($('#playAll')) $('#playAll').onclick = () => { const f = items.find((x) => x.kind === 'video'); if (f) go('watch', { id: f.id, list: src.playAll }); };
+    if ($('#chYt')) $('#chYt').onclick = () => openExt('https://www.youtube.com/channel/' + chInfo.id);
+    if ($('#clr')) $('#clr').onclick = () => { store.set(src.local, []); go(view.name, null, true); };
+  }
+
+  async function renderList() {
+    main.innerHTML = `<div class="lh" id="lh"></div><div class="grid" id="grid"></div><div class="pager" id="pager"></div>`;
+    renderHead();
+    if (src.needs === 'login' && !signedIn()) { empty(T('Zaloguj się na konto Google, aby zobaczyć swoje subskrypcje, playlisty i polubione filmy.'), true); return; }
+    if (src.needs === 'api' && !canApi()) { empty(T('Wyszukiwanie i strona główna działają po zalogowaniu się na konto Google.') + ' ' + T('Bez logowania możesz wkleić w pole wyszukiwania link do filmu.'), !!CFG.CLIENT_ID); return; }
+    if (await fetchMore()) draw();
+  }
+  function empty(msg, withLogin) {
+    $('#grid').innerHTML = `<div class="empty"><img src="icon.png" alt="" class="eico"><p>${esc(msg)}</p>${withLogin && !signedIn() ? `<button class="btn pri" id="eLogin">${ICO.user}<span>${T('Zaloguj się')}</span></button>` : ''}</div>`;
+    $('#pager').innerHTML = '';
+    if ($('#eLogin')) $('#eLogin').onclick = signIn;
+  }
+  async function fetchMore() {
+    if (loading) return; loading = true;
+    const g = $('#grid'); if (g && !items.length) g.innerHTML = `<div class="empty"><div class="spin"></div></div>`;
+    try {
+      const r = await src.page(nextTok);
+      items = items.concat(r.items || []); nextTok = r.next || null;
+    } catch (e) {
+      const m = e.message === 'quota' ? T('Dzienny limit zapytań do YouTube został wyczerpany. Spróbuj jutro.')
+        : e.message === 'expired' ? T('Sesja wygasła – zaloguj się ponownie.')
+          : e.message === 'nokey' ? T('Ta funkcja wymaga zalogowania.') : T('Nie udało się pobrać listy. Sprawdź połączenie z internetem.');
+      loading = false; empty(m, e.message !== 'quota' && e.message !== 'api'); return false;
+    }
+    loading = false; return true;
+  }
+  function fit() { // ile kafelków mieści się w oknie bez przewijania
+    const g = $('#grid'); if (!g) return 12;
+    const w = g.clientWidth, h = g.clientHeight;
+    const minW = w < 520 ? 150 : 210;
+    const cols = Math.max(1, Math.floor((w + 12) / (minW + 12)));
+    const cw = (w - 12 * (cols - 1)) / cols, ch = cw * 9 / 16 + 64;
+    const rows = Math.max(1, Math.floor((h + 12) / (ch + 12)));
+    g.style.gridTemplateColumns = `repeat(${cols}, minmax(0,1fr))`;
+    return cols * rows;
+  }
+  function card(x, i) {
+    const meta = [];
+    if (x.kind === 'video') {
+      if (x.ch) meta.push(`<a class="chl" data-ch="${esc(x.chId || '')}">${esc(x.ch)}</a>`);
+      const sub = [x.views ? T('{n} wyświetleń', { n: NUM.format(x.views) }) : '', x.date ? DATE.format(new Date(x.date)) : ''].filter(Boolean).join(' · ');
+      if (sub) meta.push(`<span>${sub}</span>`);
+    } else if (x.kind === 'channel') meta.push(`<span>${T('Kanał')}</span>`);
+    else if (x.kind === 'playlist') meta.push(`<span>${T('Playlista')}${x.count != null ? ' · ' + T('{n} filmów', { n: x.count }) : ''}${x.ch ? ' · ' + esc(x.ch) : ''}</span>`);
+    const badge = x.kind === 'video' ? (x.live ? `<i class="dur live">${T('NA ŻYWO')}</i>` : x.dur ? `<i class="dur">${esc(x.dur)}</i>` : '') : x.kind === 'playlist' ? `<i class="dur">${ICO.pl}</i>` : '';
+    const later = x.kind === 'video' ? `<button class="lt" data-i="${i}" title="${T(inLater(x.id) ? 'Usuń z „Do obejrzenia”' : 'Do obejrzenia')}">${inLater(x.id) ? ICO.check : ICO.later}</button>` : '';
+    const rm = src.local ? `<button class="lt rm" data-rm="${i}" title="${T('Usuń z listy')}">${ICO.trash}</button>` : '';
+    return `<div class="card ${x.kind}" data-i="${i}" tabindex="0">
+      <div class="th">${x.thumb ? `<img loading="lazy" src="${esc(x.thumb)}" alt="">` : ''}${badge}${src.local ? rm : later}</div>
+      <div class="ci"><b title="${esc(x.title)}">${esc(x.title)}</b>${meta.join('')}</div></div>`;
+  }
+  function draw() {
+    const g = $('#grid'); if (!g) return;
+    if (!items.length) { empty(src.local ? (src.local === 'history' ? T('Nie obejrzano jeszcze żadnego filmu.') : T('Dodawaj filmy przyciskiem z zegarem na miniaturze.')) : T('Brak wyników.')); if (src.note) $('#pager').innerHTML = `<span class="note">${esc(src.note)}</span>`; return; }
+    perPage = fit();
+    const pages = Math.ceil(items.length / perPage);
+    if (pageIx >= pages) pageIx = Math.max(0, pages - 1);
+    const from = pageIx * perPage;
+    g.innerHTML = items.slice(from, from + perPage).map((x, k) => card(x, from + k)).join('');
+    const more = !!nextTok;
+    $('#pager').innerHTML = `${src.note ? `<span class="note">${esc(src.note)}</span>` : ''}<span class="sp"></span>
+      <button class="btn sm" id="pPrev" ${pageIx ? '' : 'disabled'}>${ICO.prev}<span>${T('Poprzednie')}</span></button>
+      <span class="pn">${pageIx + 1} / ${pages}${more ? '+' : ''}</span>
+      <button class="btn sm" id="pNext" ${pageIx < pages - 1 || more ? '' : 'disabled'}><span>${T('Następne')}</span>${ICO.next}</button>`;
+    $('#pPrev').onclick = () => { pageIx--; draw(); };
+    $('#pNext').onclick = async () => { pageIx++; if ((pageIx + 1) * perPage > items.length && nextTok) { $('#pNext').disabled = true; await fetchMore(); } draw(); };
+    g.querySelectorAll('.card').forEach((c) => {
+      const open = () => openItem(items[+c.dataset.i]);
+      c.onclick = (e) => { if (e.target.closest('.lt,.chl')) return; open(); };
+      c.onkeydown = (e) => { if (e.key === 'Enter') open(); };
+    });
+    g.querySelectorAll('.chl').forEach((a) => { a.onclick = () => { if (a.dataset.ch) go('channel', a.dataset.ch); }; });
+    g.querySelectorAll('.lt[data-i]').forEach((b) => { b.onclick = () => { toggleLater(items[+b.dataset.i]); draw(); }; });
+    g.querySelectorAll('.lt[data-rm]').forEach((b) => { b.onclick = () => { const l = store.get(src.local, []); l.splice(+b.dataset.rm, 1); store.set(src.local, l); items = l; draw(); }; });
+  }
+  let rT; window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { if (view.name !== 'watch') { const first = pageIx * perPage; draw(); pageIx = Math.floor(first / perPage); draw(); } else layoutWatch(); }, 120); });
+
+  function openItem(x) {
+    if (!x) return;
+    if (x.kind === 'video') go('watch', { id: x.id, list: x.list || null, title: x.title, ch: x.ch, chId: x.chId, thumb: x.thumb });
+    else if (x.kind === 'channel') go('channel', x.id);
+    else if (x.kind === 'playlist') go('playlist', x.id);
+  }
+
+  /* ====================== lista „Do obejrzenia” i historia ====================== */
+  const slim = (x) => ({ kind: 'video', id: x.id, title: x.title || '', ch: x.ch || '', chId: x.chId || '', thumb: x.thumb || `https://i.ytimg.com/vi/${x.id}/mqdefault.jpg`, dur: x.dur || '' });
+  const inLater = (id) => store.get('later', []).some((x) => x.id === id);
+  function toggleLater(x) {
+    let l = store.get('later', []);
+    if (l.some((y) => y.id === x.id)) { l = l.filter((y) => y.id !== x.id); toast(T('Usunięto z „Do obejrzenia”')); }
+    else { l.unshift(slim(x)); toast(T('Dodano do „Do obejrzenia”')); }
+    store.set('later', l.slice(0, 500));
+  }
+  function addHistory(x) {
+    const l = store.get('history', []).filter((y) => y.id !== x.id);
+    l.unshift(slim(x)); store.set('history', l.slice(0, 300));
+  }
+
+  /* ====================== odtwarzanie ====================== */
+  let ytReady = null;
+  function loadYT() {
+    if (ytReady) return ytReady;
+    ytReady = new Promise((res, rej) => {
+      if (window.YT && window.YT.Player) { res(); return; }
+      window.onYouTubeIframeAPIReady = () => res();
+      const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.onerror = () => { ytReady = null; rej(new Error('net')); };
+      document.head.appendChild(s);
+    });
+    return ytReady;
+  }
+  function layoutWatch() {
+    const w = $('#watch'); if (!w) return;
+    const box = $('#pbox'), wide = main.clientWidth > 900;
+    w.classList.toggle('wide', wide);
+    const availW = wide ? main.clientWidth - 360 - 16 : main.clientWidth;
+    const availH = wide ? main.clientHeight : main.clientHeight - 150;
+    let pw = availW, ph = pw * 9 / 16;
+    if (ph > availH) { ph = availH; pw = ph * 16 / 9; }
+    box.style.width = Math.floor(pw) + 'px'; box.style.height = Math.floor(ph) + 'px';
+  }
+  async function openWatch(a) {
+    curVideo = Object.assign({}, a);
+    main.innerHTML = `<div id="watch" class="watch"><div class="pcol"><div id="pbox" class="pbox"><div id="player"></div></div></div>
+      <div class="info"><h2 id="vt">${esc(a.title || '')}</h2>
+        <div class="vm"><a class="chl" id="vch">${esc(a.ch || '')}</a><span id="vs"></span></div>
+        <div class="row">
+          <button class="btn sm" id="wLater">${inLater(a.id) ? ICO.check : ICO.later}<span>${T('Do obejrzenia')}</span></button>
+          <button class="btn sm" id="wCopy">${ICO.link}<span>${T('Kopiuj link')}</span></button>
+          <button class="btn sm" id="wYt">${ICO.ext}<span>${T('Otwórz na YouTube')}</span></button>
+        </div>
+        <div class="desc" id="vd"></div></div></div>`;
+    layoutWatch();
+    $('#vch').onclick = () => { if (curVideo.chId) go('channel', curVideo.chId); };
+    $('#wLater').onclick = () => { toggleLater(curVideo); $('#wLater').innerHTML = (inLater(curVideo.id) ? ICO.check : ICO.later) + `<span>${T('Do obejrzenia')}</span>`; };
+    $('#wCopy').onclick = () => copy('https://youtu.be/' + curVideo.id);
+    $('#wYt').onclick = () => { try { if (player && player.pauseVideo) player.pauseVideo(); } catch (e) { /* nic */ } openExt('https://www.youtube.com/watch?v=' + curVideo.id + (curVideo.list ? '&list=' + curVideo.list : '')); };
+    try { await loadYT(); } catch (e) { $('#player').outerHTML = `<div class="empty"><p>${T('Nie udało się wczytać odtwarzacza YouTube. Sprawdź połączenie z internetem.')}</p></div>`; return; }
+    if (view.name !== 'watch' || !$('#player')) return;
+    const pv = { autoplay: 1, rel: 0, playsinline: 1, hl: LANG, origin: location.origin };
+    if (a.list) { pv.list = a.list; pv.listType = 'playlist'; }
+    player = new YT.Player('player', {
+      width: '100%', height: '100%', videoId: a.id, playerVars: pv,
+      events: {
+        onStateChange: (e) => {
+          if (e.data === 1) { // gra – w playliście film mógł się zmienić
+            const d = player.getVideoData && player.getVideoData();
+            if (d && d.video_id && d.video_id !== curVideo.id) { curVideo = { id: d.video_id, list: curVideo.list, title: d.title, ch: d.author }; details(); }
+            else if (d && !curVideo.title) { curVideo.title = d.title; curVideo.ch = d.author; $('#vt').textContent = d.title; $('#vch').textContent = d.author; }
+            addHistory(curVideo);
+          }
+        },
+        onError: (e) => {
+          if (e.data === 101 || e.data === 150 || e.data === 152) {
+            const ov = document.createElement('div'); ov.className = 'pover';
+            ov.innerHTML = `<p>${T('Autor nie pozwala odtwarzać tego filmu poza YouTube.')}</p><button class="btn pri">${ICO.ext}<span>${T('Otwórz na YouTube')}</span></button>`;
+            ov.querySelector('button').onclick = () => openExt('https://www.youtube.com/watch?v=' + curVideo.id);
+            $('#pbox').appendChild(ov);
+          }
+        },
+      },
+    });
+    details();
+  }
+  async function details() {
+    const id = curVideo.id;
+    $('#vt').textContent = curVideo.title || '';
+    $('#vch').textContent = curVideo.ch || '';
+    $('#vs').textContent = ''; $('#vd').textContent = '';
+    if (!canApi()) return;
+    try {
+      const j = await api('videos', { part: 'snippet,statistics,contentDetails', id, hl: LANG });
+      const v = j.items && j.items[0]; if (!v || curVideo.id !== id) return;
+      const s = v.snippet;
+      Object.assign(curVideo, { title: (s.localized && s.localized.title) || s.title, ch: s.channelTitle, chId: s.channelId, thumb: best(s.thumbnails), dur: v.contentDetails ? dur(v.contentDetails.duration) : '' });
+      $('#vt').textContent = curVideo.title; $('#vch').textContent = s.channelTitle;
+      $('#vs').textContent = ' · ' + [v.statistics.viewCount ? T('{n} wyświetleń', { n: NUM.format(v.statistics.viewCount) }) : '', v.statistics.likeCount ? T('{n} polubień', { n: NUM.format(v.statistics.likeCount) }) : '', DATE.format(new Date(s.publishedAt))].filter(Boolean).join(' · ');
+      $('#vd').innerHTML = linkify((s.localized && s.localized.description) || s.description || '');
+      addHistory(curVideo);
+    } catch (e) { /* opis jest dodatkiem */ }
+  }
+  function linkify(t) {
+    return esc(t).replace(/https?:\/\/[^\s<]+/g, (u) => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`).replace(/\n/g, '<br>');
+  }
+  async function copy(t) {
+    try { await navigator.clipboard.writeText(t); toast(T('Skopiowano')); return; } catch (e) { /* dalej */ }
+    if (android && window.PakerAndroid.copyText) { window.PakerAndroid.copyText(t); toast(T('Skopiowano')); return; }
+    toast(t);
+  }
+
+  /* ====================== wyszukiwanie i linki ====================== */
+  function parseLink(s) {
+    s = s.trim();
+    if (/^[\w-]{11}$/.test(s) && /[A-Z0-9_-]/.test(s) && /[a-z]/.test(s) && !/\s/.test(s)) return null; // pojedyncze słowo traktujemy jako wyszukiwanie
+    let u; try { u = new URL(/^https?:/i.test(s) ? s : 'https://' + s); } catch (e) { return null; }
+    if (!/(^|\.)(youtube\.com|youtu\.be|youtube-nocookie\.com)$/i.test(u.hostname)) return null;
+    const list = u.searchParams.get('list');
+    let id = u.searchParams.get('v');
+    if (!id && /youtu\.be$/i.test(u.hostname)) id = u.pathname.slice(1).split('/')[0];
+    if (!id) { const m = /^\/(?:shorts|embed|live|v)\/([\w-]{11})/.exec(u.pathname); if (m) id = m[1]; }
+    if (!id) { const c = /^\/channel\/(UC[\w-]{22})/.exec(u.pathname); if (c) return { channel: c[1] }; }
+    if (id && /^[\w-]{11}$/.test(id)) return { id, list };
+    if (list) return { playlist: list };
+    return null;
+  }
+  $('#sf').onsubmit = (e) => {
+    e.preventDefault();
+    const q = $('#q').value.trim(); if (!q) return;
+    const l = parseLink(q);
+    if (l && l.id) { go('watch', { id: l.id, list: l.list }); $('#q').value = ''; return; }
+    if (l && l.playlist) { go('playlist', l.playlist); return; }
+    if (l && l.channel) { go('channel', l.channel); return; }
+    go('search', q);
+  };
+
+
+  /* ====================== pierwsze uruchomienie programu: animowana ikona, potem wybór języka ====================== */
+  function firstRun() {
+    if (!(desktop || android) || store.get('welcomed', false)) return;
+    const ov = document.createElement('div'); ov.className = 'first';
+    ov.innerHTML = `<div class="fbox"><img src="anim.webp" alt="" class="fanim"><h2>${esc(NAME)}</h2><small>${T('YouTube w oknie Paker')}</small>
+      <div class="flang" hidden>${Object.keys(I.NAMES).map((c) => `<button data-l="${c}" class="${c === LANG ? 'on' : ''}">${I.NAMES[c]}</button>`).join('')}</div>
+      <button class="btn pri" id="fGo" hidden>${T('Dalej')}</button></div>`;
+    document.body.appendChild(ov);
+    let pick = LANG;
+    setTimeout(() => { ov.querySelector('.flang').hidden = false; $('#fGo').hidden = false; }, 1600);
+    ov.querySelectorAll('.flang button').forEach((b) => { b.onclick = () => { pick = b.dataset.l; ov.querySelectorAll('.flang button').forEach((x) => x.classList.toggle('on', x === b)); }; });
+    $('#fGo').onclick = () => {
+      store.set('welcomed', true);
+      try { localStorage.setItem('paker-lang', pick); } catch (e) { /* brak */ }
+      if (pick !== LANG) location.reload(); else ov.remove();
+    };
+  }
+
+  /* ====================== start ====================== */
+  firstRun();
+  renderAccount();
+  const st = history.state;
+  if (signedIn()) loadProfile().then(renderAccount);
+  if (st && st.v) go(st.v, st.a, true);
+  else go(signedIn() ? 'subs' : 'home', null, true);
+})();

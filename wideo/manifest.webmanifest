@@ -1,0 +1,11 @@
+{
+  "name": "Wideo by Paker",
+  "short_name": "Wideo",
+  "description": "YouTube w oknie Paker",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f1420",
+  "theme_color": "#0f1420",
+  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }]
+}
