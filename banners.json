@@ -481,6 +481,49 @@
         "linux",
         "web"
       ]
+    },
+    {
+      "id": "iptv",
+      "title": "IPTV by Paker",
+      "titles": {
+        "pl": "IPTV by Paker",
+        "en": "IPTV by Paker",
+        "de": "IPTV by Paker",
+        "fr": "IPTV by Paker",
+        "es": "IPTV by Paker",
+        "it": "IPTV by Paker",
+        "pt": "IPTV by Paker",
+        "nl": "IPTV by Paker",
+        "cs": "IPTV by Paker",
+        "sk": "IPTV by Paker",
+        "uk": "IPTV by Paker",
+        "ru": "IPTV by Paker",
+        "tr": "IPTV by Paker",
+        "zh": "IPTV by Paker"
+      },
+      "text": {
+        "pl": "telewizja internetowa z przewodnikiem TV",
+        "en": "internet TV with a TV guide",
+        "de": "Internet-TV mit TV-Guide",
+        "fr": "la TV par Internet avec guide TV",
+        "es": "TV por Internet con guía de TV",
+        "it": "TV via Internet con guida TV",
+        "pt": "TV pela Internet com guia de TV",
+        "nl": "internet-tv met tv-gids",
+        "cs": "internetová televize s TV průvodcem",
+        "sk": "internetová televízia s TV sprievodcom",
+        "uk": "інтернет-телебачення з телепрограмою",
+        "ru": "интернет-телевидение с телепрограммой",
+        "tr": "TV rehberli internet televizyonu",
+        "zh": "带电视指南的网络电视"
+      },
+      "icon": "banner/iptv.png",
+      "url": "https://jkusa87-art.github.io/",
+      "platforms": [
+        "windows",
+        "android",
+        "linux"
+      ]
     }
   ]
 }
