@@ -604,7 +604,7 @@
         "tr": "IMEI ile telefon ve tablet, seri numarası ile dizüstü, sürücüler",
         "zh": "按 IMEI 查手机和平板,按序列号查笔记本,驱动程序"
       },
-      "icon": "https://jkusa87-art.github.io/IMEI-by-Paker/icon.png",
+      "icon": "https://jkusa87-art.github.io/img/imei.png?v=2",
       "url": "https://jkusa87-art.github.io/IMEI-by-Paker/",
       "platforms": [
         "windows",

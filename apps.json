@@ -1632,7 +1632,7 @@
         "tr": "bilgisayarda tarayıcı (Chrome, Edge) · USB ile Android telefon",
         "zh": "电脑浏览器(Chrome、Edge)· 通过 USB 连接的 Android 手机"
       },
-      "anim": "https://jkusa87-art.github.io/img/debloat-pro-anim.webp"
+      "anim": "https://jkusa87-art.github.io/img/debloat-pro-anim.webp?v=2"
     },
     {
       "id": "phone-backup",
@@ -1710,7 +1710,7 @@
         "tr": "Android · tarayıcı",
         "zh": "Android · 网页版"
       },
-      "anim": "https://jkusa87-art.github.io/img/phone-backup-anim.webp"
+      "anim": "https://jkusa87-art.github.io/img/phone-backup-anim.webp?v=2"
     },
     {
       "id": "gamepad-calibration",
@@ -1788,7 +1788,7 @@
         "tr": "Windows · tarayıcı",
         "zh": "Windows · 网页版"
       },
-      "anim": "https://jkusa87-art.github.io/img/gamepad-calibration-anim.webp"
+      "anim": "https://jkusa87-art.github.io/img/gamepad-calibration-anim.webp?v=2"
     },
     {
       "id": "scan",
@@ -5579,8 +5579,8 @@
       "silentArgs": "/S",
       "uninstallKey": "PakerIMEI",
       "exe": "IMEI by Paker.exe",
-      "icon": "https://jkusa87-art.github.io/IMEI-by-Paker/icon.png",
-      "anim": "https://jkusa87-art.github.io/IMEI-by-Paker/icon-anim.webp",
+      "icon": "https://jkusa87-art.github.io/img/imei.png?v=2",
+      "anim": "https://jkusa87-art.github.io/img/imei-anim.webp?v=2",
       "page": "https://jkusa87-art.github.io/IMEI-by-Paker/",
       "web": "https://jkusa87-art.github.io/IMEI-by-Paker/",
       "category": "narzedzia",
