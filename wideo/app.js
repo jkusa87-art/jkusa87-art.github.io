@@ -199,7 +199,22 @@
   }
 
   /* ====================== układ ====================== */
-  const NAV = [['home', 'home', 'Na czasie'], ['subs', 'subs', 'Subskrypcje'], ['playlists', 'pl', 'Playlisty'], ['liked', 'like', 'Polubione'], ['later', 'later', 'Do obejrzenia'], ['history', 'hist', 'Historia']];
+  /* serwisy otwierane w oknie programu (własna sesja z zapamiętanym logowaniem); drm = wymaga odtwarzacza z DRM */
+  const SITES = [
+    { id: 'twitch', n: 'Twitch', u: 'https://www.twitch.tv/', c: '#9146ff' },
+    { id: 'vimeo', n: 'Vimeo', u: 'https://vimeo.com/', c: '#1ab7ea' },
+    { id: 'dailymotion', n: 'Dailymotion', u: 'https://www.dailymotion.com/', c: '#0066dc' },
+    { id: 'peertube', n: 'PeerTube', u: 'https://sepiasearch.org/', c: '#f1680d' },
+    { id: 'archive', n: 'Archive.org', u: 'https://archive.org/details/movies', c: '#6b7280' },
+    { id: 'tvp', n: 'TVP VOD', u: 'https://vod.tvp.pl/', c: '#0b5cad' },
+    { id: 'cda', n: 'CDA', u: 'https://www.cda.pl/', c: '#1b6bd1' },
+    { id: 'player', n: 'Player.pl', u: 'https://www.player.pl/', c: '#e4002b', drm: 1 },
+    { id: 'netflix', n: 'Netflix', u: 'https://www.netflix.com/', c: '#e50914', drm: 1 },
+    { id: 'hbomax', n: 'HBO Max', u: 'https://www.hbomax.com/', c: '#5b2bd6', drm: 1 },
+    { id: 'disney', n: 'Disney+', u: 'https://www.disneyplus.com/', c: '#113ccf', drm: 1 },
+    { id: 'prime', n: 'Prime Video', u: 'https://www.primevideo.com/', c: '#1a98ff', drm: 1 },
+  ];
+  const NAV = [['home', 'home', 'Na czasie'], ['subs', 'subs', 'Subskrypcje'], ['playlists', 'pl', 'Playlisty'], ['liked', 'like', 'Polubione'], ['later', 'later', 'Do obejrzenia'], ['history', 'hist', 'Historia'], ['sites', 'ext', 'Serwisy']];
   $('#app').innerHTML = `
   <header>
     <img class="logo" id="logo" src="icon.png" alt="">
@@ -271,8 +286,22 @@
     document.querySelectorAll('#nav button').forEach((b) => b.classList.toggle('on', b.dataset.v === (name === 'channels' ? 'subs' : name)));
     if (name === 'watch') { openWatch(arg); return; }
     chInfo = null;
+    if (name === 'sites') { renderSites(); return; }
     src = SRC[name](arg); items = []; nextTok = null; pageIx = 0;
     renderList(true);
+  }
+  function openSite(x) {
+    if (desktop && window.paker.openSite) window.paker.openSite(x.u, x.id);
+    else if (android && window.PakerAndroid.openSite) window.PakerAndroid.openSite(x.u, x.id);
+    else if (desktop || android) openExt(x.u);
+    else window.open(x.u, '_blank', 'noopener');
+  }
+  function renderSites() {
+    main.innerHTML = `<div class="lh"><h2>${T('Serwisy')}</h2></div>
+      <div class="sites">${SITES.map((x, i) => `<div class="site" data-i="${i}" style="--sc:${x.c}"><button class="sgo" data-i="${i}"><b>${esc(x.n.slice(0, 1))}</b><span>${esc(x.n)}</span>${x.drm ? '<em>DRM</em>' : ''}</button><button class="sext" data-i="${i}" title="${T('Otwórz w przeglądarce')}">${ICO.ext}</button></div>`).join('')}</div>
+      <p class="snote">${T('Serwisy otwierają się w osobnym oknie programu z własnym logowaniem. Serwisy z DRM mogą się nie odtwarzać w oknie programu – wtedy użyj przycisku ↗ albo oficjalnej aplikacji.')}</p>`;
+    main.querySelectorAll('.sgo').forEach((b) => { b.onclick = () => openSite(SITES[+b.dataset.i]); });
+    main.querySelectorAll('.sext').forEach((b) => { b.onclick = () => openExt(SITES[+b.dataset.i].u); });
   }
   window.addEventListener('popstate', (e) => { const s = e.state; if (s && s.v) go(s.v, s.a, true); });
   document.querySelectorAll('#nav button').forEach((b) => { b.onclick = () => go(b.dataset.v); });
