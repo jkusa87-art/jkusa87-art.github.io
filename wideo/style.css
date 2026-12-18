@@ -162,3 +162,11 @@ header{position:relative}
 .mbox textarea{width:100%;resize:none;background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--txt);padding:8px;font:12px/1.3 ui-monospace,Consolas,monospace}
 .mrow{display:flex;gap:8px;align-items:center}
 .setm{max-height:calc(100vh - 70px);overflow:auto}
+
+.lq{top:44px}
+.mbox input{flex:1;min-width:0;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:7px 10px;outline:none}
+.mbox input:focus{border-color:var(--acc)}
+.mbox input[type=checkbox]{flex:none;width:auto}
+.mbox .srow{display:flex;align-items:center;gap:10px;padding:2px 0}
+.flist{display:flex;flex-direction:column;gap:6px;max-height:40vh;overflow:auto}
+.frow{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:4px 6px 4px 10px}
