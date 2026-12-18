@@ -4969,6 +4969,79 @@
         "tr": "Arcade",
         "zh": "街机游戏"
       }
+    },
+    {
+      "id": "bomby",
+      "name": "Bomby",
+      "nameEn": "Bombs",
+      "names": {
+        "pl": "Bomby",
+        "en": "Bombs",
+        "de": "Bomben",
+        "fr": "Bombes",
+        "es": "Bombas",
+        "it": "Bombe",
+        "pt": "Bombas",
+        "nl": "Bommen",
+        "cs": "Bomby",
+        "sk": "Bomby",
+        "uk": "Бомби",
+        "ru": "Бомбы",
+        "tr": "Bombalar",
+        "zh": "炸弹人"
+      },
+      "tagline": {
+        "pl": "wysadzaj skrzynie i wrogów",
+        "en": "blast crates and enemies",
+        "de": "sprenge Kisten und Gegner",
+        "fr": "fais exploser caisses et ennemis",
+        "es": "vuela cajas y enemigos",
+        "it": "fai saltare casse e nemici",
+        "pt": "exploda caixas e inimigos",
+        "nl": "blaas kisten en vijanden op",
+        "cs": "vyhazuj bedny a nepřátele do vzduchu",
+        "sk": "vyhadzuj debny a nepriateľov do vzduchu",
+        "uk": "підривай ящики та ворогів",
+        "ru": "взрывай ящики и врагов",
+        "tr": "sandıkları ve düşmanları havaya uçur",
+        "zh": "炸毁箱子和敌人"
+      },
+      "description": {
+        "pl": "Robot Paker rozsadza skrzynie. Podkładaj bomby, pokonuj wrogów, odkryj ukryte wyjście i zbieraj ulepszenia: dodatkowe bomby, większy zasięg i szybkość.",
+        "en": "The Paker robot blows up crates. Drop bombs, defeat enemies, uncover the hidden exit and collect upgrades: extra bombs, bigger blasts and speed.",
+        "de": "Der Paker-Roboter sprengt Kisten. Lege Bomben, besiege Gegner, finde den versteckten Ausgang und sammle Upgrades: mehr Bomben, größere Reichweite und Tempo.",
+        "fr": "Le robot Paker fait exploser des caisses. Posez des bombes, battez les ennemis, trouvez la sortie cachée et ramassez des bonus : bombes, portée et vitesse.",
+        "es": "El robot Paker vuela cajas. Coloca bombas, derrota enemigos, descubre la salida oculta y recoge mejoras: más bombas, mayor alcance y velocidad.",
+        "it": "Il robot Paker fa saltare le casse. Piazza bombe, sconfiggi i nemici, scopri l’uscita nascosta e raccogli potenziamenti: più bombe, raggio e velocità.",
+        "pt": "O robô Paker explode caixas. Coloque bombas, derrote inimigos, descubra a saída escondida e colete melhorias: mais bombas, alcance e velocidade.",
+        "nl": "De Paker-robot blaast kisten op. Leg bommen, versla vijanden, ontdek de verborgen uitgang en verzamel upgrades: extra bommen, groter bereik en snelheid.",
+        "cs": "Robot Paker vyhazuje bedny do vzduchu. Pokládejte bomby, porazte nepřátele, objevte skrytý východ a sbírejte vylepšení: více bomb, větší dosah a rychlost.",
+        "sk": "Robot Paker vyhadzuje debny do vzduchu. Pokladajte bomby, poraďte nepriateľov, objavte skrytý východ a zbierajte vylepšenia: viac bômb, väčší dosah a rýchlosť.",
+        "uk": "Робот Пакер підриває ящики. Закладайте бомби, перемагайте ворогів, знайдіть приховані двері й збирайте покращення: більше бомб, радіус і швидкість.",
+        "ru": "Робот Пакер взрывает ящики. Закладывайте бомбы, побеждайте врагов, найдите скрытый выход и собирайте улучшения: больше бомб, радиус и скорость.",
+        "tr": "Paker robotu sandıkları havaya uçuruyor. Bomba bırakın, düşmanları yenin, gizli çıkışı bulun ve bomba sayısı, menzil ve hız geliştirmelerini toplayın.",
+        "zh": "Paker 机器人炸毁箱子。放置炸弹、击败敌人、找到隐藏的出口,并收集更多炸弹、更大范围和更快速度的升级。"
+      },
+      "game": "bomby",
+      "web": "https://jkusa87-art.github.io/gry/#bomby",
+      "icon": "https://jkusa87-art.github.io/gry/img/bomby.png",
+      "category": "rozrywka",
+      "group": {
+        "pl": "Zręcznościowe",
+        "en": "Arcade",
+        "de": "Arcade",
+        "fr": "Arcade",
+        "es": "Arcade",
+        "it": "Arcade",
+        "pt": "Arcade",
+        "nl": "Arcade",
+        "cs": "Akční hry",
+        "sk": "Akčné hry",
+        "uk": "Аркади",
+        "ru": "Аркады",
+        "tr": "Arcade",
+        "zh": "街机游戏"
+      }
     }
   ]
 }
