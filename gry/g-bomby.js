@@ -231,7 +231,7 @@ function bomby() {
     if (P.inv > 0 && Math.floor(tNow * 16) % 2) return;
     const im = spr('sp-robot'), by = P.y + 12, bob = (keys.l || keys.r || keys.u || keys.d) ? Math.abs(Math.sin(P.anim)) * 2 : 0;
     ctx.fillStyle = '#00000066'; ctx.beginPath(); ctx.ellipse(P.x, by, 11, 4, 0, 0, 7); ctx.fill();
-    if (!drawWitch(ctx, P.x, by - bob, 38, P.face === 'w')) { ctx.fillStyle = '#f08a24'; ctx.fillRect(P.x - 9, by - bob - 22, 18, 22); }
+    if (!drawWitch(ctx, P.x, by - bob, 38, P.face === 'w', bob ? 'run' : 'idle')) { ctx.fillStyle = '#f08a24'; ctx.fillRect(P.x - 9, by - bob - 22, 18, 22); }
   }
   function hud() {
     ctx.fillStyle = '#0d0d10'; ctx.fillRect(0, 0, W, HUD); ctx.fillStyle = '#f08a2455'; ctx.fillRect(0, HUD - 2, W, 2);

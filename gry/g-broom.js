@@ -134,7 +134,7 @@ function broom() {
   function drawPU(p) { const y = p.y + Math.sin(tNow * 4) * 3, col = p.k === 'heart' ? '#ff6a7a' : '#8fdcff'; ctx.save(); ctx.shadowColor = col; ctx.shadowBlur = 12; ctx.fillStyle = '#0d0d10'; ctx.beginPath(); ctx.arc(p.x, y, 15, 0, 7); ctx.fill(); ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.stroke(); ctx.restore(); ctx.fillStyle = col; ctx.font = '800 17px ' + FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(p.k === 'heart' ? '♥' : '◈', p.x, y + 1); }
   function drawWitch() {
     if (P.inv > 0 && Math.floor(tNow * 14) % 2 && boostT <= 0) return;
-    const im = spr('sp-witch'), bob = Math.sin(P.ph * 5) * 2;
+    const im = av('fly'), bob = Math.sin(P.ph * 5) * 2;
     ctx.save(); ctx.translate(P.x, P.y + bob);
     if (boostT > 0) { ctx.shadowColor = '#ffd23f'; ctx.shadowBlur = 22; }
     ctx.rotate(1.0 + Math.max(-.3, Math.min(.3, P.vy / 600)));

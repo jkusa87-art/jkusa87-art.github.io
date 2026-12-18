@@ -259,7 +259,7 @@ function commando() {
   }
   function drawPlayer() {
     if (state === 'run' && P.inv > 0 && Math.floor(tNow * 14) % 2) return;
-    const im = spr('sp-witch'), cx = P.x + P.w / 2, a = aimAngle();
+    const im = av(P.prone ? 'slide' : keys.fire ? 'shoot' : !P.on ? 'jump' : (P.vx ? 'run' : 'idle')), cx = P.x + P.w / 2, a = aimAngle();
     ctx.save();
     if (P.prone) {
       ctx.translate(cx, P.y + P.h); ctx.scale(P.face, 1); ctx.rotate(-Math.PI / 2 * .95);

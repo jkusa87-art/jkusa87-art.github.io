@@ -313,7 +313,7 @@ function dungeon() {
       ctx.save(); ctx.strokeStyle = '#ffd9a066'; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(cx, by - 12, 30, base - 1.1, a); ctx.stroke(); ctx.restore();
     };
     if (P.face === 'n') drawSword();
-    if (!drawWitch(ctx, cx, by - bob, 40, P.face === 'w')) { ctx.fillStyle = '#f08a24'; ctx.fillRect(cx - 10, by - bob - 24, 20, 24); }
+    if (!drawWitch(ctx, cx, by - bob, 40, P.face === 'w', bob ? 'run' : 'idle')) { ctx.fillStyle = '#f08a24'; ctx.fillRect(cx - 10, by - bob - 24, 20, 24); }
     if (P.face !== 'n') drawSword();
   }
   function hud() {
