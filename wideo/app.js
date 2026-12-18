@@ -49,6 +49,7 @@
     plus: ic('<path d="M12 5v14M5 12h14"/>'),
     check: ic('<path d="M5 12l5 5 9-10"/>'),
     trash: ic('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'),
+    gear: ic('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'),
     user: ic('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'),
   };
 
@@ -128,9 +129,12 @@
   }
 
   /* ====================== źródła list (paginowane) ====================== */
+  const CATS = [['', 'Wszystkie'], ['10', 'Muzyka'], ['20', 'Gry'], ['25', 'Wiadomości'], ['28', 'Nauka i technika'], ['17', 'Sport'], ['24', 'Rozrywka']];
   const SRC = {
-    home: () => ({ title: T('Na czasie'), needs: 'api', async page(tok) {
-      const j = await api('videos', { part: 'snippet,contentDetails,statistics', chart: 'mostPopular', regionCode: REGION, maxResults: 50, hl: LANG, pageToken: tok || '' });
+    home: (cat) => ({ title: T('Na czasie'), needs: 'api', chips: CATS, chip: cat || '', async page(tok) {
+      const p = { part: 'snippet,contentDetails,statistics', chart: 'mostPopular', regionCode: REGION, maxResults: 50, hl: LANG, pageToken: tok || '' };
+      if (cat) p.videoCategoryId = cat;
+      const j = await api('videos', p);
       return { items: (j.items || []).map(vItem), next: j.nextPageToken };
     } }),
     search: (q) => ({ title: T('Wyniki: „{q}”', { q }), needs: 'api', async page(tok) {
@@ -220,11 +224,12 @@
     <img class="logo" id="logo" src="icon.png" alt="">
     <div class="ttl"><h1>${esc(NAME)}</h1><small>${T('YouTube w oknie Paker')}</small></div>
     <form id="sf" class="sf" role="search"><input id="q" type="search" autocomplete="off" placeholder="${T('Szukaj albo wklej link do filmu')}" aria-label="${T('Szukaj')}"><button class="ib" title="${T('Szukaj')}" aria-label="${T('Szukaj')}">${ICO.search}</button></form>
+    <span class="gw"><button class="ib gear" id="gear" title="${T('Ustawienia')}" aria-label="${T('Ustawienia')}">${ICO.gear}</button></span>
     <div id="acct" class="acct"></div>
     <select id="lang" hidden aria-label="${T('Język')}">${Object.keys(I.NAMES).map((c) => `<option value="${c}"${c === LANG ? ' selected' : ''}>${I.NAMES[c]}</option>`).join('')}</select>
   </header>
   <div class="body">
-    <nav id="nav" class="nav">${NAV.map(([id, ico, lbl]) => `<button data-v="${id}" title="${T(lbl)}">${ICO[ico]}<span>${T(lbl)}</span></button>`).join('')}</nav>
+    <nav id="nav" class="nav">${NAV.map(([id, ico, lbl]) => `${id === 'playlists' || id === 'sites' ? '<hr>' : ''}<button data-v="${id}" title="${T(lbl)}">${ICO[ico]}<span>${T(lbl)}</span></button>`).join('')}</nav>
     <main id="main"></main>
   </div>
   <div class="foot">${T('Filmy odtwarza oficjalny odtwarzacz YouTube.')} <a href="https://jkusa87-art.github.io/" target="_blank" rel="noopener">${T('Program z rodziny Paker')}</a> · ${T('YouTube jest znakiem towarowym Google LLC.')} <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">${T('Warunki YouTube')}</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">${T('Prywatność Google')}</a></div>`;
@@ -274,12 +279,30 @@
     }
   }
 
+  /* ====================== ustawienia ====================== */
+  function openSettings() {
+    if ($('.setm')) { $('.setm').remove(); return; }
+    const m = document.createElement('div'); m.className = 'menu setm';
+    m.innerHTML = `<label class="srow">${T('Język')}<select id="sLang">${Object.keys(I.NAMES).map((c) => `<option value="${c}"${c === LANG ? ' selected' : ''}>${I.NAMES[c]}</option>`).join('')}</select></label>
+      ${desktop && window.paker.getAdblock ? `<label class="srow chk"><input type="checkbox" id="sAd"><span>${T('Blokada reklam')}</span></label><small id="sAdN" hidden>${T('Zmiana zadziała po ponownym uruchomieniu programu.')}</small>` : ''}
+      <hr><button id="sHist">${ICO.trash} ${T('Wyczyść historię')}</button><button id="sLater">${ICO.trash} ${T('Wyczyść „Do obejrzenia”')}</button><button id="sPos">${ICO.trash} ${T('Zapomnij miejsca oglądania')}</button>`;
+    $('.gw').appendChild(m);
+    $('#sLang').onchange = (e) => { try { localStorage.setItem('paker-lang', e.target.value); } catch (er) { /* brak */ } location.reload(); };
+    if ($('#sAd')) window.paker.getAdblock().then((on) => { $('#sAd').checked = on !== false; $('#sAd').onchange = (e) => { window.paker.setAdblock(e.target.checked); $('#sAdN').hidden = false; }; }).catch(() => {});
+    const done = (k, v) => { store.set(k, v); toast(T('Gotowe')); if (view.name === 'history' || view.name === 'later') go(view.name, null, true); m.remove(); };
+    $('#sHist').onclick = () => done('history', []);
+    $('#sLater').onclick = () => done('later', []);
+    $('#sPos').onclick = () => done('pos', {});
+    setTimeout(() => document.addEventListener('click', function off(e) { if (!m.contains(e.target) && !e.target.closest('#gear')) { m.remove(); document.removeEventListener('click', off); } }), 0);
+  }
+  $('#gear').onclick = openSettings;
+
   /* ====================== widoki ====================== */
   let view = { name: 'home', arg: null }, src = null, items = [], nextTok = null, pageIx = 0, perPage = 12, loading = false, chInfo = null, player = null, curVideo = null;
   const main = $('#main');
 
   function go(name, arg, replace) {
-    if (player && name !== 'watch') { try { player.destroy(); } catch (e) { /* nic */ } player = null; }
+    if (player && name !== 'watch') { savePos(); clearInterval(posTimer); try { player.destroy(); } catch (e) { /* nic */ } player = null; }
     view = { name, arg: arg == null ? null : arg };
     const st = { v: name, a: view.arg };
     try { if (replace) history.replaceState(st, ''); else history.pushState(st, ''); } catch (e) { /* bez historii */ }
@@ -312,12 +335,14 @@
     let t = `<h2>${esc(chInfo ? chInfo.title : src.title)}</h2>`;
     if (chInfo) t = `${chInfo.thumb ? `<img class="cav" src="${esc(chInfo.thumb)}" alt="">` : ''}<div><h2>${esc(chInfo.title)}</h2><small>${[chInfo.subs != null ? T('{n} subskrybentów', { n: NUM.format(chInfo.subs) }) : '', chInfo.videos ? T('{n} filmów', { n: NUM.format(chInfo.videos) }) : ''].filter(Boolean).join(' · ')}</small></div>`;
     if (src.tabs) t += `<div class="seg">${src.tabs.map(([id, l]) => `<button data-t="${id}" class="${view.name === id ? 'on' : ''}">${esc(l)}</button>`).join('')}</div>`;
-    t += '<span class="sp"></span>';
+    if (src.chips) t += `<div class="chips">${src.chips.map(([c, l]) => `<button data-c="${c}" class="${(src.chip || '') === c ? 'on' : ''}">${esc(T(l))}</button>`).join('')}</div>`;
+    else t += '<span class="sp"></span>';
     if (src.playAll) t += `<button class="btn pri sm" id="playAll">${T('Odtwórz wszystko')}</button>`;
     if (chInfo) t += `<button class="btn sm" id="chYt">${ICO.ext}<span>${T('Otwórz na YouTube')}</span></button>`;
     if (src.local) t += `<button class="btn sm danger" id="clr">${ICO.trash}<span>${T('Wyczyść')}</span></button>`;
     h.innerHTML = t;
     h.querySelectorAll('.seg button').forEach((b) => { b.onclick = () => go(b.dataset.t, null, true); });
+    h.querySelectorAll('.chips button').forEach((b) => { b.onclick = () => go('home', b.dataset.c, true); });
     if ($('#playAll')) $('#playAll').onclick = () => { const f = items.find((x) => x.kind === 'video'); if (f) go('watch', { id: f.id, list: src.playAll }); };
     if ($('#chYt')) $('#chYt').onclick = () => openExt('https://www.youtube.com/channel/' + chInfo.id);
     if ($('#clr')) $('#clr').onclick = () => { store.set(src.local, []); go(view.name, null, true); };
@@ -330,10 +355,11 @@
     if (src.needs === 'api' && !canApi()) { empty(T('Wyszukiwanie i strona główna działają po zalogowaniu się na konto Google.') + ' ' + T('Bez logowania możesz wkleić w pole wyszukiwania link do filmu.'), !!CFG.CLIENT_ID); return; }
     if (await fetchMore()) draw();
   }
-  function empty(msg, withLogin) {
-    $('#grid').innerHTML = `<div class="empty"><img src="icon.png" alt="" class="eico"><p>${esc(msg)}</p>${withLogin && !signedIn() ? `<button class="btn pri" id="eLogin">${ICO.user}<span>${T('Zaloguj się')}</span></button>` : ''}</div>`;
+  function empty(msg, withLogin, browse) {
+    $('#grid').innerHTML = `<div class="empty"><img src="icon.png" alt="" class="eico"><p>${esc(msg)}</p>${withLogin && !signedIn() ? `<button class="btn pri" id="eLogin">${ICO.user}<span>${T('Zaloguj się')}</span></button>` : ''}${browse ? `<button class="btn pri" id="eBrowse">${ICO.home}<span>${T('Przeglądaj filmy')}</span></button>` : ''}</div>`;
     $('#pager').innerHTML = '';
     if ($('#eLogin')) $('#eLogin').onclick = signIn;
+    if ($('#eBrowse')) $('#eBrowse').onclick = () => go('home');
   }
   async function fetchMore() {
     if (loading) return; loading = true;
@@ -342,7 +368,7 @@
       const r = await src.page(nextTok);
       items = items.concat(r.items || []); nextTok = r.next || null;
     } catch (e) {
-      const m = e.message === 'quota' ? T('Dzienny limit zapytań do YouTube został wyczerpany. Spróbuj jutro.')
+      const m = e.message === 'quota' ? T('Dzienny limit zapytań do YouTube został wyczerpany. Spróbuj jutro.') + ' ' + T('Możesz nadal wkleić link do filmu w polu wyszukiwania.')
         : e.message === 'expired' ? T('Sesja wygasła – zaloguj się ponownie.')
           : e.message === 'nokey' ? T('Ta funkcja wymaga zalogowania.') : T('Nie udało się pobrać listy. Sprawdź połączenie z internetem.');
       loading = false; empty(m, e.message !== 'quota' && e.message !== 'api'); return false;
@@ -370,13 +396,15 @@
     const badge = x.kind === 'video' ? (x.live ? `<i class="dur live">${T('NA ŻYWO')}</i>` : x.dur ? `<i class="dur">${esc(x.dur)}</i>` : '') : x.kind === 'playlist' ? `<i class="dur">${ICO.pl}</i>` : '';
     const later = x.kind === 'video' ? `<button class="lt" data-i="${i}" title="${T(inLater(x.id) ? 'Usuń z „Do obejrzenia”' : 'Do obejrzenia')}">${inLater(x.id) ? ICO.check : ICO.later}</button>` : '';
     const rm = src.local ? `<button class="lt rm" data-rm="${i}" title="${T('Usuń z listy')}">${ICO.trash}</button>` : '';
+    const pp = x.kind === 'video' ? posOf(x.id) : null;
+    const bar = pp ? `<i class="pg"><u style="width:${Math.min(100, Math.round(pp[0] / pp[1] * 100))}%"></u></i>` : '';
     return `<div class="card ${x.kind}" data-i="${i}" tabindex="0">
-      <div class="th">${x.thumb ? `<img loading="lazy" src="${esc(x.thumb)}" alt="">` : ''}${badge}${src.local ? rm : later}</div>
+      <div class="th">${x.thumb ? `<img loading="lazy" src="${esc(x.thumb)}" alt="">` : ''}${badge}${bar}${src.local ? rm : later}</div>
       <div class="ci"><b title="${esc(x.title)}">${esc(x.title)}</b>${meta.join('')}</div></div>`;
   }
   function draw() {
     const g = $('#grid'); if (!g) return;
-    if (!items.length) { empty(src.local ? (src.local === 'history' ? T('Nie obejrzano jeszcze żadnego filmu.') : T('Dodawaj filmy przyciskiem z zegarem na miniaturze.')) : T('Brak wyników.')); if (src.note) $('#pager').innerHTML = `<span class="note">${esc(src.note)}</span>`; return; }
+    if (!items.length) { empty(src.local ? (src.local === 'history' ? T('Nie obejrzano jeszcze żadnego filmu.') : T('Dodawaj filmy przyciskiem z zegarem na miniaturze.')) : T('Brak wyników.'), false, !!src.local); if (src.note) $('#pager').innerHTML = `<span class="note">${esc(src.note)}</span>`; return; }
     perPage = fit();
     const pages = Math.ceil(items.length / perPage);
     if (pageIx >= pages) pageIx = Math.max(0, pages - 1);
@@ -415,6 +443,22 @@
     if (l.some((y) => y.id === x.id)) { l = l.filter((y) => y.id !== x.id); toast(T('Usunięto z „Do obejrzenia”')); }
     else { l.unshift(slim(x)); toast(T('Dodano do „Do obejrzenia”')); }
     store.set('later', l.slice(0, 500));
+  }
+  /* miejsce, w którym skończyłeś oglądać (tylko na tym urządzeniu) */
+  const posOf = (id) => { const p = store.get('pos', {})[id]; return p && p[0] > 15 && p[1] && p[0] < p[1] - 20 ? p : null; };
+  const clock = (t) => { t = Math.floor(t); const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s).padStart(2, '0'); };
+  let posTimer = null;
+  function savePos() {
+    try {
+      if (!player || !player.getCurrentTime || !curVideo) return;
+      const d = player.getVideoData && player.getVideoData(); const id = (d && d.video_id) || curVideo.id;
+      const cur = player.getCurrentTime(), len = player.getDuration();
+      if (!id || !len || !(cur >= 0)) return;
+      const all = store.get('pos', {});
+      if (cur < 15 || cur > len - 20) delete all[id]; else all[id] = [Math.floor(cur), Math.floor(len), Date.now()];
+      const ks = Object.keys(all); if (ks.length > 300) { ks.sort((a, b) => all[a][2] - all[b][2]).slice(0, ks.length - 300).forEach((k) => delete all[k]); }
+      store.set('pos', all);
+    } catch (e) { /* odtwarzacz niegotowy */ }
   }
   function addHistory(x) {
     const l = store.get('history', []).filter((y) => y.id !== x.id);
@@ -471,10 +515,13 @@
     if (view.name !== 'watch' || !$('#player')) return;
     const pv = { autoplay: 1, rel: 0, playsinline: 1, hl: LANG, origin: location.origin };
     if (a.list) { pv.list = a.list; pv.listType = 'playlist'; }
+    else { const p = posOf(a.id); if (p) { pv.start = p[0]; toast(T('Wznowiono od {t}', { t: clock(p[0]) })); } }
+    clearInterval(posTimer); posTimer = setInterval(() => { if (view.name === 'watch' && player && player.getPlayerState && player.getPlayerState() === 1) savePos(); }, 5000);
     player = new YT.Player('player', {
       width: '100%', height: '100%', videoId: a.id, playerVars: pv,
       events: {
         onStateChange: (e) => {
+          if (e.data === 2 || e.data === 0) savePos();
           if (e.data === 1) { // gra – w playliście film mógł się zmienić
             const d = player.getVideoData && player.getVideoData();
             if (d && d.video_id && d.video_id !== curVideo.id) { curVideo = { id: d.video_id, list: curVideo.list, title: d.title, ch: d.author }; details(); }
