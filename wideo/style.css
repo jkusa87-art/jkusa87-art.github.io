@@ -170,3 +170,8 @@ header{position:relative}
 .mbox .srow{display:flex;align-items:center;gap:10px;padding:2px 0}
 .flist{display:flex;flex-direction:column;gap:6px;max-height:40vh;overflow:auto}
 .frow{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:4px 6px 4px 10px}
+
+.pip header,.pip .nav,.pip .foot,.pip .info,.pip #paker-ad,.pip .toast{display:none!important}
+.pip main{padding:0}
+.pip .watch,.pip .pcol{gap:0}
+.pip .pbox{border-radius:0}
