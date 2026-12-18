@@ -1997,6 +1997,19 @@
         "ru": "Windows · Android · Linux · браузер",
         "tr": "Windows · Android · Linux · tarayıcı",
         "zh": "Windows · Android · Linux · 浏览器"
+      },
+      "repo": "jkusa87-art/Video-by-Paker",
+      "asset": "Video-Windows.exe",
+      "silentArgs": "/S",
+      "uninstallKey": "PakerVideo",
+      "exe": "Video by Paker.exe",
+      "page": "https://jkusa87-art.github.io/wideo/",
+      "android": {
+        "package": "io.github.jkusa87art.video",
+        "asset": "Video-Android.apk"
+      },
+      "downloads": {
+        "linux": "Video-Linux.AppImage"
       }
     },
     {
