@@ -38,6 +38,7 @@
     "Poprzednie": ["Previous", "Zurück", "Précédent", "Anterior", "Precedenti", "Anterior", "Vorige", "Předchozí", "Predchádzajúce", "Попередні", "Предыдущие", "Önceki", "上一页"],
     "Następne": ["Next", "Weiter", "Suivant", "Siguiente", "Successivi", "Seguinte", "Volgende", "Další", "Ďalšie", "Наступні", "Следующие", "Sonraki", "下一页"],
     "Odtwórz wszystko": ["Play all", "Alle abspielen", "Tout lire", "Reproducir todo", "Riproduci tutto", "Reproduzir tudo", "Alles afspelen", "Přehrát vše", "Prehrať všetko", "Відтворити все", "Воспроизвести всё", "Tümünü oynat", "全部播放"],
+    "Otwórz w Brave": ["Open in Brave", "In Brave öffnen", "Ouvrir dans Brave", "Abrir en Brave", "Apri in Brave", "Abrir no Brave", "Openen in Brave", "Otevřít v Brave", "Otvoriť v Brave", "Відкрити в Brave", "Открыть в Brave", "Brave’de aç", "在 Brave 中打开"],
     "Otwórz na YouTube": ["Open on YouTube", "Auf YouTube öffnen", "Ouvrir sur YouTube", "Abrir en YouTube", "Apri su YouTube", "Abrir no YouTube", "Openen op YouTube", "Otevřít na YouTube", "Otvoriť na YouTube", "Відкрити на YouTube", "Открыть на YouTube", "YouTube’da aç", "在 YouTube 上打开"],
     "Kopiuj link": ["Copy link", "Link kopieren", "Copier le lien", "Copiar enlace", "Copia link", "Copiar link", "Link kopiëren", "Kopírovat odkaz", "Kopírovať odkaz", "Копіювати посилання", "Копировать ссылку", "Bağlantıyı kopyala", "复制链接"],
     "Skopiowano": ["Copied", "Kopiert", "Copié", "Copiado", "Copiato", "Copiado", "Gekopieerd", "Zkopírováno", "Skopírované", "Скопійовано", "Скопировано", "Kopyalandı", "已复制"],

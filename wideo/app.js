@@ -423,12 +423,20 @@
           <button class="btn sm" id="wLater">${inLater(a.id) ? ICO.check : ICO.later}<span>${T('Do obejrzenia')}</span></button>
           <button class="btn sm" id="wCopy">${ICO.link}<span>${T('Kopiuj link')}</span></button>
           <button class="btn sm" id="wYt">${ICO.ext}<span>${T('Otwórz na YouTube')}</span></button>
+          ${(desktop || android) ? `<button class="btn sm" id="wBr">${ICO.ext}<span>${T('Otwórz w Brave')}</span></button>` : ''}
         </div>
         <div class="desc" id="vd"></div></div></div>`;
     layoutWatch();
     $('#vch').onclick = () => { if (curVideo.chId) go('channel', curVideo.chId); };
     $('#wLater').onclick = () => { toggleLater(curVideo); $('#wLater').innerHTML = (inLater(curVideo.id) ? ICO.check : ICO.later) + `<span>${T('Do obejrzenia')}</span>`; };
     $('#wCopy').onclick = () => copy('https://youtu.be/' + curVideo.id);
+    if ($('#wBr')) $('#wBr').onclick = () => {
+      try { if (player && player.pauseVideo) player.pauseVideo(); } catch (e) { /* nic */ }
+      const u = 'https://jkusa87-art.github.io/wideo/?v=' + curVideo.id + (curVideo.list ? '&list=' + encodeURIComponent(curVideo.list) : '');
+      if (desktop && window.paker.openInBrave) window.paker.openInBrave(u);
+      else if (android && window.PakerAndroid.openInBrave) window.PakerAndroid.openInBrave(u);
+      else openExt(u);
+    };
     $('#wYt').onclick = () => { try { if (player && player.pauseVideo) player.pauseVideo(); } catch (e) { /* nic */ } openExt('https://www.youtube.com/watch?v=' + curVideo.id + (curVideo.list ? '&list=' + curVideo.list : '')); };
     try { await loadYT(); } catch (e) { $('#player').outerHTML = `<div class="empty"><p>${T('Nie udało się wczytać odtwarzacza YouTube. Sprawdź połączenie z internetem.')}</p></div>`; return; }
     if (view.name !== 'watch' || !$('#player')) return;
@@ -532,6 +540,8 @@
   renderAccount();
   const st = history.state;
   if (signedIn()) loadProfile().then(renderAccount);
-  if (st && st.v) go(st.v, st.a, true);
+  const qv = new URLSearchParams(location.search), qid = qv.get('v');
+  if (qid && /^[\w-]{11}$/.test(qid)) go('watch', { id: qid, list: qv.get('list') || null }, true);
+  else if (st && st.v) go(st.v, st.a, true);
   else go(signedIn() ? 'subs' : 'home', null, true);
 })();
