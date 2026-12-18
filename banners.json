@@ -568,6 +568,50 @@
         "linux",
         "web"
       ]
+    },
+    {
+      "id": "imei",
+      "title": "Sprawdź IMEI by Paker",
+      "titles": {
+        "pl": "Sprawdź IMEI by Paker",
+        "en": "IMEI Check by Paker",
+        "de": "IMEI-Prüfung by Paker",
+        "fr": "Vérification IMEI by Paker",
+        "es": "Comprobar IMEI by Paker",
+        "it": "Verifica IMEI by Paker",
+        "pt": "Verificar IMEI by Paker",
+        "nl": "IMEI-controle by Paker",
+        "cs": "Kontrola IMEI by Paker",
+        "sk": "Kontrola IMEI by Paker",
+        "uk": "Перевірка IMEI by Paker",
+        "ru": "Проверка IMEI by Paker",
+        "tr": "IMEI Sorgulama by Paker",
+        "zh": "IMEI 查询 by Paker"
+      },
+      "text": {
+        "pl": "telefon po IMEI, laptop po numerze seryjnym",
+        "en": "phone by IMEI, laptop by serial number",
+        "de": "Handy per IMEI, Laptop per Seriennummer",
+        "fr": "téléphone par IMEI, portable par numéro de série",
+        "es": "teléfono por IMEI, portátil por número de serie",
+        "it": "telefono da IMEI, portatile da numero di serie",
+        "pt": "telemóvel pelo IMEI, portátil pelo número de série",
+        "nl": "telefoon via IMEI, laptop via serienummer",
+        "cs": "telefon podle IMEI, notebook podle sériového čísla",
+        "sk": "telefón podľa IMEI, notebook podľa sériového čísla",
+        "uk": "телефон за IMEI, ноутбук за серійним номером",
+        "ru": "телефон по IMEI, ноутбук по серийному номеру",
+        "tr": "IMEI ile telefon, seri numarası ile dizüstü",
+        "zh": "按 IMEI 查手机,按序列号查笔记本"
+      },
+      "icon": "https://jkusa87-art.github.io/IMEI-by-Paker/icon.png",
+      "url": "https://jkusa87-art.github.io/IMEI-by-Paker/",
+      "platforms": [
+        "windows",
+        "android",
+        "linux",
+        "web"
+      ]
     }
   ]
 }
