@@ -305,17 +305,15 @@ function dungeon() {
     if (P.inv > 0 && Math.floor(tNow * 16) % 2) return;
     const im = spr('sp-robot'), cx = P.x + P.w / 2, by = P.y + P.h, bob = (keys.l || keys.r || keys.u || keys.d) ? Math.abs(Math.sin(P.anim)) * 2 : 0;
     ctx.fillStyle = '#00000066'; ctx.beginPath(); ctx.ellipse(cx, by, 12, 4, 0, 0, 7); ctx.fill();
-    if (P.dash > 0) { ctx.globalAlpha = .35; if (im) ctx.drawImage(im, cx - 15 - DIRS[P.face][0] * 14, by - 34 - DIRS[P.face][1] * 14, 30, 33); ctx.globalAlpha = 1; }
+    if (P.dash > 0) { ctx.globalAlpha = .35; drawWitch(ctx, cx - DIRS[P.face][0] * 14, by - DIRS[P.face][1] * 14, 40, false); ctx.globalAlpha = 1; }
     const drawSword = () => {
       if (P.swing <= 0) return;
       const base = { e: 0, s: Math.PI / 2, w: Math.PI, n: -Math.PI / 2 }[P.face], k = 1 - P.swing / .2, a = base - 1.1 + k * 2.2;
-      ctx.save(); ctx.translate(cx, by - 12); ctx.rotate(a); ctx.shadowColor = '#5fd7ff'; ctx.shadowBlur = 12; ctx.fillStyle = '#e8f8ff'; ctx.fillRect(10, -2.5, 26, 5); ctx.fillStyle = '#f08a24'; ctx.fillRect(6, -5, 5, 10); ctx.restore();
-      ctx.save(); ctx.strokeStyle = '#bfeaff66'; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(cx, by - 12, 30, base - 1.1, a); ctx.stroke(); ctx.restore();
+      ctx.save(); ctx.translate(cx, by - 12); ctx.rotate(a); ctx.shadowColor = '#ffb25f'; ctx.shadowBlur = 12; ctx.fillStyle = '#a8641e'; ctx.fillRect(4, -2, 26, 4); ctx.fillStyle = '#e0b050'; ctx.beginPath(); ctx.moveTo(28, -2); ctx.lineTo(46, -10); ctx.lineTo(46, 10); ctx.lineTo(28, 2); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#7a4a14'; ctx.fillRect(28, -3, 3, 6); ctx.restore();
+      ctx.save(); ctx.strokeStyle = '#ffd9a066'; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(cx, by - 12, 30, base - 1.1, a); ctx.stroke(); ctx.restore();
     };
     if (P.face === 'n') drawSword();
-    ctx.save(); ctx.translate(cx, by - bob); if (P.face === 'w') ctx.scale(-1, 1);
-    if (im) ctx.drawImage(im, -15, -34, 30, 33); else { ctx.fillStyle = '#f08a24'; ctx.fillRect(-10, -24, 20, 24); }
-    ctx.restore();
+    if (!drawWitch(ctx, cx, by - bob, 40, P.face === 'w')) { ctx.fillStyle = '#f08a24'; ctx.fillRect(cx - 10, by - bob - 24, 20, 24); }
     if (P.face !== 'n') drawSword();
   }
   function hud() {
@@ -376,8 +374,8 @@ function dungeon() {
   addEventListener('keyup', up); addEventListener('blur', blur);
   cb.c.onpointerdown = () => { if (state !== 'run') go(); else attack(); };
   $('#actions').append(button(tr('Nowa gra', 'New game'), fresh, 'primary'), button('?', () => modal(tr('Lochy', 'Dungeon'),
-    tr('Robot Paker schodzi do lochów. Gdy wejdziesz do pokoju z potworami, drzwi się zamykają – pokonaj wszystkich, by je otworzyć. W oczyszczonych pokojach pojawiają się skrzynie: klucz otwiera drzwi do strażnika (czerwony pokój na mapie), serce dodaje życie, skarb daje monety. Po pokonaniu strażnika zejdź schodami na kolejny poziom. Sterowanie: strzałki/WASD – ruch, spacja lub X – miecz, Shift lub C – zryw (chwilowo omija ciosy). Na telefonie: krzyżak, ⚔ – miecz, » – zryw.',
-      'The Paker robot descends into the dungeon. Enter a room with monsters and the doors lock – defeat them all to open them. Cleared rooms reveal chests: the key opens the guardian’s door (red room on the map), the heart adds health, treasure gives coins. Beat the guardian and take the stairs down. Controls: arrows/WASD move, space or X swings the sword, Shift or C dashes (briefly dodges hits). On a phone: d-pad, ⚔ sword, » dash.'), [['OK']])));
+    tr('Czarownica Paker schodzi do lochów. Gdy wejdziesz do pokoju z potworami, drzwi się zamykają – pokonaj wszystkich, by je otworzyć. W oczyszczonych pokojach pojawiają się skrzynie: klucz otwiera drzwi do strażnika (czerwony pokój na mapie), serce dodaje życie, skarb daje monety. Po pokonaniu strażnika zejdź schodami na kolejny poziom. Sterowanie: strzałki/WASD – ruch, spacja lub X – machnięcie miotłą, Shift lub C – zryw (chwilowo omija ciosy). Na telefonie: krzyżak, ⚔ – miotła, » – zryw.',
+      'The Paker witch descends into the dungeon. Enter a room with monsters and the doors lock – defeat them all to open them. Cleared rooms reveal chests: the key opens the guardian’s door (red room on the map), the heart adds health, treasure gives coins. Beat the guardian and take the stairs down. Controls: arrows/WASD move, space or X swings the broom, Shift or C dashes (briefly dodges hits). On a phone: d-pad, ⚔ broom, » dash.'), [['OK']])));
   fresh();
   const stopLoop = loop(dt => { update(dt); draw(); });
   return { resize: cb.fit, stop() { stopLoop(); offK(); removeEventListener('keyup', up); removeEventListener('blur', blur); } };

@@ -256,12 +256,13 @@ function platformer() {
   }
   function drawPlayer() {
     if (P.inv > 0 && Math.floor(tNow * 14) % 2 && state === 'run') return;
-    const im = spr('sp-robot'), h = P.h + 6, w = im ? h * im.width / im.height : P.w;
+    const im = spr('sp-witch'), h = P.h + 16, w = im ? h * im.width / im.height : P.w;
     const bob = P.on && Math.abs(P.vx) > 10 ? Math.abs(Math.sin(P.anim)) * 2 : 0, tilt = P.on ? Math.sin(P.anim) * .05 : (P.vy < 0 ? -.08 : .06);
     ctx.save(); ctx.translate(P.x + P.w / 2, P.y + P.h - bob); ctx.scale(P.face, 1); ctx.rotate(tilt * P.face);
+    if (!P.on && state !== 'dying') ctx.scale(.94, 1.07);
     if (state === 'dying') ctx.rotate(deathT * 6);
     if (P.power === 2) { ctx.shadowColor = '#5fd7ff'; ctx.shadowBlur = 14 + Math.sin(tNow * 8) * 5; }
-    if (im) ctx.drawImage(im, -w / 2, -h, w, h);
+    if (im) ctx.drawImage(im, -w / 2, -h * WY, w, h);
     else { ctx.fillStyle = theme.acc; rr(ctx, -P.w / 2, -P.h, P.w, P.h, 6); ctx.fill(); }
     ctx.restore();
   }
@@ -323,11 +324,11 @@ function platformer() {
     ctx.save(); ctx.fillStyle = '#0d0d10b0'; rr(ctx, 8, 8, 300, 30, 8); ctx.fill(); ctx.strokeStyle = th.acc + '88'; ctx.lineWidth = 1.5; ctx.stroke();
     ctx.font = '700 16px ' + FONT; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
     ctx.fillStyle = '#ffcf4a'; ctx.beginPath(); ctx.ellipse(24, 23, 6, 8, 0, 0, 7); ctx.fill(); ctx.fillStyle = '#f2f2f4'; ctx.fillText('× ' + coins, 34, 24);
-    const im = spr('sp-robot'); if (im) ctx.drawImage(im, 92, 12, 21, 22); ctx.fillText('× ' + lives, 117, 24);
+    drawBust(ctx, 88, 12, 24); ctx.fillText('× ' + lives, 117, 24);
     ctx.fillStyle = '#ffd2a3'; ctx.fillText(tr('Poziom ', 'Level ') + (level + 1), 170, 24);
     ctx.textAlign = 'right'; ctx.fillStyle = '#0d0d10b0'; rr(ctx, W - 128, 8, 120, 30, 8); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#f2f2f4'; ctx.fillText(String(score).padStart(6, '0'), W - 18, 24);
     ctx.restore();
-    if (state === 'ready') overlay(ctx, W, H, tr('Przygoda robota', 'Robot Adventure') + ' · ' + tr('poziom ', 'level ') + (level + 1), TAP());
+    if (state === 'ready') overlay(ctx, W, H, tr('Przygoda czarownicy', 'Witch Adventure') + ' · ' + tr('poziom ', 'level ') + (level + 1), TAP());
     if (state === 'win' && winT > .6) overlay(ctx, W, H, tr('Poziom ukończony!', 'Level cleared!'), tr('Dalej: ', 'Next: ') + TAP());
     if (state === 'over') overlay(ctx, W, H, tr('Koniec gry', 'Game over'), tr('Wynik: ', 'Score: ') + score + ' · ' + TAP());
   }
@@ -343,9 +344,9 @@ function platformer() {
   const blur = () => { for (const k in keys) keys[k] = 0; };
   addEventListener('keyup', up); addEventListener('blur', blur);
   cb.c.onpointerdown = () => { if (state === 'ready' || state === 'over' || (state === 'win' && winT > .6)) go(); };
-  $('#actions').append(button(tr('Nowa gra', 'New game'), fresh, 'primary'), button('?', () => modal(tr('Przygoda robota', 'Robot Adventure'),
-    tr('Przeprowadź robota Pakera do świecącego portalu na końcu poziomu. Skacz na roboty, żeby je wyłączyć – ale kolczastych nie ruszaj. Uderz głową w bloki z „?”: wypadają monety, zębatka (robot rośnie i wytrzyma jedno trafienie) i bateria (strzelasz energią). Duży robot rozbija cegły. 100 monet = dodatkowe życie, flaga to punkt kontrolny. Sterowanie: ←→ lub A/D – ruch, spacja/↑/W – skok (dłużej trzymasz, wyżej skaczesz), X lub Shift – bieg i strzał. Na telefonie: ◀▶, ⇧ – skok, ✦ – bieg i strzał.',
-      'Guide the Paker robot to the glowing portal at the end of each level. Jump on robots to switch them off – but not on the spiky ones. Hit “?” blocks from below for coins, a gear (grow and survive one hit) and a battery (shoot energy). Big robots break bricks. 100 coins = extra life, flags are checkpoints. Controls: ←→ or A/D move, space/↑/W jump (hold to jump higher), X or Shift run and shoot. On a phone: ◀▶, ⇧ jump, ✦ run and shoot.'), [['OK']])));
+  $('#actions').append(button(tr('Nowa gra', 'New game'), fresh, 'primary'), button('?', () => modal(tr('Przygoda czarownicy', 'Witch Adventure'),
+    tr('Przeprowadź czarownicę Paker do świecącego portalu na końcu poziomu. Skacz na roboty, żeby je wyłączyć – ale kolczastych nie ruszaj. Uderz głową w bloki z „?”: wypadają monety, zębatka (robot rośnie i wytrzyma jedno trafienie) i bateria (strzelasz energią). Duży robot rozbija cegły. 100 monet = dodatkowe życie, flaga to punkt kontrolny. Sterowanie: ←→ lub A/D – ruch, spacja/↑/W – skok (dłużej trzymasz, wyżej skaczesz), X lub Shift – bieg i strzał. Na telefonie: ◀▶, ⇧ – skok, ✦ – bieg i strzał.',
+      'Guide the Paker witch to the glowing portal at the end of each level. Jump on robots to switch them off – but not on the spiky ones. Hit “?” blocks from below for coins, a gear (grow and survive one hit) and a battery (shoot energy). Big robots break bricks. 100 coins = extra life, flags are checkpoints. Controls: ←→ or A/D move, space/↑/W jump (hold to jump higher), X or Shift run and shoot. On a phone: ◀▶, ⇧ jump, ✦ run and shoot.'), [['OK']])));
   fresh();
   const stopLoop = loop(dt => { update(dt); draw(); });
   return { resize: cb.fit, stop() { stopLoop(); offK(); removeEventListener('keyup', up); removeEventListener('blur', blur); } };

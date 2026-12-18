@@ -1,8 +1,15 @@
 'use strict';
 // ── gry zręcznościowe (canvas) ──
 const SP = {};
+// czarownica Paker: stopy na ok. 88% wysokości obrazka (poniżej widać szczotkę miotły)
+const WY = .88;
+function drawWitch(ctx, x, y, h, flip) {
+  const im = spr('sp-witch'); if (!im) return false;
+  const w = h * im.width / im.height; ctx.save(); ctx.translate(x, y); if (flip) ctx.scale(-1, 1); ctx.drawImage(im, -w / 2, -h * WY, w, h); ctx.restore(); return true;
+}
+function drawBust(ctx, x, y, w) { const im = spr('sp-witch-bust'); if (!im) return false; ctx.drawImage(im, x, y, w, w * im.height / im.width); return true; }
 function spr(n) { if (!SP[n]) { const i = new Image(); i.src = 'img/' + n + '.png'; SP[n] = i; } return SP[n].complete && SP[n].naturalWidth ? SP[n] : null; }
-['emblem', 'sp-bird', 'sp-robot', 'sp-alien0', 'sp-alien1', 'sp-alien2', 'sp-alien3'].forEach(spr);
+['emblem', 'sp-bird', 'sp-robot', 'sp-witch', 'sp-witch-bust', 'sp-alien0', 'sp-alien1', 'sp-alien2', 'sp-alien3'].forEach(spr);
 function arena(ctx, W, H) {
   const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#2a2a32'); g.addColorStop(1, '#121216'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   ctx.strokeStyle = '#f08a2416'; ctx.lineWidth = 1; ctx.beginPath(); for (let x = 0; x <= W; x += 30) { ctx.moveTo(x + .5, 0); ctx.lineTo(x + .5, H); } for (let y = 0; y <= H; y += 30) { ctx.moveTo(0, y + .5); ctx.lineTo(W, y + .5); } ctx.stroke();
@@ -338,7 +345,7 @@ function doodle() {
   function draw() {
     arena(ctx, W, H);
     for (const q of plats) { const c = q.mv ? '#5fd7ff' : '#f08a24'; neon(ctx, q.mv ? '#10303c' : '#3a2a18', c, 12); rr(ctx, q.x, q.y, PWID, 12, 6); ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0; }
-    const ro = spr('sp-robot'); if (ro) { const w = 46, h = w * ro.height / ro.width; ctx.drawImage(ro, p.x - w / 2, p.y + 18 - h, w, h); } else { ctx.fillStyle = '#f08a24'; rr(ctx, p.x - 15, p.y - 24, 30, 40, 14); ctx.fill(); }
+    if (drawWitch(ctx, p.x, p.y + 16, 54, false)) { } else { ctx.fillStyle = '#f08a24'; rr(ctx, p.x - 15, p.y - 24, 30, 40, 14); ctx.fill(); }
     ctx.fillStyle = '#fff'; ctx.font = `700 28px ${FONT}`; ctx.textAlign = 'left'; ctx.fillText(score | 0, 12, 34);
     if (state === 'ready') overlay(ctx, W, H, tr('Skoczek', 'Doodle jump'), tr('Przesuwaj palcem lub strzałkami', 'Drag or use the arrows'));
     if (state === 'over') overlay(ctx, W, H, tr('Koniec gry', 'Game over'), tr('Wynik: ', 'Score: ') + (score | 0) + ' · ' + TAP());

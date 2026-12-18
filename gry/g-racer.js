@@ -22,7 +22,7 @@ function racer() {
   ];
   // ── grafiki (rysowane raz) ──
   function off(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d')); return c; }
-  function carImg(body, top, brake, lean) {
+  function carImg(body, top, brake, lean, witch) {
     return off(160, 84, g => {
       g.translate(80, 0); g.transform(1, 0, lean * .12, 1, 0, 0); g.translate(-80, 0);
       g.fillStyle = '#00000066'; g.beginPath(); g.ellipse(80, 78, 74, 7, 0, 0, 7); g.fill();
@@ -31,13 +31,15 @@ function racer() {
       g.fillStyle = top; g.beginPath(); g.moveTo(34, 36); g.lineTo(46, 8); g.lineTo(114, 8); g.lineTo(126, 36); g.fill();
       g.fillStyle = '#1a2230'; g.beginPath(); g.moveTo(42, 34); g.lineTo(51, 13); g.lineTo(109, 13); g.lineTo(118, 34); g.fill();
       g.fillStyle = '#ffffff22'; g.fillRect(52, 15, 22, 4);
+      if (witch) { const wb = spr('sp-witch-bust'); if (wb) g.drawImage(wb, 56, -4, 48, 48 * wb.height / wb.width); }
       g.shadowColor = '#ff3a4a'; g.shadowBlur = brake ? 16 : 6; g.fillStyle = brake ? '#ff7a84' : '#e5484d'; rr(g, 12, 42, 34, 9, 3); g.fill(); rr(g, 114, 42, 34, 9, 3); g.fill(); g.shadowBlur = 0;
       g.fillStyle = '#16161a'; rr(g, 58, 50, 44, 12, 3); g.fill(); g.fillStyle = '#f2f2f4'; g.fillRect(62, 53, 36, 6);
       g.fillStyle = '#2a2a30'; g.beginPath(); g.arc(30, 70, 4, 0, 7); g.arc(130, 70, 4, 0, 7); g.fill();
     });
   }
   function shade(hex, k) { const n = parseInt(hex.slice(1), 16), f = c => Math.max(0, Math.min(255, Math.round(c * (1 + k)))); return 'rgb(' + f(n >> 16) + ',' + f((n >> 8) & 255) + ',' + f(n & 255) + ')'; }
-  const PCAR = [-1, 0, 1].map(l => [carImg('#f08a24', '#c46a12', false, l), carImg('#f08a24', '#c46a12', true, l)]);
+  const mkP = () => [-1, 0, 1].map(l => [carImg('#f08a24', '#c46a12', false, l, 1), carImg('#f08a24', '#c46a12', true, l, 1)]);
+  let PCAR = mkP(); (function w() { if (!spr('sp-witch-bust')) setTimeout(w, 200); else PCAR = mkP(); })();
   const TCARS = [['#5fd7ff', '#3a9ec0'], ['#e8e8ee', '#b8b8c2'], ['#e5484d', '#a82a30'], ['#4ade80', '#2a9a52'], ['#ffd36b', '#c89a30'], ['#9a7cff', '#6a50c8']].map(([a, b]) => carImg(a, b, false, 0));
   const SPR = {
     palm: off(120, 220, g => { g.strokeStyle = '#6a4424'; g.lineWidth = 10; g.beginPath(); g.moveTo(64, 220); g.quadraticCurveTo(50, 120, 62, 40); g.stroke(); g.fillStyle = '#2f6a3a'; for (let i = 0; i < 7; i++) { const a = -Math.PI / 2 + (i - 3) * .45; g.beginPath(); g.moveTo(62, 40); g.quadraticCurveTo(62 + Math.cos(a) * 40, 40 + Math.sin(a) * 30 - 10, 62 + Math.cos(a) * 58, 40 + Math.sin(a) * 20 + 30); g.quadraticCurveTo(62 + Math.cos(a) * 30, 46 + Math.sin(a) * 16, 62, 46); g.fill(); } }),
