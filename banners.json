@@ -524,6 +524,50 @@
         "android",
         "linux"
       ]
+    },
+    {
+      "id": "radio",
+      "title": "Radio by Paker",
+      "titles": {
+        "pl": "Radio by Paker",
+        "en": "Radio by Paker",
+        "de": "Radio by Paker",
+        "fr": "Radio by Paker",
+        "es": "Radio by Paker",
+        "it": "Radio by Paker",
+        "pt": "Rádio by Paker",
+        "nl": "Radio by Paker",
+        "cs": "Rádio by Paker",
+        "sk": "Rádio by Paker",
+        "uk": "Радіо by Paker",
+        "ru": "Радио by Paker",
+        "tr": "Radyo by Paker",
+        "zh": "电台 by Paker"
+      },
+      "text": {
+        "pl": "radio z Polski i ze świata",
+        "en": "radio from your country and the world",
+        "de": "Radio aus Ihrem Land und aller Welt",
+        "fr": "la radio de votre pays et du monde",
+        "es": "radio de tu país y del mundo",
+        "it": "radio dal tuo paese e dal mondo",
+        "pt": "rádio do seu país e do mundo",
+        "nl": "radio uit uw land en de wereld",
+        "cs": "rádio z vaší země i ze světa",
+        "sk": "rádio z vašej krajiny aj zo sveta",
+        "uk": "радіо з вашої країни та світу",
+        "ru": "радио вашей страны и всего мира",
+        "tr": "ülkenizden ve dünyadan radyo",
+        "zh": "本国和全球电台"
+      },
+      "icon": "banner/radio.png",
+      "url": "https://jkusa87-art.github.io/Radio-by-Paker/",
+      "platforms": [
+        "windows",
+        "android",
+        "linux",
+        "web"
+      ]
     }
   ]
 }
