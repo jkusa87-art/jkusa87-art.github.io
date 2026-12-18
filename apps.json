@@ -1342,7 +1342,8 @@
       "silentArgs": "/S",
       "uninstallKey": "PakerSystemRepair",
       "exe": "SystemRepair.exe",
-      "icon": "https://jkusa87-art.github.io/img/system-repair.png",
+      "icon": "https://jkusa87-art.github.io/img/system-repair.png?v=2",
+      "anim": "https://jkusa87-art.github.io/img/system-repair-anim.webp?v=2",
       "page": "https://jkusa87-art.github.io/",
       "category": "narzedzia",
       "platforms": {
