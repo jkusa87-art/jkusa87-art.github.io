@@ -49,6 +49,8 @@
     plus: ic('<path d="M12 5v14M5 12h14"/>'),
     check: ic('<path d="M5 12l5 5 9-10"/>'),
     trash: ic('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'),
+    queue: ic('<path d="M4 6h16M4 12h10M4 18h7"/><path d="M17 15v6M14 18h6"/>'),
+    folder: ic('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'),
     cast: ic('<path d="M3 8V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><path d="M3 12a8 8 0 0 1 8 8M3 16a4 4 0 0 1 4 4"/><circle cx="3.5" cy="20" r=".8" fill="currentColor"/>'),
     gear: ic('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'),
     user: ic('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'),
@@ -131,6 +133,11 @@
 
   /* ====================== źródła list (paginowane) ====================== */
   const CATS = [['', 'Wszystkie'], ['10', 'Muzyka'], ['20', 'Gry'], ['25', 'Wiadomości'], ['28', 'Nauka i technika'], ['17', 'Sport'], ['24', 'Rozrywka']];
+  const folders = () => store.get('folders', {}); // { nazwa: [id kanałów] }
+  let subFolder = store.get('subFolder', '');
+  const inFolder = (id) => !subFolder || (folders()[subFolder] || []).includes(id);
+  const folderChips = () => [['', 'Wszystkie']].concat(Object.keys(folders()).map((n) => [n, n]), [['+', '＋']]);
+  const onFolderChip = (v) => { if (v === '+') { openFolders(); return; } subFolder = v; store.set('subFolder', v); go(view.name, null, true); };
   const secs = (d) => String(d).split(':').reduce((a, v) => a * 60 + (+v || 0), 0);
   let flt = { type: '', dur: '', when: '' };
   const WHEN = { day: 1, week: 7, month: 30, year: 365 };
@@ -154,10 +161,10 @@
       });
       return { items: await enrich(items), next: j.nextPageToken };
     } }),
-    subs: () => ({ title: T('Subskrypcje'), needs: 'login', tabs: [['subs', T('Najnowsze filmy')], ['channels', T('Kanały')]], async page(tok) {
+    subs: () => ({ title: T('Subskrypcje'), needs: 'login', chips: folderChips(), chip: subFolder, onChip: onFolderChip, tabs: [['subs', T('Najnowsze filmy')], ['channels', T('Kanały')]], async page(tok) {
       if (tok) return { items: [] };
       const subs = await allSubs();
-      const top = subs.slice(0, 25);
+      const top = subs.filter((c) => inFolder(c.id)).slice(0, 25);
       const lists = await Promise.all(top.map((c) => api('playlistItems', { part: 'snippet,contentDetails', playlistId: 'UU' + c.id.slice(2), maxResults: 6 })
         .then((j) => j.items || []).catch(() => [])));
       let items = [].concat(...lists).filter((x) => x.contentDetails && x.snippet.title !== 'Private video' && x.snippet.title !== 'Deleted video')
@@ -198,6 +205,7 @@
       return { items: await enrich(items), next: j.nextPageToken };
     } }),
     history: () => ({ title: T('Historia'), local: 'history', note: T('Historia oglądania jest zapisana tylko na tym urządzeniu.'), async page() { return { items: store.get('history', []) }; } }),
+    queue: () => ({ title: T('Kolejka'), local: 'queue', playQueue: true, note: T('Kolejka jest zapisana tylko na tym urządzeniu.'), async page() { return { items: store.get('queue', []) }; } }),
     later: () => ({ title: T('Do obejrzenia'), local: 'later', note: T('Lista „Do obejrzenia” jest zapisana tylko na tym urządzeniu.'), async page() { return { items: store.get('later', []) }; } }),
   };
   let subsCache = null;
@@ -228,7 +236,7 @@
     { id: 'disney', n: 'Disney+', u: 'https://www.disneyplus.com/', c: '#113ccf', drm: 1 },
     { id: 'prime', n: 'Prime Video', u: 'https://www.primevideo.com/', c: '#1a98ff', drm: 1 },
   ];
-  const NAV = [['home', 'home', 'Na czasie'], ['subs', 'subs', 'Subskrypcje'], ['playlists', 'pl', 'Playlisty'], ['liked', 'like', 'Polubione'], ['later', 'later', 'Do obejrzenia'], ['history', 'hist', 'Historia'], ['sites', 'ext', 'Serwisy']];
+  const NAV = [['home', 'home', 'Na czasie'], ['subs', 'subs', 'Subskrypcje'], ['playlists', 'pl', 'Playlisty'], ['liked', 'like', 'Polubione'], ['later', 'later', 'Do obejrzenia'], ['queue', 'queue', 'Kolejka'], ['history', 'hist', 'Historia'], ['sites', 'ext', 'Serwisy']];
   $('#app').innerHTML = `
   <header>
     <img class="logo" id="logo" src="icon.png" alt="">
@@ -287,6 +295,31 @@
       a.innerHTML = `<button class="btn pri" id="signin">${ICO.user}<span>${T('Zaloguj się')}</span></button>`;
       $('#signin').onclick = signIn;
     }
+  }
+
+  /* ====================== foldery kanałów ====================== */
+  function openFolders() { // nowy folder i usuwanie istniejących
+    const ov = modal(`<h3>${T('Foldery')}</h3><div class="flist">${Object.keys(folders()).map((n) => `<div class="frow"><span>${esc(n)}</span><button class="btn sm danger" data-d="${esc(n)}" title="${T('Usuń folder')}">${ICO.trash}</button></div>`).join('')}</div>
+      <div class="mrow"><input id="fN" maxlength="30" placeholder="${T('Nazwa folderu')}" aria-label="${T('Nazwa folderu')}"><button class="btn pri" id="fAdd">${T('Dodaj')}</button></div><button class="btn sm mx" id="fX">${T('Gotowe')}</button>`);
+    const done = () => { ov.remove(); if (view.name === 'subs' || view.name === 'channels') go(view.name, null, true); };
+    $('#fX').onclick = done;
+    $('#fAdd').onclick = () => { const n = $('#fN').value.trim(); if (!n) return; const f = folders(); if (!f[n]) f[n] = []; store.set('folders', f); subFolder = n; store.set('subFolder', n); done(); };
+    $('#fN').onkeydown = (e) => { if (e.key === 'Enter') $('#fAdd').click(); };
+    ov.querySelectorAll('[data-d]').forEach((b) => { b.onclick = () => { const f = folders(); delete f[b.dataset.d]; store.set('folders', f); if (subFolder === b.dataset.d) { subFolder = ''; store.set('subFolder', ''); } ov.remove(); openFolders(); }; });
+  }
+  function openAssign(c) { // do jakich folderów należy kanał
+    const f = folders(), names = Object.keys(f);
+    const ov = modal(`<h3>${T('Foldery kanału')}</h3><p>${esc(c.title)}</p>${names.length ? names.map((n) => `<label class="srow chk"><input type="checkbox" data-n="${esc(n)}"${f[n].includes(c.id) ? ' checked' : ''}><span>${esc(n)}</span></label>`).join('') : ''}
+      <div class="mrow"><input id="fN" maxlength="30" placeholder="${T('Nowy folder')}" aria-label="${T('Nowy folder')}"><button class="btn" id="fAdd">${T('Dodaj')}</button></div><button class="btn pri sm mx" id="fX">${T('Gotowe')}</button>`);
+    const save = () => {
+      const g = folders();
+      ov.querySelectorAll('[data-n]').forEach((i) => { const a = g[i.dataset.n] || []; g[i.dataset.n] = i.checked ? Array.from(new Set(a.concat(c.id))) : a.filter((x) => x !== c.id); });
+      const nn = $('#fN').value.trim(); if (nn) g[nn] = Array.from(new Set((g[nn] || []).concat(c.id)));
+      store.set('folders', g);
+    };
+    $('#fX').onclick = () => { save(); ov.remove(); go(view.name, null, true); };
+    $('#fAdd').onclick = () => $('#fX').click();
+    $('#fN').onkeydown = (e) => { if (e.key === 'Enter') $('#fX').click(); };
   }
 
   /* ====================== timer snu ====================== */
@@ -425,6 +458,7 @@
     if (src.tabs) t += `<div class="seg">${src.tabs.map(([id, l]) => `<button data-t="${id}" class="${view.name === id ? 'on' : ''}">${esc(l)}</button>`).join('')}</div>`;
     if (src.chips) t += `<div class="chips">${src.chips.map(([c, l]) => `<button data-c="${c}" class="${(src.chip || '') === c ? 'on' : ''}">${esc(T(l))}</button>`).join('')}</div>`;
     else t += '<span class="sp"></span>';
+    if (src.playQueue) t += `<button class="btn pri sm" id="playQ">${T('Odtwórz kolejkę')}</button>`;
     if (src.playAll) t += `<button class="btn pri sm" id="playAll">${T('Odtwórz wszystko')}</button>`;
     if (chInfo) t += `<button class="btn sm" id="chYt">${ICO.ext}<span>${T('Otwórz na YouTube')}</span></button>`;
     if (src.local) t += `<button class="btn sm danger" id="clr">${ICO.trash}<span>${T('Wyczyść')}</span></button>`;
@@ -439,7 +473,8 @@
       h.appendChild(f);
       f.querySelectorAll('select').forEach((el) => { el.onchange = () => { flt[el.dataset.f] = el.value; if (el.dataset.f === 'dur' && el.value) flt.type = 'video'; go('search', view.arg, true); }; });
     }
-    h.querySelectorAll('.chips button').forEach((b) => { b.onclick = () => go('home', b.dataset.c, true); });
+    h.querySelectorAll('.chips button').forEach((b) => { b.onclick = () => (src.onChip ? src.onChip(b.dataset.c) : go('home', b.dataset.c, true)); });
+    if ($('#playQ')) $('#playQ').onclick = () => { if (!playQueue()) toast(T('Dodawaj filmy do kolejki przyciskiem na miniaturze.')); };
     if ($('#playAll')) $('#playAll').onclick = () => { const f = items.find((x) => x.kind === 'video'); if (f) go('watch', { id: f.id, list: src.playAll }); };
     if ($('#chYt')) $('#chYt').onclick = () => openExt('https://www.youtube.com/channel/' + chInfo.id);
     if ($('#clr')) $('#clr').onclick = () => { store.set(src.local, []); go(view.name, null, true); };
@@ -492,16 +527,18 @@
     else if (x.kind === 'playlist') meta.push(`<span>${T('Playlista')}${x.count != null ? ' · ' + T('{n} filmów', { n: x.count }) : ''}${x.ch ? ' · ' + esc(x.ch) : ''}</span>`);
     const badge = x.kind === 'video' ? (x.live ? `<i class="dur live">${T('NA ŻYWO')}</i>` : x.dur ? `<i class="dur">${esc(x.dur)}</i>` : '') : x.kind === 'playlist' ? `<i class="dur">${ICO.pl}</i>` : '';
     const later = x.kind === 'video' ? `<button class="lt" data-i="${i}" title="${T(inLater(x.id) ? 'Usuń z „Do obejrzenia”' : 'Do obejrzenia')}">${inLater(x.id) ? ICO.check : ICO.later}</button>` : '';
+    const qb = x.kind === 'video' && !src.local ? `<button class="lt lq" data-q="${i}" title="${T('Do kolejki')}">${ICO.queue}</button>` : '';
+    const fb = x.kind === 'channel' && view.name === 'channels' ? `<button class="lt" data-f="${i}" title="${T('Przypisz do folderu')}">${ICO.folder}</button>` : '';
     const rm = src.local ? `<button class="lt rm" data-rm="${i}" title="${T('Usuń z listy')}">${ICO.trash}</button>` : '';
     const pp = x.kind === 'video' ? posOf(x.id) : null;
     const bar = pp ? `<i class="pg"><u style="width:${Math.min(100, Math.round(pp[0] / pp[1] * 100))}%"></u></i>` : '';
     return `<div class="card ${x.kind}" data-i="${i}" tabindex="0">
-      <div class="th">${x.thumb ? `<img loading="lazy" src="${esc(x.thumb)}" alt="">` : ''}${badge}${bar}${src.local ? rm : later}</div>
+      <div class="th">${x.thumb ? `<img loading="lazy" src="${esc(x.thumb)}" alt="">` : ''}${badge}${bar}${src.local ? rm : later + qb + fb}</div>
       <div class="ci"><b title="${esc(x.title)}">${esc(x.title)}</b>${meta.join('')}</div></div>`;
   }
   function draw() {
     const g = $('#grid'); if (!g) return;
-    if (!items.length) { empty(src.local ? (src.local === 'history' ? T('Nie obejrzano jeszcze żadnego filmu.') : T('Dodawaj filmy przyciskiem z zegarem na miniaturze.')) : T('Brak wyników.'), false, !!src.local); if (src.note) $('#pager').innerHTML = `<span class="note">${esc(src.note)}</span>`; return; }
+    if (!items.length) { empty(src.local ? (src.local === 'history' ? T('Nie obejrzano jeszcze żadnego filmu.') : src.local === 'queue' ? T('Dodawaj filmy do kolejki przyciskiem na miniaturze.') : T('Dodawaj filmy przyciskiem z zegarem na miniaturze.')) : T('Brak wyników.'), false, !!src.local); if (src.note) $('#pager').innerHTML = `<span class="note">${esc(src.note)}</span>`; return; }
     perPage = fit();
     const pages = Math.ceil(items.length / perPage);
     if (pageIx >= pages) pageIx = Math.max(0, pages - 1);
@@ -520,6 +557,8 @@
       c.onkeydown = (e) => { if (e.key === 'Enter') open(); };
     });
     g.querySelectorAll('.chl').forEach((a) => { a.onclick = () => { if (a.dataset.ch) go('channel', a.dataset.ch); }; });
+    g.querySelectorAll('.lq').forEach((b) => { b.onclick = () => addQueue(items[+b.dataset.q]); });
+    g.querySelectorAll('.lt[data-f]').forEach((b) => { b.onclick = () => openAssign(items[+b.dataset.f]); });
     g.querySelectorAll('.lt[data-i]').forEach((b) => { b.onclick = () => { toggleLater(items[+b.dataset.i]); draw(); }; });
     g.querySelectorAll('.lt[data-rm]').forEach((b) => { b.onclick = () => { const l = store.get(src.local, []); l.splice(+b.dataset.rm, 1); store.set(src.local, l); items = l; draw(); }; });
   }
@@ -531,7 +570,17 @@
     const i = ctx.findIndex((x) => x.id === id);
     return i >= 0 && ctx[i + 1] ? ctx[i + 1] : null;
   }
-  function playNext() { const n = nextOf(curVideo.id); if (n) go('watch', { id: n.id, title: n.title, ch: n.ch, chId: n.chId, thumb: n.thumb }); }
+  const queueLen = () => store.get('queue', []).length;
+  function addQueue(x) {
+    const q = store.get('queue', []);
+    if (!q.some((y) => y.id === x.id)) { q.push(slim(x)); store.set('queue', q.slice(0, 200)); }
+    toast(T('Dodano do kolejki'));
+  }
+  function playQueue() { // bierze pierwszy film z kolejki (jak w YouTube – znika z niej)
+    const q = store.get('queue', []); const n = q.shift(); if (!n) return false;
+    store.set('queue', q); go('watch', { id: n.id, title: n.title, ch: n.ch, chId: n.chId, thumb: n.thumb }); return true;
+  }
+  function playNext() { if (queueLen()) { playQueue(); return; } const n = nextOf(curVideo.id); if (n) go('watch', { id: n.id, title: n.title, ch: n.ch, chId: n.chId, thumb: n.thumb }); }
   function openItem(x) {
     if (!x) return;
     if (x.kind === 'video') ctx = items.filter((y) => y.kind === 'video');
@@ -598,7 +647,8 @@
       <div class="info"><h2 id="vt">${esc(a.title || '')}</h2>
         <div class="vm"><a class="chl" id="vch">${esc(a.ch || '')}</a><span id="vs"></span></div>
         <div class="row">
-          ${nextOf(a.id) ? `<button class="btn sm" id="wNext">${ICO.next}<span>${T('Następny film')}</span></button>` : ''}
+          ${queueLen() || nextOf(a.id) ? `<button class="btn sm" id="wNext">${ICO.next}<span>${T('Następny film')}</span></button>` : ''}
+          <button class="btn sm" id="wQ">${ICO.queue}<span>${T('Do kolejki')}</span></button>
           <button class="btn sm" id="wLater">${inLater(a.id) ? ICO.check : ICO.later}<span>${T('Do obejrzenia')}</span></button>
           <button class="btn sm" id="wCopy">${ICO.link}<span>${T('Kopiuj link')}</span></button>
           <select class="rate" id="wRate" title="${T('Prędkość')}" aria-label="${T('Prędkość')}">${[0.5, 0.75, 1, 1.25, 1.5, 1.75, 2].map((r) => `<option value="${r}"${store.get('rate', 1) === r ? ' selected' : ''}>${r}×</option>`).join('')}</select>
@@ -612,6 +662,7 @@
     $('#vch').onclick = () => { if (curVideo.chId) go('channel', curVideo.chId); };
     $('#wLater').onclick = () => { toggleLater(curVideo); $('#wLater').innerHTML = (inLater(curVideo.id) ? ICO.check : ICO.later) + `<span>${T('Do obejrzenia')}</span>`; };
     if ($('#wNext')) $('#wNext').onclick = playNext;
+    $('#wQ').onclick = () => addQueue(curVideo);
     $('#wCast').onclick = openCast;
     $('#wSleep').onclick = openSleep;
     $('#wRate').onchange = (e) => { store.set('rate', +e.target.value); try { player.setPlaybackRate(+e.target.value); } catch (er) { /* odtwarzacz niegotowy */ } };
@@ -638,7 +689,7 @@
         onStateChange: (e) => {
           if (e.data === 2 || e.data === 0) savePos();
           if (e.data === 1) { try { const r = store.get('rate', 1); if (player.getPlaybackRate() !== r) player.setPlaybackRate(r); } catch (er) { /* nic */ } }
-          if (e.data === 0 && !curVideo.list && store.get('ap', true) && nextOf(curVideo.id)) playNext();
+          if (e.data === 0 && !curVideo.list && (queueLen() || (store.get('ap', true) && nextOf(curVideo.id)))) playNext();
           if (e.data === 1) { // gra – w playliście film mógł się zmienić
             const d = player.getVideoData && player.getVideoData();
             if (d && d.video_id && d.video_id !== curVideo.id) { curVideo = { id: d.video_id, list: curVideo.list, title: d.title, ch: d.author }; details(); }
