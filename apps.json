@@ -5232,6 +5232,79 @@
         "tr": "Arcade",
         "zh": "街机游戏"
       }
+    },
+    {
+      "id": "miotla",
+      "name": "Lot na miotle",
+      "nameEn": "Broom Flight",
+      "names": {
+        "pl": "Lot na miotle",
+        "en": "Broom Flight",
+        "de": "Besenflug",
+        "fr": "Vol en balai",
+        "es": "Vuelo en escoba",
+        "it": "Volo sulla scopa",
+        "pt": "Voo de vassoura",
+        "nl": "Bezemvlucht",
+        "cs": "Let na koštěti",
+        "sk": "Let na metle",
+        "uk": "Політ на мітлі",
+        "ru": "Полёт на метле",
+        "tr": "Süpürge Uçuşu",
+        "zh": "扫帚飞行"
+      },
+      "tagline": {
+        "pl": "zbieraj gwiazdki, omijaj przeszkody",
+        "en": "collect stars, dodge obstacles",
+        "de": "sammle Sterne und umfliege Hindernisse",
+        "fr": "ramasse des étoiles, évite les obstacles",
+        "es": "recoge estrellas y esquiva obstáculos",
+        "it": "raccogli stelle, schiva gli ostacoli",
+        "pt": "colete estrelas e desvie dos obstáculos",
+        "nl": "verzamel sterren, ontwijk obstakels",
+        "cs": "sbírej hvězdičky, vyhýbej se překážkám",
+        "sk": "zbieraj hviezdičky, vyhýbaj sa prekážkam",
+        "uk": "збирай зірки, оминай перешкоди",
+        "ru": "собирай звёзды, облетай препятствия",
+        "tr": "yıldız topla, engellerden kaç",
+        "zh": "收集星星,躲避障碍"
+      },
+      "description": {
+        "pl": "Czarownica Paker leci na miotle przez nocne niebo. Zbieraj gwiazdki, omijaj wieże, nietoperze i burze, a po zebraniu 12 gwiazdek użyj magicznego pędu.",
+        "en": "The Paker witch flies her broom through the night sky. Collect stars, dodge towers, bats and storms, and unleash a magic rush after 12 stars.",
+        "de": "Die Paker-Hexe fliegt auf ihrem Besen durch den Nachthimmel. Sammle Sterne, umfliege Türme, Fledermäuse und Gewitter und starte nach 12 Sternen den Zauberrausch.",
+        "fr": "La sorcière Paker traverse le ciel nocturne sur son balai. Ramassez des étoiles, évitez tours, chauves-souris et orages, et lancez l’élan magique après 12 étoiles.",
+        "es": "La bruja Paker vuela en su escoba por el cielo nocturno. Recoge estrellas, esquiva torres, murciélagos y tormentas y lanza el impulso mágico tras 12 estrellas.",
+        "it": "La strega Paker vola sulla scopa nel cielo notturno. Raccogli stelle, schiva torri, pipistrelli e temporali e scatena lo slancio magico dopo 12 stelle.",
+        "pt": "A bruxa Paker voa na vassoura pelo céu noturno. Colete estrelas, desvie de torres, morcegos e tempestades e use o impulso mágico após 12 estrelas.",
+        "nl": "De Paker-heks vliegt op haar bezem door de nachtelijke hemel. Verzamel sterren, ontwijk torens, vleermuizen en onweer en gebruik na 12 sterren de magische versnelling.",
+        "cs": "Čarodějnice Paker letí na koštěti nočním nebem. Sbírejte hvězdičky, vyhýbejte se věžím, netopýrům a bouřím a po 12 hvězdičkách použijte kouzelný trysk.",
+        "sk": "Čarodejnica Paker letí na metle nočnou oblohou. Zbierajte hviezdičky, vyhýbajte sa vežiam, netopierom a búrkam a po 12 hviezdičkách použite čarovný zášvih.",
+        "uk": "Відьма Пакер летить на мітлі нічним небом. Збирайте зірки, облітайте вежі, кажанів і грози, а після 12 зірок вмикайте чарівний ривок.",
+        "ru": "Ведьма Пакер летит на метле сквозь ночное небо. Собирайте звёзды, облетайте башни, летучих мышей и грозы, а после 12 звёзд включайте волшебный рывок.",
+        "tr": "Paker cadısı süpürgesiyle gece gökyüzünde uçuyor. Yıldız toplayın, kulelerden, yarasalardan ve fırtınalardan kaçın, 12 yıldızdan sonra sihirli hızı kullanın.",
+        "zh": "Paker 女巫骑着扫帚飞越夜空。收集星星,躲避高塔、蝙蝠和雷暴,集满 12 颗星后可释放魔法冲刺。"
+      },
+      "game": "miotla",
+      "web": "https://jkusa87-art.github.io/gry/#miotla",
+      "icon": "https://jkusa87-art.github.io/gry/img/miotla.png",
+      "category": "rozrywka",
+      "group": {
+        "pl": "Zręcznościowe",
+        "en": "Arcade",
+        "de": "Arcade",
+        "fr": "Arcade",
+        "es": "Arcade",
+        "it": "Arcade",
+        "pt": "Arcade",
+        "nl": "Arcade",
+        "cs": "Akční hry",
+        "sk": "Akčné hry",
+        "uk": "Аркади",
+        "ru": "Аркады",
+        "tr": "Arcade",
+        "zh": "街机游戏"
+      }
     }
   ]
 }
