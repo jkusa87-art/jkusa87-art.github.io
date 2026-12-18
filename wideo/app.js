@@ -51,6 +51,7 @@
     trash: ic('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'),
     queue: ic('<path d="M4 6h16M4 12h10M4 18h7"/><path d="M17 15v6M14 18h6"/>'),
     folder: ic('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'),
+    pip: ic('<rect x="3" y="5" width="18" height="14" rx="2"/><rect x="12" y="11" width="7" height="6" rx="1" fill="currentColor"/>'),
     cast: ic('<path d="M3 8V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><path d="M3 12a8 8 0 0 1 8 8M3 16a4 4 0 0 1 4 4"/><circle cx="3.5" cy="20" r=".8" fill="currentColor"/>'),
     gear: ic('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'),
     user: ic('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'),
@@ -423,6 +424,7 @@
   const main = $('#main');
 
   function go(name, arg, replace) {
+    if (name !== 'watch' && android && window.PakerAndroid.setWatching) window.PakerAndroid.setWatching(false);
     if (player && name !== 'watch') { savePos(); clearInterval(posTimer); try { player.destroy(); } catch (e) { /* nic */ } player = null; }
     view = { name, arg: arg == null ? null : arg };
     const st = { v: name, a: view.arg };
@@ -447,6 +449,7 @@
     main.querySelectorAll('.sgo').forEach((b) => { b.onclick = () => openSite(SITES[+b.dataset.i]); });
     main.querySelectorAll('.sext').forEach((b) => { b.onclick = () => openExt(SITES[+b.dataset.i].u); });
   }
+  window.onPip = (on) => { document.body.classList.toggle('pip', !!on); setTimeout(() => { if (view.name === 'watch') layoutWatch(); }, 150); };
   window.addEventListener('popstate', (e) => { const s = e.state; if (s && s.v) go(s.v, s.a, true); });
   document.querySelectorAll('#nav button').forEach((b) => { b.onclick = () => go(b.dataset.v); });
   $('#logo').onclick = () => go('home');
@@ -635,8 +638,8 @@
     const w = $('#watch'); if (!w) return;
     const box = $('#pbox'), wide = main.clientWidth > 900;
     w.classList.toggle('wide', wide);
-    const availW = wide ? main.clientWidth - 360 - 16 : main.clientWidth;
-    const availH = wide ? main.clientHeight : main.clientHeight - 150;
+    const availW = wide && !document.body.classList.contains('pip') ? main.clientWidth - 360 - 16 : main.clientWidth;
+    const availH = wide || document.body.classList.contains('pip') ? main.clientHeight : main.clientHeight - 150;
     let pw = availW, ph = pw * 9 / 16;
     if (ph > availH) { ph = availH; pw = ph * 16 / 9; }
     box.style.width = Math.floor(pw) + 'px'; box.style.height = Math.floor(ph) + 'px';
@@ -653,6 +656,7 @@
           <button class="btn sm" id="wCopy">${ICO.link}<span>${T('Kopiuj link')}</span></button>
           <select class="rate" id="wRate" title="${T('Prędkość')}" aria-label="${T('Prędkość')}">${[0.5, 0.75, 1, 1.25, 1.5, 1.75, 2].map((r) => `<option value="${r}"${store.get('rate', 1) === r ? ' selected' : ''}>${r}×</option>`).join('')}</select>
           <button class="btn sm" id="wSleep">${ICO.later}<span>${T('Timer snu')}${sleepEnd ? ' · ' + T('{n} min', { n: Math.max(1, Math.ceil((sleepEnd - Date.now()) / 6e4)) }) : ''}</span></button>
+          ${android && window.PakerAndroid.enterPip ? `<button class="btn sm" id="wPip">${ICO.pip}<span>${T('Obraz w obrazie')}</span></button>` : ''}
           <button class="btn sm" id="wCast">${ICO.cast}<span>${T('Prześlij na telewizor')}</span></button>
           <button class="btn sm" id="wYt">${ICO.ext}<span>${T('Otwórz na YouTube')}</span></button>
           ${(desktop || android) ? `<button class="btn sm" id="wBr">${ICO.ext}<span>${T('Otwórz w Brave')}</span></button>` : ''}
@@ -664,6 +668,7 @@
     if ($('#wNext')) $('#wNext').onclick = playNext;
     $('#wQ').onclick = () => addQueue(curVideo);
     $('#wCast').onclick = openCast;
+    if ($('#wPip')) $('#wPip').onclick = () => window.PakerAndroid.enterPip();
     $('#wSleep').onclick = openSleep;
     $('#wRate').onchange = (e) => { store.set('rate', +e.target.value); try { player.setPlaybackRate(+e.target.value); } catch (er) { /* odtwarzacz niegotowy */ } };
     $('#wCopy').onclick = () => copy('https://youtu.be/' + curVideo.id);
@@ -687,6 +692,7 @@
       events: {
         onReady: (e) => { try { e.target.setPlaybackRate(store.get('rate', 1)); } catch (er) { /* bez zmiany prędkości */ } },
         onStateChange: (e) => {
+          if (android && window.PakerAndroid.setWatching) window.PakerAndroid.setWatching(e.data === 1);
           if (e.data === 2 || e.data === 0) savePos();
           if (e.data === 1) { try { const r = store.get('rate', 1); if (player.getPlaybackRate() !== r) player.setPlaybackRate(r); } catch (er) { /* nic */ } }
           if (e.data === 0 && !curVideo.list && (queueLen() || (store.get('ap', true) && nextOf(curVideo.id)))) playNext();

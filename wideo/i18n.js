@@ -133,7 +133,8 @@
     "Dodaj": ["Add", "Hinzufügen", "Ajouter", "Añadir", "Aggiungi", "Adicionar", "Toevoegen", "Přidat", "Pridať", "Додати", "Добавить", "Ekle", "添加"],
     "Usuń folder": ["Delete folder", "Ordner löschen", "Supprimer le dossier", "Eliminar carpeta", "Elimina cartella", "Eliminar pasta", "Map verwijderen", "Smazat složku", "Odstrániť priečinok", "Видалити теку", "Удалить папку", "Klasörü sil", "删除文件夹"],
     "Foldery kanału": ["Channel folders", "Ordner des Kanals", "Dossiers de la chaîne", "Carpetas del canal", "Cartelle del canale", "Pastas do canal", "Mappen van het kanaal", "Složky kanálu", "Priečinky kanála", "Теки каналу", "Папки канала", "Kanal klasörleri", "频道文件夹"],
-    "Przypisz do folderu": ["Assign to folder", "Ordner zuweisen", "Ajouter à un dossier", "Asignar a carpeta", "Assegna a cartella", "Atribuir a pasta", "Aan map toewijzen", "Přiřadit do složky", "Priradiť do priečinka", "Додати до теки", "Добавить в папку", "Klasöre ata", "分配到文件夹"]
+    "Przypisz do folderu": ["Assign to folder", "Ordner zuweisen", "Ajouter à un dossier", "Asignar a carpeta", "Assegna a cartella", "Atribuir a pasta", "Aan map toewijzen", "Přiřadit do složky", "Priradiť do priečinka", "Додати до теки", "Добавить в папку", "Klasöre ata", "分配到文件夹"],
+    "Obraz w obrazie": ["Picture-in-picture", "Bild-in-Bild", "Image dans l’image", "Imagen en imagen", "Picture-in-picture", "Imagem na imagem", "Beeld-in-beeld", "Obraz v obraze", "Obraz v obraze", "Картинка в картинці", "Картинка в картинке", "Pencere içinde pencere", "画中画"]
   };
   function pick(saved, system) {
     if (NAMES[saved]) return saved;
