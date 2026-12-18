@@ -5159,6 +5159,79 @@
         "tr": "Arcade",
         "zh": "街机游戏"
       }
+    },
+    {
+      "id": "wieze",
+      "name": "Wieże",
+      "nameEn": "Towers",
+      "names": {
+        "pl": "Wieże",
+        "en": "Towers",
+        "de": "Türme",
+        "fr": "Tours",
+        "es": "Torres",
+        "it": "Torri",
+        "pt": "Torres",
+        "nl": "Torens",
+        "cs": "Věže",
+        "sk": "Veže",
+        "uk": "Вежі",
+        "ru": "Башни",
+        "tr": "Kuleler",
+        "zh": "塔防"
+      },
+      "tagline": {
+        "pl": "obroń portal przed robotami",
+        "en": "defend the portal from robots",
+        "de": "verteidige das Portal gegen Roboter",
+        "fr": "défends le portail contre les robots",
+        "es": "defiende el portal de los robots",
+        "it": "difendi il portale dai robot",
+        "pt": "defenda o portal dos robôs",
+        "nl": "verdedig het portaal tegen robots",
+        "cs": "braň portál před roboty",
+        "sk": "bráň portál pred robotmi",
+        "uk": "захисти портал від роботів",
+        "ru": "защити портал от роботов",
+        "tr": "portalı robotlardan koru",
+        "zh": "保卫传送门,抵御机器人"
+      },
+      "description": {
+        "pl": "Czarownica Paker broni portalu. Stawiaj magiczne wieże przy ścieżce, ulepszaj je i odeprzyj 15 fal robotów z szefami na czele.",
+        "en": "The Paker witch defends the portal. Build magic towers along the path, upgrade them and hold off 15 waves of robots, bosses included.",
+        "de": "Die Paker-Hexe verteidigt das Portal. Baue Zaubertürme am Weg, rüste sie auf und wehre 15 Roboterwellen samt Bossen ab.",
+        "fr": "La sorcière Paker défend le portail. Bâtissez des tours magiques le long du chemin, améliorez-les et repoussez 15 vagues de robots et leurs boss.",
+        "es": "La bruja Paker defiende el portal. Construye torres mágicas junto al camino, mejóralas y resiste 15 oleadas de robots, con jefes incluidos.",
+        "it": "La strega Paker difende il portale. Costruisci torri magiche lungo il sentiero, potenziale e respingi 15 ondate di robot, boss compresi.",
+        "pt": "A bruxa Paker defende o portal. Construa torres mágicas ao longo do caminho, melhore-as e resista a 15 ondas de robôs, com chefes incluídos.",
+        "nl": "De Paker-heks verdedigt het portaal. Bouw magische torens langs het pad, upgrade ze en sla 15 robotgolven af, inclusief bazen.",
+        "cs": "Čarodějnice Paker brání portál. Stavte kouzelné věže podél cesty, vylepšujte je a odražte 15 vln robotů včetně bossů.",
+        "sk": "Čarodejnica Paker bráni portál. Stavajte čarovné veže pozdĺž cesty, vylepšujte ich a odrazte 15 vĺn robotov vrátane bossov.",
+        "uk": "Відьма Пакер захищає портал. Будуйте чарівні вежі вздовж стежки, покращуйте їх і відіб’йте 15 хвиль роботів разом із босами.",
+        "ru": "Ведьма Пакер защищает портал. Стройте волшебные башни вдоль тропы, улучшайте их и отразите 15 волн роботов, включая боссов.",
+        "tr": "Paker cadısı portalı koruyor. Yol boyunca sihirli kuleler kurun, geliştirin ve patronlar dahil 15 robot dalgasını püskürtün.",
+        "zh": "Paker 女巫守卫传送门。沿路建造魔法塔并升级,抵御 15 波机器人进攻,其中包括首领。"
+      },
+      "game": "wieze",
+      "web": "https://jkusa87-art.github.io/gry/#wieze",
+      "icon": "https://jkusa87-art.github.io/gry/img/wieze.png",
+      "category": "rozrywka",
+      "group": {
+        "pl": "Zręcznościowe",
+        "en": "Arcade",
+        "de": "Arcade",
+        "fr": "Arcade",
+        "es": "Arcade",
+        "it": "Arcade",
+        "pt": "Arcade",
+        "nl": "Arcade",
+        "cs": "Akční hry",
+        "sk": "Akčné hry",
+        "uk": "Аркади",
+        "ru": "Аркады",
+        "tr": "Arcade",
+        "zh": "街机游戏"
+      }
     }
   ]
 }
