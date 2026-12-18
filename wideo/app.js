@@ -49,6 +49,7 @@
     plus: ic('<path d="M12 5v14M5 12h14"/>'),
     check: ic('<path d="M5 12l5 5 9-10"/>'),
     trash: ic('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'),
+    cast: ic('<path d="M3 8V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><path d="M3 12a8 8 0 0 1 8 8M3 16a4 4 0 0 1 4 4"/><circle cx="3.5" cy="20" r=".8" fill="currentColor"/>'),
     gear: ic('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'),
     user: ic('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'),
   };
@@ -130,6 +131,8 @@
 
   /* ====================== źródła list (paginowane) ====================== */
   const CATS = [['', 'Wszystkie'], ['10', 'Muzyka'], ['20', 'Gry'], ['25', 'Wiadomości'], ['28', 'Nauka i technika'], ['17', 'Sport'], ['24', 'Rozrywka']];
+  let flt = { type: '', dur: '', when: '' };
+  const WHEN = { day: 1, week: 7, month: 30, year: 365 };
   const SRC = {
     home: (cat) => ({ title: T('Na czasie'), needs: 'api', chips: CATS, chip: cat || '', async page(tok) {
       const p = { part: 'snippet,contentDetails,statistics', chart: 'mostPopular', regionCode: REGION, maxResults: 50, hl: LANG, pageToken: tok || '' };
@@ -137,8 +140,11 @@
       const j = await api('videos', p);
       return { items: (j.items || []).map(vItem), next: j.nextPageToken };
     } }),
-    search: (q) => ({ title: T('Wyniki: „{q}”', { q }), needs: 'api', async page(tok) {
-      const j = await api('search', { part: 'snippet', q, type: 'video,channel,playlist', maxResults: 25, safeSearch: 'moderate', relevanceLanguage: LANG, regionCode: REGION, pageToken: tok || '' });
+    search: (q) => ({ title: T('Wyniki: „{q}”', { q }), needs: 'api', filters: true, async page(tok) {
+      const sp = { part: 'snippet', q, type: flt.dur ? 'video' : (flt.type || 'video,channel,playlist'), maxResults: 25, safeSearch: 'moderate', relevanceLanguage: LANG, regionCode: REGION, pageToken: tok || '' };
+      if (flt.dur) sp.videoDuration = flt.dur;
+      if (flt.when) sp.publishedAfter = new Date(Date.now() - WHEN[flt.when] * 864e5).toISOString();
+      const j = await api('search', sp);
       const items = (j.items || []).map((x) => {
         const s = x.snippet || {}, k = x.id.kind.split('#')[1];
         if (k === 'channel') return { kind: 'channel', id: x.id.channelId, title: s.title, thumb: best(s.thumbnails), desc: s.description };
@@ -223,7 +229,7 @@
   <header>
     <img class="logo" id="logo" src="icon.png" alt="">
     <div class="ttl"><h1>${esc(NAME)}</h1><small>${T('YouTube w oknie Paker')}</small></div>
-    <form id="sf" class="sf" role="search"><input id="q" type="search" autocomplete="off" placeholder="${T('Szukaj albo wklej link do filmu')}" aria-label="${T('Szukaj')}"><button class="ib" title="${T('Szukaj')}" aria-label="${T('Szukaj')}">${ICO.search}</button></form>
+    <form id="sf" class="sf" role="search"><input id="q" type="search" autocomplete="off" list="qh" placeholder="${T('Szukaj albo wklej link do filmu')}" aria-label="${T('Szukaj')}"><button class="ib" title="${T('Szukaj')}" aria-label="${T('Szukaj')}">${ICO.search}</button><datalist id="qh"></datalist></form>
     <span class="gw"><button class="ib gear" id="gear" title="${T('Ustawienia')}" aria-label="${T('Ustawienia')}">${ICO.gear}</button></span>
     <div id="acct" class="acct"></div>
     <select id="lang" hidden aria-label="${T('Język')}">${Object.keys(I.NAMES).map((c) => `<option value="${c}"${c === LANG ? ' selected' : ''}>${I.NAMES[c]}</option>`).join('')}</select>
@@ -279,18 +285,47 @@
     }
   }
 
+  /* ====================== przesyłanie na telewizor ====================== */
+  function openCast() {
+    const id = curVideo.id; try { if (player && player.pauseVideo) player.pauseVideo(); } catch (e) { /* nic */ }
+    const ov = document.createElement('div'); ov.className = 'mod';
+    const yt = 'https://www.youtube.com/watch?v=' + id + (curVideo.list ? '&list=' + curVideo.list : '');
+    let body;
+    if (android && window.PakerAndroid.openYouTubeApp) {
+      body = `<p>${T('Przycisk Cast jest w aplikacji YouTube. Przesyła obraz i dźwięk na telewizor z Chromecastem lub Android TV.')}</p>
+        <button class="btn pri" id="cApp">${ICO.cast}<span>${T('Otwórz w aplikacji YouTube')}</span></button>
+        <button class="btn" id="cMir">${ICO.cast}<span>${T('Odbicie ekranu na telewizor')}</span></button>
+        <small>${T('Telefon i telewizor muszą być w tej samej sieci Wi‑Fi.')}</small>`;
+    } else {
+      body = `<p>${T('Ten odtwarzacz nie ma własnego Cast – YouTube pozwala przesyłać filmy tylko ze swoich aplikacji i z przeglądarki Chrome/Brave (menu → Prześlij).')}</p>
+        ${desktop && window.paker.openInBrave ? `<button class="btn pri" id="cBr">${ICO.ext}<span>${T('Otwórz w Brave')}</span></button>` : ''}
+        <button class="btn" id="cYt">${ICO.ext}<span>${T('Otwórz na YouTube')}</span></button>`;
+    }
+    ov.innerHTML = `<div class="mbox" role="dialog" aria-modal="true"><h3>${T('Prześlij na telewizor')}</h3>${body}<button class="btn sm mx" id="cX">${T('Gotowe')}</button></div>`;
+    document.body.appendChild(ov);
+    const close = () => ov.remove();
+    ov.onclick = (e) => { if (e.target === ov) close(); };
+    $('#cX').onclick = close;
+    if ($('#cApp')) $('#cApp').onclick = () => { window.PakerAndroid.openYouTubeApp(id); close(); };
+    if ($('#cMir')) $('#cMir').onclick = () => { window.PakerAndroid.openCastSettings(); close(); };
+    if ($('#cBr')) $('#cBr').onclick = () => { window.paker.openInBrave('https://jkusa87-art.github.io/wideo/?v=' + id + (curVideo.list ? '&list=' + encodeURIComponent(curVideo.list) : '')); close(); };
+    if ($('#cYt')) $('#cYt').onclick = () => { openExt(yt); close(); };
+  }
+
   /* ====================== ustawienia ====================== */
   function openSettings() {
     if ($('.setm')) { $('.setm').remove(); return; }
     const m = document.createElement('div'); m.className = 'menu setm';
     m.innerHTML = `<label class="srow">${T('Język')}<select id="sLang">${Object.keys(I.NAMES).map((c) => `<option value="${c}"${c === LANG ? ' selected' : ''}>${I.NAMES[c]}</option>`).join('')}</select></label>
+      <label class="srow chk"><input type="checkbox" id="sAp"><span>${T('Autoodtwarzanie następnego z listy')}</span></label>
       ${desktop && window.paker.getAdblock ? `<label class="srow chk"><input type="checkbox" id="sAd"><span>${T('Blokada reklam')}</span></label><small id="sAdN" hidden>${T('Zmiana zadziała po ponownym uruchomieniu programu.')}</small>` : ''}
       <hr><button id="sHist">${ICO.trash} ${T('Wyczyść historię')}</button><button id="sLater">${ICO.trash} ${T('Wyczyść „Do obejrzenia”')}</button><button id="sPos">${ICO.trash} ${T('Zapomnij miejsca oglądania')}</button>`;
     $('.gw').appendChild(m);
     $('#sLang').onchange = (e) => { try { localStorage.setItem('paker-lang', e.target.value); } catch (er) { /* brak */ } location.reload(); };
+    $('#sAp').checked = store.get('ap', true); $('#sAp').onchange = (e) => store.set('ap', e.target.checked);
     if ($('#sAd')) window.paker.getAdblock().then((on) => { $('#sAd').checked = on !== false; $('#sAd').onchange = (e) => { window.paker.setAdblock(e.target.checked); $('#sAdN').hidden = false; }; }).catch(() => {});
     const done = (k, v) => { store.set(k, v); toast(T('Gotowe')); if (view.name === 'history' || view.name === 'later') go(view.name, null, true); m.remove(); };
-    $('#sHist').onclick = () => done('history', []);
+    $('#sHist').onclick = () => { store.set('sh', []); fillSearchHist(); done('history', []); };
     $('#sLater').onclick = () => done('later', []);
     $('#sPos').onclick = () => done('pos', {});
     setTimeout(() => document.addEventListener('click', function off(e) { if (!m.contains(e.target) && !e.target.closest('#gear')) { m.remove(); document.removeEventListener('click', off); } }), 0);
@@ -342,6 +377,15 @@
     if (src.local) t += `<button class="btn sm danger" id="clr">${ICO.trash}<span>${T('Wyczyść')}</span></button>`;
     h.innerHTML = t;
     h.querySelectorAll('.seg button').forEach((b) => { b.onclick = () => go(b.dataset.t, null, true); });
+    if (src.filters) {
+      const opt = (v, l, cur) => `<option value="${v}"${cur === v ? ' selected' : ''}>${esc(T(l))}</option>`;
+      const f = document.createElement('div'); f.className = 'flt';
+      f.innerHTML = `<select data-f="type" ${flt.dur ? 'disabled' : ''} aria-label="${T('Filmy')}">${opt('', 'Wszystko', flt.type)}${opt('video', 'Filmy', flt.dur ? 'video' : flt.type)}${opt('playlist', 'Playlisty', flt.type)}${opt('channel', 'Kanały', flt.type)}</select>
+        <select data-f="dur">${opt('', 'Każdy czas', flt.dur)}${opt('short', 'Poniżej 4 min', flt.dur)}${opt('medium', '4–20 min', flt.dur)}${opt('long', 'Powyżej 20 min', flt.dur)}</select>
+        <select data-f="when">${opt('', 'Każda data', flt.when)}${opt('day', 'Dzisiaj', flt.when)}${opt('week', 'Ten tydzień', flt.when)}${opt('month', 'Ten miesiąc', flt.when)}${opt('year', 'Ten rok', flt.when)}</select>`;
+      h.appendChild(f);
+      f.querySelectorAll('select').forEach((el) => { el.onchange = () => { flt[el.dataset.f] = el.value; if (el.dataset.f === 'dur' && el.value) flt.type = 'video'; go('search', view.arg, true); }; });
+    }
     h.querySelectorAll('.chips button').forEach((b) => { b.onclick = () => go('home', b.dataset.c, true); });
     if ($('#playAll')) $('#playAll').onclick = () => { const f = items.find((x) => x.kind === 'video'); if (f) go('watch', { id: f.id, list: src.playAll }); };
     if ($('#chYt')) $('#chYt').onclick = () => openExt('https://www.youtube.com/channel/' + chInfo.id);
@@ -428,8 +472,16 @@
   }
   let rT; window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { if (view.name !== 'watch') { const first = pageIx * perPage; draw(); pageIx = Math.floor(first / perPage); draw(); } else layoutWatch(); }, 120); });
 
+  let ctx = null; // lista, z której otwarto film – po jego końcu gra następny
+  function nextOf(id) {
+    if (!ctx) return null;
+    const i = ctx.findIndex((x) => x.id === id);
+    return i >= 0 && ctx[i + 1] ? ctx[i + 1] : null;
+  }
+  function playNext() { const n = nextOf(curVideo.id); if (n) go('watch', { id: n.id, title: n.title, ch: n.ch, chId: n.chId, thumb: n.thumb }); }
   function openItem(x) {
     if (!x) return;
+    if (x.kind === 'video') ctx = items.filter((y) => y.kind === 'video');
     if (x.kind === 'video') go('watch', { id: x.id, list: x.list || null, title: x.title, ch: x.ch, chId: x.chId, thumb: x.thumb });
     else if (x.kind === 'channel') go('channel', x.id);
     else if (x.kind === 'playlist') go('playlist', x.id);
@@ -493,8 +545,10 @@
       <div class="info"><h2 id="vt">${esc(a.title || '')}</h2>
         <div class="vm"><a class="chl" id="vch">${esc(a.ch || '')}</a><span id="vs"></span></div>
         <div class="row">
+          ${nextOf(a.id) ? `<button class="btn sm" id="wNext">${ICO.next}<span>${T('Następny film')}</span></button>` : ''}
           <button class="btn sm" id="wLater">${inLater(a.id) ? ICO.check : ICO.later}<span>${T('Do obejrzenia')}</span></button>
           <button class="btn sm" id="wCopy">${ICO.link}<span>${T('Kopiuj link')}</span></button>
+          <button class="btn sm" id="wCast">${ICO.cast}<span>${T('Prześlij na telewizor')}</span></button>
           <button class="btn sm" id="wYt">${ICO.ext}<span>${T('Otwórz na YouTube')}</span></button>
           ${(desktop || android) ? `<button class="btn sm" id="wBr">${ICO.ext}<span>${T('Otwórz w Brave')}</span></button>` : ''}
         </div>
@@ -502,6 +556,8 @@
     layoutWatch();
     $('#vch').onclick = () => { if (curVideo.chId) go('channel', curVideo.chId); };
     $('#wLater').onclick = () => { toggleLater(curVideo); $('#wLater').innerHTML = (inLater(curVideo.id) ? ICO.check : ICO.later) + `<span>${T('Do obejrzenia')}</span>`; };
+    if ($('#wNext')) $('#wNext').onclick = playNext;
+    $('#wCast').onclick = openCast;
     $('#wCopy').onclick = () => copy('https://youtu.be/' + curVideo.id);
     if ($('#wBr')) $('#wBr').onclick = () => {
       try { if (player && player.pauseVideo) player.pauseVideo(); } catch (e) { /* nic */ }
@@ -522,6 +578,7 @@
       events: {
         onStateChange: (e) => {
           if (e.data === 2 || e.data === 0) savePos();
+          if (e.data === 0 && !curVideo.list && store.get('ap', true) && nextOf(curVideo.id)) playNext();
           if (e.data === 1) { // gra – w playliście film mógł się zmienić
             const d = player.getVideoData && player.getVideoData();
             if (d && d.video_id && d.video_id !== curVideo.id) { curVideo = { id: d.video_id, list: curVideo.list, title: d.title, ch: d.author }; details(); }
@@ -567,6 +624,23 @@
     toast(t);
   }
 
+  /* ====================== skróty klawiszowe ====================== */
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const t = e.target, typing = t && /^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName);
+    if (e.key === '/' && !typing) { e.preventDefault(); $('#q').focus(); return; }
+    if (typing || view.name !== 'watch' || !player || !player.getPlayerState) return;
+    const k = e.key.toLowerCase();
+    try {
+      if (k === ' ' || k === 'k') { e.preventDefault(); player.getPlayerState() === 1 ? player.pauseVideo() : player.playVideo(); }
+      else if (k === 'arrowright' || k === 'l') { e.preventDefault(); player.seekTo(player.getCurrentTime() + 5, true); }
+      else if (k === 'arrowleft' || k === 'j') { e.preventDefault(); player.seekTo(Math.max(0, player.getCurrentTime() - 5), true); }
+      else if (k === 'm') { player.isMuted() ? player.unMute() : player.mute(); }
+      else if (k === 'f') { const f = $('#pbox'); if (document.fullscreenElement) document.exitFullscreen(); else if (f.requestFullscreen) f.requestFullscreen(); }
+      else if (k === 'n' && nextOf(curVideo.id)) playNext();
+    } catch (er) { /* odtwarzacz niegotowy */ }
+  });
+
   /* ====================== wyszukiwanie i linki ====================== */
   function parseLink(s) {
     s = s.trim();
@@ -582,6 +656,9 @@
     if (list) return { playlist: list };
     return null;
   }
+  function fillSearchHist() { $('#qh').innerHTML = store.get('sh', []).map((x) => `<option value="${esc(x)}">`).join(''); }
+  function addSearch(q) { const l = store.get('sh', []).filter((x) => x !== q); l.unshift(q); store.set('sh', l.slice(0, 15)); fillSearchHist(); }
+  fillSearchHist();
   $('#sf').onsubmit = (e) => {
     e.preventDefault();
     const q = $('#q').value.trim(); if (!q) return;
@@ -589,6 +666,8 @@
     if (l && l.id) { go('watch', { id: l.id, list: l.list }); $('#q').value = ''; return; }
     if (l && l.playlist) { go('playlist', l.playlist); return; }
     if (l && l.channel) { go('channel', l.channel); return; }
+    flt = { type: '', dur: '', when: '' };
+    addSearch(q);
     go('search', q);
   };
 
