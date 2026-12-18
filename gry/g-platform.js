@@ -256,7 +256,7 @@ function platformer() {
   }
   function drawPlayer() {
     if (P.inv > 0 && Math.floor(tNow * 14) % 2 && state === 'run') return;
-    const im = spr('sp-witch'), h = P.h + 16, w = im ? h * im.width / im.height : P.w;
+    const im = av(P.on ? (Math.abs(P.vx) > 10 ? 'run' : 'idle') : 'jump'), h = P.h + 16, w = im ? h * im.width / im.height : P.w;
     const bob = P.on && Math.abs(P.vx) > 10 ? Math.abs(Math.sin(P.anim)) * 2 : 0, tilt = P.on ? Math.sin(P.anim) * .05 : (P.vy < 0 ? -.08 : .06);
     ctx.save(); ctx.translate(P.x + P.w / 2, P.y + P.h - bob); ctx.scale(P.face, 1); ctx.rotate(tilt * P.face);
     if (!P.on && state !== 'dying') ctx.scale(.94, 1.07);

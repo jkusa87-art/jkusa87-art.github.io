@@ -165,7 +165,7 @@ function galaxy() {
 
   // ── rysowanie ──
   function drawShip(x, y, s = 1) {
-    const im = spr('sp-witch');
+    const im = av('fly');
     if (!im) return drawShipOld(x, y, s);
     ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
     // iskry z miotły
