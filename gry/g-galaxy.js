@@ -165,6 +165,18 @@ function galaxy() {
 
   // ── rysowanie ──
   function drawShip(x, y, s = 1) {
+    const im = spr('sp-witch');
+    if (!im) return drawShipOld(x, y, s);
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+    // iskry z miotły
+    for (let i = 0; i < 7; i++) { const k = ((tNow * 2.4 + i / 7) % 1), a = 1 - k; ctx.globalAlpha = a * .9; ctx.fillStyle = i % 2 ? '#ffd23f' : '#ff7a1a'; ctx.shadowColor = '#ff7a1a'; ctx.shadowBlur = 8; ctx.beginPath(); ctx.arc(-9 + Math.sin(i * 5 + tNow * 9) * 4, 22 + k * 26, 2.8 * a + .6, 0, 7); ctx.fill(); }
+    ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+    ctx.translate(0, Math.sin(tNow * 5) * 1.5); ctx.rotate(-.36);
+    ctx.shadowColor = '#f08a24'; ctx.shadowBlur = 10;
+    const h = 62, w = h * im.width / im.height; ctx.drawImage(im, -w / 2 - 2, -h * .55, w, h);
+    ctx.restore();
+  }
+  function drawShipOld(x, y, s = 1) {
     ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
     const fl = 6 + Math.sin(tNow * 40) * 3; ctx.fillStyle = '#5fd7ff'; ctx.shadowColor = '#5fd7ff'; ctx.shadowBlur = 10;
     ctx.beginPath(); ctx.moveTo(-5, 12); ctx.lineTo(0, 12 + fl); ctx.lineTo(5, 12); ctx.fill();

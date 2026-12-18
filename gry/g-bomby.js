@@ -231,13 +231,11 @@ function bomby() {
     if (P.inv > 0 && Math.floor(tNow * 16) % 2) return;
     const im = spr('sp-robot'), by = P.y + 12, bob = (keys.l || keys.r || keys.u || keys.d) ? Math.abs(Math.sin(P.anim)) * 2 : 0;
     ctx.fillStyle = '#00000066'; ctx.beginPath(); ctx.ellipse(P.x, by, 11, 4, 0, 0, 7); ctx.fill();
-    ctx.save(); ctx.translate(P.x, by - bob); if (P.face === 'w') ctx.scale(-1, 1);
-    if (im) ctx.drawImage(im, -14, -31, 28, 31); else { ctx.fillStyle = '#f08a24'; ctx.fillRect(-9, -22, 18, 22); }
-    ctx.restore();
+    if (!drawWitch(ctx, P.x, by - bob, 38, P.face === 'w')) { ctx.fillStyle = '#f08a24'; ctx.fillRect(P.x - 9, by - bob - 22, 18, 22); }
   }
   function hud() {
     ctx.fillStyle = '#0d0d10'; ctx.fillRect(0, 0, W, HUD); ctx.fillStyle = '#f08a2455'; ctx.fillRect(0, HUD - 2, W, 2);
-    const im = spr('sp-robot'); for (let i = 0; i < Math.min(5, lives); i++) if (im) ctx.drawImage(im, 10 + i * 20, 7, 17, 19);
+    for (let i = 0; i < Math.min(5, lives); i++) drawBust(ctx, 8 + i * 23, 6, 21);
     ctx.textBaseline = 'middle'; ctx.font = '700 14px ' + FONT; ctx.textAlign = 'left';
     ctx.fillStyle = '#5fd7ff'; ctx.fillText('+ ×' + maxB, 124, 17); ctx.fillStyle = '#ff9a4a'; ctx.fillText('≋ ×' + range, 180, 17); ctx.fillStyle = '#ffd23f'; ctx.fillText('» ×' + spd, 236, 17);
     ctx.fillStyle = '#ffd2a3'; ctx.fillText(tr('Poziom ', 'Level ') + (level + 1), 300, 17);
@@ -276,8 +274,8 @@ function bomby() {
   addEventListener('keyup', up); addEventListener('blur', blur);
   cb.c.onpointerdown = () => { if (state !== 'run') go(); else drop(); };
   $('#actions').append(button(tr('Nowa gra', 'New game'), fresh, 'primary'), button('?', () => modal('Bomby',
-    tr('Robot Paker rozsadza skrzynie. Podkładaj bomby – po chwili wybuchają krzyżem płomieni, który niszczy skrzynie i wrogów, ale też rani ciebie. Wybuch jednej bomby zapala kolejne. W jednej ze skrzyń ukryte jest wyjście; gdy je odkryjesz i pokonasz wszystkich wrogów, wejdź w nie, by przejść dalej. Z niektórych skrzyń wypadają ulepszenia: + dodatkowa bomba, ≋ większy zasięg, » szybszy ruch. Sterowanie: strzałki/WASD – ruch, spacja lub X – bomba. Na telefonie: krzyżak i przycisk bomby.',
-      'The Paker robot blows up crates. Drop bombs – after a moment they explode in a cross of flames that destroys crates and enemies, but hurts you too. One blast sets off the next bomb. An exit is hidden in one of the crates; uncover it, defeat every enemy and step in to move on. Some crates drop upgrades: + extra bomb, ≋ bigger blast, » faster movement. Controls: arrows/WASD move, space or X drops a bomb. On a phone: d-pad and the bomb button.'), [['OK']])));
+    tr('Czarownica Paker rozsadza skrzynie. Podkładaj bomby – po chwili wybuchają krzyżem płomieni, który niszczy skrzynie i wrogów, ale też rani ciebie. Wybuch jednej bomby zapala kolejne. W jednej ze skrzyń ukryte jest wyjście; gdy je odkryjesz i pokonasz wszystkich wrogów, wejdź w nie, by przejść dalej. Z niektórych skrzyń wypadają ulepszenia: + dodatkowa bomba, ≋ większy zasięg, » szybszy ruch. Sterowanie: strzałki/WASD – ruch, spacja lub X – bomba. Na telefonie: krzyżak i przycisk bomby.',
+      'The Paker witch blows up crates. Drop bombs – after a moment they explode in a cross of flames that destroys crates and enemies, but hurts you too. One blast sets off the next bomb. An exit is hidden in one of the crates; uncover it, defeat every enemy and step in to move on. Some crates drop upgrades: + extra bomb, ≋ bigger blast, » faster movement. Controls: arrows/WASD move, space or X drops a bomb. On a phone: d-pad and the bomb button.'), [['OK']])));
   fresh();
   const stopLoop = loop(dt => { update(dt); draw(); });
   return { resize: cb.fit, stop() { stopLoop(); offK(); removeEventListener('keyup', up); removeEventListener('blur', blur); } };

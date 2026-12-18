@@ -259,20 +259,20 @@ function commando() {
   }
   function drawPlayer() {
     if (state === 'run' && P.inv > 0 && Math.floor(tNow * 14) % 2) return;
-    const im = spr('sp-robot'), cx = P.x + P.w / 2, a = aimAngle();
+    const im = spr('sp-witch'), cx = P.x + P.w / 2, a = aimAngle();
     ctx.save();
     if (P.prone) {
       ctx.translate(cx, P.y + P.h); ctx.scale(P.face, 1); ctx.rotate(-Math.PI / 2 * .95);
-      if (im) { const hh = 34, ww = hh * im.width / im.height; ctx.drawImage(im, -ww / 2, -hh, ww, hh); }
-      ctx.restore(); ctx.save(); const [mx, my] = muzzle(a); ctx.strokeStyle = '#16161a'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(cx, my); ctx.lineTo(mx, my); ctx.stroke(); ctx.strokeStyle = theme.acc; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(mx - P.face * 6, my); ctx.lineTo(mx, my); ctx.stroke(); ctx.restore(); return;
+      if (im) { const hh = 42, ww = hh * im.width / im.height; ctx.drawImage(im, -ww / 2, -hh * WY, ww, hh); }
+      ctx.restore(); ctx.save(); const [mx, my] = muzzle(a); ctx.strokeStyle = '#7a4a14'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(cx, my); ctx.lineTo(mx, my); ctx.stroke(); ctx.strokeStyle = theme.acc; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(mx - P.face * 6, my); ctx.lineTo(mx, my); ctx.stroke(); ctx.restore(); return;
     }
-    if (P.spin && state === 'run') { ctx.translate(cx, P.y + P.h / 2); ctx.rotate(P.spin * P.face); if (im) { const hh = 30, ww = hh * im.width / im.height; ctx.drawImage(im, -ww / 2, -hh / 2, ww, hh); } ctx.restore(); return; }
+    if (P.spin && state === 'run') { ctx.translate(cx, P.y + P.h / 2); ctx.rotate(P.spin * P.face); if (im) { const hh = 38, ww = hh * im.width / im.height; ctx.drawImage(im, -ww / 2, -hh / 2, ww, hh); } ctx.restore(); return; }
     if (state === 'dead') { ctx.translate(cx, P.y + P.h / 2); ctx.rotate(P.spin); ctx.globalAlpha = .8; }
     else ctx.translate(cx, P.y + P.h - (P.on && P.vx ? Math.abs(Math.sin(P.anim)) * 2 : 0));
     ctx.save(); ctx.scale(P.face, 1);
-    if (im) { const hh = 44, ww = hh * im.width / im.height; ctx.drawImage(im, -ww / 2, state === 'dead' ? -hh / 2 : -hh, ww, hh); }
+    if (im) { const hh = 50, ww = hh * im.width / im.height; ctx.drawImage(im, -ww / 2, state === 'dead' ? -hh / 2 : -hh * WY, ww, hh); }
     ctx.restore();
-    if (state === 'run') { const my = -P.h + 16, ex = Math.cos(a) * 22, ey = Math.sin(a) * 22; ctx.strokeStyle = '#16161a'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(0, my); ctx.lineTo(ex, my + ey); ctx.stroke(); ctx.strokeStyle = P.weap === 'N' ? theme.acc : '#5fd7ff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ex * .7, my + ey * .7); ctx.lineTo(ex, my + ey); ctx.stroke(); }
+    if (state === 'run') { const my = -P.h + 16, ex = Math.cos(a) * 22, ey = Math.sin(a) * 22; ctx.strokeStyle = '#7a4a14'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(0, my); ctx.lineTo(ex, my + ey); ctx.stroke(); ctx.strokeStyle = P.weap === 'N' ? theme.acc : '#5fd7ff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ex * .7, my + ey * .7); ctx.lineTo(ex, my + ey); ctx.stroke(); }
     ctx.restore();
   }
   function drawBoss() {
@@ -341,7 +341,7 @@ function commando() {
     // pasek
     ctx.save(); ctx.fillStyle = '#0d0d10b0'; rr(ctx, 8, 8, 230, 30, 8); ctx.fill(); ctx.strokeStyle = th.acc + '88'; ctx.lineWidth = 1.5; ctx.stroke();
     ctx.textBaseline = 'middle'; ctx.font = '700 15px ' + FONT; ctx.textAlign = 'left';
-    const im = spr('sp-robot'); for (let i = 0; i < Math.min(5, lives); i++) if (im) ctx.drawImage(im, 16 + i * 18, 13, 16, 18);
+    for (let i = 0; i < Math.min(5, lives); i++) drawBust(ctx, 14 + i * 22, 12, 20);
     ctx.fillStyle = '#5fd7ff'; ctx.fillText(P.weap === 'N' ? '' : P.weap, 112, 24); ctx.fillStyle = '#ffd2a3'; ctx.fillText(tr('Poziom ', 'Level ') + (level + 1), 136, 24);
     ctx.textAlign = 'right'; ctx.fillStyle = '#0d0d10b0'; rr(ctx, W - 128, 8, 120, 30, 8); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#f2f2f4'; ctx.fillText(String(score).padStart(7, '0'), W - 18, 24);
     ctx.restore();
