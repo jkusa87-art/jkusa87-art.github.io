@@ -131,6 +131,7 @@
 
   /* ====================== źródła list (paginowane) ====================== */
   const CATS = [['', 'Wszystkie'], ['10', 'Muzyka'], ['20', 'Gry'], ['25', 'Wiadomości'], ['28', 'Nauka i technika'], ['17', 'Sport'], ['24', 'Rozrywka']];
+  const secs = (d) => String(d).split(':').reduce((a, v) => a * 60 + (+v || 0), 0);
   let flt = { type: '', dur: '', when: '' };
   const WHEN = { day: 1, week: 7, month: 30, year: 365 };
   const SRC = {
@@ -141,7 +142,7 @@
       return { items: (j.items || []).map(vItem), next: j.nextPageToken };
     } }),
     search: (q) => ({ title: T('Wyniki: „{q}”', { q }), needs: 'api', filters: true, async page(tok) {
-      const sp = { part: 'snippet', q, type: flt.dur ? 'video' : (flt.type || 'video,channel,playlist'), maxResults: 25, safeSearch: 'moderate', relevanceLanguage: LANG, regionCode: REGION, pageToken: tok || '' };
+      const sp = { part: 'snippet', q, type: flt.dur ? 'video' : (flt.type || 'video,channel,playlist'), maxResults: 25, safeSearch: 'moderate', relevanceLanguage: store.get('slang', '') || LANG, regionCode: REGION, pageToken: tok || '' };
       if (flt.dur) sp.videoDuration = flt.dur;
       if (flt.when) sp.publishedAfter = new Date(Date.now() - WHEN[flt.when] * 864e5).toISOString();
       const j = await api('search', sp);
@@ -163,7 +164,10 @@
         .map((x) => ({ kind: 'video', id: x.contentDetails.videoId, title: x.snippet.title, ch: x.snippet.channelTitle, chId: x.snippet.channelId, thumb: best(x.snippet.thumbnails), date: x.contentDetails.videoPublishedAt || x.snippet.publishedAt }));
       items.sort((a, b) => String(b.date).localeCompare(String(a.date)));
       items = items.slice(0, 100);
-      return { items: await enrich(items) };
+      items = await enrich(items);
+      if (store.get('hideShorts', false)) items = items.filter((x) => !x.dur || secs(x.dur) > 60);
+      if (store.get('hideSeen', false)) { const seen = new Set(store.get('history', []).map((x) => x.id)); items = items.filter((x) => !seen.has(x.id)); }
+      return { items };
     } }),
     channels: () => ({ title: T('Subskrypcje'), needs: 'login', tabs: [['subs', T('Najnowsze filmy')], ['channels', T('Kanały')]], async page(tok) {
       if (tok) return { items: [] };
@@ -285,6 +289,48 @@
     }
   }
 
+  /* ====================== timer snu ====================== */
+  let sleepT = null, sleepEnd = 0;
+  function setSleep(min) {
+    clearTimeout(sleepT); sleepT = null; sleepEnd = 0;
+    if (min) {
+      sleepEnd = Date.now() + min * 6e4;
+      sleepT = setTimeout(() => { sleepEnd = 0; try { if (player && player.pauseVideo) player.pauseVideo(); } catch (e) { /* nic */ } toast(T('Film zatrzymany przez timer snu.')); const b = $('#wSleep'); if (b) b.querySelector('span').textContent = T('Timer snu'); }, min * 6e4);
+    }
+    const b = $('#wSleep'); if (b) b.querySelector('span').textContent = T('Timer snu') + (min ? ' · ' + T('{n} min', { n: min }) : '');
+  }
+  function modal(html) {
+    const ov = document.createElement('div'); ov.className = 'mod';
+    ov.innerHTML = `<div class="mbox" role="dialog" aria-modal="true">${html}</div>`;
+    document.body.appendChild(ov);
+    ov.onclick = (e) => { if (e.target === ov) ov.remove(); };
+    return ov;
+  }
+  function openSleep() {
+    const ov = modal(`<h3>${T('Timer snu')}</h3>${[15, 30, 60].map((n) => `<button class="btn" data-m="${n}">${T('{n} min', { n })}</button>`).join('')}${sleepEnd ? `<button class="btn" data-m="0">${T('Wyłącz timer')}</button>` : ''}<button class="btn sm mx" id="mX">${T('Gotowe')}</button>`);
+    ov.querySelectorAll('[data-m]').forEach((b) => { b.onclick = () => { setSleep(+b.dataset.m); ov.remove(); }; });
+    $('#mX').onclick = () => ov.remove();
+  }
+  function openBackup() {
+    const data = { app: 'paker-video', history: store.get('history', []), later: store.get('later', []), pos: store.get('pos', {}), sh: store.get('sh', []) };
+    const ov = modal(`<h3>${T('Kopia zapasowa list')}</h3><p>${T('Skopiuj ten tekst, aby przenieść listy na inne urządzenie. Aby wczytać listy, wklej tutaj tekst z innego urządzenia i naciśnij „Wczytaj”.')}</p>
+      <textarea id="bk" rows="6" spellcheck="false"></textarea><div class="mrow"><button class="btn pri" id="bCopy">${ICO.link}<span>${T('Kopiuj')}</span></button><button class="btn" id="bLoad">${T('Wczytaj')}</button><span class="sp"></span><button class="btn sm" id="bX">${T('Gotowe')}</button></div>`);
+    $('#bk').value = JSON.stringify(data);
+    $('#bCopy').onclick = () => copy($('#bk').value);
+    $('#bX').onclick = () => ov.remove();
+    $('#bLoad').onclick = () => {
+      try {
+        const d = JSON.parse($('#bk').value);
+        if (!d || d.app !== 'paker-video') throw new Error('x');
+        const merge = (k, arr) => { const cur = store.get(k, []), ids = new Set(cur.map((x) => x.id)); store.set(k, cur.concat((arr || []).filter((x) => x && x.id && !ids.has(x.id))).slice(0, k === 'later' ? 500 : 300)); };
+        merge('history', d.history); merge('later', d.later);
+        store.set('pos', Object.assign({}, d.pos || {}, store.get('pos', {})));
+        store.set('sh', Array.from(new Set(store.get('sh', []).concat(d.sh || []))).slice(0, 15)); fillSearchHist();
+        toast(T('Wczytano listy.')); ov.remove();
+      } catch (e) { toast(T('To nie wygląda na kopię list.')); }
+    };
+  }
+
   /* ====================== przesyłanie na telewizor ====================== */
   function openCast() {
     const id = curVideo.id; try { if (player && player.pauseVideo) player.pauseVideo(); } catch (e) { /* nic */ }
@@ -317,12 +363,19 @@
     if ($('.setm')) { $('.setm').remove(); return; }
     const m = document.createElement('div'); m.className = 'menu setm';
     m.innerHTML = `<label class="srow">${T('Język')}<select id="sLang">${Object.keys(I.NAMES).map((c) => `<option value="${c}"${c === LANG ? ' selected' : ''}>${I.NAMES[c]}</option>`).join('')}</select></label>
+      <label class="srow">${T('Język wyników wyszukiwania')}<select id="sSl"><option value="">${T('Jak język programu')}</option>${Object.keys(I.NAMES).map((c) => `<option value="${c}"${store.get('slang', '') === c ? ' selected' : ''}>${I.NAMES[c]}</option>`).join('')}</select></label>
       <label class="srow chk"><input type="checkbox" id="sAp"><span>${T('Autoodtwarzanie następnego z listy')}</span></label>
+      <label class="srow chk"><input type="checkbox" id="sCc"><span>${T('Napisy domyślnie włączone')}</span></label>
+      <label class="srow chk"><input type="checkbox" id="sSeen"><span>${T('Ukrywaj obejrzane w subskrypcjach')}</span></label>
+      <label class="srow chk"><input type="checkbox" id="sSh"><span>${T('Ukrywaj Shorts (filmy do 1 min)')}</span></label>
       ${desktop && window.paker.getAdblock ? `<label class="srow chk"><input type="checkbox" id="sAd"><span>${T('Blokada reklam')}</span></label><small id="sAdN" hidden>${T('Zmiana zadziała po ponownym uruchomieniu programu.')}</small>` : ''}
-      <hr><button id="sHist">${ICO.trash} ${T('Wyczyść historię')}</button><button id="sLater">${ICO.trash} ${T('Wyczyść „Do obejrzenia”')}</button><button id="sPos">${ICO.trash} ${T('Zapomnij miejsca oglądania')}</button>`;
+      <hr><button id="sBk">${ICO.link} ${T('Kopia zapasowa list')}</button><button id="sHist">${ICO.trash} ${T('Wyczyść historię')}</button><button id="sLater">${ICO.trash} ${T('Wyczyść „Do obejrzenia”')}</button><button id="sPos">${ICO.trash} ${T('Zapomnij miejsca oglądania')}</button>`;
     $('.gw').appendChild(m);
     $('#sLang').onchange = (e) => { try { localStorage.setItem('paker-lang', e.target.value); } catch (er) { /* brak */ } location.reload(); };
     $('#sAp').checked = store.get('ap', true); $('#sAp').onchange = (e) => store.set('ap', e.target.checked);
+    [['sCc', 'cc'], ['sSeen', 'hideSeen'], ['sSh', 'hideShorts']].forEach(([el, k]) => { $('#' + el).checked = store.get(k, false); $('#' + el).onchange = (e) => store.set(k, e.target.checked); });
+    $('#sSl').onchange = (e) => store.set('slang', e.target.value);
+    $('#sBk').onclick = () => { m.remove(); openBackup(); };
     if ($('#sAd')) window.paker.getAdblock().then((on) => { $('#sAd').checked = on !== false; $('#sAd').onchange = (e) => { window.paker.setAdblock(e.target.checked); $('#sAdN').hidden = false; }; }).catch(() => {});
     const done = (k, v) => { store.set(k, v); toast(T('Gotowe')); if (view.name === 'history' || view.name === 'later') go(view.name, null, true); m.remove(); };
     $('#sHist').onclick = () => { store.set('sh', []); fillSearchHist(); done('history', []); };
@@ -548,6 +601,8 @@
           ${nextOf(a.id) ? `<button class="btn sm" id="wNext">${ICO.next}<span>${T('Następny film')}</span></button>` : ''}
           <button class="btn sm" id="wLater">${inLater(a.id) ? ICO.check : ICO.later}<span>${T('Do obejrzenia')}</span></button>
           <button class="btn sm" id="wCopy">${ICO.link}<span>${T('Kopiuj link')}</span></button>
+          <select class="rate" id="wRate" title="${T('Prędkość')}" aria-label="${T('Prędkość')}">${[0.5, 0.75, 1, 1.25, 1.5, 1.75, 2].map((r) => `<option value="${r}"${store.get('rate', 1) === r ? ' selected' : ''}>${r}×</option>`).join('')}</select>
+          <button class="btn sm" id="wSleep">${ICO.later}<span>${T('Timer snu')}${sleepEnd ? ' · ' + T('{n} min', { n: Math.max(1, Math.ceil((sleepEnd - Date.now()) / 6e4)) }) : ''}</span></button>
           <button class="btn sm" id="wCast">${ICO.cast}<span>${T('Prześlij na telewizor')}</span></button>
           <button class="btn sm" id="wYt">${ICO.ext}<span>${T('Otwórz na YouTube')}</span></button>
           ${(desktop || android) ? `<button class="btn sm" id="wBr">${ICO.ext}<span>${T('Otwórz w Brave')}</span></button>` : ''}
@@ -558,6 +613,8 @@
     $('#wLater').onclick = () => { toggleLater(curVideo); $('#wLater').innerHTML = (inLater(curVideo.id) ? ICO.check : ICO.later) + `<span>${T('Do obejrzenia')}</span>`; };
     if ($('#wNext')) $('#wNext').onclick = playNext;
     $('#wCast').onclick = openCast;
+    $('#wSleep').onclick = openSleep;
+    $('#wRate').onchange = (e) => { store.set('rate', +e.target.value); try { player.setPlaybackRate(+e.target.value); } catch (er) { /* odtwarzacz niegotowy */ } };
     $('#wCopy').onclick = () => copy('https://youtu.be/' + curVideo.id);
     if ($('#wBr')) $('#wBr').onclick = () => {
       try { if (player && player.pauseVideo) player.pauseVideo(); } catch (e) { /* nic */ }
@@ -569,15 +626,18 @@
     $('#wYt').onclick = () => { try { if (player && player.pauseVideo) player.pauseVideo(); } catch (e) { /* nic */ } openExt('https://www.youtube.com/watch?v=' + curVideo.id + (curVideo.list ? '&list=' + curVideo.list : '')); };
     try { await loadYT(); } catch (e) { $('#player').outerHTML = `<div class="empty"><p>${T('Nie udało się wczytać odtwarzacza YouTube. Sprawdź połączenie z internetem.')}</p></div>`; return; }
     if (view.name !== 'watch' || !$('#player')) return;
-    const pv = { autoplay: 1, rel: 0, playsinline: 1, hl: LANG, origin: location.origin };
+    const pv = { autoplay: 1, rel: 0, playsinline: 1, hl: LANG, origin: location.origin, cc_lang_pref: LANG };
+    if (store.get('cc', false)) pv.cc_load_policy = 1;
     if (a.list) { pv.list = a.list; pv.listType = 'playlist'; }
     else { const p = posOf(a.id); if (p) { pv.start = p[0]; toast(T('Wznowiono od {t}', { t: clock(p[0]) })); } }
     clearInterval(posTimer); posTimer = setInterval(() => { if (view.name === 'watch' && player && player.getPlayerState && player.getPlayerState() === 1) savePos(); }, 5000);
     player = new YT.Player('player', {
       width: '100%', height: '100%', videoId: a.id, playerVars: pv,
       events: {
+        onReady: (e) => { try { e.target.setPlaybackRate(store.get('rate', 1)); } catch (er) { /* bez zmiany prędkości */ } },
         onStateChange: (e) => {
           if (e.data === 2 || e.data === 0) savePos();
+          if (e.data === 1) { try { const r = store.get('rate', 1); if (player.getPlaybackRate() !== r) player.setPlaybackRate(r); } catch (er) { /* nic */ } }
           if (e.data === 0 && !curVideo.list && store.get('ap', true) && nextOf(curVideo.id)) playNext();
           if (e.data === 1) { // gra – w playliście film mógł się zmienić
             const d = player.getVideoData && player.getVideoData();
