@@ -175,3 +175,9 @@ header{position:relative}
 .pip main{padding:0}
 .pip .watch,.pip .pcol{gap:0}
 .pip .pbox{border-radius:0}
+
+/* Android TV: obsługa pilotem – wyraźne zaznaczenie, bez drobnych przycisków na kafelkach */
+.tv .lt,.tv #wCast,.tv #wPip,.tv .sext{display:none!important}
+.tv .card:focus,.tv .btn:focus,.tv .nav button:focus,.tv .chips button:focus,.tv .seg button:focus,.tv select:focus,.tv input:focus,.tv .sgo:focus,.tv .gear:focus,.tv .ib:focus{outline:3px solid var(--acc);outline-offset:2px}
+.tv .card:focus{outline:3px solid var(--acc);outline-offset:-3px;background:var(--panel2)}
+#tvc{position:absolute;inset:0;outline:none}
