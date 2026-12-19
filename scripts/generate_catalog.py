@@ -1,0 +1,80 @@
+"""Generate fallback HTML from the same manifest used by Paker Manager."""
+import argparse
+import html
+import json
+from pathlib import Path
+import re
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+START, END = "<!-- CATALOG:START -->", "<!-- CATALOG:END -->"
+
+
+def pl(value):
+    return str(value.get("pl") or value.get("en") or "") if isinstance(value, dict) else str(value or "")
+
+
+def safe_url(url):
+    if not isinstance(url, str):
+        return None
+    try:
+        p = urlsplit(url)
+        if p.scheme == "https" and p.hostname == "jkusa87-art.github.io" and not p.username and not p.password and not p.port:
+            return url
+    except ValueError:
+        pass
+    return None
+
+
+def render(data):
+    cats = data["categories"]
+    apps = data["apps"]
+    ids = set()
+    category_ids = {c["id"] for c in cats}
+    for app in apps:
+        if app["id"] in ids or app["category"] not in category_ids:
+            raise ValueError(f"Duplicate ID or unknown category: {app['id']}")
+        ids.add(app["id"])
+    lines = ['  <section class="fallback-catalog" aria-label="Katalog programów">', '    <h2>Programy i gry</h2>']
+    for category in cats:
+        entries = [a for a in apps if a["category"] == category["id"]]
+        if not entries:
+            continue
+        lines += [f'    <h3>{html.escape(pl(category["name"]))}</h3>', '    <ul>']
+        for app in entries:
+            name = html.escape(pl(app.get("names")) or app["name"])
+            description = html.escape(pl(app.get("description")))
+            links = []
+            repo = app.get("repo")
+            if isinstance(repo, str) and re.fullmatch(r"jkusa87-art/[a-zA-Z0-9_.-]+", repo, flags=re.I):
+                links.append(f'<a href="https://github.com/{repo}/releases/latest">Wydania</a>')
+            web = safe_url(app.get("web"))
+            if web:
+                links.append(f'<a href="{html.escape(web, quote=True)}">Otwórz wersję web</a>')
+            suffix = " · " + " · ".join(links) if links else ""
+            lines.append(f'      <li><strong>{name}</strong> <span class="description">{description}</span>{suffix}</li>')
+        lines.append('    </ul>')
+    lines.append('  </section>')
+    return "\n".join(lines)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    file = ROOT / "index.html"
+    original = file.read_text(encoding="utf-8")
+    if original.count(START) != 1 or original.count(END) != 1:
+        raise ValueError("Missing or repeated catalog markers")
+    prefix, rest = original.split(START)
+    _, suffix = rest.split(END)
+    generated = prefix + START + "\n" + render(json.loads((ROOT / "apps.json").read_text(encoding="utf-8"))) + "\n  " + END + suffix
+    if args.check:
+        if original != generated:
+            raise SystemExit("Static catalog out of date. Run python scripts/generate_catalog.py.")
+    else:
+        file.write_text(generated, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
