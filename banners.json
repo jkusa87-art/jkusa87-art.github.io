@@ -612,6 +612,48 @@
         "linux",
         "web"
       ]
+    },
+    {
+      "id": "audio-discs",
+      "title": "Audio i Płyty by Paker",
+      "titles": {
+        "pl": "Audio i Płyty by Paker",
+        "en": "Audio & Discs by Paker",
+        "de": "Audio & Discs by Paker",
+        "fr": "Audio et Disques by Paker",
+        "es": "Audio y Discos by Paker",
+        "it": "Audio e Dischi by Paker",
+        "pt": "Áudio e Discos by Paker",
+        "nl": "Audio en Schijven by Paker",
+        "cs": "Audio a Disky by Paker",
+        "sk": "Audio a Disky by Paker",
+        "uk": "Аудіо і Диски by Paker",
+        "ru": "Аудио и Диски by Paker",
+        "tr": "Ses ve Diskler by Paker",
+        "zh": "音频与光盘 by Paker"
+      },
+      "text": {
+        "pl": "zgra, przekonwertuje i nagra płytę",
+        "en": "rips, converts and burns discs",
+        "de": "rippt, konvertiert und brennt Discs",
+        "fr": "extrait, convertit et grave des disques",
+        "es": "extrae, convierte y graba discos",
+        "it": "estrae, converte e masterizza dischi",
+        "pt": "extrai, converte e grava discos",
+        "nl": "ript, converteert en brandt schijven",
+        "cs": "zripuje, převede a vypálí disk",
+        "sk": "zripuje, prevedie a napáli disk",
+        "uk": "скопіює, сконвертує й запише диск",
+        "ru": "скопирует, сконвертирует и запишет диск",
+        "tr": "diski aktarır, dönüştürür ve yazar",
+        "zh": "抓取、转换并刻录光盘"
+      },
+      "icon": "banner/audio-discs.png",
+      "url": "https://jkusa87-art.github.io/Audio-Discs-by-Paker/",
+      "platforms": [
+        "windows",
+        "web"
+      ]
     }
   ]
 }
