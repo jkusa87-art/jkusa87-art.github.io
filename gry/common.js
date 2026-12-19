@@ -105,20 +105,28 @@ function holdButton(label, fn, rep = 110) {
 function best(key, val) { const b = store.get('best.' + key, 0); if (val > b) { store.set('best.' + key, val); return val; } return b; }
 function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); }
 
-/* ── wybór awatara (Paker / Wiedźma) – pasek u góry, zapamiętany; używany przez gry ze sterowaną postacią ── */
+/* ── przełącznik postaci (Paker / Wróżka) – pasek u góry, zapamiętany; gry z postacią rysują ją na bieżąco ── */
+const AV_LIST = [['paker', 'Paker', 'idle'], ['wiedzma', tr('Wróżka', 'Fairy'), 'joy']];
+const avName = id => (AV_LIST.find(a => a[0] === id) || AV_LIST[1])[1];
 function avRefresh() {
-  const w = store.get('avatar', 'wiedzma') === 'paker' ? 'paker' : 'wiedzma', b = $('#avBtn'); if (!b) return;
-  b.querySelector('img').src = 'img/av-' + w + '-' + (w === 'paker' ? 'idle' : 'joy') + '.png';
-  b.title = tr('Zmień postać', 'Change character');
+  const w = store.get('avatar', 'wiedzma') === 'paker' ? 'paker' : 'wiedzma', sw = $('#avBtn'); if (!sw) return;
+  sw.querySelectorAll('button').forEach(b => { const on = b.dataset.av === w; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  sw.title = tr('Postać: ', 'Character: ') + avName(w) + tr(' – kliknij, by zmienić', ' – click to switch');
 }
-function avatarPicker() {
-  const cur = store.get('avatar', 'wiedzma');
-  modal(tr('Wybierz postać', 'Choose your character'), tr('Gra nią w grach z postacią: platformówki, komando, miotła, bomby i inne.', 'You play as them in character games: platformers, commando, broom, bombs and more.'), [[tr('Zamknij', 'Close')]]);
-  const row = $('#modal .row');
-  [['paker', 'Paker', 'idle'], ['wiedzma', tr('Wiedźma', 'Witch'), 'joy']].forEach(([id, name, pose]) => {
-    const b = el('button', 'btn avpick' + (cur === id ? ' primary' : '')); b.innerHTML = '<img src="img/av-' + id + '-' + pose + '.png" alt=""><span>' + name + '</span>';
-    b.onclick = () => { store.set('avatar', id); $('#modal').hidden = true; avRefresh(); };
-    row.prepend(b);
-  });
+function avSet(id) {
+  if (store.get('avatar', 'wiedzma') === id) return;
+  store.set('avatar', id); avRefresh();
+  const t = $('#avToast') || document.body.appendChild(el('div', 'avtoast')); t.id = 'avToast';
+  t.textContent = tr('Grasz jako: ', 'Playing as: ') + avName(id); t.classList.add('show');
+  clearTimeout(avSet.t); avSet.t = setTimeout(() => t.classList.remove('show'), 1400);
 }
-$('#avBtn').onclick = avatarPicker; avRefresh();
+(function avSwitch() {
+  const sw = $('#avBtn'); if (!sw) return; sw.textContent = '';
+  for (const [id, name, pose] of AV_LIST) {
+    const b = el('button', 'avopt'); b.type = 'button'; b.dataset.av = id;
+    b.innerHTML = '<img src="img/av-' + id + '-' + pose + '.png" alt=""><span>' + name + '</span>';
+    b.onclick = () => { const cur = store.get('avatar', 'wiedzma') === 'paker' ? 'paker' : 'wiedzma'; avSet(cur === id ? (id === 'paker' ? 'wiedzma' : 'paker') : id); };
+    sw.append(b);
+  }
+  avRefresh();
+})();
