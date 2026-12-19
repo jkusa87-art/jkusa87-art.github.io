@@ -31,7 +31,7 @@ function racer() {
       g.fillStyle = top; g.beginPath(); g.moveTo(34, 36); g.lineTo(46, 8); g.lineTo(114, 8); g.lineTo(126, 36); g.fill();
       g.fillStyle = '#1a2230'; g.beginPath(); g.moveTo(42, 34); g.lineTo(51, 13); g.lineTo(109, 13); g.lineTo(118, 34); g.fill();
       g.fillStyle = '#ffffff22'; g.fillRect(52, 15, 22, 4);
-      if (witch) { const wb = spr('sp-witch-bust'); if (wb) g.drawImage(wb, 56, -4, 48, 48 * wb.height / wb.width); }
+      if (witch) drawBust(g, 56, -6, 48);
       g.shadowColor = '#ff3a4a'; g.shadowBlur = brake ? 16 : 6; g.fillStyle = brake ? '#ff7a84' : '#e5484d'; rr(g, 12, 42, 34, 9, 3); g.fill(); rr(g, 114, 42, 34, 9, 3); g.fill(); g.shadowBlur = 0;
       g.fillStyle = '#16161a'; rr(g, 58, 50, 44, 12, 3); g.fill(); g.fillStyle = '#f2f2f4'; g.fillRect(62, 53, 36, 6);
       g.fillStyle = '#2a2a30'; g.beginPath(); g.arc(30, 70, 4, 0, 7); g.arc(130, 70, 4, 0, 7); g.fill();
@@ -39,7 +39,8 @@ function racer() {
   }
   function shade(hex, k) { const n = parseInt(hex.slice(1), 16), f = c => Math.max(0, Math.min(255, Math.round(c * (1 + k)))); return 'rgb(' + f(n >> 16) + ',' + f((n >> 8) & 255) + ',' + f(n & 255) + ')'; }
   const mkP = () => [-1, 0, 1].map(l => [carImg('#f08a24', '#c46a12', false, l, 1), carImg('#f08a24', '#c46a12', true, l, 1)]);
-  let PCAR = mkP(); (function w() { if (!spr('sp-witch-bust')) setTimeout(w, 200); else PCAR = mkP(); })();
+  let PCAR = mkP(), pKey = '';
+  const pCar = () => { const k = avWho() + (av('idle') ? 1 : 0); if (k !== pKey) { pKey = k; PCAR = mkP(); } return PCAR; };
   const TCARS = [['#5fd7ff', '#3a9ec0'], ['#e8e8ee', '#b8b8c2'], ['#e5484d', '#a82a30'], ['#4ade80', '#2a9a52'], ['#ffd36b', '#c89a30'], ['#9a7cff', '#6a50c8']].map(([a, b]) => carImg(a, b, false, 0));
   const SPR = {
     palm: off(120, 220, g => { g.strokeStyle = '#6a4424'; g.lineWidth = 10; g.beginPath(); g.moveTo(64, 220); g.quadraticCurveTo(50, 120, 62, 40); g.stroke(); g.fillStyle = '#2f6a3a'; for (let i = 0; i < 7; i++) { const a = -Math.PI / 2 + (i - 3) * .45; g.beginPath(); g.moveTo(62, 40); g.quadraticCurveTo(62 + Math.cos(a) * 40, 40 + Math.sin(a) * 30 - 10, 62 + Math.cos(a) * 58, 40 + Math.sin(a) * 20 + 30); g.quadraticCurveTo(62 + Math.cos(a) * 30, 46 + Math.sin(a) * 16, 62, 46); g.fill(); } }),
@@ -206,7 +207,7 @@ function racer() {
     }
     // gracz
     const lean = keys.l && speed > 0 ? 0 : keys.r && speed > 0 ? 2 : 1, bounce = (speed > 0 ? Math.sin(tNow * 30) * (px < -1 || px > 1 ? 2.5 : .8) : 0) + (crash > 0 ? Math.sin(crash * 60) * 3 : 0);
-    const img = PCAR[lean][keys.brake && speed > 0 ? 1 : 0], cw = 180, ch = cw * img.height / img.width;
+    const img = pCar()[lean][keys.brake && speed > 0 ? 1 : 0], cw = 180, ch = cw * img.height / img.width;
     ctx.drawImage(img, W / 2 - cw / 2, H - ch - 6 + bounce, cw, ch);
     if (speed > MAXS * .6 && Math.random() < .5) { ctx.fillStyle = '#ffffff30'; ctx.fillRect(W / 2 - 60 + Math.random() * 120, H - 12, 3, 3); }
     hud();

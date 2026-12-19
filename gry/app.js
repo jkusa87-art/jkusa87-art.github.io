@@ -13,11 +13,14 @@ const RUN = {
 };
 const GAMES = LIST.map(g => ({ id: g.id, cat: g.cat, anim: g.anim, name: tr(g.pl, g.en), sub: tr(g.spl, g.sen), run: RUN[g.id] }));
 let current = null;
+// gry, w których sterujesz postacią – w nich (i w menu) widać przełącznik Paker / Wróżka
+const AV_GAMES = new Set(['flappy', 'doodle', 'tanki', 'przygoda', 'galaktyka', 'wyscig', 'komando', 'lochy', 'bomby', 'wieze', 'miotla']);
 
 function route() {
   current?.stop?.(); current = null;
   $('#modal').hidden = true; $('#actions').textContent = ''; $('#info').textContent = ''; main.textContent = ''; main.scrollTo(0, 0);
   const game = GAMES.find(g => g.id === location.hash.slice(1));
+  $('#avBtn').hidden = !!game && !AV_GAMES.has(game.id);
   $('#back').hidden = !game; $('#back').textContent = tr('‹ Menu gier', '‹ Games menu');
   $('#title').textContent = game ? game.name : tr('Gry by Paker', 'Games by Paker');
   document.title = game ? game.name + ' – Gry by Paker' : 'Gry by Paker';
