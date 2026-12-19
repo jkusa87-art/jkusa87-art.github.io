@@ -183,3 +183,4 @@ header{position:relative}
 #tvc{position:absolute;inset:0;outline:none}
 .dcode{font-size:48px;font-weight:700;letter-spacing:.18em;text-align:center;margin:14px 0;color:var(--ac,#ff7a1a)}
 .mut{opacity:.8;margin:6px 0}
+.sgo b{position:relative;overflow:hidden}.sgo b img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:none;background:#fff;padding:6px;box-sizing:border-box}.sgo b.hasimg img{display:block}
