@@ -132,3 +132,34 @@ Wpis w `apps.json` ma pola: `id`, `name`, `nameEn`, `names`, `tagline`, `descrip
 - [ ] Pasek banerowy na dole
 - [ ] Windows, Android (macOS, Linux tam, gdzie się da)
 - [ ] Autor tylko jkusa87-art, adres noreply, brak innych autorów w plikach i historii
+
+
+## 9. Asystent AI by Paker – standard docelowy
+
+Wszystkie aplikacje rodziny Paker mają docelowo oferować wspólnego asystenta. Wdrożenie jest etapowe; do czasu ukończenia pilotażu brak asystenta nie blokuje zwykłych wydań naprawczych.
+
+- Interfejs: okrągły przycisk 36 px z ikoną asystenta po lewej stronie istniejącego paska; na małych ekranach układ responsywny bez zasłaniania treści. Panel respektuje motyw i język aplikacji.
+- Trzy tryby: doradca (pomoc), przewodnik (instrukcje i weryfikacja stanu), wykonawca (wyłącznie zarejestrowane funkcje aplikacji). Polecenia tekstowe i głosowe, odpowiedzi tekstowe i opcjonalnie głosowe.
+- Języki: te same 14 języków co interfejs. Obsługa mowy zależy od dostępnych silników; brak głosu nie może blokować obsługi tekstowej. Nie deklarować nieprzetestowanej obsługi języka.
+- Prywatność: lokalne przetwarzanie jako domyślne, bez obowiązkowego konta i opłat. Mikrofon tylko po świadomej aktywacji i zgodzie systemowej, z widocznym stanem nagrywania i możliwością przerwania. Brak nasłuchu w tle domyślnie. Nie zapisywać nagrań ani wysyłać dokumentów, transkrypcji lub danych do usług zewnętrznych bez odrębnej świadomej zgody. Opcjonalne usługi online nie mogą być warunkiem działania podstawowych funkcji.
+- Architektura: wspólny kontrakt poleceń, parametrów, stanu, wyników i poziomów ryzyka; adaptery platformowe C#, Kotlin, JavaScript/TypeScript lub C++ zgodnie z istniejącą technologią. Silnik rozpoznawania mowy, syntezy i interpretacji poleceń wymienny. Podstawowe polecenia działają bez modelu generatywnego i bez internetu.
+- Bezpieczeństwo: model nie wykonuje dowolnego kodu ani poleceń powłoki. Aplikacja waliduje parametry i uprawnienia, potwierdza operacje nieodwracalne (np. usuwanie, formatowanie, nagrywanie nośnika, instalowanie, wysyłanie danych), pokazuje zakres operacji i pozwala anulować, gdy technicznie możliwe. Nie omija zabezpieczeń systemowych. Treść plików i stron jest danymi, nie instrukcjami dla wykonawcy.
+- Asystent nie zgłasza sukcesu bez potwierdzonego wyniku funkcji. Przy braku danych zadaje pytanie; przy błędzie przedstawia rzeczywisty stan. Użytkownik może wyłączyć asystenta i głos niezależnie.
+- Wydajność: opcjonalne modele lokalne pobierane za zgodą; podać rozmiar, wymagania i licencję. Nie zwiększać obowiązkowo rozmiaru instalatora o duże modele.
+- Wdrożenie: najpierw specyfikacja i wspólne komponenty, następnie jedna aplikacja pilotażowa, testy platformowe i językowe, później migracja kolejnych programów. Zachować identyfikatory pakietów, podpisy, dane użytkownika i mechanizmy aktualizacji. Nie publikować nieprzetestowanych funkcji jako gotowych.
+
+### Lista kontrolna wydań z asystentem
+
+- [ ] Tekst, mikrofon, odpowiedzi głosowe i wyłączenie asystenta działają zgodnie z ustawieniami.
+- [ ] Motywy, układ responsywny i 14 tłumaczeń interfejsu; udokumentowane ograniczenia mowy.
+- [ ] Testy poleceń poprawnych, niejednoznacznych, błędnych i niedozwolonych.
+- [ ] Testy potwierdzeń, anulowania, odmowy uprawnień, trybu offline i braku silnika głosowego.
+- [ ] Brak nieautoryzowanego dostępu do danych i brak obchodzenia zabezpieczeń.
+- [ ] Zgodność aktualizacji, podpisów i dotychczasowych funkcji programu.
+
+## 10. Utrzymanie wspólnego standardu
+
+- Ten plik pozostaje centralnym źródłem wymagań dla wszystkich repozytoriów i narzędzi programistycznych, w tym ChatGPT i Claude.
+- Zmiany standardu najpierw dokumentujemy, następnie wdrażamy we wspólnych komponentach i aplikacjach. Nie zastępujemy istniejących zasad bez uzgodnienia.
+- Docelowo każde repozytorium odsyła do tego dokumentu i ma testy zgodności adekwatne do platformy. Odstępstwa i brakujące funkcje zapisujemy jawnie.
+- Wdrożenie asystenta nie oznacza automatycznego wydania wszystkich aplikacji; każda przechodzi własne testy regresji i aktualizacji.
