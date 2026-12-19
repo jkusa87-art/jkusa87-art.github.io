@@ -1,0 +1,111 @@
+# Asystent AI by Paker — specyfikacja techniczna 0.1
+
+Status: projekt techniczny do wdrożenia pilotażowego. Rozszerza [STANDARD.md](STANDARD.md), rozdział 9. Nie jest deklaracją gotowej funkcjonalności. Zachowuje wymagania 14 języków, bezpłatności, prywatności i dotychczasowych aktualizacji.
+
+## 1. Warstwy
+
+1. **Panel asystenta**: wspólny przycisk 36 px, pole polecenia, mikrofon, zatrzymanie, odpowiedź, stan operacji, wyciszenie i ustawienia. Klawiatura i tekst zawsze dostępne, motyw i język dziedziczone z programu. Panel nie blokuje podstawowych funkcji ani nie zasłania przycisków; dostępna nazwa elementów, widoczny fokus, odpowiednie obszary dotyku.
+2. **Assistant Core**: zarządza sesją, rozpoznaje intencje, uzupełnia brakujące informacje, wybiera tryb, weryfikuje możliwości aplikacji i przekazuje propozycje do kontrolera poleceń.
+3. **Adaptery mowy**: zamienne interfejsy STT (dźwięk → tekst) i TTS (tekst → dźwięk); każdy raportuje rzeczywiste języki, status i sposób przetwarzania. Brak adaptera nie blokuje tekstu.
+4. **Adapter interpretacji**: lokalne reguły i synonimy na start, opcjonalny model lokalny, opcjonalny dostawca online. Model wyłącznie proponuje ustrukturyzowany zamiar, nie dostaje bezpośrednio funkcji systemowych.
+5. **Application Adapter**: lista możliwości, minimalny stan, instrukcje, walidacja parametrów, kontroler uprawnień, plan operacji, funkcje wykonawcze i potwierdzony wynik. Korzysta z istniejącej logiki aplikacji zamiast ją dublować.
+
+Schemat: użytkownik → tekst/STT → interpreter → plan → walidacja aplikacji i potwierdzenie (jeżeli wymagane) → wykonanie → zweryfikowany wynik → tekst/TTS.
+
+## 2. Tryby
+
+- Doradca: odpowiada na podstawie lokalnej pomocy i dostępnych możliwości; nie zmienia danych.
+- Przewodnik: pokazuje jeden kolejny krok, opcjonalnie wskazuje istniejącą kontrolkę po stabilnym identyfikatorze, reaguje na prawdziwe zmiany stanu. Jeżeli nie da się wykryć stanu, prosi użytkownika o potwierdzenie.
+- Wykonawca: wywołuje wyłącznie akcje jawnie zarejestrowane przez aplikację, po sprawdzeniu warunków i uprawnień. Nieudokumentowane funkcje są niedostępne.
+- Użytkownik może zmieniać tryb; przejście z doradcy/przewodnika do wykonania wymaga świadomej decyzji.
+
+## 3. Kontrakt między platformami (wersja 1)
+
+Poniższe obiekty definiują format wymiany danych; nie są jeszcze implementacją ani opublikowanym pakietem.
+
+| Obiekt | Pola obowiązkowe |
+|---|---|
+| Capability | id, titleKey, descriptionKey, inputSchema, risk, supportedModes |
+| Context | appId, platform, locale, revision, capabilities, state |
+| Intent | requestId, actionId, parameters |
+| Plan | planId, requestId, actionId, normalizedParameters, summary, risk, contextRevision, expiresAt |
+| Result | requestId, status, messageKey, messageArgs |
+| GuideStep | stepId, instructionKey, optionalControlId, completionCondition |
+
+- Identyfikatory poleceń stabilne, niezależne od tłumaczenia, np. qr.generate, archive.test, discs.prepareBurn; nowe identyfikatory mają przestrzenie nazw aplikacji.
+- Parametry według jawnego schematu: typy, limity, dozwolone wartości, brak nieznanych pól; zasoby plikowe przez uchwyty/wybór użytkownika, nie dowolne ścieżki podane przez model.
+- Status wyniku: success, partial, cancelled, failed, unavailable, needsInput, needsConfirmation. Postęp jest oddzielnym zdarzeniem; sam start nie oznacza sukcesu.
+- Kontekst zawiera tylko dane niezbędne do zadania. Nie zawiera kluczy API, haseł, całych dokumentów, schowka ani ukrytych danych systemowych.
+- Rejestr możliwości pochodzi z kodu aplikacji i bieżącej platformy. Model nie może go rozszerzać.
+- Błędy są kodami i tłumaczonymi komunikatami; szczegóły techniczne dostępne lokalnie po wyborze użytkownika.
+- Wersjonowanie kontraktu: zmiany kompatybilne rozszerzają wersję 1; zmiany niekompatybilne wymagają nowej wersji. Biblioteki publikowane w konkretnych wersjach, nie pobierane jako zdalny wykonywalny kod podczas uruchamiania.
+
+## 4. Ryzyko i potwierdzenia
+
+| Poziom | Przykłady | Zasada |
+|---|---|---|
+| read | informacja o napędzie, pomoc | dozwolone w zakresie danych udostępnionych asystentowi |
+| reversible | przygotowanie projektu, zmiana motywu | jawne polecenie wykonania, możliwość cofnięcia lub anulowania |
+| consequential | zapis/nadpisanie, wysłanie, usunięcie, nagranie, instalacja, formatowanie, naprawa systemu | wyraźne potwierdzenie konkretnego planu w zaufanym UI aplikacji |
+
+Klasyfikacja należy do kodu aplikacji, nie do modelu. Nieznana akcja lub parametr są odrzucane. Kontroler przed wykonaniem ponownie sprawdza uprawnienia, aktualny stan, parametry i ryzyko. Potwierdzenie jest jednorazowe, powiązane z konkretną wersją planu i wygasa przy zmianie danych, upływie czasu lub anulowaniu. Potwierdzenie nie może pochodzić z pliku, strony, modelu ani samej transkrypcji. Duplikaty żądania nie uruchamiają operacji ponownie. Operacje systemowe zachowują wszystkie oryginalne pytania i mechanizmy bezpieczeństwa; zakaz dowolnej powłoki, obchodzenia Play Protect i samodzielnego podnoszenia uprawnień.
+
+## 5. Prywatność i ustawienia
+
+- Widoczność panelu, aktywacja mikrofonu, odpowiedzi głosowe, wybrany głos, szybkość mówienia, język, preferencja offline, opcjonalny dostawca online. Domyślna obsługa lokalna, mikrofon nieaktywny, brak nasłuchu w tle.
+- STT i TTS w trybie lokalnym nie mogą automatycznie przełączać się na usługę sieciową. Jeżeli nie można zagwarantować lokalności, pozostawić tekst i wyjaśnić ograniczenie.
+- Nagrywanie wyłącznie od świadomej aktywacji; widoczna sygnalizacja, zatrzymanie, zakończenie przy zamknięciu panelu, odwołaniu zgody lub zawieszeniu aplikacji. Nie słuchać odpowiedzi TTS jako kolejnego polecenia.
+- Online wyłącznie opt-in: podać dostawcę, jakie dane opuszczą urządzenie i potencjalne koszty, nie dołączać dokumentu/ekranu/audio domyślnie, wymagać osobnej zgody na przekazanie dodatkowych danych. Brak wspólnego klucza API w kodzie; klucze w pamięci sesji lub odpowiednim systemowym magazynie, bez zapisu w logach. HTTPS z wyjątkiem jawnie skonfigurowanego lokalnego loopback; nie obchodzić walidacji TLS.
+- Historia domyślnie w pamięci sesji, możliwość wyczyszczenia. Diagnostyka nie zawiera treści poleceń i danych wrażliwych; eksport logu tylko świadomy.
+- Nie zmieniać mechanizmów uprawnień, podpisu, identyfikatora pakietu ani adresów aktualizacji przy integracji.
+
+## 6. Języki i technologie
+
+Interfejs i lokalne komunikaty: en, pl, de, fr, es, it, pt, nl, cs, sk, uk, ru, tr, zh. Tłumaczenia kluczy, poleceń i synonimów osobno. Domyślnie język aplikacji, możliwość zmiany głosu; brak dostępnego głosu → tekst oraz komunikat, bez cichej zmiany języka. Matryca wsparcia STT/TTS per platforma i język musi wynikać z testów.
+
+| Rodzina | Adapter docelowy |
+|---|---|
+| JavaScript/TypeScript (Web, Electron, WebView/Capacitor) | wspólne typy i rdzeń TS/JS; oddzielne mosty platformowe o wąskim API |
+| C# (.NET, Windows, Android, inne) | wspólny kontrakt i biblioteka .NET, adapter istniejących usług |
+| Kotlin/Java (Android) | kontrakt JSON i adapter uprawnień/mowy |
+| C++ (System Repair) | kontrakt JSON i tylko jawne akcje diagnostyczne |
+
+Kandydaci do późniejszego prototypu: lokalny silnik reguł, whisper.cpp do STT, systemowe TTS lub lokalny silnik TTS, opcjonalny model lokalny. Przed wyborem sprawdzić licencje kodu i wag, możliwość redystrybucji, rozmiar, bezpieczeństwo aktualizacji, dostęp do głosów, pomiary na słabszych urządzeniach i jakość polskiego. Nie narzucać serwera, konta ani płatnego API. Nie pobierać modeli bez decyzji użytkownika; weryfikować integralność i pochodzenie artefaktów.
+
+## 7. Pilotaż i przykładowe scenariusze
+
+Rekomendowany pierwszy pilotaż: QR-by-Paker, ponieważ repozytorium posiada shared/, desktop/, android/, web/ oraz tests/ i udokumentowane przetwarzanie lokalne. Zacząć od pomocy, przełączenia widoku generatora i przygotowania kodu tekstowego; zapis i udostępnienie tylko przez istniejące mechanizmy aplikacji. Nie dodawać uprawnienia INTERNET do Androida tylko na potrzeby asystenta.
+
+Office-by-Paker ma już opcjonalnego asystenta z opt-in dostawcy i kontekstu dokumentu. Zachować te mechanizmy, ocenić kod osobno i dostosować do kontraktu bez regresji. Nie podwajać paneli.
+
+Audio-Discs-by-Paker — kolejny scenariusz: „Chcę nagrać płytę CD”.
+1. Wyjaśnij różnicę między Audio CD i płytą z danymi, zapytaj, jeśli niejednoznaczne.
+2. Odczytaj rzeczywistą dostępność napędu i nośnika; jeżeli brak, poproś o włożenie płyty.
+3. Pozwól wybrać pliki istniejącym selektorem; sprawdź format, pojemność i przygotuj projekt.
+4. Pokaż podsumowanie: nośnik, dane, opcje (w tym ewentualne czyszczenie RW). Potwierdzenie użytkownika przed nagraniem.
+5. Uruchom przez istniejący mechanizm nagrywania, śledź stan i zwróć wynik weryfikacji. W Android/Web bez obsługi napędu jasno pokaż ograniczenie platformy.
+
+Paker: test integralności archiwum i przygotowanie rozpakowania; nadpisanie chronione.
+Menedżer: wyszukanie dostępnego programu, pokazanie aktualizacji, przejście do zweryfikowanego instalatora; bez omijania zgód.
+System Repair: początkowo tylko pomoc i diagnostyka bez modyfikacji systemu.
+
+## 8. Kryteria akceptacji
+
+- Test kontraktu: nieznana akcja, dodatkowe parametry, brak wymaganych parametrów, błędny typ, zmiana stanu, powtórzenie i anulowanie żądania.
+- Test polityki: plan ryzykowny nie wykona się bez jednorazowego potwierdzenia; stary plan i zmiana parametrów unieważniają zgodę; tekst w dokumencie nie wywołuje akcji.
+- Test offline: odłączona sieć, brak modelu, brak głosów, odmowa mikrofonu, brak urządzenia; tekst i dotychczasowa aplikacja działają.
+- Test mowy: błędna i częściowa transkrypcja nie uruchamia ryzykownej akcji; anulowanie nagrywania; TTS nie wywołuje STT.
+- Test UI: wszystkie 14 języków, 3 motywy, zmiana języka i motywu na żywo, mały ekran, klawiatura, dostępność.
+- Testy regresji właściwej aplikacji; test instalacji i aktualizacji z poprzedniego wydania, podpis i zgodność pakietu.
+- W pilotażu najpierw polecenia tekstowe, następnie mowa PL/EN na rzeczywistych urządzeniach, rozszerzenie języków, dopiero potem kolejne programy. Nie deklarować pełnej obsługi głosowej bez testów.
+
+## 9. Kolejność prac
+
+1. Przyjąć kontrakt i przykładowe scenariusze.
+2. Stworzyć wersjonowany wspólny rdzeń lokalnych poleceń, typy/schematy, testy i wzorzec panelu.
+3. Zintegrować QR w trybie testowym, bez nowego wydania produkcyjnego.
+4. Dodać lokalne adaptery mowy i zebrać matrycę zgodności urządzeń.
+5. Dostosować istniejące AI Office oraz scenariusz Audio i Płyty.
+6. Migrować kolejne repozytoria po testach. Aktualizować centralną listę zgodności oddzielnie od wersji aplikacji.
+
+Źródła projektu: [QR](https://github.com/jkusa87-art/QR-by-Paker), [Office](https://github.com/jkusa87-art/Office-by-Paker), [Audio i Płyty](https://github.com/jkusa87-art/Audio-Discs-by-Paker), [Paker](https://github.com/jkusa87-art/Paker), [Menedżer](https://github.com/jkusa87-art/Paker-Menedzer), [System Repair](https://github.com/jkusa87-art/System-Repair-by-Paker).
