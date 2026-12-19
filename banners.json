@@ -654,6 +654,50 @@
         "windows",
         "web"
       ]
+    },
+    {
+      "id": "photo",
+      "title": "Przeglądarka i Edytor Zdjęć by Paker",
+      "titles": {
+        "pl": "Przeglądarka i Edytor Zdjęć by Paker",
+        "en": "Photo Viewer & Editor by Paker",
+        "de": "Bildbetrachter & Editor by Paker",
+        "fr": "Visionneuse et Éditeur Photo by Paker",
+        "es": "Visor y Editor de Fotos by Paker",
+        "it": "Visualizzatore ed Editor Foto by Paker",
+        "pt": "Visualizador e Editor de Fotos by Paker",
+        "nl": "Fotoviewer & Editor by Paker",
+        "cs": "Prohlížeč a Editor Fotek by Paker",
+        "sk": "Prehliadač a Editor Fotiek by Paker",
+        "uk": "Переглядач і Редактор Фото by Paker",
+        "ru": "Просмотрщик и Редактор Фото by Paker",
+        "tr": "Fotoğraf Görüntüleyici ve Düzenleyici by Paker",
+        "zh": "照片查看与编辑 by Paker"
+      },
+      "text": {
+        "pl": "obejrzy i poprawi każde zdjęcie",
+        "en": "views and fixes any photo",
+        "de": "zeigt und verbessert jedes Bild",
+        "fr": "affiche et retouche toute photo",
+        "es": "ve y retoca cualquier foto",
+        "it": "mostra e ritocca ogni foto",
+        "pt": "vê e retoca qualquer foto",
+        "nl": "bekijkt en verbetert elke foto",
+        "cs": "zobrazí a upraví každou fotku",
+        "sk": "zobrazí a upraví každú fotku",
+        "uk": "покаже й виправить будь-яке фото",
+        "ru": "покажет и исправит любое фото",
+        "tr": "her fotoğrafı gösterir ve düzeltir",
+        "zh": "查看并修饰任何照片"
+      },
+      "icon": "banner/photo.png",
+      "url": "https://jkusa87-art.github.io/Photo-by-Paker/",
+      "platforms": [
+        "windows",
+        "android",
+        "linux",
+        "web"
+      ]
     }
   ]
 }
