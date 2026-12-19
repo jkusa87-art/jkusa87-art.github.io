@@ -5577,6 +5577,9 @@
       },
       "repo": "jkusa87-art/IMEI-by-Paker",
       "asset": "IMEI-Windows.exe",
+      "downloads": {
+        "linux": "IMEI-Linux.AppImage"
+      },
       "silentArgs": "/S",
       "uninstallKey": "PakerIMEI",
       "exe": "IMEI by Paker.exe",
