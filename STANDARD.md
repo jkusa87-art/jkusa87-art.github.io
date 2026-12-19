@@ -136,6 +136,8 @@ Wpis w `apps.json` ma pola: `id`, `name`, `nameEn`, `names`, `tagline`, `descrip
 
 ## 9. Asystent AI by Paker – standard docelowy
 
+Szczegóły techniczne, kontrakt i plan pilotażu: [AI_ASSISTANT_STANDARD.md](AI_ASSISTANT_STANDARD.md).
+
 Wszystkie aplikacje rodziny Paker mają docelowo oferować wspólnego asystenta. Wdrożenie jest etapowe; do czasu ukończenia pilotażu brak asystenta nie blokuje zwykłych wydań naprawczych.
 
 - Interfejs: okrągły przycisk 36 px z ikoną asystenta po lewej stronie istniejącego paska; na małych ekranach układ responsywny bez zasłaniania treści. Panel respektuje motyw i język aplikacji.
