@@ -65,33 +65,38 @@
   let auth = store.get('auth', null);
   if (auth && auth.exp < Date.now() + 60e3) { auth = null; store.del('auth'); }
   const signedIn = () => !!(auth && auth.exp > Date.now());
+  const AUTH = window.PakerVideoAuthPolicy;
+  const AUTH_MODE = desktop ? 'desktop' : android ? 'android' : 'web';
+  let popup = null, authGeneration = 0;
+  // Old unauthenticated nonce values are not accepted after this upgrade.
   function takeAuth(q) {
-    const p = new URLSearchParams(String(q || '').replace(/^[?#]/, ''));
-    const tok = p.get('access_token'); if (!tok) return;
-    const want = store.get('nonce', ''); const st = (p.get('state') || '').split('.')[1] || '';
-    if (want && st !== want) return; // odpowiedź nie z naszego logowania
-    store.del('nonce');
-    auth = { token: tok, exp: Date.now() + (parseInt(p.get('expires_in'), 10) || 3600) * 1000 };
-    store.set('auth', auth);
+    const pending = store.get('authAttempt', null);
+    const accepted = AUTH.verify(q, pending, AUTH_MODE, Date.now());
+    if (!accepted) return;
+    store.del('authAttempt'); store.del('nonce'); authGeneration++;
+    auth = accepted; store.set('auth', auth);
     profile = null; loadProfile().then(() => { renderAccount(); go(view.name === 'home' ? 'subs' : view.name, view.arg, true); });
   }
-  window.PakerVideoAuth = takeAuth; // wywołują programy na Windows i Androidzie
-  window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data && e.data.pakerVideoAuth) takeAuth(e.data.pakerVideoAuth); });
-  try { const q = localStorage.getItem('paker-video-auth-in'); if (q) { localStorage.removeItem('paker-video-auth-in'); setTimeout(() => takeAuth(q), 0); } } catch (e) { /* brak pamięci */ }
-  window.addEventListener('storage', (e) => { if (e.key === 'paker-video-auth-in' && e.newValue) { localStorage.removeItem('paker-video-auth-in'); takeAuth(e.newValue); } });
-
+  window.PakerVideoAuth = takeAuth;
+  window.addEventListener('message', (e) => {
+    if (AUTH_MODE === 'web' && popup && e.source === popup && e.origin === location.origin && e.data && typeof e.data.pakerVideoAuth === 'string') takeAuth(e.data.pakerVideoAuth);
+  });
+  // Same-tab browser redirect fallback. Remove mailbox immediately, even when invalid.
+  try { const q = sessionStorage.getItem('paker-video-auth-in'); sessionStorage.removeItem('paker-video-auth-in'); localStorage.removeItem('paker-video-auth-in'); if (q && AUTH_MODE === 'web') setTimeout(() => takeAuth(q), 0); } catch (e) {}
   /* Logowanie na telewizorze: przepływ „urządzenie” – telewizor pokazuje kod, wpisujesz go na telefonie (google.com/device). */
-  const posts = {};
+  const posts = Object.create(null);
   window.onNativePost = (id, code, text) => { const f = posts[id]; delete posts[id]; if (f) f(code, text); };
   function postForm(url, params) {
     const body = new URLSearchParams(params).toString();
     if (android && window.PakerAndroid.postForm) {
       return new Promise((ok) => {
-        const id = Math.random().toString(36).slice(2); posts[id] = (c, t) => { let j = {}; try { j = JSON.parse(t); } catch (e) { /* pusta */ } ok({ status: c, json: j }); };
+        const id = Array.from(crypto.getRandomValues(new Uint8Array(16)), x => x.toString(16).padStart(2,'0')).join('');
+        const timer = setTimeout(() => { delete posts[id]; ok({ status: 0, json: {} }); }, 35000);
+        posts[id] = (c, t) => { clearTimeout(timer); let j = {}; try { j = JSON.parse(t); } catch (e) {} ok({ status: c, json: j }); };
         window.PakerAndroid.postForm(id, url, body);
       });
     }
-    return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body }).then(async (r) => ({ status: r.status, json: await r.json().catch(() => ({})) }));
+    return fetch(url, { method: 'POST', redirect: 'error', credentials: 'omit', signal: typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(30000) : undefined, headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body }).then(async (r) => ({ status: r.status, json: await r.json().catch(() => ({})) }));
   }
   function takeTv(j) {
     auth = { token: j.access_token, exp: Date.now() + (parseInt(j.expires_in, 10) || 3600) * 1000 };
@@ -99,23 +104,27 @@
     profile = null; return loadProfile().then(() => { renderAccount(); go(view.name === 'home' ? 'subs' : view.name, view.arg, true); });
   }
   async function refreshTv() {
-    const rt = store.get('tvr', ''); if (!rt || !CFG.TV_CLIENT_ID || signedIn()) return;
+    const gen = authGeneration; const rt = store.get('tvr', ''); if (!rt || !CFG.TV_CLIENT_ID || signedIn()) return;
     const r = await postForm('https://oauth2.googleapis.com/token', { client_id: CFG.TV_CLIENT_ID, client_secret: CFG.TV_CLIENT_SECRET, refresh_token: rt, grant_type: 'refresh_token' }).catch(() => null);
+    if (gen !== authGeneration) return;
     if (r && r.json.access_token) takeTv(r.json); else if (r && r.json.error === 'invalid_grant') store.del('tvr');
   }
   async function signInDevice() {
+    const gen = ++authGeneration; store.del('authAttempt');
     const ov = modal(`<h3>${T('Zaloguj się kodem')}</h3><p class="mut" id="dMsg">${T('Łączenie z Google…')}</p><div id="dCode" class="dcode"></div><button class="btn sm mx" id="dX">${T('Anuluj')}</button>`);
     let stop = false; ov.onclick = null; $('#dX').onclick = () => { stop = true; ov.remove(); }; $('#dX').focus();
     const fail = (m) => { const e = $('#dMsg'); if (e && !stop) e.textContent = m; };
     const r = await postForm('https://oauth2.googleapis.com/device/code', { client_id: CFG.TV_CLIENT_ID, scope: SCOPE }).catch(() => null);
+    if (stop || gen !== authGeneration) return;
     if (!r || !r.json.user_code) { fail(T('Nie udało się połączyć z Google. Spróbuj ponownie.')); return; }
     const d = r.json;
     $('#dMsg').innerHTML = T('Na telefonie lub komputerze otwórz {url} i wpisz kod:', { url: '<b>' + esc(String(d.verification_url || 'google.com/device').replace(/^https?:\/\//, '')) + '</b>' });
     $('#dCode').textContent = d.user_code;
     let wait = Math.max(3, d.interval || 5); const end = Date.now() + (d.expires_in || 1800) * 1000;
-    while (!stop && Date.now() < end) {
-      await new Promise((ok) => setTimeout(ok, wait * 1000)); if (stop) return;
+    while (!stop && gen === authGeneration && Date.now() < end) {
+      await new Promise((ok) => setTimeout(ok, wait * 1000)); if (stop || gen !== authGeneration) return;
       const t = await postForm('https://oauth2.googleapis.com/token', { client_id: CFG.TV_CLIENT_ID, client_secret: CFG.TV_CLIENT_SECRET, device_code: d.device_code, grant_type: 'urn:ietf:params:oauth:grant-type:device_code' }).catch(() => null);
+      if (stop || gen !== authGeneration) return;
       if (!t) continue;
       if (t.json.access_token) { stop = true; ov.remove(); toast(T('Zalogowano.')); takeTv(t.json); return; }
       if (t.json.error === 'slow_down') wait += 5;
@@ -128,20 +137,23 @@
   function signIn() {
     if (tv && CFG.TV_CLIENT_ID) { signInDevice(); return; }
     if (!CFG.CLIENT_ID) { toast(T('Logowanie nie jest jeszcze włączone w tej wersji.')); return; }
-    const mode = desktop ? 'desktop' : android ? 'android' : 'web';
-    const nonce = Math.random().toString(36).slice(2) + Date.now().toString(36);
-    store.set('nonce', nonce);
+    authGeneration++;
+    const attempt = AUTH.start(AUTH_MODE, Date.now(), crypto);
+    store.set('authAttempt', attempt); store.del('nonce');
     const u = 'https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({
       client_id: CFG.CLIENT_ID, redirect_uri: REDIRECT, response_type: 'token', scope: SCOPE,
-      include_granted_scopes: 'true', prompt: 'select_account', state: mode + '.' + nonce,
+      include_granted_scopes: 'true', prompt: 'select_account', state: attempt.state,
     });
     if (desktop) { window.paker.openExternal(u); toast(T('Dokończ logowanie w przeglądarce.')); return; }
     if (android) { window.PakerAndroid.openUrl(u); return; }
-    const w = window.open(u, 'paker-video-auth', 'width=500,height=640');
-    if (!w) location.href = u;
+    popup = window.open(u, 'paker-video-auth', 'width=500,height=640');
+    if (!popup) location.href = u;
   }
   function signOut() {
-    if (auth) fetch('https://oauth2.googleapis.com/revoke?token=' + encodeURIComponent(auth.token), { method: 'POST' }).catch(() => {});
+    authGeneration++; store.del('authAttempt'); store.del('nonce');
+    if (popup) { try { popup.close(); } catch {} popup = null; }
+    const token = store.get('tvr', '') || (auth && auth.token);
+    if (token) fetch('https://oauth2.googleapis.com/revoke', { method: 'POST', redirect: 'error', credentials: 'omit', body: new URLSearchParams({ token }) }).catch(() => {});
     auth = null; profile = null; store.del('auth'); store.del('tvr'); renderAccount(); go('home');
   }
 
@@ -152,7 +164,7 @@
     const h = {};
     if (signedIn()) h.Authorization = 'Bearer ' + auth.token; else if (CFG.API_KEY) q.set('key', CFG.API_KEY);
     else throw new Error('nokey');
-    const r = await fetch('https://www.googleapis.com/youtube/v3/' + path + '?' + q, { headers: h });
+    const r = await fetch('https://www.googleapis.com/youtube/v3/' + path + '?' + q, { headers: h, redirect: 'error', credentials: 'omit' });
     const j = await r.json().catch(() => ({}));
     if (r.status === 401 && signedIn()) { auth = null; store.del('auth'); renderAccount(); throw new Error('expired'); }
     if (!r.ok) { const re = j.error && j.error.errors && j.error.errors[0] && j.error.errors[0].reason; throw new Error(re === 'quotaExceeded' || re === 'dailyLimitExceeded' ? 'quota' : 'api'); }
@@ -873,6 +885,7 @@
   /* ====================== start ====================== */
   firstRun();
   renderAccount();
+  if (desktop && window.paker.onAuth) window.paker.onAuth(q => setTimeout(() => takeAuth(q), 0));
   const st = history.state;
   if (signedIn()) loadProfile().then(renderAccount);
   const qv = new URLSearchParams(location.search), qid = qv.get('v');
