@@ -1,1 +1,1 @@
-window.PAKER_VIDEO_CONFIG = { CLIENT_ID: '215243821892-a76jgep674opcqa53nmtgcd5tp76b36q.apps.googleusercontent.com', API_KEY: 'AIzaSyC3qTITJE1U-Wwoob8vsOzfey5g7yYcjVU' };
+window.PAKER_VIDEO_CONFIG = { CLIENT_ID: '215243821892-a76jgep674opcqa53nmtgcd5tp76b36q.apps.googleusercontent.com', TV_CLIENT_ID: '215243821892-buapsk2jga0627qb4832klqgcmaahmev.apps.googleusercontent.com', TV_CLIENT_SECRET: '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', API_KEY: 'AIzaSyC3qTITJE1U-Wwoob8vsOzfey5g7yYcjVU' };

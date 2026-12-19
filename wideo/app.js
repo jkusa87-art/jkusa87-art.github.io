@@ -80,7 +80,53 @@
   try { const q = localStorage.getItem('paker-video-auth-in'); if (q) { localStorage.removeItem('paker-video-auth-in'); setTimeout(() => takeAuth(q), 0); } } catch (e) { /* brak pamięci */ }
   window.addEventListener('storage', (e) => { if (e.key === 'paker-video-auth-in' && e.newValue) { localStorage.removeItem('paker-video-auth-in'); takeAuth(e.newValue); } });
 
+  /* Logowanie na telewizorze: przepływ „urządzenie” – telewizor pokazuje kod, wpisujesz go na telefonie (google.com/device). */
+  const posts = {};
+  window.onNativePost = (id, code, text) => { const f = posts[id]; delete posts[id]; if (f) f(code, text); };
+  function postForm(url, params) {
+    const body = new URLSearchParams(params).toString();
+    if (android && window.PakerAndroid.postForm) {
+      return new Promise((ok) => {
+        const id = Math.random().toString(36).slice(2); posts[id] = (c, t) => { let j = {}; try { j = JSON.parse(t); } catch (e) { /* pusta */ } ok({ status: c, json: j }); };
+        window.PakerAndroid.postForm(id, url, body);
+      });
+    }
+    return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body }).then(async (r) => ({ status: r.status, json: await r.json().catch(() => ({})) }));
+  }
+  function takeTv(j) {
+    auth = { token: j.access_token, exp: Date.now() + (parseInt(j.expires_in, 10) || 3600) * 1000 };
+    store.set('auth', auth); if (j.refresh_token) store.set('tvr', j.refresh_token);
+    profile = null; return loadProfile().then(() => { renderAccount(); go(view.name === 'home' ? 'subs' : view.name, view.arg, true); });
+  }
+  async function refreshTv() {
+    const rt = store.get('tvr', ''); if (!rt || !CFG.TV_CLIENT_ID || signedIn()) return;
+    const r = await postForm('https://oauth2.googleapis.com/token', { client_id: CFG.TV_CLIENT_ID, client_secret: CFG.TV_CLIENT_SECRET, refresh_token: rt, grant_type: 'refresh_token' }).catch(() => null);
+    if (r && r.json.access_token) takeTv(r.json); else if (r && r.json.error === 'invalid_grant') store.del('tvr');
+  }
+  async function signInDevice() {
+    const ov = modal(`<h3>${T('Zaloguj się kodem')}</h3><p class="mut" id="dMsg">${T('Łączenie z Google…')}</p><div id="dCode" class="dcode"></div><button class="btn sm mx" id="dX">${T('Anuluj')}</button>`);
+    let stop = false; ov.onclick = null; $('#dX').onclick = () => { stop = true; ov.remove(); }; $('#dX').focus();
+    const fail = (m) => { const e = $('#dMsg'); if (e && !stop) e.textContent = m; };
+    const r = await postForm('https://oauth2.googleapis.com/device/code', { client_id: CFG.TV_CLIENT_ID, scope: SCOPE }).catch(() => null);
+    if (!r || !r.json.user_code) { fail(T('Nie udało się połączyć z Google. Spróbuj ponownie.')); return; }
+    const d = r.json;
+    $('#dMsg').innerHTML = T('Na telefonie lub komputerze otwórz {url} i wpisz kod:', { url: '<b>' + esc(String(d.verification_url || 'google.com/device').replace(/^https?:\/\//, '')) + '</b>' });
+    $('#dCode').textContent = d.user_code;
+    let wait = Math.max(3, d.interval || 5); const end = Date.now() + (d.expires_in || 1800) * 1000;
+    while (!stop && Date.now() < end) {
+      await new Promise((ok) => setTimeout(ok, wait * 1000)); if (stop) return;
+      const t = await postForm('https://oauth2.googleapis.com/token', { client_id: CFG.TV_CLIENT_ID, client_secret: CFG.TV_CLIENT_SECRET, device_code: d.device_code, grant_type: 'urn:ietf:params:oauth:grant-type:device_code' }).catch(() => null);
+      if (!t) continue;
+      if (t.json.access_token) { stop = true; ov.remove(); toast(T('Zalogowano.')); takeTv(t.json); return; }
+      if (t.json.error === 'slow_down') wait += 5;
+      else if (t.json.error === 'access_denied') { fail(T('Logowanie odrzucone.')); return; }
+      else if (t.json.error && t.json.error !== 'authorization_pending') { fail(T('Kod wygasł. Spróbuj ponownie.')); return; }
+    }
+    fail(T('Kod wygasł. Spróbuj ponownie.'));
+  }
+  setTimeout(refreshTv, 0);
   function signIn() {
+    if (tv && CFG.TV_CLIENT_ID) { signInDevice(); return; }
     if (!CFG.CLIENT_ID) { toast(T('Logowanie nie jest jeszcze włączone w tej wersji.')); return; }
     const mode = desktop ? 'desktop' : android ? 'android' : 'web';
     const nonce = Math.random().toString(36).slice(2) + Date.now().toString(36);
@@ -96,7 +142,7 @@
   }
   function signOut() {
     if (auth) fetch('https://oauth2.googleapis.com/revoke?token=' + encodeURIComponent(auth.token), { method: 'POST' }).catch(() => {});
-    auth = null; profile = null; store.del('auth'); renderAccount(); go('home');
+    auth = null; profile = null; store.del('auth'); store.del('tvr'); renderAccount(); go('home');
   }
 
   /* ====================== YouTube Data API ====================== */
