@@ -699,6 +699,50 @@
         "linux",
         "web"
       ]
+    },
+    {
+      "id": "recorder",
+      "title": "Nagrywanie ekranu by Paker",
+      "titles": {
+        "pl": "Nagrywanie ekranu by Paker",
+        "en": "Screen Recorder by Paker",
+        "de": "Bildschirmrekorder by Paker",
+        "fr": "Enregistreur d'écran by Paker",
+        "es": "Grabador de pantalla by Paker",
+        "it": "Registratore dello schermo by Paker",
+        "pt": "Gravador de Ecrã by Paker",
+        "nl": "Schermrecorder by Paker",
+        "cs": "Nahrávání obrazovky by Paker",
+        "sk": "Nahrávanie obrazovky by Paker",
+        "uk": "Запис екрана by Paker",
+        "ru": "Запись экрана by Paker",
+        "tr": "Ekran Kaydedici by Paker",
+        "zh": "屏幕录制 by Paker"
+      },
+      "text": {
+        "pl": "nagra ekran z dźwiękiem i kamerką",
+        "en": "records your screen with sound and webcam",
+        "de": "nimmt den Bildschirm mit Ton und Webcam auf",
+        "fr": "enregistre l’écran avec son et webcam",
+        "es": "graba la pantalla con sonido y cámara",
+        "it": "registra lo schermo con audio e webcam",
+        "pt": "grava o ecrã com som e câmara",
+        "nl": "neemt je scherm op met geluid en webcam",
+        "cs": "nahraje obrazovku se zvukem a kamerou",
+        "sk": "nahrá obrazovku so zvukom a kamerou",
+        "uk": "записує екран зі звуком і вебкамерою",
+        "ru": "записывает экран со звуком и веб-камерой",
+        "tr": "ekranı ses ve kamerayla kaydeder",
+        "zh": "录制屏幕，包含声音和摄像头"
+      },
+      "icon": "banner/recorder.png",
+      "url": "https://jkusa87-art.github.io/Screen-Recorder-by-Paker/",
+      "platforms": [
+        "windows",
+        "android",
+        "linux",
+        "web"
+      ]
     }
   ]
 }
