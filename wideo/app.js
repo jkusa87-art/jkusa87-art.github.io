@@ -6,6 +6,8 @@
   'use strict';
   const CFG = window.PAKER_VIDEO_CONFIG || {};
   const desktop = !!window.paker, android = !!window.PakerAndroid;
+  let tv = false; try { tv = android && !!window.PakerAndroid.isTv && window.PakerAndroid.isTv(); } catch (e) { /* stary most */ }
+  if (tv) document.documentElement.classList.add('tv');
   const $ = (s, r) => (r || document).querySelector(s);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const store = {
@@ -554,6 +556,7 @@
       <button class="btn sm" id="pNext" ${pageIx < pages - 1 || more ? '' : 'disabled'}><span>${T('Następne')}</span>${ICO.next}</button>`;
     $('#pPrev').onclick = () => { pageIx--; draw(); };
     $('#pNext').onclick = async () => { pageIx++; if ((pageIx + 1) * perPage > items.length && nextTok) { $('#pNext').disabled = true; await fetchMore(); } draw(); };
+    if (tv && (!document.activeElement || document.activeElement === document.body)) { const f = g.querySelector('.card'); if (f) f.focus(); }
     g.querySelectorAll('.card').forEach((c) => {
       const open = () => openItem(items[+c.dataset.i]);
       c.onclick = (e) => { if (e.target.closest('.lt,.chl')) return; open(); };
@@ -646,7 +649,7 @@
   }
   async function openWatch(a) {
     curVideo = Object.assign({}, a);
-    main.innerHTML = `<div id="watch" class="watch"><div class="pcol"><div id="pbox" class="pbox"><div id="player"></div></div></div>
+    main.innerHTML = `<div id="watch" class="watch"><div class="pcol"><div id="pbox" class="pbox"><div id="player"></div>${tv ? '<div id="tvc" tabindex="0" aria-label="player"></div>' : ''}</div></div>
       <div class="info"><h2 id="vt">${esc(a.title || '')}</h2>
         <div class="vm"><a class="chl" id="vch">${esc(a.ch || '')}</a><span id="vs"></span></div>
         <div class="row">
@@ -663,6 +666,7 @@
         </div>
         <div class="desc" id="vd"></div></div></div>`;
     layoutWatch();
+    if (tv && $('#tvc')) $('#tvc').focus();
     $('#vch').onclick = () => { if (curVideo.chId) go('channel', curVideo.chId); };
     $('#wLater').onclick = () => { toggleLater(curVideo); $('#wLater').innerHTML = (inLater(curVideo.id) ? ICO.check : ICO.later) + `<span>${T('Do obejrzenia')}</span>`; };
     if ($('#wNext')) $('#wNext').onclick = playNext;
@@ -741,6 +745,17 @@
     toast(t);
   }
 
+  /* klawisze multimedialne pilota (z Androida) */
+  window.tvKey = (k) => {
+    if (view.name !== 'watch' || !player || !player.getPlayerState) return;
+    try {
+      if (k === 'playpause') player.getPlayerState() === 1 ? player.pauseVideo() : player.playVideo();
+      else if (k === 'play') player.playVideo(); else if (k === 'pause') player.pauseVideo();
+      else if (k === 'ff') player.seekTo(player.getCurrentTime() + 10, true);
+      else if (k === 'rew') player.seekTo(Math.max(0, player.getCurrentTime() - 10), true);
+    } catch (e) { /* odtwarzacz niegotowy */ }
+  };
+
   /* ====================== skróty klawiszowe ====================== */
   document.addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -748,6 +763,7 @@
     if (e.key === '/' && !typing) { e.preventDefault(); $('#q').focus(); return; }
     if (typing || view.name !== 'watch' || !player || !player.getPlayerState) return;
     const k = e.key.toLowerCase();
+    if (tv && k === 'enter' && t && t.id === 'tvc') { e.preventDefault(); try { player.getPlayerState() === 1 ? player.pauseVideo() : player.playVideo(); } catch (er) { /* nic */ } return; }
     try {
       if (k === ' ' || k === 'k') { e.preventDefault(); player.getPlayerState() === 1 ? player.pauseVideo() : player.playVideo(); }
       else if (k === 'arrowright' || k === 'l') { e.preventDefault(); player.seekTo(player.getCurrentTime() + 5, true); }
