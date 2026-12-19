@@ -57,7 +57,7 @@ Klasyfikacja należy do kodu aplikacji, nie do modelu. Nieznana akcja lub parame
 - Nagrywanie wyłącznie od świadomej aktywacji; widoczna sygnalizacja, zatrzymanie, zakończenie przy zamknięciu panelu, odwołaniu zgody lub zawieszeniu aplikacji. Nie słuchać odpowiedzi TTS jako kolejnego polecenia.
 - Online wyłącznie opt-in: podać dostawcę, jakie dane opuszczą urządzenie i potencjalne koszty, nie dołączać dokumentu/ekranu/audio domyślnie, wymagać osobnej zgody na przekazanie dodatkowych danych. Brak wspólnego klucza API w kodzie; klucze w pamięci sesji lub odpowiednim systemowym magazynie, bez zapisu w logach. HTTPS z wyjątkiem jawnie skonfigurowanego lokalnego loopback; nie obchodzić walidacji TLS.
 - Historia domyślnie w pamięci sesji, możliwość wyczyszczenia. Diagnostyka nie zawiera treści poleceń i danych wrażliwych; eksport logu tylko świadomy.
-- Nie zmieniać mechanizmów uprawnień, podpisu, identyfikatora pakietu ani adresów aktualizacji przy integracji.
+- Zachować produkcyjny podpis, identyfikator pakietu i adresy aktualizacji. Nowe uprawnienia platformowe wprowadzać wyłącznie w uzasadnionym zakresie, ze zgodą użytkownika, i testować ich odmowę. Odizolowany wariant testowy ma własny identyfikator i podpis testowy.
 
 ## 6. Języki i technologie
 
@@ -107,5 +107,26 @@ System Repair: początkowo tylko pomoc i diagnostyka bez modyfikacji systemu.
 4. Dodać lokalne adaptery mowy i zebrać matrycę zgodności urządzeń.
 5. Dostosować istniejące AI Office oraz scenariusz Audio i Płyty.
 6. Migrować kolejne repozytoria po testach. Aktualizować centralną listę zgodności oddzielnie od wersji aplikacji.
+
+## 10. Standard bezpiecznego pilotażu i odbioru
+
+Każda integracja przechodzi ten sam proces, niezależnie od technologii aplikacji:
+
+| Etap | Warunek przejścia |
+|---|---|
+| Inwentaryzacja | Sprawdzone istniejące ustawienia, języki, motywy, funkcje, wersje, identyfikatory, podpis i aktualizator. |
+| Integracja tekstowa | Osobna gałąź i PR, adapter wyłącznie istniejących kontrolowanych funkcji, zachowany tryb ręczny. |
+| Testy automatyczne | Regresja aplikacji, polityka uprawnień, kontrakt, interfejs, wszystkie tłumaczenia, brak niedozwolonego fallbacku online. |
+| Pakiet testowy | Tam, gdzie wykonalne, odrębna nazwa i identyfikator, oddzielne dane i eksporty, podpis testowy, SHA-256, automatyczna kontrola uprawnień. Nie korzystać z kanału produkcyjnych aktualizacji. |
+| Testy sprzętowe | Instalacja obok stabilnej wersji, mikrofon i TTS PL/EN, brak sieci, odmowa/odwołanie zgody, anulowanie, mały ekran i motywy. Udokumentować wynik i wersję systemu. |
+| Odbiór produkcyjny | Wszystkie wymagane testy zakończone, brak regresji, zgodny podpis i identyfikator produkcyjny, aktualizacja z poprzedniego wydania, świadoma decyzja o wydaniu. |
+
+Warianty testowe nie są aktualizacjami. Nie obchodzić zabezpieczeń instalacji. W przypadku braku obsługi mowy, modelu lub API na danej platformie tryb tekstowy pozostaje dostępny; nie deklarować funkcji, których nie potwierdzono.
+
+## 11. Rejestr pierwszego pilotażu (19.12.2026)
+
+- QR: [PR #3](https://github.com/jkusa87-art/QR-by-Paker/pull/3), commit `bc1d1f752e9f95695a6cb0b7be407a6e746e2598`. Lokalny interpreter reguł, nie model generatywny. Wspólny panel i tłumaczenia (14 języków), adapter QR, opcjonalne STT/TTS. Testy JS, Chromium i kompilacja Android zakończone pomyślnie: [przebieg CI](https://github.com/jkusa87-art/QR-by-Paker/actions/runs/50549877516). Zweryfikowany osobny debug APK z podpisem testowym i bez uprawnienia INTERNET. Rzeczywiste STT/TTS na Android/Windows i instalacja obok wydania pozostają do odbioru. Nie wydano produkcyjnej aktualizacji.
+- Office i Audio i Płyty: kolejne adaptery do analizy po pierwszym pilotażu, bez wydania i bez deklaracji gotowości.
+- Kolejne aplikacje: rozszerzać rejestr na podstawie rzeczywistych testów; nie kopiować statusu QR na inne platformy.
 
 Źródła projektu: [QR](https://github.com/jkusa87-art/QR-by-Paker), [Office](https://github.com/jkusa87-art/Office-by-Paker), [Audio i Płyty](https://github.com/jkusa87-art/Audio-Discs-by-Paker), [Paker](https://github.com/jkusa87-art/Paker), [Menedżer](https://github.com/jkusa87-art/Paker-Menedzer), [System Repair](https://github.com/jkusa87-art/System-Repair-by-Paker).
