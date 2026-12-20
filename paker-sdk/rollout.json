@@ -49,6 +49,19 @@
         "shared-webview"
       ],
       "verification": "ci-tests"
+    },
+    {
+      "id": "imei",
+      "state": "pilot",
+      "repo": "jkusa87-art/IMEI-by-Paker",
+      "commit": "4c082ce5e5ffd01f97c8c34e5b50202c5b6ed4a3",
+      "pr": 2,
+      "scope": [
+        "desktop-renderer",
+        "installed-web",
+        "shared-webview"
+      ],
+      "verification": "ci-tests"
     }
   ]
 }
