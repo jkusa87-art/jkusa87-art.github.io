@@ -33,7 +33,7 @@ jobs:
           python-version: '3.11'
       - env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python scripts/audit_releases.py --catalog apps.json --discover --json release-audit.json
+        run: python scripts/audit_releases.py --catalog apps.json --discover --include-self --json release-audit.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -13,6 +13,12 @@ TAG = re.compile(r"[vV]?[0-9]+\.[0-9]+(?:\.[0-9]+){0,2}")
 ASSET = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_.-]{0,199}")
 DIGEST = re.compile(r"sha256:[0-9a-f]{64}", re.I)
 EXTENSIONS = {"Windows": ".exe", "windows": ".zip", "Android": ".apk", "linux": ".AppImage", "mac-arm": ".dmg", "mac-x86": ".dmg"}
+MANAGER_REPO = "jkusa87-art/Paker-Menedzer"
+SELF_TARGETS = (
+    ("manager-self", "Windows", MANAGER_REPO, "Paker-Menedzer-Windows.exe"),
+    ("manager-self", "Android", MANAGER_REPO, "Paker-Menedzer-Android.apk"),
+)
+MAX_ASSET_SIZE = 4 * 1024**3
 
 
 def targets(catalog):
@@ -56,7 +62,7 @@ def check_release(repo, template, release):
     if asset.get("browser_download_url") != expected_url or asset.get("state") != "uploaded":
         return tag, name, "asset URL/state mismatch"
     size = asset.get("size")
-    if type(size) is not int or size <= 0 or not DIGEST.fullmatch(asset.get("digest") or ""):
+    if type(size) is not int or not 0 < size <= MAX_ASSET_SIZE or not DIGEST.fullmatch(asset.get("digest") or ""):
         return tag, name, "missing size or SHA-256"
     return tag, name, "OK"
 
@@ -98,10 +104,18 @@ def public_repositories():
     raise ValueError("Repository discovery pagination limit reached")
 
 
+def is_distribution_asset(name):
+    """Recognize installer formats and explicitly named portable ZIPs, not source ZIPs."""
+    n = name.casefold()
+    return n.endswith((".exe", ".msi", ".apk", ".appimage", ".dmg")) or (
+        n.endswith(".zip") and re.search(r"(?:^|[-_.])(?:windows|win-x64|win64|portable|przenosny)(?:[-_.]|$)", n) is not None
+    )
+
+
 def discover(catalog, repositories, fetch=latest):
     registered = {repo.casefold() for _, _, repo, _ in targets(catalog)}
     # Manager uses its separate self-update flow, not a catalog tile.
-    registered.add("jkusa87-art/paker-menedzer")
+    registered.add(MANAGER_REPO.casefold())
     candidates = sorted({r for r in repositories if REPO.fullmatch(r) and r.casefold() not in registered})
     def check(repo):
         try:
@@ -114,7 +128,7 @@ def discover(catalog, repositories, fetch=latest):
             return {"repo": repo, "status": "metadata unavailable"}
         names = [a.get("name", "") for a in release.get("assets", [])]
         for name in names:
-            if isinstance(name, str) and name.lower().endswith((".exe", ".apk")) and ASSET.fullmatch(name):
+            if isinstance(name, str) and is_distribution_asset(name) and ASSET.fullmatch(name):
                 tag, _, status = check_release(repo, name, release)
                 if status == "OK":
                     return {"repo": repo, "tag": tag, "status": "unregistered public installer"}
@@ -123,8 +137,10 @@ def discover(catalog, repositories, fetch=latest):
         return [r for r in executor.map(check, candidates) if r is not None]
 
 
-def audit(catalog, fetch=latest):
+def audit(catalog, fetch=latest, include_self=False):
     checks = list(targets(catalog))
+    if include_self:
+        checks.extend(SELF_TARGETS)
     repos = sorted({entry[2] for entry in checks})
     def get(repo):
         try:
@@ -146,9 +162,10 @@ def main():
     parser.add_argument("--catalog", type=Path, default=Path("apps.json"))
     parser.add_argument("--json", type=Path)
     parser.add_argument("--discover", action="store_true")
+    parser.add_argument("--include-self", action="store_true", help="Also audit the Manager self-update installers")
     args = parser.parse_args()
     catalog = json.loads(args.catalog.read_text(encoding="utf-8-sig"))
-    results = audit(catalog)
+    results = audit(catalog, include_self=args.include_self)
     discoveries = discover(catalog, public_repositories()) if args.discover else []
     for item in discoveries:
         print(f"{item['status']}: {item['repo']} {item.get('tag', '')}")

@@ -1,5 +1,5 @@
 import unittest
-from scripts.audit_releases import audit, check_release, targets, discover
+from scripts.audit_releases import audit, check_release, targets, discover, SELF_TARGETS, MANAGER_REPO, is_distribution_asset, MAX_ASSET_SIZE
 
 REPO = "jkusa87-art/Paker"
 ASSET = {"name":"Paker-1.0.1.exe", "state":"uploaded", "size":1,
@@ -40,3 +40,36 @@ class AuditTests(unittest.TestCase):
     def test_portable_windows_zip(self):
         c={"format":1,"apps":[{"id":"termo","repo":"jkusa87-art/termo-s0-40","downloads":{"windows":"TermoS040-{version}-windows.zip"}}]}
         self.assertEqual(list(targets(c)),[("termo","windows","jkusa87-art/termo-s0-40","TermoS040-{version}-windows.zip")])
+
+    def test_self_update_both_platforms(self):
+        assets = []
+        for _, _, _, name in SELF_TARGETS:
+            assets.append({**ASSET, "name": name, "browser_download_url": f"https://github.com/{MANAGER_REPO}/releases/download/v1.0.1/{name}"})
+        seen = []
+        def fetch(repo):
+            seen.append(repo)
+            return {**RELEASE, "assets": assets}
+        results = audit({"format":1,"apps":[]}, fetch, include_self=True)
+        self.assertEqual(seen,[MANAGER_REPO])
+        self.assertEqual([(r["platform"],r["status"]) for r in results],[("Windows","OK"),("Android","OK")])
+
+    def test_self_update_missing_platform(self):
+        name = SELF_TARGETS[0][3]
+        asset = {**ASSET, "name":name, "browser_download_url":f"https://github.com/{MANAGER_REPO}/releases/download/v1.0.1/{name}"}
+        results = audit({"format":1,"apps":[]}, lambda _: {**RELEASE, "assets":[asset]}, include_self=True)
+        self.assertEqual(results[0]["status"],"OK")
+        self.assertNotEqual(results[1]["status"],"OK")
+
+    def test_discovery_supported_packages(self):
+        for name in ("Tool.msi", "Tool.AppImage", "Tool.dmg", "Tool-0.1-windows.zip", "Tool-portable.zip"):
+            self.assertTrue(is_distribution_asset(name))
+        self.assertFalse(is_distribution_asset("source.zip"))
+
+    def test_discovery_portable_only(self):
+        repo="jkusa87-art/New-by-Paker"
+        name="New-1.0.1-windows.zip"
+        release={**RELEASE,"assets":[{**ASSET,"name":name,"browser_download_url":f"https://github.com/{repo}/releases/download/v1.0.1/{name}"}]}
+        self.assertEqual(discover({"format":1,"apps":[]},[repo],lambda _:release)[0]["status"],"unregistered public installer")
+
+    def test_size_cap(self):
+        self.assertNotEqual(check_release(REPO, ASSET["name"], {**RELEASE,"assets":[{**ASSET,"size":MAX_ASSET_SIZE+1}]})[2],"OK")
