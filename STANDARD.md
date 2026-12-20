@@ -68,6 +68,16 @@ Zasady:
 - Znane braki: długie teksty pomocy i komunikaty zwracane przez system mogą być po polsku; Debloat Pro i Phone Backup mają jeszcze tylko PL/EN.
 - Nowy tekst dostaje od razu wszystkie 14 tłumaczeń. Brakujące tłumaczenie pokazuje się po angielsku, nigdy po polsku.
 
+
+### Lokalizowana nazwa aplikacji (obowiązkowa)
+
+- Nazwa wyświetlana jest częścią lokalizacji, nie stałym angielskim napisem. Każda aplikacja ma komplet 14 nazw w polu `names` w `apps.json` (oraz w `wpis-do-apps.json`). Końcówka marki **by Paker** pozostaje niezmienna. Przykład: `pl: Menedżer plików AI by Paker`, `en: File Manager AI by Paker`.
+- W oknie aplikacji, nagłówku, „O programie”, dialogach i banerach nazwa podąża za aktualnym językiem interfejsu: ręczny wybór użytkownika → język systemu → angielski. Zmiana języka aktualizuje nazwę w interfejsie bez restartu, gdy platforma to umożliwia.
+- W systemowym menu aplikacji, na ekranie głównym Androida, w menu Start i ustawieniach systemowych używamy lokalizowanej nazwy zgodnie z mechanizmami platformy. Android: zasób `@string/app_name` w manifeście, domyślny zasób angielski i 13 tłumaczeń w `values-<kod>`. Windows: lokalizowana nazwa pakietu w MSIX, a dla klasycznego instalatora NSIS lokalizowany opis i skrót tworzony według języka instalacji; zmiana nazwy istniejącego skrótu lub wpisu deinstalacji przy zmianie języka tylko tam, gdzie jest bezpiecznie obsługiwana, bez duplikatów. Nie obiecujemy natychmiastowej zmiany nazwy przechowywanej przez system lub launcher.
+- W Google Play i Microsoft Store przygotowujemy lokalizowane tytuły, krótkie opisy i opisy dla wszystkich obsługiwanych lokalizacji, z angielskim jako wersją domyślną; lokalizacja oferty zależy od możliwości, ustawień języka i zasad danego sklepu. Nazwa ma być naturalna, wyszukiwalna w danym języku i zgodna z limitami sklepu (nie dodajemy sztucznych słów kluczowych). Jeżeli pełna nazwa przekracza limit, przygotowujemy zwięzły lokalny tytuł zachowujący markę.
+- Nie zmieniamy technicznej tożsamości aplikacji: package/applicationId, tożsamości MSIX, klucza deinstalacji, identyfikatora katalogu, nazw artefaktów, podpisów, katalogu danych ani adresów aktualizacji z powodu lokalizacji. Menedżer rozpoznaje aplikację po stabilnym ID, nie po wyświetlanej nazwie.
+- Brak tłumaczenia pojedynczej nazwy lub nieobsługiwany język oznacza angielski, nie polski. Weryfikujemy PL, EN, wszystkie pozostałe obsługiwane języki oraz nieobsługiwany język, instalację i aktualizację, zmianę języka interfejsu, widoczne nazwy w systemie oraz lokalizacje ofert sklepowych (jeśli aplikacja jest w sklepie). Aktualizacje nie mogą utworzyć drugiej aplikacji lub zduplikowanych skrótów.
+
 ## 5. Motyw jasny i ciemny
 
 Trzy ustawienia: **Jak w systemie**, **Jasny**, **Ciemny**. Domyślnie, dopóki użytkownik niczego nie zmieni, jest „Jak w systemie”.
@@ -127,6 +137,7 @@ Wpis w `apps.json` ma pola: `id`, `name`, `nameEn`, `names`, `tagline`, `descrip
 - [ ] Ikona i animacja na stronie, w `apps.json`, w instalatorze i na środku okna programu
 - [ ] Instalator: animacja, wybór języka, 14 języków, `English` pierwszy w `MUI_LANGUAGE`
 - [ ] Program startuje w języku systemu, a gdy go nie ma na liście, po angielsku
+- [ ] Nazwa aplikacji jest lokalizowana w interfejsie, katalogu, instalatorze, systemie i ofertach sklepów (jeżeli są dostępne); angielski jako fallback, stabilne identyfikatory instalacji
 - [ ] Pasek w prawym górnym rogu: ustawienia (programy) / ulubione (web), tryb, język – okrągłe 36 px, to samo miejsce
 - [ ] „Ostatnio otwierane” i podobne listy: 3 pozycje, reszta pod „Pokaż więcej”
 - [ ] Pasek banerowy na dole
