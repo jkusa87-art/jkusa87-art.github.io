@@ -36,3 +36,7 @@ class AuditTests(unittest.TestCase):
     def test_discovery_no_prerelease(self):
         repo="jkusa87-art/New-by-Paker"
         self.assertEqual(discover({"format":1,"apps":[]},[repo],lambda _:{**RELEASE,"prerelease":True}),[])
+
+    def test_portable_windows_zip(self):
+        c={"format":1,"apps":[{"id":"termo","repo":"jkusa87-art/termo-s0-40","downloads":{"windows":"TermoS040-{version}-windows.zip"}}]}
+        self.assertEqual(list(targets(c)),[("termo","windows","jkusa87-art/termo-s0-40","TermoS040-{version}-windows.zip")])
