@@ -926,6 +926,7 @@ function doAction(act) {
     case "numbers": numbersDialog(); break;
     case "watermark": watermarkDialog(); break;
     case "compress": compressDialog(); break;
+    case "redact": redactDialog(); break;
     case "password": passwordDialog(); break;
   }
 }
@@ -947,24 +948,21 @@ async function finalBytes(list = pages, opts = {}) {
   return ops.finish(d, { meta: opts.meta === undefined ? meta : opts.meta, password: opts.password === undefined ? outPassword : opts.password });
 }
 
-let saveResolve = null;
+let saveResolve = null, saving = false;
 async function save(saveAs) {
-  if (!pages.length) return false;
+  if (!pages.length || saving || redacting || saveResolve) return false;
+  saving = true;
   busy(true);
-  let bytes;
-  try { bytes = await finalBytes(); }
-  catch (e) { console.error(e); toast(t("saveFailed", { e: e.message || e }), 6000); return false; }
-  finally { busy(false); }
-  if (!host.connected) {
-    download(bytes, doc.name, "application/pdf");
-    setDirty(false);
-    return true;
-  }
-  const result = new Promise(r => { saveResolve = r; });
-  await host.sendWithBlob({ cmd: "save", name: doc.name, path: doc.path, saveAs: !!saveAs || !doc.path }, bytes);
-  const ok = await result;
-  if (ok) setDirty(false);
-  return ok;
+  try {
+    const bytes = await finalBytes();
+    if (!host.connected) { download(bytes, doc.name, "application/pdf"); setDirty(false); return true; }
+    const result = new Promise(r => { saveResolve = r; });
+    await host.sendWithBlob({ cmd: "save", name: doc.name, path: doc.path, saveAs: !!saveAs || !doc.path }, bytes);
+    const ok = await result;
+    if (ok) setDirty(false);
+    return ok;
+  } catch (e) { console.error(e); toast(t("saveFailed", { e: e.message || e }), 6000); return false; }
+  finally { saveResolve = null; saving = false; busy(false); }
 }
 /** Zapisuje dodatkowy plik PDF (np. wycięte strony) – nie zmienia otwartego dokumentu. */
 async function saveCopy(bytes, name) {
@@ -1071,6 +1069,55 @@ async function splitDialog() {
   } catch (e) { console.error(e); toast(t("saveFailed", { e: e.message }), 6000); return; }
   finally { busy(false); }
   await saveFiles(files);
+}
+
+// Trwałe zamazanie eksportuje nowy dokument, bez źródłowych obiektów i metadanych.
+let redacting = false;
+async function redactDialog() {
+  if (redacting || saving || !pages.length) return;
+  let masks;
+  try { masks = pages.map(p => ops.redactionRects(p.ov)); }
+  catch (e) { return toast(t("saveFailed", { e: e.message }), 6000); }
+  if (!masks.some(r => r.length)) return toast(t("redactHelp"), 9000);
+  redacting = true;
+  let task, started = false;
+  try {
+    const go = await confirmBox(t("redactShort"), t("redactWarning"), [
+      { value: "cancel", label: t("cancel") }, { value: "ok", label: t("redactSave"), primary: true },
+    ]);
+    if (go !== "ok") return;
+    busy(true); started = true;
+    // Brak obchodzenia ograniczeń źródła, również gdy hasło użytkownika jest puste.
+    for (const id of new Set(pages.map(p => p.src))) {
+      const source = sources.get(id);
+      if (source.password || await source.pdf.getPermissions() !== null) throw new Error(t("redactProtected"));
+    }
+    const d = await buildDoc();
+    const bytes = await d.save({ useObjectStreams: true });
+    task = pdfjsLib.getDocument({ data: bytes, cMapUrl: BASE + "cmaps/", cMapPacked: true,
+      standardFontDataUrl: BASE + "standard_fonts/", wasmUrl: BASE + "wasm/", iccUrl: BASE + "iccs/", isEvalSupported: false });
+    const pdf = await task.promise;
+    // Render złożonego dokumentu, a maski nanieś na samym końcu, tuż przed kodowaniem PNG.
+    const result = await ops.rasterCopy(pdf.numPages, async i => {
+      progress(i / pdf.numPages);
+      const page = await pdf.getPage(i + 1);
+      const size = page.getViewport({ scale: 1 });
+      const vp = page.getViewport({ scale: 200 / 72 });
+      const c = document.createElement("canvas");
+      c.width = Math.ceil(vp.width); c.height = Math.ceil(vp.height);
+      if (c.width > 8192 || c.height > 8192 || c.width * c.height > 16000000) throw new Error(t("redactLarge"));
+      try {
+        const ctx = c.getContext("2d", { alpha: false });
+        await page.render({ canvas: c, canvasContext: ctx, viewport: vp, background: "#ffffff" }).promise;
+        ops.maskPixels(ctx, vp, masks[i]);
+        const png = await new Promise(resolve => c.toBlob(resolve, "image/png"));
+        if (!png) throw new Error("PNG encoding failed");
+        return { bytes: new Uint8Array(await png.arrayBuffer()), width: size.width, height: size.height };
+      } finally { c.width = c.height = 0; page.cleanup(); }
+    }, outPassword);
+    await saveCopy(result, baseName() + t("redactSuffix") + ".pdf");
+  } catch (e) { console.error(e); toast(t("saveFailed", { e: e.message || e }), 8000); }
+  finally { if (task) await task.destroy().catch(() => {}); if (started) busy(false); redacting = false; }
 }
 
 // ── obrazy ──
@@ -1460,6 +1507,7 @@ $("btnShare").onclick = async () => {
 
 // skróty klawiaturowe
 window.addEventListener("keydown", e => {
+  if (busyDepth || saving || redacting) return;
   const mod = e.ctrlKey || e.metaKey;
   const k = e.key.toLowerCase();
   if (e.target.closest?.("input, textarea, select, dialog, [contenteditable=true], [contenteditable=plaintext-only]")) return;

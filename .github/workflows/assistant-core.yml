@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: node --test assistant-core/core.test.mjs assistant-core/handoff.test.mjs assistant-core/pipe-broker.test.mjs assistant-core/assistant-speech.test.cjs paker-sdk/settings.test.cjs
+      - run: node --test assistant-core/core.test.mjs assistant-core/handoff.test.mjs assistant-core/pipe-broker.test.mjs assistant-core/assistant-speech.test.cjs paker-sdk/settings.test.cjs paker-sdk/coverage.test.mjs paker-sdk/diagnostics.test.cjs
         env:
           PAKER_TEST_PYTHON: python
   cross-app-preview:
@@ -101,3 +101,47 @@ jobs:
           cmp paker-sdk/settings-profile-ui.js integration/settings-cleaner/renderer/settings-profile-ui.js
           cmp paker-sdk/settings-profile.css integration/settings-cleaner/renderer/settings-profile.css
           node --test integration/settings-cleaner/test/settings-sdk.test.js integration/settings-cleaner/test/settings-wiring.test.js
+  settings-transfer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: jkusa87-art/Cleaner-Pro-by-Paker
+          ref: 'e4cc47a83c44e213f02aa742025b854304f66bde'
+          path: integration/transfer-0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: jkusa87-art/WiFi-Scanner-by-Paker
+          ref: '3460d3f436d03ec913241eed23ae3e5b953c306a'
+          path: integration/transfer-1
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: jkusa87-art/HardCheck-by-Paker
+          ref: 'a3523e14ab7268a92f8dcdae77699e1bde7af024'
+          path: integration/transfer-2
+          persist-credentials: false
+      - name: Verify identical source and profile interoperability
+        run: |
+          set -eu
+          cmp paker-sdk/settings.cjs integration/transfer-0/renderer/paker-settings-sdk.js
+          cmp paker-sdk/settings.cjs integration/transfer-1/shared/paker-settings-sdk.js
+          cmp paker-sdk/settings.cjs integration/transfer-2/web/paker-settings-sdk.js
+          cmp paker-sdk/settings-profile-ui.js integration/transfer-1/shared/settings-profile-ui.js
+          cmp paker-sdk/settings-profile-ui.js integration/transfer-2/web/settings-profile-ui.js
+          cmp paker-sdk/settings-profile.css integration/transfer-1/shared/settings-profile.css
+          cmp paker-sdk/settings-profile.css integration/transfer-2/web/settings-profile.css
+          node paker-sdk/verify-settings-transfer.mjs "$GITHUB_WORKSPACE/integration/transfer-0/renderer/paker-settings-sdk.js" "$GITHUB_WORKSPACE/integration/transfer-1/shared/paker-settings-sdk.js" "$GITHUB_WORKSPACE/integration/transfer-2/web/paker-settings-sdk.js"
+          node paker-sdk/coverage.mjs > sdk-coverage.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sdk-settings-coverage
+          path: sdk-coverage.json
+          if-no-files-found: error
