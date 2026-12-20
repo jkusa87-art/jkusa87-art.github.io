@@ -3171,6 +3171,7 @@
       "game": "oko",
       "web": "https://jkusa87-art.github.io/gry/#oko",
       "icon": "https://jkusa87-art.github.io/gry/img/oko.png",
+      "anim": "https://jkusa87-art.github.io/gry/img/oko-anim.webp",
       "category": "rozrywka",
       "group": {
         "pl": "Karciane",
@@ -3245,6 +3246,7 @@
       "game": "wojna",
       "web": "https://jkusa87-art.github.io/gry/#wojna",
       "icon": "https://jkusa87-art.github.io/gry/img/wojna.png",
+      "anim": "https://jkusa87-art.github.io/gry/img/wojna-anim.webp",
       "category": "rozrywka",
       "group": {
         "pl": "Karciane",
@@ -3319,6 +3321,7 @@
       "game": "kolko",
       "web": "https://jkusa87-art.github.io/gry/#kolko",
       "icon": "https://jkusa87-art.github.io/gry/img/kolko.png",
+      "anim": "https://jkusa87-art.github.io/gry/img/kolko-anim.webp",
       "category": "rozrywka",
       "group": {
         "pl": "Planszowe",
@@ -3393,6 +3396,7 @@
       "game": "czworki",
       "web": "https://jkusa87-art.github.io/gry/#czworki",
       "icon": "https://jkusa87-art.github.io/gry/img/czworki.png",
+      "anim": "https://jkusa87-art.github.io/gry/img/czworki-anim.webp",
       "category": "rozrywka",
       "group": {
         "pl": "Planszowe",
@@ -3467,6 +3471,7 @@
       "game": "statki",
       "web": "https://jkusa87-art.github.io/gry/#statki",
       "icon": "https://jkusa87-art.github.io/gry/img/statki.png",
+      "anim": "https://jkusa87-art.github.io/gry/img/statki-anim.webp",
       "category": "rozrywka",
       "group": {
         "pl": "Planszowe",
@@ -3541,6 +3546,7 @@
       "game": "warcaby",
       "web": "https://jkusa87-art.github.io/gry/#warcaby",
       "icon": "https://jkusa87-art.github.io/gry/img/warcaby.png",
+      "anim": "https://jkusa87-art.github.io/gry/img/warcaby-anim.webp",
       "category": "rozrywka",
       "group": {
         "pl": "Planszowe",
@@ -3615,6 +3621,7 @@
       "game": "szachy",
       "web": "https://jkusa87-art.github.io/gry/#szachy",
       "icon": "https://jkusa87-art.github.io/gry/img/szachy.png",
+      "anim": "https://jkusa87-art.github.io/gry/img/szachy-anim.webp",
       "category": "rozrywka",
       "group": {
         "pl": "Planszowe",
@@ -3914,6 +3921,7 @@
       "game": "2048",
       "web": "https://jkusa87-art.github.io/gry/#2048",
       "icon": "https://jkusa87-art.github.io/gry/img/2048.png",
+      "anim": "https://jkusa87-art.github.io/gry/img/2048-anim.webp",
       "category": "rozrywka",
       "group": {
         "pl": "Logiczne",
@@ -3988,6 +3996,7 @@
       "game": "hanoi",
       "web": "https://jkusa87-art.github.io/gry/#hanoi",
       "icon": "https://jkusa87-art.github.io/gry/img/hanoi.png",
+      "anim": "https://jkusa87-art.github.io/gry/img/hanoi-anim.webp",
       "category": "rozrywka",
       "group": {
         "pl": "Logiczne",
@@ -4062,6 +4071,7 @@
       "game": "lights",
       "web": "https://jkusa87-art.github.io/gry/#lights",
       "icon": "https://jkusa87-art.github.io/gry/img/lights.png",
+      "anim": "https://jkusa87-art.github.io/gry/img/lights-anim.webp",
       "category": "rozrywka",
       "group": {
         "pl": "Logiczne",
@@ -4136,6 +4146,7 @@
       "game": "nonogram",
       "web": "https://jkusa87-art.github.io/gry/#nonogram",
       "icon": "https://jkusa87-art.github.io/gry/img/nonogram.png",
+      "anim": "https://jkusa87-art.github.io/gry/img/nonogram-anim.webp",
       "category": "rozrywka",
       "group": {
         "pl": "Logiczne",
@@ -4210,6 +4221,7 @@
       "game": "kakuro",
       "web": "https://jkusa87-art.github.io/gry/#kakuro",
       "icon": "https://jkusa87-art.github.io/gry/img/kakuro.png",
+      "anim": "https://jkusa87-art.github.io/gry/img/kakuro-anim.webp",
       "category": "rozrywka",
       "group": {
         "pl": "Logiczne",
@@ -4284,6 +4296,7 @@
       "game": "memory",
       "web": "https://jkusa87-art.github.io/gry/#memory",
       "icon": "https://jkusa87-art.github.io/gry/img/memory.png",
+      "anim": "https://jkusa87-art.github.io/gry/img/memory-anim.webp",
       "category": "rozrywka",
       "group": {
         "pl": "Logiczne",
@@ -4358,6 +4371,7 @@
       "game": "flow",
       "web": "https://jkusa87-art.github.io/gry/#flow",
       "icon": "https://jkusa87-art.github.io/gry/img/flow.png",
+      "anim": "https://jkusa87-art.github.io/gry/img/flow-anim.webp",
       "category": "rozrywka",
       "group": {
         "pl": "Logiczne",
@@ -4432,6 +4446,7 @@
       "game": "mastermind",
       "web": "https://jkusa87-art.github.io/gry/#mastermind",
       "icon": "https://jkusa87-art.github.io/gry/img/mastermind.png",
+      "anim": "https://jkusa87-art.github.io/gry/img/mastermind-anim.webp",
       "category": "rozrywka",
       "group": {
         "pl": "Logiczne",
@@ -4506,6 +4521,7 @@
       "game": "wisielec",
       "web": "https://jkusa87-art.github.io/gry/#wisielec",
       "icon": "https://jkusa87-art.github.io/gry/img/wisielec.png",
+      "anim": "https://jkusa87-art.github.io/gry/img/wisielec-anim.webp",
       "category": "rozrywka",
       "group": {
         "pl": "Słowne",
@@ -4580,6 +4596,7 @@
       "game": "wordle",
       "web": "https://jkusa87-art.github.io/gry/#wordle",
       "icon": "https://jkusa87-art.github.io/gry/img/wordle.png",
+      "anim": "https://jkusa87-art.github.io/gry/img/wordle-anim.webp",
       "category": "rozrywka",
       "group": {
         "pl": "Słowne",
@@ -4654,6 +4671,7 @@
       "game": "krzyzowka",
       "web": "https://jkusa87-art.github.io/gry/#krzyzowka",
       "icon": "https://jkusa87-art.github.io/gry/img/krzyzowka.png",
+      "anim": "https://jkusa87-art.github.io/gry/img/krzyzowka-anim.webp",
       "category": "rozrywka",
       "group": {
         "pl": "Słowne",
@@ -4728,6 +4746,7 @@
       "game": "wyszukiwanie",
       "web": "https://jkusa87-art.github.io/gry/#wyszukiwanie",
       "icon": "https://jkusa87-art.github.io/gry/img/wyszukiwanie.png",
+      "anim": "https://jkusa87-art.github.io/gry/img/wyszukiwanie-anim.webp",
       "category": "rozrywka",
       "group": {
         "pl": "Słowne",
@@ -4802,6 +4821,7 @@
       "game": "waz",
       "web": "https://jkusa87-art.github.io/gry/#waz",
       "icon": "https://jkusa87-art.github.io/gry/img/waz.png",
+      "anim": "https://jkusa87-art.github.io/gry/img/waz-anim.webp",
       "category": "rozrywka",
       "group": {
         "pl": "Zręcznościowe",
@@ -4876,6 +4896,7 @@
       "game": "tetris",
       "web": "https://jkusa87-art.github.io/gry/#tetris",
       "icon": "https://jkusa87-art.github.io/gry/img/tetris.png",
+      "anim": "https://jkusa87-art.github.io/gry/img/tetris-anim.webp",
       "category": "rozrywka",
       "group": {
         "pl": "Zręcznościowe",
@@ -4950,6 +4971,7 @@
       "game": "breakout",
       "web": "https://jkusa87-art.github.io/gry/#breakout",
       "icon": "https://jkusa87-art.github.io/gry/img/breakout.png",
+      "anim": "https://jkusa87-art.github.io/gry/img/breakout-anim.webp",
       "category": "rozrywka",
       "group": {
         "pl": "Zręcznościowe",
@@ -5024,6 +5046,7 @@
       "game": "pong",
       "web": "https://jkusa87-art.github.io/gry/#pong",
       "icon": "https://jkusa87-art.github.io/gry/img/pong.png",
+      "anim": "https://jkusa87-art.github.io/gry/img/pong-anim.webp",
       "category": "rozrywka",
       "group": {
         "pl": "Zręcznościowe",
@@ -5098,6 +5121,7 @@
       "game": "invaders",
       "web": "https://jkusa87-art.github.io/gry/#invaders",
       "icon": "https://jkusa87-art.github.io/gry/img/invaders.png",
+      "anim": "https://jkusa87-art.github.io/gry/img/invaders-anim.webp",
       "category": "rozrywka",
       "group": {
         "pl": "Zręcznościowe",
@@ -5172,6 +5196,7 @@
       "game": "flappy",
       "web": "https://jkusa87-art.github.io/gry/#flappy",
       "icon": "https://jkusa87-art.github.io/gry/img/flappy.png",
+      "anim": "https://jkusa87-art.github.io/gry/img/flappy-anim.webp",
       "category": "rozrywka",
       "group": {
         "pl": "Zręcznościowe",
@@ -5246,6 +5271,7 @@
       "game": "doodle",
       "web": "https://jkusa87-art.github.io/gry/#doodle",
       "icon": "https://jkusa87-art.github.io/gry/img/doodle.png",
+      "anim": "https://jkusa87-art.github.io/gry/img/doodle-anim.webp",
       "category": "rozrywka",
       "group": {
         "pl": "Zręcznościowe",
@@ -5320,6 +5346,7 @@
       "game": "tanki",
       "web": "https://jkusa87-art.github.io/gry/#tanki",
       "icon": "https://jkusa87-art.github.io/gry/img/tanki.png",
+      "anim": "https://jkusa87-art.github.io/gry/img/tanki-anim.webp",
       "category": "rozrywka",
       "group": {
         "pl": "Zręcznościowe",
@@ -5394,6 +5421,7 @@
       "game": "labirynt",
       "web": "https://jkusa87-art.github.io/gry/#labirynt",
       "icon": "https://jkusa87-art.github.io/gry/img/labirynt.png",
+      "anim": "https://jkusa87-art.github.io/gry/img/labirynt-anim.webp",
       "category": "rozrywka",
       "group": {
         "pl": "Zręcznościowe",
@@ -5468,6 +5496,7 @@
       "game": "przygoda",
       "web": "https://jkusa87-art.github.io/gry/#przygoda",
       "icon": "https://jkusa87-art.github.io/gry/img/przygoda.png",
+      "anim": "https://jkusa87-art.github.io/gry/img/przygoda-anim.webp",
       "category": "rozrywka",
       "group": {
         "pl": "Zręcznościowe",
@@ -5542,6 +5571,7 @@
       "game": "galaktyka",
       "web": "https://jkusa87-art.github.io/gry/#galaktyka",
       "icon": "https://jkusa87-art.github.io/gry/img/galaktyka.png",
+      "anim": "https://jkusa87-art.github.io/gry/img/galaktyka-anim.webp",
       "category": "rozrywka",
       "group": {
         "pl": "Zręcznościowe",
@@ -5616,6 +5646,7 @@
       "game": "wyscig",
       "web": "https://jkusa87-art.github.io/gry/#wyscig",
       "icon": "https://jkusa87-art.github.io/gry/img/wyscig.png",
+      "anim": "https://jkusa87-art.github.io/gry/img/wyscig-anim.webp",
       "category": "rozrywka",
       "group": {
         "pl": "Zręcznościowe",
@@ -5690,6 +5721,7 @@
       "game": "komando",
       "web": "https://jkusa87-art.github.io/gry/#komando",
       "icon": "https://jkusa87-art.github.io/gry/img/komando.png",
+      "anim": "https://jkusa87-art.github.io/gry/img/komando-anim.webp",
       "category": "rozrywka",
       "group": {
         "pl": "Zręcznościowe",
@@ -5764,6 +5796,7 @@
       "game": "lochy",
       "web": "https://jkusa87-art.github.io/gry/#lochy",
       "icon": "https://jkusa87-art.github.io/gry/img/lochy.png",
+      "anim": "https://jkusa87-art.github.io/gry/img/lochy-anim.webp",
       "category": "rozrywka",
       "group": {
         "pl": "Zręcznościowe",
@@ -5838,6 +5871,7 @@
       "game": "bomby",
       "web": "https://jkusa87-art.github.io/gry/#bomby",
       "icon": "https://jkusa87-art.github.io/gry/img/bomby.png",
+      "anim": "https://jkusa87-art.github.io/gry/img/bomby-anim.webp",
       "category": "rozrywka",
       "group": {
         "pl": "Zręcznościowe",
@@ -5912,6 +5946,7 @@
       "game": "wieze",
       "web": "https://jkusa87-art.github.io/gry/#wieze",
       "icon": "https://jkusa87-art.github.io/gry/img/wieze.png",
+      "anim": "https://jkusa87-art.github.io/gry/img/wieze-anim.webp",
       "category": "rozrywka",
       "group": {
         "pl": "Zręcznościowe",
@@ -5986,6 +6021,7 @@
       "game": "miotla",
       "web": "https://jkusa87-art.github.io/gry/#miotla",
       "icon": "https://jkusa87-art.github.io/gry/img/miotla.png",
+      "anim": "https://jkusa87-art.github.io/gry/img/miotla-anim.webp",
       "category": "rozrywka",
       "group": {
         "pl": "Zręcznościowe",
@@ -6197,6 +6233,7 @@
       "uninstallKey": "PakerNotepad",
       "exe": "Notepad by Paker.exe",
       "icon": "https://jkusa87-art.github.io/img/notepad.png",
+      "anim": "https://jkusa87-art.github.io/img/notepad-anim.webp",
       "page": "https://jkusa87-art.github.io/Notepad-by-Paker/",
       "web": "https://jkusa87-art.github.io/Notepad-by-Paker/",
       "about": {
@@ -6299,6 +6336,7 @@
       "uninstallKey": "PakerBackup",
       "exe": "Backup by Paker.exe",
       "icon": "https://jkusa87-art.github.io/img/backup.png",
+      "anim": "https://jkusa87-art.github.io/img/backup-anim.webp",
       "page": "https://jkusa87-art.github.io/Backup-by-Paker/",
       "web": "https://jkusa87-art.github.io/Backup-by-Paker/",
       "about": {
@@ -6401,6 +6439,7 @@
       "uninstallKey": "PakerSpeedtest",
       "exe": "Speedtest by Paker.exe",
       "icon": "https://jkusa87-art.github.io/img/speedtest.png",
+      "anim": "https://jkusa87-art.github.io/img/speedtest-anim.webp",
       "page": "https://jkusa87-art.github.io/Speedtest-by-Paker/",
       "web": "https://jkusa87-art.github.io/Speedtest-by-Paker/",
       "about": {
@@ -6503,6 +6542,7 @@
       "uninstallKey": "PakerBooks",
       "exe": "Books by Paker.exe",
       "icon": "https://jkusa87-art.github.io/img/books.png",
+      "anim": "https://jkusa87-art.github.io/img/books-anim.webp",
       "page": "https://jkusa87-art.github.io/Books-by-Paker/",
       "web": "https://jkusa87-art.github.io/Books-by-Paker/",
       "about": {
@@ -6605,6 +6645,7 @@
       "uninstallKey": "PakerMonitor",
       "exe": "Monitor by Paker.exe",
       "icon": "https://jkusa87-art.github.io/img/monitor.png",
+      "anim": "https://jkusa87-art.github.io/img/monitor-anim.webp",
       "page": "https://jkusa87-art.github.io/Monitor-by-Paker/",
       "web": "https://jkusa87-art.github.io/Monitor-by-Paker/",
       "about": {
@@ -6707,6 +6748,7 @@
       "uninstallKey": "PakerDownloads",
       "exe": "Downloads by Paker.exe",
       "icon": "https://jkusa87-art.github.io/img/downloads.png",
+      "anim": "https://jkusa87-art.github.io/img/downloads-anim.webp",
       "page": "https://jkusa87-art.github.io/Downloads-by-Paker/",
       "about": {
         "pl": "Menedżer pobierania: kilka połączeń naraz dla jednego pliku, wznawianie przerwanych pobierań, kolejka, limit prędkości, weryfikacja sumy SHA-256 i dodawanie wielu adresów naraz. Na Androidzie korzysta z systemowego menedżera pobierań.",
@@ -6808,6 +6850,7 @@
       "uninstallKey": "PakerCad",
       "exe": "CAD by Paker.exe",
       "icon": "https://jkusa87-art.github.io/img/cad.png",
+      "anim": "https://jkusa87-art.github.io/img/cad-anim.webp",
       "page": "https://jkusa87-art.github.io/CAD-by-Paker/",
       "web": "https://jkusa87-art.github.io/CAD-by-Paker/",
       "about": {
