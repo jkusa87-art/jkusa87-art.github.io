@@ -22,3 +22,8 @@
 - Dwa niezależne panele, karty folderów (maks. 8 na panel), filtrowanie i sortowanie według nazwy, rozmiaru oraz daty modyfikacji.
 - Menu operacji na pliku (prawy przycisk lub ⋯), jawne przełączanie panelu docelowego, czyszczenie schowka; stan kart tylko w sesji.
 - Układ mobilny z przełącznikiem dwóch paneli i 14 zestawów etykiet. Testy izolacji stanu oraz opcjonalny test UI z rzeczywistymi plikami, symulacją mostu Android i szerokością 320 px.
+
+# 0.5.0-alpha.1 (preview)
+- Zaznaczanie wielu plików i widocznych pozycji (maks. 100), kolejka kopiowania z potwierdzeniem weryfikacji każdego pliku, pauza między plikami, wznowienie oczekujących bez automatycznego ponawiania błędów.
+- Ograniczone wyszukiwanie nazw w podfolderach w obrębie wybranego folderu z oznaczeniem wyników częściowych i nawigacją do folderu zawierającego.
+- 14 zestawów nowych etykiet, testy konfliktów, rzeczywistych plików, limitów, zatrzymania i interfejsu w wersji mobilnej.

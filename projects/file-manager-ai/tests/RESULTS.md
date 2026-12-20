@@ -16,3 +16,6 @@ Core, Windows test build and Android debug build passed, including audit gate, S
 
 ## Alpha 0.4.0-alpha.1
 21 Node tests passed. Chromium smoke test using actual filesystem adapter and simulated Android bridge: panel switching, copy integrity, menu, independent tabs, numeric sorting, search, folder navigation, system back handler, English/Polish, dark/light and 320 px width. Not a real Android SAF or Electron/Windows runtime test.
+
+## Alpha 0.5.0-alpha.1
+27 Node tests passed, including multiselect cap, pinned queue destination, pause/resume, failure stops, exclusive copy and recursive scope, limits, cancellation. Chromium UI smoke with real filesystem adapter and simulated Android bridge passed on both viewports: multiselect, queue pause/resume, copy content, recursive search and navigate to parent, preceding regression scenarios, 320 px layout. Native Windows installer runtime and Android SAF device interaction remain untested. No production signing or release.
