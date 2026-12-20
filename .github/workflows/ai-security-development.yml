@@ -1,4 +1,4 @@
-name: AI Security development source checks
+name: AI Security beta candidate checks (no release)
 on:
   push:
     branches: [ai-security-development]
@@ -8,12 +8,19 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ai-security-development-checks
+  group: ai-security-beta-candidate-${{ github.ref }}
   cancel-in-progress: true
+
+env:
+  PYTHONUTF8: "1"
+  SOURCE_ARCHIVE: ai-security/development/AI-Security-by-Paker-development-source.zip
+  SOURCE_SHA256: b40aa11999641808212b8393a4434aa476ca8fc6598783e1990b8d4c348edb87
+
 jobs:
-  windows-process-source:
+  windows-preview:
+    name: Windows x64 test build and setup smoke
     runs-on: windows-2022
-    timeout-minutes: 8
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -29,81 +36,64 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: "22"
-      - name: Check archive and source tests only (no installer, tag or release)
+      - name: Validate source archive and extract
         shell: pwsh
         run: |
-          $archive = "ai-security/development/AI-Security-by-Paker-development-source.zip"
-          $hash = (Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant()
-          if ($hash -ne "e8ca79aa2ede488b6ea4aec40d0377bf2710926f68f1c8bfc217ef0a9d9e0602") { throw "Archive hash mismatch" }
-          python -m zipfile -e $archive dev-input
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          Set-Location dev-input/AI-Security-by-Paker
-          python -m unittest discover -s tests -p "test_process*.py" -v
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Check manual scam rules, translations and web contract
-        working-directory: dev-input/AI-Security-by-Paker
-        shell: pwsh
+          $actual = (Get-FileHash $env:SOURCE_ARCHIVE -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($actual -ne $env:SOURCE_SHA256) { throw "Archive hash mismatch" }
+          python -m zipfile -e $env:SOURCE_ARCHIVE build-input
+      - name: Install build dependencies
+        working-directory: build-input/AI-Security-by-Paker
+        run: "python -m pip install --only-binary=:all: -r requirements-build.txt"
+      - name: Verify source against Windows runtime
+        working-directory: build-input/AI-Security-by-Paker
         run: |
-          java -version
+          python -m unittest discover -s tests -q
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          javac -version
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          node --version
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          foreach ($pattern in @("test_scam.py","test_multiplatform_scam.py","test_web_parity.py","test_detection_layers.py","test_development_batch.py","test_android_warning_list_contract.py")) {
-            python -m unittest discover -s tests -p $pattern -v
-            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          }
           node tests/web_ui_test.js
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Instantiate source process window without collection (PL and EN)
-        working-directory: dev-input/AI-Security-by-Paker
+          python -c "import yara; print(yara.__version__)"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python dev/beta_quality.py
+      - name: Install NSIS if missing
         shell: pwsh
         run: |
-          @'
-          import tkinter as tk
-          from types import SimpleNamespace
-          from desktop.process_window import ProcessWindow
-          from desktop.i18n import STRINGS
-          from desktop.scam_dialog import ScamInputDialog,ScamResultDialog
-          from shared.scam import inspect_message
-          root=tk.Tk()
-          root.withdraw()
-          try:
-              for lang in ("pl","en"):
-                  app=SimpleNamespace(root=root,tr=STRINGS[lang].__getitem__,process_window=None)
-                  w=ProcessWindow(app)
-                  app.process_window=w
-                  root.update_idletasks()
-                  assert w.thread is None and not w.rows and w.last_report is None
-                  w.close()
-                  w.poll()
-                  assert app.process_window is None
-                  def submit():
-                      for widget in root.winfo_children():
-                          if isinstance(widget,ScamInputDialog):
-                              widget.text.insert("1.0","Invoice: new bank account.\nTransfer money now.")
-                              widget.update_count()
-                              widget.ok()
-                              return
-                  root.after(100,submit)
-                  result=ScamInputDialog(root,STRINGS[lang].__getitem__,inspect_message).result
-                  assert result and "invoice_redirect" in result["patterns"]
-                  def close_result():
-                      for widget in root.winfo_children():
-                          if isinstance(widget,ScamResultDialog):
-                              widget.cancel()
-                  root.after(100,close_result)
-                  ScamResultDialog(root,STRINGS[lang].__getitem__,STRINGS[lang]["scam_action_invoice_redirect"])
-              print("Process window and scam dialogs source smoke passed in PL and EN (synthetic text only)")
-          finally:
-              root.destroy()
-          '@ | python -
+          $nsis = Join-Path ${env:ProgramFiles(x86)} "NSIS/makensis.exe"
+          if (!(Test-Path $nsis)) {
+            choco install nsis -y --no-progress
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+      - name: Fetch official pinned ClamAV 1.5.5 for synthetic integration test only
+        shell: pwsh
+        run: |
+          $zip = Join-Path $env:RUNNER_TEMP "clamav-1.5.5.win.x64.zip"
+          $dir = Join-Path $env:RUNNER_TEMP "paker-clamav-fixture"
+          curl.exe --fail --location --retry 2 --max-time 300 --output $zip "https://github.com/Cisco-Talos/clamav/releases/download/clamav-1.5.5/clamav-1.5.5.win.x64.zip"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $actual = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($actual -ne "90169f5e551010bfbd0208b50d9b2fa8988ef396cccbd46b0cc8cae03e22a4a4") { throw "ClamAV archive digest mismatch" }
+          Expand-Archive -LiteralPath $zip -DestinationPath $dir
+          $engines = @(Get-ChildItem -LiteralPath $dir -Filter clamscan.exe -Recurse -File)
+          if ($engines.Count -ne 1) { throw "Unexpected engine archive layout" }
+          "PAKER_CI_CLAMSCAN=$($engines[0].FullName)" >> $env:GITHUB_ENV
+      - name: Build unsigned test setup; run packaged and installed smoke tests
+        working-directory: build-input/AI-Security-by-Paker
+        run: python dev/build_windows.py "../../$env:SOURCE_ARCHIVE"
+      - name: Upload unsigned test-only setup, not a public release
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: AI-Security-0.20.0-beta.1-Windows-x64-UNSIGNED-TEST-ONLY
+          path: build-input/AI-Security-by-Paker/release-preview/
+          if-no-files-found: error
+          retention-days: 7
 
-  android-source-compile:
+      - name: Record previous live attempt and avoid immediate CDN retry
+        run: echo 'FreshClam official live attempt not repeated. Previous candidate run 50680074399 reported failed; local fixture and offline vendor probe required.'
+
+  android-preview:
+    name: Android compile, lint and emulator (debug test only)
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -119,8 +109,92 @@ jobs:
       - name: Validate source archive and extract
         run: |
           set -euo pipefail
-          echo "e8ca79aa2ede488b6ea4aec40d0377bf2710926f68f1c8bfc217ef0a9d9e0602  ai-security/development/AI-Security-by-Paker-development-source.zip" | sha256sum --check
-          python3 -m zipfile -e ai-security/development/AI-Security-by-Paker-development-source.zip dev-input
-      - name: Compile Android Java and resources without packaging or publishing
-        working-directory: dev-input/AI-Security-by-Paker/android
-        run: gradle --no-daemon :app:compileDebugJavaWithJavac :app:processDebugResources
+          echo "$SOURCE_SHA256  $SOURCE_ARCHIVE" | sha256sum --check
+          python3 -m zipfile -e "$SOURCE_ARCHIVE" build-input
+      - name: Java portable core tests
+        working-directory: build-input/AI-Security-by-Paker
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/paker-test
+          javac -encoding UTF-8 -d /tmp/paker-test android/app/src/main/java/io/github/jkusa87art/security/{HashScanner,ProfileModel,GeneratedProfile,UrlInspector,GeneratedUrl,ScamInspector,GeneratedScamRules,PasswordGenerator,CertWarningList,CertHttpsDownload}.java tests/java/{HashScannerTest,UrlInspectorTest,ScamPasswordTest,CertWarningListTest}.java
+          for cls in HashScannerTest UrlInspectorTest ScamPasswordTest CertWarningListTest; do
+            java -cp /tmp/paker-test io.github.jkusa87art.security.$cls
+          done
+      - name: Compile SDK 35 debug and unsigned release, run lint
+        working-directory: build-input/AI-Security-by-Paker/android
+        run: gradle --no-daemon :app:assembleDebug :app:lintDebug :app:assembleRelease
+      - name: Verify debug certificate and package metadata
+        working-directory: build-input/AI-Security-by-Paker/android
+        run: |
+          set -euo pipefail
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          apk=app/build/outputs/apk/debug/app-debug.apk
+          "$tools/apksigner" verify --verbose --print-certs "$apk"
+          "$tools/aapt" dump badging "$apk" > /tmp/security-badging.txt
+          grep -F "package: name='io.github.jkusa87art.security' versionCode='21' versionName='0.20.0-beta.1'" /tmp/security-badging.txt
+          mkdir -p preview-artifact
+          cp "$apk" preview-artifact/AI-Security-by-Paker-0.20.0-beta.1-DEBUG-TEST-ONLY.apk
+          cp /tmp/security-badging.txt preview-artifact/
+          cp app/build/reports/lint-results-debug.html preview-artifact/ || true
+          cd preview-artifact
+          sha256sum *.apk > SHA256SUMS.txt
+          echo "DEBUG TEST ONLY. Disposable signing certificate. Not a stable APK, do not bypass Play Protect." > TEST-ONLY.txt
+      - name: Build previous debug baseline using the same disposable debug key
+        run: |
+          set -euo pipefail
+          echo "d006d4f0ee3e0cf7399ed58c76285fbb098fb04147da32e4230b18333385ce38  ai-security/AI-Security-by-Paker-0.19.0-alpha-source.zip" | sha256sum --check
+          python3 -m zipfile -e ai-security/AI-Security-by-Paker-0.19.0-alpha-source.zip old-input
+          cd old-input/AI-Security-by-Paker/android
+          gradle --no-daemon :app:assembleDebug
+      - name: Install, update and launch on a disposable Android 34 emulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdk="$ANDROID_HOME/cmdline-tools/latest/bin"
+          "$sdk/sdkmanager" --install "emulator" "platform-tools" "system-images;android-34;google_apis;x86_64"
+          echo no | "$sdk/avdmanager" create avd --force --name paker-security --package "system-images;android-34;google_apis;x86_64"
+          test -e /dev/kvm
+          sudo chown "$(id -u):$(id -g)" /dev/kvm
+          "$ANDROID_HOME/emulator/emulator" -avd paker-security -no-window -no-snapshot -no-audio -no-boot-anim -gpu swiftshader_indirect -no-metrics -accel on > /tmp/paker-emulator.log 2>&1 &
+          trap 'adb emu kill || true; tail -50 /tmp/paker-emulator.log' EXIT
+          timeout 300 adb wait-for-device
+          timeout 300 bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 3; done'
+          adb shell input keyevent 82
+          adb install old-input/AI-Security-by-Paker/android/app/build/outputs/apk/debug/app-debug.apk
+          adb install -r build-input/AI-Security-by-Paker/android/app/build/outputs/apk/debug/app-debug.apk
+          adb shell dumpsys package io.github.jkusa87art.security | grep -F 'versionName=0.20.0-beta.1'
+          adb shell am start -W -n io.github.jkusa87art.security/.MainActivity | tee /tmp/paker-launch.txt
+          grep -F 'Status: ok' /tmp/paker-launch.txt
+          sleep 3
+          adb shell pidof io.github.jkusa87art.security
+          adb shell uiautomator dump /sdcard/paker-smoke.xml
+          adb pull /sdcard/paker-smoke.xml /tmp/paker-ui.xml
+          grep -F 'AI Security by Paker' /tmp/paker-ui.xml
+          adb shell am force-stop io.github.jkusa87art.security
+          adb uninstall io.github.jkusa87art.security
+      - name: Upload debug-only APK and build evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: AI-Security-0.20.0-beta.1-Android-DEBUG-TEST-ONLY
+          path: build-input/AI-Security-by-Paker/android/preview-artifact/
+          if-no-files-found: error
+          retention-days: 7
+
+  cert-live:
+    name: CERT Polska official warning list live HTTPS compatibility
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - name: Verify source and fetch public list, no user data
+        run: |
+          set -euo pipefail
+          echo "$SOURCE_SHA256  $SOURCE_ARCHIVE" | sha256sum --check
+          python -m zipfile -e "$SOURCE_ARCHIVE" build-input
+          cd build-input/AI-Security-by-Paker
+          python -c 'from shared.cert_feed import fetch_cert; s=fetch_cert(); assert s.status()=="active" and len(s.domains)>0; print("CERT Polska v2 active domains parsed:", len(s.domains))'
