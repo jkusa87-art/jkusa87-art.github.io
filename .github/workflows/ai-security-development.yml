@@ -14,7 +14,7 @@ concurrency:
 env:
   PYTHONUTF8: "1"
   SOURCE_ARCHIVE: ai-security/development/AI-Security-by-Paker-development-source.zip
-  SOURCE_SHA256: f18d6ecfbe6376aaff20261643349fd96268b9c311408fa39b2ddb005b1c3799
+  SOURCE_SHA256: 8aab9fa69e74f6ab017bd7d978040806767ac45e67ab7829394f63405b2eb0f9
 
 jobs:
   windows-preview:
@@ -220,3 +220,31 @@ jobs:
           cd build-input/AI-Security-by-Paker
           python -c 'from shared.cert_feed import fetch_cert; s=fetch_cert(); assert s.status()=="active" and len(s.domains)>0; print("CERT Polska v2 active domains parsed:", len(s.domains))'
 
+
+  windows-python315:
+    name: Windows source startup on Python 3.15 (physical-test regression)
+    runs-on: windows-2022
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.15"
+          architecture: x64
+      - name: Validate source archive and extract
+        shell: pwsh
+        run: |
+          $actual = (Get-FileHash $env:SOURCE_ARCHIVE -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($actual -ne $env:SOURCE_SHA256) { throw "Archive hash mismatch" }
+          python -m zipfile -e $env:SOURCE_ARCHIVE py315-input
+      - name: Verify Windows path guards and real startup using Tk
+        working-directory: py315-input/AI-Security-by-Paker
+        shell: pwsh
+        run: |
+          python --version
+          python -m unittest discover -s tests -p test_windows_paths.py -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python dev/python315_smoke.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
