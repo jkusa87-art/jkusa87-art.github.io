@@ -39,3 +39,9 @@
 - Restore original name/location without overwrite; failed entries remain available. No permanent deletion or automatic cleanup.
 - Manual recovery remains possible after restart. Android destructive operations remain disabled.
 - Localized recovery interface in 14 languages; retains previous preview and queue features.
+
+# 0.8.0-alpha.1 (test preview)
+- Desktop batch rename (2–100 files): prefix, suffix and numbered name, extension preservation and live preview.
+- Shared filename validation and independent native directory preflight, case-insensitive conflict screening and exclusive hardlink relocation.
+- Stop on failure; report verified, failed and not-started entries, no automatic rollback.
+- Android action stays hidden until safe provider validation; 14 localized interfaces.

@@ -1,5 +1,5 @@
 # Menedżer plików AI by Paker / File Manager AI by Paker
-Wersja źródłowa 0.7.0-alpha.1. **Nie jest wydaniem instalacyjnym.**
+Wersja źródłowa 0.8.0-alpha.1. **Nie jest wydaniem instalacyjnym.**
 
 Wspólny lokalny interfejs HTML/CSS/JS oraz adaptery Electron (Windows) i Android (Storage Access Framework). Wybrano JS zamiast Fluttera, aby współdzielić kod z Office/QR i nie wymagać pełnego dostępu do plików Androida.
 
@@ -52,3 +52,9 @@ Nie dodawać wpisu do produkcyjnego katalogu przed gotowymi instalatorami. Ident
 - Nie jest to integracja z systemowym Koszem Windows. Nie obsługuje folderów ani plików na systemach plików bez hardlinków. W razie błędu podczas przenoszenia mogą pozostać oba wpisy lub pusty folder, a lista sesji nie musi zawierać nieukończonej operacji. Należy sprawdzić oba miejsca; brak automatycznego kasowania.
 - Android: akcje kosza są celowo ukryte i nieobsługiwane przez natywny adapter, do czasu testów bezpiecznego przenoszenia i przywracania przez dostawców SAF. Nie dodano uprawnień.
 - Weryfikacja Node/Linux i symulacji UI nie zastępuje testu na Windows/NTFS, exFAT, zasobach sieciowych ani przy równoczesnej modyfikacji plików przez inny proces.
+
+## Masowa zmiana nazw (0.8.0-alpha.1, desktop)
+- Zaznacz 2–100 plików w aktywnym folderze, wybierz masową zmianę nazw. Tryby: dodanie prefiksu, sufiksu przed ostatnim rozszerzeniem lub nowa baza z numeracją 01, 02 itd. (100 pozycji używa trzech cyfr). Kolejność to bieżące sortowanie panelu. Pliki z kropką na początku i bez innej kropki są traktowane jako bez rozszerzenia.
+- Podgląd pokazuje wszystkie stare i nowe nazwy oraz konflikty jeszcze przed zatwierdzeniem. Nazwy docelowe nie mogą już istnieć, także przy zmianie wyłącznie wielkości liter; nie obsługujemy zamiany nazw w cyklu. Porównanie wstępne jest konserwatywne (NFC i wielkie litery), a natywny adapter ponawia kontrolę rzeczywistych wpisów katalogu i korzysta z ekskluzywnego hardlink/unlink. Nie nadpisuje celowo innych plików.
+- Przed zmianami adapter sprawdza wszystkie uchwyty, zakres jednego katalogu, unikatowość, brak istniejących hardlinków i kolizji. Operacja jest sekwencyjna, nie atomowa. Przy błędzie zatrzymuje się i raportuje liczbę zweryfikowanych zmian, niepewną parę nazw i liczbę nierozpoczętych pozycji. Nie ponawia i nie cofa automatycznie operacji. Po częściowym wykonaniu sprawdź obie nazwy w katalogu. Zbiorcze cofanie nie jest dostępne; poprzednie cofanie pojedynczej operacji zostaje wyłączone po rozpoczęciu serii.
+- Działa tylko w prototypie desktop na systemie plików wspierającym hardlinki. Android: akcja ukryta do czasu weryfikacji operacji SAF. Nie dodano uprawnień, przesyłania danych ani zewnętrznych usług. Etykiety w 14 językach.

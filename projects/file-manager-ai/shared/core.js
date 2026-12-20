@@ -21,6 +21,20 @@ function ordered(items,q,mode='name',language='en'){
  });
 }
 const MAX_BATCH=100;
+const validName = name => typeof name==='string' && name.trim()===name && name.length>0 && name.length<=180 && !/[\\/:*?"<>|\x00-\x1f]/.test(name) && !/[. ]$/.test(name) && !/^(con|prn|aux|nul|com[0-9¹²³]|lpt[0-9¹²³])(?:\.|$)/i.test(name);
+const filenameKey=name=>String(name).normalize('NFC').toUpperCase();
+function planRename(files,items,mode,value){
+ if(!Array.isArray(files)||files.length<2||files.length>MAX_BATCH||files.some(f=>f.kind!=='file'||typeof f.id!=='string'||typeof f.name!=='string')||new Set(files.map(f=>f.id)).size!==files.length||!['prefix','suffix','number'].includes(mode)||typeof value!=='string')throw Error('invalid rename plan');
+ const occupied=new Set(items.map(f=>filenameKey(f.name))),targets=new Map();
+ const rows=files.map((f,i)=>{
+  const dot=f.name.lastIndexOf('.'),stem=dot>0?f.name.slice(0,dot):f.name,ext=dot>0?f.name.slice(dot):'';
+  const name=mode==='prefix'?value+stem+ext:mode==='suffix'?stem+value+ext:value+String(i+1).padStart(Math.max(2,String(files.length).length),'0')+ext;
+  const key=filenameKey(name);targets.set(key,(targets.get(key)||0)+1);
+  return {id:f.id,from:f.name,name,key};
+ });
+ for(const r of rows)r.error=!validName(r.name)||!value?'invalid':occupied.has(r.key)||targets.get(r.key)>1?'conflict':null;
+ return {rows,valid:rows.every(r=>!r.error)};
+}
 function chosenFiles(tab){const marked=tab.marked;if(marked.size)return tab.items.filter(f=>f.kind==='file'&&marked.has(f.id)).slice(0,MAX_BATCH);return tab.selected?.kind==='file'?[tab.selected]:[];}
 function makeQueue(files,dest){if(!dest?.id||!Array.isArray(files)||files.length<1||files.length>MAX_BATCH||files.some(f=>f.kind!=='file'||!f.id)||new Set(files.map(f=>f.id)).size!==files.length)throw Error('invalid copy queue');return {dest,entries:files.map(file=>({file,status:'pending'})),running:false};}
 async function advanceQueue(q,copy,{shouldStop=()=>false,onChange=()=>{}}={}){
@@ -108,5 +122,5 @@ function decodePreview(name,result){
  if(!width||!height||width>4096||height>4096||width*height>8000000)throw Error('image dimensions');
  return {kind:'image',value:'data:image/'+spec.kind+';base64,'+result.base64,width,height};
 }
-return {previewSpec,decodePreview,names,locale,filter,capabilities,intent,execute,folderStats,duplicates,LIMITS,workspace,activeTab,selectTab,addTab,closeTab,setDual,ordered,MAX_TABS,MAX_BATCH,chosenFiles,makeQueue,advanceQueue,searchTree,SEARCH_LIMITS};
+return {validName,filenameKey,planRename,previewSpec,decodePreview,names,locale,filter,capabilities,intent,execute,folderStats,duplicates,LIMITS,workspace,activeTab,selectTab,addTab,closeTab,setDual,ordered,MAX_TABS,MAX_BATCH,chosenFiles,makeQueue,advanceQueue,searchTree,SEARCH_LIMITS};
 });

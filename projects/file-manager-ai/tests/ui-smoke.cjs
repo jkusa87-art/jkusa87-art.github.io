@@ -25,6 +25,15 @@ try{const left=path.join(root,'Left'),right=path.join(root,'Right');await fs.mkd
  assert.equal(await page.locator('#trashItems li').count(),0);await page.locator('#trashClose').click();await fs.unlink(path.join(left,'recover.txt'));
  for(const name of await fs.readdir(left))if(name.startsWith('Paker-Recovery-'))await fs.rmdir(path.join(left,name));await page.locator('#refresh').click();
  }
+ if(mobile){assert.equal(await page.locator('#batchRename').isVisible(),false);}else{
+ await fs.writeFile(path.join(left,'batch-a.txt'),'A');await fs.writeFile(path.join(left,'batch-b.txt'),'B');await fs.writeFile(path.join(left,'used-batch-a.txt'),'occupied');await page.locator('#refresh').click();
+ await l.getByRole('checkbox',{name:'Zaznacz: batch-a.txt'}).check();await l.getByRole('checkbox',{name:'Zaznacz: batch-b.txt'}).check();await page.locator('#batchRename').click();
+ await page.locator('#renameValue').fill('used-');assert.equal(await page.locator('#renameApply').isDisabled(),true);
+ await page.locator('#renameValue').fill('ok-');assert.equal(await page.locator('#renameApply').isEnabled(),true);assert.ok((await page.locator('#renameRows').textContent()).includes('ok-batch-a.txt'));
+ assert.equal(await page.evaluate(()=>window.pakerBack()),true);await page.locator('#renameDialog').waitFor({state:'hidden'});assert.equal(await fs.readFile(path.join(left,'batch-a.txt'),'utf8'),'A');
+ await page.locator('#batchRename').click();await page.locator('#renameMode').selectOption('suffix');await page.locator('#renameValue').fill('-new');await page.locator('#renameApply').click();await l.getByText('batch-a-new.txt',{exact:true}).waitFor();assert.equal(await fs.readFile(path.join(left,'batch-a-new.txt'),'utf8'),'A');assert.equal(await fs.readFile(path.join(left,'batch-b-new.txt'),'utf8'),'B');
+ for(const n of ['batch-a-new.txt','batch-b-new.txt','used-batch-a.txt'])await fs.unlink(path.join(left,n));await page.locator('#refresh').click();
+ }
  await page.locator('#lang').selectOption('en');assert.equal(await page.locator('#title').textContent(),'File Manager AI by Paker');await page.locator('#theme').selectOption('dark');assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');if(mobile){await page.setViewportSize({width:320,height:800});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);}await page.locator('#lang').selectOption('pl');await page.locator('#theme').selectOption('light');await page.screenshot({path:path.join(os.tmpdir(),mobile?'paker-mobile-smoke.png':'paker-desktop-smoke.png'),fullPage:true});assert.deepEqual(errors,[]);await context.close();await fs.unlink(path.join(right,'report2.txt'));await fs.unlink(path.join(right,'report10.txt'));console.log(mobile?'Android bridge simulation: passed':'Desktop bridge + real filesystem: passed');
  }
 }finally{await browser?.close();await fs.rm(root,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exitCode=1;});

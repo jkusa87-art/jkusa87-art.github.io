@@ -201,3 +201,50 @@ test('recovery rejects unknown handles, directories, changed files, existing har
   await fs.writeFile(saved,'modified');await assert.rejects(f.restoreTrash(r.id));assert.equal(await fs.readFile(saved,'utf8'),'modified');await assert.rejects(fs.stat(path.join(dir,'c.txt')));
  }finally{await fs.rm(dir,{recursive:true,force:true});}
 });
+test('batch rename plans prefix, suffix and numbering while preserving extensions',()=>{
+ const files=[{id:'a',kind:'file',name:'a.txt'},{id:'b',kind:'file',name:'b.tar.gz'},{id:'c',kind:'file',name:'.env'}];
+ for(const [mode,value,want] of [['prefix','new-',['new-a.txt','new-b.tar.gz','new-.env']],['suffix','-v2',['a-v2.txt','b.tar-v2.gz','.env-v2']],['number','photo-',['photo-01.txt','photo-02.gz','photo-03']]]){
+  const p=C.planRename(files,files,mode,value);assert.equal(p.valid,true);assert.deepEqual(p.rows.map(r=>r.name),want);
+ }
+ assert.equal(C.planRename(files,files,'prefix','../').valid,false);
+ assert.equal(C.planRename(files,files,'prefix','').valid,false);
+ assert.equal(C.planRename(files,[...files,{name:'NEW-A.TXT',kind:'folder'}],'prefix','new-').valid,false);
+ assert.equal(C.planRename([{...files[0]},{...files[1],name:'A.TXT'}],files,'prefix','x').valid,false);
+ assert.throws(()=>C.planRename([files[0],files[0]],files,'prefix','x'));
+});
+test('native batch renames two files, preserves bytes, rejects existing destinations and stale handles',async()=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'paker-batch-'));
+ try{
+  await fs.writeFile(path.join(dir,'a.txt'),'alpha');await fs.writeFile(path.join(dir,'b.txt'),'beta');await fs.mkdir(path.join(dir,'occupied'));
+  const f=new Files(),root=await f.grant(dir),list=await f.list(root.id),id=n=>list.find(x=>x.name===n).id;
+  const req=(x,y)=>JSON.stringify([{id:id('a.txt'),name:x},{id:id('b.txt'),name:y}]);
+  for(const [x,y] of [['new-a.txt','occupied'],['new-a.txt','NEW-A.TXT'],['b.txt','new-b.txt'],['../escape','new-b.txt']])await assert.rejects(f.batchRename(req(x,y)));
+  assert.equal(await fs.readFile(path.join(dir,'a.txt'),'utf8'),'alpha');
+  const r=await f.batchRename(req('new-a.txt','new-b.txt'));assert.equal(r.status,'success');assert.equal(r.completed.length,2);
+  assert.equal(await fs.readFile(path.join(dir,'new-a.txt'),'utf8'),'alpha');assert.equal(await fs.readFile(path.join(dir,'new-b.txt'),'utf8'),'beta');await assert.rejects(fs.stat(path.join(dir,'a.txt')));
+  await assert.rejects(f.batchRename(req('next-a.txt','next-b.txt')));await assert.rejects(f.undo());
+ }finally{await fs.rm(dir,{recursive:true,force:true});}
+});
+test('native batch rejects different parents, duplicate handles, changed or multiply linked files before any rename',async()=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'paker-batch-scope-'));
+ try{
+  await fs.mkdir(path.join(dir,'sub'));for(const n of ['a','b','c'])await fs.writeFile(path.join(dir,n),'data');
+  await fs.writeFile(path.join(dir,'sub','d'),'data');await fs.link(path.join(dir,'c'),path.join(dir,'linked'));
+  const f=new Files(),root=await f.grant(dir),list=await f.list(root.id),id=n=>list.find(x=>x.name===n).id,d=(await f.list(id('sub')))[0].id;
+  await fs.writeFile(path.join(dir,'b'),'changed');
+  for(const other of [d,id('a'),id('b'),id('c'),root.id,'missing'])await assert.rejects(f.batchRename(JSON.stringify([{id:id('a'),name:'new-a'},{id:other,name:'new-b'}])));
+  assert.equal(await fs.readFile(path.join(dir,'a'),'utf8'),'data');await assert.rejects(fs.stat(path.join(dir,'new-a')));
+ }finally{await fs.rm(dir,{recursive:true,force:true});}
+});
+test('batch stops after late destination collision and reports verified, failed and unstarted entries',async()=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'paker-batch-late-'));const originalLink=fs.link;
+ try{
+  for(const n of ['a','b','c'])await fs.writeFile(path.join(dir,n),n);
+  const f=new Files(),root=await f.grant(dir),list=await f.list(root.id);let calls=0;
+  fs.link=async(a,b)=>{if(++calls===2)await fs.writeFile(b,'intruder');return originalLink(a,b);};
+  const r=await f.batchRename(JSON.stringify(list.map(x=>({id:x.id,name:'new-'+x.name}))));
+  assert.equal(r.status,'partial');assert.equal(r.completed.length,1);assert.equal(r.remaining,1);
+  assert.equal(await fs.readFile(path.join(dir,r.failed.from),'utf8'),r.failed.from);assert.equal(await fs.readFile(path.join(dir,r.failed.to),'utf8'),'intruder');
+  assert.equal(await fs.readFile(path.join(dir,r.completed[0].to),'utf8'),r.completed[0].from);assert.equal(calls,2);
+ }finally{fs.link=originalLink;await fs.rm(dir,{recursive:true,force:true});}
+});

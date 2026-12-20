@@ -2,8 +2,7 @@ const fs = require('node:fs/promises');
 const {constants}=require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
-const {previewSpec}=require('../shared/core.js');
-const validName = name => typeof name==='string' && name.trim()===name && name.length>0 && name.length<=180 && !/[\\/:*?"<>|\x00-\x1f]/.test(name) && !/[. ]$/.test(name) && !/^(con|prn|aux|nul|com[0-9¹²³]|lpt[0-9¹²³])(?:\.|$)/i.test(name);
+const {previewSpec,validName,filenameKey,MAX_BATCH}=require('../shared/core.js');
 const sameIdentity=(a,b)=>a.dev===b.dev&&a.ino===b.ino;
 const sameData=(a,b)=>sameIdentity(a,b)&&a.size===b.size&&a.mtimeMs===b.mtimeMs;
 const sameSnapshot=(a,b)=>sameData(a,b)&&a.ctimeMs===b.ctimeMs;
@@ -132,6 +131,36 @@ class Files {
   async move(fileId,folderId){
     const a=await this.#resolve(fileId,'file'), b=await this.#resolve(folderId,'folder');
     this.#undo=null;this.#undo=await this.#relocate(a,b,path.basename(a.p));return {status:'success',undo:true};
+  }
+  async batchRename(encoded){
+    if(typeof encoded!=='string'||encoded.length>50000)throw Error('invalid batch');
+    const requests=JSON.parse(encoded);
+    if(!Array.isArray(requests)||requests.length<2||requests.length>MAX_BATCH||requests.some(r=>!r||Object.keys(r).length!==2||typeof r.id!=='string'||r.id.length>180||!validName(r.name))||new Set(requests.map(r=>r.id)).size!==requests.length)throw Error('invalid batch');
+    const jobs=[];
+    for(const r of requests){
+      const a=await this.#resolve(r.id,'file'),parent=await this.#parent(a);
+      if(a.s.nlink!==1||jobs.some(j=>j.a.p===a.p)||jobs.length&&(parent.p!==jobs[0].parent.p||!sameIdentity(parent.s,jobs[0].parent.s)))throw Error('invalid batch scope');
+      jobs.push({a,parent,name:r.name});
+    }
+    const parent=jobs[0].parent;
+    await this.#validate(parent);
+    const existing=new Set((await fs.readdir(parent.p)).map(filenameKey)),targets=new Set();
+    for(const j of jobs){
+      const key=filenameKey(j.name);
+      if(existing.has(key)||targets.has(key))throw Error('batch name conflict');
+      targets.add(key);await this.#validate(j.a);
+    }
+    this.#undo=null;
+    const completed=[];
+    for(const j of jobs){
+      try{
+        await this.#relocate(j.a,j.parent,j.name);
+        completed.push({from:path.basename(j.a.p),to:j.name});
+      }catch{
+        return {status:'partial',completed,failed:{from:path.basename(j.a.p),to:j.name},remaining:jobs.length-completed.length-1};
+      }
+    }
+    return {status:'success',completed,remaining:0};
   }
   async rename(fileId,name){
     const a=await this.#resolve(fileId,'file'), b=await this.#parent(a);

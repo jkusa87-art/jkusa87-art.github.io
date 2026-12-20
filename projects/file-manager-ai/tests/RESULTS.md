@@ -25,3 +25,6 @@ Core, Windows test build and Android debug build passed, including audit gate, S
 
 ## Alpha 0.7.0-alpha.1
 33 Node/Linux tests passed: adjacent recovery folder, original bytes and name restoration, manual recovery after restart, collision protection and retry, invalid/stale handles, unsupported hardlinks, modified recovered files. Chromium smoke passed desktop and simulated Android bridge: cancellation, confirmed trash and restore, Android action hidden and previous regressions. JS syntax and Git diff checks passed. No native Windows/Android runtime test.
+
+## Alpha 0.8.0-alpha.1
+37 Node/Linux tests passed: prefix/suffix/numbering, extensions, invalid names, conservative collisions, native preflight, same-parent enforcement, stale and multiply linked files, preserved bytes, injected late collision and partial execution reporting. Chromium smoke passed desktop and simulated Android bridge: live preview, conflict disables apply, Back cancels without writes, confirmed suffix rename, Android action hidden and prior regressions. JS syntax and Git diff checks passed. No native Windows/Android runtime test.
