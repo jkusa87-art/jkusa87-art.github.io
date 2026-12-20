@@ -32,3 +32,7 @@ Wersja 1.0 wdraża moduł na głównej stronie, 43 nowe animacje katalogowe i te
 - Zachować wszystkie tłumaczenia, podpisy, klatki źródłowe i mechanizmy aktualizacji. Weryfikacja obejmuje istniejące testy, kompilację NSIS i pakietów, kontrolę zgodności wersji oraz test na rzeczywistym systemie; sama kompilacja nie jest testem wyglądu.
 
 Pilotaże: [IMEI #5](https://github.com/jkusa87-art/IMEI-by-Paker/pull/5) i [QR #7](https://github.com/jkusa87-art/QR-by-Paker/pull/7). Nie oznaczać ich jako wydane, zanim produkcyjny workflow nie opublikuje kompletnych artefaktów.
+
+## Premium 3D — wave 1 (1.2)
+
+Rebuilt eight catalog icon families from original 3D geometry with graphite ceramic, titanium and copper materials: Backup, Speedtest, Monitor, Downloads, CAD, Notepad, Books and Termo S0-40. Each has a transparent 256×256 PNG, a 1.2-second WebP animation (256×256 canvas, 5–6 frames) and a native GIF preview (128×128, 6 frames). The functional movement is specific to the app (backup transfer, gauge needle, live monitor, download arrow, drafting cursor, pen, bookmark, thermal scan). Existing assets remain unchanged at their previous paths; versioned filenames invalidate cached graphics. The manifest now supplies all three asset types for 79/79 current entries. This wave replaces catalog art only, not Android launcher icons or installer artwork. Remaining art and device tests are pending. Blender source and packaging script are under `scripts/paker-design/`.
