@@ -6196,7 +6196,7 @@
       "silentArgs": "/S",
       "uninstallKey": "PakerNotepad",
       "exe": "Notepad by Paker.exe",
-      "icon": "https://jkusa87-art.github.io/img/notepad.png",
+      "icon": "https://pakersoft.com/img/notepad-original-f01.png",
       "page": "https://jkusa87-art.github.io/Notepad-by-Paker/",
       "web": "https://jkusa87-art.github.io/Notepad-by-Paker/",
       "about": {
@@ -6287,7 +6287,15 @@
       "android": {
         "package": "io.github.jkusa87art.notepad",
         "asset": "Notepad-Android.apk"
-      }
+      },
+      "animFrames": [
+        "https://pakersoft.com/img/notepad-original-f01.png",
+        "https://pakersoft.com/img/notepad-original-f02.png",
+        "https://pakersoft.com/img/notepad-original-f03.png",
+        "https://pakersoft.com/img/notepad-original-f04.png",
+        "https://pakersoft.com/img/notepad-original-f05.png"
+      ],
+      "anim": "https://pakersoft.com/img/notepad-original-anim.webp"
     },
     {
       "id": "backup",
@@ -6518,7 +6526,7 @@
       "silentArgs": "/S",
       "uninstallKey": "PakerBooks",
       "exe": "Books by Paker.exe",
-      "icon": "https://jkusa87-art.github.io/img/books.png",
+      "icon": "https://pakersoft.com/img/books-original-f01.png",
       "page": "https://jkusa87-art.github.io/Books-by-Paker/",
       "web": "https://jkusa87-art.github.io/Books-by-Paker/",
       "about": {
@@ -6609,7 +6617,15 @@
       "android": {
         "package": "io.github.jkusa87art.books",
         "asset": "Books-Android.apk"
-      }
+      },
+      "animFrames": [
+        "https://pakersoft.com/img/books-original-f01.png",
+        "https://pakersoft.com/img/books-original-f02.png",
+        "https://pakersoft.com/img/books-original-f03.png",
+        "https://pakersoft.com/img/books-original-f04.png",
+        "https://pakersoft.com/img/books-original-f05.png"
+      ],
+      "anim": "https://pakersoft.com/img/books-original-anim.webp"
     },
     {
       "id": "monitor",

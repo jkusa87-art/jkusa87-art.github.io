@@ -4,3 +4,5 @@ Modernizacja Paker Design System 1.0–1.3 została wycofana na życzenie właś
 
 ## Grafiki przekazane przez właściciela (20.12.2026)
 Backup, Speedtest, Monitor, Pobieranie i CAD: pięć klatek PNG na program z dostarczonego archiwum. Bez retuszu, zachowana przezroczystość; 384 × 384, WebP lossless z 5 klatek po 200 ms, pojedynczy przebieg. `animFrames` wskazuje dokładnie 5 zatwierdzonych PNG; obsługa natywna ma wykorzystywać te klatki, nie GIF. Pozostałe grafiki bez zmian. Oryginały 1024 × 1024 pozostają w archiwum właściciela.
+
+Dodatkowo właściciel przekazał Notatnik i Książki. Trzecie klatki były zamienione nazwami w archiwum, przypisano je zgodnie z rzeczywistym obrazem. Pozostałe klatki w oryginalnej kolejności, identyczny format i przezroczystość. Łącznie 7 zatwierdzonych zestawów, żadnej zmiany pozostałych zasobów.
