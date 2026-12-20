@@ -4,11 +4,12 @@
   "private": true,
   "description": "Shared local Paker SDK pilot",
   "scripts": {
-    "test": "node --test settings.test.cjs coverage.test.mjs diagnostics.test.cjs",
+    "test": "node --test settings.test.cjs coverage.test.mjs diagnostics.test.cjs update-policy.test.cjs",
     "coverage": "node coverage.mjs"
   },
   "exports": {
     "./settings": "./settings.cjs",
-    "./diagnostics": "./diagnostics.cjs"
+    "./diagnostics": "./diagnostics.cjs",
+    "./update-policy": "./update-policy.cjs"
   }
 }
