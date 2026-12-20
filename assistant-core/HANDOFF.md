@@ -11,3 +11,6 @@ Przykład: Cleaner zgłasza 2 podejrzane pliki, Security pokazuje informację �
 - `createHandoffGate` pilnuje dokładnej zgodności zatwierdzonego podglądu, limitu i jednorazowości w danej sesji. Zatwierdzony JSON przekazuje wyłącznie zaufany kontroler po akcji użytkownika; nie może pochodzić z modelu. Po restarcie broker nie może przyjmować starych sesji; mechanizm sesji i uwierzytelnianie są do wykonania.
 - Brak sieci, IPC, URI, serwera, telemetrii, zapisu historii, operacji na plikach oraz uprawnień systemowych w tym module. Nie wystawiać modelowi funkcji hosta. Brak automatycznej komunikacji, dopóki rzeczywisty transport, weryfikacja tożsamości, natywna zgoda i testy między aplikacjami nie będą gotowe.
 - Testy: `node --test assistant-core/handoff.test.mjs`.
+
+## Eksperymentalny transport
+Zobacz [PIPE_BROKER.md](PIPE_BROKER.md): oddzielny moduł przesyłania podglądu w prywatnych potokach z dwoma referencyjnymi procesami. Sam walidator pozostaje bez transportu. Nie ma jeszcze uwierzytelnienia zainstalowanych aplikacji ani natywnego okna potwierdzenia.

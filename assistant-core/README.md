@@ -26,3 +26,6 @@ Eksperymentalna biblioteka poleceń lokalnych, implementacja części kontraktu 
 
 ## Współpraca między aplikacjami (projekt v1)
 `handoff.mjs` i `HANDOFF.md`: ograniczony kontrakt podglądu obserwacji Cleaner/Security/System Repair, bez transportu i wykonywania. `node --test assistant-core/handoff.test.mjs`.
+
+## Prototyp lokalnego brokera
+[PIPE_BROKER.md](PIPE_BROKER.md): ograniczone przekazywanie obserwacji z potwierdzeniem przez zaufany host i prywatne potoki procesów. Testy z procesami Node/Python, bez podłączenia rzeczywistych aplikacji. Nie wystawiać host API do modelu.
