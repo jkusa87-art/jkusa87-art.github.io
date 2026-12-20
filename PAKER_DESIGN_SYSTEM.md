@@ -18,3 +18,9 @@ Rozszerzenie [STANDARD.md](STANDARD.md) i Paker SDK, nie zmiana marki ani mechan
 
 ## Status
 Wersja 1.0 wdraża moduł na głównej stronie, 43 nowe animacje katalogowe i testy jednostkowe. Natywne integracje i testy urządzeń pozostają kolejnym etapem. Nie zmieniono wersji instalatorów. / Native rollout remains pending.
+
+## Natywny podgląd ikon / Native icon previews (1.1)
+
+- `animGif` jest opcjonalnym, pochodnym zasobem katalogowym z tej samej animacji WebP; oryginalne `anim` pozostaje bez zmian. 78 zasobów GIF: maks. 128×128, 10 klatek, 256 KiB i 1600 ms. Dłuższe animacje mają skrócony podgląd, bez zmiany oryginału.
+- Windows: natywne PictureBox/GIF; Android API 28+: ImageDecoder. Starszy Android i awaria zawsze korzystają z statycznej ikony. Klient nie pobiera animacji bez interakcji. Paker SDK waliduje host, format, rozmiar, płótno i klatki, respektuje ograniczenie ruchu oraz stan okna. Bez dodatkowych uprawnień, zależności i zmian instalacji.
+- Windows/Android: runtime integration tracked in Paker-Menedzer issue #20; binary availability requires verified build and device checks.
