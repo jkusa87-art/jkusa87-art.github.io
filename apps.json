@@ -6185,7 +6185,16 @@
         "ru": "Windows (ZIP) · Android 12+ (ARM64)",
         "tr": "Windows (ZIP) · Android 12+ (ARM64)",
         "zh": "Windows (ZIP) · Android 12+ (ARM64)"
-      }
+      },
+      "animFrames": [
+        "https://pakersoft.com/img/termo-s0-40-original-f01.png",
+        "https://pakersoft.com/img/termo-s0-40-original-f02.png",
+        "https://pakersoft.com/img/termo-s0-40-original-f03.png",
+        "https://pakersoft.com/img/termo-s0-40-original-f04.png",
+        "https://pakersoft.com/img/termo-s0-40-original-f05.png"
+      ],
+      "icon": "https://pakersoft.com/img/termo-s0-40-original-f01.png",
+      "anim": "https://pakersoft.com/img/termo-s0-40-original-anim.webp"
     },
     {
       "id": "notepad",
