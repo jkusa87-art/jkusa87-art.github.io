@@ -1,0 +1,30 @@
+# Menedżer plików AI by Paker / File Manager AI by Paker
+Wersja źródłowa 0.3.0-alpha.1. **Nie jest wydaniem instalacyjnym.**
+
+Wspólny lokalny interfejs HTML/CSS/JS oraz adaptery Electron (Windows) i Android (Storage Access Framework). Wybrano JS zamiast Fluttera, aby współdzielić kod z Office/QR i nie wymagać pełnego dostępu do plików Androida.
+
+## Zakres
+- Wybór folderu przez system, nawigacja, lista plików i folderów, filtr nazwy, tworzenie folderu, kopiowanie pojedynczych plików między wybranymi katalogami. Bez celowego nadpisywania. W obu adapterach kod weryfikuje zawartość kopii SHA-256; wykonanie przetestowano na lokalnym systemie plików (Node/Linux).
+- 14 nazw aplikacji i podstawowych etykiet, angielski fallback, motyw systemowy/jasny/ciemny. Nazwa w UI aktualizuje się po wyborze języka.
+- Lokalny asystent regułowy PL/EN: `znajdź raport` / `find report`. Ograniczony do bieżącej listy; nie jest modelem generatywnym.
+- Bez dostępu do sieci w podstawowej aplikacji, konta, mikrofonu, uprawnienia do całej pamięci, instalacji APK przez aplikację ani dowolnych poleceń powłoki.
+
+## Budowanie (do weryfikacji)
+Windows: Node i npm, `npm install`, `npm start`, `npm run dist` (Electron/NSIS prototyp; wymagany standardowy instalator Paker).
+Android: Java 17, Android SDK 35, Gradle zgodny z AGP 8.7.3; `cd android && gradle assembleDebug`. Debug wyłącznie do lokalnych testów; nie publikować. Wydanie produkcyjne wymaga bezpiecznego podpisu i testów na urządzeniu.
+Testy: `npm test` (Node 24; testy bez zewnętrznych bibliotek).
+## Standard
+[STANDARD.md](https://github.com/jkusa87-art/jkusa87-art.github.io/blob/main/STANDARD.md), [AI_ASSISTANT_STANDARD.md](https://github.com/jkusa87-art/jkusa87-art.github.io/blob/main/AI_ASSISTANT_STANDARD.md).
+Nie dodawać wpisu do produkcyjnego katalogu przed gotowymi instalatorami. Identyfikator proponowany: io.github.jkusa87art.filemanager. Nazwy plików: File-Manager-AI-Windows.exe, File-Manager-AI-Android.apk.
+## Braki i dalsze kroki
+- Brak natywnej weryfikacji Windows i Androida, instalatora zgodnego z pełnym standardem, ikony/animacji/paska banerowego, pełnych lokalizacji dialogów i nazw skrótów Windows, testów systemowego Wstecz i motywu.
+- Prototyp desktop: przenoszenie/zmiana nazwy pojedynczego pliku na tym samym woluminie przez ekskluzywne utworzenie twardego dowiązania i usunięcie starej nazwy. Wymaga wsparcia systemu plików; blokuje istniejące twarde dowiązania, konflikty i przestarzałe uchwyty. Cofnięcie tylko ostatniego przeniesienia lub zmiany nazwy w bieżącej sesji, bez nadpisania i tylko przy niezmienionym pliku. Zatwierdzanie przez dialog UI. Testy Node/Linux, nie Windows. Android: funkcje zmiany nazwy/przenoszenia/cofania celowo wyłączone do czasu walidacji SAF.
+- Usuwanie, otwieranie pliku, archiwa, dwupanelowość, Paker Connect, wyszukiwanie rekurencyjne i przenoszenie między woluminami nie są gotowe.
+- Nie wykonywać pracy nad plikami w katalogach aktywnie zmienianych przez inne procesy; walidacja ścieżek nie jest atomowa. Android SAF zależy od dostawcy dokumentów i może obejmować dostawców synchronizujących dane poza urządzenie; program sam nie przesyła danych. W razie przerwania operacji lub błędu weryfikacji możliwe jest pozostawienie niepełnej kopii lub dwóch nazw tego samego pliku. Nie wykonujemy automatycznej destrukcyjnej naprawy. Nie ma dziennika odzyskiwania po awarii. Nie używać prototypu na istotnych danych.
+- Przed wydaniem: przegląd zależności, testy na urządzeniach, podpisy, SHA256SUMS.txt, weryfikacja zabezpieczeń, publikacja katalogu.
+
+## Analiza folderu i duplikaty (0.3.0)
+- Sumowanie znanych rozmiarów plików bez zawartości podfolderów, 5 największych plików, liczba folderów i plików o nieznanym rozmiarze. Nie jest to analiza całego dysku.
+- Grupowanie kandydatów według rozmiaru, następnie SHA-256, bez usuwania. Limity: 256 MiB na plik, 1 GiB i 200 prób haszowania na skan; pliki puste nie są kandydatami. Przy błędach/pominięciu wynik jest oznaczony jako częściowy, zatrzymanie następuje między plikami. Zmiany w trakcie odczytu mogą być niewykrywalne u części dostawców SAF. Identyczny hash nie jest oceną bezpieczeństwa pliku.
+- Workflow test-build.yml przygotowuje testowe EXE i debug APK, kontroluje zawartość APK i sumy SHA-256. Nie tworzy Releases, nie używa sekretów produkcyjnych. Brak lockfile w środowisku lokalnym: CI zachowa wygenerowany lockfile z testowym artefaktem. Przed produkcją zatwierdzić lockfile, aktualność zależności, testy urządzeń i podpis.
+- Planowana sekcja katalogu: Pliki (pliki); starsze klienty: narzedzia. Nie publikować wpisu instalacyjnego przed zweryfikowanym wydaniem.

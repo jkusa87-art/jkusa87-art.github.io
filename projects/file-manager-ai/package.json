@@ -1,0 +1,32 @@
+{
+  "name": "file-manager-ai-by-paker",
+  "version": "0.3.0-alpha.1",
+  "private": true,
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "io.github.jkusa87art.filemanager",
+    "productName": "File Manager AI by Paker",
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "artifactName": "File-Manager-AI-Windows.exe",
+      "oneClick": false,
+      "perMachine": false
+    },
+    "files": [
+      "shared/**/*",
+      "desktop/**/*",
+      "package.json"
+    ]
+  }
+}

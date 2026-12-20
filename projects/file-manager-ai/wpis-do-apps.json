@@ -1,0 +1,35 @@
+{
+  "id": "file-manager-ai",
+  "name": "Menedżer plików AI by Paker",
+  "nameEn": "File Manager AI by Paker",
+  "names": {
+    "en": "File Manager AI by Paker",
+    "pl": "Menedżer plików AI by Paker",
+    "de": "Dateimanager AI by Paker",
+    "fr": "Gestionnaire de fichiers AI by Paker",
+    "es": "Gestor de archivos AI by Paker",
+    "it": "Gestore file AI by Paker",
+    "pt": "Gestor de ficheiros AI by Paker",
+    "nl": "Bestandsbeheer AI by Paker",
+    "cs": "Správce souborů AI by Paker",
+    "sk": "Správca súborov AI by Paker",
+    "uk": "Файловий менеджер AI by Paker",
+    "ru": "Файловый менеджер AI by Paker",
+    "tr": "Dosya Yöneticisi AI by Paker",
+    "zh": "AI 文件管理器 by Paker"
+  },
+  "repo": "jkusa87-art/File-Manager-AI-by-Paker",
+  "platforms": [],
+  "plannedPlatforms": [
+    "windows",
+    "android"
+  ],
+  "status": "source-alpha-not-for-public-catalog",
+  "plannedAsset": "File-Manager-AI-Windows.exe",
+  "plannedAndroid": {
+    "package": "io.github.jkusa87art.filemanager",
+    "asset": "File-Manager-AI-Android.apk"
+  },
+  "category": "narzedzia",
+  "section": "pliki"
+}

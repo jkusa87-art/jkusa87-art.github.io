@@ -1,0 +1,88 @@
+name: Test source and build test installers
+on:
+  push:
+    branches: [main, 'test-*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm test
+      - run: node --check shared/app.js && node --check shared/core.js && node --check desktop/main.cjs
+  windows:
+    needs: core
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install dependencies (lockfile required if available)
+        shell: pwsh
+        run: |
+          if (Test-Path package-lock.json) { npm ci } else { npm install }
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+      - name: Audit dependency tree before creating test installer
+        run: npm audit --audit-level=high
+      - run: npm test
+      - name: Build Windows test installer without release publishing
+        run: npm run dist -- --publish never
+      - name: SHA-256 and test-only output
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force artifacts | Out-Null
+          Copy-Item dist/File-Manager-AI-Windows.exe artifacts/File-Manager-AI-Windows-TEST.exe
+          Copy-Item package-lock.json artifacts/package-lock.json
+          $hash = (Get-FileHash artifacts/File-Manager-AI-Windows-TEST.exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  File-Manager-AI-Windows-TEST.exe" | Set-Content artifacts/SHA256SUMS.txt -Encoding ascii
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Windows-TEST-only
+          path: artifacts/
+  android:
+    needs: core
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Build debug APK (not distributable)
+        run: gradle -p android assembleDebug
+      - name: Verify debug APK identity, contents and checksum
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir artifacts
+          cp android/app/build/outputs/apk/debug/app-debug.apk artifacts/File-Manager-AI-Android-DEBUG.apk
+          tools="$(find "${ANDROID_HOME:?}/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
+          "$tools/apksigner" verify --verbose artifacts/File-Manager-AI-Android-DEBUG.apk
+          "$tools/aapt" dump badging artifacts/File-Manager-AI-Android-DEBUG.apk | grep -F "package: name='io.github.jkusa87art.filemanager'"
+          "$tools/aapt" dump permissions artifacts/File-Manager-AI-Android-DEBUG.apk > artifacts/permissions.txt
+          if grep -Eq 'android.permission.(MANAGE_EXTERNAL_STORAGE|REQUEST_INSTALL_PACKAGES|INTERNET|RECORD_AUDIO)' artifacts/permissions.txt; then exit 1; fi
+          python3 - <<'PY_VERIFY'
+          import zipfile
+          with zipfile.ZipFile("artifacts/File-Manager-AI-Android-DEBUG.apk") as z:
+              for f in ["index.html","app.js","core.js","style.css"]:
+                  assert z.read("assets/"+f), f
+          PY_VERIFY
+          cd artifacts
+          sha256sum File-Manager-AI-Android-DEBUG.apk > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Android-DEBUG-only
+          path: artifacts/

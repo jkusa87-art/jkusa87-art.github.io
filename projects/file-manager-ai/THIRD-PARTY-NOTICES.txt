@@ -1,0 +1,1 @@
+Dependencies proposed: Electron (MIT, includes Chromium and Node.js third-party components) and electron-builder (MIT). No dependency binaries distributed in this source archive. Before distribution include actual upstream notices, locked dependency versions and audit report.
