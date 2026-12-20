@@ -89,3 +89,15 @@ jobs:
         with:
           node-version: '22'
       - run: CHROMIUM="$(command -v google-chrome || command -v chromium)" node paker-sdk/settings-profile-ui.browser.cjs
+      - uses: actions/checkout@v4
+        with:
+          repository: jkusa87-art/Cleaner-Pro-by-Paker
+          ref: 'e4cc47a83c44e213f02aa742025b854304f66bde'
+          path: integration/settings-cleaner
+          persist-credentials: false
+      - name: Verify the SDK copy and actual Cleaner wiring
+        run: |
+          cmp paker-sdk/settings.cjs integration/settings-cleaner/renderer/paker-settings-sdk.js
+          cmp paker-sdk/settings-profile-ui.js integration/settings-cleaner/renderer/settings-profile-ui.js
+          cmp paker-sdk/settings-profile.css integration/settings-cleaner/renderer/settings-profile.css
+          node --test integration/settings-cleaner/test/settings-sdk.test.js integration/settings-cleaner/test/settings-wiring.test.js
