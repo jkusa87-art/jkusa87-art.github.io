@@ -1,21 +1,21 @@
-name: AI Security 0.14.1 unsigned preview build
+name: AI Security 0.15.0 unsigned preview build
 on:
   push:
     branches: [main]
     paths:
-      - "ai-security/AI-Security-by-Paker-0.14.1-alpha-source.zip"
+      - "ai-security/AI-Security-by-Paker-0.15.0-alpha-source.zip"
       - ".github/workflows/ai-security-preview-14.yml"
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: ai-security-preview-14-1-${{ github.ref }}
+  group: ai-security-preview-15-0-${{ github.ref }}
   cancel-in-progress: false
 
 env:
   PYTHONUTF8: "1"
-  SOURCE_ARCHIVE: ai-security/AI-Security-by-Paker-0.14.1-alpha-source.zip
-  SOURCE_SHA256: 3f42a0a301c4a70541e4854a4e297ff8d8ef087509666135235c638cd68d1d17
+  SOURCE_ARCHIVE: ai-security/AI-Security-by-Paker-0.15.0-alpha-source.zip
+  SOURCE_SHA256: 8edb2e67cea8f97a384c5ce63aaf33d6a2fa897d1eb0306c357d186f03216b5f
 
 jobs:
   windows-preview:
@@ -52,13 +52,26 @@ jobs:
           python -m unittest discover -s tests -q
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node tests/web_ui_test.js
+      - name: Fetch official pinned ClamAV 1.5.5 for synthetic integration test only
+        shell: pwsh
+        run: |
+          $zip = Join-Path $env:RUNNER_TEMP "clamav-1.5.5.win.x64.zip"
+          $dir = Join-Path $env:RUNNER_TEMP "paker-clamav-fixture"
+          curl.exe --fail --location --retry 2 --max-time 300 --output $zip "https://github.com/Cisco-Talos/clamav/releases/download/clamav-1.5.5/clamav-1.5.5.win.x64.zip"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $actual = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($actual -ne "90169f5e551010bfbd0208b50d9b2fa8988ef396cccbd46b0cc8cae03e22a4a4") { throw "ClamAV archive digest mismatch" }
+          Expand-Archive -LiteralPath $zip -DestinationPath $dir
+          $engines = @(Get-ChildItem -LiteralPath $dir -Filter clamscan.exe -Recurse -File)
+          if ($engines.Count -ne 1) { throw "Unexpected engine archive layout" }
+          "PAKER_CI_CLAMSCAN=$($engines[0].FullName)" >> $env:GITHUB_ENV
       - name: Build unsigned test setup; run packaged and installed smoke tests
         working-directory: build-input/AI-Security-by-Paker
         run: python dev/build_windows.py "../../$env:SOURCE_ARCHIVE"
       - name: Upload unsigned test-only setup, not a public release
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: AI-Security-0.14.1-Windows-x64-UNSIGNED-TEST-ONLY
+          name: AI-Security-0.15.0-Windows-x64-UNSIGNED-TEST-ONLY
           path: build-input/AI-Security-by-Paker/release-preview/
           if-no-files-found: error
           retention-days: 7
@@ -104,9 +117,9 @@ jobs:
           apk=app/build/outputs/apk/debug/app-debug.apk
           "$tools/apksigner" verify --verbose --print-certs "$apk"
           "$tools/aapt" dump badging "$apk" > /tmp/security-badging.txt
-          grep -F "package: name='io.github.jkusa87art.security' versionCode='15' versionName='0.14.1-alpha'" /tmp/security-badging.txt
+          grep -F "package: name='io.github.jkusa87art.security' versionCode='16' versionName='0.15.0-alpha'" /tmp/security-badging.txt
           mkdir -p preview-artifact
-          cp "$apk" preview-artifact/AI-Security-by-Paker-0.14.1-alpha-DEBUG-TEST-ONLY.apk
+          cp "$apk" preview-artifact/AI-Security-by-Paker-0.15.0-alpha-DEBUG-TEST-ONLY.apk
           cp /tmp/security-badging.txt preview-artifact/
           cp app/build/reports/lint-results-debug.html preview-artifact/ || true
           cd preview-artifact
@@ -115,7 +128,26 @@ jobs:
       - name: Upload debug-only APK and build evidence
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: AI-Security-0.14.1-Android-DEBUG-TEST-ONLY
+          name: AI-Security-0.15.0-Android-DEBUG-TEST-ONLY
           path: build-input/AI-Security-by-Paker/android/preview-artifact/
           if-no-files-found: error
           retention-days: 7
+
+  cert-live:
+    name: CERT Polska official warning list live HTTPS compatibility
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - name: Verify source and fetch public list, no user data
+        run: |
+          set -euo pipefail
+          echo "$SOURCE_SHA256  $SOURCE_ARCHIVE" | sha256sum --check
+          python -m zipfile -e "$SOURCE_ARCHIVE" build-input
+          cd build-input/AI-Security-by-Paker
+          python -c 'from shared.cert_feed import fetch_cert; s=fetch_cert(); assert s.status()=="active" and len(s.domains)>0; print("CERT Polska v2 active domains parsed:", len(s.domains))'
