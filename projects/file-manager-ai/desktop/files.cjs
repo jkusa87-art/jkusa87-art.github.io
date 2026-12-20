@@ -2,6 +2,7 @@ const fs = require('node:fs/promises');
 const {constants}=require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
+const {previewSpec}=require('../shared/core.js');
 const validName = name => typeof name==='string' && name.trim()===name && name.length>0 && name.length<=180 && !/[\\/:*?"<>|\x00-\x1f]/.test(name) && !/[. ]$/.test(name) && !/^(con|prn|aux|nul|com[0-9¹²³]|lpt[0-9¹²³])(?:\.|$)/i.test(name);
 const sameIdentity=(a,b)=>a.dev===b.dev&&a.ino===b.ino;
 const sameData=(a,b)=>sameIdentity(a,b)&&a.size===b.size&&a.mtimeMs===b.mtimeMs;
@@ -55,6 +56,19 @@ class Files {
     if(!dest.isFile()||dest.isSymbolicLink()||dest.size!==a.s.size||await digest(target,dest)!==expected)throw Error('copy unverified; inspect destination');
     await this.#validate(a);
     return {status:'success',sha256:expected};
+  }
+  async preview(id){
+    const a=await this.#resolve(id,'file'),spec=previewSpec(path.basename(a.p));
+    if(!spec||a.s.size>spec.limit)throw Error('preview limit or type');
+    const h=await fs.open(a.p,constants.O_RDONLY|(constants.O_NOFOLLOW||0));
+    try{
+      if(!sameSnapshot(await h.stat(),a.s))throw Error('file changed before preview');
+      const buf=Buffer.alloc(a.s.size+1);let offset=0;
+      while(offset<buf.length){const {bytesRead}=await h.read(buf,offset,buf.length-offset,offset);if(!bytesRead)break;offset+=bytesRead;}
+      if(offset!==a.s.size||!sameSnapshot(await h.stat(),a.s))throw Error('file changed during preview');
+      await this.#validate(a);
+      return {bytes:offset,base64:buf.subarray(0,offset).toString('base64')};
+    }finally{await h.close();}
   }
   async hash(id){
     const a=await this.#resolve(id,'file');

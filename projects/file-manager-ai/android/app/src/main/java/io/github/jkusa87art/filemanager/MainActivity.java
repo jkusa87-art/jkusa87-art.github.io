@@ -93,6 +93,18 @@ public class MainActivity extends Activity {
    return new long[]{c.getLong(1),c.getLong(2)};
   }
  }
+ private JSONObject preview(Doc d)throws Exception{
+  String name=d.name.toLowerCase(Locale.ROOT);
+  int limit=name.matches(".*\\.(txt|log|csv|tsv|md|json|xml|ini|cfg|yaml|yml|html|htm)")?262144:name.matches(".*\\.(png|jpg|jpeg)")?1048576:0;
+  long[] before=metadata(d);if(limit==0||before[0]<0||before[0]>limit)throw new IOException("preview limit or type");
+  ByteArrayOutputStream out=new ByteArrayOutputStream((int)before[0]);
+  try(InputStream in=getContentResolver().openInputStream(d.uri)){
+   if(in==null)throw new IOException("stream unavailable");
+   byte[] buf=new byte[16384];int n;while((n=in.read(buf))!=-1){if(out.size()+n>before[0])throw new IOException("document changed");out.write(buf,0,n);}
+  }
+  if(out.size()!=before[0]||!Arrays.equals(before,metadata(d)))throw new IOException("document changed");
+  return new JSONObject().put("bytes",out.size()).put("base64",android.util.Base64.encodeToString(out.toByteArray(),android.util.Base64.NO_WRAP));
+ }
  private JSONObject hash(Doc d)throws Exception{
   long[] before=metadata(d);long limit=256L*1024*1024;
   if(before[0]<0||before[0]>limit)throw new IOException("hash limit");
@@ -128,6 +140,7 @@ public class MainActivity extends Activity {
     switch(method){
      case "list": if(a.length()!=1)throw new IOException();result=list(get(a.getString(0),true));break;
      case "mkdir": if(a.length()!=2)throw new IOException();Doc d=get(a.getString(0),true);String n=a.getString(1);ensureFree(d,n);if(DocumentsContract.createDocument(getContentResolver(),d.uri,DIR,n)==null)throw new IOException();result=true;break;
+     case "preview": if(a.length()!=1)throw new IOException();result=preview(get(a.getString(0),false));break;
      case "hash": if(a.length()!=1)throw new IOException();result=hash(get(a.getString(0),false));break;
      case "copy": if(a.length()!=2)throw new IOException();result=copy(get(a.getString(0),false),get(a.getString(1),true));break;
      default: throw new IOException("unknown action");

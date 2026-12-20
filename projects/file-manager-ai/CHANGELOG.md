@@ -27,3 +27,9 @@
 - Zaznaczanie wielu plików i widocznych pozycji (maks. 100), kolejka kopiowania z potwierdzeniem weryfikacji każdego pliku, pauza między plikami, wznowienie oczekujących bez automatycznego ponawiania błędów.
 - Ograniczone wyszukiwanie nazw w podfolderach w obrębie wybranego folderu z oznaczeniem wyników częściowych i nawigacją do folderu zawierającego.
 - 14 zestawów nowych etykiet, testy konfliktów, rzeczywistych plików, limitów, zatrzymania i interfejsu w wersji mobilnej.
+
+# 0.6.0-alpha.1 (test preview)
+- Read-only details and bounded UTF-8, PNG and JPEG preview in both adapters.
+- Plain-text rendering, file identity and byte limits, image dimension limits, no SVG or animated PNG.
+- Optional SHA-256, localized labels, system Back closes preview; no additional permissions.
+- No production release or native runtime validation.

@@ -19,3 +19,6 @@ Core, Windows test build and Android debug build passed, including audit gate, S
 
 ## Alpha 0.5.0-alpha.1
 27 Node tests passed, including multiselect cap, pinned queue destination, pause/resume, failure stops, exclusive copy and recursive scope, limits, cancellation. Chromium UI smoke with real filesystem adapter and simulated Android bridge passed on both viewports: multiselect, queue pause/resume, copy content, recursive search and navigate to parent, preceding regression scenarios, 320 px layout. Native Windows installer runtime and Android SAF device interaction remain untested. No production signing or release.
+
+## Alpha 0.6.0-alpha.1
+30 Node/Linux tests passed, including strict UTF-8/preview bounds, PNG dimension and animation rejection, native bounded reads and invalid/stale handles. Chromium smoke passed with real filesystem adapter and simulated Android bridge on desktop/mobile: literal HTML source rendered as text, JPEG preview, SHA-256, system Back and close cleanup, previous regressions and 320 px layout. JS syntax and Git diff checks passed. Real Android SAF and Windows runtime remain untested.

@@ -1,5 +1,5 @@
 # Menedżer plików AI by Paker / File Manager AI by Paker
-Wersja źródłowa 0.5.0-alpha.1. **Nie jest wydaniem instalacyjnym.**
+Wersja źródłowa 0.6.0-alpha.1. **Nie jest wydaniem instalacyjnym.**
 
 Wspólny lokalny interfejs HTML/CSS/JS oraz adaptery Electron (Windows) i Android (Storage Access Framework). Wybrano JS zamiast Fluttera, aby współdzielić kod z Office/QR i nie wymagać pełnego dostępu do plików Androida.
 
@@ -38,3 +38,10 @@ Nie dodawać wpisu do produkcyjnego katalogu przed gotowymi instalatorami. Ident
 - Zaznaczanie plików checkboxami, maks. 100 plików, także zaznaczenie widocznych. Foldery nie są kopiowane rekurencyjnie. Zmiana filtra i ponowne wczytanie karty usuwają zaznaczenie; menu pojedynczego pliku również zeruje zaznaczenie zbiorcze.
 - Kolejka kopiuje sekwencyjnie do folderu wskazanego przy wklejaniu. Pauza po ukończeniu bieżącego pliku, wznowienie tylko jeszcze nie rozpoczętych pozycji w tym samym folderze. Błąd zatrzymuje kolejkę; sprawdzić folder docelowy przed wznowieniem. Nie ponawia automatycznie niezweryfikowanej kopii ani nie usuwa jej. Odrzucenie kolejki nie usuwa już skopiowanych plików. Kolejka działa tylko w bieżącej sesji, nie wznawia części pojedynczego pliku po awarii.
 - Wyszukiwanie nazw plików i folderów w obrębie wybranego folderu, bez indeksowania dysku ani odczytu zawartości. Ograniczenia: maks. 100 odwiedzonych folderów, 5000 rozpatrzonych wpisów, 12 poziomów podfolderów, 200 wyników. Odczyt pojedynczej listy przez dostawcę SAF lub system plików może być większy lub wolniejszy; zatrzymanie działa między odczytami. Wyniki częściowe i błędy są oznaczone; kliknięcie wyniku otwiera folder zawierający, bez otwierania pliku lub wykonywania operacji na nim.
+
+## Podgląd i szczegóły (0.6.0-alpha.1)
+- Przycisk Podgląd / szczegóły i menu pojedynczego pliku: nazwa, rozmiar i data z listy folderu oraz opcjonalna suma SHA-256 (maks. 256 MiB).
+- Tekst UTF-8 (TXT, LOG, CSV, TSV, Markdown, JSON, XML, INI, CFG, YAML, HTML/HTM) do 256 KiB jako zwykły tekst, bez wykonywania kodu, linków i interpretowania HTML. Pliki binarne i nieprawidłowy UTF-8 są odrzucane.
+- PNG (bez animacji) i JPEG do 1 MiB, maks. 4096 px na bok i 8 mln pikseli; typ i wymiary są sprawdzane przed przekazaniem obrazu do wbudowanego dekodera. Nie obsługujemy SVG, PDF, Office ani filmów. W razie błędu renderowania pozostają szczegóły.
+- Dane podglądu nie są celowo zapisywane, wysyłane do AI ani uruchamiane. Odczyt tylko przez wybrany uchwyt, z limitem i weryfikacją zmian; nadal obowiązują ograniczenia dostawców SAF i nieatomowych operacji desktop. Nie gwarantujemy wyczyszczenia pamięci procesu po zamknięciu podglądu.
+- Etykiety w 14 językach. Systemowe Wstecz zamyka podgląd, a zamknięcie usuwa jego zawartość z interfejsu. Wymaga testów na rzeczywistym Androidzie i Windows.

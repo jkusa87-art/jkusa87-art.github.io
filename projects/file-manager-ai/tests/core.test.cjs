@@ -141,3 +141,30 @@ test('failed or unverified copy halts queue; resume never retries failed entry',
 test('real filesystem copy queue verifies data, refuses conflict, and preserves both originals',async()=>{const dir=await fs.mkdtemp(path.join(os.tmpdir(),'paker-queue-'));try{await fs.mkdir(path.join(dir,'dst'));for(const n of ['a','b','c'])await fs.writeFile(path.join(dir,n),n);await fs.writeFile(path.join(dir,'dst','b'),'existing');const f=new Files(),root=await f.grant(dir),list=await f.list(root.id),dst=list.find(x=>x.name==='dst');const q=C.makeQueue(['a','b','c'].map(n=>list.find(x=>x.name===n)),dst);await C.advanceQueue(q,(a,b)=>f.copy(a,b));assert.deepEqual(q.entries.map(x=>x.status),['done','failed','pending']);assert.equal(await fs.readFile(path.join(dir,'dst','b'),'utf8'),'existing');await C.advanceQueue(q,(a,b)=>f.copy(a,b));assert.equal(await fs.readFile(path.join(dir,'dst','c'),'utf8'),'c');assert.equal(await fs.readFile(path.join(dir,'b'),'utf8'),'b');}finally{await fs.rm(dir,{recursive:true,force:true});}});
 test('recursive search stays in granted tree, returns parent handles and skips symlinks',async()=>{const dir=await fs.mkdtemp(path.join(os.tmpdir(),'paker-search-'));try{await fs.mkdir(path.join(dir,'sub'));await fs.writeFile(path.join(dir,'sub','Faktura.txt'),'x');await fs.symlink(os.tmpdir(),path.join(dir,'outside'),'dir');const f=new Files(),root=await f.grant(dir);const r=await C.searchTree([root],'faktura',id=>f.list(id));assert.equal(r.matches.length,1);assert.equal(r.matches[0].parent.at(-1).name,'sub');assert.equal(r.visited,2);assert.equal(r.partial,false);}finally{await fs.rm(dir,{recursive:true,force:true});}});
 test('recursive limits, cancellation and unreadable folders report partial results',async()=>{const root={id:'r',name:'root'};const entries=[{id:'sub',name:'folder',kind:'folder'},{id:'bad',name:'bad',kind:'folder'},{id:'x',name:'file',kind:'file'}];let r=await C.searchTree([root],'file',async id=>{if(id==='r')return entries;if(id==='bad')throw Error('denied');return [{id:'y',name:'file2',kind:'file'}];});assert.equal(r.matches.length,2);assert.equal(r.errors,1);assert.equal(r.partial,true);r=await C.searchTree([root],'file',async()=>entries,{entries:1});assert.equal(r.partial,true);assert.equal(r.entries,1);r=await C.searchTree([root],'file',async()=>entries,{shouldStop:()=>true});assert.equal(r.cancelled,true);assert.equal(r.visited,0);});
+const enc=b=>({bytes:b.length,base64:b.toString('base64')});
+const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRfcAAAAASUVORK5CYII=','base64');
+test('preview text is inert literal UTF-8; invalid encodings, controls and types are rejected',()=>{
+ const text='<script>alert(1)</script> Zażółć';
+ assert.deepEqual(C.decodePreview('test.HTML',enc(Buffer.from(text))),{kind:'text',value:text});
+ for(const b of [Buffer.from([0]),Buffer.from([255]),Buffer.alloc(262145)])assert.throws(()=>C.decodePreview('a.txt',enc(b)));
+ assert.throws(()=>C.decodePreview('a.svg',enc(Buffer.from('<svg/>'))));
+ assert.throws(()=>C.decodePreview('a.txt',{bytes:1,base64:'YQ=A'}));
+});
+test('image preview enforces type, byte and dimension bounds, rejects animation and missing chunks',()=>{
+ const r=C.decodePreview('x.png',enc(png));assert.equal(r.kind,'image');assert.equal(r.width,1);assert.equal(r.height,1);
+ assert.throws(()=>C.decodePreview('x.jpg',enc(png)));
+ const huge=Buffer.from(png);huge.writeUInt32BE(5000,16);assert.throws(()=>C.decodePreview('x.png',enc(huge)));
+ assert.throws(()=>C.decodePreview('x.png',enc(png.subarray(0,33))));
+ const animated=Buffer.concat([png.subarray(0,33),Buffer.from('000000006163544c00000000','hex'),png.subarray(33)]);
+ assert.throws(()=>C.decodePreview('x.png',enc(animated)));
+});
+test('native preview returns bounded bytes and refuses unsupported, stale and outside handles',async()=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'paker-preview-'));
+ try{
+  await fs.writeFile(path.join(dir,'a.txt'),'hello');await fs.writeFile(path.join(dir,'b.exe'),'hello');await fs.writeFile(path.join(dir,'large.txt'),Buffer.alloc(262145));
+  const adapter=new Files(),root=await adapter.grant(dir),list=await adapter.list(root.id),id=n=>list.find(x=>x.name===n).id;
+  assert.equal(C.decodePreview('a.txt',await adapter.preview(id('a.txt'))).value,'hello');
+  for(const handle of [id('b.exe'),id('large.txt'),root.id,'outside'])await assert.rejects(adapter.preview(handle));
+  await fs.writeFile(path.join(dir,'a.txt'),'changed');await assert.rejects(adapter.preview(id('a.txt')));
+ }finally{await fs.rm(dir,{recursive:true,force:true});}
+});

@@ -71,5 +71,42 @@ async function duplicates(items,hash,opts={}){
  }
  return {groups:[...groups.values()].filter(g=>g.length>1),checked,skipped,errors,bytes,cancelled};
 }
-return {names,locale,filter,capabilities,intent,execute,folderStats,duplicates,LIMITS,workspace,activeTab,selectTab,addTab,closeTab,setDual,ordered,MAX_TABS,MAX_BATCH,chosenFiles,makeQueue,advanceQueue,searchTree,SEARCH_LIMITS};
+// Read-only bounded preview; never infer a renderable MIME type from file contents.
+function previewSpec(name){
+ const ext=String(name).toLowerCase().split('.').pop();
+ if(!String(name).includes('.'))return null;
+ if(/^(txt|log|csv|tsv|md|json|xml|ini|cfg|yaml|yml|html|htm)$/.test(ext))return {kind:'text',limit:262144};
+ if(/^(png|jpg|jpeg)$/.test(ext))return {kind:ext==='png'?'png':'jpeg',limit:1048576};
+ return null;
+}
+function decodePreview(name,result){
+ const spec=previewSpec(name);
+ if(!spec||!result||!Number.isSafeInteger(result.bytes)||result.bytes<0||result.bytes>spec.limit||typeof result.base64!=='string'||result.base64.length!==Math.ceil(result.bytes/3)*4||!/^[A-Za-z0-9+/]*={0,2}$/.test(result.base64))throw Error('invalid preview');
+ const raw=atob(result.base64);if(raw.length!==result.bytes||btoa(raw)!==result.base64)throw Error('invalid data');
+ const b=Uint8Array.from(raw,c=>c.charCodeAt(0)),v=new DataView(b.buffer);
+ if(spec.kind==='text'){
+  const value=new TextDecoder('utf-8',{fatal:true}).decode(b);
+  if(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(value))throw Error('binary text');
+  return {kind:'text',value};
+ }
+ let width=0,height=0;
+ if(spec.kind==='png'){
+  if(b.length<33||![137,80,78,71,13,10,26,10].every((x,i)=>b[i]===x)||v.getUint32(8)!==13||raw.slice(12,16)!=='IHDR')throw Error('invalid PNG');
+  width=v.getUint32(16);height=v.getUint32(20);
+  let p=8,ended=false,hasData=false;
+  while(p+12<=b.length){const n=v.getUint32(p),type=raw.slice(p+4,p+8);if(n>b.length-p-12||['acTL','fcTL','fdAT'].includes(type))throw Error('invalid or animated PNG');if(type==='IDAT')hasData=true;p+=12+n;if(type==='IEND'){ended=n===0&&p===b.length;break;}}
+  if(!ended||!hasData)throw Error('incomplete PNG');
+ }else{
+  if(b.length<12||b[0]!==255||b[1]!==216||b.at(-2)!==255||b.at(-1)!==217)throw Error('invalid JPEG');
+  let p=2;
+  while(p<b.length){if(b[p++]!==255)throw Error('invalid JPEG marker');while(b[p]===255)p++;const marker=b[p++];if(marker===218)break;if(p+2>b.length)throw Error('invalid JPEG');const n=v.getUint16(p);if(n<2||p+n>b.length)throw Error('invalid JPEG segment');
+   if(marker===192||marker===194){if(n<8||width||height)throw Error('invalid JPEG dimensions');height=v.getUint16(p+3);width=v.getUint16(p+5);}
+   else if(marker>=192&&marker<=207&&![196,200,204].includes(marker))throw Error('unsupported JPEG frame');
+   p+=n;
+  }
+ }
+ if(!width||!height||width>4096||height>4096||width*height>8000000)throw Error('image dimensions');
+ return {kind:'image',value:'data:image/'+spec.kind+';base64,'+result.base64,width,height};
+}
+return {previewSpec,decodePreview,names,locale,filter,capabilities,intent,execute,folderStats,duplicates,LIMITS,workspace,activeTab,selectTab,addTab,closeTab,setDual,ordered,MAX_TABS,MAX_BATCH,chosenFiles,makeQueue,advanceQueue,searchTree,SEARCH_LIMITS};
 });
