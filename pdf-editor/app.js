@@ -15,7 +15,7 @@ const coarse = matchMedia("(pointer: coarse)").matches;
 
 // ───────── ustawienia ─────────
 const settings = Object.assign(
-  { lang: "auto", theme: "auto", autoUpdate: true, thumb: 170, imagePage: "a4", view: "page" },
+  { lang: "auto", theme: "auto", autoUpdate: true, barPos: "top", thumb: 170, imagePage: "a4", view: "page" },
   (() => { try { return JSON.parse(localStorage.getItem("paker.editor.settings")) || {}; } catch { return {}; } })()
 );
 function saveSettings() {
@@ -265,6 +265,13 @@ async function addSource(file) {
 
 /** Otwiera pliki: add=false – nowy dokument, add=true – dołącza strony (w miejscu at albo za zaznaczeniem). */
 async function openFiles(files, { add = false, at = null } = {}) {
+  try { return await openFilesInner(files, { add, at }); }
+  finally { body.classList.remove("starting"); }
+}
+// gdy program uruchomiono z plikiem, a plik jednak nie dotarł – po chwili pokaż ekran startowy
+if (body.classList.contains("starting")) setTimeout(() => { if (!pages.length && $("loading").hidden) body.classList.remove("starting"); }, 8000);
+
+async function openFilesInner(files, { add = false, at = null } = {}) {
   if (!files.length) return;
   if (!add || !pages.length) {
     if (!(await confirmDiscard())) return;
@@ -1127,7 +1134,7 @@ async function bake(fn) {
     const res = await fn(d);
     if (res === false) return null;
     const bytes = await d.save({ useObjectStreams: true });
-    await replaceWith(bytes);
+    if (!(await replaceWith(bytes))) return null;
     return bytes;
   } catch (e) {
     console.error(e);
@@ -1419,6 +1426,7 @@ function showSettings() {
   $("setTheme").value = settings.theme;
   $("setImagePage").value = settings.imagePage;
   $("setAutoUpdate").checked = settings.autoUpdate;
+  $("setBarPos").value = settings.barPos === "right" ? "right" : "top";
   $("dlgSettings").showModal();
 }
 $("setTheme").onchange = e => { settings.theme = e.target.value; saveSettings(); applyTheme(); };
@@ -1633,3 +1641,23 @@ addEventListener("keydown", e => {
   else if (e.key === "-") { e.preventDefault(); setZoom(bigZoom / 1.25); }
   else if (e.key === "0") { e.preventDefault(); setZoom(1); }
 });
+
+// ───────── położenie paska narzędzi (u góry / z prawej) ─────────
+function applyBarPos() {
+  const right = settings.barPos === "right";
+  body.classList.toggle("vbar", right);
+  const b = $("btnBarPos");
+  b.dataset.t = right ? "barToTop" : "barToRight";
+  b.title = t(b.dataset.t);
+  b.setAttribute("aria-label", b.title);
+  b.querySelector("use").setAttribute("href", right ? "#i-dock-top" : "#i-dock-right");
+  dispatchEvent(new Event("resize"));
+}
+function setBarPos(pos) {
+  settings.barPos = pos === "right" ? "right" : "top";
+  saveSettings();
+  applyBarPos();
+}
+$("btnBarPos").onclick = () => setBarPos(settings.barPos === "right" ? "top" : "right");
+$("setBarPos").onchange = e => setBarPos(e.target.value);
+applyBarPos();

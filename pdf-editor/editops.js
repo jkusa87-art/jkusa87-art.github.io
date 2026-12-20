@@ -1,7 +1,7 @@
 // PDF Editor by Paker – edycja zawartości stron: własny tekst, prostokąty, wstawione obrazy oraz
 // przesuwanie / zmiana rozmiaru / usuwanie obrazów, które już są w pliku. Bez interfejsu – można testować w Node.
 import {
-  PDFName, PDFDict, PDFArray, PDFRawStream, PDFNumber, PDFDocument, rgb, degrees, decodePDFRawStream, LineCapStyle,
+  PDFName, PDFDict, PDFArray, PDFRawStream, PDFNumber, PDFDocument, PDFTextField, PDFCheckBox, PDFDropdown, PDFOptionList, PDFRadioGroup, rgb, degrees, decodePDFRawStream, LineCapStyle,
 } from "./lib/pdf-lib.esm.min.js";
 import { imageKind } from "./pdfops.js";
 
@@ -534,26 +534,37 @@ export async function applyEdits(doc, list, io) {
     const page = pages[i];
     const ie = ov.filter(o => o.t === "imgedit").map(o => (o.del ? { k: o.k, del: true } : { k: o.k, bbox: o.bbox, rot: o.rot || 0 }));
     if (ie.length) applyImageEdits(doc, page.node, ie);
-    // wypełnione pola formularza: usuń widżet spod nowego tekstu (zostaje tylko tekst na stronie)
-    const fr = ov.filter(o => o.fieldRect).map(o => o.fieldRect);
-    if (fr.length) {
-      const an = page.node.lookup(PDFName.of("Annots"), PDFArray);
-      if (an) {
-        for (let k = an.size() - 1; k >= 0; k--) {
-          const ad = an.lookup(k);
-          if (!(ad instanceof PDFDict)) continue;
-          if (ad.get(PDFName.of("Subtype"))?.toString() !== "/Widget") continue;
-          const r = ad.lookup(PDFName.of("Rect"), PDFArray);
-          if (!r) continue;
-          const v = [0, 1, 2, 3].map(n => r.lookup(n).asNumber());
-          const b = [Math.min(v[0], v[2]), Math.min(v[1], v[3]), Math.max(v[0], v[2]), Math.max(v[1], v[3])];
-          if (fr.some(f => f.every((x, n) => Math.abs(x - b[n]) < 0.6))) an.remove(k);
-        }
+    // Zapisuj wartość do rzeczywistego pola AcroForm, zamiast usuwać widżet.
+    // Weryfikuj, że pole należy do tej strony (np. po połączeniu dokumentów).
+    for (const o of ov.filter(o => o.fieldRect)) {
+      const form = doc.getForm(), annots = page.node.Annots()?.asArray() || [];
+      const matches = f => f?.acroField.getWidgets().some(w => {
+        if (!annots.some(ref => doc.context.lookup(ref) === w.dict)) return false;
+        const r = w.getRectangle(), box = [r.x, r.y, r.x + r.width, r.y + r.height];
+        return o.fieldRect.every((v, i) => Math.abs(v - box[i]) < 0.6);
+      });
+      let field = form.getFieldMaybe(o.fieldName);
+      if (!matches(field)) {
+        const candidates = form.getFields().filter(matches);
+        field = candidates.length === 1 ? candidates[0] : null;
       }
+      if (!field) throw new Error("Cannot edit disconnected form field: " + (o.fieldName || o.field));
+      if (field instanceof PDFTextField) {
+        field.setText(o.text || "");
+        field.updateAppearances(await getFont("sans", false, false));
+      } else if (field instanceof PDFCheckBox) {
+        if (o.fieldChecked) field.check(); else field.uncheck();
+      } else if (field instanceof PDFRadioGroup) {
+        field.select(o.fieldOption);
+      } else if (field instanceof PDFDropdown || field instanceof PDFOptionList) {
+        if (o.text) field.select(o.text); else field.clear();
+        field.updateAppearances(await getFont("sans", false, false));
+      } else throw new Error("Unsupported form field: " + o.fieldName);
     }
-    const covers = ov.filter(o => o.t === "text" && o.cover);
+    const covers = ov.filter(o => o.t === "text" && o.cover && !o.fieldRect);
     const done = covers.length ? await removeText(doc, page.node, covers.map(o => o.cover)) : new Set();
     for (const o of ov) {
+      if (o.fieldRect) continue; // pole ma własny wygląd, wygenerowany wyżej
       if (o.t === "text") {
         if (o.cover && !done.has(covers.indexOf(o))) {
           const c = o.cover;

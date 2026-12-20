@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wideo by Paker</title><meta name="robots" content="noindex">
+<title>Wideo by Paker</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <style>html,body{margin:0;height:100%;font:15px/1.5 "Segoe UI",system-ui,Roboto,sans-serif;background:#0f1420;color:#e7ecf6;display:flex;align-items:center;justify-content:center;text-align:center}
 @media(prefers-color-scheme:light){html,body{background:#f4f6fb;color:#1a2233}}
 img{width:96px;height:96px}a{display:inline-block;margin-top:14px;padding:10px 18px;border-radius:10px;background:#ff7a1a;color:#fff;text-decoration:none;font-weight:600}</style></head>
 <body><div><img src="icon.png" alt=""><p id="msg"></p><a id="back" href="./" hidden></a></div>
-<script>
+<script src="auth-policy.js"></script><script>
 /* Powrót z logowania Google (przepływ „token”): token jest tylko w części # adresu – nie trafia na żaden serwer.
    web: przekazanie do okna aplikacji; desktop/android: przekazanie do programu przez adres paker-video:// */
 (function () {
@@ -30,21 +30,23 @@ img{width:96px;height:96px}a{display:inline-block;margin-top:14px;padding:10px 1
   if (!M[l]) { l = (navigator.language || 'en').slice(0, 2).toLowerCase(); if (!M[l]) l = 'en'; }
   var t = M[l];
   document.documentElement.lang = l;
-  var p = new URLSearchParams(location.hash.slice(1));
-  var tok = p.get('access_token'), st = p.get('state') || '', mode = st.split('.')[0];
+  var parsed = window.PakerVideoAuthPolicy.parse(location.hash);
+  var st = parsed ? parsed.state : '', mode = st.split('.')[0];
   var msg = document.getElementById('msg'), back = document.getElementById('back');
   back.textContent = t[1];
   history.replaceState(null, '', location.pathname);
-  if (!tok) { msg.textContent = t[2]; back.hidden = false; return; }
-  var q = 'access_token=' + encodeURIComponent(tok) + '&expires_in=' + encodeURIComponent(p.get('expires_in') || '3600') + '&state=' + encodeURIComponent(st);
+  if (!parsed) { msg.textContent = t[2]; back.hidden = false; return; }
+  var q = 'access_token=' + encodeURIComponent(parsed.token) + '&expires_in=' + encodeURIComponent(String(parsed.seconds)) + '&state=' + encodeURIComponent(st);
   msg.textContent = t[0];
   if (mode === 'desktop') {
     back.href = 'paker-video://auth?' + q; back.hidden = false; location.href = back.href;
   } else if (mode === 'android') {
     back.href = 'intent://auth?' + q + '#Intent;scheme=paker-video;package=io.github.jkusa87art.video;end'; back.hidden = false; location.href = back.href;
   } else {
-    try { localStorage.setItem('paker-video-auth-in', q); } catch (e) { /* brak pamięci */ }
-    if (window.opener) { try { window.opener.postMessage({ pakerVideoAuth: q }, location.origin); } catch (e) { /* okno zamknięte */ } window.close(); }
+    if (window.opener && !window.opener.closed) {
+      try { window.opener.postMessage({ pakerVideoAuth: q }, location.origin); window.close(); return; } catch (e) {}
+    }
+    try { sessionStorage.setItem('paker-video-auth-in', q); } catch (e) {}
     back.hidden = false; setTimeout(function () { location.replace('./'); }, 600);
   }
 })();

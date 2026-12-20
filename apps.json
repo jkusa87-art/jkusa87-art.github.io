@@ -78,6 +78,141 @@
       }
     }
   ],
+  "sections": [
+    {
+      "id": "biuro",
+      "name": {
+        "pl": "Biurowe",
+        "en": "Office",
+        "de": "Büro",
+        "fr": "Bureautique",
+        "es": "Oficina",
+        "it": "Ufficio",
+        "pt": "Escritório",
+        "nl": "Kantoor",
+        "cs": "Kancelář",
+        "sk": "Kancelária",
+        "uk": "Офіс",
+        "ru": "Офис",
+        "tr": "Ofis",
+        "zh": "办公"
+      }
+    },
+    {
+      "id": "pliki",
+      "name": {
+        "pl": "Pliki",
+        "en": "Files",
+        "de": "Dateien",
+        "fr": "Fichiers",
+        "es": "Archivos",
+        "it": "File",
+        "pt": "Ficheiros",
+        "nl": "Bestanden",
+        "cs": "Soubory",
+        "sk": "Súbory",
+        "uk": "Файли",
+        "ru": "Файлы",
+        "tr": "Dosyalar",
+        "zh": "文件"
+      }
+    },
+    {
+      "id": "narzedzia",
+      "name": {
+        "pl": "System i narzędzia",
+        "en": "System & tools",
+        "de": "System & Werkzeuge",
+        "fr": "Système et outils",
+        "es": "Sistema y herramientas",
+        "it": "Sistema e strumenti",
+        "pt": "Sistema e ferramentas",
+        "nl": "Systeem en tools",
+        "cs": "Systém a nástroje",
+        "sk": "Systém a nástroje",
+        "uk": "Система й інструменти",
+        "ru": "Система и инструменты",
+        "tr": "Sistem ve araçlar",
+        "zh": "系统与工具"
+      }
+    },
+    {
+      "id": "siec",
+      "name": {
+        "pl": "Sieć i dostęp zdalny",
+        "en": "Network & remote access",
+        "de": "Netzwerk & Fernzugriff",
+        "fr": "Réseau et accès distant",
+        "es": "Red y acceso remoto",
+        "it": "Rete e accesso remoto",
+        "pt": "Rede e acesso remoto",
+        "nl": "Netwerk en externe toegang",
+        "cs": "Síť a vzdálený přístup",
+        "sk": "Sieť a vzdialený prístup",
+        "uk": "Мережа й віддалений доступ",
+        "ru": "Сеть и удалённый доступ",
+        "tr": "Ağ ve uzaktan erişim",
+        "zh": "网络与远程访问"
+      }
+    },
+    {
+      "id": "bezpieczenstwo",
+      "name": {
+        "pl": "Bezpieczeństwo",
+        "en": "Security",
+        "de": "Sicherheit",
+        "fr": "Sécurité",
+        "es": "Seguridad",
+        "it": "Sicurezza",
+        "pt": "Segurança",
+        "nl": "Beveiliging",
+        "cs": "Zabezpečení",
+        "sk": "Bezpečnosť",
+        "uk": "Безпека",
+        "ru": "Безопасность",
+        "tr": "Güvenlik",
+        "zh": "安全"
+      }
+    },
+    {
+      "id": "multimedia",
+      "name": {
+        "pl": "Multimedia",
+        "en": "Multimedia",
+        "de": "Multimedia",
+        "fr": "Multimédia",
+        "es": "Multimedia",
+        "it": "Multimedia",
+        "pt": "Multimédia",
+        "nl": "Multimedia",
+        "cs": "Multimédia",
+        "sk": "Multimédiá",
+        "uk": "Мультимедіа",
+        "ru": "Мультимедиа",
+        "tr": "Multimedya",
+        "zh": "多媒体"
+      }
+    },
+    {
+      "id": "rozrywka",
+      "name": {
+        "pl": "Gry",
+        "en": "Games",
+        "de": "Spiele",
+        "fr": "Jeux",
+        "es": "Juegos",
+        "it": "Giochi",
+        "pt": "Jogos",
+        "nl": "Spellen",
+        "cs": "Hry",
+        "sk": "Hry",
+        "uk": "Ігри",
+        "ru": "Игры",
+        "tr": "Oyunlar",
+        "zh": "游戏"
+      }
+    }
+  ],
   "apps": [
     {
       "id": "paker",
@@ -183,7 +318,8 @@
         "mac-arm": "Paker-macOS-AppleSilicon.dmg",
         "mac-x86": "Paker-macOS-Intel.dmg"
       },
-      "anim": "https://jkusa87-art.github.io/img/paker-anim.webp"
+      "anim": "https://jkusa87-art.github.io/img/paker-anim.webp",
+      "section": "pliki"
     },
     {
       "id": "pdf-reader",
@@ -287,7 +423,8 @@
       "downloads": {
         "linux": "PDFReader-Linux.AppImage"
       },
-      "anim": "https://jkusa87-art.github.io/img/pdf-reader-anim.webp"
+      "anim": "https://jkusa87-art.github.io/img/pdf-reader-anim.webp",
+      "section": "biuro"
     },
     {
       "id": "office",
@@ -389,7 +526,8 @@
       "downloads": {
         "linux": "Office-Linux.AppImage"
       },
-      "anim": "https://jkusa87-art.github.io/img/office-anim.webp"
+      "anim": "https://jkusa87-art.github.io/img/office-anim.webp",
+      "section": "biuro"
     },
     {
       "id": "pdf-editor",
@@ -494,7 +632,8 @@
         "linux": "PDFEditor-Linux.AppImage",
         "mac-arm": "PDFEditor-macOS-AppleSilicon.dmg",
         "mac-x86": "PDFEditor-macOS-Intel.dmg"
-      }
+      },
+      "section": "biuro"
     },
     {
       "id": "print-to-pdf",
@@ -595,7 +734,8 @@
       },
       "store": "https://apps.microsoft.com/detail/9NG607LMFVL6",
       "privacy": "https://github.com/jkusa87-art/Print-to-PDF-by-Paker/blob/main/PRIVACY.md",
-      "anim": "https://jkusa87-art.github.io/img/print-to-pdf-anim.webp"
+      "anim": "https://jkusa87-art.github.io/img/print-to-pdf-anim.webp",
+      "section": "biuro"
     },
     {
       "id": "wifi-scanner",
@@ -697,7 +837,8 @@
       "downloads": {
         "linux": "WiFiScanner-Linux.AppImage"
       },
-      "anim": "https://jkusa87-art.github.io/img/wifi-scanner-anim.webp"
+      "anim": "https://jkusa87-art.github.io/img/wifi-scanner-anim.webp",
+      "section": "siec"
     },
     {
       "id": "disk-tools",
@@ -794,7 +935,8 @@
       "downloads": {
         "linux": "DiskTools-Linux.AppImage"
       },
-      "anim": "https://jkusa87-art.github.io/img/disk-tools-anim.webp"
+      "anim": "https://jkusa87-art.github.io/img/disk-tools-anim.webp",
+      "section": "narzedzia"
     },
     {
       "id": "partition-tools",
@@ -888,7 +1030,8 @@
         "tr": "Windows",
         "zh": "Windows"
       },
-      "anim": "https://jkusa87-art.github.io/img/partition-tools-anim.webp"
+      "anim": "https://jkusa87-art.github.io/img/partition-tools-anim.webp",
+      "section": "narzedzia"
     },
     {
       "id": "qr",
@@ -990,7 +1133,8 @@
       "downloads": {
         "linux": "QR-Linux.AppImage"
       },
-      "anim": "https://jkusa87-art.github.io/img/qr-anim.webp"
+      "anim": "https://jkusa87-art.github.io/img/qr-anim.webp",
+      "section": "narzedzia"
     },
     {
       "id": "ip-scanner",
@@ -1084,7 +1228,8 @@
         "tr": "Windows 10 / 11",
         "zh": "Windows 10 / 11"
       },
-      "anim": "https://jkusa87-art.github.io/img/ip-scanner-anim.webp"
+      "anim": "https://jkusa87-art.github.io/img/ip-scanner-anim.webp",
+      "section": "siec"
     },
     {
       "id": "remote",
@@ -1189,7 +1334,8 @@
         "mac-arm": "Remote-macOS-AppleSilicon.dmg",
         "mac-x86": "Remote-macOS-Intel.dmg"
       },
-      "privacy": "https://github.com/jkusa87-art/Remote-by-Paker/blob/main/PRIVACY.md"
+      "privacy": "https://github.com/jkusa87-art/Remote-by-Paker/blob/main/PRIVACY.md",
+      "section": "siec"
     },
     {
       "id": "cleaner-pro",
@@ -1283,7 +1429,8 @@
         "tr": "Windows 10 / 11",
         "zh": "Windows 10 / 11"
       },
-      "anim": "https://jkusa87-art.github.io/img/cleaner-pro-anim.webp"
+      "anim": "https://jkusa87-art.github.io/img/cleaner-pro-anim.webp",
+      "section": "narzedzia"
     },
     {
       "id": "system-repair",
@@ -1361,7 +1508,8 @@
         "ru": "Windows 10 / 11",
         "tr": "Windows 10 / 11",
         "zh": "Windows 10 / 11"
-      }
+      },
+      "section": "narzedzia"
     },
     {
       "id": "battery-info",
@@ -1460,7 +1608,8 @@
         "tr": "Windows 10 / 11 · Android · Linux (kaynak koddan derleme) · tarayıcı",
         "zh": "Windows 10 / 11 · Android · Linux (从源码构建) · 网页版"
       },
-      "anim": "https://jkusa87-art.github.io/img/battery-info-anim.webp"
+      "anim": "https://jkusa87-art.github.io/img/battery-info-anim.webp",
+      "section": "narzedzia"
     },
     {
       "id": "hardcheck",
@@ -1559,7 +1708,8 @@
         "tr": "Windows 10 / 11 · tarayıcı · Android",
         "zh": "Windows 10 / 11 · 网页版 · Android"
       },
-      "anim": "https://jkusa87-art.github.io/img/hardcheck-anim.webp"
+      "anim": "https://jkusa87-art.github.io/img/hardcheck-anim.webp",
+      "section": "narzedzia"
     },
     {
       "id": "debloat-pro",
@@ -1633,7 +1783,8 @@
         "tr": "bilgisayarda tarayıcı (Chrome, Edge) · USB ile Android telefon",
         "zh": "电脑浏览器(Chrome、Edge)· 通过 USB 连接的 Android 手机"
       },
-      "anim": "https://jkusa87-art.github.io/img/debloat-pro-anim.webp?v=2"
+      "anim": "https://jkusa87-art.github.io/img/debloat-pro-anim.webp?v=2",
+      "section": "narzedzia"
     },
     {
       "id": "phone-backup",
@@ -1711,7 +1862,8 @@
         "tr": "Android · tarayıcı",
         "zh": "Android · 网页版"
       },
-      "anim": "https://jkusa87-art.github.io/img/phone-backup-anim.webp?v=2"
+      "anim": "https://jkusa87-art.github.io/img/phone-backup-anim.webp?v=2",
+      "section": "bezpieczenstwo"
     },
     {
       "id": "gamepad-calibration",
@@ -1789,7 +1941,8 @@
         "tr": "Windows · tarayıcı",
         "zh": "Windows · 网页版"
       },
-      "anim": "https://jkusa87-art.github.io/img/gamepad-calibration-anim.webp?v=2"
+      "anim": "https://jkusa87-art.github.io/img/gamepad-calibration-anim.webp?v=2",
+      "section": "narzedzia"
     },
     {
       "id": "scan",
@@ -1883,7 +2036,8 @@
         "tr": "Windows 10 / 11 · Linux",
         "zh": "Windows 10 / 11 · Linux"
       },
-      "anim": "https://jkusa87-art.github.io/img/scan-anim.webp"
+      "anim": "https://jkusa87-art.github.io/img/scan-anim.webp",
+      "section": "biuro"
     },
     {
       "id": "iptv",
@@ -1988,7 +2142,8 @@
         "mac-x86": "IPTV-macOS-Intel.dmg"
       },
       "privacy": "https://github.com/jkusa87-art/IPTV-by-Paker/blob/main/PRIVACY.md",
-      "web": "https://jkusa87-art.github.io/IPTV-by-Paker/"
+      "web": "https://jkusa87-art.github.io/IPTV-by-Paker/",
+      "section": "multimedia"
     },
     {
       "id": "radio",
@@ -2093,7 +2248,8 @@
         "mac-x86": "Radio-macOS-Intel.dmg"
       },
       "privacy": "https://github.com/jkusa87-art/Radio-by-Paker/blob/main/PRIVACY.md",
-      "web": "https://jkusa87-art.github.io/Radio-by-Paker/"
+      "web": "https://jkusa87-art.github.io/Radio-by-Paker/",
+      "section": "multimedia"
     },
     {
       "id": "video",
@@ -2195,7 +2351,8 @@
       },
       "downloads": {
         "linux": "Video-Linux.AppImage"
-      }
+      },
+      "section": "multimedia"
     },
     {
       "id": "audio-discs",
@@ -2234,20 +2391,20 @@
         "zh": "抓取、转换并刻录光盘"
       },
       "description": {
-        "pl": "Zgrywanie płyt CD do MP3, FLAC i innych formatów z nazwami utworów (CD-Text, MusicBrainz), okładkami i sprawdzaniem w AccurateRip. Konwersja plików audio. Nagrywanie płyt z danymi, Audio CD i MP3 do auta, obrazy ISO, kopiowanie i czyszczenie płyt. Darmowy zamiennik CDex, ImgBurn i Nero. Projektant nadruków na płyty, naklejek i okładek CD/DVD. Edytor tagów z odtwarzaczem, test powierzchni starych płyt i ratowanie plików z porysowanych płyt. Płyty DVD-Video z filmów z telefonu do zwykłego odtwarzacza.",
-        "en": "Rip CDs to MP3, FLAC and more with track names (CD-Text, MusicBrainz), covers and AccurateRip verification. Convert audio files. Burn data discs, audio CDs and MP3 discs for the car, ISO images, copy and erase discs. A free replacement for CDex, ImgBurn and Nero. Designer for disc prints, stickers and CD/DVD covers. Tag editor with player, surface test for old discs and file rescue from scratched discs. DVD-Video discs from phone videos for any DVD player.",
-        "de": "CDs in MP3, FLAC und mehr rippen – mit Titelnamen (CD-Text, MusicBrainz), Covern und AccurateRip-Prüfung. Audiodateien konvertieren. Daten-Discs, Audio-CDs und MP3-Discs fürs Auto brennen, ISO-Abbilder, Discs kopieren und löschen. Kostenloser Ersatz für CDex, ImgBurn und Nero. Designer für Disc-Drucke, Aufkleber und CD/DVD-Cover. Tag-Editor mit Player, Oberflächentest alter Discs und Dateirettung von zerkratzten Discs. DVD-Video aus Handyvideos für jeden DVD-Player.",
-        "fr": "Extrayez des CD en MP3, FLAC et plus avec les titres (CD-Text, MusicBrainz), les pochettes et la vérification AccurateRip. Convertissez des fichiers audio. Gravez disques de données, CD audio et MP3 pour la voiture, images ISO, copiez et effacez des disques. Remplaçant gratuit de CDex, ImgBurn et Nero. Concepteur d’impressions de disques, d’autocollants et de jaquettes CD/DVD. Éditeur de tags avec lecteur, test de surface des vieux disques et sauvetage de fichiers sur disques rayés. DVD-Vidéo à partir de vidéos de téléphone pour tout lecteur DVD.",
-        "es": "Extrae CD a MP3, FLAC y más con nombres de pistas (CD-Text, MusicBrainz), portadas y verificación AccurateRip. Convierte archivos de audio. Graba discos de datos, CD de audio y MP3 para el coche, imágenes ISO, copia y borra discos. Sustituto gratuito de CDex, ImgBurn y Nero. Diseñador de impresiones de discos, pegatinas y carátulas de CD/DVD. Editor de etiquetas con reproductor, prueba de superficie de discos viejos y rescate de archivos de discos rayados. DVD-Vídeo con vídeos del móvil para cualquier reproductor.",
-        "it": "Estrai CD in MP3, FLAC e altro con titoli (CD-Text, MusicBrainz), copertine e verifica AccurateRip. Converti file audio. Masterizza dischi dati, CD audio e MP3 per l’auto, immagini ISO, copia e cancella dischi. Sostituto gratuito di CDex, ImgBurn e Nero. Editor per stampe su disco, adesivi e copertine CD/DVD. Editor di tag con lettore, test di superficie dei vecchi dischi e salvataggio file da dischi graffiati. DVD-Video dai video del telefono per qualsiasi lettore.",
-        "pt": "Extraia CD para MP3, FLAC e mais com nomes das faixas (CD-Text, MusicBrainz), capas e verificação AccurateRip. Converta ficheiros de áudio. Grave discos de dados, CD de áudio e MP3 para o carro, imagens ISO, copie e apague discos. Substituto gratuito do CDex, ImgBurn e Nero. Editor de impressões de discos, autocolantes e capas de CD/DVD. Editor de etiquetas com leitor, teste de superfície de discos antigos e recuperação de ficheiros de discos riscados. DVD-Vídeo com vídeos do telemóvel para qualquer leitor.",
-        "nl": "Rip cd’s naar MP3, FLAC en meer met titels (CD-Text, MusicBrainz), hoezen en AccurateRip-controle. Converteer audiobestanden. Brand gegevensschijven, audio-cd’s en mp3 voor de auto, ISO-images, kopieer en wis schijven. Gratis vervanger van CDex, ImgBurn en Nero. Ontwerper voor schijfafdrukken, stickers en cd/dvd-hoesjes. Tag-editor met speler, oppervlaktetest van oude schijven en bestanden redden van bekraste schijven. Dvd-video van telefoonvideo’s voor elke dvd-speler.",
-        "cs": "Ripování CD do MP3, FLAC a dalších s názvy skladeb (CD-Text, MusicBrainz), obaly a ověřením v AccurateRip. Převod zvukových souborů. Vypalování datových disků, zvukových CD a MP3 do auta, obrazy ISO, kopírování a mazání disků. Bezplatná náhrada CDex, ImgBurn a Nero. Návrhář potisků disků, samolepek a obalů CD/DVD. Editor štítků s přehrávačem, test povrchu starých disků a záchrana souborů z poškrábaných disků. DVD-Video z videí z telefonu pro každý přehrávač.",
-        "sk": "Ripovanie CD do MP3, FLAC a ďalších s názvami skladieb (CD-Text, MusicBrainz), obalmi a overením v AccurateRip. Prevod zvukových súborov. Napaľovanie dátových diskov, zvukových CD a MP3 do auta, obrazy ISO, kopírovanie a mazanie diskov. Bezplatná náhrada CDex, ImgBurn a Nero. Návrhár potlače diskov, nálepiek a obalov CD/DVD. Editor značiek s prehrávačom, test povrchu starých diskov a záchrana súborov z poškriabaných diskov. DVD-Video z videí z telefónu pre každý prehrávač.",
-        "uk": "Копіювання CD у MP3, FLAC та інші формати з назвами треків (CD-Text, MusicBrainz), обкладинками й перевіркою AccurateRip. Конвертація аудіофайлів. Запис дисків з даними, аудіо-CD і MP3 для авто, образи ISO, копіювання й очищення дисків. Безкоштовна заміна CDex, ImgBurn і Nero. Редактор друку на дисках, наліпок і обкладинок CD/DVD. Редактор тегів із програвачем, тест поверхні старих дисків і порятунок файлів з подряпаних дисків. DVD-Video з відео з телефона для будь-якого програвача.",
-        "ru": "Копирование CD в MP3, FLAC и другие форматы с названиями треков (CD-Text, MusicBrainz), обложками и проверкой AccurateRip. Конвертация аудиофайлов. Запись дисков с данными, аудио-CD и MP3 для авто, образы ISO, копирование и очистка дисков. Бесплатная замена CDex, ImgBurn и Nero. Редактор печати на дисках, наклеек и обложек CD/DVD. Редактор тегов с проигрывателем, тест поверхности старых дисков и спасение файлов с поцарапанных дисков. DVD-Video из видео с телефона для любого плеера.",
-        "tr": "CD’leri parça adları (CD-Text, MusicBrainz), kapaklar ve AccurateRip doğrulamasıyla MP3, FLAC ve diğer biçimlere aktarın. Ses dosyalarını dönüştürün. Veri diskleri, ses CD’leri ve araç için MP3 yazın, ISO kalıpları, disk kopyalama ve silme. CDex, ImgBurn ve Nero’nun ücretsiz alternatifi. Disk baskısı, etiket ve CD/DVD kapağı tasarımcısı. Oynatıcılı etiket düzenleyici, eski diskler için yüzey testi ve çizik disklerden dosya kurtarma. Telefon videolarından her oynatıcıya uygun DVD-Video.",
-        "zh": "将 CD 抓取为 MP3、FLAC 等格式，带曲目名称（CD-Text、MusicBrainz）、封面和 AccurateRip 校验。转换音频文件。刻录数据光盘、音频 CD 和车载 MP3，ISO 映像，复制和擦除光盘。CDex、ImgBurn 和 Nero 的免费替代品。 光盘打印、贴纸和 CD/DVD 封面设计器。 带播放器的标签编辑器、旧光盘表面检测，以及从划伤光盘抢救文件。 用手机视频制作任何播放机都能播放的 DVD 视频光盘。"
+        "pl": "Zgrywanie płyt CD do MP3, FLAC i innych formatów z nazwami utworów (CD-Text, MusicBrainz), okładkami i sprawdzaniem w AccurateRip. Konwersja plików audio. Nagrywanie płyt z danymi, Audio CD i MP3 do auta, obrazy ISO, kopiowanie i czyszczenie płyt. Darmowy zamiennik CDex, ImgBurn i Nero. Projektant nadruków na płyty, naklejek i okładek CD/DVD. Edytor tagów z odtwarzaczem, test powierzchni starych płyt i ratowanie plików z porysowanych płyt. Płyty DVD-Video z filmów z telefonu do zwykłego odtwarzacza. Pendrive startowy z ISO (Windows, Linux).",
+        "en": "Rip CDs to MP3, FLAC and more with track names (CD-Text, MusicBrainz), covers and AccurateRip verification. Convert audio files. Burn data discs, audio CDs and MP3 discs for the car, ISO images, copy and erase discs. A free replacement for CDex, ImgBurn and Nero. Designer for disc prints, stickers and CD/DVD covers. Tag editor with player, surface test for old discs and file rescue from scratched discs. DVD-Video discs from phone videos for any DVD player. Bootable USB from ISO (Windows, Linux).",
+        "de": "CDs in MP3, FLAC und mehr rippen – mit Titelnamen (CD-Text, MusicBrainz), Covern und AccurateRip-Prüfung. Audiodateien konvertieren. Daten-Discs, Audio-CDs und MP3-Discs fürs Auto brennen, ISO-Abbilder, Discs kopieren und löschen. Kostenloser Ersatz für CDex, ImgBurn und Nero. Designer für Disc-Drucke, Aufkleber und CD/DVD-Cover. Tag-Editor mit Player, Oberflächentest alter Discs und Dateirettung von zerkratzten Discs. DVD-Video aus Handyvideos für jeden DVD-Player. Boot-USB-Stick aus ISO (Windows, Linux).",
+        "fr": "Extrayez des CD en MP3, FLAC et plus avec les titres (CD-Text, MusicBrainz), les pochettes et la vérification AccurateRip. Convertissez des fichiers audio. Gravez disques de données, CD audio et MP3 pour la voiture, images ISO, copiez et effacez des disques. Remplaçant gratuit de CDex, ImgBurn et Nero. Concepteur d’impressions de disques, d’autocollants et de jaquettes CD/DVD. Éditeur de tags avec lecteur, test de surface des vieux disques et sauvetage de fichiers sur disques rayés. DVD-Vidéo à partir de vidéos de téléphone pour tout lecteur DVD. Clé USB bootable depuis un ISO (Windows, Linux).",
+        "es": "Extrae CD a MP3, FLAC y más con nombres de pistas (CD-Text, MusicBrainz), portadas y verificación AccurateRip. Convierte archivos de audio. Graba discos de datos, CD de audio y MP3 para el coche, imágenes ISO, copia y borra discos. Sustituto gratuito de CDex, ImgBurn y Nero. Diseñador de impresiones de discos, pegatinas y carátulas de CD/DVD. Editor de etiquetas con reproductor, prueba de superficie de discos viejos y rescate de archivos de discos rayados. DVD-Vídeo con vídeos del móvil para cualquier reproductor. Pendrive de arranque desde ISO (Windows, Linux).",
+        "it": "Estrai CD in MP3, FLAC e altro con titoli (CD-Text, MusicBrainz), copertine e verifica AccurateRip. Converti file audio. Masterizza dischi dati, CD audio e MP3 per l’auto, immagini ISO, copia e cancella dischi. Sostituto gratuito di CDex, ImgBurn e Nero. Editor per stampe su disco, adesivi e copertine CD/DVD. Editor di tag con lettore, test di superficie dei vecchi dischi e salvataggio file da dischi graffiati. DVD-Video dai video del telefono per qualsiasi lettore. Chiavetta avviabile da ISO (Windows, Linux).",
+        "pt": "Extraia CD para MP3, FLAC e mais com nomes das faixas (CD-Text, MusicBrainz), capas e verificação AccurateRip. Converta ficheiros de áudio. Grave discos de dados, CD de áudio e MP3 para o carro, imagens ISO, copie e apague discos. Substituto gratuito do CDex, ImgBurn e Nero. Editor de impressões de discos, autocolantes e capas de CD/DVD. Editor de etiquetas com leitor, teste de superfície de discos antigos e recuperação de ficheiros de discos riscados. DVD-Vídeo com vídeos do telemóvel para qualquer leitor. Pen USB de arranque a partir de ISO (Windows, Linux).",
+        "nl": "Rip cd’s naar MP3, FLAC en meer met titels (CD-Text, MusicBrainz), hoezen en AccurateRip-controle. Converteer audiobestanden. Brand gegevensschijven, audio-cd’s en mp3 voor de auto, ISO-images, kopieer en wis schijven. Gratis vervanger van CDex, ImgBurn en Nero. Ontwerper voor schijfafdrukken, stickers en cd/dvd-hoesjes. Tag-editor met speler, oppervlaktetest van oude schijven en bestanden redden van bekraste schijven. Dvd-video van telefoonvideo’s voor elke dvd-speler. Opstartbare USB-stick uit ISO (Windows, Linux).",
+        "cs": "Ripování CD do MP3, FLAC a dalších s názvy skladeb (CD-Text, MusicBrainz), obaly a ověřením v AccurateRip. Převod zvukových souborů. Vypalování datových disků, zvukových CD a MP3 do auta, obrazy ISO, kopírování a mazání disků. Bezplatná náhrada CDex, ImgBurn a Nero. Návrhář potisků disků, samolepek a obalů CD/DVD. Editor štítků s přehrávačem, test povrchu starých disků a záchrana souborů z poškrábaných disků. DVD-Video z videí z telefonu pro každý přehrávač. Spouštěcí flash disk z ISO (Windows, Linux).",
+        "sk": "Ripovanie CD do MP3, FLAC a ďalších s názvami skladieb (CD-Text, MusicBrainz), obalmi a overením v AccurateRip. Prevod zvukových súborov. Napaľovanie dátových diskov, zvukových CD a MP3 do auta, obrazy ISO, kopírovanie a mazanie diskov. Bezplatná náhrada CDex, ImgBurn a Nero. Návrhár potlače diskov, nálepiek a obalov CD/DVD. Editor značiek s prehrávačom, test povrchu starých diskov a záchrana súborov z poškriabaných diskov. DVD-Video z videí z telefónu pre každý prehrávač. Bootovací USB kľúč z ISO (Windows, Linux).",
+        "uk": "Копіювання CD у MP3, FLAC та інші формати з назвами треків (CD-Text, MusicBrainz), обкладинками й перевіркою AccurateRip. Конвертація аудіофайлів. Запис дисків з даними, аудіо-CD і MP3 для авто, образи ISO, копіювання й очищення дисків. Безкоштовна заміна CDex, ImgBurn і Nero. Редактор друку на дисках, наліпок і обкладинок CD/DVD. Редактор тегів із програвачем, тест поверхні старих дисків і порятунок файлів з подряпаних дисків. DVD-Video з відео з телефона для будь-якого програвача. Завантажувальна флешка з ISO (Windows, Linux).",
+        "ru": "Копирование CD в MP3, FLAC и другие форматы с названиями треков (CD-Text, MusicBrainz), обложками и проверкой AccurateRip. Конвертация аудиофайлов. Запись дисков с данными, аудио-CD и MP3 для авто, образы ISO, копирование и очистка дисков. Бесплатная замена CDex, ImgBurn и Nero. Редактор печати на дисках, наклеек и обложек CD/DVD. Редактор тегов с проигрывателем, тест поверхности старых дисков и спасение файлов с поцарапанных дисков. DVD-Video из видео с телефона для любого плеера. Загрузочная флешка из ISO (Windows, Linux).",
+        "tr": "CD’leri parça adları (CD-Text, MusicBrainz), kapaklar ve AccurateRip doğrulamasıyla MP3, FLAC ve diğer biçimlere aktarın. Ses dosyalarını dönüştürün. Veri diskleri, ses CD’leri ve araç için MP3 yazın, ISO kalıpları, disk kopyalama ve silme. CDex, ImgBurn ve Nero’nun ücretsiz alternatifi. Disk baskısı, etiket ve CD/DVD kapağı tasarımcısı. Oynatıcılı etiket düzenleyici, eski diskler için yüzey testi ve çizik disklerden dosya kurtarma. Telefon videolarından her oynatıcıya uygun DVD-Video. ISO’dan önyüklenebilir USB (Windows, Linux).",
+        "zh": "将 CD 抓取为 MP3、FLAC 等格式，带曲目名称（CD-Text、MusicBrainz）、封面和 AccurateRip 校验。转换音频文件。刻录数据光盘、音频 CD 和车载 MP3，ISO 映像，复制和擦除光盘。CDex、ImgBurn 和 Nero 的免费替代品。 光盘打印、贴纸和 CD/DVD 封面设计器。 带播放器的标签编辑器、旧光盘表面检测，以及从划伤光盘抢救文件。 用手机视频制作任何播放机都能播放的 DVD 视频光盘。 用 ISO 制作启动 U 盘（Windows、Linux）。"
       },
       "repo": "jkusa87-art/Audio-Discs-by-Paker",
       "asset": "Audio-Discs-Windows.exe",
@@ -2259,20 +2416,20 @@
       "page": "https://jkusa87-art.github.io/Audio-Discs-by-Paker/",
       "category": "multimedia",
       "about": {
-        "pl": "Włóż płytę CD – program sam pobierze nazwy utworów i okładkę, zgra płytę do wybranego formatu i sprawdzi ją w AccurateRip. Przeciągnij pliki, żeby je przekonwertować albo nagrać na płytę z danymi, Audio CD lub MP3 do auta. Tworzy i nagrywa obrazy ISO, kopiuje płyty, czyści płyty RW i drukuje okładki do pudełek. W przeglądarce działa konwerter audio. Edytor tagów z odtwarzaczem, test powierzchni starych płyt i ratowanie plików z porysowanych płyt. Płyty DVD-Video z filmów z telefonu do zwykłego odtwarzacza.",
-        "en": "Insert a CD – the program fetches track names and the cover, rips it to the format you choose and checks it with AccurateRip. Drag files to convert them or burn them to a data disc, audio CD or MP3 disc for the car. It creates and burns ISO images, copies discs, erases RW discs and prints CD case covers. The audio converter also works in the browser. Tag editor with player, surface test for old discs and file rescue from scratched discs. DVD-Video discs from phone videos for any DVD player.",
-        "de": "CDs in MP3, FLAC und mehr rippen – mit Titelnamen (CD-Text, MusicBrainz), Covern und AccurateRip-Prüfung. Audiodateien konvertieren. Daten-Discs, Audio-CDs und MP3-Discs fürs Auto brennen, ISO-Abbilder, Discs kopieren und löschen. Kostenloser Ersatz für CDex, ImgBurn und Nero. Tag-Editor mit Player, Oberflächentest alter Discs und Dateirettung von zerkratzten Discs. DVD-Video aus Handyvideos für jeden DVD-Player.",
-        "fr": "Extrayez des CD en MP3, FLAC et plus avec les titres (CD-Text, MusicBrainz), les pochettes et la vérification AccurateRip. Convertissez des fichiers audio. Gravez disques de données, CD audio et MP3 pour la voiture, images ISO, copiez et effacez des disques. Remplaçant gratuit de CDex, ImgBurn et Nero. Éditeur de tags avec lecteur, test de surface des vieux disques et sauvetage de fichiers sur disques rayés. DVD-Vidéo à partir de vidéos de téléphone pour tout lecteur DVD.",
-        "es": "Extrae CD a MP3, FLAC y más con nombres de pistas (CD-Text, MusicBrainz), portadas y verificación AccurateRip. Convierte archivos de audio. Graba discos de datos, CD de audio y MP3 para el coche, imágenes ISO, copia y borra discos. Sustituto gratuito de CDex, ImgBurn y Nero. Editor de etiquetas con reproductor, prueba de superficie de discos viejos y rescate de archivos de discos rayados. DVD-Vídeo con vídeos del móvil para cualquier reproductor.",
-        "it": "Estrai CD in MP3, FLAC e altro con titoli (CD-Text, MusicBrainz), copertine e verifica AccurateRip. Converti file audio. Masterizza dischi dati, CD audio e MP3 per l’auto, immagini ISO, copia e cancella dischi. Sostituto gratuito di CDex, ImgBurn e Nero. Editor di tag con lettore, test di superficie dei vecchi dischi e salvataggio file da dischi graffiati. DVD-Video dai video del telefono per qualsiasi lettore.",
-        "pt": "Extraia CD para MP3, FLAC e mais com nomes das faixas (CD-Text, MusicBrainz), capas e verificação AccurateRip. Converta ficheiros de áudio. Grave discos de dados, CD de áudio e MP3 para o carro, imagens ISO, copie e apague discos. Substituto gratuito do CDex, ImgBurn e Nero. Editor de etiquetas com leitor, teste de superfície de discos antigos e recuperação de ficheiros de discos riscados. DVD-Vídeo com vídeos do telemóvel para qualquer leitor.",
-        "nl": "Rip cd’s naar MP3, FLAC en meer met titels (CD-Text, MusicBrainz), hoezen en AccurateRip-controle. Converteer audiobestanden. Brand gegevensschijven, audio-cd’s en mp3 voor de auto, ISO-images, kopieer en wis schijven. Gratis vervanger van CDex, ImgBurn en Nero. Tag-editor met speler, oppervlaktetest van oude schijven en bestanden redden van bekraste schijven. Dvd-video van telefoonvideo’s voor elke dvd-speler.",
-        "cs": "Ripování CD do MP3, FLAC a dalších s názvy skladeb (CD-Text, MusicBrainz), obaly a ověřením v AccurateRip. Převod zvukových souborů. Vypalování datových disků, zvukových CD a MP3 do auta, obrazy ISO, kopírování a mazání disků. Bezplatná náhrada CDex, ImgBurn a Nero. Editor štítků s přehrávačem, test povrchu starých disků a záchrana souborů z poškrábaných disků. DVD-Video z videí z telefonu pro každý přehrávač.",
-        "sk": "Ripovanie CD do MP3, FLAC a ďalších s názvami skladieb (CD-Text, MusicBrainz), obalmi a overením v AccurateRip. Prevod zvukových súborov. Napaľovanie dátových diskov, zvukových CD a MP3 do auta, obrazy ISO, kopírovanie a mazanie diskov. Bezplatná náhrada CDex, ImgBurn a Nero. Editor značiek s prehrávačom, test povrchu starých diskov a záchrana súborov z poškriabaných diskov. DVD-Video z videí z telefónu pre každý prehrávač.",
-        "uk": "Копіювання CD у MP3, FLAC та інші формати з назвами треків (CD-Text, MusicBrainz), обкладинками й перевіркою AccurateRip. Конвертація аудіофайлів. Запис дисків з даними, аудіо-CD і MP3 для авто, образи ISO, копіювання й очищення дисків. Безкоштовна заміна CDex, ImgBurn і Nero. Редактор тегів із програвачем, тест поверхні старих дисків і порятунок файлів з подряпаних дисків. DVD-Video з відео з телефона для будь-якого програвача.",
-        "ru": "Копирование CD в MP3, FLAC и другие форматы с названиями треков (CD-Text, MusicBrainz), обложками и проверкой AccurateRip. Конвертация аудиофайлов. Запись дисков с данными, аудио-CD и MP3 для авто, образы ISO, копирование и очистка дисков. Бесплатная замена CDex, ImgBurn и Nero. Редактор тегов с проигрывателем, тест поверхности старых дисков и спасение файлов с поцарапанных дисков. DVD-Video из видео с телефона для любого плеера.",
-        "tr": "CD’leri parça adları (CD-Text, MusicBrainz), kapaklar ve AccurateRip doğrulamasıyla MP3, FLAC ve diğer biçimlere aktarın. Ses dosyalarını dönüştürün. Veri diskleri, ses CD’leri ve araç için MP3 yazın, ISO kalıpları, disk kopyalama ve silme. CDex, ImgBurn ve Nero’nun ücretsiz alternatifi. Oynatıcılı etiket düzenleyici, eski diskler için yüzey testi ve çizik disklerden dosya kurtarma. Telefon videolarından her oynatıcıya uygun DVD-Video.",
-        "zh": "将 CD 抓取为 MP3、FLAC 等格式，带曲目名称（CD-Text、MusicBrainz）、封面和 AccurateRip 校验。转换音频文件。刻录数据光盘、音频 CD 和车载 MP3，ISO 映像，复制和擦除光盘。CDex、ImgBurn 和 Nero 的免费替代品。 带播放器的标签编辑器、旧光盘表面检测，以及从划伤光盘抢救文件。 用手机视频制作任何播放机都能播放的 DVD 视频光盘。"
+        "pl": "Włóż płytę CD – program sam pobierze nazwy utworów i okładkę, zgra płytę do wybranego formatu i sprawdzi ją w AccurateRip. Przeciągnij pliki, żeby je przekonwertować albo nagrać na płytę z danymi, Audio CD lub MP3 do auta. Tworzy i nagrywa obrazy ISO, kopiuje płyty, czyści płyty RW i drukuje okładki do pudełek. W przeglądarce działa konwerter audio. Edytor tagów z odtwarzaczem, test powierzchni starych płyt i ratowanie plików z porysowanych płyt. Płyty DVD-Video z filmów z telefonu do zwykłego odtwarzacza. Pendrive startowy z ISO (Windows, Linux).",
+        "en": "Insert a CD – the program fetches track names and the cover, rips it to the format you choose and checks it with AccurateRip. Drag files to convert them or burn them to a data disc, audio CD or MP3 disc for the car. It creates and burns ISO images, copies discs, erases RW discs and prints CD case covers. The audio converter also works in the browser. Tag editor with player, surface test for old discs and file rescue from scratched discs. DVD-Video discs from phone videos for any DVD player. Bootable USB from ISO (Windows, Linux).",
+        "de": "CDs in MP3, FLAC und mehr rippen – mit Titelnamen (CD-Text, MusicBrainz), Covern und AccurateRip-Prüfung. Audiodateien konvertieren. Daten-Discs, Audio-CDs und MP3-Discs fürs Auto brennen, ISO-Abbilder, Discs kopieren und löschen. Kostenloser Ersatz für CDex, ImgBurn und Nero. Tag-Editor mit Player, Oberflächentest alter Discs und Dateirettung von zerkratzten Discs. DVD-Video aus Handyvideos für jeden DVD-Player. Boot-USB-Stick aus ISO (Windows, Linux).",
+        "fr": "Extrayez des CD en MP3, FLAC et plus avec les titres (CD-Text, MusicBrainz), les pochettes et la vérification AccurateRip. Convertissez des fichiers audio. Gravez disques de données, CD audio et MP3 pour la voiture, images ISO, copiez et effacez des disques. Remplaçant gratuit de CDex, ImgBurn et Nero. Éditeur de tags avec lecteur, test de surface des vieux disques et sauvetage de fichiers sur disques rayés. DVD-Vidéo à partir de vidéos de téléphone pour tout lecteur DVD. Clé USB bootable depuis un ISO (Windows, Linux).",
+        "es": "Extrae CD a MP3, FLAC y más con nombres de pistas (CD-Text, MusicBrainz), portadas y verificación AccurateRip. Convierte archivos de audio. Graba discos de datos, CD de audio y MP3 para el coche, imágenes ISO, copia y borra discos. Sustituto gratuito de CDex, ImgBurn y Nero. Editor de etiquetas con reproductor, prueba de superficie de discos viejos y rescate de archivos de discos rayados. DVD-Vídeo con vídeos del móvil para cualquier reproductor. Pendrive de arranque desde ISO (Windows, Linux).",
+        "it": "Estrai CD in MP3, FLAC e altro con titoli (CD-Text, MusicBrainz), copertine e verifica AccurateRip. Converti file audio. Masterizza dischi dati, CD audio e MP3 per l’auto, immagini ISO, copia e cancella dischi. Sostituto gratuito di CDex, ImgBurn e Nero. Editor di tag con lettore, test di superficie dei vecchi dischi e salvataggio file da dischi graffiati. DVD-Video dai video del telefono per qualsiasi lettore. Chiavetta avviabile da ISO (Windows, Linux).",
+        "pt": "Extraia CD para MP3, FLAC e mais com nomes das faixas (CD-Text, MusicBrainz), capas e verificação AccurateRip. Converta ficheiros de áudio. Grave discos de dados, CD de áudio e MP3 para o carro, imagens ISO, copie e apague discos. Substituto gratuito do CDex, ImgBurn e Nero. Editor de etiquetas com leitor, teste de superfície de discos antigos e recuperação de ficheiros de discos riscados. DVD-Vídeo com vídeos do telemóvel para qualquer leitor. Pen USB de arranque a partir de ISO (Windows, Linux).",
+        "nl": "Rip cd’s naar MP3, FLAC en meer met titels (CD-Text, MusicBrainz), hoezen en AccurateRip-controle. Converteer audiobestanden. Brand gegevensschijven, audio-cd’s en mp3 voor de auto, ISO-images, kopieer en wis schijven. Gratis vervanger van CDex, ImgBurn en Nero. Tag-editor met speler, oppervlaktetest van oude schijven en bestanden redden van bekraste schijven. Dvd-video van telefoonvideo’s voor elke dvd-speler. Opstartbare USB-stick uit ISO (Windows, Linux).",
+        "cs": "Ripování CD do MP3, FLAC a dalších s názvy skladeb (CD-Text, MusicBrainz), obaly a ověřením v AccurateRip. Převod zvukových souborů. Vypalování datových disků, zvukových CD a MP3 do auta, obrazy ISO, kopírování a mazání disků. Bezplatná náhrada CDex, ImgBurn a Nero. Editor štítků s přehrávačem, test povrchu starých disků a záchrana souborů z poškrábaných disků. DVD-Video z videí z telefonu pro každý přehrávač. Spouštěcí flash disk z ISO (Windows, Linux).",
+        "sk": "Ripovanie CD do MP3, FLAC a ďalších s názvami skladieb (CD-Text, MusicBrainz), obalmi a overením v AccurateRip. Prevod zvukových súborov. Napaľovanie dátových diskov, zvukových CD a MP3 do auta, obrazy ISO, kopírovanie a mazanie diskov. Bezplatná náhrada CDex, ImgBurn a Nero. Editor značiek s prehrávačom, test povrchu starých diskov a záchrana súborov z poškriabaných diskov. DVD-Video z videí z telefónu pre každý prehrávač. Bootovací USB kľúč z ISO (Windows, Linux).",
+        "uk": "Копіювання CD у MP3, FLAC та інші формати з назвами треків (CD-Text, MusicBrainz), обкладинками й перевіркою AccurateRip. Конвертація аудіофайлів. Запис дисків з даними, аудіо-CD і MP3 для авто, образи ISO, копіювання й очищення дисків. Безкоштовна заміна CDex, ImgBurn і Nero. Редактор тегів із програвачем, тест поверхні старих дисків і порятунок файлів з подряпаних дисків. DVD-Video з відео з телефона для будь-якого програвача. Завантажувальна флешка з ISO (Windows, Linux).",
+        "ru": "Копирование CD в MP3, FLAC и другие форматы с названиями треков (CD-Text, MusicBrainz), обложками и проверкой AccurateRip. Конвертация аудиофайлов. Запись дисков с данными, аудио-CD и MP3 для авто, образы ISO, копирование и очистка дисков. Бесплатная замена CDex, ImgBurn и Nero. Редактор тегов с проигрывателем, тест поверхности старых дисков и спасение файлов с поцарапанных дисков. DVD-Video из видео с телефона для любого плеера. Загрузочная флешка из ISO (Windows, Linux).",
+        "tr": "CD’leri parça adları (CD-Text, MusicBrainz), kapaklar ve AccurateRip doğrulamasıyla MP3, FLAC ve diğer biçimlere aktarın. Ses dosyalarını dönüştürün. Veri diskleri, ses CD’leri ve araç için MP3 yazın, ISO kalıpları, disk kopyalama ve silme. CDex, ImgBurn ve Nero’nun ücretsiz alternatifi. Oynatıcılı etiket düzenleyici, eski diskler için yüzey testi ve çizik disklerden dosya kurtarma. Telefon videolarından her oynatıcıya uygun DVD-Video. ISO’dan önyüklenebilir USB (Windows, Linux).",
+        "zh": "将 CD 抓取为 MP3、FLAC 等格式，带曲目名称（CD-Text、MusicBrainz）、封面和 AccurateRip 校验。转换音频文件。刻录数据光盘、音频 CD 和车载 MP3，ISO 映像，复制和擦除光盘。CDex、ImgBurn 和 Nero 的免费替代品。 带播放器的标签编辑器、旧光盘表面检测，以及从划伤光盘抢救文件。 用手机视频制作任何播放机都能播放的 DVD 视频光盘。 用 ISO 制作启动 U 盘（Windows、Linux）。"
       },
       "platforms": {
         "pl": "Windows · Android · przeglądarka (konwerter, nadruki)",
@@ -2295,7 +2452,8 @@
       "android": {
         "package": "io.github.jkusa87art.audiodiscs",
         "asset": "Audio-Discs-Android.apk"
-      }
+      },
+      "section": "multimedia"
     },
     {
       "id": "photo",
@@ -2363,20 +2521,20 @@
         "asset": "Photo-Android.apk"
       },
       "about": {
-        "pl": "Otwórz zdjęcie albo cały folder i przeglądaj strzałkami, kółkiem myszy powiększaj. Obracaj, kadruj (także w proporcjach 1:1, 4:3, 16:9), zmieniaj rozmiar, poprawiaj jasność, kontrast i kolory, dodawaj efekty, tekst i ramki, zamazuj fragmenty. Zapis do JPG, PNG, WEBP, BMP i ICO, konwersja wielu zdjęć naraz, pokaz slajdów, dane EXIF z aparatu i miejscem GPS. Skróty klawiszowe jak w IrfanView. Działa na Windows, Androidzie, Linuxie, macOS i w przeglądarce. Otwiera też zdjęcia z iPhone'a (HEIC → JPG), pozwala rysować i opisywać, zmniejszać do zadanego rozmiaru i usuwać lokalizację GPS. Narzędzia: usuwanie tła, zdjęcia → PDF, kolaż, GIF, znak wodny, gumka do obiektów, prostowanie i perspektywa, zdjęcia do dowodu, zmiana daty, duplikaty i zrzut ekranu. Otwiera RAW z aparatu i PDF, ma filtry, krzywe i balans bieli, porównanie przed/po, pipetę i memy. AI na urządzeniu: tekst ze zdjęcia (OCR), powiększanie ×2/×4 i zamazywanie twarzy.",
-        "en": "Open a photo or a whole folder, browse with the arrow keys and zoom with the mouse wheel. Rotate, crop (also 1:1, 4:3, 16:9), resize, fix brightness, contrast and colours, add effects, text and borders, pixelate parts. Save to JPG, PNG, WEBP, BMP and ICO, convert many photos at once, slideshow, EXIF camera data and GPS location. IrfanView-style keyboard shortcuts. Works on Windows, Android, Linux, macOS and in the browser. It also opens iPhone photos (HEIC → JPG), lets you draw and annotate, shrink to a target size and remove the GPS location. Tools: background removal, photos → PDF, collage, GIF, watermark, object eraser, straighten and perspective, ID photos, date change, duplicates and screenshots. Opens camera RAW and PDF, has filters, curves and white balance, before/after comparison, colour picker and memes. On-device AI: text from photos (OCR), ×2/×4 upscaling and face blurring.",
-        "de": "Bild oder ganzen Ordner öffnen, mit den Pfeiltasten blättern, mit dem Mausrad zoomen. Drehen, zuschneiden (auch 1:1, 4:3, 16:9), Größe ändern, Helligkeit, Kontrast und Farben korrigieren, Effekte, Text und Rahmen, Bereiche verpixeln. Speichern als JPG, PNG, WEBP, BMP und ICO, viele Bilder auf einmal konvertieren, Diashow, EXIF-Daten und GPS-Ort. Tastenkürzel wie in IrfanView. Für Windows, Android, Linux, macOS und den Browser. Auch iPhone-Fotos (HEIC → JPG), Zeichnen und Beschriften, Verkleinern auf Zielgröße und Entfernen des GPS-Standorts.",
-        "fr": "Ouvrez une photo ou un dossier entier, parcourez avec les flèches et zoomez avec la molette. Pivotez, recadrez (aussi 1:1, 4:3, 16:9), redimensionnez, corrigez luminosité, contraste et couleurs, ajoutez effets, texte et cadres, pixelisez des zones. Enregistrement en JPG, PNG, WEBP, BMP et ICO, conversion par lots, diaporama, données EXIF et lieu GPS. Raccourcis clavier comme IrfanView. Windows, Android, Linux, macOS et navigateur. Aussi les photos d’iPhone (HEIC → JPG), dessin et annotations, réduction à une taille cible et suppression de la position GPS.",
-        "es": "Abre una foto o una carpeta entera, navega con las flechas y amplía con la rueda del ratón. Gira, recorta (también 1:1, 4:3, 16:9), cambia el tamaño, corrige brillo, contraste y colores, añade efectos, texto y marcos, pixela zonas. Guarda en JPG, PNG, WEBP, BMP e ICO, convierte muchas fotos a la vez, presentación, datos EXIF y ubicación GPS. Atajos como en IrfanView. Windows, Android, Linux, macOS y navegador. También fotos de iPhone (HEIC → JPG), dibujo y anotaciones, reducción a un tamaño objetivo y eliminación de la ubicación GPS.",
-        "it": "Apri una foto o un’intera cartella, sfoglia con le frecce e ingrandisci con la rotella. Ruota, ritaglia (anche 1:1, 4:3, 16:9), ridimensiona, correggi luminosità, contrasto e colori, aggiungi effetti, testo e cornici, pixella parti. Salva in JPG, PNG, WEBP, BMP e ICO, converti molte foto insieme, presentazione, dati EXIF e posizione GPS. Scorciatoie come IrfanView. Windows, Android, Linux, macOS e browser. Anche foto da iPhone (HEIC → JPG), disegno e annotazioni, riduzione a dimensione obiettivo e rimozione della posizione GPS.",
-        "pt": "Abra uma foto ou uma pasta inteira, navegue com as setas e amplie com a roda do rato. Rode, recorte (também 1:1, 4:3, 16:9), redimensione, corrija brilho, contraste e cores, adicione efeitos, texto e molduras, pixelize zonas. Guarde em JPG, PNG, WEBP, BMP e ICO, converta muitas fotos de uma vez, apresentação, dados EXIF e local GPS. Atalhos como no IrfanView. Windows, Android, Linux, macOS e navegador. Também fotos de iPhone (HEIC → JPG), desenho e anotações, redução para um tamanho alvo e remoção da localização GPS.",
-        "nl": "Open een foto of een hele map, blader met de pijltjestoetsen en zoom met het muiswiel. Draaien, bijsnijden (ook 1:1, 4:3, 16:9), formaat wijzigen, helderheid, contrast en kleuren corrigeren, effecten, tekst en randen, delen pixeleren. Opslaan als JPG, PNG, WEBP, BMP en ICO, veel foto’s tegelijk converteren, diavoorstelling, EXIF-gegevens en GPS-locatie. Sneltoetsen zoals IrfanView. Windows, Android, Linux, macOS en browser. Ook iPhone-foto’s (HEIC → JPG), tekenen en annoteren, verkleinen tot doelgrootte en GPS-locatie verwijderen.",
-        "cs": "Otevřete fotku nebo celou složku, listujte šipkami a přibližujte kolečkem myši. Otáčejte, ořezávejte (i 1:1, 4:3, 16:9), měňte velikost, upravujte jas, kontrast a barvy, přidávejte efekty, text a rámečky, rozmažte části. Ukládání do JPG, PNG, WEBP, BMP a ICO, hromadný převod, prezentace, data EXIF a poloha GPS. Klávesové zkratky jako v IrfanView. Windows, Android, Linux, macOS a prohlížeč. Také fotky z iPhonu (HEIC → JPG), kreslení a popisky, zmenšení na cílovou velikost a odstranění polohy GPS.",
-        "sk": "Otvorte fotku alebo celý priečinok, listujte šípkami a približujte kolieskom myši. Otáčajte, orezávajte (aj 1:1, 4:3, 16:9), meňte veľkosť, upravujte jas, kontrast a farby, pridávajte efekty, text a rámiky, rozmažte časti. Ukladanie do JPG, PNG, WEBP, BMP a ICO, hromadný prevod, prezentácia, údaje EXIF a poloha GPS. Klávesové skratky ako v IrfanView. Windows, Android, Linux, macOS a prehliadač. Aj fotky z iPhonu (HEIC → JPG), kreslenie a popisy, zmenšenie na cieľovú veľkosť a odstránenie polohy GPS.",
-        "uk": "Відкрийте фото або цілу папку, гортайте стрілками й збільшуйте коліщатком миші. Повертайте, обрізайте (також 1:1, 4:3, 16:9), змінюйте розмір, виправляйте яскравість, контраст і кольори, додавайте ефекти, текст і рамки, пікселізуйте ділянки. Збереження в JPG, PNG, WEBP, BMP та ICO, пакетне перетворення, слайд-шоу, дані EXIF і місце GPS. Клавіші як в IrfanView. Windows, Android, Linux, macOS і браузер. Також фото з iPhone (HEIC → JPG), малювання й підписи, зменшення до потрібного розміру та видалення місця GPS.",
-        "ru": "Откройте фото или целую папку, листайте стрелками и увеличивайте колёсиком мыши. Поворачивайте, обрезайте (также 1:1, 4:3, 16:9), меняйте размер, исправляйте яркость, контраст и цвета, добавляйте эффекты, текст и рамки, пикселизируйте области. Сохранение в JPG, PNG, WEBP, BMP и ICO, пакетное преобразование, слайд-шоу, данные EXIF и место GPS. Клавиши как в IrfanView. Windows, Android, Linux, macOS и браузер. Также фото с iPhone (HEIC → JPG), рисование и подписи, уменьшение до нужного размера и удаление местоположения GPS.",
-        "tr": "Bir fotoğrafı veya tüm klasörü açın, ok tuşlarıyla gezinin, fare tekerleğiyle yakınlaştırın. Döndürün, kırpın (1:1, 4:3, 16:9 da), boyutlandırın, parlaklık, kontrast ve renkleri düzeltin, efekt, metin ve çerçeve ekleyin, alanları pikselleştirin. JPG, PNG, WEBP, BMP ve ICO olarak kaydetme, toplu dönüştürme, slayt gösterisi, EXIF verileri ve GPS konumu. IrfanView tarzı kısayollar. Windows, Android, Linux, macOS ve tarayıcı. iPhone fotoğrafları (HEIC → JPG), çizim ve notlar, hedef boyuta küçültme ve GPS konumunu kaldırma da var.",
-        "zh": "打开一张照片或整个文件夹，用方向键浏览，用鼠标滚轮缩放。旋转、裁剪（含 1:1、4:3、16:9）、调整大小、校正亮度、对比度和颜色，添加效果、文字和边框，对局部像素化。保存为 JPG、PNG、WEBP、BMP 和 ICO，批量转换，幻灯片放映，相机 EXIF 数据和 GPS 位置。与 IrfanView 类似的快捷键。支持 Windows、Android、Linux、macOS 和网页版。 还支持 iPhone 照片（HEIC → JPG）、绘制与标注、压缩到目标大小以及删除 GPS 位置。"
+        "pl": "Otwórz zdjęcie albo cały folder i przeglądaj strzałkami, kółkiem myszy powiększaj. Obracaj, kadruj (także w proporcjach 1:1, 4:3, 16:9), zmieniaj rozmiar, poprawiaj jasność, kontrast i kolory, dodawaj efekty, tekst i ramki, zamazuj fragmenty. Zapis do JPG, PNG, WEBP, BMP i ICO, konwersja wielu zdjęć naraz, pokaz slajdów, dane EXIF z aparatu i miejscem GPS. Skróty klawiszowe jak w IrfanView. Działa na Windows, Androidzie, Linuxie, macOS i w przeglądarce. Otwiera też zdjęcia z iPhone'a (HEIC → JPG), pozwala rysować i opisywać, zmniejszać do zadanego rozmiaru i usuwać lokalizację GPS. Narzędzia: usuwanie tła, zdjęcia → PDF, kolaż, GIF, znak wodny, gumka do obiektów, prostowanie i perspektywa, zdjęcia do dowodu, zmiana daty, duplikaty i zrzut ekranu. Otwiera RAW z aparatu i PDF, ma filtry, krzywe i balans bieli, porównanie przed/po, pipetę i memy. AI na urządzeniu: tekst ze zdjęcia (OCR), powiększanie ×2/×4 i zamazywanie twarzy. Porządkuje zdjęcia: oceny, etykiety, nazwy i foldery wg daty, opisy i prawa autorskie, stykówki. Tworzy filmy ze zdjęć, wymienia niebo, wygładza skórę, dodaje naklejki i ramki. Koloruje stare czarno-białe zdjęcia (AI na urządzeniu). Robi kalendarze, kartki z życzeniami, panoramy i zdjęcia HDR. Skanuje dokumenty, wyciąga klatki z filmów, pokazuje zdjęcia na mapie i grupuje je według osób.",
+        "en": "Open a photo or a whole folder, browse with the arrow keys and zoom with the mouse wheel. Rotate, crop (also 1:1, 4:3, 16:9), resize, fix brightness, contrast and colours, add effects, text and borders, pixelate parts. Save to JPG, PNG, WEBP, BMP and ICO, convert many photos at once, slideshow, EXIF camera data and GPS location. IrfanView-style keyboard shortcuts. Works on Windows, Android, Linux, macOS and in the browser. It also opens iPhone photos (HEIC → JPG), lets you draw and annotate, shrink to a target size and remove the GPS location. Tools: background removal, photos → PDF, collage, GIF, watermark, object eraser, straighten and perspective, ID photos, date change, duplicates and screenshots. Opens camera RAW and PDF, has filters, curves and white balance, before/after comparison, colour picker and memes. On-device AI: text from photos (OCR), ×2/×4 upscaling and face blurring. Organises photos: ratings, labels, names and folders by date, descriptions and copyright, contact sheets. Makes videos from photos, replaces the sky, smooths skin, adds stickers and frames. Colourises old black-and-white photos (on-device AI). Makes calendars, greeting cards, panoramas and HDR photos. Scans documents, extracts frames from videos, shows photos on a map and groups them by people.",
+        "de": "Bild oder ganzen Ordner öffnen, mit den Pfeiltasten blättern, mit dem Mausrad zoomen. Drehen, zuschneiden (auch 1:1, 4:3, 16:9), Größe ändern, Helligkeit, Kontrast und Farben korrigieren, Effekte, Text und Rahmen, Bereiche verpixeln. Speichern als JPG, PNG, WEBP, BMP und ICO, viele Bilder auf einmal konvertieren, Diashow, EXIF-Daten und GPS-Ort. Tastenkürzel wie in IrfanView. Für Windows, Android, Linux, macOS und den Browser. Auch iPhone-Fotos (HEIC → JPG), Zeichnen und Beschriften, Verkleinern auf Zielgröße und Entfernen des GPS-Standorts. Ordnet Fotos: Bewertungen, Farbmarkierungen, Namen und Ordner nach Datum, Beschreibung und Urheberrecht, Kontaktbögen. Erstellt Videos aus Fotos, ersetzt den Himmel, glättet die Haut, fügt Sticker und Rahmen hinzu. Koloriert alte Schwarzweißfotos (KI auf dem Gerät). Erstellt Kalender, Grußkarten, Panoramen und HDR-Bilder. Scannt Dokumente, extrahiert Einzelbilder aus Videos, zeigt Fotos auf einer Karte und gruppiert sie nach Personen.",
+        "fr": "Ouvrez une photo ou un dossier entier, parcourez avec les flèches et zoomez avec la molette. Pivotez, recadrez (aussi 1:1, 4:3, 16:9), redimensionnez, corrigez luminosité, contraste et couleurs, ajoutez effets, texte et cadres, pixelisez des zones. Enregistrement en JPG, PNG, WEBP, BMP et ICO, conversion par lots, diaporama, données EXIF et lieu GPS. Raccourcis clavier comme IrfanView. Windows, Android, Linux, macOS et navigateur. Aussi les photos d’iPhone (HEIC → JPG), dessin et annotations, réduction à une taille cible et suppression de la position GPS. Organise les photos : notes, étiquettes de couleur, noms et dossiers par date, description et droits d’auteur, planches contact. Crée des vidéos à partir de photos, remplace le ciel, lisse la peau, ajoute autocollants et cadres. Colorise les anciennes photos en noir et blanc (IA sur l’appareil). Crée calendriers, cartes de vœux, panoramas et photos HDR. Numérise des documents, extrait des images de vidéos, affiche les photos sur une carte et les regroupe par personne.",
+        "es": "Abre una foto o una carpeta entera, navega con las flechas y amplía con la rueda del ratón. Gira, recorta (también 1:1, 4:3, 16:9), cambia el tamaño, corrige brillo, contraste y colores, añade efectos, texto y marcos, pixela zonas. Guarda en JPG, PNG, WEBP, BMP e ICO, convierte muchas fotos a la vez, presentación, datos EXIF y ubicación GPS. Atajos como en IrfanView. Windows, Android, Linux, macOS y navegador. También fotos de iPhone (HEIC → JPG), dibujo y anotaciones, reducción a un tamaño objetivo y eliminación de la ubicación GPS. Organiza fotos: valoraciones, etiquetas de color, nombres y carpetas por fecha, descripción y derechos de autor, hojas de contactos. Crea vídeos con fotos, reemplaza el cielo, suaviza la piel, añade pegatinas y marcos. Colorea fotos antiguas en blanco y negro (IA en el dispositivo). Crea calendarios, tarjetas de felicitación, panorámicas y fotos HDR. Escanea documentos, extrae fotogramas de vídeos, muestra las fotos en un mapa y las agrupa por personas.",
+        "it": "Apri una foto o un’intera cartella, sfoglia con le frecce e ingrandisci con la rotella. Ruota, ritaglia (anche 1:1, 4:3, 16:9), ridimensiona, correggi luminosità, contrasto e colori, aggiungi effetti, testo e cornici, pixella parti. Salva in JPG, PNG, WEBP, BMP e ICO, converti molte foto insieme, presentazione, dati EXIF e posizione GPS. Scorciatoie come IrfanView. Windows, Android, Linux, macOS e browser. Anche foto da iPhone (HEIC → JPG), disegno e annotazioni, riduzione a dimensione obiettivo e rimozione della posizione GPS. Organizza le foto: valutazioni, etichette colorate, nomi e cartelle per data, descrizione e copyright, provini. Crea video dalle foto, sostituisce il cielo, leviga la pelle, aggiunge adesivi e cornici. Colora le vecchie foto in bianco e nero (IA sul dispositivo). Crea calendari, biglietti di auguri, panorami e foto HDR. Scansiona documenti, estrae fotogrammi dai video, mostra le foto su una mappa e le raggruppa per persona.",
+        "pt": "Abra uma foto ou uma pasta inteira, navegue com as setas e amplie com a roda do rato. Rode, recorte (também 1:1, 4:3, 16:9), redimensione, corrija brilho, contraste e cores, adicione efeitos, texto e molduras, pixelize zonas. Guarde em JPG, PNG, WEBP, BMP e ICO, converta muitas fotos de uma vez, apresentação, dados EXIF e local GPS. Atalhos como no IrfanView. Windows, Android, Linux, macOS e navegador. Também fotos de iPhone (HEIC → JPG), desenho e anotações, redução para um tamanho alvo e remoção da localização GPS. Organiza fotos: classificações, etiquetas de cor, nomes e pastas por data, descrição e direitos de autor, folhas de contactos. Cria vídeos a partir de fotos, substitui o céu, suaviza a pele, adiciona autocolantes e molduras. Colore fotos antigas a preto e branco (IA no dispositivo). Cria calendários, cartões de felicitações, panorâmicas e fotos HDR. Digitaliza documentos, extrai fotogramas de vídeos, mostra as fotos num mapa e agrupa-as por pessoas.",
+        "nl": "Open een foto of een hele map, blader met de pijltjestoetsen en zoom met het muiswiel. Draaien, bijsnijden (ook 1:1, 4:3, 16:9), formaat wijzigen, helderheid, contrast en kleuren corrigeren, effecten, tekst en randen, delen pixeleren. Opslaan als JPG, PNG, WEBP, BMP en ICO, veel foto’s tegelijk converteren, diavoorstelling, EXIF-gegevens en GPS-locatie. Sneltoetsen zoals IrfanView. Windows, Android, Linux, macOS en browser. Ook iPhone-foto’s (HEIC → JPG), tekenen en annoteren, verkleinen tot doelgrootte en GPS-locatie verwijderen. Ordent foto’s: beoordelingen, kleurlabels, namen en mappen op datum, beschrijving en auteursrecht, contactbladen. Maakt video’s van foto’s, vervangt de lucht, maakt de huid glad, voegt stickers en kaders toe. Kleurt oude zwart-witfoto’s in (AI op het apparaat). Maakt kalenders, wenskaarten, panorama’s en HDR-foto’s. Scant documenten, haalt frames uit video’s, toont foto’s op een kaart en groepeert ze per persoon.",
+        "cs": "Otevřete fotku nebo celou složku, listujte šipkami a přibližujte kolečkem myši. Otáčejte, ořezávejte (i 1:1, 4:3, 16:9), měňte velikost, upravujte jas, kontrast a barvy, přidávejte efekty, text a rámečky, rozmažte části. Ukládání do JPG, PNG, WEBP, BMP a ICO, hromadný převod, prezentace, data EXIF a poloha GPS. Klávesové zkratky jako v IrfanView. Windows, Android, Linux, macOS a prohlížeč. Také fotky z iPhonu (HEIC → JPG), kreslení a popisky, zmenšení na cílovou velikost a odstranění polohy GPS. Třídí fotky: hodnocení, barevné štítky, názvy a složky podle data, popis a autorská práva, náhledové archy. Vytváří videa z fotek, mění oblohu, vyhlazuje pleť, přidává nálepky a rámečky. Vybarvuje staré černobílé fotky (AI v zařízení). Vytváří kalendáře, přání, panoramata a HDR fotky. Skenuje dokumenty, vytahuje snímky z videí, ukazuje fotky na mapě a třídí je podle osob.",
+        "sk": "Otvorte fotku alebo celý priečinok, listujte šípkami a približujte kolieskom myši. Otáčajte, orezávajte (aj 1:1, 4:3, 16:9), meňte veľkosť, upravujte jas, kontrast a farby, pridávajte efekty, text a rámiky, rozmažte časti. Ukladanie do JPG, PNG, WEBP, BMP a ICO, hromadný prevod, prezentácia, údaje EXIF a poloha GPS. Klávesové skratky ako v IrfanView. Windows, Android, Linux, macOS a prehliadač. Aj fotky z iPhonu (HEIC → JPG), kreslenie a popisy, zmenšenie na cieľovú veľkosť a odstránenie polohy GPS. Triedi fotky: hodnotenia, farebné štítky, názvy a priečinky podľa dátumu, popis a autorské práva, náhľadové hárky. Vytvára videá z fotiek, mení oblohu, vyhladzuje pleť, pridáva nálepky a rámčeky. Vyfarbuje staré čiernobiele fotky (AI v zariadení). Vytvára kalendáre, pohľadnice, panorámy a HDR fotky. Skenuje dokumenty, vyťahuje snímky z videí, ukazuje fotky na mape a triedi ich podľa osôb.",
+        "uk": "Відкрийте фото або цілу папку, гортайте стрілками й збільшуйте коліщатком миші. Повертайте, обрізайте (також 1:1, 4:3, 16:9), змінюйте розмір, виправляйте яскравість, контраст і кольори, додавайте ефекти, текст і рамки, пікселізуйте ділянки. Збереження в JPG, PNG, WEBP, BMP та ICO, пакетне перетворення, слайд-шоу, дані EXIF і місце GPS. Клавіші як в IrfanView. Windows, Android, Linux, macOS і браузер. Також фото з iPhone (HEIC → JPG), малювання й підписи, зменшення до потрібного розміру та видалення місця GPS. Упорядковує фото: оцінки, кольорові мітки, назви й папки за датою, опис і авторські права, контактні аркуші. Створює відео з фото, замінює небо, згладжує шкіру, додає наліпки й рамки. Розфарбовує старі чорно-білі фото (ШІ на пристрої). Створює календарі, вітальні листівки, панорами та HDR-фото. Сканує документи, витягує кадри з відео, показує фото на карті та групує їх за людьми.",
+        "ru": "Откройте фото или целую папку, листайте стрелками и увеличивайте колёсиком мыши. Поворачивайте, обрезайте (также 1:1, 4:3, 16:9), меняйте размер, исправляйте яркость, контраст и цвета, добавляйте эффекты, текст и рамки, пикселизируйте области. Сохранение в JPG, PNG, WEBP, BMP и ICO, пакетное преобразование, слайд-шоу, данные EXIF и место GPS. Клавиши как в IrfanView. Windows, Android, Linux, macOS и браузер. Также фото с iPhone (HEIC → JPG), рисование и подписи, уменьшение до нужного размера и удаление местоположения GPS. Упорядочивает фото: оценки, цветные метки, имена и папки по дате, описание и авторские права, контактные листы. Создаёт видео из фото, заменяет небо, сглаживает кожу, добавляет наклейки и рамки. Раскрашивает старые чёрно-белые фото (ИИ на устройстве). Делает календари, открытки, панорамы и HDR-фото. Сканирует документы, извлекает кадры из видео, показывает фото на карте и группирует их по людям.",
+        "tr": "Bir fotoğrafı veya tüm klasörü açın, ok tuşlarıyla gezinin, fare tekerleğiyle yakınlaştırın. Döndürün, kırpın (1:1, 4:3, 16:9 da), boyutlandırın, parlaklık, kontrast ve renkleri düzeltin, efekt, metin ve çerçeve ekleyin, alanları pikselleştirin. JPG, PNG, WEBP, BMP ve ICO olarak kaydetme, toplu dönüştürme, slayt gösterisi, EXIF verileri ve GPS konumu. IrfanView tarzı kısayollar. Windows, Android, Linux, macOS ve tarayıcı. iPhone fotoğrafları (HEIC → JPG), çizim ve notlar, hedef boyuta küçültme ve GPS konumunu kaldırma da var. Fotoğrafları düzenler: puanlar, renk etiketleri, tarihe göre adlar ve klasörler, açıklama ve telif hakkı, temas sayfaları. Fotoğraflardan video yapar, gökyüzünü değiştirir, cildi yumuşatır, çıkartma ve çerçeve ekler. Eski siyah-beyaz fotoğrafları renklendirir (cihazda YZ). Takvim, tebrik kartı, panorama ve HDR fotoğraf yapar. Belgeleri tarar, videolardan kare çıkarır, fotoğrafları haritada gösterir ve kişilere göre gruplar.",
+        "zh": "打开一张照片或整个文件夹，用方向键浏览，用鼠标滚轮缩放。旋转、裁剪（含 1:1、4:3、16:9）、调整大小、校正亮度、对比度和颜色，添加效果、文字和边框，对局部像素化。保存为 JPG、PNG、WEBP、BMP 和 ICO，批量转换，幻灯片放映，相机 EXIF 数据和 GPS 位置。与 IrfanView 类似的快捷键。支持 Windows、Android、Linux、macOS 和网页版。 还支持 iPhone 照片（HEIC → JPG）、绘制与标注、压缩到目标大小以及删除 GPS 位置。整理照片：评分、颜色标签、按日期命名和归档、描述与版权、缩略图页。用照片制作视频、替换天空、磨皮、添加贴纸和相框。为老旧黑白照片上色（设备端 AI）。制作日历、贺卡、全景图和 HDR 照片。扫描文档，从视频中提取帧，在地图上显示照片，并按人物分组。"
       },
       "platforms": {
         "pl": "Windows · macOS · Android · Linux · przeglądarka",
@@ -2400,7 +2558,113 @@
         "mac-x86": "Photo-macOS-Intel.dmg"
       },
       "privacy": "https://github.com/jkusa87-art/Photo-by-Paker/blob/main/PRIVACY.md",
-      "web": "https://jkusa87-art.github.io/Photo-by-Paker/"
+      "web": "https://jkusa87-art.github.io/Photo-by-Paker/",
+      "section": "multimedia"
+    },
+    {
+      "id": "recorder",
+      "name": "Nagrywanie ekranu by Paker",
+      "nameEn": "Screen Recorder by Paker",
+      "names": {
+        "pl": "Nagrywanie ekranu by Paker",
+        "en": "Screen Recorder by Paker",
+        "de": "Bildschirmrekorder by Paker",
+        "fr": "Enregistreur d'écran by Paker",
+        "es": "Grabador de pantalla by Paker",
+        "it": "Registratore dello schermo by Paker",
+        "pt": "Gravador de Ecrã by Paker",
+        "nl": "Schermrecorder by Paker",
+        "cs": "Nahrávání obrazovky by Paker",
+        "sk": "Nahrávanie obrazovky by Paker",
+        "uk": "Запис екрана by Paker",
+        "ru": "Запись экрана by Paker",
+        "tr": "Ekran Kaydedici by Paker",
+        "zh": "屏幕录制 by Paker"
+      },
+      "tagline": {
+        "pl": "nagra ekran z dźwiękiem i kamerką",
+        "en": "records your screen with sound and webcam",
+        "de": "nimmt den Bildschirm mit Ton und Webcam auf",
+        "fr": "enregistre l’écran avec son et webcam",
+        "es": "graba la pantalla con sonido y cámara",
+        "it": "registra lo schermo con audio e webcam",
+        "pt": "grava o ecrã com som e câmara",
+        "nl": "neemt je scherm op met geluid en webcam",
+        "cs": "nahraje obrazovku se zvukem a kamerou",
+        "sk": "nahrá obrazovku so zvukom a kamerou",
+        "uk": "записує екран зі звуком і вебкамерою",
+        "ru": "записывает экран со звуком и веб-камерой",
+        "tr": "ekranı ses ve kamerayla kaydeder",
+        "zh": "录制屏幕，包含声音和摄像头"
+      },
+      "description": {
+        "pl": "Darmowy zamiennik OBS, Bandicam i ShareX: nagrywanie całego ekranu, okna albo zaznaczonego obszaru z dźwiękiem systemu i mikrofonem, kamerka w rogu, rysowanie po ekranie, pauza, harmonogram, przycinanie i zapis do MP4, WebM i GIF. Bez konta, bez znaku wodnego i bez limitu czasu, nagrania zostają na Twoim urządzeniu.",
+        "en": "A free alternative to OBS, Bandicam and ShareX: record the whole screen, a window or an area with system sound and microphone, a webcam in the corner, drawing on screen, pause, scheduling, trimming and saving to MP4, WebM and GIF. No account, no watermark, no time limit, your recordings stay on your device.",
+        "de": "Kostenlose Alternative zu OBS, Bandicam und ShareX: ganzen Bildschirm, Fenster oder Bereich mit Systemton und Mikrofon aufnehmen, Webcam in der Ecke, auf dem Bildschirm zeichnen, Pause, Zeitplan, Kürzen und Speichern als MP4, WebM und GIF. Ohne Konto, ohne Wasserzeichen, ohne Zeitlimit, Aufnahmen bleiben auf Ihrem Gerät.",
+        "fr": "Une alternative gratuite à OBS, Bandicam et ShareX : enregistrez tout l’écran, une fenêtre ou une zone avec le son du système et le micro, webcam dans un coin, dessin sur l’écran, pause, programmation, découpe et export en MP4, WebM et GIF. Sans compte, sans filigrane, sans limite de durée, vos enregistrements restent sur votre appareil.",
+        "es": "Alternativa gratuita a OBS, Bandicam y ShareX: graba toda la pantalla, una ventana o un área con sonido del sistema y micrófono, cámara en la esquina, dibujo en pantalla, pausa, programación, recorte y guardado en MP4, WebM y GIF. Sin cuenta, sin marca de agua y sin límite de tiempo; tus grabaciones se quedan en tu dispositivo.",
+        "it": "Alternativa gratuita a OBS, Bandicam e ShareX: registra lo schermo intero, una finestra o un’area con audio di sistema e microfono, webcam nell’angolo, disegno sullo schermo, pausa, programmazione, taglio e salvataggio in MP4, WebM e GIF. Senza account, senza filigrana e senza limiti di tempo, le registrazioni restano sul tuo dispositivo.",
+        "pt": "Alternativa gratuita ao OBS, Bandicam e ShareX: grave o ecrã inteiro, uma janela ou uma área com som do sistema e microfone, câmara no canto, desenho no ecrã, pausa, agendamento, corte e gravação em MP4, WebM e GIF. Sem conta, sem marca de água e sem limite de tempo, as gravações ficam no seu dispositivo.",
+        "nl": "Gratis alternatief voor OBS, Bandicam en ShareX: neem het hele scherm, een venster of een gebied op met systeemgeluid en microfoon, webcam in de hoek, tekenen op het scherm, pauze, planning, inkorten en opslaan als MP4, WebM en GIF. Zonder account, watermerk of tijdslimiet, uw opnamen blijven op uw apparaat.",
+        "cs": "Bezplatná náhrada OBS, Bandicam a ShareX: nahrávání celé obrazovky, okna nebo oblasti se zvukem systému a mikrofonem, kamera v rohu, kreslení na obrazovku, pauza, plánování, ořez a uložení do MP4, WebM a GIF. Bez účtu, bez vodoznaku a bez časového limitu, nahrávky zůstávají ve vašem zařízení.",
+        "sk": "Bezplatná náhrada OBS, Bandicam a ShareX: nahrávanie celej obrazovky, okna alebo oblasti so zvukom systému a mikrofónom, kamera v rohu, kreslenie na obrazovku, pauza, plánovanie, orezanie a uloženie do MP4, WebM a GIF. Bez účtu, bez vodoznaku a bez časového limitu, nahrávky zostávajú vo vašom zariadení.",
+        "uk": "Безкоштовна заміна OBS, Bandicam і ShareX: запис усього екрана, вікна або області із системним звуком і мікрофоном, вебкамера в куті, малювання на екрані, пауза, розклад, обрізання та збереження в MP4, WebM і GIF. Без облікового запису, без водяного знака й без обмеження часу, записи залишаються на вашому пристрої.",
+        "ru": "Бесплатная замена OBS, Bandicam и ShareX: запись всего экрана, окна или области с системным звуком и микрофоном, веб-камера в углу, рисование на экране, пауза, расписание, обрезка и сохранение в MP4, WebM и GIF. Без учётной записи, без водяного знака и без ограничения времени, записи остаются на вашем устройстве.",
+        "tr": "OBS, Bandicam ve ShareX’e ücretsiz alternatif: tüm ekranı, bir pencereyi veya alanı sistem sesi ve mikrofonla kaydedin, köşede kamera, ekrana çizim, duraklatma, zamanlama, kırpma ve MP4, WebM ve GIF olarak kaydetme. Hesap, filigran ve süre sınırı yok, kayıtlarınız cihazınızda kalır.",
+        "zh": "OBS、Bandicam 和 ShareX 的免费替代品：录制整个屏幕、窗口或区域，包含系统声音和麦克风，角落显示摄像头，可在屏幕上绘图、暂停、定时录制、剪辑，并保存为 MP4、WebM 和 GIF。无需账户、无水印、无时长限制，录制文件保存在您的设备上。"
+      },
+      "repo": "jkusa87-art/Screen-Recorder-by-Paker",
+      "asset": "Recorder-Windows.exe",
+      "silentArgs": "/S",
+      "uninstallKey": "PakerRecorder",
+      "exe": "Screen Recorder by Paker.exe",
+      "icon": "https://jkusa87-art.github.io/img/recorder.png",
+      "anim": "https://jkusa87-art.github.io/img/recorder-anim.webp",
+      "page": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker",
+      "category": "multimedia",
+      "android": {
+        "package": "io.github.jkusa87art.recorder",
+        "asset": "Recorder-Android.apk"
+      },
+      "about": {
+        "pl": "Wybierz, co nagrać: cały ekran, okno, zaznaczony obszar, samą kamerkę albo sam dźwięk. Włącz dźwięk systemu i mikrofon (z regulacją głośności i miernikiem), dodaj kamerkę w rogu i kliknij Nagrywaj. W trakcie nagrywania zostaje mały pasek sterowania, którego nie widać na nagraniu: pauza, stop, wyciszenie mikrofonu, zrzut ekranu i rysowanie po ekranie (pióro, zakreślacz, strzałka, ramka). Skróty Ctrl+Alt+R, Ctrl+Alt+P, Ctrl+Alt+S działają zawsze. Rozdzielczość do 4K, do 60 kl./s, MP4 albo WebM, odliczanie, automatyczne zatrzymanie i nagrywanie z harmonogramu. Gotowe nagrania przytniesz, zapiszesz jako GIF i otworzysz z listy ostatnich nagrań. Na Androidzie nagrasz ekran telefonu z dźwiękiem z telefonu i mikrofonem.",
+        "en": "Choose what to record: the whole screen, a window, an area, webcam only or audio only. Turn on system sound and the microphone (with volume and meters), add a webcam in the corner and click Record. While recording, a small control bar that is not visible in the recording gives you pause, stop, mic mute, screenshot and drawing on screen (pen, highlighter, arrow, box). Ctrl+Alt+R, Ctrl+Alt+P and Ctrl+Alt+S always work. Up to 4K and 60 fps, MP4 or WebM, countdown, auto-stop and scheduled recording. Trim recordings, save them as GIF and open them from the recent list. On Android, record the phone screen with phone sound and the microphone.",
+        "de": "Kostenlose Alternative zu OBS, Bandicam und ShareX: ganzen Bildschirm, Fenster oder Bereich mit Systemton und Mikrofon aufnehmen, Webcam in der Ecke, auf dem Bildschirm zeichnen, Pause, Zeitplan, Kürzen und Speichern als MP4, WebM und GIF. Ohne Konto, ohne Wasserzeichen, ohne Zeitlimit, Aufnahmen bleiben auf Ihrem Gerät.",
+        "fr": "Une alternative gratuite à OBS, Bandicam et ShareX : enregistrez tout l’écran, une fenêtre ou une zone avec le son du système et le micro, webcam dans un coin, dessin sur l’écran, pause, programmation, découpe et export en MP4, WebM et GIF. Sans compte, sans filigrane, sans limite de durée, vos enregistrements restent sur votre appareil.",
+        "es": "Alternativa gratuita a OBS, Bandicam y ShareX: graba toda la pantalla, una ventana o un área con sonido del sistema y micrófono, cámara en la esquina, dibujo en pantalla, pausa, programación, recorte y guardado en MP4, WebM y GIF. Sin cuenta, sin marca de agua y sin límite de tiempo; tus grabaciones se quedan en tu dispositivo.",
+        "it": "Alternativa gratuita a OBS, Bandicam e ShareX: registra lo schermo intero, una finestra o un’area con audio di sistema e microfono, webcam nell’angolo, disegno sullo schermo, pausa, programmazione, taglio e salvataggio in MP4, WebM e GIF. Senza account, senza filigrana e senza limiti di tempo, le registrazioni restano sul tuo dispositivo.",
+        "pt": "Alternativa gratuita ao OBS, Bandicam e ShareX: grave o ecrã inteiro, uma janela ou uma área com som do sistema e microfone, câmara no canto, desenho no ecrã, pausa, agendamento, corte e gravação em MP4, WebM e GIF. Sem conta, sem marca de água e sem limite de tempo, as gravações ficam no seu dispositivo.",
+        "nl": "Gratis alternatief voor OBS, Bandicam en ShareX: neem het hele scherm, een venster of een gebied op met systeemgeluid en microfoon, webcam in de hoek, tekenen op het scherm, pauze, planning, inkorten en opslaan als MP4, WebM en GIF. Zonder account, watermerk of tijdslimiet, uw opnamen blijven op uw apparaat.",
+        "cs": "Bezplatná náhrada OBS, Bandicam a ShareX: nahrávání celé obrazovky, okna nebo oblasti se zvukem systému a mikrofonem, kamera v rohu, kreslení na obrazovku, pauza, plánování, ořez a uložení do MP4, WebM a GIF. Bez účtu, bez vodoznaku a bez časového limitu, nahrávky zůstávají ve vašem zařízení.",
+        "sk": "Bezplatná náhrada OBS, Bandicam a ShareX: nahrávanie celej obrazovky, okna alebo oblasti so zvukom systému a mikrofónom, kamera v rohu, kreslenie na obrazovku, pauza, plánovanie, orezanie a uloženie do MP4, WebM a GIF. Bez účtu, bez vodoznaku a bez časového limitu, nahrávky zostávajú vo vašom zariadení.",
+        "uk": "Безкоштовна заміна OBS, Bandicam і ShareX: запис усього екрана, вікна або області із системним звуком і мікрофоном, вебкамера в куті, малювання на екрані, пауза, розклад, обрізання та збереження в MP4, WebM і GIF. Без облікового запису, без водяного знака й без обмеження часу, записи залишаються на вашому пристрої.",
+        "ru": "Бесплатная замена OBS, Bandicam и ShareX: запись всего экрана, окна или области с системным звуком и микрофоном, веб-камера в углу, рисование на экране, пауза, расписание, обрезка и сохранение в MP4, WebM и GIF. Без учётной записи, без водяного знака и без ограничения времени, записи остаются на вашем устройстве.",
+        "tr": "OBS, Bandicam ve ShareX’e ücretsiz alternatif: tüm ekranı, bir pencereyi veya alanı sistem sesi ve mikrofonla kaydedin, köşede kamera, ekrana çizim, duraklatma, zamanlama, kırpma ve MP4, WebM ve GIF olarak kaydetme. Hesap, filigran ve süre sınırı yok, kayıtlarınız cihazınızda kalır.",
+        "zh": "OBS、Bandicam 和 ShareX 的免费替代品：录制整个屏幕、窗口或区域，包含系统声音和麦克风，角落显示摄像头，可在屏幕上绘图、暂停、定时录制、剪辑，并保存为 MP4、WebM 和 GIF。无需账户、无水印、无时长限制，录制文件保存在您的设备上。"
+      },
+      "platforms": {
+        "pl": "Windows · macOS · Android · Linux",
+        "en": "Windows · macOS · Android · Linux",
+        "de": "Windows · macOS · Android · Linux",
+        "fr": "Windows · macOS · Android · Linux",
+        "es": "Windows · macOS · Android · Linux",
+        "it": "Windows · macOS · Android · Linux",
+        "pt": "Windows · macOS · Android · Linux",
+        "nl": "Windows · macOS · Android · Linux",
+        "cs": "Windows · macOS · Android · Linux",
+        "sk": "Windows · macOS · Android · Linux",
+        "uk": "Windows · macOS · Android · Linux",
+        "ru": "Windows · macOS · Android · Linux",
+        "tr": "Windows · macOS · Android · Linux",
+        "zh": "Windows · macOS · Android · Linux"
+      },
+      "downloads": {
+        "linux": "Recorder-Linux.AppImage",
+        "mac-arm": "Recorder-macOS-AppleSilicon.dmg",
+        "mac-x86": "Recorder-macOS-Intel.dmg"
+      },
+      "privacy": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/blob/main/PRIVACY.md",
+      "section": "multimedia"
     },
     {
       "id": "pasjans",
@@ -2474,7 +2738,8 @@
         "tr": "Kart oyunları",
         "zh": "纸牌游戏"
       },
-      "anim": "https://jkusa87-art.github.io/gry/img/pasjans-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/pasjans-anim.webp",
+      "section": "rozrywka"
     },
     {
       "id": "pajak",
@@ -2548,7 +2813,8 @@
         "tr": "Kart oyunları",
         "zh": "纸牌游戏"
       },
-      "anim": "https://jkusa87-art.github.io/gry/img/pajak-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/pajak-anim.webp",
+      "section": "rozrywka"
     },
     {
       "id": "freecell",
@@ -2622,7 +2888,8 @@
         "tr": "Kart oyunları",
         "zh": "纸牌游戏"
       },
-      "anim": "https://jkusa87-art.github.io/gry/img/freecell-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/freecell-anim.webp",
+      "section": "rozrywka"
     },
     {
       "id": "kierki",
@@ -2696,7 +2963,8 @@
         "tr": "Kart oyunları",
         "zh": "纸牌游戏"
       },
-      "anim": "https://jkusa87-art.github.io/gry/img/kierki-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/kierki-anim.webp",
+      "section": "rozrywka"
     },
     {
       "id": "piramida",
@@ -2770,7 +3038,8 @@
         "tr": "Kart oyunları",
         "zh": "纸牌游戏"
       },
-      "anim": "https://jkusa87-art.github.io/gry/img/piramida-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/piramida-anim.webp",
+      "section": "rozrywka"
     },
     {
       "id": "tripeaks",
@@ -2844,7 +3113,8 @@
         "tr": "Kart oyunları",
         "zh": "纸牌游戏"
       },
-      "anim": "https://jkusa87-art.github.io/gry/img/tripeaks-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/tripeaks-anim.webp",
+      "section": "rozrywka"
     },
     {
       "id": "oko",
@@ -2917,7 +3187,8 @@
         "ru": "Карточные игры",
         "tr": "Kart oyunları",
         "zh": "纸牌游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "wojna",
@@ -2990,7 +3261,8 @@
         "ru": "Карточные игры",
         "tr": "Kart oyunları",
         "zh": "纸牌游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "kolko",
@@ -3063,7 +3335,8 @@
         "ru": "Настольные игры",
         "tr": "Masa oyunları",
         "zh": "棋类游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "czworki",
@@ -3136,7 +3409,8 @@
         "ru": "Настольные игры",
         "tr": "Masa oyunları",
         "zh": "棋类游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "statki",
@@ -3209,7 +3483,8 @@
         "ru": "Настольные игры",
         "tr": "Masa oyunları",
         "zh": "棋类游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "warcaby",
@@ -3282,7 +3557,8 @@
         "ru": "Настольные игры",
         "tr": "Masa oyunları",
         "zh": "棋类游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "szachy",
@@ -3355,7 +3631,8 @@
         "ru": "Настольные игры",
         "tr": "Masa oyunları",
         "zh": "棋类游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "saper",
@@ -3429,7 +3706,8 @@
         "tr": "Mantık ve bulmaca",
         "zh": "益智解谜"
       },
-      "anim": "https://jkusa87-art.github.io/gry/img/saper-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/saper-anim.webp",
+      "section": "rozrywka"
     },
     {
       "id": "sudoku",
@@ -3503,7 +3781,8 @@
         "tr": "Mantık ve bulmaca",
         "zh": "益智解谜"
       },
-      "anim": "https://jkusa87-art.github.io/gry/img/sudoku-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/sudoku-anim.webp",
+      "section": "rozrywka"
     },
     {
       "id": "mahjong",
@@ -3577,7 +3856,8 @@
         "tr": "Mantık ve bulmaca",
         "zh": "益智解谜"
       },
-      "anim": "https://jkusa87-art.github.io/gry/img/mahjong-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/mahjong-anim.webp",
+      "section": "rozrywka"
     },
     {
       "id": "2048",
@@ -3650,7 +3930,8 @@
         "ru": "Логические игры",
         "tr": "Mantık ve bulmaca",
         "zh": "益智解谜"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "hanoi",
@@ -3723,7 +4004,8 @@
         "ru": "Логические игры",
         "tr": "Mantık ve bulmaca",
         "zh": "益智解谜"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "lights",
@@ -3796,7 +4078,8 @@
         "ru": "Логические игры",
         "tr": "Mantık ve bulmaca",
         "zh": "益智解谜"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "nonogram",
@@ -3869,7 +4152,8 @@
         "ru": "Логические игры",
         "tr": "Mantık ve bulmaca",
         "zh": "益智解谜"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "kakuro",
@@ -3942,7 +4226,8 @@
         "ru": "Логические игры",
         "tr": "Mantık ve bulmaca",
         "zh": "益智解谜"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "memory",
@@ -4015,7 +4300,8 @@
         "ru": "Логические игры",
         "tr": "Mantık ve bulmaca",
         "zh": "益智解谜"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "flow",
@@ -4088,7 +4374,8 @@
         "ru": "Логические игры",
         "tr": "Mantık ve bulmaca",
         "zh": "益智解谜"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "mastermind",
@@ -4161,7 +4448,8 @@
         "ru": "Логические игры",
         "tr": "Mantık ve bulmaca",
         "zh": "益智解谜"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "wisielec",
@@ -4234,7 +4522,8 @@
         "ru": "Игры со словами",
         "tr": "Kelime oyunları",
         "zh": "文字游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "wordle",
@@ -4307,7 +4596,8 @@
         "ru": "Игры со словами",
         "tr": "Kelime oyunları",
         "zh": "文字游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "krzyzowka",
@@ -4380,7 +4670,8 @@
         "ru": "Игры со словами",
         "tr": "Kelime oyunları",
         "zh": "文字游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "wyszukiwanie",
@@ -4453,7 +4744,8 @@
         "ru": "Игры со словами",
         "tr": "Kelime oyunları",
         "zh": "文字游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "waz",
@@ -4526,7 +4818,8 @@
         "ru": "Аркады",
         "tr": "Arcade",
         "zh": "街机游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "tetris",
@@ -4599,7 +4892,8 @@
         "ru": "Аркады",
         "tr": "Arcade",
         "zh": "街机游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "breakout",
@@ -4672,7 +4966,8 @@
         "ru": "Аркады",
         "tr": "Arcade",
         "zh": "街机游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "pong",
@@ -4745,7 +5040,8 @@
         "ru": "Аркады",
         "tr": "Arcade",
         "zh": "街机游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "invaders",
@@ -4818,7 +5114,8 @@
         "ru": "Аркады",
         "tr": "Arcade",
         "zh": "街机游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "flappy",
@@ -4891,7 +5188,8 @@
         "ru": "Аркады",
         "tr": "Arcade",
         "zh": "街机游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "doodle",
@@ -4964,7 +5262,8 @@
         "ru": "Аркады",
         "tr": "Arcade",
         "zh": "街机游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "tanki",
@@ -5037,7 +5336,8 @@
         "ru": "Аркады",
         "tr": "Arcade",
         "zh": "街机游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "labirynt",
@@ -5110,7 +5410,8 @@
         "ru": "Аркады",
         "tr": "Arcade",
         "zh": "街机游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "przygoda",
@@ -5183,7 +5484,8 @@
         "ru": "Аркады",
         "tr": "Arcade",
         "zh": "街机游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "galaktyka",
@@ -5256,7 +5558,8 @@
         "ru": "Аркады",
         "tr": "Arcade",
         "zh": "街机游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "wyscig",
@@ -5329,7 +5632,8 @@
         "ru": "Аркады",
         "tr": "Arcade",
         "zh": "街机游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "komando",
@@ -5402,7 +5706,8 @@
         "ru": "Аркады",
         "tr": "Arcade",
         "zh": "街机游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "lochy",
@@ -5475,7 +5780,8 @@
         "ru": "Аркады",
         "tr": "Arcade",
         "zh": "街机游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "bomby",
@@ -5548,7 +5854,8 @@
         "ru": "Аркады",
         "tr": "Arcade",
         "zh": "街机游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "wieze",
@@ -5621,7 +5928,8 @@
         "ru": "Аркады",
         "tr": "Arcade",
         "zh": "街机游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "miotla",
@@ -5694,7 +6002,8 @@
         "ru": "Аркады",
         "tr": "Arcade",
         "zh": "街机游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "imei",
@@ -5796,7 +6105,8 @@
       "android": {
         "package": "io.github.jkusa87art.imei",
         "asset": "IMEI-Android.apk"
-      }
+      },
+      "section": "bezpieczenstwo"
     }
   ]
 }
