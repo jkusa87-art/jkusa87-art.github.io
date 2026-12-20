@@ -1,5 +1,5 @@
 # Menedżer plików AI by Paker / File Manager AI by Paker
-Wersja źródłowa 0.3.0-alpha.1. **Nie jest wydaniem instalacyjnym.**
+Wersja źródłowa 0.3.0-alpha.2. **Nie jest wydaniem instalacyjnym.**
 
 Wspólny lokalny interfejs HTML/CSS/JS oraz adaptery Electron (Windows) i Android (Storage Access Framework). Wybrano JS zamiast Fluttera, aby współdzielić kod z Office/QR i nie wymagać pełnego dostępu do plików Androida.
 

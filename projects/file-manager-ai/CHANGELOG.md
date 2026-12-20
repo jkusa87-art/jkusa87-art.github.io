@@ -13,3 +13,7 @@
 - Localized analysis interface in 14 languages; planned catalog section Pliki.
 - Test-build workflow for Node, Windows test installer, and Android debug APK; no stable release or signing secrets.
 - 19 local Node/Linux tests; native builds remain unverified.
+
+# 0.3.0-alpha.2 (preview)
+- Electron 45.8.2 and tar 8.0.2; reproducible npm dependency lock. High-severity npm audit gate remains enabled. Moderate build-tool advisories remain and need review before a stable release.
+- GitHub Actions preview builds in an isolated branch; no production signing or automatic release.

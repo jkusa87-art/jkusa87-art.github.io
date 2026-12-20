@@ -4,3 +4,9 @@ Version 0.3.0-alpha.1, Node v24.24.0, Linux environment.
 JS syntax checks passed.
 Not executed: Electron/Windows installer build, Android build, interactive UI, Android SAF hashing, signature/install verification, actual GitHub workflow (repository missing).
 Test workflow has no publishing or production signing steps. Known desktop relocation and SAF limitations remain; not for important data until device tests.
+
+## Preview alpha.1 on GitHub Actions (run 50605491490)
+Core tests and Android debug build, APK identity, signature and prohibited-permission checks passed. Windows stopped at npm audit (3 high and 12 moderate findings). No Windows installer was created. Android debug APK is not a production release.
+
+## Alpha.2 dependency correction
+Electron 45.8.2; tar 8.0.2 override; package-lock.json committed. Local npm audit --audit-level=high exited 0 with 12 moderate findings, no high/critical findings. Windows packaging and device interaction still require verification. The tar major-version override needs build compatibility testing.
