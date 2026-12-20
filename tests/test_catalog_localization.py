@@ -119,6 +119,22 @@ assert.ok(!api.emailLink('bug').includes('private'));
         self.assertIn("form-action 'none'", page)
         self.assertIn('href="mailto:pakersoft@gmail.com"', page)
 
+    def test_feedback_privacy_notice(self):
+        from pathlib import Path
+        root = Path(__file__).resolve().parents[1] / "feedback"
+        page = (root / "index.html").read_text(encoding="utf-8")
+        ui = (root / "ui.js").read_text(encoding="utf-8")
+        notice = (root / "privacy.html").read_text(encoding="utf-8")
+        self.assertIn('href="privacy.html" data-text="privacyLink"', page)
+        self.assertEqual(2, ui.count("privacyLink:"))
+        self.assertIn('lang="pl"', notice)
+        self.assertIn('lang="en"', notice)
+        self.assertIn("JADWIGA KUSA ELEKTROKOM", notice)
+        self.assertIn('href="mailto:pakersoft@gmail.com"', notice)
+        self.assertIn("connect-src 'none'", notice)
+        self.assertNotIn("<script", notice)
+        self.assertNotIn("<form", notice)
+
 
 def catalog_identity_errors(catalog):
     """Reject ambiguous update identities before the manifest is published."""
