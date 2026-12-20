@@ -270,3 +270,54 @@ class CatalogContractTests(unittest.TestCase):
                 "anim": "https://pakersoft.com/img/ok-anim.webp",
                 "animGif": "https://pakersoft.com/img/ok-anim.gif"}]}
             self.assertEqual([], catalog_media_errors(catalog, root))
+
+
+def catalog_name_errors(data):
+    """Enforce a single display name per app and locale, including legacy aliases."""
+    import unicodedata
+    errors = []
+    seen = {lang: {} for lang in LANGUAGES}
+    for app in data["apps"]:
+        ident = app["id"]
+        names = app.get("names")
+        if not isinstance(names, dict) or set(names) != set(LANGUAGES):
+            errors.append(f"{ident}: names must contain exactly the 14 supported languages")
+            if not isinstance(names, dict):
+                continue
+        for alias, lang in (("name", "pl"), ("nameEn", "en")):
+            if app.get(alias) != names.get(lang) or not isinstance(app.get(alias), str):
+                errors.append(f"{ident}: {alias} differs from names.{lang}")
+        for lang in LANGUAGES:
+            name = names.get(lang)
+            if not isinstance(name, str) or not name.strip() or name != name.strip():
+                errors.append(f"{ident}: invalid names.{lang}")
+                continue
+            key = unicodedata.normalize("NFC", name).casefold()
+            if key in seen[lang]:
+                errors.append(f"{ident}: duplicate names.{lang} with {seen[lang][key]}")
+            else:
+                seen[lang][key] = ident
+    return errors
+
+
+class CatalogNameConsistencyTests(unittest.TestCase):
+    def test_published_catalog_names(self):
+        import json
+        from pathlib import Path
+        root = Path(__file__).resolve().parents[1]
+        data = json.loads((root / "apps.json").read_text(encoding="utf-8"))
+        self.assertEqual([], catalog_name_errors(data))
+
+    def test_detects_name_alias_missing_locale_and_duplicate(self):
+        names = {lang: f"App {lang}" for lang in LANGUAGES}
+        first = {"id": "one", "names": names.copy(), "name": names["pl"], "nameEn": names["en"]}
+        second = {"id": "two", "names": {lang: f"Other {lang}" for lang in LANGUAGES},
+                  "name": "Incorrect", "nameEn": "Other en"}
+        del second["names"]["zh"]
+        second["names"]["fr"] = names["fr"].upper()
+        second["names"]["de"] = " "
+        errors = catalog_name_errors({"apps": [first, second]})
+        self.assertTrue(any("exactly the 14" in e for e in errors))
+        self.assertTrue(any("name differs" in e for e in errors))
+        self.assertTrue(any("duplicate names.fr" in e for e in errors))
+        self.assertTrue(any("invalid names.de" in e for e in errors))
