@@ -10,6 +10,34 @@ ROOT = Path(__file__).resolve().parents[1]
 START, END = "<!-- CATALOG:START -->", "<!-- CATALOG:END -->"
 
 
+LANGUAGES = ("pl", "en", "de", "fr", "es", "it", "pt", "nl", "cs", "sk", "uk", "ru", "tr", "zh")
+
+
+def validate_localization(data):
+    """Check all display text without inventing optional content for games."""
+    errors = []
+
+    def localized(value, label):
+        if not isinstance(value, dict):
+            errors.append(f"{label}: missing translations")
+            return
+        missing = [lang for lang in LANGUAGES if not isinstance(value.get(lang), str) or not value[lang].strip()]
+        if missing:
+            errors.append(f"{label}: missing or empty language(s): {', '.join(missing)}")
+
+    for category in data["categories"]:
+        localized(category.get("name"), f"category {category['id']}.name")
+    for app in data["apps"]:
+        ident = app["id"]
+        for field in ("names", "tagline", "description"):
+            localized(app.get(field), f"{ident}.{field}")
+        for field in ("about", "platforms"):
+            if field in app:
+                localized(app[field], f"{ident}.{field}")
+    if errors:
+        raise ValueError("Incomplete localization:\n" + "\n".join(errors))
+
+
 def pl(value):
     return str(value.get("pl") or value.get("en") or "") if isinstance(value, dict) else str(value or "")
 
@@ -27,6 +55,7 @@ def safe_url(url):
 
 
 def render(data):
+    validate_localization(data)
     cats = data["categories"]
     apps = data["apps"]
     ids = set()
