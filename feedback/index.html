@@ -6,6 +6,7 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <title>PakerSoft — Feedback Center</title>
+  <link rel="canonical" href="https://pakersoft.com/feedback/">
   <link rel="icon" href="../img/paker.png">
   <link rel="stylesheet" href="style.css">
   <script defer src="report.js"></script>
@@ -21,7 +22,9 @@
     <p data-text="intro">Prepare a bug report, idea or feedback. Review the content before sharing it.</p>
     <div class="notice" data-text="privacy">This page prepares a report locally; it does not send anything, collect device information, save drafts or request access to your files. Do not enter passwords, keys, private files or unnecessary personal data. If you send an email, your email provider and the PakerSoft mailbox will process the message and your email address.</div>
     <p><a href="privacy.html" data-text="privacyLink">Feedback privacy notice / Informacja o prywatności zgłoszeń</a></p>
-    <noscript>JavaScript required to prepare a local report. / Do przygotowania lokalnego zgłoszenia wymagany jest JavaScript.</noscript>
+    <p class="contact"><span data-text="directContact">Direct contact:</span> <a href="mailto:pakersoft@gmail.com">pakersoft@gmail.com</a> <button id="copy-address" type="button" data-text="copyAddress" hidden>Copy address</button></p>
+    <p data-text="securityContact">Report possible security vulnerabilities privately by email. Do not post technical details publicly.</p>
+    <noscript>JavaScript required to prepare a local report. You can contact us directly at the email address above. / Do przygotowania lokalnego zgłoszenia wymagany jest JavaScript. Możesz napisać bezpośrednio na powyższy adres.</noscript>
     <form id="form">
       <div class="fields">
         <label><span data-text="app">Application *</span><input id="app" maxlength="100" required autocomplete="off"></label>
@@ -29,20 +32,29 @@
         <label><span data-text="type">Report type *</span><select id="kind" required><option value="bug" data-text="bug">Bug</option><option value="idea" data-text="idea">Feature request</option><option value="opinion" data-text="opinion">Opinion</option><option value="help" data-text="help">Help</option></select></label>
         <label><span data-text="platform">Platform *</span><select id="platform" required><option value="" selected disabled data-text="choosePlatform">Select platform</option><option>Windows</option><option>Android</option><option>Linux</option><option>macOS</option><option>iOS</option><option>Web</option><option value="Other" data-text="other">Other</option></select></label>
       </div>
-      <label><span data-text="description">Description *</span><textarea id="description" rows="5" maxlength="4000" required autocomplete="off"></textarea></label>
-      <label><span data-text="steps">Steps to reproduce (optional)</span><textarea id="steps" rows="3" maxlength="2000" autocomplete="off"></textarea></label>
+      <label><span data-text="description">Description *</span><textarea id="description" rows="5" maxlength="4000" required autocomplete="off" aria-describedby="description-count"></textarea><span class="counter" id="description-count">0 / 4000</span></label>
+      <label><span data-text="steps">Steps to reproduce (optional)</span><textarea id="steps" rows="3" maxlength="2000" autocomplete="off" aria-describedby="steps-count"></textarea><span class="counter" id="steps-count">0 / 2000</span></label>
       <details class="diagnostics">
         <summary data-text="diagnosticsTitle">Optional release diagnostics</summary>
         <p data-text="diagnosticsHelp">Paste only the JSON from the Paker release status panel. Other reports and raw logs are not accepted.</p>
         <p><a href="../release-status/" target="_blank" rel="noopener noreferrer" data-text="diagnosticsLink">Open release status</a></p>
-        <label><span data-text="diagnosticsLabel">Release report JSON (optional)</span><textarea id="diagnostics" rows="5" maxlength="100000" autocomplete="off" spellcheck="false"></textarea></label>
+        <label><span data-text="diagnosticsLabel">Release report JSON (optional)</span><textarea id="diagnostics" rows="5" maxlength="100000" autocomplete="off" spellcheck="false" aria-describedby="diagnostics-count"></textarea><span class="counter" id="diagnostics-count">0 / 100000</span></label>
+        <button id="clear-diagnostics" type="button" data-text="clearDiagnostics" hidden>Remove diagnostics</button>
       </details>
-      <button type="submit" class="primary" data-text="preview">Prepare preview</button>
+      <div class="actions"><button type="submit" class="primary" data-text="preview">Prepare preview</button><button id="clear-report" type="button" data-text="clearReport" hidden>Clear report</button></div>
     </form>
     <section id="result" hidden aria-labelledby="preview-title">
       <h2 id="preview-title" data-text="review">Review the exact report</h2>
       <label class="sr-only" for="output" data-text="review">Review the exact report</label>
       <textarea id="output" readonly rows="10" spellcheck="false"></textarea>
+      <div class="notice" id="safety-notice" hidden>
+        <strong data-text="safetyHeading">Potential sensitive content</strong>
+        <p data-text="safetyDetails">Review and remove unnecessary sensitive information before sharing. This local check is not exhaustive.</p>
+        <ul id="safety-list"></ul>
+        <button id="edit-report" type="button" data-text="editReport">Edit report</button>
+      </div>
+      <label class="review-check"><input id="reviewed" type="checkbox" aria-controls="share-actions"><span data-text="reviewed">I checked this exact report and removed unnecessary sensitive information.</span></label>
+      <div id="share-actions" hidden>
       <div class="actions">
         <button id="copy" type="button" data-text="copy">Copy report</button>
         <button id="download" type="button" data-text="download">Save report (.json)</button>
@@ -50,7 +62,8 @@
       <p data-text="emailInstructions">Copy the reviewed report, then open a new email and paste it into the message. You decide whether to send it. Contact: pakersoft@gmail.com.</p>
       <a id="email" href="mailto:pakersoft@gmail.com" data-text="email">Open email to PakerSoft</a>
       <p data-text="publicWarning">For general, non-sensitive feedback only, you can separately open the public Paker issue tracker and paste the reviewed report yourself. Never post personal information, secrets or security vulnerability details there.</p>
-      <a href="https://github.com/jkusa87-art/Paker-Menedzer/issues" rel="noopener noreferrer" target="_blank" data-text="tracker">Open public tracker</a>
+      <a href="https://github.com/jkusa87-art/Paker-Menedzer/issues" rel="noopener noreferrer" target="_blank" data-text="tracker">Open public Paker Manager tracker</a>
+      </div>
     </section>
     <p id="status" role="status" aria-live="polite"></p>
   </main>
