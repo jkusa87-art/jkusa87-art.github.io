@@ -61,6 +61,38 @@
     }
     return data;
   }
+  // Validate exactly the fields required by the existing report contract.
+  // Return field identifiers only; never log or transmit the user's input.
+  function fieldIssue(input) {
+    if (!input || typeof input !== 'object') return {field:'app',code:'invalid'};
+    for (const [field, max, multiline, required] of [
+      ['app',100,false,true], ['version',50,false,false],
+      ['description',4000,true,true], ['steps',2000,true,false]
+    ]) {
+      let value;
+      try { value = clean(input[field] ?? '', max, multiline); }
+      catch (_) { return {field,code:'invalid'}; }
+      if (required && !value) return {field,code:'required'};
+    }
+    if (!kinds.includes(input.kind)) return {field:'kind',code:'required'};
+    if (!platforms.includes(input.platform)) return {field:'platform',code:'required'};
+    if (input.diagnostics !== undefined && input.diagnostics !== '') {
+      try { diagnostics(input.diagnostics); }
+      catch (_) { return {field:'diagnostics',code:'invalidDiagnostics'}; }
+    }
+    return null;
+  }
+  // Advisory only. Matches common patterns locally, returns categories, not
+  // excerpts or secrets; does not replace manual review or modify the report.
+  function safetyHints(data) {
+    const value = ['app','version','description','steps'].map(k => String(data?.[k] ?? '')).join('\n');
+    const hints = [];
+    if (/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i.test(value)) hints.push('safetyEmail');
+    if (/(?:-----BEGIN (?:[A-Z ]+ )?PRIVATE KEY-----|\bgh[pousr]_[A-Za-z0-9_]{12,}|\bgithub_pat_[A-Za-z0-9_]{12,}|\bAIza[A-Za-z0-9_-]{20,}|\b(?:password|passwd|secret|api[_ -]?key|token|hasło)\s*[:=]\s*\S+)/i.test(value)) hints.push('safetySecret');
+    if (/(?:[A-Z]:[\\/](?:Users|Documents and Settings)[\\/]|\/(?:home|Users)\/)/i.test(value)) hints.push('safetyPath');
+    if (/[\u202A-\u202E\u2066-\u2069]/.test(value)) hints.push('safetyDirection');
+    return hints;
+  }
   function format(input) {
     const data = report(input);
     return JSON.stringify(data, null, 2) + '\n';
@@ -87,5 +119,5 @@
     if (!kinds.includes(kind)) throw new Error('Invalid report kind');
     return 'mailto:pakersoft@gmail.com?subject=' + encodeURIComponent('[PakerSoft] ' + kind.toUpperCase());
   }
-  return Object.freeze({ report, format, prefill, link, emailLink, diagnostics, kinds, platforms });
+  return Object.freeze({ report, format, prefill, link, emailLink, diagnostics, fieldIssue, safetyHints, kinds, platforms });
 });
