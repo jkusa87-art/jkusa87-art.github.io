@@ -1,0 +1,177 @@
+name: Publish AI Security 0.16.0 verified preview
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/publish-ai-security-0160-preview.yml"
+permissions: {}
+concurrency:
+  group: publish-ai-security-0160-preview
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'jkusa87-art/jkusa87-art.github.io' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: jkusa87-art/jkusa87-art.github.io
+      BUILD_SHA: 3c5b05d7d910a350b3d81c35d8453392b4c5f166
+      BUILD_RUN: "50631892373"
+      TAG: ai-security-v0.16.0-alpha
+    steps:
+      - name: Fetch only the previously verified build and artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p staging assets
+          gh api "repos/$GH_REPO/actions/runs/$BUILD_RUN" > staging/run.json
+          gh api "repos/$GH_REPO/actions/runs/$BUILD_RUN/artifacts" > staging/artifacts.json
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          run=json.loads(Path("staging/run.json").read_text())
+          assert run["head_sha"]==os.environ["BUILD_SHA"]
+          assert run["status"]=="completed" and run["conclusion"]=="success"
+          artifacts={a["id"]:a for a in json.loads(Path("staging/artifacts.json").read_text())["artifacts"]}
+          expected={
+              17368392230:("AI-Security-0.16.0-Windows-x64-UNSIGNED-TEST-ONLY","sha256:8d741e0091cae6363c9f079126c6f95faa7d041c9e54286ba78a44bbce54ac8f"),
+              17368765772:("AI-Security-0.16.0-Android-DEBUG-TEST-ONLY","sha256:353ab20737e717907322489b36e8f767d379ce0265f7ea2a2ac2e2593056c330")
+          }
+          for identifier,(name,digest) in expected.items():
+              a=artifacts[identifier]
+              assert a["name"]==name and a["digest"]==digest and not a["expired"]
+              assert a["workflow_run"]["id"]==int(os.environ["BUILD_RUN"])
+              assert a["workflow_run"]["head_sha"]==os.environ["BUILD_SHA"]
+              assert 0<a["size_in_bytes"]<50_000_000
+          PY
+          gh api "repos/$GH_REPO/actions/artifacts/17368392230/zip" > staging/windows.zip
+          gh api "repos/$GH_REPO/actions/artifacts/17368765772/zip" > staging/android.zip
+          gh api "repos/$GH_REPO/contents/ai-security/AI-Security-by-Paker-0.16.0-alpha-source.zip?ref=$BUILD_SHA" > staging/source.json
+      - name: Verify exact archives, embedded checksums and create release manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64, hashlib, json, os, zipfile
+          from pathlib import Path, PurePosixPath
+          root=Path("assets")
+          def sha(path):
+              return hashlib.sha256(path.read_bytes()).hexdigest()
+          def extract(archive,digest,name):
+              assert sha(archive)==digest, "Original artifact archive digest mismatch"
+              with zipfile.ZipFile(archive) as z:
+                  def unique(basename,limit):
+                      matches=[i for i in z.infolist() if PurePosixPath(i.filename).name==basename and not i.is_dir()]
+                      assert len(matches)==1 and 0<matches[0].file_size<=limit
+                      return z.read(matches[0])
+                  data=unique(name,60_000_000)
+                  expected=unique("SHA256SUMS.txt",16_384).decode("ascii").split()
+                  assert expected==[hashlib.sha256(data).hexdigest(),name], "Internal asset digest mismatch"
+                  flags=unique("TEST-ONLY.txt",16_384).decode("utf-8")
+                  if name.endswith(".exe"):
+                      assert "UNSIGNED" in flags.upper() and "PREVIEW" in flags.upper()
+                      assert data[:2]==b"MZ"
+                  elif name.endswith(".apk"):
+                      assert "DEBUG" in flags.upper() and "TEST" in flags.upper()
+                      assert data[:2]==b"PK"
+                  else:
+                      raise AssertionError("Unexpected package type")
+                  (root/name).write_bytes(data)
+          windows="AI-Security-by-Paker-0.16.0-alpha-Windows-x64-UNSIGNED-test-setup.exe"
+          android="AI-Security-by-Paker-0.16.0-alpha-DEBUG-TEST-ONLY.apk"
+          source="AI-Security-by-Paker-0.16.0-alpha-source.zip"
+          extract(Path("staging/windows.zip"),"8d741e0091cae6363c9f079126c6f95faa7d041c9e54286ba78a44bbce54ac8f",windows)
+          extract(Path("staging/android.zip"),"353ab20737e717907322489b36e8f767d379ce0265f7ea2a2ac2e2593056c330",android)
+          with zipfile.ZipFile(root/android) as apk:
+              assert {"AndroidManifest.xml","classes.dex"}<=set(apk.namelist())
+          raw=json.loads(Path("staging/source.json").read_text())
+          assert raw["sha"]=="e07affb9cfb47dbf16d673abcf9601853a0acc30"
+          assert raw["encoding"]=="base64"
+          data=base64.b64decode("".join(raw["content"].split()),validate=True)
+          assert hashlib.sha256(data).hexdigest()=="804e5a7415939c7c2f1f49e75fa4b91b3f9237185017c1501e824d839ebd368b"
+          (root/source).write_bytes(data)
+          evidence={
+              "version":"0.16.0-alpha","channel":"prerelease-only","build_commit":os.environ["BUILD_SHA"],
+              "build_run":int(os.environ["BUILD_RUN"]),
+              "artifact_ids":{"windows":17368392230,"android":17368765772},
+              "windows":"unsigned test setup; build, installation, startup, uninstall and real ClamAV 1.5.5 synthetic positive and incomplete non-match tests passed",
+              "cert_polska":{"https_live_test":"passed","domains":131073},
+              "android":"debug-signed test APK; compile and lint passed; no physical-device validation",
+              "limitations":["not a production antivirus","ClamAV is optional, separately installed; synthetic database tests only; header metadata not independently authenticated","no production signing identity"],
+              "files":{p.name:{"sha256":sha(p),"size":p.stat().st_size} for p in (root/windows,root/android,root/source)}
+          }
+          (root/"BUILD-EVIDENCE.json").write_text(json.dumps(evidence,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+          (root/"SHA256SUMS.txt").write_text("".join(f"{sha(p)}  {p.name}\n" for p in sorted(root.iterdir())),encoding="ascii")
+          print((root/"SHA256SUMS.txt").read_text())
+          PY
+      - name: Create a prerelease draft without replacing any published asset
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release already exists; refusing to replace assets"
+            exit 1
+          fi
+          cat > staging/notes.md <<'NOTES'
+          ## AI Security by Paker 0.16.0-alpha — wydanie PRZEDPREMIEROWE
+
+          **To pakiety wyłącznie do testów, nie gotowy antywirus ani stabilna aktualizacja Menedżera Paker.**
+          Nie omijaj SmartScreen ani Play Protect. Zachowaj aktywne istniejące zabezpieczenia.
+
+          - Windows x64: niepodpisany instalator testowy. Kompilacja, test uruchomienia, instalacji i deinstalacji w CI zaliczone. Przetestowano ClamAV 1.5.5 z nieszkodliwą sygnaturą lokalną. Brak trafienia przy nieznanym stanie bazy oznacza teraz niepełny skan. Dodano lokalny podgląd deklarowanej daty bazy, kontrolę spójności nagłówków i możliwość odłączenia silnika. To nie jest niezależna weryfikacja kryptograficzna. Silnika ani aktualnej bazy produkcyjnej nie dołączono.
+          - Android: APK podpisany certyfikatem **debug**, nieprodukcyjnym. Kompilacja i lint zaliczone, test na fizycznym telefonie pozostaje do wykonania. Nie jest zgodną aktualizacją wydania produkcyjnego.
+          - CERT Polska: poprawne pobranie listy v2 przez HTTPS i przetworzenie 131 073 aktywnych domen w CI, bez danych użytkownika.
+          - Kod źródłowy, sumy SHA-256 oraz informacje o pochodzeniu kompilacji dołączono obok pakietów.
+          - Brak niezależnych testów skuteczności ochrony i produkcyjnych podpisów. Nie dystrybuować przez stabilny kanał.
+
+          ## English — test-only prerelease
+
+          **Unsigned Windows test setup, debug-signed Android APK, not a production antivirus or stable Paker Manager update.** Do not bypass platform security warnings. Windows install/startup/uninstall smoke tests and Android build/lint passed; physical device and security effectiveness tests remain pending. Optional external ClamAV 1.5.5 passed synthetic match and conservative incomplete non-match tests in packaged and installed Windows builds. CVD/CLD header timestamps are displayed as unverified metadata. Unavailable, stale or changed databases cannot produce a no-detections result. ClamAV and a current production signature database are not bundled. The official CERT Polska HTTPS list compatibility test parsed 131,073 domains. Includes source, SHA-256 checksums and build evidence.
+
+          Original verified CI: https://github.com/jkusa87-art/jkusa87-art.github.io/actions/runs/50631892373
+          NOTES
+          gh release create "$TAG" assets/* --draft --prerelease --latest=false --target "$BUILD_SHA" --title "AI Security by Paker 0.16.0-alpha — TEST ONLY" --notes-file staging/notes.md
+      - name: Verify all draft assets and publish only as a prerelease
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/releases?per_page=100" --paginate --slurp > staging/releases.json
+          python3 - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          pages=json.loads(Path("staging/releases.json").read_text())
+          r=[item for page in pages for item in page if item["tag_name"]==os.environ["TAG"]]
+          assert len(r)==1,r
+          r=r[0]
+          assert r["draft"] and r["prerelease"] and r["target_commitish"]==os.environ["BUILD_SHA"]
+          actual={x["name"]:x for x in r["assets"]}
+          expected={p.name:p for p in Path("assets").iterdir()}
+          assert actual.keys()==expected.keys()
+          for name,p in expected.items():
+              a=actual[name]
+              assert a["state"]=="uploaded" and a["size"]==p.stat().st_size
+              assert a["digest"]=="sha256:"+hashlib.sha256(p.read_bytes()).hexdigest()
+          print("Every draft asset matched the verified local digest and size")
+          PY
+          gh release edit "$TAG" --draft=false --prerelease --latest=false
+          gh api "repos/$GH_REPO/releases/tags/$TAG" > staging/published.json
+          gh api "repos/$GH_REPO/git/ref/tags/$TAG" > staging/tag.json
+          python3 - <<'PY'
+          import json,os,hashlib
+          from pathlib import Path
+          r=json.loads(Path("staging/published.json").read_text())
+          tag=json.loads(Path("staging/tag.json").read_text())
+          assert not r["draft"] and r["prerelease"]
+          assert tag["object"]["sha"]==os.environ["BUILD_SHA"] and tag["object"]["type"]=="commit"
+          actual={x["name"]:x for x in r["assets"]}
+          assert actual.keys()=={p.name for p in Path("assets").iterdir()}
+          for p in Path("assets").iterdir():
+              a=actual[p.name]
+              assert a["size"]==p.stat().st_size and a["digest"]=="sha256:"+hashlib.sha256(p.read_bytes()).hexdigest()
+          print("Published verified test-only prerelease:",r["html_url"])
+          PY
