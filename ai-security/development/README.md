@@ -125,9 +125,9 @@ Archive SHA-256: e8ca79aa2ede488b6ea4aec40d0377bf2710926f68f1c8bfc217ef0a9d9e060
 
 ## 0.20.0-beta.1 — Paker family / beta readiness candidate
 
-Local: 399 tests, 391 passed, 8 environment-dependent skips; web UI contract passed; synthetic corpus 160 ordinary files, 10 review fixtures, 7 sample scam messages. Tests do not establish real-world antivirus efficacy. No stable release or public catalog update.
+Local: 401 tests, 393 passed, 8 environment-dependent skips; web UI contract passed; synthetic corpus 160 ordinary files, 10 review fixtures, 7 sample scam messages. First run 50690146437: Windows setup/YARA and ClamAV integration + CERT live check passed; Android compile failed because SeniorActivity duplicated base dp with weaker access. Removed duplicate; added true system-night selection, consistent safe-area insets, development-only web link. Rerun required. No stable release or public catalog update.
 
-Candidate archive SHA-256: b40aa11999641808212b8393a4434aa476ca8fc6598783e1990b8d4c348edb87
+Candidate archive SHA-256: cae4903bec85793d8ef917789f90126196ca1abe099ec42453626a7bbacddd03
 
 # Ochrona AI by Paker – 0.20.0-beta.1 (kandydat rozwojowy)
 

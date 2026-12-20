@@ -14,7 +14,7 @@ concurrency:
 env:
   PYTHONUTF8: "1"
   SOURCE_ARCHIVE: ai-security/development/AI-Security-by-Paker-development-source.zip
-  SOURCE_SHA256: b40aa11999641808212b8393a4434aa476ca8fc6598783e1990b8d4c348edb87
+  SOURCE_SHA256: cae4903bec85793d8ef917789f90126196ca1abe099ec42453626a7bbacddd03
 
 jobs:
   windows-preview:
@@ -146,13 +146,13 @@ jobs:
           python3 -m zipfile -e ai-security/AI-Security-by-Paker-0.19.0-alpha-source.zip old-input
           cd old-input/AI-Security-by-Paker/android
           gradle --no-daemon :app:assembleDebug
-      - name: Install, update and launch on a disposable Android 34 emulator
+      - name: Install, update and launch on a disposable Android 35 emulator
         shell: bash
         run: |
           set -euo pipefail
           sdk="$ANDROID_HOME/cmdline-tools/latest/bin"
-          "$sdk/sdkmanager" --install "emulator" "platform-tools" "system-images;android-34;google_apis;x86_64"
-          echo no | "$sdk/avdmanager" create avd --force --name paker-security --package "system-images;android-34;google_apis;x86_64"
+          "$sdk/sdkmanager" --install "emulator" "platform-tools" "system-images;android-35;google_apis;x86_64"
+          echo no | "$sdk/avdmanager" create avd --force --name paker-security --package "system-images;android-35;google_apis;x86_64"
           test -e /dev/kvm
           sudo chown "$(id -u):$(id -g)" /dev/kvm
           "$ANDROID_HOME/emulator/emulator" -avd paker-security -no-window -no-snapshot -no-audio -no-boot-anim -gpu swiftshader_indirect -no-metrics -accel on > /tmp/paker-emulator.log 2>&1 &
