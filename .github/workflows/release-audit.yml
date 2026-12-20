@@ -3,8 +3,13 @@ on:
   pull_request:
     paths: ['apps.json', 'scripts/audit_releases.py', 'tests/test_audit_releases.py', '.github/workflows/release-audit.yml']
   workflow_dispatch:
+  repository_dispatch:
+    types: [paker-stable-release]
+  push:
+    branches: [main]
+    paths: ['apps.json', 'scripts/audit_releases.py', 'tests/test_audit_releases.py', '.github/workflows/release-audit.yml']
   schedule:
-    - cron: '21 5 * * 1'
+    - cron: '13,43 * * * *'
 permissions:
   contents: read
 jobs:
@@ -28,7 +33,7 @@ jobs:
           python-version: '3.11'
       - env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python scripts/audit_releases.py --catalog apps.json --json release-audit.json
+        run: python scripts/audit_releases.py --catalog apps.json --discover --json release-audit.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
