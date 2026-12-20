@@ -95,3 +95,26 @@ class LocalizedCatalogTests(unittest.TestCase):
             width, height = struct.unpack_from("<HH", payload, 6)
             self.assertTrue(1 <= width <= 128 and 1 <= height <= 128)
             self.assertEqual(payload[-1], 0x3B)
+
+    def test_feedback_mailto_uses_only_fixed_address_and_category(self):
+        import subprocess
+        from pathlib import Path
+        root = Path(__file__).resolve().parents[1]
+        subprocess.run(["node", "-e", """
+const assert = require('node:assert/strict');
+const api = require('./feedback/report.js');
+for (const kind of api.kinds) {
+    const link = api.emailLink(kind);
+    assert.equal(link, 'mailto:pakersoft@gmail.com?subject=' + encodeURIComponent('[PakerSoft] ' + kind.toUpperCase()));
+    assert.ok(!link.includes('&'));
+}
+assert.throws(() => api.emailLink('bug\\r\\nBcc: other@example.com'));
+assert.throws(() => api.emailLink('unknown'));
+const report = api.format({kind:'bug',app:'sample',platform:'Windows',description:'private example'});
+assert.ok(report.includes('private example'));
+assert.ok(!api.emailLink('bug').includes('private'));
+"""], cwd=root, check=True)
+        page = (root / "feedback" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("connect-src 'none'", page)
+        self.assertIn("form-action 'none'", page)
+        self.assertIn('href="mailto:pakersoft@gmail.com"', page)
