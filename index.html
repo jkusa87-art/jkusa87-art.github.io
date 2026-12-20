@@ -15,140 +15,145 @@
 <link rel="icon" href="favicon.ico?v=4" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon.png?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
+<script>
+try {
+  const saved=localStorage.getItem('theme');
+  document.documentElement.classList.toggle('dark',saved==='dark'||(!saved&&matchMedia('(prefers-color-scheme: dark)').matches));
+} catch(e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
-  :root{
-    --bg:#f7f5f2; --card:#ffffff; --ink:#1d1d1f; --muted:#5d5d63; --line:#e6e2dc;
-    --accent:#f08a24; --accent-ink:#8a4a07; --link:#b85f0c;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{ --bg:#17171a; --card:#222226; --ink:#f2f2f4; --muted:#a6a6ad; --line:#34343a; --accent:#f39a3f; --accent-ink:#ffd2a3; --link:#f6a95a; }
-  }
-  *{box-sizing:border-box}
-  body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-  a{color:var(--link)}
-  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
-  header{padding:40px 0 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-  header img{width:72px;height:72px}
-  header h1{margin:0;font-size:1.9rem;letter-spacing:-.01em}
-  header p{margin:2px 0 0;color:var(--muted)}
-  .lang{margin-left:auto;display:flex;gap:6px}
-  .lang button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer;font:inherit;font-size:.9rem}
-  .lang button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
-  .lang select{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 10px;border-radius:999px;font:inherit;font-size:.9rem}
-  .intro{font-size:1.08rem;max-width:720px;margin:0 0 28px}
-  .fallback-catalog{margin-bottom:40px}
-  .fallback-catalog h3{margin:18px 0 8px}
-  .fallback-catalog ul{padding-left:22px}
-  .fallback-catalog li{margin:6px 0}
-  .fallback-catalog .description{color:var(--muted)}
-  .apps{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));margin-bottom:40px}
-  .app{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column}
-  .app img{width:96px;height:96px;margin-bottom:10px}
-  .app h2{margin:0 0 4px;font-size:1.2rem}
-  .tag{color:var(--accent-ink);font-weight:600;font-size:.92rem;margin:0 0 10px}
-  .app p{margin:0 0 12px;color:var(--muted)}
-  .plat{font-size:.88rem;color:var(--muted);margin-bottom:14px}
-  .links{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
-  .btn{display:inline-block;text-decoration:none;padding:8px 14px;border-radius:10px;font-weight:600;font-size:.92rem;border:1px solid var(--line);color:var(--ink);background:transparent}
-  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-  .small{font-size:.85rem;margin-top:10px}
-  section.info{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:24px}
-  section.info h2{margin:0 0 10px;font-size:1.15rem}
-  ul.points{margin:0;padding-left:20px}
-  .note{font-size:.9rem;color:var(--muted);align-self:center;padding:8px 0;font-style:italic}
-  .loading{color:var(--muted)}
-  [hidden]{display:none!important}
-  footer{color:var(--muted);font-size:.88rem;padding:10px 0 40px}
-    .app img{transition:transform .2s}
-  .app:hover img,.app:focus-within img{transform:scale(1.05)}
-  .topbar{display:flex;justify-content:flex-end;padding-top:20px}
-  .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center;margin:4px 0 30px}
-  .hero header{padding:8px 0 16px;flex-wrap:nowrap}
-  .hero header img{width:64px;height:64px;flex:none}
-  .hero .intro{margin:0}
-  .mgr{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;gap:20px;align-items:flex-start}
-  .mgr img{width:110px;height:auto;flex:none;transition:transform .2s}
-  .mgr:hover img{transform:scale(1.05)}
-  .mgr h2{margin:0 0 4px;font-size:1.25rem}
-  .mgr p{margin:0 0 10px;color:var(--muted)}
-  .mgr ul{margin:0 0 12px;padding-left:18px;color:var(--muted);font-size:.93rem}
-  .mgr .links{margin-top:6px}
-  @media (max-width:820px){ .hero{grid-template-columns:1fr} }
-  @media (max-width:520px){ .mgr{flex-direction:column} .mgr img{width:88px} }
-  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
-  .tabs a{padding:9px 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:600}
-  .tabs a[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
-  .apps.off{display:none}
-  @media (max-width:520px){ .tabs{gap:6px;flex-wrap:wrap} .tabs a{flex:0 1 auto;text-align:center;padding:9px 12px;max-width:100%;overflow-wrap:anywhere} }
-  h3.cat{grid-column:1/-1;margin:14px 0 0;font-size:1.15rem;color:var(--accent-ink)}
-  h3.cat:first-child{margin-top:0}
-  .support{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 24px}
-  .support a{display:flex;align-items:center;gap:14px;padding:15px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;text-decoration:none;color:var(--ink);overflow-wrap:anywhere}
-  .support svg{flex:none;color:var(--accent-ink);background:var(--bg);border-radius:12px;padding:10px;width:44px;height:44px}
-  .support small{display:block;color:var(--muted);font-size:.875rem}
-  .support a:after{content:"";margin-left:auto;flex:none;width:7px;height:7px;border:solid var(--accent-ink);border-width:2px 2px 0 0;transform:rotate(45deg)}
-  .support a:hover,.tabs a:hover{border-color:var(--accent)}
-  a:focus-visible,select:focus-visible{outline:3px solid var(--accent-ink);outline-offset:3px}
-  .tabs a{padding:9px 13px;font-size:.94rem}
-  .tabs a[aria-current="true"],.btn.primary{color:#291706}
-  .apps{grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr))}
-  .app,.mgr,.mgr>div{min-width:0;overflow-wrap:anywhere}
-  .preview{max-width:100%;margin-bottom:20px}
-  .apps .preview{margin-bottom:0}
-  .preview svg{width:96px;height:96px;margin-bottom:10px}
-  .preview .tag{color:var(--accent-ink)}
-  @media(max-width:680px){.support{grid-template-columns:1fr;gap:8px}.support a{padding:12px;gap:10px}}
+:root{--bg:#f8fafc;--card:#fff;--line:#e2e8f0;--ink:#0f172a;--muted:#475569;--warm:#fff7ed;--accent:#9a3412;--edge:#8491a4;--brand:#f97316;--hover:#ea580c}
+.dark{color-scheme:dark;--bg:#020617;--card:#0f172a;--line:#1e293b;--ink:#f8fafc;--muted:#cbd5e1;--warm:#251b19;--accent:#fdba74;--edge:#64748b}
+*{box-sizing:border-box}
+html{scroll-padding-top:88px}
+body{margin:0;background:linear-gradient(155deg,var(--warm),transparent 70%) no-repeat 0 0/100% 810px,var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{width:min(1140px,93%);margin:auto}
+a{color:inherit;text-decoration:none}
+a:hover,summary:hover{color:var(--accent);text-decoration:underline}
+button,input,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--edge);border-radius:8px;max-width:100%;padding:8px}
+button,select,summary{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+svg{width:20px;height:20px;flex:none;color:var(--accent)}
+.topbar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.bar,.brand,.bar nav,.actions,.links,.toolbar,.tabs,footer,.choice{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bar{min-height:64px;gap:18px;padding:9px 0;flex-wrap:nowrap}
+.brand{font-size:20px;letter-spacing:-.7px;font-weight:750;gap:7px}
+.brand svg{width:28px;height:28px}
+.bar nav{font-size:13px;font-weight:500;gap:20px}
+.actions{margin-left:auto;gap:9px;flex-wrap:nowrap}
+#theme{border:0;display:grid;place-items:center}
+#theme svg{color:inherit}
+.dark .sun,html:not(.dark) .moon,#menu{display:none}
+#lang{max-width:112px}
+.hero{text-align:center;padding:clamp(36px,5vw,64px) 0}
+.badge,.tabs a{display:inline-block;font-size:13px;font-weight:600;border-radius:30px;padding:7px 12px}
+.badge{color:var(--accent);background:var(--warm);border:1px solid color-mix(in srgb,var(--accent) 18%,transparent)}
+h1{font-size:clamp(32px,3.55vw,48px);letter-spacing:-.045em;line-height:1.13;margin:23px auto 18px;font-weight:800;text-wrap:balance}
+.hero p{max-width:680px;margin:0 auto 30px;color:var(--muted);font-size:18px;text-wrap:balance}
+.hero .links{justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-weight:600;gap:9px;border-radius:8px;padding:9px 15px;text-align:center}
+.hero .btn{font-size:16px;padding:13px 24px;border:1px solid var(--line);background:var(--card);box-shadow:0 2px 4px #0001}
+.btn.primary,.tabs a[aria-current=true]{background:var(--brand);color:#110b04;border-color:transparent}
+.btn.primary:hover,.tabs a[aria-current=true]:hover{background:var(--hover);color:#080400;text-decoration:none}
+.primary svg{color:inherit}
+.trust,.support,.apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.trust>*,.support a,.app,.mgr,.choice,.fallback-catalog{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 4px #0f172a08;padding:20px}
+.trust>*,.support a,.mgr{display:flex;align-items:flex-start;gap:11px}
+small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+.toolbar{margin:36px 0 20px;justify-content:space-between}
+.tabs{gap:7px;flex:1}
+.tabs a{background:var(--line);padding:8px 11px}
+.search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--edge);border-radius:8px;padding:0 10px}
+.search svg{color:var(--muted);width:17px}
+input{width:190px;border:0;padding:10px 0}
+input::placeholder{color:var(--muted)}
+.apps{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:22px}
+.app{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.app:hover,.app:focus-within{border-color:var(--edge);box-shadow:0 6px 18px #0f172a0d}
+.app img,.app svg{width:44px;height:44px;object-fit:contain}
+h2{font-size:18px;line-height:1.3;letter-spacing:-.025em;margin:15px 0 8px}
+.app p,.mgr p,.fallback-catalog .description,.plat,.note{color:var(--muted);margin:0}
+details p{padding:10px 0}
+summary{color:var(--muted)}
+.plat{margin-top:auto;padding:14px 0;font-size:13px;font-weight:500}
+.app .links{width:100%;border-top:1px solid var(--line);padding-top:14px;gap:9px;font-size:13px}
+.app .btn:not(.primary){padding:6px 0}
+.app .primary{order:2;margin-left:auto;padding:8px 12px}
+.note{width:100%;font-size:12px}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:22px;grid-auto-rows:1fr}
+.results .apps{display:contents}
+.mgr{margin:44px 0 18px;gap:20px}
+.mgr img{width:68px;height:68px}
+.mgr h2{margin-top:0}
+.support{grid-template-columns:repeat(2,minmax(0,1fr))}
+.choice{margin-top:18px}
+.choice a,footer a,.fallback-catalog a{color:var(--accent);text-decoration:underline}
+.choice select{min-width:0}
+footer{padding:30px 0 45px;color:var(--muted)}
+footer strong{margin-right:auto}
+.off,[hidden]{display:none!important}
+@media(max-width:1100px){
+ #menu{display:flex;border:0}
+ .bar nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--card);padding:20px 4%;border-bottom:1px solid var(--line)}
+ .bar nav.open{display:flex}
+ .toolbar{align-items:stretch}
+ .tabs{flex-basis:100%}
+ .search{width:100%}input{width:100%}
+ .trust{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:920px){.apps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){
+ .apps,.support{grid-template-columns:minmax(0,1fr)}
+ .bar,.actions{gap:4px}.actions a{display:none}
+ .brand{font-size:17px}.brand svg{width:22px}
+ #lang{max-width:85px}
+ .hero p{font-size:16px}.hero .btn{width:100%}
+ .trust{gap:9px}.trust>*{display:block;padding:13px}
+ .mgr{flex-direction:column}.toolbar{margin-top:24px}
+ .choice select{width:100%}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-
-<div class="topbar">
-  <div class="lang">
+<header class="topbar"><div class="wrap bar">
+  <a class="brand" href="./"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 22 7v10l-10 5-10-5V7zM2 7l10 5 10-5M12 12v10M7 4.5l10 5"/></svg>PakerSoft</a>
+  <nav id="navigation">
+    <a href="#catalog" data-i="apps">Programy</a>
+    <a href="#manager" data-i="manager">Menedżer</a>
+    <a href="release-status/" data-i="releaseStatus">Status wydań</a>
+    <a href="#about" data-i="about">O projekcie</a>
+    <a href="https://github.com/jkusa87-art?tab=repositories">GitHub</a>
+  </nav>
+  <div class="actions">
+    <button id="theme" data-i-label="dark" aria-pressed="false"><svg class="sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg><svg class="moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></button>
     <select id="lang" data-i-label="language" aria-label="Język / Language"></select>
+    <a class="btn primary" href="#manager" data-i="manager">Menedżer</a>
+    <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
   </div>
-</div>
-
-<div class="hero">
-  <div class="hero-text">
-    <header>
-      <img src="img/paker.png" data-anim="img/paker-anim.webp" alt="Paker">
-      <div>
-        <h1>Paker</h1>
-        <p data-i="sub">Programy, które ułatwiają życie.</p>
-      </div>
-    </header>
-    <p class="intro" data-i="intro">Tworzymy proste, darmowe programy na Windows, Androida i Linuxa – darmowe dla wszystkich, także dla firm, szkół i urzędów. Licencje i dostępność kodu źródłowego zależą od programu.</p>
+</div></header>
+<main class="wrap">
+<section class="hero">
+  <span class="badge" data-i="free">100% darmowe · Bez subskrypcji · Także dla firm i szkół</span>
+  <h1 data-i="sub">Proste programy, które ułatwiają pracę.</h1>
+  <p data-i="lead">Narzędzia PDF, pakiet biurowy, skaner i programy systemowe na Windows, Linux, Android i do przeglądarki.</p>
+  <div class="links">
+    <a class="btn primary" id="hero-download" href="#manager"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span data-i="getManager">Pobierz Menedżer Paker</span></a>
+    <a class="btn" href="#catalog" data-i="browse">Przeglądaj programy</a>
   </div>
-
-  <article class="mgr">
-    <img src="img/menedzer.png" data-anim="img/menedzer-anim.webp" data-i-alt="mgr" alt="Menedżer aplikacji Paker">
-    <div>
-      <h2 data-i="mgr">Menedżer aplikacji Paker</h2>
-      <p class="tag" data-i="mgrTag">Cała rodzina Paker w jednym miejscu</p>
-      <ul>
-        <li data-i="mgr1">Instalowanie programów Paker.</li>
-        <li data-i="mgr2">Sprawdzanie dostępności aktualizacji.</li>
-        <li data-i="mgr3">Uruchamianie zainstalowanych aplikacji.</li>
-      </ul>
-      <div class="plat">Windows 10 / 11 · Android</div>
-      <div class="links">
-        <span class="note" id="mgr-only" data-i="winAndroidOnly" hidden></span>
-        <a class="btn primary" id="mgr-dl" href="https://github.com/jkusa87-art/Paker-Menedzer/releases/latest">Pobierz</a>
-        <a class="btn" href="https://github.com/jkusa87-art/Paker-Menedzer/releases/latest" data-i-title="allVersions">GitHub</a>
-        <a class="btn" id="mgr-feedback" href="feedback/index.html#app=paker-menedzer" data-i="reportApp">Zgłoś uwagi</a>
-      </div>
-    </div>
-  </article>
+</section>
+<div class="trust">
+  <a href="#help" id="privacy-link"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6zM8 12l3 3 5-6"/></svg><span><strong data-i="privacyShort"></strong><small data-i="privacy"></small></span></a>
+  <a href="#about"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-2a6 5 0 0 0-12 0v2M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M17 4q6 3 0 6m1 5q4 1 4 6"/></svg><span><strong data-i="everyone"></strong><small data-i="schools"></small></span></a>
+  <a href="#manager"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4v6h-6M3 20v-6h6M4 9a9 9 0 0 1 17 1M3 14a9 9 0 0 0 17 1"/></svg><span><strong data-i="updates"></strong><small data-i="releaseStatus"></small></span></a>
+  <a href="#catalog"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h8l-1 8 11-13h-9z"/></svg><span><strong data-i="web"></strong><small data-i="inBrowser"></small></span></a>
 </div>
-
-<div class="support">
-  <a href="release-status/"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span><strong data-i="releaseStatus">Dostępność wydań</strong><small data-i="releaseHint">Sprawdź, czy instalatory są dostępne</small></span></a>
-  <a href="feedback/index.html" id="support-feedback"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-1-2V6a2 2 0 0 1 2-2ZM8 9h8M8 13h5"/></svg><span><strong data-i="feedback">Centrum zgłoszeń</strong><small data-i="feedbackHint">Zgłoś błąd lub zaproponuj zmianę</small></span></a>
-</div>
-
+<div class="toolbar" id="catalog" hidden>
 <nav class="tabs" id="tabs" data-i-label="cats"></nav>
-
+  <label class="search"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg><input type="search" id="search" data-i-label="search"></label>
+</div>
+<p role="status" id="empty" hidden data-i="empty"></p>
 <div id="panels">
   <article class="app preview" id="security-preview">
     <svg aria-hidden="true" viewBox="0 0 96 96">
@@ -268,10 +273,45 @@
   </section>
   <!-- CATALOG:END -->
 </div>
-
-
+  <article class="mgr" id="manager">
+    <img src="img/menedzer.png" data-anim="img/menedzer-anim.webp" data-i-alt="mgr" alt="Menedżer aplikacji Paker">
+    <div>
+      <h2 data-i="mgr">Menedżer aplikacji Paker</h2>
+      <p class="tag" data-i="mgrTag">Cała rodzina Paker w jednym miejscu</p>
+      <ul>
+        <li data-i="mgr1">Instalowanie programów Paker.</li>
+        <li data-i="mgr2">Sprawdzanie dostępności aktualizacji.</li>
+        <li data-i="mgr3">Uruchamianie zainstalowanych aplikacji.</li>
+      </ul>
+      <div class="plat">Windows 10 / 11 · Android</div>
+      <div class="links">
+        <span class="note" id="mgr-only" data-i="winAndroidOnly" hidden></span>
+        <a class="btn primary" id="mgr-dl" href="https://github.com/jkusa87-art/Paker-Menedzer/releases/latest">Pobierz</a>
+        <a class="btn" href="https://github.com/jkusa87-art/Paker-Menedzer/releases/latest" data-i-title="allVersions">GitHub</a>
+      </div>
+    </div>
+  </article>
+<section id="about">
+  <h2 data-i="about">O projekcie</h2>
+    <p class="intro" data-i="intro">Tworzymy proste, darmowe programy na Windows, Androida i Linuxa – darmowe dla wszystkich, także dla firm, szkół i urzędów. Licencje i dostępność kodu źródłowego zależą od programu.</p>
+<div class="support">
+  <a href="release-status/"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span><strong data-i="releaseStatus">Dostępność wydań</strong><small data-i="releaseHint">Sprawdź, czy instalatory są dostępne</small></span></a>
+  <a href="feedback/index.html" id="support-feedback"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-1-2V6a2 2 0 0 1 2-2ZM8 9h8M8 13h5"/></svg><span><strong data-i="feedback">Centrum zgłoszeń</strong><small data-i="feedbackHint">Zgłoś błąd lub zaproponuj zmianę</small></span></a>
 </div>
-
+  <div class="choice" id="help" hidden>
+    <select id="product" data-i-label="apps"></select>
+        <a id="mgr-feedback" href="feedback/index.html#app=paker-menedzer" data-i="reportApp">Zgłoś uwagi</a>
+    <a id="policy" data-i="privacy" hidden></a>
+  </div>
+</section>
+<footer>
+  <strong>PakerSoft</strong>
+  <a href="release-status/" data-i="releaseStatus">Status wydań</a>
+  <a href="feedback/index.html" data-i="feedback">Centrum zgłoszeń</a>
+  <a href="#help" id="privacy-index" data-i="privacy" hidden></a>
+  <a href="https://github.com/jkusa87-art?tab=repositories">GitHub</a>
+</footer>
+</main>
 <script src="feedback/report.js"></script>
 <script>
 /* Karty programów powstają z apps.json – tej samej listy, z której korzysta Menedżer na Windows i na Androida.
@@ -282,6 +322,20 @@
   var CODES=['pl','en','de','fr','es','it','pt','nl','cs','sk','uk','ru','tr','zh'];
   var LANG_NAMES={pl:'Polski',en:'English',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',pt:'Português',nl:'Nederlands',cs:'Čeština',sk:'Slovenčina',uk:'Українська',ru:'Русский',tr:'Türkçe',zh:'中文'};
   var UI={
+    apps:["Programy","Apps","Programme","Applications","Programas","Programmi","Aplicações","Apps","Programy","Programy","Програми","Программы","Uygulamalar","应用"],
+    manager:["Menedżer","Manager","Manager","Gestionnaire","Gestor","Gestore","Gestor","Beheerder","Správce","Správca","Менеджер","Менеджер","Yönetici","管理器"],
+    about:["O projekcie","About","Über uns","À propos","Acerca de","Informazioni","Sobre","Over","O projektu","O projekte","Про проєкт","О проекте","Hakkında","关于"],
+    dark:["Tryb ciemny","Dark mode","Dunkelmodus","Mode sombre","Modo oscuro","Modalità scura","Modo escuro","Donkere modus","Tmavý režim","Tmavý režim","Темна тема","Тёмная тема","Koyu mod","深色模式"],
+    search:["Szukaj programu…","Search apps…","Programme suchen…","Rechercher…","Buscar programas…","Cerca programmi…","Pesquisar…","Apps zoeken…","Hledat…","Hľadať…","Пошук програм…","Поиск программ…","Uygulama ara…","搜索应用…"],
+    empty:["Brak wyników. Spróbuj innej nazwy.","No matches. Try another name.","Keine Treffer.","Aucun résultat.","Sin resultados.","Nessun risultato.","Sem resultados.","Geen resultaten.","Žádné výsledky.","Žiadne výsledky.","Нічого не знайдено.","Ничего не найдено.","Sonuç yok.","没有结果"],
+    browse:["Przeglądaj programy","Browse apps","Programme ansehen","Voir les applications","Ver programas","Sfoglia programmi","Ver aplicações","Apps bekijken","Procházet programy","Prehliadať programy","Переглянути програми","Все программы","Uygulamalara göz at","浏览应用"],
+    privacyShort:["Prywatność","Privacy","Datenschutz","Confidentialité","Privacidad","Privacy","Privacidade","Privacy","Soukromí","Súkromie","Приватність","Конфиденциальность","Gizlilik","隐私"],
+    everyone:["Dla każdego","For everyone","Für alle","Pour tous","Para todos","Per tutti","Para todos","Voor iedereen","Pro všechny","Pre všetkých","Для всіх","Для всех","Herkes için","适合所有人"],
+    schools:["Także dla firm i szkół","For businesses and schools too","Auch für Firmen und Schulen","Écoles et entreprises incluses","También empresas y escuelas","Anche per aziende e scuole","Também para empresas e escolas","Ook voor bedrijven en scholen","I pro firmy a školy","Aj pre firmy a školy","Також для компаній і шкіл","Также для компаний и школ","Şirketler ve okullar dahil","包括企业和学校"],
+    updates:["Aktualizacje","Updates","Updates","Mises à jour","Actualizaciones","Aggiornamenti","Atualizações","Updates","Aktualizace","Aktualizácie","Оновлення","Обновления","Güncellemeler","更新"],
+    web:["Bez instalacji","No installation","Ohne Installation","Sans installation","Sin instalación","Senza installazione","Sem instalação","Geen installatie","Bez instalace","Bez inštalácie","Без встановлення","Без установки","Kurulum gerekmez","无需安装"],
+    free:["100% darmowe · Bez subskrypcji · Także dla firm i szkół","100% free · No subscriptions · Businesses and schools included","Kostenlos · Ohne Abo","Gratuit · Sans abonnement","Gratis · Sin suscripción","Gratis · Senza abbonamento","Grátis · Sem assinatura","Gratis · Zonder abonnement","Zdarma · Bez předplatného","Zadarmo · Bez predplatného","Безкоштовно · Без підписки","Бесплатно · Без подписки","Ücretsiz · Abonelik yok","免费 · 无需订阅"],
+    lead:["Narzędzia PDF, pakiet biurowy, skaner i programy systemowe na Windows, Linux, Android i do przeglądarki.","PDF tools, office apps, a scanner and system utilities for Windows, Linux, Android and the web.","PDF, Office, Scanner und Systemtools für Windows, Linux, Android und das Web.","PDF, bureautique, scanner et utilitaires pour Windows, Linux, Android et le Web.","PDF, ofimática, escáner y utilidades para Windows, Linux, Android y la web.","PDF, ufficio, scanner e utilità per Windows, Linux, Android e web.","PDF, escritório, scanner e utilitários para Windows, Linux, Android e web.","PDF, kantoorsoftware, scanner en tools voor Windows, Linux, Android en het web.","PDF, kancelář, skener a nástroje pro Windows, Linux, Android a web.","PDF, kancelária, skener a nástroje pre Windows, Linux, Android a web.","PDF, офіс, сканер та утиліти для Windows, Linux, Android і браузера.","PDF, офис, сканер и утилиты для Windows, Linux, Android и браузера.","Windows, Linux, Android ve web için PDF, ofis, tarayıcı ve sistem araçları.","适用于 Windows、Linux、Android 和网页的 PDF、办公、扫描和系统工具。"],
     reportApp:["Zgłoś uwagi","Feedback","Feedback","Commentaires","Comentarios","Feedback","Feedback","Feedback","Zpětná vazba","Spätná väzba","Відгук","Обратная связь","Geri bildirim","反馈"],
     releaseStatus:["Dostępność wydań","Release status","Versionsstatus","État des versions","Estado de versiones","Stato delle versioni","Estado das versões","Releasestatus","Stav vydání","Stav vydaní","Стан випусків","Статус выпусков","Sürüm durumu","发布状态"],
     releaseHint:["Sprawdź, czy instalatory są dostępne","Check installer availability","Verfügbarkeit der Installationsdateien prüfen","Vérifier la disponibilité des installateurs","Comprueba la disponibilidad de instaladores","Verifica la disponibilità degli installer","Verifique a disponibilidade dos instaladores","Controleer of installatiebestanden beschikbaar zijn","Ověřte dostupnost instalačních souborů","Overte dostupnosť inštalačných súborov","Перевірте доступність інсталяторів","Проверьте доступность установщиков","Kurulum dosyalarının erişilebilirliğini kontrol edin","检查安装程序是否可用"],
@@ -291,7 +345,7 @@
     securityHint:["Sprawdź, czy wiadomość zawiera typowe sygnały oszustwa. Demo działa lokalnie w przeglądarce.","Check a message for common signs of fraud. The demo runs locally in your browser.","Prüfe Nachrichten auf typische Betrugsmerkmale. Die Demo läuft lokal im Browser.","Repérez les signes de fraude dans un message. La démo fonctionne localement dans votre navigateur.","Busca indicios de fraude en un mensaje. La demo se ejecuta localmente en tu navegador.","Cerca indizi di truffa in un messaggio. La demo funziona localmente nel browser.","Procure sinais de fraude numa mensagem. A demonstração é executada localmente no navegador.","Controleer een bericht op tekenen van fraude. De demo draait lokaal in je browser.","Zkontrolujte zprávu na známky podvodu. Ukázka běží místně v prohlížeči.","Skontrolujte správu na príznaky podvodu. Ukážka beží lokálne v prehliadači.","Перевірте повідомлення на ознаки шахрайства. Демо працює локально в браузері.","Проверьте сообщение на признаки мошенничества. Демо работает локально в браузере.","Mesajdaki dolandırıcılık işaretlerini kontrol edin. Demo tarayıcınızda yerel olarak çalışır.","检查消息中是否有常见的诈骗迹象。演示在浏览器本地运行。"],
     demo:["Otwórz demo","Open demo","Demo öffnen","Ouvrir la démo","Abrir demo","Apri demo","Abrir demonstração","Demo openen","Otevřít ukázku","Otvoriť ukážku","Відкрити демо","Открыть демо","Demoyu aç","打开演示"],
     title:['Paker – darmowe programy, które ułatwiają życie','Paker – free apps that make life easier','Paker – kostenlose Programme, die das Leben leichter machen','Paker – des logiciels gratuits qui facilitent la vie','Paker – programas gratuitos que facilitan la vida','Paker – programmi gratuiti che semplificano la vita','Paker – programas gratuitos que facilitam a vida','Paker – gratis programma’s die het leven makkelijker maken','Paker – bezplatné programy, které usnadňují život','Paker – bezplatné programy, ktoré uľahčujú život','Paker – безкоштовні програми, які полегшують життя','Paker – бесплатные программы, которые облегчают жизнь','Paker – hayatı kolaylaştıran ücretsiz programlar','Paker – 让生活更轻松的免费软件'],
-    sub:['Programy, które ułatwiają życie.','Apps that make life easier.','Programme, die das Leben leichter machen.','Des logiciels qui facilitent la vie.','Programas que facilitan la vida.','Programmi che semplificano la vita.','Programas que facilitam a vida.','Programma’s die het leven makkelijker maken.','Programy, které usnadňují život.','Programy, ktoré uľahčujú život.','Програми, які полегшують життя.','Программы, которые облегчают жизнь.','Hayatı kolaylaştıran programlar.','让生活更轻松的软件。'],
+    sub:['Proste programy, które ułatwiają pracę.','Apps that make life easier.','Programme, die das Leben leichter machen.','Des logiciels qui facilitent la vie.','Programas que facilitan la vida.','Programmi che semplificano la vita.','Programas que facilitam a vida.','Programma’s die het leven makkelijker maken.','Programy, které usnadňují život.','Programy, ktoré uľahčujú život.','Програми, які полегшують життя.','Программы, которые облегчают жизнь.','Hayatı kolaylaştıran programlar.','让生活更轻松的软件。'],
     intro:["Tworzymy proste, darmowe programy na Windows, Androida i Linuxa – darmowe dla wszystkich, także dla firm, szkół i urzędów. Licencje i dostępność kodu źródłowego zależą od programu.","We make simple, free apps for Windows, Android and Linux – free for everyone, including businesses, schools and public offices. Licenses and source code availability vary by program.","Wir entwickeln einfache, kostenlose Programme für Windows, Android und Linux – kostenlos für alle, auch für Firmen, Schulen und Behörden. Lizenzen und Verfügbarkeit des Quellcodes hängen vom Programm ab.","Nous créons des logiciels simples et gratuits pour Windows, Android et Linux – gratuits pour tous, y compris les entreprises, les écoles et les administrations. Les licences et la disponibilité du code source varient selon le logiciel.","Creamos programas sencillos y gratuitos para Windows, Android y Linux, gratis para todos, también para empresas, escuelas y administraciones. Las licencias y la disponibilidad del código fuente dependen del programa.","Creiamo programmi semplici e gratuiti per Windows, Android e Linux – gratis per tutti, anche per aziende, scuole ed enti pubblici. Le licenze e la disponibilità del codice sorgente variano in base al programma.","Criamos programas simples e gratuitos para Windows, Android e Linux – grátis para todos, inclusive empresas, escolas e órgãos públicos. As licenças e a disponibilidade do código-fonte variam conforme o programa.","We maken eenvoudige, gratis programma’s voor Windows, Android en Linux – gratis voor iedereen, ook voor bedrijven, scholen en overheden. Licenties en beschikbaarheid van de broncode verschillen per programma.","Tvoříme jednoduché bezplatné programy pro Windows, Android a Linux – zdarma pro všechny, i pro firmy, školy a úřady. Licence a dostupnost zdrojového kódu závisí na programu.","Tvoríme jednoduché bezplatné programy pre Windows, Android a Linux – zadarmo pre všetkých, aj pre firmy, školy a úrady. Licencie a dostupnosť zdrojového kódu závisia od programu.","Ми створюємо прості безкоштовні програми для Windows, Android і Linux – для всіх, зокрема для компаній, шкіл і установ. Ліцензії та доступність вихідного коду залежать від програми.","Мы создаём простые бесплатные программы для Windows, Android и Linux – для всех, в том числе для компаний, школ и учреждений. Лицензии и доступность исходного кода зависят от программы.","Windows, Android ve Linux için basit, ücretsiz programlar yapıyoruz – şirketler, okullar ve kamu kurumları dahil herkes için ücretsiz. Lisanslar ve kaynak kodunun erişilebilirliği programa göre değişir.","我们为 Windows、Android 和 Linux 制作简单的免费软件，供个人、企业、学校和政府机构免费使用。许可证及源代码的可用性因程序而异。"],
     mgr:['Menedżer aplikacji Paker','Paker App Manager','Paker-App-Manager','Gestionnaire d’applis Paker','Gestor de aplicaciones Paker','Gestore app Paker','Gerenciador de apps Paker','Paker-appbeheer','Správce aplikací Paker','Správca aplikácií Paker','Менеджер застосунків Paker','Менеджер приложений Paker','Paker Uygulama Yöneticisi','Paker 应用管理器'],
     mgrTag:['Cała rodzina Paker w jednym miejscu','The whole Paker family in one place','Die ganze Paker-Familie an einem Ort','Toute la famille Paker au même endroit','Toda la familia Paker en un solo lugar','Tutta la famiglia Paker in un unico posto','Toda a família Paker num só lugar','De hele Paker-familie op één plek','Celá rodina Paker na jednom místě','Celá rodina Paker na jednom mieste','Уся родина Paker в одному місці','Всё семейство Paker в одном месте','Tüm Paker ailesi tek yerde','整个 Paker 系列,一处搞定'],
@@ -340,6 +394,8 @@
   function nameOf(app){ return tx(app.names) || (lang==='pl' ? app.name : app.nameEn||app.name); }
   function translateStatic(){
     document.documentElement.lang=lang;
+    search.placeholder=t('search');
+    UI.getManager=CODES.map((c,i)=>i===0?'Pobierz Menedżer Paker':UI.download[i]+' · '+UI.mgr[i]);
     document.title=t('title');
     document.querySelectorAll('[data-i]').forEach(function(e){ e.textContent=t(e.getAttribute('data-i')); });
     document.querySelectorAll('[data-i-title]').forEach(function(e){ e.title=t(e.getAttribute('data-i-title')); });
@@ -425,8 +481,8 @@
     if(app.anim) img.setAttribute('data-anim',local(app.anim));
     box.appendChild(img);
     box.appendChild(el('h2','',name));
-    box.appendChild(el('p','tag',cap(tx(app.tagline))));
-    box.appendChild(el('p','',tx(app.about||app.description)));
+    box.dataset.terms=[name,tx(app.tagline),tx(app.about),tx(app.description),tx(app.platforms),tx(app.group)].join(' ');
+    var info=el('details'); info.appendChild(el('summary','',cap(tx(app.tagline))||tx(app.description))); info.appendChild(el('p','',tx(app.about||app.description))); box.appendChild(info);
 
     var files=filesOf(app), web=app.web, pf=app.platforms ? tx(app.platforms) : '';
     if(!pf){
@@ -453,10 +509,48 @@
       }
       if(app.repo){ var g=button(links,GH+app.repo+'/releases/latest','GitHub'); g.title=t('allPlatforms'); }
     }
-    button(links,feedbackLink(app.id),t('reportApp'));
     box.appendChild(links);
-    if(app.privacy){ var s=el('div','small'), p=el('a','',t('privacy')); p.href=app.privacy; s.appendChild(p); box.appendChild(s); }
     return box;
+  }
+
+  const byId=id=>document.getElementById(id);
+  const theme=byId('theme'), menu=byId('menu'), search=byId('search');
+  theme.setAttribute('aria-pressed',document.documentElement.classList.contains('dark'));
+  theme.onclick=function(){
+    const dark=document.documentElement.classList.toggle('dark');
+    theme.setAttribute('aria-pressed',dark);
+    try { localStorage.setItem('theme',dark?'dark':'light'); } catch(e) {}
+  };
+  function toggleMenu(open){
+    byId('navigation').classList.toggle('open',open);
+    menu.setAttribute('aria-expanded',open);
+  }
+  menu.onclick=()=>toggleMenu(menu.getAttribute('aria-expanded')!=='true');
+  document.addEventListener('click',e=>{ if(!menu.contains(e.target)) toggleMenu(false); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') toggleMenu(false); });
+  function help(apps){
+    const select=byId('product'), previous=select.value;
+    select.replaceChildren(new Option(t('mgr'),'paker-menedzer'));
+    apps.slice().sort((a,b)=>nameOf(a).localeCompare(nameOf(b),lang)).forEach(a=>select.add(new Option(nameOf(a),a.id)));
+    if(previous) select.value=previous;
+    select.onchange=function(){
+      const item=apps.find(a=>a.id===select.value);
+      byId('mgr-feedback').href=feedbackLink(select.value);
+      byId('policy').hidden=!item?.privacy;
+      if(item?.privacy) byId('policy').href=item.privacy;
+      else byId('policy').removeAttribute('href');
+    };
+    select.onchange();
+    const privacy=byId('privacy-index');
+    privacy.hidden=!apps.some(a=>a.privacy);
+    privacy.onclick=byId('privacy-link').onclick=function(){
+      if(byId('policy').hidden) select.value=apps.find(a=>a.privacy)?.id||'paker-menedzer';
+      select.onchange();
+    };
+    byId('help').hidden=false;
+  }
+  function normalize(value){
+    return value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l');
   }
 
   function render(data,os){
@@ -476,22 +570,32 @@
       var id=TABS[c.id]||c.id, tab=el('a','',tx(c.name)); tab.href='#'+id; tabs.appendChild(tab); links.push(tab);
       var panel=el('div','apps'); panel.id=id; host.appendChild(panel); panels.push(panel);
       if(includePreview) panel.appendChild(preview);
-      var group='';
       apps.forEach(function(a){
-        if(a.group && a.group.pl!==group){ group=a.group.pl; panel.appendChild(el('h3','cat',tx(a.group))); }
         panel.appendChild(card(a,os));
       });
     });
     if(showPreview&&!preview.parentNode) host.appendChild(preview);
-    /* Zakładka jest w adresie, więc można do niej linkować. */
+    help(data.apps);
+    byId('catalog').hidden=false;
+    const cards=Array.from(host.querySelectorAll('.app'));
+    const terms=cards.map(a=>normalize(a.dataset.terms||a.textContent));
     function show(){
-      var id=location.hash.slice(1);
-      if(!panels.some(function(p){ return p.id===id; })) id=panels.length?panels[0].id:'';
-      panels.forEach(function(p){ p.classList.toggle('off', p.id!==id); });
-      links.forEach(function(a){ a.setAttribute('aria-current', a.hash==='#'+id); });
+      const query=normalize(search.value.trim());
+      let id=location.hash.slice(1);
+      if(!panels.some(p=>p.id===id)) id=panels[0]?.id;
+      host.classList.toggle('results',!!query);
+      panels.forEach(p=>p.classList.toggle('off',!query && p.id!==id));
+      links.forEach(a=>a.setAttribute('aria-current',!query && a.hash==='#'+id));
+      cards.forEach((card,i)=>card.hidden=!!query&&!terms[i].includes(query));
+      byId('empty').hidden=!query||cards.some(card=>!card.hidden);
     }
-    // bez przewijania strony po kliknięciu zakładki
-    links.forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); history.replaceState(null,'',a.hash); show(); }); });
+    search.oninput=show;
+    links.forEach(a=>a.onclick=function(e){
+      e.preventDefault();
+      search.value='';
+      history.replaceState(null,'',a.hash);
+      show();
+    });
     window.onhashchange=show;
     show();
   }
@@ -517,6 +621,7 @@
     var f={windows:'Paker-Menedzer-Windows.exe', android:'Paker-Menedzer-Android.apk'};
     if(f[os]) download(a,os,{repo:repo, name:f[os]});
     else if(os){ a.hidden=true; var n=document.getElementById('mgr-only'); n.hidden=false; }
+    if(f[os]) byId('hero-download').href=a.href; else byId('hero-download').querySelector('span').textContent=t('mgr');
   }
 
   var DATA=null, OS='', FAILED=false;
