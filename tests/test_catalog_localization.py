@@ -136,6 +136,22 @@ assert.ok(!api.emailLink('bug').includes('private'));
         self.assertNotIn("<form", notice)
 
 
+    def test_feedback_ui_workflow(self):
+        import subprocess
+        from pathlib import Path
+        root = Path(__file__).resolve().parents[1]
+        subprocess.run(["node", str(root / "tests" / "test_feedback_ui.cjs")], cwd=root, check=True)
+
+    def test_feedback_sitemap_and_canonical(self):
+        from pathlib import Path
+        from xml.etree import ElementTree
+        root = Path(__file__).resolve().parents[1]
+        urls = [e.text for e in ElementTree.parse(root / "sitemap.xml").findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+        for file, url in [("index.html", "https://pakersoft.com/feedback/"), ("privacy.html", "https://pakersoft.com/feedback/privacy.html")]:
+            self.assertEqual(1, urls.count(url))
+            self.assertIn(f'<link rel="canonical" href="{url}">', (root / "feedback" / file).read_text(encoding="utf-8"))
+
+
 def catalog_identity_errors(catalog):
     """Reject ambiguous update identities before the manifest is published."""
     import re

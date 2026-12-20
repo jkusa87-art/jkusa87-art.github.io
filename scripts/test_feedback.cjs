@@ -80,11 +80,11 @@ test('feedback browser preview supports valid diagnostics and rejects malformed 
   const html=fs.readFileSync('feedback/index.html','utf8');
   const elements=new Map();
   function element(key){
-    if(!elements.has(key))elements.set(key,{value:'',textContent:'',hidden:true,events:{},focus(){},select(){},addEventListener(k,f){this.events[k]=f;}});
+    if(!elements.has(key))elements.set(key,{value:'',textContent:'',hidden:true,checked:false,maxLength:({description:4000,steps:2000,diagnostics:100000})[key],events:{},attributes:{},children:[],focus(){},select(){},replaceChildren(...nodes){this.children=nodes;},setAttribute(k,v){this.attributes[k]=v;},removeAttribute(k){delete this.attributes[k];},closest(){return element('diagnostics-section');},addEventListener(k,f){this.events[k]=f;}});
     return elements.get(key);
   }
   const translations=[...html.matchAll(/data-text="([^"]+)"/g)].map(m=>({dataset:{text:m[1]},textContent:''}));
-  const context=vm.createContext({PakerFeedback:require('../feedback/report.js'),location:{hash:'#lang=pl'},navigator:{language:'pl'},localStorage:{getItem(){return '';}},document:{getElementById:element,documentElement:{},querySelectorAll(){return translations;}}});
+  const context=vm.createContext({PakerFeedback:require('../feedback/report.js'),location:{hash:'#lang=pl'},navigator:{language:'pl'},localStorage:{getItem(){return '';}},document:{getElementById:element,documentElement:{},createElement(){return {textContent:''};},querySelectorAll(){return translations;}}});
   vm.runInContext(fs.readFileSync('feedback/ui.js','utf8'),context);
   assert.ok(translations.every(n=>typeof n.textContent==='string'&&n.textContent.length));
   for(const [k,v] of Object.entries(sample))element(k).value=v;
@@ -93,12 +93,18 @@ test('feedback browser preview supports valid diagnostics and rejects malformed 
   submit();
   assert.equal(element('result').hidden,false);
   assert.equal(JSON.parse(element('output').value).schema,'paker-feedback/2');
+  assert.equal(element('share-actions').hidden,true);
+  element('reviewed').checked=true; element('reviewed').events.change();
+  assert.equal(element('share-actions').hidden,false);
   element('diagnostics').value='{oops';
   element('form').events.input();
   assert.equal(element('result').hidden,true);
   submit();
   assert.equal(element('output').value,'');
   assert.match(element('status').textContent,/JSON/);
+  assert.equal(element('diagnostics-section').open,true);
+  assert.equal(element('diagnostics').attributes['aria-invalid'],'true');
+  assert.equal(element('reviewed').checked,false);
   element('lang').value='en';element('lang').events.change();
   assert.ok(translations.every(n=>typeof n.textContent==='string'&&n.textContent.length));
 });
