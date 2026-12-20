@@ -6,7 +6,7 @@ Każdy program z rodziny Paker wygląda, instaluje się i zachowuje tak samo. Te
 
 1. **Jedno źródło prawdy.** Nazwa, opis, ikona, animacja, platformy i linki programu są zapisane raz, w `apps.json` na tej stronie. Strona, Menedżer Paker na Windows i Menedżer na Androida czytają ten sam plik. Zmiana w jednym miejscu zmienia wszystko.
 2. **Nazwa.** Zawsze „<Nazwa> by Paker”, przetłumaczona na 14 języków w polu `names`. Wyjątek stały: po polsku „QR Skaner i Generator by Paker”.
-3. **Autor.** Jedynym autorem jest jkusa87-art. W kodzie, plikach, opisach, licencjach, instalatorach i historii commitów nie ma innych autorów ani współautorów.
+3. **Autor i wydawca.** Aplikacje własne publikuje jkusa87-art. Zachowujemy istniejące informacje o współautorach, pochodzeniu kodu, bibliotekach, licencjach i wymaganych atrybucjach; nie zmieniamy historycznego autorstwa.
 4. **E-mail w commitach.** Wyłącznie adres noreply GitHuba: `282698470+jkusa87-art@users.noreply.github.com`. Nigdy adres prywatny.
 5. **Platformy.** Każdy program powstaje na Windows i Androida; macOS tam, gdzie się da; Linux (AppImage) i wersja w przeglądarce jako dodatek, jeśli technologia na to pozwala.
 6. **Bez konta i bez opłat.** Programy są darmowe, działają bez logowania, a dane zostają na urządzeniu użytkownika.
@@ -120,7 +120,7 @@ Wpis w `apps.json` ma pola: `id`, `name`, `nameEn`, `names`, `tagline`, `descrip
 - Pliki wydania o stałych nazwach: `<Nazwa>-Windows.exe`, `<Nazwa>-Android.apk`, `<Nazwa>-Linux.AppImage`, `<Nazwa>-macOS-AppleSilicon.dmg`.
 - Ta sama wersja w programie, instalatorze, APK i wydaniu.
 - „O programie”: nazwa, wersja, autor jkusa87-art, licencja, link do strony i repozytorium.
-- Commity: autor i commiter jkusa87-art z adresem noreply GitHuba, opisy po polsku, bez linii `Co-Authored-By`.
+- Commity: adres noreply GitHuba, opisy po polsku; prawdziwe informacje o autorstwie i współautorstwie pozostają zachowane.
 
 ## 8. Lista kontrolna przed wydaniem
 
@@ -131,7 +131,7 @@ Wpis w `apps.json` ma pola: `id`, `name`, `nameEn`, `names`, `tagline`, `descrip
 - [ ] „Ostatnio otwierane” i podobne listy: 3 pozycje, reszta pod „Pokaż więcej”
 - [ ] Pasek banerowy na dole
 - [ ] Windows, Android (macOS, Linux tam, gdzie się da)
-- [ ] Autor tylko jkusa87-art, adres noreply, brak innych autorów w plikach i historii
+- [ ] Wydawca jkusa87-art, adres noreply; zachowane licencje i atrybucje
 
 
 ## 9. Asystent AI by Paker – standard docelowy
@@ -165,3 +165,22 @@ Wszystkie aplikacje rodziny Paker mają docelowo oferować wspólnego asystenta.
 - Zmiany standardu najpierw dokumentujemy, następnie wdrażamy we wspólnych komponentach i aplikacjach. Nie zastępujemy istniejących zasad bez uzgodnienia.
 - Docelowo każde repozytorium odsyła do tego dokumentu i ma testy zgodności adekwatne do platformy. Odstępstwa i brakujące funkcje zapisujemy jawnie.
 - Wdrożenie asystenta nie oznacza automatycznego wydania wszystkich aplikacji; każda przechodzi własne testy regresji i aktualizacji.
+
+## 11. Kontrakt dystrybucji i bezpiecznej aktualizacji
+
+Dotyczy wszystkich aplikacji z wpisem instalacyjnym w `apps.json`. Nie zastępuje wymagań certyfikacji poszczególnych systemów.
+
+- Zachowujemy istniejące identyfikatory pakietu Android, nazwy plików instalacyjnych (w tym starszy, jawny szablon `{version}`), identyfikator deinstalacji Windows i dane użytkownika. Nie zmieniamy ich przy refaktoryzacji lub zmianie UI.
+- Wydanie stabilne ma wszystkie deklarowane pliki gotowe przed publikacją. ZIP/MSIX/portable może być dodatkowym plikiem, ale nie może zastępować instalatora wskazanego przez katalog. Gdy platforma nie jest jeszcze gotowa, nie deklarujemy jej jako dostępnej.
+- Budowanie na poszczególnych platformach i testy odbywają się przed publikacją. Artefakty trafiają do wersji roboczej (draft), a dopiero kompletny i sprawdzony zestaw zostaje oznaczony jako najnowsza stabilna wersja. Nie podmieniamy plików już opublikowanych.
+- Każde wydanie zawiera `SHA256SUMS.txt`; Menedżer sprawdza dokładny plik, rozmiar i SHA-256 z metadanych GitHub Releases. Brak pliku, skrótu lub zgodności blokuje instalację. Sam SHA-256 nie jest podpisem wydawcy; niezależny podpis manifestu pozostaje osobnym etapem.
+- APK: zweryfikować nazwę pakietu, versionName, rosnący versionCode i podpis za pomocą `apksigner`; porównać certyfikat z ostatnią publiczną wersją. Nie publikować APK z nowym kluczem ani kluczem debug w miejsce produkcyjnego. Klucze pozostają wyłącznie w zabezpieczonych sekretach wydawcy. Nie omijać Play Protect.
+- Windows: sprawdzić w izolowanym środowisku tryb interaktywny, `/S`, wykrywanie wersji, uruchamianie, aktualizację poprzedniej wersji i deinstalację. Podpis Authenticode, gdy dostępny, weryfikować przed publikacją; brak certyfikatu jawnie dokumentować. Nie obchodzić SmartScreen.
+- Kod projektu, katalog, wersja aplikacji oraz metadane wydania muszą opisywać ten sam zestaw funkcji. Zachowywać wymagane atrybucje, licencje i informacje o zewnętrznych bibliotekach; nie usuwać ich w ramach ujednolicania autorstwa.
+- Wspólny katalog ma unikalne identyfikatory, znane kategorie i jawne nazwy instalatorów. `python scripts/audit_releases.py --catalog apps.json` sprawdza najnowsze wydania ze wszystkich platform deklarowanych jako pobieralne. Kontrola jest tylko odczytowa; błędy są raportowane, nie są automatycznie naprawiane ani nie wyłączają zabezpieczeń. Weryfikacja metadanych nie zastępuje sprawdzenia podpisu binarnego ani instalacji na urządzeniu.
+
+### Kontrola przed wydaniem
+- [ ] Wszystkie zgłoszone platformy mają gotowe i zweryfikowane artefakty.
+- [ ] APK aktualizuje poprzednią wersję z tym samym podpisem; Windows zachowuje tożsamość instalacji.
+- [ ] Katalog i metadane zgadzają się z faktycznymi plikami oraz wersją.
+- [ ] Testy regresji, tryb offline, języki i motywy nie mają regresji.
