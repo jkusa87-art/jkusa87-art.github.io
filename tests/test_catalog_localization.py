@@ -73,28 +73,15 @@ class LocalizedCatalogTests(unittest.TestCase):
         data["apps"][0]["web"] = "https://jkusa87-art.github.io/gry/#szachy"
         self.assertIn('href="https://pakersoft.com/gry/#szachy"', render(data))
 
-    def test_native_preview_assets(self):
+    def test_original_catalog_art_no_generated_previews(self):
         import json
-        import struct
         from pathlib import Path
-        from urllib.parse import urlparse
         root = Path(__file__).resolve().parents[1]
         data = json.loads((root / "apps.json").read_text(encoding="utf-8"))
         for app in data["apps"]:
-            if not app.get("anim"):
-                self.assertFalse(app.get("animGif"))
-                continue
-            url = app.get("animGif")
-            self.assertIsNotNone(url, app["id"])
-            self.assertEqual(url, app["anim"].replace(".webp", ".gif"))
-            path = urlparse(url).path
-            self.assertRegex(path, r"^/(?:gry/)?img/[a-z0-9-]+-anim\.gif$")
-            payload = (root / path.lstrip("/")).read_bytes()
-            self.assertLessEqual(len(payload), 256 * 1024)
-            self.assertIn(payload[:6], (b"GIF87a", b"GIF89a"))
-            width, height = struct.unpack_from("<HH", payload, 6)
-            self.assertTrue(1 <= width <= 128 and 1 <= height <= 128)
-            self.assertEqual(payload[-1], 0x3B)
+            self.assertNotIn("animGif", app, app["id"])
+            for field in ("icon", "anim"):
+                self.assertNotIn("-premium", app.get(field) or "", app["id"])
 
     def test_feedback_mailto_uses_only_fixed_address_and_category(self):
         import subprocess
@@ -190,7 +177,7 @@ def catalog_media_errors(catalog, root):
                 # The separately branded Termo S0-40 is currently iconless.
                 if field == "icon" and ident != "termo-s0-40":
                     errors.append(f"{ident}: missing icon")
-                elif field != "icon" and (app.get("anim") or app.get("animGif")):
+                elif field == "anim" and app.get("animGif"):
                     errors.append(f"{ident}: missing {field}")
                 continue
             try:
