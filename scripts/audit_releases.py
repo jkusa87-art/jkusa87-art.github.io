@@ -12,6 +12,13 @@ REPO = re.compile(r"jkusa87-art/[a-zA-Z0-9][a-zA-Z0-9_.-]{0,99}", re.I)
 TAG = re.compile(r"[vV]?[0-9]+\.[0-9]+(?:\.[0-9]+){0,2}")
 ASSET = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_.-]{0,199}")
 DIGEST = re.compile(r"sha256:[0-9a-f]{64}", re.I)
+MANAGER_REPO = "jkusa87-art/Paker-Menedzer"
+MANAGER_TARGETS = (
+    ("paker-manager", "Windows", MANAGER_REPO, "Paker-Menedzer-Windows.exe"),
+    ("paker-manager", "Windows", MANAGER_REPO, "PakerMenedzer-Setup-{version}.exe"),
+    ("paker-manager", "Android", MANAGER_REPO, "Paker-Menedzer-Android.apk"),
+    ("paker-manager", "manifest", MANAGER_REPO, "SHA256SUMS.txt"),
+)
 EXTENSIONS = {"Windows": ".exe", "windows": ".zip", "Android": ".apk", "linux": ".AppImage", "mac-arm": ".dmg", "mac-x86": ".dmg"}
 
 
@@ -101,7 +108,7 @@ def public_repositories():
 def discover(catalog, repositories, fetch=latest):
     registered = {repo.casefold() for _, _, repo, _ in targets(catalog)}
     # Manager uses its separate self-update flow, not a catalog tile.
-    registered.add("jkusa87-art/paker-menedzer")
+    registered.add(MANAGER_REPO.casefold())
     candidates = sorted({r for r in repositories if REPO.fullmatch(r) and r.casefold() not in registered})
     def check(repo):
         try:
@@ -123,8 +130,10 @@ def discover(catalog, repositories, fetch=latest):
         return [r for r in executor.map(check, candidates) if r is not None]
 
 
-def audit(catalog, fetch=latest):
+def audit(catalog, fetch=latest, include_manager=False):
     checks = list(targets(catalog))
+    if include_manager:
+        checks.extend(MANAGER_TARGETS)
     repos = sorted({entry[2] for entry in checks})
     def get(repo):
         try:
@@ -148,7 +157,7 @@ def main():
     parser.add_argument("--discover", action="store_true")
     args = parser.parse_args()
     catalog = json.loads(args.catalog.read_text(encoding="utf-8-sig"))
-    results = audit(catalog)
+    results = audit(catalog, include_manager=True)
     discoveries = discover(catalog, public_repositories()) if args.discover else []
     for item in discoveries:
         print(f"{item['status']}: {item['repo']} {item.get('tag', '')}")
