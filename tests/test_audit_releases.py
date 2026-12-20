@@ -43,7 +43,8 @@ class AuditTests(unittest.TestCase):
 
     def test_self_update_both_platforms(self):
         assets = []
-        for _, _, _, name in SELF_TARGETS:
+        for _, _, _, template in SELF_TARGETS:
+            name = template.replace("{version}", "1.0.1")
             assets.append({**ASSET, "name": name, "browser_download_url": f"https://github.com/{MANAGER_REPO}/releases/download/v1.0.1/{name}"})
         seen = []
         def fetch(repo):
@@ -51,7 +52,7 @@ class AuditTests(unittest.TestCase):
             return {**RELEASE, "assets": assets}
         results = audit({"format":1,"apps":[]}, fetch, include_self=True)
         self.assertEqual(seen,[MANAGER_REPO])
-        self.assertEqual([(r["platform"],r["status"]) for r in results],[("Windows","OK"),("Android","OK")])
+        self.assertEqual([(r["platform"],r["status"]) for r in results],[("Windows","OK"),("Android","OK"),("Windows setup","OK"),("SHA-256 manifest","OK")])
 
     def test_self_update_missing_platform(self):
         name = SELF_TARGETS[0][3]
@@ -73,3 +74,13 @@ class AuditTests(unittest.TestCase):
 
     def test_size_cap(self):
         self.assertNotEqual(check_release(REPO, ASSET["name"], {**RELEASE,"assets":[{**ASSET,"size":MAX_ASSET_SIZE+1}]})[2],"OK")
+
+    def test_self_update_missing_distribution_manifest(self):
+        tag = "v1.2.18"
+        assets = []
+        for _, _, _, template in SELF_TARGETS[:-1]:
+            name = template.replace("{version}", tag[1:])
+            assets.append({**ASSET, "name": name, "browser_download_url": f"https://github.com/{MANAGER_REPO}/releases/download/{tag}/{name}"})
+        results = audit({"format":1,"apps":[]}, lambda _: {**RELEASE, "tag_name": tag, "assets":assets}, include_self=True)
+        self.assertTrue(all(r["status"] == "OK" for r in results[:-1]))
+        self.assertEqual(results[-1]["status"], "asset missing or ambiguous")
