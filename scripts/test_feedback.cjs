@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { report, format, prefill, link } = require('../feedback/report.js');
+const { report, format, prefill, link, diagnostics, emailLink } = require('../feedback/report.js');
 const sample = {kind:'bug',app:'Menedżer Paker',version:'1.2.15',platform:'Android',description:'Problem z aktualizacją',steps:'Krok 1\r\nKrok 2'};
 test('only explicit allowlisted fields', () => {
   const value = report({...sample,password:'secret',deviceId:'123',file:'/private/file'});
@@ -33,4 +33,72 @@ test('catalog links stay local, contain only app ID and language, and require pl
     assert.deepEqual(prefill(u.hash),{app:app.id,version:'',platform:'',lang:'pl'});
   }
   assert.equal(link('x&description=secret','invalid'),'feedback/index.html#lang=en');
+});
+
+const sdk = require('../paker-sdk/release-diagnostics.js');
+const diag = () => sdk.makeReport(sdk.catalogRows({format:1,apps:[]}),new Map());
+test('optional release report preserves v1 when absent and uses v2 when attached',()=>{
+  assert.equal(report(sample).schema,'paker-feedback/1');
+  assert.equal(report({...sample,diagnostics:''}).schema,'paker-feedback/1');
+  const value=report({...sample,diagnostics:JSON.stringify(diag())});
+  assert.equal(value.schema,'paker-feedback/2');
+  assert.equal(value.releaseDiagnostics.targets.length,4);
+  assert.deepEqual(value.releaseDiagnostics.totals,{ok:0,missing:0,unknown:4});
+});
+test('diagnostic report strictly projects public fields and excludes arbitrary data',()=>{
+  const data=diag();
+  data.device='private device';data.raw='C:/Users/private';
+  data.targets[0].token='secret';data.targets[0].log='raw private log';
+  const value=diagnostics(JSON.stringify(data));
+  assert.deepEqual(Object.keys(value),['format','kind','totals','targets']);
+  assert.deepEqual(Object.keys(value.targets[0]),['repository','platform','assetTemplate','tag','status','issue']);
+  for(const secret of ['private','secret','checkedAt'])assert.ok(!JSON.stringify(value).includes(secret));
+});
+test('rejects invalid counts, oversized content, unknown schema and unsafe diagnostic fields',()=>{
+  const bad=[
+    {...diag(),format:2},
+    {...diag(),targets:[]},
+    {...diag(),totals:{ok:1,missing:0,unknown:3}},
+    {...diag(),targets:Array(301).fill(diag().targets[0])}
+  ];
+  for(const change of [{repository:'other/private'},{assetTemplate:'../private.txt'},{tag:'v1.0-preview'},{status:'safe'},{issue:'private device'},{platform:'Other'}]){
+    const data=diag();data.targets[0]={...data.targets[0],...change};bad.push(data);
+  }
+  for(const value of bad)assert.throws(()=>diagnostics(JSON.stringify(value)));
+  for(const text of ['raw crash log','x'.repeat(100001),'null'])assert.throws(()=>diagnostics(text));
+});
+test('complete live catalogue report round-trips; no matching user data in mail link',()=>{
+  const catalogue=require('../apps.json');
+  const original=sdk.makeReport(sdk.catalogRows(catalogue),new Map());
+  const output=report({...sample,diagnostics:JSON.stringify(original)});
+  assert.equal(output.releaseDiagnostics.targets.length,original.targets.length);
+  assert.equal(emailLink('bug'),'mailto:pakersoft@gmail.com?subject=%5BPakerSoft%5D%20BUG');
+});
+
+test('feedback browser preview supports valid diagnostics and rejects malformed JSON',()=>{
+  const fs=require('node:fs'),vm=require('node:vm');
+  const html=fs.readFileSync('feedback/index.html','utf8');
+  const elements=new Map();
+  function element(key){
+    if(!elements.has(key))elements.set(key,{value:'',textContent:'',hidden:true,events:{},focus(){},select(){},addEventListener(k,f){this.events[k]=f;}});
+    return elements.get(key);
+  }
+  const translations=[...html.matchAll(/data-text="([^"]+)"/g)].map(m=>({dataset:{text:m[1]},textContent:''}));
+  const context=vm.createContext({PakerFeedback:require('../feedback/report.js'),location:{hash:'#lang=pl'},navigator:{language:'pl'},localStorage:{getItem(){return '';}},document:{getElementById:element,documentElement:{},querySelectorAll(){return translations;}}});
+  vm.runInContext(fs.readFileSync('feedback/ui.js','utf8'),context);
+  assert.ok(translations.every(n=>typeof n.textContent==='string'&&n.textContent.length));
+  for(const [k,v] of Object.entries(sample))element(k).value=v;
+  element('diagnostics').value=JSON.stringify(diag());
+  const submit=()=>element('form').events.submit({preventDefault(){}});
+  submit();
+  assert.equal(element('result').hidden,false);
+  assert.equal(JSON.parse(element('output').value).schema,'paker-feedback/2');
+  element('diagnostics').value='{oops';
+  element('form').events.input();
+  assert.equal(element('result').hidden,true);
+  submit();
+  assert.equal(element('output').value,'');
+  assert.match(element('status').textContent,/JSON/);
+  element('lang').value='en';element('lang').events.change();
+  assert.ok(translations.every(n=>typeof n.textContent==='string'&&n.textContent.length));
 });
