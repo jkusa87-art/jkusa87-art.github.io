@@ -193,6 +193,7 @@
   <button data-act="feedback"><svg><use href="#i-chat"/></svg><span data-l="feedback"></span></button>
   <button data-act="github"><svg><use href="#i-github"/></svg><span data-l="github"></span></button>
   <hr>
+  <button data-act="recovery"><svg><use href="#i-save"/></svg><span data-l="recoveryTitle"></span></button>
   <button data-act="settings"><svg><use href="#i-gear"/></svg><span data-l="settings"></span></button>
   <button data-act="about"><img src="img/logo.svg" alt=""><span data-l="about"></span></button>
 </div>
@@ -361,6 +362,18 @@
       <button value="close" class="icon" data-t="close"><svg><use href="#i-close"/></svg></button>
     </div>
     <div id="pvBox"><img id="pvImg" alt=""></div>
+  </form>
+</dialog>
+
+<dialog id="dlgRecovery" class="dlg">
+  <form method="dialog">
+    <h3 data-l="recoveryTitle"></h3>
+    <label class="chk"><input id="setRecovery" type="checkbox"><span data-l="recoveryEnable"></span></label>
+    <p class="muted small" data-l="recoveryPrivacy"></p>
+    <button id="recoveryNow" type="button" data-l="recoveryNow"></button>
+    <p id="recoveryStatus" class="muted small" role="status"></p>
+    <div id="recoveryList"></div>
+    <div class="buttons"><button value="close" class="primary" data-l="close"></button></div>
   </form>
 </dialog>
 

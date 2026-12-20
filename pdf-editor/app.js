@@ -5,6 +5,7 @@ import { host } from "./bridge.js";
 import * as ops from "./pdfops.js";
 import * as eops from "./editops.js";
 import * as edit from "./edit.js";
+import { createRecoveryStore, createNativeRecoveryStore, newRecoveryId, recoveryName, recoveryUI } from "./recovery.js";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = new URL("./lib/pdfjs/pdf.worker.min.mjs", import.meta.url).href;
 const BASE = new URL("./lib/pdfjs/", import.meta.url).href;
@@ -15,7 +16,7 @@ const coarse = matchMedia("(pointer: coarse)").matches;
 
 // ───────── ustawienia ─────────
 const settings = Object.assign(
-  { lang: "auto", theme: "auto", autoUpdate: true, barPos: "top", thumb: 170, imagePage: "a4", view: "page" },
+  { lang: "auto", theme: "auto", autoUpdate: true, barPos: "top", thumb: 170, imagePage: "a4", view: "page", recovery: false },
   (() => { try { return JSON.parse(localStorage.getItem("paker.editor.settings")) || {}; } catch { return {}; } })()
 );
 function saveSettings() {
@@ -112,6 +113,56 @@ let doc = { name: "", path: "", mainSrc: null };
 let meta = null;          // zmieniony opis dokumentu albo null
 let outPassword = null;   // hasło, z którym plik będzie zapisany
 let dirty = false;
+const desktopRecovery = host.connected && host.kind !== "android";
+const recoveryStore = desktopRecovery ? createNativeRecoveryStore(host) : createRecoveryStore("editor");
+if (desktopRecovery) {
+  settings.recovery = false;
+  void recoveryStore.enabled().then(v => { settings.recovery = v; }).catch(e => console.warn(e));
+}
+let recoveryRunning = false, recoveryLastInput = Date.now();
+for (const type of ["pointerdown", "keydown", "input"]) window.addEventListener(type, () => { recoveryLastInput = Date.now(); }, true);
+function recoveryProtected() {
+  return !!outPassword || pages.some(p => sources.get(p.src)?.recoveryProtected !== false);
+}
+async function removeRecovery(id) {
+  try { if (id) await recoveryStore.remove(id); }
+  catch (e) { console.warn(e); toast(t("recoveryUnavailable"), 6000); }
+}
+async function backupRecovery(manual = false) {
+  if (!settings.recovery || !dirty || !pages.length || recoveryProtected()) {
+    if (manual) toast(t("recoveryIgnored")); return false;
+  }
+  if (saving || redacting || busyDepth || editor.editing() || recoveryRunning || document.querySelector("dialog[open]")) {
+    if (manual) toast(t("recoveryBusy")); return false;
+  }
+  if (!manual && (Date.now() - recoveryLastInput < 5000 || Date.now() - (doc.lastRecovery || 0) < 30000)) return false;
+  const owner = doc;
+  owner.lastRecovery = Date.now();
+  recoveryRunning = true; saving = true; busy(true);
+  try {
+    const bytes = await finalBytes();
+    if (owner !== doc || !dirty || !settings.recovery || recoveryProtected()) return false;
+    await recoveryStore.put(owner.recoveryId ||= newRecoveryId(), owner.name, bytes);
+    owner.recoveryStored = true;
+    if (manual) toast(t("recoverySaved"));
+    return true;
+  } catch (e) { console.warn(e); toast(t(e.code || "recoveryUnavailable"), 6000); return false; }
+  finally { recoveryRunning = false; saving = false; busy(false); }
+}
+const recoveryPanel = recoveryUI({
+  store: recoveryStore, t, toast, enabled: () => !!settings.recovery,
+  toggle: async v => { settings.recovery = desktopRecovery ? await recoveryStore.setEnabled(v) : v; saveSettings(); },
+  backup: () => backupRecovery(true),
+  restore: async rec => {
+    await openFiles([{ name: recoveryName(rec.name, t("recoverySuffix")), data: rec.bytes, recovered: true }]);
+    if (doc.recovered) toast(t("recoveryLoaded"), 6000);
+  },
+  confirmDelete: async n => await confirmBox(t("recoveryTitle"), t("recoveryDeleteConfirm", { n }), [
+    { value: "cancel", label: t("cancel") }, { value: "ok", label: t("recoveryDelete"), primary: true },
+  ]) === "ok",
+});
+setInterval(() => { if (settings.recovery) void backupRecovery(); }, 15000);
+
 let undoStack = [], redoStack = [];
 let keySeq = 0, srcSeq = 0;
 const COLORS = ["#d4140a", "#1e88e5", "#43a047", "#fb8c00", "#8e24aa", "#00897b", "#6d4c41", "#3949ab"];
@@ -153,6 +204,10 @@ function redo() {
 
 function setDirty(v) {
   dirty = v;
+  if (v && doc.recoveryStored && recoveryProtected()) {
+    doc.recoveryStored = false;
+    void removeRecovery(doc.recoveryId);
+  }
   $("dirtyDot").hidden = !v;
   host.send({ cmd: "dirty", value: v });
   updateTitle();
@@ -173,7 +228,7 @@ async function confirmDiscard() {
     { value: "discard", label: t("discard") },
     { value: "save", label: t("saveBtn"), primary: true },
   ]);
-  if (r === "discard") return true;
+  if (r === "discard") { if (doc.recoveryStored) await removeRecovery(doc.recoveryId); return true; }
   if (r === "save") return await save(false);
   return false;
 }
@@ -259,12 +314,14 @@ async function addSource(file) {
     sizes.push({ w: vp.width, h: vp.height });
   }
   const id = "s" + (++srcSeq);
-  sources.set(id, { id, name: file.name, path: file.path || "", bytes, password, pdf, sizes, image, color: COLORS[(srcSeq - 1) % COLORS.length] });
+  const recoveryProtected = !!password || (await pdf.getPermissions().catch(() => [])) !== null;
+  sources.set(id, { id, name: file.name, path: file.path || "", bytes, password, pdf, sizes, image, recoveryProtected, color: COLORS[(srcSeq - 1) % COLORS.length] });
   return id;
 }
 
 /** Otwiera pliki: add=false – nowy dokument, add=true – dołącza strony (w miejscu at albo za zaznaczeniem). */
 async function openFiles(files, { add = false, at = null } = {}) {
+  while (recoveryRunning) await new Promise(r => setTimeout(r, 50));
   try { return await openFilesInner(files, { add, at }); }
   finally { body.classList.remove("starting"); }
 }
@@ -296,7 +353,7 @@ async function openFilesInner(files, { add = false, at = null } = {}) {
       doc = {
         name: s.image ? f.name.replace(/\.[^.]+$/, "") + ".pdf" : f.name,
         path: s.image ? "" : (f.path || ""),
-        mainSrc: id,
+        mainSrc: id, recoveryId: newRecoveryId(), recovered: !!f.recovered,
       };
       outPassword = s.password || null;
       meta = null;
@@ -304,7 +361,7 @@ async function openFilesInner(files, { add = false, at = null } = {}) {
       undoStack = []; redoStack = [];
       body.classList.remove("no-doc");
       // kilka plików albo zdjęcie – to już nowy dokument do zapisania
-      setDirty(files.length > 1 || s.image);
+      setDirty(files.length > 1 || s.image || !!f.recovered);
     } else {
       undoStack.push(before);
       redoStack = [];
@@ -959,7 +1016,7 @@ async function save(saveAs) {
     const result = new Promise(r => { saveResolve = r; });
     await host.sendWithBlob({ cmd: "save", name: doc.name, path: doc.path, saveAs: !!saveAs || !doc.path }, bytes);
     const ok = await result;
-    if (ok) setDirty(false);
+    if (ok) { if (doc.recoveryStored) { await removeRecovery(doc.recoveryId); doc.recoveryStored = false; } setDirty(false); }
     return ok;
   } catch (e) { console.error(e); toast(t("saveFailed", { e: e.message || e }), 6000); return false; }
   finally { saveResolve = null; saving = false; busy(false); }
@@ -1346,6 +1403,7 @@ async function passwordDialog() {
   if (r === "ok") {
     pushUndo();
     outPassword = $("newPwd1").value;
+    setDirty(true); // usuń ewentualną wcześniejszą, niezaszyfrowaną kopię
     toast(t("pwdWillSet"), 4000);
   } else if (r === "remove") {
     pushUndo();
@@ -1447,6 +1505,7 @@ $("moreMenu").addEventListener("click", async e => {
     case "props": showProperties(); break;
     case "reader": openInReader(); break;
     case "close": if (await confirmDiscard()) closeDocument(); break;
+    case "recovery": await recoveryPanel.show(); break;
     case "settings": showSettings(); break;
     case "github": case "feedback": case "checkUpdate": go(act); break;
     case "about":

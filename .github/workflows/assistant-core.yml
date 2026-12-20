@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: node --test assistant-core/core.test.mjs assistant-core/handoff.test.mjs assistant-core/pipe-broker.test.mjs assistant-core/assistant-speech.test.cjs paker-sdk/settings.test.cjs paker-sdk/coverage.test.mjs paker-sdk/diagnostics.test.cjs paker-sdk/update-policy.test.cjs
+      - run: node --test assistant-core/core.test.mjs assistant-core/handoff.test.mjs assistant-core/pipe-broker.test.mjs assistant-core/assistant-speech.test.cjs paker-sdk/settings.test.cjs paker-sdk/coverage.test.mjs paker-sdk/diagnostics.test.cjs paker-sdk/update-policy.test.cjs paker-sdk/apk-metadata.test.cjs
         env:
           PAKER_TEST_PYTHON: python
   cross-app-preview:
@@ -134,6 +134,12 @@ jobs:
           ref: '6519c1e2467d72b78ecc2e73a8e8bdeef10136b6'
           path: integration/transfer-3
           persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: jkusa87-art/IMEI-by-Paker
+          ref: '4c082ce5e5ffd01f97c8c34e5b50202c5b6ed4a3'
+          path: integration/transfer-4
+          persist-credentials: false
       - name: Verify identical source and profile interoperability
         run: |
           set -eu
@@ -148,7 +154,10 @@ jobs:
           cmp paker-sdk/settings-profile-ui.js integration/transfer-3/shared/settings-profile-ui.js
           cmp paker-sdk/settings-profile.css integration/transfer-3/shared/settings-profile.css
           (cd integration/transfer-3 && node --test tests/settings-qr.test.cjs)
-          node paker-sdk/verify-settings-transfer.mjs "$GITHUB_WORKSPACE/integration/transfer-0/renderer/paker-settings-sdk.js" "$GITHUB_WORKSPACE/integration/transfer-1/shared/paker-settings-sdk.js" "$GITHUB_WORKSPACE/integration/transfer-2/web/paker-settings-sdk.js" "$GITHUB_WORKSPACE/integration/transfer-3/shared/paker-settings-sdk.js" "$GITHUB_WORKSPACE/integration/transfer-3/shared/qr-appearance.js"
+          cmp paker-sdk/settings.cjs integration/transfer-4/shared/paker-settings-sdk.js
+          cmp paker-sdk/settings-profile-ui.js integration/transfer-4/shared/settings-profile-ui.js
+          cmp paker-sdk/settings-profile.css integration/transfer-4/shared/settings-profile.css
+          node paker-sdk/verify-settings-transfer.mjs "$GITHUB_WORKSPACE/integration/transfer-0/renderer/paker-settings-sdk.js" "$GITHUB_WORKSPACE/integration/transfer-1/shared/paker-settings-sdk.js" "$GITHUB_WORKSPACE/integration/transfer-2/web/paker-settings-sdk.js" "$GITHUB_WORKSPACE/integration/transfer-3/shared/paker-settings-sdk.js" "$GITHUB_WORKSPACE/integration/transfer-4/shared/paker-settings-sdk.js" "$GITHUB_WORKSPACE/integration/transfer-3/shared/qr-appearance.js"
           node paker-sdk/coverage.mjs > sdk-coverage.json
       - uses: actions/upload-artifact@v4
         with:
