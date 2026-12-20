@@ -152,6 +152,9 @@ jobs:
           set -euo pipefail
           sdk="$ANDROID_HOME/cmdline-tools/latest/bin"
           "$sdk/sdkmanager" --install "emulator" "platform-tools" "system-images;android-35;google_apis;x86_64"
+          export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          test -x "$ANDROID_HOME/platform-tools/adb"
+          adb version
           echo no | "$sdk/avdmanager" create avd --force --name paker-security --package "system-images;android-35;google_apis;x86_64"
           test -e /dev/kvm
           sudo chown "$(id -u):$(id -g)" /dev/kvm

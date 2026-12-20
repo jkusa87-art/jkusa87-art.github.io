@@ -166,3 +166,5 @@ produkcyjne podpisy oraz kompatybilność instalacji. Nie wyłączać Play Prote
 Defendera ani innych zabezpieczeń. Nie deklarować automatycznego monitorowania
 komunikatorów lub rozmów, blokowania aplikacji zdalnych ani pełnej ochrony
 w czasie rzeczywistym, zanim takie moduły nie zostaną rzeczywiście wdrożone.
+
+Run 50690635108 on exact candidate source: Windows setup and CERT live passed. Android compile, lint, unsigned release build, debug certificate and package metadata, and prior debug baseline build succeeded. Emulator test failed before adb invocation because adb was absent from PATH; workflow now adds installed SDK platform-tools to PATH and checks adb version. Candidate archive is unchanged. Android physical-device and production signing gates remain open.
