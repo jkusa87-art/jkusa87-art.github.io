@@ -17,6 +17,8 @@ MANAGER_REPO = "jkusa87-art/Paker-Menedzer"
 SELF_TARGETS = (
     ("manager-self", "Windows", MANAGER_REPO, "Paker-Menedzer-Windows.exe"),
     ("manager-self", "Android", MANAGER_REPO, "Paker-Menedzer-Android.apk"),
+    ("manager-self", "Windows setup", MANAGER_REPO, "PakerMenedzer-Setup-{version}.exe"),
+    ("manager-self", "SHA-256 manifest", MANAGER_REPO, "SHA256SUMS.txt"),
 )
 MAX_ASSET_SIZE = 4 * 1024**3
 
