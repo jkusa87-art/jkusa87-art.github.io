@@ -120,6 +120,7 @@
         <span class="note" id="mgr-only" data-i="winAndroidOnly" hidden></span>
         <a class="btn primary" id="mgr-dl" href="https://github.com/jkusa87-art/Paker-Menedzer/releases/latest">Pobierz</a>
         <a class="btn" href="https://github.com/jkusa87-art/Paker-Menedzer/releases/latest" data-i-title="allVersions">GitHub</a>
+        <a class="btn" id="mgr-feedback" href="feedback/index.html#app=paker-menedzer" data-i="reportApp">Zgłoś uwagi</a>
       </div>
     </div>
   </article>
@@ -127,7 +128,7 @@
 
 <p class="intro"><a href="ai-security/" data-i="securityPreview">AI Security by Paker — Ochrona przed oszustwami (wersja alfa)</a></p>
 
-<p class="intro"><a href="release-status/" data-i="releaseStatus">Kontrola dostępności wydań i instalatorów</a> · <a href="feedback/" data-i="feedback">Centrum zgłoszeń Paker (pilotaż PL/EN)</a></p>
+<p class="intro"><a href="release-status/" data-i="releaseStatus">Kontrola dostępności wydań i instalatorów</a> · <a href="feedback/index.html" data-i="feedback">Centrum zgłoszeń Paker (pilotaż PL/EN)</a></p>
 
 <nav class="tabs" id="tabs" data-i-label="cats"></nav>
 
@@ -242,6 +243,7 @@
 
 </div>
 
+<script src="feedback/report.js"></script>
 <script>
 /* Karty programów powstają z apps.json – tej samej listy, z której korzysta Menedżer na Windows i na Androida.
    Nowy program = nowy wpis w apps.json, następnie python scripts/generate_catalog.py.
@@ -251,6 +253,7 @@
   var CODES=['pl','en','de','fr','es','it','pt','nl','cs','sk','uk','ru','tr','zh'];
   var LANG_NAMES={pl:'Polski',en:'English',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',pt:'Português',nl:'Nederlands',cs:'Čeština',sk:'Slovenčina',uk:'Українська',ru:'Русский',tr:'Türkçe',zh:'中文'};
   var UI={
+    reportApp:["Zgłoś uwagi","Feedback","Feedback","Commentaires","Comentarios","Feedback","Feedback","Feedback","Zpětná vazba","Spätná väzba","Відгук","Обратная связь","Geri bildirim","反馈"],
     feedback:["Centrum zgłoszeń Paker (pilotaż PL/EN)","Paker Feedback Center (PL/EN pilot)","Paker Feedback (Pilot PL/EN)","Centre de retours Paker (pilote PL/EN)","Centro de comentarios Paker (piloto PL/EN)","Centro feedback Paker (pilota PL/EN)","Central de feedback Paker (piloto PL/EN)","Paker-feedbackcentrum (pilot PL/EN)","Centrum zpětné vazby Paker (pilot PL/EN)","Centrum spätnej väzby Paker (pilot PL/EN)","Центр відгуків Paker (пілот PL/EN)","Центр обратной связи Paker (пилот PL/EN)","Paker geri bildirim merkezi (PL/EN pilotu)","Paker 反馈中心（波兰语/英语试点）"],
     releaseStatus:['Kontrola dostępności wydań i instalatorów','Release and installer availability'],
     securityPreview:['AI Security by Paker — Ochrona przed oszustwami (wersja alfa)','AI Security by Paker — Anti-Scam (alpha preview)'],
@@ -417,6 +420,7 @@
       }
       if(app.repo){ var g=button(links,GH+app.repo+'/releases/latest','GitHub'); g.title=t('allPlatforms'); }
     }
+    button(links,feedbackLink(app.id),t('reportApp'));
     box.appendChild(links);
     if(app.privacy){ var s=el('div','small'), p=el('a','',t('privacy')); p.href=app.privacy; s.appendChild(p); box.appendChild(s); }
     return box;
@@ -466,7 +470,9 @@
     });
   }
 
+  function feedbackLink(appId){ return window.PakerFeedback ? PakerFeedback.link(appId,lang) : "feedback/index.html"; }
   function manager(os){
+    document.getElementById("mgr-feedback").href=feedbackLink("paker-menedzer");
     var a=document.getElementById('mgr-dl'), repo='jkusa87-art/Paker-Menedzer';
     a.textContent=t('download');
     var f={windows:'Paker-Menedzer-Windows.exe', android:'Paker-Menedzer-Android.apk'};
