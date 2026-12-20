@@ -1,0 +1,27 @@
+name: Render reviewed motion wave 3
+on:
+  push:
+    branches: ['design/functional-motion-wave3']
+permissions:
+  contents: write
+jobs:
+  render:
+    if: github.ref == 'refs/heads/design/functional-motion-wave3'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install Pillow==11.3.0
+      - run: python scripts/paker-design/functional_motion.py
+      - run: python scripts/paker-design/functional_motion.py --verify
+      - run: python scripts/generate_catalog.py --check
+      - name: Save generated assets on the isolated branch
+        run: |
+          git add apps.json gry/img/*-motion14.webp gry/img/*-motion14.gif
+          git diff --cached --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Render and verify eight functional game animations"
+          git push origin HEAD:refs/heads/design/functional-motion-wave3
