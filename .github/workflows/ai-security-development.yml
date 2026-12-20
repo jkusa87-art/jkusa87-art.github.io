@@ -14,7 +14,7 @@ concurrency:
 env:
   PYTHONUTF8: "1"
   SOURCE_ARCHIVE: ai-security/development/AI-Security-by-Paker-development-source.zip
-  SOURCE_SHA256: cf54eb780cfbc7b18f25bfd4c783defeac85bcd0f1a66f59fcc66f2588d4274b
+  SOURCE_SHA256: 33a53eebe8abf57597a86711e877a87667875eee626401467f1ce0a34c5fb534
 
 jobs:
   windows-preview:
@@ -84,6 +84,17 @@ jobs:
         with:
           name: AI-Security-0.20.0-beta.1-Windows-x64-UNSIGNED-TEST-ONLY
           path: build-input/AI-Security-by-Paker/release-preview/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Build and verify separate unsigned MSIX pilot using the same tested payload
+        working-directory: build-input/AI-Security-by-Paker
+        run: python dev/build_msix_preview.py
+      - name: Upload unsigned MSIX test-only package (no Store submission)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: AI-Security-0.20.0-beta.1-Windows-x64-UNSIGNED-MSIX-TEST-ONLY
+          path: build-input/AI-Security-by-Paker/release-msix-preview/
           if-no-files-found: error
           retention-days: 7
 
