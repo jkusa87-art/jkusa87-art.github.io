@@ -190,3 +190,7 @@ i kodowanie, bez przerysowywania ani usuwania tła.
 
 
 New candidate archive SHA-256: f18d6ecfbe6376aaff20261643349fd96268b9c311408fa39b2ddb005b1c3799. Asset contract passed (PNG alpha/size, ICO sizes, 5 WebP frame durations). Public catalog remains untouched. CI must retest exact source including icons. Prior run 50690924088 Windows and CERT succeeded; Android emulator pending when assets were prepared.
+
+## Physical-device pilot — 2026-12-21 (PL)
+
+[Bezpieczna procedura testu Windows 11 / Android](FIELD-TEST-PL.md). Owner has both devices. Source archive unchanged. Windows source-only smoke is available immediately without an unsigned EXE installer; Android waits for verified production signature/test channel. Run 50690924088 failed because the created emulator AVD could not be found; workflow now points avdmanager and emulator to the same explicit directory and checks config files and early process failure. A separate limited workflow checks only availability and public fingerprint of existing Paker signing credentials in this repository; no APK signing, no credentials in artifacts. Publication remains blocked.

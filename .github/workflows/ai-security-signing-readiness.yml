@@ -1,0 +1,43 @@
+name: AI Security production signing readiness (verification only)
+on:
+  push:
+    branches: [ai-security-development]
+    paths:
+      - ".github/workflows/ai-security-signing-readiness.yml"
+permissions: {}
+jobs:
+  android-signing-readiness:
+    name: Verify existing Paker Android production signing identity (no APK signing or publication)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Check existing configured Paker signing credentials and public certificate
+        shell: bash
+        env:
+          KS: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$KS" || -z "$PASS" ]]; then
+            echo "::error::Production Android signing credentials are not configured in this repository. Do not generate a replacement or expose the existing key."
+            exit 1
+          fi
+          umask 077
+          dir="$(mktemp -d "$RUNNER_TEMP/paker-key-check.XXXXXXXX")"
+          trap 'rm -rf -- "$dir"' EXIT
+          printf '%s' "$KS" | base64 -d > "$dir/paker.keystore"
+          keytool -J-Duser.language=en -list -v -keystore "$dir/paker.keystore" -storepass:env PASS -alias paker > "$dir/key-metadata.txt"
+          grep -Fq 'PrivateKeyEntry' "$dir/key-metadata.txt"
+          keytool -exportcert -keystore "$dir/paker.keystore" -storepass:env PASS -alias paker -file "$dir/public.der" >/dev/null 2>&1
+          cert="$(sha256sum "$dir/public.der" | cut -d' ' -f1)"
+          expected="41cfeca5c189ed0f0ecea3f90f7b012234dab2f45ddd4f7878f026061ae8f03e"
+          if [[ "$cert" != "$expected" ]]; then
+            echo "::error::Configured signing certificate is not the verified Paker family certificate. Stop."
+            exit 1
+          fi
+          echo "Verified existing Paker family public signing certificate SHA-256: $cert"
+          echo "Signing readiness only; no APK was signed and no key was published."

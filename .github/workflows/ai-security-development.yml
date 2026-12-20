@@ -155,12 +155,30 @@ jobs:
           export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
           test -x "$ANDROID_HOME/platform-tools/adb"
           adb version
-          echo no | "$sdk/avdmanager" create avd --force --name paker-security --package "system-images;android-35;google_apis;x86_64"
+          # AVD creation and emulator must use exactly the same configuration directory.
+          export ANDROID_USER_HOME="$HOME/.android"
+          export ANDROID_EMULATOR_HOME="$ANDROID_USER_HOME"
+          export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+          unset ANDROID_SDK_HOME
+          mkdir -p "$ANDROID_AVD_HOME"
+          printf 'no\n' | "$sdk/avdmanager" create avd --force --name paker-security --path "$ANDROID_AVD_HOME/paker-security.avd" --package "system-images;android-35;google_apis;x86_64"
+          "$sdk/avdmanager" list avd
+          "$ANDROID_HOME/emulator/emulator" -list-avds | tee /tmp/paker-avds.txt
+          grep -Fx paker-security /tmp/paker-avds.txt
+          test -f "$ANDROID_AVD_HOME/paker-security.ini"
+          test -f "$ANDROID_AVD_HOME/paker-security.avd/config.ini"
           test -e /dev/kvm
           sudo chown "$(id -u):$(id -g)" /dev/kvm
           "$ANDROID_HOME/emulator/emulator" -avd paker-security -no-window -no-snapshot -no-audio -no-boot-anim -gpu swiftshader_indirect -no-metrics -accel on > /tmp/paker-emulator.log 2>&1 &
-          trap 'adb emu kill || true; tail -50 /tmp/paker-emulator.log' EXIT
-          timeout 300 adb wait-for-device
+          emu_pid=$!
+          trap 'adb emu kill || true; tail -80 /tmp/paker-emulator.log' EXIT
+          for i in $(seq 1 60); do
+            kill -0 "$emu_pid" || { echo "::error::Emulator process stopped before boot"; exit 1; }
+            if adb devices | grep -Eq '^emulator-[0-9]+[[:space:]]+device$'; then break; fi
+            sleep 5
+          done
+          adb devices
+          adb devices | grep -Eq '^emulator-[0-9]+[[:space:]]+device$'
           timeout 300 bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 3; done'
           adb shell input keyevent 82
           adb install old-input/AI-Security-by-Paker/android/app/build/outputs/apk/debug/app-debug.apk
@@ -201,3 +219,4 @@ jobs:
           python -m zipfile -e "$SOURCE_ARCHIVE" build-input
           cd build-input/AI-Security-by-Paker
           python -c 'from shared.cert_feed import fetch_cert; s=fetch_cert(); assert s.status()=="active" and len(s.domains)>0; print("CERT Polska v2 active domains parsed:", len(s.domains))'
+
