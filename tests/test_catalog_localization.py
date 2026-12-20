@@ -1,6 +1,6 @@
 import copy
 import unittest
-from scripts.generate_catalog import LANGUAGES, validate_localization, render
+from scripts.generate_catalog import LANGUAGES, validate_localization, render, safe_url
 
 
 def sample():
@@ -57,3 +57,17 @@ class LocalizedCatalogTests(unittest.TestCase):
         data = sample()
         data["apps"][0]["category"] = "tools"
         self.assertIn("<h3>Text pl</h3>", render(data))
+
+    def test_domain_migration_preserves_path_query_and_fragment(self):
+        expected = "https://pakersoft.com/gry/?v=2#szachy"
+        self.assertEqual(expected, safe_url("https://jkusa87-art.github.io/gry/?v=2#szachy"))
+        self.assertEqual(expected, safe_url(expected))
+        self.assertIsNone(safe_url("http://pakersoft.com/gry/"))
+        self.assertIsNone(safe_url("https://pakersoft.com.evil.example/gry/"))
+        self.assertIsNone(safe_url("https://pakersoft.com:443/gry/"))
+        self.assertIsNone(safe_url("https://user@pakersoft.com/gry/"))
+
+    def test_legacy_web_link_uses_new_domain(self):
+        data = sample()
+        data["apps"][0]["web"] = "https://jkusa87-art.github.io/gry/#szachy"
+        self.assertIn('href="https://pakersoft.com/gry/#szachy"', render(data))
