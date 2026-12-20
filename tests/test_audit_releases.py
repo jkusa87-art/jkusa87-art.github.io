@@ -84,3 +84,29 @@ class AuditTests(unittest.TestCase):
         results = audit({"format":1,"apps":[]}, lambda _: {**RELEASE, "tag_name": tag, "assets":assets}, include_self=True)
         self.assertTrue(all(r["status"] == "OK" for r in results[:-1]))
         self.assertEqual(results[-1]["status"], "asset missing or ambiguous")
+
+
+    def test_discovery_new_platform_in_existing_repository(self):
+        c = {"format":1,"apps":[{"id":"one","repo":REPO,"asset":"Paker-{version}.exe"}]}
+        def asset(name):
+            return {**ASSET,"name":name,"browser_download_url":f"https://github.com/{REPO}/releases/download/v1.0.1/{name}"}
+        release = {**RELEASE,"assets":[ASSET,asset("Paker-Setup.exe"),asset("Paker-portable.zip"),
+                    asset("Paker-Android.apk"),asset("Paker-1.0.1.apk"),asset("source.zip")]}
+        found = discover(c,[REPO],lambda _:release)
+        self.assertEqual(len(found),1)
+        self.assertEqual((found[0]["platform"],found[0]["asset"],found[0]["status"]),
+                         ("android","Paker-Android.apk","unregistered public platform"))
+
+    def test_discovery_mac_architectures(self):
+        c = {"format":1,"apps":[{"id":"one","repo":REPO,"downloads":{"mac-arm":"Paker-arm64.dmg"}}]}
+        names = ["Paker-arm64.dmg","Paker-Intel.dmg","Paker.dmg"]
+        assets = [{**ASSET,"name":n,"browser_download_url":f"https://github.com/{REPO}/releases/download/v1.0.1/{n}"} for n in names]
+        found = discover(c,[REPO],lambda _:{**RELEASE,"assets":assets})
+        self.assertEqual([f["platform"] for f in found],["mac-x86"])
+
+    def test_discovery_new_platform_not_stable_or_valid(self):
+        c = {"format":1,"apps":[{"id":"one","repo":REPO,"asset":"Paker-{version}.exe"}]}
+        asset = {**ASSET,"name":"Paker-Android.apk","browser_download_url":f"https://github.com/{REPO}/releases/download/v1.0.1/Paker-Android.apk"}
+        for release in ({**RELEASE,"assets":[asset],"prerelease":True},
+                        {**RELEASE,"assets":[{**asset,"digest":None}]}):
+            self.assertEqual(discover(c,[REPO],lambda _:release),[])
