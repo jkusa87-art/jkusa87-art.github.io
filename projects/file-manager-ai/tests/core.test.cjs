@@ -168,3 +168,36 @@ test('native preview returns bounded bytes and refuses unsupported, stale and ou
   await fs.writeFile(path.join(dir,'a.txt'),'changed');await assert.rejects(adapter.preview(id('a.txt')));
  }finally{await fs.rm(dir,{recursive:true,force:true});}
 });
+test('recovery moves one file without loss, restores original bytes, keeps visible empty folder',async()=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'paker-recover-'));
+ try{
+  await fs.writeFile(path.join(dir,'important.txt'),'original');
+  const f=new Files(),root=await f.grant(dir),src=(await f.list(root.id))[0];
+  const r=await f.trash(src.id),entries=await f.trashList();assert.equal(entries.length,1);assert.equal(entries[0].id,r.id);
+  const target=path.join(dir,entries[0].folder,'important.txt');assert.equal(await fs.readFile(target,'utf8'),'original');await assert.rejects(fs.stat(path.join(dir,'important.txt')));
+  const reopened=new Files(),newRoot=await reopened.grant(dir);assert.deepEqual(await reopened.trashList(),[]);assert.ok((await reopened.list(newRoot.id)).some(x=>x.name===entries[0].folder));
+  await f.restoreTrash(r.id);assert.equal(await fs.readFile(path.join(dir,'important.txt'),'utf8'),'original');await assert.rejects(fs.stat(target));assert.deepEqual(await f.trashList(),[]);await assert.rejects(f.restoreTrash(r.id));
+ }finally{await fs.rm(dir,{recursive:true,force:true});}
+});
+test('recovery refuses overwrite, retains entry and original bytes; successful retry after conflict',async()=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'paker-conflict-'));
+ try{
+  const name='report.txt',original=path.join(dir,name);await fs.writeFile(original,'original');
+  const f=new Files(),root=await f.grant(dir),r=await f.trash((await f.list(root.id))[0].id),[e]=await f.trashList();const saved=path.join(dir,e.folder,name);
+  await fs.writeFile(original,'new');await assert.rejects(f.restoreTrash(r.id));assert.equal(await fs.readFile(original,'utf8'),'new');assert.equal(await fs.readFile(saved,'utf8'),'original');assert.equal((await f.trashList()).length,1);
+  await fs.unlink(original);await f.restoreTrash(r.id);assert.equal(await fs.readFile(original,'utf8'),'original');
+ }finally{await fs.rm(dir,{recursive:true,force:true});}
+});
+test('recovery rejects unknown handles, directories, changed files, existing hardlinks and changed saved contents',async()=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'paker-scope-'));
+ try{
+  await fs.writeFile(path.join(dir,'a.txt'),'x');await fs.writeFile(path.join(dir,'b.txt'),'x');await fs.link(path.join(dir,'b.txt'),path.join(dir,'link.txt'));
+  await fs.writeFile(path.join(dir,'c.txt'),'x');
+  const f=new Files(),root=await f.grant(dir),list=await f.list(root.id),id=n=>list.find(x=>x.name===n).id;
+  await fs.writeFile(path.join(dir,'a.txt'),'changed');
+  for(const handle of [root.id,'outside',id('a.txt'),id('b.txt')])await assert.rejects(f.trash(handle));
+  assert.equal((await f.trashList()).length,0);
+  const r=await f.trash(id('c.txt')),[e]=await f.trashList();const saved=path.join(dir,e.folder,'c.txt');
+  await fs.writeFile(saved,'modified');await assert.rejects(f.restoreTrash(r.id));assert.equal(await fs.readFile(saved,'utf8'),'modified');await assert.rejects(fs.stat(path.join(dir,'c.txt')));
+ }finally{await fs.rm(dir,{recursive:true,force:true});}
+});

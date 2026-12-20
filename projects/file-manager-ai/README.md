@@ -1,5 +1,5 @@
 # Menedżer plików AI by Paker / File Manager AI by Paker
-Wersja źródłowa 0.6.0-alpha.1. **Nie jest wydaniem instalacyjnym.**
+Wersja źródłowa 0.7.0-alpha.1. **Nie jest wydaniem instalacyjnym.**
 
 Wspólny lokalny interfejs HTML/CSS/JS oraz adaptery Electron (Windows) i Android (Storage Access Framework). Wybrano JS zamiast Fluttera, aby współdzielić kod z Office/QR i nie wymagać pełnego dostępu do plików Androida.
 
@@ -45,3 +45,10 @@ Nie dodawać wpisu do produkcyjnego katalogu przed gotowymi instalatorami. Ident
 - PNG (bez animacji) i JPEG do 1 MiB, maks. 4096 px na bok i 8 mln pikseli; typ i wymiary są sprawdzane przed przekazaniem obrazu do wbudowanego dekodera. Nie obsługujemy SVG, PDF, Office ani filmów. W razie błędu renderowania pozostają szczegóły.
 - Dane podglądu nie są celowo zapisywane, wysyłane do AI ani uruchamiane. Odczyt tylko przez wybrany uchwyt, z limitem i weryfikacją zmian; nadal obowiązują ograniczenia dostawców SAF i nieatomowych operacji desktop. Nie gwarantujemy wyczyszczenia pamięci procesu po zamknięciu podglądu.
 - Etykiety w 14 językach. Systemowe Wstecz zamyka podgląd, a zamknięcie usuwa jego zawartość z interfejsu. Wymaga testów na rzeczywistym Androidzie i Windows.
+
+## Kosz odzyskiwania (0.7.0-alpha.1, desktop)
+- Dla pojedynczego zaznaczonego zwykłego pliku, po potwierdzeniu, tworzy unikalny widoczny folder `Paker-Recovery-*` bezpośrednio w pierwotnym katalogu i przenosi plik bez zmiany nazwy, używając dotychczasowego mechanizmu ekskluzywnego hardlink/unlink na tym samym woluminie. Istniejące hardlinki, zmienione uchwyty i pliki w folderach odzyskiwania są odrzucane.
+- Lista kosza (maks. 100 wpisów) istnieje w bieżącej sesji. Przywracanie oryginalnej nazwy i lokalizacji wymaga potwierdzenia, nie nadpisuje istniejących plików i nie usuwa wpisu przy błędzie. Nie ma funkcji trwałego usunięcia ani opróżniania kosza. Po restarcie użytkownik może ręcznie przenieść plik z widocznego folderu odzyskiwania do jego katalogu nadrzędnego. Pusty folder pozostaje po przywróceniu; ewentualne sprzątanie ręczne po sprawdzeniu zawartości.
+- Nie jest to integracja z systemowym Koszem Windows. Nie obsługuje folderów ani plików na systemach plików bez hardlinków. W razie błędu podczas przenoszenia mogą pozostać oba wpisy lub pusty folder, a lista sesji nie musi zawierać nieukończonej operacji. Należy sprawdzić oba miejsca; brak automatycznego kasowania.
+- Android: akcje kosza są celowo ukryte i nieobsługiwane przez natywny adapter, do czasu testów bezpiecznego przenoszenia i przywracania przez dostawców SAF. Nie dodano uprawnień.
+- Weryfikacja Node/Linux i symulacji UI nie zastępuje testu na Windows/NTFS, exFAT, zasobach sieciowych ani przy równoczesnej modyfikacji plików przez inny proces.

@@ -22,3 +22,6 @@ Core, Windows test build and Android debug build passed, including audit gate, S
 
 ## Alpha 0.6.0-alpha.1
 30 Node/Linux tests passed, including strict UTF-8/preview bounds, PNG dimension and animation rejection, native bounded reads and invalid/stale handles. Chromium smoke passed with real filesystem adapter and simulated Android bridge on desktop/mobile: literal HTML source rendered as text, JPEG preview, SHA-256, system Back and close cleanup, previous regressions and 320 px layout. JS syntax and Git diff checks passed. Real Android SAF and Windows runtime remain untested.
+
+## Alpha 0.7.0-alpha.1
+33 Node/Linux tests passed: adjacent recovery folder, original bytes and name restoration, manual recovery after restart, collision protection and retry, invalid/stale handles, unsupported hardlinks, modified recovered files. Chromium smoke passed desktop and simulated Android bridge: cancellation, confirmed trash and restore, Android action hidden and previous regressions. JS syntax and Git diff checks passed. No native Windows/Android runtime test.

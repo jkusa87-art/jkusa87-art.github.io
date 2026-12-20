@@ -33,3 +33,9 @@
 - Plain-text rendering, file identity and byte limits, image dimension limits, no SVG or animated PNG.
 - Optional SHA-256, localized labels, system Back closes preview; no additional permissions.
 - No production release or native runtime validation.
+
+# 0.7.0-alpha.1 (test preview)
+- Desktop only: recoverable move of one file into a unique adjacent visible folder, with explicit confirmation and a bounded session list.
+- Restore original name/location without overwrite; failed entries remain available. No permanent deletion or automatic cleanup.
+- Manual recovery remains possible after restart. Android destructive operations remain disabled.
+- Localized recovery interface in 14 languages; retains previous preview and queue features.

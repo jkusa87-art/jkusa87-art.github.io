@@ -21,6 +21,7 @@ async function digest(p,expected){
 class Files {
   #handles=new Map();
   #undo=null;
+  #recovery=new Map();
   #id(p,root,kind,s,rootS){const id=crypto.randomUUID();this.#handles.set(id,{p,root,kind,s,rootS});return id;}
   async grant(p){const real=await fs.realpath(p);const s=await fs.lstat(real);if(!s.isDirectory())throw Error('not a folder');return {id:this.#id(real,real,'folder',s,s),name:path.basename(real)||real};}
   async #validate(h){
@@ -101,6 +102,32 @@ class Files {
     const moved=await fs.lstat(target);
     if(!sameData(moved,a.s)||moved.nlink!==1)throw Error('move unverified; inspect both paths');
     return {moved:{p:target,root:b.root,kind:'file',s:moved,rootS:b.rootS},originalParent,originalName:path.basename(a.p)};
+  }
+  // Recovery is adjacent to the source, not a system-wide recycle bin.
+  // A unique visible folder preserves manual recovery even after the session ends.
+  async trash(fileId){
+    if(this.#recovery.size>=100)throw Error('recovery session limit');
+    const a=await this.#resolve(fileId,'file'),parent=await this.#parent(a);
+    if(!validName(path.basename(a.p))||a.s.nlink!==1||a.p.split(path.sep).some(n=>n.startsWith('Paker-Recovery-')))throw Error('unsupported recovery source');
+    await this.#validate(a);await this.#validate(parent);
+    const dir=await fs.mkdtemp(path.join(parent.p,'Paker-Recovery-'));
+    const folder=await this.#validate({p:dir,root:parent.root,kind:'folder',s:await fs.lstat(dir),rootS:parent.rootS});
+    const entry=await this.#relocate(a,folder,path.basename(a.p));
+    const id=crypto.randomUUID();
+    this.#recovery.set(id,{...entry,folder:path.basename(dir),created:Date.now()});
+    return {status:'success',id};
+  }
+  async trashList(){
+    return [...this.#recovery].map(([id,e])=>({id,name:e.originalName,folder:e.folder,
+      origin:path.join(path.basename(e.originalParent.root)||e.originalParent.root,path.relative(e.originalParent.root,e.originalParent.p)),
+      size:e.moved.s.size,created:e.created}));
+  }
+  async restoreTrash(id){
+    const e=this.#recovery.get(id);if(!e)throw Error('unknown recovery entry');
+    // Keep the entry on failure so a conflict can be resolved and retried.
+    await this.#relocate(e.moved,e.originalParent,e.originalName);
+    this.#recovery.delete(id);
+    return {status:'success'};
   }
   async move(fileId,folderId){
     const a=await this.#resolve(fileId,'file'), b=await this.#resolve(folderId,'folder');
