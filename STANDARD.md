@@ -179,6 +179,13 @@ Dotyczy wszystkich aplikacji z wpisem instalacyjnym w `apps.json`. Nie zastępuj
 - Kod projektu, katalog, wersja aplikacji oraz metadane wydania muszą opisywać ten sam zestaw funkcji. Zachowywać wymagane atrybucje, licencje i informacje o zewnętrznych bibliotekach; nie usuwać ich w ramach ujednolicania autorstwa.
 - Wspólny katalog ma unikalne identyfikatory, znane kategorie i jawne nazwy instalatorów. `python scripts/audit_releases.py --catalog apps.json` sprawdza najnowsze wydania ze wszystkich platform deklarowanych jako pobieralne. Kontrola jest tylko odczytowa; błędy są raportowane, nie są automatycznie naprawiane ani nie wyłączają zabezpieczeń. Weryfikacja metadanych nie zastępuje sprawdzenia podpisu binarnego ani instalacji na urządzeniu.
 
+### Obowiązkowa publikacja aktualizacji w Menedżerze Paker
+
+- Każda zakończona i zweryfikowana zmiana aplikacji przeznaczona do wydania kończy się publikacją kolejnej wersji stabilnej w GitHub Releases (publiczna, nie draft i nie prerelease, oznaczona jako latest). Publikacja jest domyślną częścią zadania, bez ponownego potwierdzenia użytkownika; sam commit, tag, artefakt Actions lub ręczne udostępnienie instalatora nie kończy wydania.
+- Podnosimy numer wersji zgodnie z konwencją projektu; zachowujemy rosnący versionCode, tożsamość instalacji, certyfikaty i dane użytkownika. Instalatory mają nazwy zgodne z aktualnym katalogiem apps.json i zawierają wymagane sumy kontrolne. Publikujemy informacje o zmianach.
+- Po publikacji sprawdzamy, czy publiczne metadane najnowszego wydania oraz pliki odpowiadają katalogowi Menedżera Paker, tak aby aktualizacja była dostępna przez Menedżera aplikacji Paker bez ręcznego pobierania każdej wersji. Wynik audytu katalogu i faktyczne testy dokumentujemy oddzielnie. Nie publikujemy pustych wydań bez zmian.
+- Automatyczna promocja draftu następuje dopiero po przejściu wymaganych testów i kontroli zgodności z poprzednią stabilną wersją. W razie błędu naprawiamy przyczynę i ponawiamy sprawdzenia; do tego czasu zachowujemy poprzednie stabilne wydanie. Jeśli przeszkody nie da się usunąć, raportujemy konkretny blocker zamiast oznaczać niezweryfikowane wydanie jako stabilne.
+
 ### Kontrola przed wydaniem
 - [ ] Wszystkie zgłoszone platformy mają gotowe i zweryfikowane artefakty.
 - [ ] APK aktualizuje poprzednią wersję z tym samym podpisem; Windows zachowuje tożsamość instalacji.
