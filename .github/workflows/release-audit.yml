@@ -1,0 +1,36 @@
+name: Audit distribution
+on:
+  pull_request:
+    paths: ['apps.json', 'scripts/audit_releases.py', 'tests/test_audit_releases.py', '.github/workflows/release-audit.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: '21 5 * * 1'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tests -p test_audit_releases.py
+      - name: Validate the catalogue distribution contract
+        run: python -c "from scripts.audit_releases import targets; import json; print(len(list(targets(json.load(open('apps.json', encoding='utf-8-sig'))))))"
+  live-audit:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/audit_releases.py --catalog apps.json --json release-audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-audit
+          path: release-audit.json
