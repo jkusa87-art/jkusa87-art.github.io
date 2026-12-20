@@ -24,3 +24,32 @@ jobs:
       - run: node --test assistant-core/core.test.mjs assistant-core/handoff.test.mjs assistant-core/pipe-broker.test.mjs
         env:
           PAKER_TEST_PYTHON: python
+  cross-app-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: jkusa87-art/Cleaner-Pro-by-Paker
+          ref: 'e1f478dff99462128239a3f4741245d825bf4e05'
+          path: integration/cleaner
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: jkusa87-art/System-Repair-by-Paker
+          ref: 'dfe4ca89aa72d423544adbe95ee8c691d592f340'
+          path: integration/repair
+          persist-credentials: false
+      - name: Compile the test-only receiver
+        run: |
+          cd integration/repair
+          g++ -std=c++17 -Wall -Wextra -Werror src/connect_preview.cpp test/connect_preview_test.cpp -o connect-preview-test
+          ./connect-preview-test
+          g++ -std=c++17 -Wall -Wextra -Werror src/connect_preview.cpp test/connect_preview_peer.cpp -o connect-preview-peer
+      - name: Test pinned actual source module and C++ peer through broker
+        run: node assistant-core/verify-cleaner-repair.mjs "$GITHUB_WORKSPACE/integration/cleaner/src/lib/connect-observation.js" "$GITHUB_WORKSPACE/integration/repair/connect-preview-peer"
