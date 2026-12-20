@@ -69,6 +69,9 @@
   .mgr{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;gap:20px;align-items:flex-start}
   .mgr img{width:110px;height:auto;flex:none;transition:transform .2s}
   .mgr:hover img{transform:scale(1.05)}
+  @media (prefers-reduced-motion: reduce){
+    .app img,.mgr img{transition:none!important;transform:none!important}
+  }
   .mgr h2{margin:0 0 4px;font-size:1.25rem}
   .mgr p{margin:0 0 10px;color:var(--muted)}
   .mgr ul{margin:0 0 12px;padding-left:18px;color:var(--muted);font-size:.93rem}
@@ -244,6 +247,7 @@
 </div>
 
 <script src="feedback/report.js"></script>
+<script src="paker-sdk/icon-motion.js"></script>
 <script>
 /* Karty programów powstają z apps.json – tej samej listy, z której korzysta Menedżer na Windows i na Androida.
    Nowy program = nowy wpis w apps.json, następnie python scripts/generate_catalog.py.
@@ -457,18 +461,8 @@
     show();
   }
 
-  /* Animacja ikon po najechaniu na kartę (i po dotknięciu na telefonie) */
-  function animate(){
-    document.querySelectorAll('img[data-anim]').forEach(function(img){
-      var still=img.getAttribute('src'), anim=img.getAttribute('data-anim'), host=img.closest('.app,.mgr')||img;
-      function on(){ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches) img.src=anim+'?t='+Date.now(); }   // ?t= restartuje animację od pierwszej klatki
-      function off(){ img.src=still; }
-      host.addEventListener('mouseenter',on); host.addEventListener('mouseleave',off);
-      host.addEventListener('focusin',on); host.addEventListener('focusout',off);
-      host.addEventListener('touchstart',on,{passive:true});
-      img.removeAttribute('data-anim');
-    });
-  }
+  /* Wspólny moduł animacji Paker SDK. */
+  function animate(){ if(window.PakerIconMotion) window.PakerIconMotion.attach(document); }
 
   function feedbackLink(appId){ return window.PakerFeedback ? PakerFeedback.link(appId,lang) : "feedback/index.html"; }
   function manager(os){
