@@ -4,6 +4,7 @@
     en: {
       language:'Language',heading:'Feedback Center',intro:'Prepare a bug report, idea or feedback. Review the content before sharing it.',
       privacy:'This page prepares a report locally; it does not send anything, collect device information, save drafts or request access to your files. Do not enter passwords, keys, private files or unnecessary personal data. If you send an email, your email provider and the PakerSoft mailbox will process the message and your email address.',
+      privacyLink:'Feedback privacy notice',
       app:'Application *',version:'Version (optional)',type:'Report type *',bug:'Bug',idea:'Feature request',opinion:'Opinion',help:'Help',platform:'Platform *',choosePlatform:'Select platform',other:'Other',description:'Description *',steps:'Steps to reproduce (optional)',preview:'Prepare preview',review:'Review the exact report',copy:'Copy report',download:'Save report (.json)',
       diagnosticsTitle:'Optional release diagnostics',diagnosticsHelp:'Paste only the JSON from the Paker release status panel. Other reports and raw logs are not accepted. The preview includes only approved public metadata fields.',diagnosticsLink:'Open release status',diagnosticsLabel:'Release report JSON (optional)',diagnosticsInvalid:'The release diagnostic JSON is invalid or exceeds the limit.',
       emailInstructions:'Copy the reviewed report, then open a new email and paste it into the message. You decide whether to send it. Contact: pakersoft@gmail.com.',email:'Open email to PakerSoft',
@@ -13,6 +14,7 @@
     pl: {
       language:'Język',heading:'Centrum zgłoszeń',intro:'Przygotuj zgłoszenie błędu, propozycję lub opinię. Sprawdź treść przed udostępnieniem.',
       privacy:'Ta strona przygotowuje zgłoszenie lokalnie: niczego nie wysyła, nie zbiera danych urządzenia, nie zapisuje szkiców i nie prosi o dostęp do plików. Nie wpisuj haseł, kluczy, prywatnych plików ani zbędnych danych osobowych. Jeżeli wyślesz e-mail, dostawca poczty i skrzynka PakerSoft będą przetwarzać wiadomość oraz Twój adres e-mail.',
+      privacyLink:'Informacja o prywatności zgłoszeń',
       app:'Aplikacja *',version:'Wersja (opcjonalnie)',type:'Rodzaj zgłoszenia *',bug:'Błąd',idea:'Propozycja funkcji',opinion:'Opinia',help:'Pomoc',platform:'Platforma *',choosePlatform:'Wybierz platformę',other:'Inna',description:'Opis *',steps:'Kroki odtworzenia (opcjonalnie)',preview:'Przygotuj podgląd',review:'Sprawdź dokładną treść zgłoszenia',copy:'Kopiuj zgłoszenie',download:'Zapisz zgłoszenie (.json)',
       diagnosticsTitle:'Opcjonalna diagnostyka wydań',diagnosticsHelp:'Wklej wyłącznie JSON z panelu kontroli wydań Paker. Inne raporty i surowe logi nie są obsługiwane. Podgląd obejmie tylko dozwolone pola publicznych metadanych.',diagnosticsLink:'Otwórz kontrolę wydań',diagnosticsLabel:'Raport wydań JSON (opcjonalnie)',diagnosticsInvalid:'Raport diagnostyczny JSON jest niepoprawny lub przekracza limit.',
       emailInstructions:'Skopiuj sprawdzone zgłoszenie, otwórz nową wiadomość e-mail i wklej jej treść. Ty decydujesz o wysłaniu. Kontakt: pakersoft@gmail.com.',email:'Otwórz wiadomość do PakerSoft',
