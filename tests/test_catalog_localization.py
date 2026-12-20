@@ -73,6 +73,29 @@ class LocalizedCatalogTests(unittest.TestCase):
         data["apps"][0]["web"] = "https://jkusa87-art.github.io/gry/#szachy"
         self.assertIn('href="https://pakersoft.com/gry/#szachy"', render(data))
 
+    def test_owner_supplied_png_animations(self):
+        import json
+        import struct
+        from pathlib import Path
+        root = Path(__file__).resolve().parents[1]
+        data = json.loads((root / "apps.json").read_text(encoding="utf-8"))
+        allowed = {"backup", "speedtest", "monitor", "downloads", "cad"}
+        self.assertEqual(allowed, {app["id"] for app in data["apps"] if app.get("animFrames")})
+        for app in data["apps"]:
+            if app["id"] not in allowed:
+                continue
+            prefix = f'https://pakersoft.com/img/{app["id"]}-original-'
+            frames = [f"{prefix}f{n:02}.png" for n in range(1, 6)]
+            self.assertEqual(frames, app["animFrames"])
+            self.assertEqual(frames[0], app["icon"])
+            self.assertEqual(prefix + "anim.webp", app["anim"])
+            for url in frames:
+                payload = (root / "img" / url.rsplit("/", 1)[-1]).read_bytes()
+                self.assertLessEqual(len(payload), 512 * 1024)
+                self.assertEqual(payload[:8], b"\x89PNG\r\n\x1a\n")
+                self.assertEqual(struct.unpack_from(">II", payload, 16), (384, 384))
+                self.assertEqual(payload[25], 6)  # RGBA, never flattened onto a background
+
     def test_original_catalog_art_no_generated_previews(self):
         import json
         from pathlib import Path
