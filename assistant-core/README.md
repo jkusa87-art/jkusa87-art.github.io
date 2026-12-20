@@ -29,3 +29,6 @@ Eksperymentalna biblioteka poleceń lokalnych, implementacja części kontraktu 
 
 ## Prototyp lokalnego brokera
 [PIPE_BROKER.md](PIPE_BROKER.md): ograniczone przekazywanie obserwacji z potwierdzeniem przez zaufany host i prywatne potoki procesów. Testy z procesami Node/Python, bez podłączenia rzeczywistych aplikacji. Nie wystawiać host API do modelu.
+
+## Wspólny adapter mowy 0.1.1
+`assistant-speech.cjs` to klasyczny skrypt przeglądarkowy (kopiować bajt w bajt jako assistant-speech.js) wydzielony z pilotażu QR. Lokalna mowa wyłącznie przy potwierdzonym wsparciu platformy; bez pobierania pakietów lub usług online. `create({locale,onState,onTranscript,env})` zwraca listen/speak/stop, nie wykonuje poleceń ani nie potwierdza planów. Jeden właściciel sesji na okno; zatrzymać przy zamknięciu, przejściu w tło i zmianie ustawień. Host musi samodzielnie zapewnić uprawnienia mikrofonu, świadomą aktywację i blokadę nieautoryzowanych treści. Wynik STT służy wyłącznie do uzupełnienia widocznego tekstu. Nieznany język oraz zbyt długa transkrypcja nie są automatycznie poprawiane. Testy: `node --test assistant-core/assistant-speech.test.cjs`. Atrapy platformowe nie potwierdzają fizycznej pracy mikrofonu ani głosu.
