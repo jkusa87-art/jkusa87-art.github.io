@@ -26,7 +26,7 @@
         <label><span data-text="app">Application *</span><input id="app" maxlength="100" required autocomplete="off"></label>
         <label><span data-text="version">Version (optional)</span><input id="version" maxlength="50" autocomplete="off"></label>
         <label><span data-text="type">Report type *</span><select id="kind" required><option value="bug" data-text="bug">Bug</option><option value="idea" data-text="idea">Feature request</option><option value="opinion" data-text="opinion">Opinion</option><option value="help" data-text="help">Help</option></select></label>
-        <label><span data-text="platform">Platform *</span><select id="platform" required><option>Windows</option><option>Android</option><option>Linux</option><option>macOS</option><option>iOS</option><option>Web</option><option value="Other" data-text="other">Other</option></select></label>
+        <label><span data-text="platform">Platform *</span><select id="platform" required><option value="" selected disabled data-text="choosePlatform">Select platform</option><option>Windows</option><option>Android</option><option>Linux</option><option>macOS</option><option>iOS</option><option>Web</option><option value="Other" data-text="other">Other</option></select></label>
       </div>
       <label><span data-text="description">Description *</span><textarea id="description" rows="5" maxlength="4000" required autocomplete="off"></textarea></label>
       <label><span data-text="steps">Steps to reproduce (optional)</span><textarea id="steps" rows="3" maxlength="2000" autocomplete="off"></textarea></label>
