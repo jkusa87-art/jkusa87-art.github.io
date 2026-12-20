@@ -41,6 +41,26 @@ const {chromium}=require('playwright-core'), assert=require('node:assert');
  await page.selectOption('#lang',code);
  if(await page.evaluate(()=>innerWidth<document.documentElement.scrollWidth))errors.push(code);
  }
+ const apps=require('../apps.json').apps;
+ for(const ua of ['Windows NT 10.0','Android 14','Mac OS X']){
+ const p=await browser.newPage({userAgent:ua,locale:'pl-PL'});
+ await p.route('https://api.github.com/**',r=>r.abort());
+ await p.goto('http://127.0.0.1:8155/',{waitUntil:'domcontentloaded'});
+ await p.waitForSelector('#catalog:visible');
+ const links=await p.locator('.app a').evaluateAll(as=>as.map(a=>a.href));
+ for(const app of apps){
+ if(app.repo&&!app.game)assert(links.includes('https://github.com/'+app.repo+'/releases/latest'), app.id);
+ if(app.store&&ua.startsWith('Win'))assert(links.includes(app.store),app.id);
+ if(app.web)assert(links.some(link=>link.endsWith(app.web.replace(/^https:\/\/(pakersoft.com|jkusa87-art.github.io)\//,''))),app.id);
+ }
+ for(const app of apps.filter(a=>a.privacy)){
+ await p.selectOption('#product',app.id);
+ assert.equal(await p.getAttribute('#policy','href'),app.privacy);
+ assert((await p.getAttribute('#mgr-feedback','href')).includes(app.id));
+ }
+ console.log(ua,links.length,'links verified for catalog, feedback and privacy');
+ await p.close();
+ }
  console.log('errors',errors);
  assert.equal(errors.length,0);
  }finally{await browser.close()}
