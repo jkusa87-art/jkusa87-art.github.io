@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createCoverage} from './coverage.mjs';
+const catalog=[{id:'one',repo:'jkusa87-art/One'},{id:'two',repo:'jkusa87-art/Two'},{id:'game'}];
+const row={id:'one',state:'pilot',repo:'jkusa87-art/One',commit:'a'.repeat(40),pr:1,scope:['desktop-renderer'],verification:'local-tests'};
+const reg=entries=>({schemaVersion:1,module:'settings',entries});
+test('unlisted items including games remain pending',()=>{const r=createCoverage(catalog,reg([row]));assert.deepEqual(r.counts,{pending:2,pilot:1,blocked:0,released:0});assert.equal(r.total,3);assert.ok(Object.isFrozen(r.items[0].scope));});
+test('new catalogue entry appears as pending without modifying registry',()=>{const r=createCoverage([...catalog,{id:'new'}],reg([row]));assert.equal(r.counts.pending,3);});
+test('reject duplicate catalog/record and unknown ids',()=>{assert.throws(()=>createCoverage([...catalog,catalog[0]],reg([])));assert.throws(()=>createCoverage(catalog,reg([row,row])));assert.throws(()=>createCoverage(catalog,reg([{...row,id:'unknown'}])));});
+test('reject invalid evidence and unauthorized extra fields',()=>{for(const r of [{...row,repo:'other/repo'},{...row,commit:'main'},{...row,pr:0},{...row,scope:['all']},{...row,scope:[]},{...row,scope:['desktop-renderer','desktop-renderer']},{...row,private:'x'},{...row,verification:'not-tested'}])assert.throws(()=>createCoverage(catalog,reg([r])));});
+test('blocked entry cannot claim pilot scope, and CI is not production acceptance',()=>{assert.throws(()=>createCoverage(catalog,reg([{...row,state:'released',verification:'ci-build'}])));assert.throws(()=>createCoverage(catalog,reg([{...row,state:'blocked',reason:'parallel-branch-conflict'}])));assert.equal(createCoverage(catalog,reg([{...row,state:'blocked',reason:'parallel-branch-conflict',scope:[],verification:'not-tested'}])).counts.blocked,1);});

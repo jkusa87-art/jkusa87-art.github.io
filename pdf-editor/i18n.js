@@ -5,6 +5,16 @@ export const NAMES = { pl: "Polski", en: "English", de: "Deutsch", fr: "Françai
 
 const T = {
   pl: {
+    formChoice: "Wybierz wartość pola", formChoiceHint: "Dostępne opcje", formChoiceEmpty: "— puste —", formChoiceComplex: "To pole używa nietypowych wartości eksportowych. Wypełnij je w PDF Reader by Paker.",
+    redactShort: "Trwałe zamazanie",
+    redactTip: "Eksport kopii z trwałym zamazaniem czarnych prostokątów",
+    redactHelp: "W trybie Kształty narysuj pełne czarne, nieobrócone prostokąty na wszystkich danych do usunięcia. Następnie wybierz Trwałe zamazanie.",
+    redactWarning: "Powstanie nowy PDF ze zdjęć wszystkich stron (200 dpi). Dane pod czarnymi prostokątami zostaną zastąpione czarnymi pikselami. Tekst nie będzie wyszukiwalny, formularze i odnośniki stracą działanie; metadane, załączniki i podpisy cyfrowe nie zostaną skopiowane. Zapisz pod nową nazwą, aby zachować oryginał. Przed wysłaniem kopii sprawdź każdą stronę.",
+    redactSave: "Zapisz kopię",
+    redactSuffix: "-zamazany",
+    redactProtected: "Dokument zabezpieczony hasłem lub uprawnieniami nie jest obsługiwany w tym trybie.",
+    redactLarge: "Strona zbyt duża do bezpiecznego renderowania.",
+
     toolbarPos: "Położenie paska narzędzi",
     barTop: "U góry",
     barRight: "Z prawej strony",
@@ -97,6 +107,16 @@ const T = {
     readerMissing: "Do czytania, podpisywania i wypełniania formularzy służy darmowy „Czytnik PDF by Paker”. Otworzyć stronę pobierania?",
   },
   en: {
+    formChoice: "Choose field value", formChoiceHint: "Available options", formChoiceEmpty: "— empty —", formChoiceComplex: "This field uses nonstandard export values. Fill it in PDF Reader by Paker.",
+    redactShort: "Redact copy",
+    redactTip: "Export a raster copy with permanent black masks",
+    redactHelp: "In Shapes, draw solid black, unrotated rectangles over all information to remove. Then choose Redact copy.",
+    redactWarning: "Creates a new image-only PDF (200 dpi). Pixels under black rectangles are replaced. Text is no longer searchable; forms and links stop working. Metadata, attachments and digital signatures are not copied. Save under a new name to preserve the original. Check every page before sharing.",
+    redactSave: "Save copy",
+    redactSuffix: "-redacted",
+    redactProtected: "Password- or permission-protected documents are not supported in this mode.",
+    redactLarge: "Page too large for safe rendering.",
+
     toolbarPos: "Toolbar position",
     barTop: "At the top",
     barRight: "On the right",

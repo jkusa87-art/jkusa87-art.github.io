@@ -351,7 +351,7 @@ export function initEdit(api) {
         const r = a.rect;
         c.fields.push({ id: "f:" + (a.id || c.fields.length), ft, fieldName: a.fieldName, check: ft === "Btn", radio: !!a.radioButton, option: a.buttonValue ?? a.exportValue, multi: !!a.multiLine,
           bbox: [Math.min(r[0], r[2]), Math.min(r[1], r[3]), Math.max(r[0], r[2]), Math.max(r[1], r[3])],
-          value: Array.isArray(a.fieldValue) ? a.fieldValue[0] : a.fieldValue, comb: a.comb });
+          value: Array.isArray(a.fieldValue) ? a.fieldValue[0] : a.fieldValue, values: Array.isArray(a.fieldValue) ? a.fieldValue : (a.fieldValue == null ? [] : [a.fieldValue]), options: a.options || [], multiSelect: !!a.multiSelect, comb: a.comb });
       }
     } catch (e) { console.error(e); }
     return c.fields;
@@ -484,7 +484,7 @@ export function initEdit(api) {
       for (const f of C.fields) {
         const d = add("fld", f.id); setBox(d, boxPx(...f.bbox));
         const done = ov.find(o => o.field === f.id);
-        if (done && !f.check && done.text) d.style.display = "none";
+        if (done && !f.check && f.ft !== "Ch" && done.text) d.style.display = "none";
       }
     }
     // teksty z pliku – tylko w trybie „Tekst”
@@ -885,7 +885,7 @@ export function initEdit(api) {
     if (el && el.classList.contains("hit") && (mode === "select" || mode === "text" || mode === "rect" || (mode === "form" && find(id)?.t === "text"))) {
       e.preventDefault();
       const o = find(id);
-      if ((mode === "text" || mode === "form") && o?.t === "text") { select(id); startEdit(o); return; }
+      if ((mode === "text" || mode === "form") && o?.t === "text" && !o.fieldValues) { select(id); startEdit(o); return; }
       select(id);
       beginDrag(e, "move", id, px, py);
       return;
@@ -949,13 +949,54 @@ export function initEdit(api) {
       const [x0, y0, x1, y1] = fd.bbox;
       const size = Math.max(6, Math.min(14, (y1 - y0) * 0.68));
       let o;
+      if (fd.ft === "Ch") {
+        if (fd.options.some(opt => opt.displayValue !== opt.exportValue)) return toast(t("formChoiceComplex"), 7000);
+        const page = P;
+        const ex = P.ov?.find(x => x.field === fd.id);
+        const current = ex?.fieldValues ?? fd.values;
+        const dlg = $("dlgChoice"), values = $("choiceValues");
+        $("choiceField").textContent = fd.fieldName;
+        values.replaceChildren();
+        values.multiple = fd.multiSelect;
+        values.size = fd.multiSelect ? Math.min(7, Math.max(2, fd.options.length)) : 1;
+        if (!fd.multiSelect) values.add(new Option(t("formChoiceEmpty"), ""));
+        for (const opt of fd.options) values.add(new Option(opt.displayValue, opt.exportValue));
+        for (const opt of values.options) opt.selected = current.includes(opt.value);
+        dlg.returnValue = "cancel";
+        const pending = new Promise(resolve => dlg.addEventListener("close", () => resolve(dlg.returnValue), { once: true }));
+        dlg.showModal();
+        if (await pending !== "ok" || P !== page) return;
+        const choices = [...values.selectedOptions].map(x => x.value).filter(x => x !== "");
+        if (JSON.stringify(choices) === JSON.stringify(current)) return;
+        api.pushUndo();
+        P.ov = (P.ov || []).filter(x => x.field !== fd.id);
+        o = { id: newId(), t: "text", field: fd.id, fieldName: fd.fieldName, fieldValues: choices, fieldRect: [...fd.bbox],
+          x: x0 + 2, y: y0 + (y1 - y0 - size * 0.93) / 2 + size * 0.2, size, font: "sans", b: 0, i: 0,
+          color: "#000000", text: choices.join(", "), rot: C.vp.rotation, cover: { x0, y0, x1, y1, color: "#ffffff" } };
+        (P.ov ||= []).push(o);
+        selId = null; api.changed(); build(); return;
+      }
       api.pushUndo();
       if (fd.check) {
         const ex = P.ov?.find(o => o.field === fd.id);
         const current = ex ? ex.fieldChecked : fd.radio ? fd.value === fd.option : fd.value != null && fd.value !== "Off" && fd.value !== "";
         const checked = fd.radio || !current;
         if (ex) P.ov = P.ov.filter(x => x !== ex);
-        if (fd.radio) P.ov = (P.ov || []).filter(x => x.fieldName !== fd.fieldName);
+        if (fd.radio) {
+          for (const page of api.allPages()) {
+            if (page.src === P.src && (page === P || page.idx !== P.idx)) {
+              page.ov = (page.ov || []).filter(x => x.fieldName !== fd.fieldName);
+            }
+          }
+        }
+        // W podglądzie wyłącz pozostałe przyciski grupy na tej stronie; przy zapisie
+        // pole radio samo wyłączy wszystkie inne widżety, również na innych stronach.
+        if (fd.radio) for (const other of C.fields.filter(f => f.radio && f.fieldName === fd.fieldName && f.id !== fd.id)) {
+          const [a, b, c, d] = other.bbox;
+          (P.ov ||= []).push({ id: newId(), t: "ink", field: other.id, fieldName: other.fieldName,
+            fieldChecked: false, fieldOption: other.option, fieldRect: [...other.bbox], pts: [], color: "#000000", w: 1,
+            cover: { x0: a + 1, y0: b + 1, x1: c - 1, y1: d - 1, color: "#ffffff" } });
+        }
         const w = x1 - x0, h = y1 - y0, m = Math.min(w, h);
         o = { id: newId(), t: "ink", field: fd.id, fieldName: fd.fieldName, fieldChecked: checked, fieldOption: fd.option,
           fieldRect: [...fd.bbox], cover: { x0: x0 + 1, y0: y0 + 1, x1: x1 - 1, y1: y1 - 1, color: "#ffffff" }, color: "#000000", w: Math.max(1, m * 0.1),
@@ -964,6 +1005,8 @@ export function initEdit(api) {
         selId = o.id; api.changed(); build();
         return;
       }
+      const previous = P.ov?.find(x => x.field === fd.id);
+      if (previous) { selId = previous.id; build(); startEdit(previous); return; }
       const hasVal = fd.value != null && String(fd.value) !== "";
       o = { id: newId(), t: "text", field: fd.id, fieldName: fd.fieldName, fieldRect: [...fd.bbox], x: x0 + 2, y: y0 + (y1 - y0 - size * 0.93) / 2 + size * 0.2, size, font: "sans", b: 0, i: 0, color: "#000000", text: hasVal ? String(fd.value) : "", rot: C.vp.rotation, _fresh: true,
         cover: hasVal ? { x0, y0, x1, y1, color: "#ffffff" } : null };

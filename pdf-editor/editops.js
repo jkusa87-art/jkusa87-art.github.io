@@ -538,26 +538,42 @@ export async function applyEdits(doc, list, io) {
     // Weryfikuj, że pole należy do tej strony (np. po połączeniu dokumentów).
     for (const o of ov.filter(o => o.fieldRect)) {
       const form = doc.getForm(), annots = page.node.Annots()?.asArray() || [];
-      const matches = f => f?.acroField.getWidgets().some(w => {
+      const matchingWidget = f => f?.acroField.getWidgets().find(w => {
         if (!annots.some(ref => doc.context.lookup(ref) === w.dict)) return false;
         const r = w.getRectangle(), box = [r.x, r.y, r.x + r.width, r.y + r.height];
         return o.fieldRect.every((v, i) => Math.abs(v - box[i]) < 0.6);
       });
       let field = form.getFieldMaybe(o.fieldName);
-      if (!matches(field)) {
-        const candidates = form.getFields().filter(matches);
+      if (!matchingWidget(field)) {
+        const candidates = form.getFields().filter(matchingWidget);
         field = candidates.length === 1 ? candidates[0] : null;
       }
       if (!field) throw new Error("Cannot edit disconnected form field: " + (o.fieldName || o.field));
+      if (field.isReadOnly()) throw new Error("Read-only form field: " + o.fieldName);
       if (field instanceof PDFTextField) {
         field.setText(o.text || "");
         field.updateAppearances(await getFont("sans", false, false));
       } else if (field instanceof PDFCheckBox) {
         if (o.fieldChecked) field.check(); else field.uncheck();
       } else if (field instanceof PDFRadioGroup) {
-        field.select(o.fieldOption);
+        if (o.fieldChecked === false) continue; // wizualnie odznaczony widżet tej samej grupy
+        // PDF.js raportuje stan widżetu (np. /0), niekoniecznie wartość eksportową (np. "Tak").
+        const widgets = field.acroField.getWidgets();
+        const index = widgets.findIndex(w => w.dict === matchingWidget(field).dict);
+        const exports = field.acroField.getExportValues();
+        const value = exports?.[index]?.decodeText() ?? widgets[index]?.getOnValue()?.decodeText();
+        if (value == null || !field.getOptions().includes(value)) throw new Error("Unknown radio option: " + o.fieldName);
+        field.select(value);
       } else if (field instanceof PDFDropdown || field instanceof PDFOptionList) {
-        if (o.text) field.select(o.text); else field.clear();
+        const values = o.fieldValues ?? (o.text ? [o.text] : []);
+        // pdf-lib traktuje wyświetlane etykiety jak wartości; nie zmieniaj flag ani znaczenia
+        // formularza, gdy dokument używa niestandardowego odwzorowania wartości eksportowych.
+        const opts = field.acroField.getOptions().map(x => ({
+          value: x.value.decodeText(), label: (x.display ?? x.value).decodeText(),
+        }));
+        if (values.some(v => !opts.some(x => x.value === v && x.label === v))) throw new Error("Unsupported or invalid choice value: " + o.fieldName);
+        if (values.length > 1 && !field.isMultiselect()) throw new Error("Field does not allow multiple choices: " + o.fieldName);
+        if (values.length) field.select(values); else field.clear();
         field.updateAppearances(await getFont("sans", false, false));
       } else throw new Error("Unsupported form field: " + o.fieldName);
     }

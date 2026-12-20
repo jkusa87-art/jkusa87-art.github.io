@@ -428,3 +428,47 @@ export function rangeLabel(idxs) {
   }
   return out.join(", ");
 }
+
+
+// Tylko nowe, pełne, osiowe czarne prostokąty są obszarami redakcji.
+// Zwykłe zapisanie PDF nie jest redakcją – pozostawia źródłową treść.
+export function redactionRects(overlays = []) {
+  return overlays.filter(o => o.t === "rect" && (!o.kind || o.kind === "rect") &&
+    o.fill !== false && (o.alpha ?? 1) === 1 && String(o.color).toLowerCase() === "#000000" &&
+    !(o.rot % 360)).map(o => {
+      const r = [Math.min(o.x0, o.x1), Math.min(o.y0, o.y1), Math.max(o.x0, o.x1), Math.max(o.y0, o.y1)];
+      if (!r.every(Number.isFinite) || r[2] <= r[0] || r[3] <= r[1]) throw new Error("Invalid redaction rectangle");
+      return r;
+    });
+}
+
+/** Pokrywa całe piksele, także na krawędzi i na obróconych stronach. */
+export function maskPixels(ctx, viewport, rects) {
+  ctx.save();
+  try {
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = "#000";
+    for (const rect of rects) {
+      const r = viewport.convertToViewportRectangle(rect);
+      const x = Math.floor(Math.min(r[0], r[2])) - 1, y = Math.floor(Math.min(r[1], r[3])) - 1;
+      const right = Math.ceil(Math.max(r[0], r[2])) + 1, bottom = Math.ceil(Math.max(r[1], r[3])) + 1;
+      if (![x, y, right, bottom].every(Number.isFinite)) throw new Error("Invalid pixel bounds");
+      ctx.fillRect(x, y, right - x, bottom - y);
+    }
+  } finally { ctx.restore(); }
+}
+
+/** Nowy PDF WYŁĄCZNIE z pikseli po redakcji. Nigdy nie kopiuje obiektów źródłowego PDF. */
+export async function rasterCopy(count, render, password) {
+  if (!Number.isInteger(count) || count < 1) throw new Error("No pages");
+  const dest = await PDFDocument.create();
+  for (let i = 0; i < count; i++) {
+    const { bytes, width, height } = await render(i);
+    if (!(width > 0 && height > 0 && Number.isFinite(width) && Number.isFinite(height))) throw new Error("Invalid page size");
+    const img = await dest.embedPng(bytes);
+    const page = dest.addPage([width, height]);
+    page.drawImage(img, { x: 0, y: 0, width, height });
+  }
+  return finish(dest, { password });
+}
