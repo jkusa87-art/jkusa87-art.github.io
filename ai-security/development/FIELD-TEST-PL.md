@@ -2,7 +2,7 @@
 
 **0.20.0-beta.1 — nie jest to stabilny antywirus.** Nie wyłączaj ani nie obchodź Defendera, SmartScreen, Play Protect lub innych zabezpieczeń. W razie ostrzeżenia zatrzymaj test i zapisz dokładny tekst ostrzeżenia. Nie testuj na rzeczywistych danych osobowych, hasłach, SMS-ach, rozmowach, dokumentach klientów lub prawdziwym malware.
 
-## Etap A – dostępny od razu: Windows 11, uruchomienie ze źródeł
+## Etap A – wykonany: Windows 11, uruchomienie ze źródeł (pierwotna procedura)
 
 To alternatywa dla niepodpisanego instalatora EXE (nie jest to test instalatora). Wymagany jest oficjalny Python 3.11+ z Tcl/Tk, już zainstalowany lub pobrany z python.org. Nie uruchamiaj niezweryfikowanego EXE ani nie zmieniaj zasad bezpieczeństwa.
 
@@ -40,3 +40,16 @@ Android: po udostępnieniu podpisanej wersji testowej z zatwierdzonym certyfikat
 | Uwagi | tylko zanonimizowane informacje |
 
 Test fizyczny nie zastępuje niezależnej oceny skuteczności detekcji ani testów produkcyjnych baz i aktualizacji. Nie deklaruj automatycznego dostępu do komunikatorów i rozmów, którego aktualna wersja nie ma.
+
+
+## Aktualny etap – test fizyczny Androida (21.12.2026)
+
+Windows 11: 411 testów źródłowych, 394 zaliczone, 17 pominiętych z przyczyn środowiskowych, bez błędów. Test instalatora z zaufanym podpisem pozostaje otwarty.
+
+1. Pobierz [podpisany ZIP pilota Androida](https://github.com/jkusa87-art/Screen-Recorder-by-Paker/actions/runs/50692877258/artifacts/17392837592) z zakończonego sukcesem workflow; może być wymagane zalogowanie na GitHub. Nie pobieraj niepodpisanego artefaktu pośredniego. Dostępność do 28.12.2026, 00:11 czasu polskiego. SHA-256 ZIP: `90c1f921afa103c4e2bb37cc79f558557030d51758a0e7fa946aaa10f1e2b290`.
+2. Rozpakuj ZIP. APK: `AI-Security-by-Paker-0.20.0-beta.1-SIGNED-PILOT-TEST-ONLY.apk`. W archiwum są też SHA256SUMS.txt i informacje o certyfikacie. Nie instaluj przy niezgodności skrótu lub ostrzeżeniu systemu. Nie wyłączaj Play Protect; jeśli instalacja nie jest dozwolona, zgłoś komunikat i zakończ ten etap.
+3. Uruchom aplikację, sprawdź ikonę, ekran startowy, PL/EN, motyw i Wstecz. Zeskanuj jeden własny fikcyjny plik tekstowy. Przetestuj moduł „Ochrona przed oszustwami” zdaniem „Hej, pożycz mi BLIK, muszę szybko zapłacić, oddam wieczorem” i zwykłym „Hej, wrócę jutro o 17”.
+4. W „Ochrona rodziny — Tryb Seniora” przejdź kontrolne pytania o rozmowę. Sprawdź generator przykładowego hasła. Nie wpisuj prawdziwych danych, kodów, numerów ani haseł. Nie wysyłaj wiadomości ani nie dzwoń w ramach testu.
+5. Opcjonalnie włącz publiczną listę CERT i sprawdź liczbę domen oraz lokalne działanie, bez klikania podejrzanych adresów. Zgłoś tylko zanonimizowane wyniki i ostrzeżenia.
+
+APK jest wersją testową, nie nowym wydaniem produkcyjnym. Na Androidzie nie ma automatycznego czytania komunikatorów, nagrywania rozmów, sejfu ani pełnej ochrony antywirusowej w tle. Jeżeli istnieje wcześniejsza wersja z innym podpisem, nie usuwaj jej i nie wymuszaj aktualizacji. Użyj testowego kanału po zapewnieniu zgodności.
