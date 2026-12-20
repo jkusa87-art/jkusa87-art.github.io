@@ -1,5 +1,5 @@
 import unittest
-from scripts.audit_releases import audit, check_release, targets, discover
+from scripts.audit_releases import audit, check_release, targets, discover, MANAGER_REPO, MANAGER_TARGETS
 
 REPO = "jkusa87-art/Paker"
 ASSET = {"name":"Paker-1.0.1.exe", "state":"uploaded", "size":1,
@@ -40,3 +40,20 @@ class AuditTests(unittest.TestCase):
     def test_portable_windows_zip(self):
         c={"format":1,"apps":[{"id":"termo","repo":"jkusa87-art/termo-s0-40","downloads":{"windows":"TermoS040-{version}-windows.zip"}}]}
         self.assertEqual(list(targets(c)),[("termo","windows","jkusa87-art/termo-s0-40","TermoS040-{version}-windows.zip")])
+
+    def test_manager_self_update_audited_separately(self):
+        tag = "v1.2.18"
+        assets = []
+        for _, _, _, template in MANAGER_TARGETS:
+            name = template.replace("{version}", tag[1:])
+            assets.append({**ASSET, "name": name, "browser_download_url": f"https://github.com/{MANAGER_REPO}/releases/download/{tag}/{name}"})
+        release = {**RELEASE, "tag_name": tag, "assets": assets}
+        catalog = {"format": 1, "apps": []}
+        self.assertEqual(audit(catalog, lambda _: release), [])
+        results = audit(catalog, lambda _: release, include_manager=True)
+        self.assertEqual(len(results), 4)
+        self.assertTrue(all(r["status"] == "OK" for r in results))
+        incomplete = {**release, "assets": assets[:-1]}
+        self.assertEqual(audit(catalog, lambda _: incomplete, include_manager=True)[-1]["status"], "asset missing or ambiguous")
+        preview = {**release, "prerelease": True}
+        self.assertTrue(all(r["status"] != "OK" for r in audit(catalog, lambda _: preview, include_manager=True)))
