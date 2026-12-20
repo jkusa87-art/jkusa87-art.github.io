@@ -15,7 +15,7 @@ concurrency:
 env:
   PYTHONUTF8: "1"
   SOURCE_ARCHIVE: ai-security/AI-Security-by-Paker-0.19.0-alpha-source.zip
-  SOURCE_SHA256: e9cbae982dfe9bed7795a105240ea03de6bc77bbccc40e3ffd8dce16773bf6c5
+  SOURCE_SHA256: d006d4f0ee3e0cf7399ed58c76285fbb098fb04147da32e4230b18333385ce38
 
 jobs:
   windows-preview:
@@ -76,9 +76,8 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-      - name: One bounded live FreshClam attempt (official service, disposable cache)
-        working-directory: build-input/AI-Security-by-Paker
-        run: python dev/freshclam_live_ci.py
+      - name: Record previous live attempt and avoid immediate CDN retry
+        run: echo 'FreshClam official live attempt not repeated. Previous candidate run 50680074399 reported failed; local fixture and offline vendor probe required.'
 
   android-preview:
     name: Android compile and lint (debug test only)
