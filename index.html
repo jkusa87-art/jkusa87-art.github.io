@@ -82,6 +82,22 @@
   @media (max-width:520px){ .tabs{gap:6px;flex-wrap:wrap} .tabs a{flex:0 1 auto;text-align:center;padding:9px 12px;max-width:100%;overflow-wrap:anywhere} }
   h3.cat{grid-column:1/-1;margin:14px 0 0;font-size:1.15rem;color:var(--accent-ink)}
   h3.cat:first-child{margin-top:0}
+  .support{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 24px}
+  .support a{display:flex;align-items:center;gap:14px;padding:15px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;text-decoration:none;color:var(--ink);overflow-wrap:anywhere}
+  .support svg{flex:none;color:var(--accent-ink);background:var(--bg);border-radius:12px;padding:10px;width:44px;height:44px}
+  .support small{display:block;color:var(--muted);font-size:.875rem}
+  .support a:after{content:"";margin-left:auto;flex:none;width:7px;height:7px;border:solid var(--accent-ink);border-width:2px 2px 0 0;transform:rotate(45deg)}
+  .support a:hover,.tabs a:hover{border-color:var(--accent)}
+  a:focus-visible,select:focus-visible{outline:3px solid var(--accent-ink);outline-offset:3px}
+  .tabs a{padding:9px 13px;font-size:.94rem}
+  .tabs a[aria-current="true"],.btn.primary{color:#291706}
+  .apps{grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr))}
+  .app,.mgr,.mgr>div{min-width:0;overflow-wrap:anywhere}
+  .preview{max-width:100%;margin-bottom:20px}
+  .apps .preview{margin-bottom:0}
+  .preview svg{width:96px;height:96px;margin-bottom:10px}
+  .preview .tag{color:var(--accent-ink)}
+  @media(max-width:680px){.support{grid-template-columns:1fr;gap:8px}.support a{padding:12px;gap:10px}}
 </style>
 </head>
 <body>
@@ -126,13 +142,26 @@
   </article>
 </div>
 
-<p class="intro"><a href="ai-security/" data-i="securityPreview">AI Security by Paker — Ochrona przed oszustwami (wersja alfa)</a></p>
-
-<p class="intro"><a href="release-status/" data-i="releaseStatus">Kontrola dostępności wydań i instalatorów</a> · <a href="feedback/index.html" data-i="feedback">Centrum zgłoszeń Paker (pilotaż PL/EN)</a></p>
+<div class="support">
+  <a href="release-status/"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span><strong data-i="releaseStatus">Dostępność wydań</strong><small data-i="releaseHint">Sprawdź, czy instalatory są dostępne</small></span></a>
+  <a href="feedback/index.html" id="support-feedback"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-1-2V6a2 2 0 0 1 2-2ZM8 9h8M8 13h5"/></svg><span><strong data-i="feedback">Centrum zgłoszeń</strong><small data-i="feedbackHint">Zgłoś błąd lub zaproponuj zmianę</small></span></a>
+</div>
 
 <nav class="tabs" id="tabs" data-i-label="cats"></nav>
 
 <div id="panels">
+  <article class="app preview" id="security-preview">
+    <svg aria-hidden="true" viewBox="0 0 96 96">
+      <defs><linearGradient id="shield" x2=".8" y2="1"><stop stop-color="#ffbc51"/><stop offset="1" stop-color="#dc5700"/></linearGradient></defs>
+      <path fill="url(#shield)" d="M48 4Q68 15 86 17V42Q86 73 48 92Q10 73 10 42V17Q28 15 48 4"/>
+      <path fill="#202738" d="M48 13Q64 22 78 24V42Q78 68 48 83Q18 68 18 42V24Q32 22 48 13"/>
+      <path fill="none" stroke="#ffa337" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M32 46l11 11 21-23"/>
+    </svg>
+    <h2>AI Security by Paker</h2>
+    <p class="tag" data-i="securityPreview">Ochrona przed oszustwami · Alfa</p>
+    <p data-i="securityHint">Sprawdź, czy wiadomość zawiera typowe sygnały oszustwa. Demo działa lokalnie w przeglądarce.</p>
+    <div class="links"><a class="btn primary" href="ai-security/" data-i="demo">Otwórz demo</a></div>
+  </article>
   <!-- CATALOG:START -->
   <section class="fallback-catalog" aria-label="Katalog programów">
     <h2>Programy i gry</h2>
@@ -254,9 +283,13 @@
   var LANG_NAMES={pl:'Polski',en:'English',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',pt:'Português',nl:'Nederlands',cs:'Čeština',sk:'Slovenčina',uk:'Українська',ru:'Русский',tr:'Türkçe',zh:'中文'};
   var UI={
     reportApp:["Zgłoś uwagi","Feedback","Feedback","Commentaires","Comentarios","Feedback","Feedback","Feedback","Zpětná vazba","Spätná väzba","Відгук","Обратная связь","Geri bildirim","反馈"],
-    feedback:["Centrum zgłoszeń Paker (pilotaż PL/EN)","Paker Feedback Center (PL/EN pilot)","Paker Feedback (Pilot PL/EN)","Centre de retours Paker (pilote PL/EN)","Centro de comentarios Paker (piloto PL/EN)","Centro feedback Paker (pilota PL/EN)","Central de feedback Paker (piloto PL/EN)","Paker-feedbackcentrum (pilot PL/EN)","Centrum zpětné vazby Paker (pilot PL/EN)","Centrum spätnej väzby Paker (pilot PL/EN)","Центр відгуків Paker (пілот PL/EN)","Центр обратной связи Paker (пилот PL/EN)","Paker geri bildirim merkezi (PL/EN pilotu)","Paker 反馈中心（波兰语/英语试点）"],
-    releaseStatus:['Kontrola dostępności wydań i instalatorów','Release and installer availability'],
-    securityPreview:['AI Security by Paker — Ochrona przed oszustwami (wersja alfa)','AI Security by Paker — Anti-Scam (alpha preview)'],
+    releaseStatus:["Dostępność wydań","Release status","Versionsstatus","État des versions","Estado de versiones","Stato delle versioni","Estado das versões","Releasestatus","Stav vydání","Stav vydaní","Стан випусків","Статус выпусков","Sürüm durumu","发布状态"],
+    releaseHint:["Sprawdź, czy instalatory są dostępne","Check installer availability","Verfügbarkeit der Installationsdateien prüfen","Vérifier la disponibilité des installateurs","Comprueba la disponibilidad de instaladores","Verifica la disponibilità degli installer","Verifique a disponibilidade dos instaladores","Controleer of installatiebestanden beschikbaar zijn","Ověřte dostupnost instalačních souborů","Overte dostupnosť inštalačných súborov","Перевірте доступність інсталяторів","Проверьте доступность установщиков","Kurulum dosyalarının erişilebilirliğini kontrol edin","检查安装程序是否可用"],
+    feedback:["Centrum zgłoszeń","Feedback center","Feedback","Centre de retours","Comentarios","Feedback","Comentários","Feedback","Zpětná vazba","Spätná väzba","Центр звернень","Центр обращений","Geri bildirim","反馈中心"],
+    feedbackHint:["Zgłoś błąd lub zaproponuj zmianę","Report a bug or suggest a change","Fehler melden oder Änderung vorschlagen","Signaler un bug ou proposer une idée","Informa de un error o sugiere un cambio","Segnala un errore o proponi una modifica","Comunique um erro ou sugira uma alteração","Meld een fout of stel een wijziging voor","Nahlaste chybu nebo navrhněte změnu","Nahláste chybu alebo navrhnite zmenu","Повідомте про помилку або запропонуйте зміни","Сообщите об ошибке или предложите изменение","Hata bildirin veya değişiklik önerin","报告错误或提出改进建议"],
+    securityPreview:["Ochrona przed oszustwami · Alfa","Scam protection · Alpha","Betrugsschutz · Alpha","Protection contre les arnaques · Alpha","Protección contra estafas · Alfa","Protezione dalle truffe · Alfa","Proteção contra fraudes · Alfa","Fraudebescherming · Alfa","Ochrana před podvody · Alfa","Ochrana pred podvodmi · Alfa","Захист від шахрайства · Альфа","Защита от мошенничества · Альфа","Dolandırıcılığa karşı koruma · Alfa","防诈骗 · Alpha 测试版"],
+    securityHint:["Sprawdź, czy wiadomość zawiera typowe sygnały oszustwa. Demo działa lokalnie w przeglądarce.","Check a message for common signs of fraud. The demo runs locally in your browser.","Prüfe Nachrichten auf typische Betrugsmerkmale. Die Demo läuft lokal im Browser.","Repérez les signes de fraude dans un message. La démo fonctionne localement dans votre navigateur.","Busca indicios de fraude en un mensaje. La demo se ejecuta localmente en tu navegador.","Cerca indizi di truffa in un messaggio. La demo funziona localmente nel browser.","Procure sinais de fraude numa mensagem. A demonstração é executada localmente no navegador.","Controleer een bericht op tekenen van fraude. De demo draait lokaal in je browser.","Zkontrolujte zprávu na známky podvodu. Ukázka běží místně v prohlížeči.","Skontrolujte správu na príznaky podvodu. Ukážka beží lokálne v prehliadači.","Перевірте повідомлення на ознаки шахрайства. Демо працює локально в браузері.","Проверьте сообщение на признаки мошенничества. Демо работает локально в браузере.","Mesajdaki dolandırıcılık işaretlerini kontrol edin. Demo tarayıcınızda yerel olarak çalışır.","检查消息中是否有常见的诈骗迹象。演示在浏览器本地运行。"],
+    demo:["Otwórz demo","Open demo","Demo öffnen","Ouvrir la démo","Abrir demo","Apri demo","Abrir demonstração","Demo openen","Otevřít ukázku","Otvoriť ukážku","Відкрити демо","Открыть демо","Demoyu aç","打开演示"],
     title:['Paker – darmowe programy, które ułatwiają życie','Paker – free apps that make life easier','Paker – kostenlose Programme, die das Leben leichter machen','Paker – des logiciels gratuits qui facilitent la vie','Paker – programas gratuitos que facilitan la vida','Paker – programmi gratuiti che semplificano la vita','Paker – programas gratuitos que facilitam a vida','Paker – gratis programma’s die het leven makkelijker maken','Paker – bezplatné programy, které usnadňují život','Paker – bezplatné programy, ktoré uľahčujú život','Paker – безкоштовні програми, які полегшують життя','Paker – бесплатные программы, которые облегчают жизнь','Paker – hayatı kolaylaştıran ücretsiz programlar','Paker – 让生活更轻松的免费软件'],
     sub:['Programy, które ułatwiają życie.','Apps that make life easier.','Programme, die das Leben leichter machen.','Des logiciels qui facilitent la vie.','Programas que facilitan la vida.','Programmi che semplificano la vita.','Programas que facilitam a vida.','Programma’s die het leven makkelijker maken.','Programy, které usnadňují život.','Programy, ktoré uľahčujú život.','Програми, які полегшують життя.','Программы, которые облегчают жизнь.','Hayatı kolaylaştıran programlar.','让生活更轻松的软件。'],
     intro:["Tworzymy proste, darmowe programy na Windows, Androida i Linuxa – darmowe dla wszystkich, także dla firm, szkół i urzędów. Licencje i dostępność kodu źródłowego zależą od programu.","We make simple, free apps for Windows, Android and Linux – free for everyone, including businesses, schools and public offices. Licenses and source code availability vary by program.","Wir entwickeln einfache, kostenlose Programme für Windows, Android und Linux – kostenlos für alle, auch für Firmen, Schulen und Behörden. Lizenzen und Verfügbarkeit des Quellcodes hängen vom Programm ab.","Nous créons des logiciels simples et gratuits pour Windows, Android et Linux – gratuits pour tous, y compris les entreprises, les écoles et les administrations. Les licences et la disponibilité du code source varient selon le logiciel.","Creamos programas sencillos y gratuitos para Windows, Android y Linux, gratis para todos, también para empresas, escuelas y administraciones. Las licencias y la disponibilidad del código fuente dependen del programa.","Creiamo programmi semplici e gratuiti per Windows, Android e Linux – gratis per tutti, anche per aziende, scuole ed enti pubblici. Le licenze e la disponibilità del codice sorgente variano in base al programma.","Criamos programas simples e gratuitos para Windows, Android e Linux – grátis para todos, inclusive empresas, escolas e órgãos públicos. As licenças e a disponibilidade do código-fonte variam conforme o programa.","We maken eenvoudige, gratis programma’s voor Windows, Android en Linux – gratis voor iedereen, ook voor bedrijven, scholen en overheden. Licenties en beschikbaarheid van de broncode verschillen per programma.","Tvoříme jednoduché bezplatné programy pro Windows, Android a Linux – zdarma pro všechny, i pro firmy, školy a úřady. Licence a dostupnost zdrojového kódu závisí na programu.","Tvoríme jednoduché bezplatné programy pre Windows, Android a Linux – zadarmo pre všetkých, aj pre firmy, školy a úrady. Licencie a dostupnosť zdrojového kódu závisia od programu.","Ми створюємо прості безкоштовні програми для Windows, Android і Linux – для всіх, зокрема для компаній, шкіл і установ. Ліцензії та доступність вихідного коду залежать від програми.","Мы создаём простые бесплатные программы для Windows, Android и Linux – для всех, в том числе для компаний, школ и учреждений. Лицензии и доступность исходного кода зависят от программы.","Windows, Android ve Linux için basit, ücretsiz programlar yapıyoruz – şirketler, okullar ve kamu kurumları dahil herkes için ücretsiz. Lisanslar ve kaynak kodunun erişilebilirliği programa göre değişir.","我们为 Windows、Android 和 Linux 制作简单的免费软件，供个人、企业、学校和政府机构免费使用。许可证及源代码的可用性因程序而异。"],
@@ -428,22 +461,28 @@
 
   function render(data,os){
     var tabs=document.getElementById('tabs'), host=document.getElementById('panels');
+    var preview=document.getElementById('security-preview');
     tabs.textContent=''; host.textContent='';
     var panels=[], links=[];
     // New sections are optional; older clients keep the four legacy categories.
     var sections=Array.isArray(data.sections)?data.sections:[], ids=new Set(sections.map(function(c){return c&&c.id;}));
     var detailed=sections.length>0&&ids.size===sections.length&&sections.every(function(c){return c&&typeof c.id==='string'&&c.name&&c.name.en;})&&data.apps.every(function(a){return ids.has(a.section);});
+    var previewSection=detailed?'bezpieczenstwo':(data.apps.find(function(a){return a.section==='bezpieczenstwo';})||{}).category;
+    var showPreview=preview&&!data.apps.some(function(a){return /^ai-security(-by-paker)?$/i.test(a.id);});
     (detailed?sections:data.categories).forEach(function(c){
       var apps=data.apps.filter(function(a){ return (detailed?a.section:a.category)===c.id; });
-      if(!apps.length) return;
+      var includePreview=showPreview&&c.id===previewSection;
+      if(!apps.length&&!includePreview) return;
       var id=TABS[c.id]||c.id, tab=el('a','',tx(c.name)); tab.href='#'+id; tabs.appendChild(tab); links.push(tab);
       var panel=el('div','apps'); panel.id=id; host.appendChild(panel); panels.push(panel);
+      if(includePreview) panel.appendChild(preview);
       var group='';
       apps.forEach(function(a){
         if(a.group && a.group.pl!==group){ group=a.group.pl; panel.appendChild(el('h3','cat',tx(a.group))); }
         panel.appendChild(card(a,os));
       });
     });
+    if(showPreview&&!preview.parentNode) host.appendChild(preview);
     /* Zakładka jest w adresie, więc można do niej linkować. */
     function show(){
       var id=location.hash.slice(1);
@@ -487,10 +526,12 @@
     var p=el('p'), a=el('a','',t('loadFail')); a.href='https://github.com/jkusa87-art?tab=repositories';
     p.appendChild(a); host.appendChild(p);
     Array.from(STATIC_CATALOG.childNodes).forEach(function(n){ host.appendChild(n.cloneNode(true)); });
+    translateStatic();
   }
   function refresh(){
     translateStatic();
     manager(OS);
+    document.getElementById('support-feedback').href=feedbackLink(null);
     if(DATA) render(DATA,OS); else if(FAILED) fail();
     animate();
   }
