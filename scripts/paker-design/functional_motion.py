@@ -130,7 +130,7 @@ def gif_frame(im):
     return rgb
 
 def paths(ident):
-    return ART/f"{ident}.png",ART/f"{ident}-motion14.webp",ART/f"{ident}-motion14.gif"
+    return ART/f"{ident}.png",ART/f"{ident}-motion14-anim.webp",ART/f"{ident}-motion14-anim.gif"
 
 def verify(ident):
     source,webp,gif=paths(ident)
