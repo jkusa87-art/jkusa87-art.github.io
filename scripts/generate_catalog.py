@@ -4,7 +4,7 @@ import html
 import json
 from pathlib import Path
 import re
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urlunsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 START, END = "<!-- CATALOG:START -->", "<!-- CATALOG:END -->"
@@ -49,8 +49,9 @@ def safe_url(url):
         return None
     try:
         p = urlsplit(url)
-        if p.scheme == "https" and p.hostname == "jkusa87-art.github.io" and not p.username and not p.password and not p.port:
-            return url
+        if (p.scheme == "https" and p.netloc.lower() in {"jkusa87-art.github.io", "pakersoft.com"}
+                and not p.username and not p.password and not p.port):
+            return urlunsplit(("https", "pakersoft.com", p.path or "/", p.query, p.fragment))
     except ValueError:
         pass
     return None
