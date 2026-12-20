@@ -77,6 +77,13 @@ h2{font-size:18px;line-height:1.3;letter-spacing:-.025em;margin:15px 0 8px}
 .app p,.mgr p,.fallback-catalog .description,.plat,.note{color:var(--muted);margin:0}
 details p{padding:10px 0}
 summary{color:var(--muted)}
+details:not([open]) summary{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+details:not([open]) summary:before{content:'＋ ';color:var(--accent);font-weight:700}
+details[open] summary{font-weight:600}
+.app .links{align-items:flex-end}
+.app .links .btn:not(.primary){padding-bottom:8px}
+.app .links .note{order:-1}
+.app .links .primary{align-self:flex-end}
 .plat{margin-top:auto;padding:14px 0;font-size:13px;font-weight:500}
 .app .links{width:100%;border-top:1px solid var(--line);padding-top:14px;gap:9px;font-size:13px}
 .app .btn:not(.primary){padding:6px 0}
@@ -144,7 +151,7 @@ footer strong{margin-right:auto}
   </div>
 </section>
 <div class="trust">
-  <a href="#help" id="privacy-link"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6zM8 12l3 3 5-6"/></svg><span><strong data-i="privacyShort"></strong><small data-i="privacy"></small></span></a>
+  <a href="#about" id="privacy-link"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6zM8 12l3 3 5-6"/></svg><span><strong data-i="privacyShort"></strong><small data-i="privacy"></small></span></a>
   <a href="#about"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-2a6 5 0 0 0-12 0v2M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M17 4q6 3 0 6m1 5q4 1 4 6"/></svg><span><strong data-i="everyone"></strong><small data-i="schools"></small></span></a>
   <a href="#manager"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4v6h-6M3 20v-6h6M4 9a9 9 0 0 1 17 1M3 14a9 9 0 0 0 17 1"/></svg><span><strong data-i="updates"></strong><small data-i="releaseStatus"></small></span></a>
   <a href="#catalog"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h8l-1 8 11-13h-9z"/></svg><span><strong data-i="web"></strong><small data-i="inBrowser"></small></span></a>
@@ -454,7 +461,7 @@ footer strong{margin-right:auto}
   /* Przycisk pobierania dla systemu, na którym otwarto stronę (plik z najnowszego wydania). */
   function download(a,os,file){
     var base=GH+file.repo+'/releases/latest';
-    function set(url){ a.href=url; a.setAttribute('download',''); a.textContent=t('downloadFor',{os:(lang==='pl'&&OS_PL[os])||NAMES[os]}); }
+    function set(url){ a.href=url; a.setAttribute('download',''); a.title=t('downloadFor',{os:(lang==='pl'&&OS_PL[os])||NAMES[os]}); a.textContent=a.id==='mgr-dl'?a.title:t('download'); }
     a.href=base;
     if(file.name && file.name.indexOf('{version}')<0){ set(base+'/download/'+file.name); return; }
     // Nazwa wersjonowana: dokładny stabilny tag, jeden plik, zweryfikowany adres i digest.
@@ -482,7 +489,13 @@ footer strong{margin-right:auto}
     box.appendChild(img);
     box.appendChild(el('h2','',name));
     box.dataset.terms=[name,tx(app.tagline),tx(app.about),tx(app.description),tx(app.platforms),tx(app.group)].join(' ');
-    var info=el('details'); info.appendChild(el('summary','',cap(tx(app.tagline))||tx(app.description))); info.appendChild(el('p','',tx(app.about||app.description))); box.appendChild(info);
+    var short=tx(app.description)||cap(tx(app.tagline));
+    var info=el('details'), summary=el('summary','',short);
+    info.appendChild(summary);
+    if(app.about) info.appendChild(el('p','',tx(app.about)));
+    if(app.group) box.appendChild(el('small','',tx(app.group)));
+    if(app.about && tx(app.about)!==short) box.appendChild(info);
+    else box.appendChild(el('p','',short));
 
     var files=filesOf(app), web=app.web, pf=app.platforms ? tx(app.platforms) : '';
     if(!pf){
@@ -501,8 +514,8 @@ footer strong{margin-right:auto}
       // brak stałego pliku: nieznany system albo program opisany jako działający na tym systemie -> strona wydania
       var listed=!web && NAMES[os] && (app.platforms||{}).en && app.platforms.en.indexOf(NAMES[os])>=0;
       if(!mine && any && (!os || listed)) button(links,GH+app.repo+'/releases/latest',t('download'),true);
-      if(app.store && os==='windows') button(links,app.store,'Microsoft Store');
-      if(web) button(links,local(web),t('inBrowser'),!mine);
+      if(app.store && os==='windows') button(links,app.store,'Store').title='Microsoft Store';
+      if(web) button(links,local(web),mine?'Web':t('inBrowser'),!mine).title=t('inBrowser');
       if(!mine && any && os && !listed){   // program do instalacji, ale nie na ten system
         var where=files.windows&&files.android ? 'onWinAndroid' : files.windows ? 'onWindows' : files.android ? 'onAndroid' : 'onLinux';
         links.appendChild(el('span','note',t('installOnly',{where:t(where)})));
@@ -548,6 +561,7 @@ footer strong{margin-right:auto}
       select.onchange();
     };
     byId('help').hidden=false;
+    byId('privacy-link').href='#help';
   }
   function normalize(value){
     return value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l');
@@ -621,7 +635,7 @@ footer strong{margin-right:auto}
     var f={windows:'Paker-Menedzer-Windows.exe', android:'Paker-Menedzer-Android.apk'};
     if(f[os]) download(a,os,{repo:repo, name:f[os]});
     else if(os){ a.hidden=true; var n=document.getElementById('mgr-only'); n.hidden=false; }
-    if(f[os]) byId('hero-download').href=a.href; else byId('hero-download').querySelector('span').textContent=t('mgr');
+    if(f[os]) { byId('hero-download').href=a.href; byId('hero-download').title=a.title; } else byId('hero-download').querySelector('span').textContent=t('mgr');
   }
 
   var DATA=null, OS='', FAILED=false;
