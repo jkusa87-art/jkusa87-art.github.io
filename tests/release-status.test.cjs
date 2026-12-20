@@ -2,11 +2,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const { test } = require('node:test');
-const html = fs.readFileSync('release-status/index.html', 'utf8');
-const code = html.match(/<script>([\s\S]*?)<\/script>/)[1];
-const context = vm.createContext({navigator:{language:'pl'}});
-vm.runInContext(code.slice(0,code.indexOf("$('lang').value")), context);
-const {catalogRows, releaseResult, inspect, rowState} = context;
+const sdk = require('../paker-sdk/release-diagnostics.js');
+const {catalogRows, releaseResult, inspect, rowState, recordsFor, makeReport} = sdk;
 const repo='jkusa87-art/Paker-Menedzer', tag='v1.2.20';
 const file={repo,name:'PakerMenedzer-Setup-{version}.exe'};
 const name='PakerMenedzer-Setup-1.2.20.exe';
@@ -54,4 +51,42 @@ test('live catalog exposes every distribution target',()=>{
  const rows=catalogRows(data);
  const actual=new Set(rows.slice(1).flatMap(r=>Object.values(r.files).flat().map(f=>f.repo+'|'+f.name)));
  assert.deepEqual([...actual].sort(),[...expected].sort());
+});
+
+test('invalid caller result is never trusted',()=>{
+ assert.equal(inspect(file,{kind:'release',tag:'../bad',assets:[]}).kind,'unknown');
+ assert.equal(inspect(file,{kind:'release',tag,assets:null}).kind,'unknown');
+ assert.equal(inspect(file,{kind:'unexpected'}).kind,'unknown');
+});
+test('report counts all targets, including unverified and missing, with no raw release or client fields',()=>{
+ const rows=catalogRows({format:1,apps:[]});
+ const outcomes=new Map([[repo,release([{...asset,secret:'never publish this value'}])]]);
+ const report=makeReport(rows,outcomes);
+ assert.equal(report.format,1);
+ assert.equal(report.kind,'paker-release-metadata');
+ assert.deepEqual(report.totals,{ok:1,missing:3,unknown:0});
+ assert.equal(report.targets.length,4);
+ assert.equal(report.targets.find(t=>t.status==='ok').tag,tag);
+ assert.ok(!JSON.stringify(report).includes('never publish'));
+ assert.ok(report.targets.every(t=>!('digest' in t)&&!('browser_download_url' in t)));
+ assert.deepEqual(makeReport(rows,new Map()).totals,{ok:0,missing:0,unknown:4});
+ assert.equal(recordsFor(rows,outcomes)[0].state,'missing');
+});
+test('report omits arbitrary untrusted strings and unsafe file templates',()=>{
+ const rows=[{repo:'x',files:{windows:[{repo:'https://example.com/private',name:'secret/path.exe'}]}}];
+ const report=makeReport(rows,new Map());
+ assert.equal(report.targets[0].repository,null);
+ assert.equal(report.targets[0].assetTemplate,null);
+ assert.equal(report.targets[0].status,'unknown');
+ assert.ok(!JSON.stringify(report).includes('secret/path'));
+});
+test('SDK browser export and panel script load without syntax errors',()=>{
+ const ctx=vm.createContext({window:{}});
+ vm.runInContext(fs.readFileSync('paker-sdk/release-diagnostics.js','utf8'),ctx);
+ assert.equal(ctx.window.PakerReleaseDiagnostics.version,1);
+ const html=fs.readFileSync('release-status/index.html','utf8');
+ assert.ok(html.includes('src="../paker-sdk/release-diagnostics.js"'));
+ assert.ok(html.includes('id="export"'));
+ assert.ok(html.includes('window.PakerReleaseDiagnostics'));
+ new vm.Script(html.match(/<script>([\s\S]*?)<\/script>/)[1]);
 });

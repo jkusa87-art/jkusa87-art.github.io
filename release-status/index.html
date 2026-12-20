@@ -28,6 +28,7 @@ h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.2;margin:24px 0 8px}p{color:
 <p class="notice" id="hold"></p>
 <div class="controls">
 <button class="primary" id="refresh" type="button"></button>
+<button id="export" type="button" disabled></button>
 <label><span id="searchLabel"></span><input id="search" type="search"></label>
 <label><span id="filterLabel"></span><select id="filter"><option value="all"></option><option value="missing"></option><option value="unknown"></option><option value="ok"></option></select></label>
 </div>
@@ -37,64 +38,13 @@ h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.2;margin:24px 0 8px}p{color:
 <p id="foot"></p>
 <noscript>Włącz JavaScript, aby sprawdzić wydania. / Enable JavaScript to check releases.</noscript>
 </main>
+<script src="../paker-sdk/release-diagnostics.js"></script>
 <script>
 'use strict';
-const OWNER='jkusa87-art', GH='https://github.com/', API='https://api.github.com/repos/';
-const PLATFORMS=['windows','android','linux','mac-arm','mac-x86'];
-const validRepo=r=>typeof r==='string' && /^jkusa87-art\/[A-Za-z0-9][A-Za-z0-9._-]{0,99}$/i.test(r);
-const validTag=t=>typeof t==='string' && /^[vV]?[0-9]+\.[0-9]+(?:\.[0-9]+){0,2}$/.test(t);
-const validAsset=n=>typeof n==='string' && /^[A-Za-z0-9][A-Za-z0-9_.-]{0,199}$/.test(n);
-const MAX_ASSET_SIZE=4*1024**3;
-function catalogRows(data){
-  if(!data||data.format!==1||!Array.isArray(data.apps))throw Error('catalog');
-  const manager=OWNER+'/Paker-Menedzer';
-  const res=[{name:'Menedżer Paker',nameEn:'Paker Manager',repo:manager,files:{
-    windows:[{repo:manager,name:'Paker-Menedzer-Windows.exe'},{repo:manager,name:'PakerMenedzer-Setup-{version}.exe'},{repo:manager,name:'SHA256SUMS.txt'}],
-    android:[{repo:manager,name:'Paker-Menedzer-Android.apk'}]}}];
-  for(const a of data.apps){
-    if(!a||a.game||!validRepo(a.repo))continue;
-    const files={};
-    const add=(p,repo,name)=>{
-      if(!files[p])files[p]=[];
-      if(!files[p].some(f=>f.repo===repo&&f.name===name))files[p].push({repo,name});
-    };
-    if(typeof a.asset==='string'&&a.asset)add('windows',a.repo,a.asset);
-    for(const p of PLATFORMS){if(typeof a.downloads?.[p]==='string'&&a.downloads[p])add(p,a.repo,a.downloads[p]);}
-    if(a.android&&validRepo(a.android.repo||a.repo))add('android',a.android.repo||a.repo,a.android.asset||null);
-    if(!Object.keys(files).length)continue;
-    res.push({name:a.names?.pl||a.name||a.repo.split('/')[1],nameEn:a.names?.en||a.nameEn||a.name||a.repo.split('/')[1],repo:a.repo,files});
-  }
-  return res;
-}
-function releaseResult(status,data){
-  if(status===404)return {kind:'none'};
-  if(status!==200)return {kind:'unknown',reason:'HTTP '+status};
-  if(!data||data.draft!==false||data.prerelease!==false||!validTag(data.tag_name)||!Array.isArray(data.assets))return {kind:'unknown',reason:'Invalid release response'};
-  return {kind:'release',tag:data.tag_name,assets:data.assets,at:data.published_at};
-}
-function inspect(file,result){
-  if(!file)return {kind:'na'};
-  if(!result||result.kind==='unknown')return {kind:'unknown',detail:result?.reason||''};
-  if(result.kind==='none')return {kind:'missing',detail:'noRelease'};
-  const version=result.tag.replace(/^v/i,'');
-  const name=typeof file.name==='string'?file.name.replaceAll('{version}',version):'';
-  if(!validAsset(name)||!validRepo(file.repo))return {kind:'unknown',detail:'noAssetName',tag:result.tag};
-  const matches=result.assets.filter(a=>a&&a.name===name);
-  if(matches.length!==1)return {kind:'missing',detail:name,tag:result.tag};
-  const match=matches[0];
-  const expected=GH+file.repo+'/releases/download/'+result.tag+'/'+name;
-  if(match.state!=='uploaded'||match.browser_download_url!==expected||!Number.isSafeInteger(match.size)||match.size<=0||match.size>MAX_ASSET_SIZE||typeof match.digest!=='string'||!/^sha256:[0-9a-f]{64}$/i.test(match.digest))
-    return {kind:'unknown',detail:name,reason:'invalidMetadata',tag:result.tag};
-  return {kind:'ok',detail:name,tag:result.tag};
-}
-function rowState(cells){
-  if(cells.some(c=>c.kind==='missing'))return 'missing';
-  if(cells.some(c=>c.kind==='unknown'))return 'unknown';
-  return 'ok';
-}
+const {OWNER,GH,API,PLATFORMS,catalogRows,releaseResult,recordsFor,makeReport}=window.PakerReleaseDiagnostics;
 const I={
-pl:{back:'← Katalog Paker',language:'Język',heading:'Kontrola wydań',lead:'Porównuje pliki wymagane przez aktualny katalog z najnowszym stabilnym wydaniem GitHub. Dane są pobierane dopiero po naciśnięciu przycisku.',hold:'Android – Menedżer Paker: obecność APK nie potwierdza akceptacji przez Play Protect. Nie wyłączaj ochrony ani nie obchodź blokady. ',holdLink:'Zgłoszenie #4',refresh:'Sprawdź wydania',search:'Szukaj aplikacji',filter:'Wynik',all:'Wszystkie',ok:'Komplet plików',missing:'Brak plików',unknown:'Niezweryfikowane',na:'Nie dotyczy',app:'Aplikacja',version:'Wydanie',links:'Szczegóły',releases:'Wydania',actions:'Kompilacje',present:'Metadane OK',absent:'Brak',noRelease:'Brak stabilnego wydania lub repozytorium niedostępne',noAssetName:'Brak poprawnej nazwy pliku',invalidMetadata:'Niepoprawne metadane pliku (adres, rozmiar, stan lub SHA-256)',total:'Aplikacje',ready:'Kompletne',waiting:'Niezweryfikowane',start:'Gotowe do sprawdzenia.',loading:'Sprawdzam repozytoria: ',done:'Zakończono sprawdzanie: ',catalogError:'Nie udało się odczytać katalogu. Spróbuj ponownie.',empty:'Brak pasujących aplikacji.',foot:'Panel sprawdza nazwy, stan, adresy, rozmiary i obecność SHA-256 w metadanych GitHub, w tym instalator i manifest Menedżera. Nie pobiera binariów ani nie porównuje ich sum kontrolnych, nie weryfikuje podpisów, działania instalatorów ani zgodności Play Protect. Błąd API i limit zapytań oznaczają brak weryfikacji, a nie brak instalatora.'},
-en:{back:'← Paker catalog',language:'Language',heading:'Release status',lead:'Compares files required by the current catalog with the latest stable GitHub release. Data is fetched only when you press the button.',hold:'Android – Paker Manager: APK availability does not establish Play Protect approval. Do not disable or bypass protection. ',holdLink:'Issue #4',refresh:'Check releases',search:'Find an app',filter:'Result',all:'All',ok:'Complete files',missing:'Missing files',unknown:'Unverified',na:'Not applicable',app:'Application',version:'Release',links:'Details',releases:'Releases',actions:'Builds',present:'Metadata OK',absent:'Missing',noRelease:'No stable release or repository unavailable',noAssetName:'Expected filename invalid or unspecified',invalidMetadata:'Invalid asset metadata (URL, size, state or SHA-256)',total:'Applications',ready:'Complete',waiting:'Unverified',start:'Ready to check.',loading:'Checking repositories: ',done:'Check completed: ',catalogError:'Could not read the catalog. Try again.',empty:'No matching applications.',foot:'This panel checks filenames, upload state, URLs, sizes and SHA-256 metadata, including the Manager setup and manifest. It does not download binaries, compare their hashes, verify signatures, installer behavior or Play Protect approval. API errors and rate limits mean unverified, not missing.'}
+pl:{back:'← Katalog Paker',language:'Język',heading:'Kontrola wydań',lead:'Porównuje pliki wymagane przez aktualny katalog z najnowszym stabilnym wydaniem GitHub. Dane są pobierane dopiero po naciśnięciu przycisku. Raport JSON zapisuje się lokalnie i nie jest wysyłany.',hold:'Android – Menedżer Paker: obecność APK nie potwierdza akceptacji przez Play Protect. Nie wyłączaj ochrony ani nie obchodź blokady. ',holdLink:'Zgłoszenie #4',refresh:'Sprawdź wydania',exportReport:'Pobierz raport JSON',search:'Szukaj aplikacji',filter:'Wynik',all:'Wszystkie',ok:'Komplet plików',missing:'Brak plików',unknown:'Niezweryfikowane',na:'Nie dotyczy',app:'Aplikacja',version:'Wydanie',links:'Szczegóły',releases:'Wydania',actions:'Kompilacje',present:'Metadane OK',absent:'Brak',noRelease:'Brak stabilnego wydania lub repozytorium niedostępne',noAssetName:'Brak poprawnej nazwy pliku',invalidMetadata:'Niepoprawne metadane pliku (adres, rozmiar, stan lub SHA-256)',total:'Aplikacje',ready:'Kompletne',waiting:'Niezweryfikowane',start:'Gotowe do sprawdzenia.',loading:'Sprawdzam repozytoria: ',done:'Zakończono sprawdzanie: ',catalogError:'Nie udało się odczytać katalogu. Spróbuj ponownie.',empty:'Brak pasujących aplikacji.',foot:'Panel sprawdza nazwy, stan, adresy, rozmiary i obecność SHA-256 w metadanych GitHub, w tym instalator i manifest Menedżera. Nie pobiera binariów ani nie porównuje ich sum kontrolnych, nie weryfikuje podpisów, działania instalatorów ani zgodności Play Protect. Błąd API i limit zapytań oznaczają brak weryfikacji, a nie brak instalatora.'},
+en:{back:'← Paker catalog',language:'Language',heading:'Release status',lead:'Compares files required by the current catalog with the latest stable GitHub release. Data is fetched only when you press the button. The JSON report is saved locally and is not uploaded.',hold:'Android – Paker Manager: APK availability does not establish Play Protect approval. Do not disable or bypass protection. ',holdLink:'Issue #4',refresh:'Check releases',exportReport:'Download JSON report',search:'Find an app',filter:'Result',all:'All',ok:'Complete files',missing:'Missing files',unknown:'Unverified',na:'Not applicable',app:'Application',version:'Release',links:'Details',releases:'Releases',actions:'Builds',present:'Metadata OK',absent:'Missing',noRelease:'No stable release or repository unavailable',noAssetName:'Expected filename invalid or unspecified',invalidMetadata:'Invalid asset metadata (URL, size, state or SHA-256)',total:'Applications',ready:'Complete',waiting:'Unverified',start:'Ready to check.',loading:'Checking repositories: ',done:'Check completed: ',catalogError:'Could not read the catalog. Try again.',empty:'No matching applications.',foot:'This panel checks filenames, upload state, URLs, sizes and SHA-256 metadata, including the Manager setup and manifest. It does not download binaries, compare their hashes, verify signatures, installer behavior or Play Protect approval. API errors and rate limits mean unverified, not missing.'}
 };
 let lang=navigator.language?.toLowerCase().startsWith('pl')?'pl':'en', rows=[], outcomes=new Map(), busy=false, state='start', progress='';
 const $=id=>document.getElementById(id), t=k=>I[lang][k]||k;
@@ -103,16 +53,14 @@ function link(url,txt){const a=el('a',txt);a.href=url;return a;}
 function render(){
   document.documentElement.lang=lang;
   document.title='Paker – '+t('heading');
-  for(const [id,key] of Object.entries({back:'back',languageLabel:'language',heading:'heading',lead:'lead',refresh:'refresh',searchLabel:'search',filterLabel:'filter',foot:'foot'}))$(id).textContent=t(key);
+  for(const [id,key] of Object.entries({back:'back',languageLabel:'language',heading:'heading',lead:'lead',refresh:'refresh',searchLabel:'search',filterLabel:'filter',export:'exportReport',foot:'foot'}))$(id).textContent=t(key);
   $('hold').replaceChildren(document.createTextNode(t('hold')),link(GH+OWNER+'/Paker-Menedzer/issues/4',t('holdLink')));
   $('status').textContent=t(state)+progress;
   $('refresh').disabled=busy;
+  $('export').disabled=busy||state!=='done'||!rows.length;
   for(const o of $('filter').options)o.textContent=t(o.value);
   $('columns').replaceChildren(...[t('app'),t('version'),'Windows','Android','Linux','macOS',t('links')].map(s=>el('th',s)));
-  const records=rows.map(row=>{
-    const cells=PLATFORMS.map(p=>row.files[p]?.map(f=>inspect(f,outcomes.get(f.repo)))||[{kind:'na'}]);
-    return {row,cells,state:rowState(cells.flat())};
-  });
+  const records=recordsFor(rows,outcomes);
   const totals={ok:0,missing:0,unknown:0};
   for(const item of records)totals[item.state]++;
   $('summary').replaceChildren(...[[records.length,'total'],[totals.ok,'ready'],[totals.missing,'missing'],[totals.unknown,'waiting']].map(([n,k])=>{const box=el('div',undefined,'metric');box.append(el('strong',n),document.createTextNode(t(k)));return box;}));
@@ -166,6 +114,13 @@ async function refresh(){
   await Promise.all(Array.from({length:3},worker));
   busy=false;state='done';render();
 }
+function downloadReport(){
+  if(busy||state!=='done'||!rows.length)return;
+  const report=makeReport(rows,outcomes);
+  const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)+'\n'],{type:'application/json'}));
+  const a=el('a');a.href=url;a.download='paker-release-diagnostics.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+$('export').addEventListener('click',downloadReport);
 $('lang').value=lang;$('lang').addEventListener('change',()=>{lang=$('lang').value;render();});
 $('refresh').addEventListener('click',refresh);$('search').addEventListener('input',render);$('filter').addEventListener('change',render);render();
 </script>
