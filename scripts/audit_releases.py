@@ -1,6 +1,7 @@
 """Read-only check of the public distribution contract. Never installs binaries."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache
 import json
 import os
 from pathlib import Path
@@ -114,29 +115,60 @@ def is_distribution_asset(name):
     )
 
 
+def distribution_platform(name):
+    """Match supported platforms, ignoring source archives and alternate installers."""
+    if not isinstance(name, str) or not ASSET.fullmatch(name) or not is_distribution_asset(name):
+        return None
+    n = name.casefold()
+    if n.endswith((".exe", ".msi", ".zip")):
+        return "windows"
+    if n.endswith(".apk"):
+        return "android"
+    if n.endswith(".appimage"):
+        return "linux"
+    if n.endswith(".dmg"):
+        if re.search(r"(?:applesilicon|arm64|aarch64)", n):
+            return "mac-arm"
+        if re.search(r"(?:intel|x86_64|x64)", n):
+            return "mac-x86"
+        return "mac"
+    return None
+
+
 def discover(catalog, repositories, fetch=latest):
-    registered = {repo.casefold() for _, _, repo, _ in targets(catalog)}
+    registered = {}
+    for _, platform, repo, _ in targets(catalog):
+        registered.setdefault(repo.casefold(), set()).add(platform.casefold())
     # Manager uses its separate self-update flow, not a catalog tile.
-    registered.add(MANAGER_REPO.casefold())
-    candidates = sorted({r for r in repositories if REPO.fullmatch(r) and r.casefold() not in registered})
+    candidates = sorted({r for r in repositories if REPO.fullmatch(r) and r.casefold() != MANAGER_REPO.casefold()})
     def check(repo):
+        platforms = registered.get(repo.casefold())
         try:
             release = fetch(repo)
         except HTTPError as exc:
-            if exc.code == 404:
-                return None
-            return {"repo": repo, "status": "metadata unavailable"}
+            if exc.code == 404 or platforms is not None:
+                return []
+            return [{"repo": repo, "status": "metadata unavailable"}]
         except Exception:
-            return {"repo": repo, "status": "metadata unavailable"}
-        names = [a.get("name", "") for a in release.get("assets", [])]
-        for name in names:
-            if isinstance(name, str) and is_distribution_asset(name) and ASSET.fullmatch(name):
-                tag, _, status = check_release(repo, name, release)
-                if status == "OK":
-                    return {"repo": repo, "tag": tag, "status": "unregistered public installer"}
-        return None
+            return [] if platforms is not None else [{"repo": repo, "status": "metadata unavailable"}]
+        findings = {}
+        for asset in release.get("assets", []):
+            name = asset.get("name", "")
+            platform = distribution_platform(name)
+            if not platform:
+                continue
+            tag, _, status = check_release(repo, name, release)
+            if status != "OK":
+                continue
+            if platforms is None:
+                return [{"repo": repo, "tag": tag, "status": "unregistered public installer"}]
+            if platform in platforms or (platform == "mac" and platforms & {"mac-arm", "mac-x86"}):
+                continue
+            findings.setdefault(platform, {"repo": repo, "tag": tag, "platform": platform,
+                                            "asset": name, "status": "unregistered public platform"})
+        return list(findings.values())
     with ThreadPoolExecutor(max_workers=4) as executor:
-        return [r for r in executor.map(check, candidates) if r is not None]
+        return [finding for group in executor.map(check, candidates) for finding in group]
 
 
 def audit(catalog, fetch=latest, include_self=False):
@@ -167,10 +199,11 @@ def main():
     parser.add_argument("--include-self", action="store_true", help="Also audit the Manager self-update installers")
     args = parser.parse_args()
     catalog = json.loads(args.catalog.read_text(encoding="utf-8-sig"))
-    results = audit(catalog, include_self=args.include_self)
-    discoveries = discover(catalog, public_repositories()) if args.discover else []
+    fetch = lru_cache(maxsize=256)(latest)
+    results = audit(catalog, fetch=fetch, include_self=args.include_self)
+    discoveries = discover(catalog, public_repositories(), fetch=fetch) if args.discover else []
     for item in discoveries:
-        print(f"{item['status']}: {item['repo']} {item.get('tag', '')}")
+        print(f"{item['status']}: {item['repo']} {item.get('tag', '')} {item.get('platform', '')} {item.get('asset', '')}")
     for result in results:
         print(f"{result['status']:30} {result['id']} {result['platform']} {result['tag']} {result['asset']}")
     if args.json:
@@ -182,3 +215,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
