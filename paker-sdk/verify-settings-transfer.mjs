@@ -3,9 +3,9 @@ import {createRequire} from 'node:module';
 import {isAbsolute} from 'node:path';
 import assert from 'node:assert/strict';
 const paths=process.argv.slice(2);
-if(paths.length!==6||!paths.every(isAbsolute))throw Error('Provide five absolute SDK paths and the absolute QR adapter path');
-const req=createRequire(import.meta.url),sdks=paths.slice(0,5).map(p=>req(p)),qrAdapter=req(paths[5]);
-const scopes=['Cleaner','WiFi Scanner','HardCheck','QR','IMEI'];
+if(paths.length!==7||!paths.every(isAbsolute))throw Error('Provide six absolute SDK paths and the absolute QR adapter path');
+const req=createRequire(import.meta.url),sdks=paths.slice(0,6).map(p=>req(p)),qrAdapter=req(paths[6]);
+const scopes=['Cleaner','WiFi Scanner','HardCheck','QR','IMEI','Audio Discs'];
 let count=0;
 function fixture(appearance,sdk,index){
  const data=new Map([[index===3?'paker-qr-lang':'paker-lang',index===3?JSON.stringify(appearance.language):appearance.language],['paker-theme',appearance.theme],['private-app-data','keep']]);

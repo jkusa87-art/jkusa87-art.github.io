@@ -62,6 +62,19 @@
         "shared-webview"
       ],
       "verification": "ci-tests"
+    },
+    {
+      "id": "audio-discs",
+      "state": "pilot",
+      "repo": "jkusa87-art/Audio-Discs-by-Paker",
+      "commit": "d8a252e3889891dd6acdd260abb093582a578a35",
+      "pr": 2,
+      "scope": [
+        "desktop-renderer",
+        "installed-web",
+        "shared-webview"
+      ],
+      "verification": "ci-tests"
     }
   ]
 }
