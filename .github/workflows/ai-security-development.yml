@@ -9,12 +9,12 @@ permissions:
   contents: read
 concurrency:
   group: ai-security-beta-candidate-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 env:
   PYTHONUTF8: "1"
   SOURCE_ARCHIVE: ai-security/development/AI-Security-by-Paker-development-source.zip
-  SOURCE_SHA256: 4131bdd421e7fd7f960ec6df7d8fcd4fed210be4dc5c1f8996858403e781fd01
+  SOURCE_SHA256: f18d6ecfbe6376aaff20261643349fd96268b9c311408fa39b2ddb005b1c3799
 
 jobs:
   windows-preview:

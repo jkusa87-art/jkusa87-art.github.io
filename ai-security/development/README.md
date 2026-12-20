@@ -168,3 +168,25 @@ komunikatorów lub rozmów, blokowania aplikacji zdalnych ani pełnej ochrony
 w czasie rzeczywistym, zanim takie moduły nie zostaną rzeczywiście wdrożone.
 
 Run 50690635108 on exact candidate source: Windows setup and CERT live passed. Android compile, lint, unsigned release build, debug certificate and package metadata, and prior debug baseline build succeeded. Emulator test failed before adb invocation because adb was absent from PATH; workflow now adds installed SDK platform-tools to PATH and checks adb version. Candidate archive is unchanged. Android physical-device and production signing gates remain open.
+
+## Owner-provided artwork
+
+# Grafika Ochrona AI by Paker
+
+Zestaw dostarczony przez właściciela: ai_security_by_paker_5klatek.zip.
+Pięć niezmienionych oryginalnych klatek PNG 1024 × 1024 z kanałem alfa
+pozostaje w oryginalnym archiwum. Zasoby aplikacji utworzono przez skalowanie
+i kodowanie, bez przerysowywania ani usuwania tła.
+
+- web/security.png: klatka 01, PNG 256 × 256, przezroczystość zachowana.
+- web/security-anim.webp: pięć klatek w kolejności 01–05, 160 ms na każdą
+  z pierwszych czterech i 400 ms na ostatnią; płótno 256 × 256, pętla.
+  Animacja jest wyłącznie grafiką katalogową, nie wynikiem skanowania.
+- shared/assets/security.ico: ikona Windows, 16–256 px.
+- shared/assets/security-48.png: ikona nagłówka i okna.
+- Android: mipmap-*/ic_launcher.png (48–192 px), drawable-nodpi/paker_mark.png.
+- Katalog: img/security.png oraz img/security-anim.webp, bez aktywowania wpisu
+  aplikacji przed zatwierdzeniem wydania.
+
+
+New candidate archive SHA-256: f18d6ecfbe6376aaff20261643349fd96268b9c311408fa39b2ddb005b1c3799. Asset contract passed (PNG alpha/size, ICO sizes, 5 WebP frame durations). Public catalog remains untouched. CI must retest exact source including icons. Prior run 50690924088 Windows and CERT succeeded; Android emulator pending when assets were prepared.
