@@ -1,6 +1,6 @@
 # PakerSoft — standard migracji, praw i pomocy / migration, rights and support
 
-Status (2026-12-20): etap przygotowawczy. Ten dokument jest standardem technicznym, nie nową licencją ani oświadczeniem o zarejestrowanym znaku. Nazwa PakerSoft oraz domena i skrzynka wymagają weryfikacji. Dotychczasowe adresy i marka „by Paker” pozostają czynne.
+Status (2026-12-20): domena `pakersoft.com` zakupiona, własność zweryfikowana w GitHub Pages, rekordy DNS i domena niestandardowa zapisane. Certyfikat HTTPS nie został jeszcze wydany, więc adresy klientów i katalogu pozostają niezmienione. Skrzynka wsparcia i prawa do znaku wymagają weryfikacji. Ten dokument jest standardem technicznym, nie nową licencją ani oświadczeniem o zarejestrowanym znaku.
 
 ## 1. Marka
 - Jedna oficjalna grafika Paker jako avatar Menedżera plików AI i identyfikacja rodziny. Źródłowy PNG z katalogu, lokalnie zapakowany; pochodne ICO / zasoby Android z tego samego pliku. Zachowujemy przezroczystość, kontrast, alternatywę dla animacji i istniejące identyfikatory instalacji.
@@ -14,6 +14,24 @@ Status (2026-12-20): etap przygotowawczy. Ten dokument jest standardem techniczn
 4. Zmiana licencji jest możliwa tylko w zakresie, w którym uprawniony ma niezbędne prawa i zgody; wcześniejsze otrzymane licencje zachowują moc. Nie nadpisywać licencji wydań, nie ograniczać praw do kodu GPL lub MIT w EULA. Brak licencji lub nieustalone prawa = stop dla nowej dystrybucji danego komponentu do wyjaśnienia.
 5. Oryginalny, niezależny kod, dla którego prawa są zweryfikowane i zależności pozwalają, może w przyszłych wydaniach mieć licencję własnościową freeware. Nie zakładać, że kod wygenerowany z pomocą AI automatycznie podlega wyłącznej ochronie; dokumentować twórczy wkład i sprawdzać pochodzenie. Nie publikować ogólnych deklaracji „all rights reserved” dla kodu obcego.
 6. Wydanie zawiera licencję projektu, wymagane noty i licencje bibliotek, listę zależności, zgodny z wydaniem dostęp do źródła, gdy wymagany. Zarejestrowany znak lub własne grafiki mogą mieć odrębne zasady, które nie ograniczają praw z licencji kodu. W razie wątpliwości sprawdzić z prawnikiem.
+
+### Wynik wstępnej inwentaryzacji (2026-12-20)
+
+Zakres: odczyt 35 repozytoriów związanych z Paker / dystrybucją (z 39 repozytoriów dostępnych na koncie), na ich gałęziach domyślnych; sprawdzono obecność plików licencji w katalogu głównym, treść znalezionych licencji oraz listę najnowszych wydań. Nie jest to jeszcze audyt zależności, praw współtwórców, licencji poszczególnych wydań ani test pobrania instalatorów.
+
+| Wynik | Liczba | Działanie |
+| --- | ---: | --- |
+| GPL v3 w pliku licencji | 30 | Zachować warunki istniejących wydań, zapewnić odpowiadające źródła i noty; nie blokować dostępu podczas migracji. |
+| MIT w pliku licencji | 1 | Zachować prawa odbiorców i wymagane noty; przed przyszłą zmianą licencji zweryfikować pełne prawa i zależności. |
+| Brak pliku LICENSE/LICENSE.txt w katalogu głównym | 4 | Ustalić rzeczywistą licencję i prawa do kodu, w tym w podkatalogach i publikowanych archiwach. Sam brak pliku nie dowodzi braku praw ani pełnej własności. |
+
+- GPL v3: `Paker`, `Print-to-PDF-by-Paker`, `PDF-Reader-by-Paker`, `debloat-pro`, `Paker-Menedzer`, `PDF-Editor-by-Paker`, `IP-Scanner-by-Paker`, `Cleaner-Pro-by-Paker`, `Battery-Info-by-Paker`, `QR-by-Paker`, `Disk-Tools-by-Paker`, `HardCheck-by-Paker`, `Gamepad-Calibration-by-Paker`, `Partition-Tools-by-Paker`, `System-Repair-by-Paker`, `Remote-by-Paker`, `IPTV-by-Paker`, `Video-by-Paker`, `Radio-by-Paker`, `IMEI-by-Paker`, `Audio-Discs-by-Paker`, `Photo-by-Paker`, `Screen-Recorder-by-Paker`, `Notepad-by-Paker`, `Backup-by-Paker`, `Speedtest-by-Paker`, `Books-by-Paker`, `Monitor-by-Paker`, `Downloads-by-Paker`, `CAD-by-Paker`.
+- MIT: `Office-by-Paker`.
+- Do wyjaśnienia: `WiFi-Scanner-by-Paker`, `Scan-by-Paker`, `paker-safe`, `jkusa87-art.github.io` (w tym odrębne licencje dla zawartości i aplikacji w podkatalogach, np. AI Security).
+- Widoczność: wszystkie 35 analizowanych repozytoriów miało status publiczny; 34 miały co najmniej jedno wydanie w sprawdzonym wykazie. Nie zmieniano widoczności ani licencji. Publiczne forki i już pobrane kopie nie przestają istnieć po zmianie widoczności.
+- Pliki `THIRD-PARTY-NOTICES.txt` znaleziono w katalogu głównym 11 repozytoriów; pozostałe wymagają sprawdzenia not w podkatalogach i instalatorach, zależnie od rzeczywiście rozpowszechnianych składników. Licencje należy sprawdzać dla konkretnej wersji, nie tylko bieżącej gałęzi.
+
+**Priorytet:** najpierw uzupełnić inwentaryzację zależności i testy zgodności kanału publicznego. Nowy niezależny kod może być rozwijany prywatnie tylko po wyjaśnieniu praw i kompatybilności licencji. Nie zamykać dotychczasowych kanałów aktualizacji, nie usuwać źródeł wymaganych licencją i nie obiecywać wyłączności do wcześniej udostępnionego kodu. [GPL v3](https://www.gnu.org/licenses/gpl-3.0.html), [MIT](https://opensource.org/license/mit), [GitHub — zmiana widoczności](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility).
 
 ### Wzór do opracowania licencji własnościowej (nie obowiązujące EULA)
 Dla każdego kwalifikującego się przyszłego produktu uzupełnić rzeczywistego uprawnionego, identyfikator, wersję, terytorium, języki, bezpłatne dozwolone użycie domowe i komercyjne, zasady dystrybucji/naruszeń, aktualizacji, odrębną politykę prywatności, wymagane noty oraz ustawowe prawa konsumenta. Wyraźnie zachować wyjątki ustawowe (np. kopia zapasowa, badanie działania i interoperacyjność w granicach prawa) i prawa do składników objętych odrębnymi licencjami. Przed zastosowaniem sprawdzić prawo i faktyczne prawa do wszystkich składników. Kod GPL/MIT pozostaje odpowiednio licencjonowany, bez nakładania sprzecznych warunków.
