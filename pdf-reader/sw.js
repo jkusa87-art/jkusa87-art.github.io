@@ -1,9 +1,9 @@
 // PDF Reader by Paker – wersja w przeglądarce. Działa offline po pierwszym otwarciu.
 // Pliki z pamięci podawane są od razu, a w tle pobierana jest ich nowa wersja (widoczna przy następnym otwarciu),
 // więc nowe wydania docierają do użytkowników bez ręcznej zmiany numeru pamięci.
-const CACHE = 'pdf-reader-web-4';
+const CACHE = 'pdf-reader-web-0.11.5';
 const CORE = ['paker-ads.js', 
-  './', 'index.html', 'app.css', 'app.js', 'bridge.js', 'i18n.js', 'signature.js', 'pwa.js', 'manifest.webmanifest',
+  './', 'index.html', 'app.css', 'app.js', 'bridge.js', 'i18n.js', 'i18n-more.js', 'paker-theme.js', 'signature.js', 'markups.js', 'pdfjs/pdf-lib.esm.min.js', 'pwa.js', 'manifest.webmanifest',
   'img/logo.svg', 'img/anim.webp', 'locale/locale.json', 'locale/pl.ftl',
   'pdfjs/pdf.min.mjs', 'pdfjs/pdf.worker.min.mjs', 'pdfjs/pdf_viewer.mjs', 'pdfjs/pdf_viewer.css',
   'icons/icon-192.png', 'icons/favicon-32.png',
@@ -11,7 +11,7 @@ const CORE = ['paker-ads.js',
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
-self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('pdf-reader-web-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;

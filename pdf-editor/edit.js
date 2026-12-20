@@ -117,7 +117,7 @@ export async function paintOverlays(ctx, p, vp) {
       const [l, t, r, b] = aabb(...o.bbox0);
       ctx.fillStyle = "#fff";
       ctx.fillRect(Math.floor(l) - 1, Math.floor(t) - 1, Math.ceil(r - l) + 3, Math.ceil(b - t) + 3);
-    } else if (o.t === "text" && o.cover) {
+    } else if (o.cover) {
       const [l, t, r, b] = aabb(o.cover.x0, o.cover.y0, o.cover.x1, o.cover.y1);
       ctx.fillStyle = o.cover.color;
       ctx.fillRect(Math.floor(l) - 1, Math.floor(t) - 1, Math.ceil(r - l) + 3, Math.ceil(b - t) + 3);
@@ -347,8 +347,9 @@ export function initEdit(api) {
         const ft = a.fieldType;
         if (ft !== "Tx" && ft !== "Ch" && ft !== "Btn") continue;
         if (ft === "Btn" && a.pushButton) continue;
+        if (!a.fieldName) continue;
         const r = a.rect;
-        c.fields.push({ id: "f:" + (a.id || c.fields.length), ft, check: ft === "Btn", multi: !!a.multiLine,
+        c.fields.push({ id: "f:" + (a.id || c.fields.length), ft, fieldName: a.fieldName, check: ft === "Btn", radio: !!a.radioButton, option: a.buttonValue ?? a.exportValue, multi: !!a.multiLine,
           bbox: [Math.min(r[0], r[2]), Math.min(r[1], r[3]), Math.max(r[0], r[2]), Math.max(r[1], r[3])],
           value: Array.isArray(a.fieldValue) ? a.fieldValue[0] : a.fieldValue, comb: a.comb });
       }
@@ -423,7 +424,7 @@ export function initEdit(api) {
     // zakrycia
     for (const o of ov) {
       if (o.t === "imgedit") fillRect("#fff", o.bbox0);
-      else if (o.t === "text" && o.cover) fillRect(o.cover.color, [o.cover.x0, o.cover.y0, o.cover.x1, o.cover.y1]);
+      else if (o.cover) fillRect(o.cover.color, [o.cover.x0, o.cover.y0, o.cover.x1, o.cover.y1]);
     }
     // obrazy z pliku, których jeszcze nie ruszono (do zaznaczania)
     if (mode === "select" && C.imgs) {
@@ -470,7 +471,7 @@ export function initEdit(api) {
         layer.append(d);
         setBox(d, boxPx(o.x0, o.y0, o.x1, o.y1));
         rotStyle(d, o);
-      } else if (o.t === "text" && (o.text || o._fresh || editing?.id === o.id)) {
+      } else if (o.t === "text" && (o.text || o.field || o._fresh || editing?.id === o.id)) {
         d = add("hit ovtext", o.id);
         styleText(d, o);
         d.textContent = o.text;
@@ -483,7 +484,7 @@ export function initEdit(api) {
       for (const f of C.fields) {
         const d = add("fld", f.id); setBox(d, boxPx(...f.bbox));
         const done = ov.find(o => o.field === f.id);
-        if (done) d.style.display = "none";
+        if (done && !f.check && done.text) d.style.display = "none";
       }
     }
     // teksty z pliku – tylko w trybie „Tekst”
@@ -581,7 +582,7 @@ export function initEdit(api) {
         const fb = mk("button", { textContent: shapeFill ? "■" : "□", title: t(shapeFill ? "pFill" : "pOutline"), style: "font-size:17px" });
         fb.onclick = () => { shapeFill = !shapeFill; if (!shapeFill && shapeColor === "#ffeb3b") shapeColor = "#d32f2f"; buildProps(); };
         bar.append(fb);
-        for (const c of ["#ffeb3b", "#ffffff", "#000000", "#d32f2f", "#1d4ed8", "#16a34a"]) { const sw = mk("button", { className: "sw" + (shapeColor === c ? " on" : "") }); sw.style.background = c; sw.onclick = () => { shapeColor = c; buildProps(); }; bar.append(sw); }
+        for (const c of ["#ffeb3b", "#ffffff", "#000000", "#d32f2f", "#1d4ed8", "#16a34a"]) { const sw = mk("button", { className: "sw" + (shapeColor === c ? " on" : "") }); sw.style.background = c; sw.onclick = () => { shapeColor = c; if (shapeFill && (c === "#ffffff" || c === "#000000")) toast(t(c === "#ffffff" ? "pWhite" : "pBlack"), 6000); buildProps(); }; bar.append(sw); }
         const w = mk("input", { type: "number", min: 0.5, max: 40, step: 0.5, value: shapeW, title: t("pWidth") });
         w.onchange = () => { shapeW = Math.max(0.5, Math.min(40, +w.value || 2)); };
         bar.append(w);
@@ -614,7 +615,7 @@ export function initEdit(api) {
       col.onchange = () => upd(o, { color: col.value });
       bar.append(fs, sz, b, i, col, ...angle(o), del);
     } else if (o?.t === "rect") {
-      const sw = (c, a, title) => { const bt = mk("button", { className: "sw" + (o.color === c && (o.alpha ?? 1) === a ? " on" : ""), title }); bt.style.background = c; bt.onclick = () => upd(o, { color: c, alpha: a }); return bt; };
+      const sw = (c, a, title) => { const bt = mk("button", { className: "sw" + (o.color === c && (o.alpha ?? 1) === a ? " on" : ""), title }); bt.style.background = c; bt.onclick = () => { if (o.fill !== false && (c === "#ffffff" || c === "#000000")) toast(title, 6000); upd(o, { color: c, alpha: a }); }; return bt; };
       const col = mk("input", { type: "color", value: o.color, title: t("pColor") });
       col.onchange = () => upd(o, { color: col.value });
       const fb = mk("button", { textContent: o.fill !== false ? "■" : "□", title: t(o.fill !== false ? "pFill" : "pOutline"), style: "font-size:17px" });
@@ -848,13 +849,15 @@ export function initEdit(api) {
   }
   function finishEdit() {
     if (!editing) return;
-    const { o } = editing;
+    const { o, fresh } = editing;
     editing = null;
     const d = layer.querySelector(`[data-id="${o.id}"]`);
     if (d) { d.onblur = null; d.classList.remove("editing"); d.contentEditable = "false"; }
     const text = (d ? d.innerText : o.text).replace(/\n$/, "");
     o.text = text;
-    if (!text && !o.cover) { P.ov = P.ov.filter(x => x !== o); if (selId === o.id) selId = null; }
+    if ((!text && !o.cover && !o.field) || (fresh && !o.field && o.orig !== undefined && text === o.orig)) {
+      P.ov = P.ov.filter(x => x !== o); if (selId === o.id) selId = null;
+    }
     api.changed();
     build();
   }
@@ -949,16 +952,20 @@ export function initEdit(api) {
       api.pushUndo();
       if (fd.check) {
         const ex = P.ov?.find(o => o.field === fd.id);
-        if (ex) { P.ov = P.ov.filter(o => o !== ex); api.changed(); build(); return; } // drugie kliknięcie zdejmuje ptaszek
+        const current = ex ? ex.fieldChecked : fd.radio ? fd.value === fd.option : fd.value != null && fd.value !== "Off" && fd.value !== "";
+        const checked = fd.radio || !current;
+        if (ex) P.ov = P.ov.filter(x => x !== ex);
+        if (fd.radio) P.ov = (P.ov || []).filter(x => x.fieldName !== fd.fieldName);
         const w = x1 - x0, h = y1 - y0, m = Math.min(w, h);
-        o = { id: newId(), t: "ink", field: fd.id, fieldRect: [...fd.bbox], color: "#000000", w: Math.max(1, m * 0.1),
-          pts: [[x0 + w * 0.2, y0 + h * 0.5], [x0 + w * 0.42, y0 + h * 0.22], [x0 + w * 0.8, y0 + h * 0.78]] };
+        o = { id: newId(), t: "ink", field: fd.id, fieldName: fd.fieldName, fieldChecked: checked, fieldOption: fd.option,
+          fieldRect: [...fd.bbox], cover: { x0: x0 + 1, y0: y0 + 1, x1: x1 - 1, y1: y1 - 1, color: "#ffffff" }, color: "#000000", w: Math.max(1, m * 0.1),
+          pts: checked ? [[x0 + w * 0.2, y0 + h * 0.5], [x0 + w * 0.42, y0 + h * 0.22], [x0 + w * 0.8, y0 + h * 0.78]] : [] };
         (P.ov ||= []).push(o);
         selId = o.id; api.changed(); build();
         return;
       }
       const hasVal = fd.value != null && String(fd.value) !== "";
-      o = { id: newId(), t: "text", field: fd.id, fieldRect: [...fd.bbox], x: x0 + 2, y: y0 + (y1 - y0 - size * 0.93) / 2 + size * 0.2, size, font: "sans", b: 0, i: 0, color: "#000000", text: hasVal ? String(fd.value) : "", rot: C.vp.rotation, _fresh: true,
+      o = { id: newId(), t: "text", field: fd.id, fieldName: fd.fieldName, fieldRect: [...fd.bbox], x: x0 + 2, y: y0 + (y1 - y0 - size * 0.93) / 2 + size * 0.2, size, font: "sans", b: 0, i: 0, color: "#000000", text: hasVal ? String(fd.value) : "", rot: C.vp.rotation, _fresh: true,
         cover: hasVal ? { x0, y0, x1, y1, color: "#ffffff" } : null };
       await ensureFace("sans", 0, 0);
       (P.ov ||= []).push(o);
@@ -1171,7 +1178,7 @@ export function initEdit(api) {
   function pasteClip(off) {
     if (!clip || !P) return false;
     const o = JSON.parse(JSON.stringify(clip));
-    o.id = newId(); delete o.field; delete o.fieldRect; o.cover = null;
+    o.id = newId(); delete o.field; delete o.fieldRect; delete o.fieldName; delete o.fieldChecked; delete o.fieldOption; o.cover = null;
     shiftObj(o, off, -off);
     api.pushUndo();
     (P.ov ||= []).push(o);
