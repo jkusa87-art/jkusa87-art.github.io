@@ -2,10 +2,12 @@
 import {createRequire} from 'node:module';
 import {isAbsolute} from 'node:path';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {runInThisContext} from 'node:vm';
 const paths=process.argv.slice(2);
-if(paths.length!==7||!paths.every(isAbsolute))throw Error('Provide six absolute SDK paths and the absolute QR adapter path');
-const req=createRequire(import.meta.url),sdks=paths.slice(0,6).map(p=>req(p)),qrAdapter=req(paths[6]);
-const scopes=['Cleaner','WiFi Scanner','HardCheck','QR','IMEI','Audio Discs'];
+if(paths.length!==8||!paths.every(isAbsolute))throw Error('Provide seven absolute SDK paths and the absolute QR adapter path');
+const req=createRequire(import.meta.url),sdks=paths.slice(0,7).map((p,i)=>{if(i!==6)return req(p);const mod={exports:{}};runInThisContext('(function(module){'+readFileSync(p,'utf8')+'\n})')(mod);return mod.exports;}),qrAdapter=req(paths[7]);
+const scopes=['Cleaner','WiFi Scanner','HardCheck','QR','IMEI','Audio Discs','Office'];
 let count=0;
 function fixture(appearance,sdk,index){
  const data=new Map([[index===3?'paker-qr-lang':'paker-lang',index===3?JSON.stringify(appearance.language):appearance.language],['paker-theme',appearance.theme],['private-app-data','keep']]);

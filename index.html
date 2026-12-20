@@ -127,6 +127,8 @@
 
 <p class="intro"><a href="ai-security/" data-i="securityPreview">AI Security by Paker — Ochrona przed oszustwami (wersja alfa)</a></p>
 
+<p class="intro"><a href="release-status/" data-i="releaseStatus">Kontrola dostępności wydań i instalatorów</a></p>
+
 <nav class="tabs" id="tabs" data-i-label="cats"></nav>
 
 <div id="panels">
@@ -156,6 +158,7 @@
       <li><strong>HardCheck by Paker</strong> <span class="description">Test sprzętu przed zakupem: pełna specyfikacja, zdrowie dysków i SMART, bateria, porty USB i monitory, test RAM i procesora.</span> · <a href="https://github.com/jkusa87-art/HardCheck-by-Paker/releases/latest">Wydania</a> · <a href="https://jkusa87-art.github.io/hardcheck/">Otwórz wersję web</a></li>
       <li><strong>Debloat Pro na Androida by Paker</strong> <span class="description">Narzędzie w przeglądarce: skanuje telefon przez debugowanie USB i usuwa zbędne aplikacje, reklamy i śledzenie.</span> · <a href="https://jkusa87-art.github.io/debloat-pro/">Otwórz wersję web</a></li>
       <li><strong>Kalibracja pada by Paker</strong> <span class="description">Narzędzie w przeglądarce: test i kalibracja padów Xbox, PS3, PS4, PS5 i Switch – drift, martwa strefa, zakres drążków, triggery, wibracje.</span> · <a href="https://github.com/jkusa87-art/Gamepad-Calibration-by-Paker/releases/latest">Wydania</a> · <a href="https://jkusa87-art.github.io/Gamepad-Calibration-by-Paker/">Otwórz wersję web</a></li>
+      <li><strong>Termo S0-40</strong> <span class="description">Obsługa kamery termowizyjnej USB InfiRay S0-40 (QianLi Super Cam X): obraz na żywo, pomiary temperatury i zapis zdjęć. Wersja Windows jest przenośnym archiwum ZIP.</span> · <a href="https://github.com/jkusa87-art/termo-s0-40/releases/latest">Wydania</a></li>
     </ul>
     <h3>Sieć i dostęp zdalny</h3>
     <ul>
@@ -241,6 +244,7 @@
   var CODES=['pl','en','de','fr','es','it','pt','nl','cs','sk','uk','ru','tr','zh'];
   var LANG_NAMES={pl:'Polski',en:'English',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',pt:'Português',nl:'Nederlands',cs:'Čeština',sk:'Slovenčina',uk:'Українська',ru:'Русский',tr:'Türkçe',zh:'中文'};
   var UI={
+    releaseStatus:['Kontrola dostępności wydań i instalatorów','Release and installer availability'],
     securityPreview:['AI Security by Paker — Ochrona przed oszustwami (wersja alfa)','AI Security by Paker — Anti-Scam (alpha preview)'],
     title:['Paker – darmowe programy, które ułatwiają życie','Paker – free apps that make life easier','Paker – kostenlose Programme, die das Leben leichter machen','Paker – des logiciels gratuits qui facilitent la vie','Paker – programas gratuitos que facilitan la vida','Paker – programmi gratuiti che semplificano la vita','Paker – programas gratuitos que facilitam a vida','Paker – gratis programma’s die het leven makkelijker maken','Paker – bezplatné programy, které usnadňují život','Paker – bezplatné programy, ktoré uľahčujú život','Paker – безкоштовні програми, які полегшують життя','Paker – бесплатные программы, которые облегчают жизнь','Paker – hayatı kolaylaştıran ücretsiz programlar','Paker – 让生活更轻松的免费软件'],
     sub:['Programy, które ułatwiają życie.','Apps that make life easier.','Programme, die das Leben leichter machen.','Des logiciels qui facilitent la vie.','Programas que facilitan la vida.','Programmi che semplificano la vita.','Programas que facilitam a vida.','Programma’s die het leven makkelijker maken.','Programy, které usnadňují život.','Programy, ktoré uľahčujú život.','Програми, які полегшують життя.','Программы, которые облегчают жизнь.','Hayatı kolaylaştıran programlar.','让生活更轻松的软件。'],
@@ -353,12 +357,21 @@
     function set(url){ a.href=url; a.setAttribute('download',''); a.textContent=t('downloadFor',{os:(lang==='pl'&&OS_PL[os])||NAMES[os]}); }
     a.href=base;
     if(file.name && file.name.indexOf('{version}')<0){ set(base+'/download/'+file.name); return; }
-    // nazwa pliku z numerem wersji (albo nieznana): odczyt z API GitHuba, w razie błędu strona wydania
-    var want=file.name ? new RegExp('^'+file.name.replace(/[.+*?^$()|[\]\\]/g,'\\$&').replace('{version}','.*')+'$') : /\.apk$/i;
-    fetch('https://api.github.com/repos/'+file.repo+'/releases/latest')
+    // Nazwa wersjonowana: dokładny stabilny tag, jeden plik, zweryfikowany adres i digest.
+    fetch('https://api.github.com/repos/'+file.repo+'/releases/latest',{cache:'no-cache'})
       .then(function(r){ return r.ok?r.json():null; })
-      .then(function(j){ var as=(j&&j.assets)||[];
-        for(var i=0;i<as.length;i++) if(want.test(as[i].name)){ set(as[i].browser_download_url); return; } })
+      .then(function(j){
+        if(!j || j.draft!==false || j.prerelease!==false || !/^[vV]?\d+\.\d+(?:\.\d+){0,2}$/.test(j.tag_name)) return;
+        var want=file.name ? file.name.replace('{version}',j.tag_name.replace(/^[vV]/,'')) : null;
+        var as=(j.assets||[]).filter(function(x){
+          return (want ? x.name===want : /\.apk$/i.test(x.name)) &&
+            /^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,199}$/.test(x.name) &&
+            x.state==='uploaded' && Number.isSafeInteger(x.size) && x.size>0 &&
+            /^sha256:[0-9a-f]{64}$/i.test(x.digest||'') &&
+            x.browser_download_url===GH+file.repo+'/releases/download/'+j.tag_name+'/'+x.name;
+        });
+        if(as.length===1) set(as[0].browser_download_url);
+      })
       .catch(function(){});
   }
 
