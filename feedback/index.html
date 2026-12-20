@@ -30,6 +30,12 @@
       </div>
       <label><span data-text="description">Description *</span><textarea id="description" rows="5" maxlength="4000" required autocomplete="off"></textarea></label>
       <label><span data-text="steps">Steps to reproduce (optional)</span><textarea id="steps" rows="3" maxlength="2000" autocomplete="off"></textarea></label>
+      <details class="diagnostics">
+        <summary data-text="diagnosticsTitle">Optional release diagnostics</summary>
+        <p data-text="diagnosticsHelp">Paste only the JSON from the Paker release status panel. Other reports and raw logs are not accepted.</p>
+        <p><a href="../release-status/" target="_blank" rel="noopener noreferrer" data-text="diagnosticsLink">Open release status</a></p>
+        <label><span data-text="diagnosticsLabel">Release report JSON (optional)</span><textarea id="diagnostics" rows="5" maxlength="100000" autocomplete="off" spellcheck="false"></textarea></label>
+      </details>
       <button type="submit" class="primary" data-text="preview">Prepare preview</button>
     </form>
     <section id="result" hidden aria-labelledby="preview-title">
