@@ -23,3 +23,6 @@ Eksperymentalna biblioteka poleceń lokalnych, implementacja części kontraktu 
 - Zaimplementowano lokalną interpretację fraz, rejestr funkcji i kontroler planowania/wykonania. Nie jest to jeszcze generatywna AI. Brak panelu, STT/TTS, faktycznego przewodnika wieloetapowego i tłumaczeń komunikatów — klucze są przygotowane do lokalizacji. 14 kodów języków to lista standardu, nie deklaracja rozpoznawania mowy. Demonstracyjne aliasy PL/EN są tylko w testach.
 - Testy wykorzystują atrapy funkcji QR. Nie nagrywają płyt, nie instalują APK i nie modyfikują plików. Nie zastępują testów integracyjnych Windows/Android/Web.
 - Kolejny etap: adapter QR-by-Paker, panel tekstowy w gałęzi testowej, lokalizacja i testy rzeczywistych funkcji; dopiero później mowa.
+
+## Współpraca między aplikacjami (projekt v1)
+`handoff.mjs` i `HANDOFF.md`: ograniczony kontrakt podglądu obserwacji Cleaner/Security/System Repair, bez transportu i wykonywania. `node --test assistant-core/handoff.test.mjs`.
