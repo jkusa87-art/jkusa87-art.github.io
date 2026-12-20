@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "module": "settings",
+  "entries": [
+    {
+      "id": "cleaner-pro",
+      "state": "pilot",
+      "repo": "jkusa87-art/Cleaner-Pro-by-Paker",
+      "commit": "e4cc47a83c44e213f02aa742025b854304f66bde",
+      "pr": 2,
+      "scope": [
+        "desktop-renderer"
+      ],
+      "verification": "ci-build"
+    },
+    {
+      "id": "wifi-scanner",
+      "state": "pilot",
+      "repo": "jkusa87-art/WiFi-Scanner-by-Paker",
+      "commit": "3460d3f436d03ec913241eed23ae3e5b953c306a",
+      "pr": 2,
+      "scope": [
+        "desktop-renderer",
+        "installed-web"
+      ],
+      "verification": "ci-tests"
+    },
+    {
+      "id": "hardcheck",
+      "state": "pilot",
+      "repo": "jkusa87-art/HardCheck-by-Paker",
+      "commit": "a3523e14ab7268a92f8dcdae77699e1bde7af024",
+      "pr": 2,
+      "scope": [
+        "shared-webview",
+        "installed-web"
+      ],
+      "verification": "ci-tests"
+    },
+    {
+      "id": "qr",
+      "state": "pilot",
+      "repo": "jkusa87-art/QR-by-Paker",
+      "commit": "6519c1e2467d72b78ecc2e73a8e8bdeef10136b6",
+      "pr": 4,
+      "scope": [
+        "desktop-renderer",
+        "installed-web",
+        "shared-webview"
+      ],
+      "verification": "ci-tests"
+    },
+    {
+      "id": "imei",
+      "state": "pilot",
+      "repo": "jkusa87-art/IMEI-by-Paker",
+      "commit": "4c082ce5e5ffd01f97c8c34e5b50202c5b6ed4a3",
+      "pr": 2,
+      "scope": [
+        "desktop-renderer",
+        "installed-web",
+        "shared-webview"
+      ],
+      "verification": "ci-tests"
+    },
+    {
+      "id": "audio-discs",
+      "state": "pilot",
+      "repo": "jkusa87-art/Audio-Discs-by-Paker",
+      "commit": "d8a252e3889891dd6acdd260abb093582a578a35",
+      "pr": 2,
+      "scope": [
+        "desktop-renderer",
+        "installed-web",
+        "shared-webview"
+      ],
+      "verification": "ci-tests"
+    },
+    {
+      "id": "office",
+      "state": "pilot",
+      "repo": "jkusa87-art/Office-by-Paker",
+      "commit": "0ff027b89cd782e86e74e680883c4c480be37ab3",
+      "pr": 5,
+      "scope": [
+        "desktop-renderer",
+        "shared-webview"
+      ],
+      "verification": "ci-tests"
+    }
+  ]
+}

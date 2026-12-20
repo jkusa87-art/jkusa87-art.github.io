@@ -1,0 +1,188 @@
+name: Paker assistant contract and local transport
+on:
+  pull_request:
+    paths:
+      - 'assistant-core/**'
+      - 'paker-sdk/**'
+      - '.github/workflows/assistant-core.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test assistant-core/core.test.mjs assistant-core/handoff.test.mjs assistant-core/pipe-broker.test.mjs assistant-core/assistant-speech.test.cjs paker-sdk/settings.test.cjs paker-sdk/coverage.test.mjs paker-sdk/diagnostics.test.cjs paker-sdk/update-policy.test.cjs paker-sdk/apk-metadata.test.cjs paker-sdk/deferred-profile-host.test.cjs
+        env:
+          PAKER_TEST_PYTHON: python
+  cross-app-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: jkusa87-art/Cleaner-Pro-by-Paker
+          ref: 'e1f478dff99462128239a3f4741245d825bf4e05'
+          path: integration/cleaner
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: jkusa87-art/System-Repair-by-Paker
+          ref: 'dfe4ca89aa72d423544adbe95ee8c691d592f340'
+          path: integration/repair
+          persist-credentials: false
+      - name: Compile the test-only receiver
+        run: |
+          cd integration/repair
+          g++ -std=c++17 -Wall -Wextra -Werror src/connect_preview.cpp test/connect_preview_test.cpp -o connect-preview-test
+          ./connect-preview-test
+          g++ -std=c++17 -Wall -Wextra -Werror src/connect_preview.cpp test/connect_preview_peer.cpp -o connect-preview-peer
+      - name: Test pinned actual source module and C++ peer through broker
+        run: node assistant-core/verify-cleaner-repair.mjs "$GITHUB_WORKSPACE/integration/cleaner/src/lib/connect-observation.js" "$GITHUB_WORKSPACE/integration/repair/connect-preview-peer"
+  shared-speech-copies:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: jkusa87-art/QR-by-Paker
+          ref: '32868f22a31ac7e4fe6cb9939bf483348ddf0368'
+          path: integration/qr
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: jkusa87-art/Cleaner-Pro-by-Paker
+          ref: '4cabec2a4a1429d0a81dd86906bf5bb1db6402b2'
+          path: integration/cleaner
+          persist-credentials: false
+      - name: Verify identical shared speech modules
+        run: |
+          set -eu
+          for copy in shared web desktop/app android/app/src/main/assets; do
+            cmp assistant-core/assistant-speech.cjs "integration/qr/$copy/assistant-speech.js"
+          done
+          cmp assistant-core/assistant-speech.cjs integration/cleaner/renderer/assistant-speech.js
+  settings-profile-ui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: CHROMIUM="$(command -v google-chrome || command -v chromium)" node paker-sdk/settings-profile-ui.browser.cjs
+      - uses: actions/checkout@v4
+        with:
+          repository: jkusa87-art/Cleaner-Pro-by-Paker
+          ref: 'e4cc47a83c44e213f02aa742025b854304f66bde'
+          path: integration/settings-cleaner
+          persist-credentials: false
+      - name: Verify the SDK copy and actual Cleaner wiring
+        run: |
+          cmp paker-sdk/settings.cjs integration/settings-cleaner/renderer/paker-settings-sdk.js
+          cmp paker-sdk/settings-profile-ui.js integration/settings-cleaner/renderer/settings-profile-ui.js
+          cmp paker-sdk/settings-profile.css integration/settings-cleaner/renderer/settings-profile.css
+          node --test integration/settings-cleaner/test/settings-sdk.test.js integration/settings-cleaner/test/settings-wiring.test.js
+  settings-transfer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: jkusa87-art/Cleaner-Pro-by-Paker
+          ref: 'e4cc47a83c44e213f02aa742025b854304f66bde'
+          path: integration/transfer-0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: jkusa87-art/WiFi-Scanner-by-Paker
+          ref: '3460d3f436d03ec913241eed23ae3e5b953c306a'
+          path: integration/transfer-1
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: jkusa87-art/HardCheck-by-Paker
+          ref: 'a3523e14ab7268a92f8dcdae77699e1bde7af024'
+          path: integration/transfer-2
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: jkusa87-art/QR-by-Paker
+          ref: '6519c1e2467d72b78ecc2e73a8e8bdeef10136b6'
+          path: integration/transfer-3
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: jkusa87-art/IMEI-by-Paker
+          ref: '4c082ce5e5ffd01f97c8c34e5b50202c5b6ed4a3'
+          path: integration/transfer-4
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: jkusa87-art/Audio-Discs-by-Paker
+          ref: 'd8a252e3889891dd6acdd260abb093582a578a35'
+          path: integration/transfer-5
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: jkusa87-art/Office-by-Paker
+          ref: '0ff027b89cd782e86e74e680883c4c480be37ab3'
+          path: integration/transfer-6
+          persist-credentials: false
+      - name: Verify identical source and profile interoperability
+        run: |
+          set -eu
+          cmp paker-sdk/settings.cjs integration/transfer-0/renderer/paker-settings-sdk.js
+          cmp paker-sdk/settings.cjs integration/transfer-1/shared/paker-settings-sdk.js
+          cmp paker-sdk/settings.cjs integration/transfer-2/web/paker-settings-sdk.js
+          cmp paker-sdk/settings-profile-ui.js integration/transfer-1/shared/settings-profile-ui.js
+          cmp paker-sdk/settings-profile-ui.js integration/transfer-2/web/settings-profile-ui.js
+          cmp paker-sdk/settings-profile.css integration/transfer-1/shared/settings-profile.css
+          cmp paker-sdk/settings-profile.css integration/transfer-2/web/settings-profile.css
+          cmp paker-sdk/settings.cjs integration/transfer-3/shared/paker-settings-sdk.js
+          cmp paker-sdk/settings-profile-ui.js integration/transfer-3/shared/settings-profile-ui.js
+          cmp paker-sdk/settings-profile.css integration/transfer-3/shared/settings-profile.css
+          (cd integration/transfer-3 && node --test tests/settings-qr.test.cjs)
+          cmp paker-sdk/settings.cjs integration/transfer-4/shared/paker-settings-sdk.js
+          cmp paker-sdk/settings-profile-ui.js integration/transfer-4/shared/settings-profile-ui.js
+          cmp paker-sdk/settings-profile.css integration/transfer-4/shared/settings-profile.css
+          cmp paker-sdk/settings.cjs integration/transfer-5/shared/paker-settings-sdk.js
+          cmp paker-sdk/settings-profile-ui.js integration/transfer-5/shared/settings-profile-ui.js
+          cmp paker-sdk/settings-profile.css integration/transfer-5/shared/settings-profile.css
+          cmp assistant-core/assistant-speech.cjs integration/transfer-5/shared/assistant-speech.js
+          (cd integration/transfer-5 && node --test tests/audio-sdk.test.cjs)
+          cmp paker-sdk/settings.cjs integration/transfer-6/public/paker-settings-sdk.js
+          cmp paker-sdk/settings-profile-ui.js integration/transfer-6/public/settings-profile-ui.js
+          cmp paker-sdk/settings-profile.css integration/transfer-6/public/settings-profile.css
+          cmp paker-sdk/deferred-profile-host.cjs integration/transfer-6/public/deferred-profile-host.js
+          (cd integration/transfer-6 && node --test tests/office-sdk.test.cjs)
+          node paker-sdk/verify-settings-transfer.mjs "$GITHUB_WORKSPACE/integration/transfer-0/renderer/paker-settings-sdk.js" "$GITHUB_WORKSPACE/integration/transfer-1/shared/paker-settings-sdk.js" "$GITHUB_WORKSPACE/integration/transfer-2/web/paker-settings-sdk.js" "$GITHUB_WORKSPACE/integration/transfer-3/shared/paker-settings-sdk.js" "$GITHUB_WORKSPACE/integration/transfer-4/shared/paker-settings-sdk.js" "$GITHUB_WORKSPACE/integration/transfer-5/shared/paker-settings-sdk.js" "$GITHUB_WORKSPACE/integration/transfer-6/public/paker-settings-sdk.js" "$GITHUB_WORKSPACE/integration/transfer-3/shared/qr-appearance.js"
+          node paker-sdk/coverage.mjs > sdk-coverage.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sdk-settings-coverage
+          path: sdk-coverage.json
+          if-no-files-found: error

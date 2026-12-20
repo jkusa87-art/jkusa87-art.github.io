@@ -1,0 +1,17 @@
+{
+  "name": "paker-sdk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shared local Paker SDK pilot",
+  "scripts": {
+    "test": "node --test settings.test.cjs coverage.test.mjs diagnostics.test.cjs update-policy.test.cjs apk-metadata.test.cjs deferred-profile-host.test.cjs",
+    "coverage": "node coverage.mjs"
+  },
+  "exports": {
+    "./settings": "./settings.cjs",
+    "./diagnostics": "./diagnostics.cjs",
+    "./update-policy": "./update-policy.cjs",
+    "./apk-metadata": "./apk-metadata.cjs",
+    "./deferred-profile-host": "./deferred-profile-host.cjs"
+  }
+}
