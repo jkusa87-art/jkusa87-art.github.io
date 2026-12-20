@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
-<meta name="description" content="AI Security by Paker - projekt bezpieczeństwa Windows i Android; lokalne demo Anti-Scam. Wersja rozwojowa.">
-<title>AI Security by Paker — Anti-Scam demo</title>
+<meta name="description" content="AI Security by Paker - projekt bezpieczeństwa Windows i Android; lokalne demo ochrony przed oszustwami. Wersja rozwojowa.">
+<title>AI Security by Paker — Ochrona przed oszustwami</title>
 <style>
 :root{color-scheme:light dark;--bg:#0d1622;--panel:#172638;--line:#314255;--text:#eef3f8;--muted:#b0c1d2;--accent:#70e1ce;--button:#15766b;--warn:#ffd19b;--danger:#ffafac}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,Segoe UI,sans-serif}
 main,header{max-width:1040px;margin:auto;padding:20px 24px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}
-a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}a:focus-visible,button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .brand{font-weight:750;letter-spacing:-.02em;color:var(--text)}.lang{display:flex;gap:4px}button{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:10px 16px;color:var(--text);background:var(--panel)}button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}button.primary,.download{background:var(--button);color:white;border-color:transparent;font-weight:650}
 .hero{padding:40px 0 24px}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.04;letter-spacing:-.05em;margin:12px 0 18px;font-weight:800}.tag{color:var(--accent);font-weight:650}.intro{font-size:1.16rem;max-width:730px;color:var(--muted)}
 h2{font-size:1.5rem;margin:0 0 10px}p{margin:0 0 14px}section{margin-bottom:28px}.demo{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:24px}.copy{color:var(--muted)}
 textarea{display:block;width:100%;resize:vertical;min-height:145px;border:1px solid var(--line);border-radius:10px;padding:14px;color:var(--text);font:inherit;background:var(--bg);margin:12px 0}
-.actions{display:flex;gap:8px;flex-wrap:wrap}.result{margin-top:20px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:16px;min-height:72px}
+.examples{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}.examples select{max-width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit}.actions{display:flex;gap:8px;flex-wrap:wrap}.result{margin-top:20px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:16px;min-height:72px}
 .result strong{font-size:1.16rem}.result.strong_signals{border-color:var(--danger);color:var(--danger)}.result.review{border-color:var(--warn);color:var(--warn)}.result ul{margin:8px 0}.result p{margin:8px 0 0;color:var(--text)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.feature{border:1px solid var(--line);padding:16px;border-radius:12px;background:var(--panel)}.feature h3{margin:0 0 4px;font-size:1.05rem}.feature p{margin:0;color:var(--muted);font-size:.92rem}.download{display:inline-block;padding:11px 16px;border-radius:8px}.source{border-top:1px solid var(--line);padding-top:22px}.small{font-size:.9rem;color:var(--muted)}code{overflow-wrap:anywhere}
 @media(max-width:680px){main,header{padding:14px 16px}.hero{padding:24px 0 12px}.demo{padding:16px}.grid{grid-template-columns:1fr}.actions button{flex:1}.brand{display:none}}@media(prefers-color-scheme:light){:root{--bg:#f4f7fa;--panel:#fff;--line:#cbd6df;--text:#152a38;--muted:#425c6b;--accent:#076a5b;--button:#076a5b;--danger:#9c1b19;--warn:#855000}}
@@ -26,19 +26,30 @@ textarea{display:block;width:100%;resize:vertical;min-height:145px;border:1px so
 <header><a href="../" data-copy="back">← Aplikacje Paker</a><span class="brand">AI Security by Paker</span><div class="lang" aria-label="Language"><button id="pl" aria-pressed="true" type="button">PL</button><button id="en" aria-pressed="false" type="button">EN</button></div></header>
 <main>
 <section class="hero"><p class="tag" data-copy="tag">Bezpieczeństwo • wersja rozwojowa</p><h1 data-copy="headline">Sprawdź, zanim zaufasz.</h1><p class="intro" data-copy="description">AI Security by Paker to rozwijany pakiet ochrony komputera i telefonu. Wypróbuj lokalny analizator podejrzanych wiadomości.</p></section>
-<section class="demo" aria-label="Anti-Scam demo"><h2 data-copy="demo">Sprawdź wiadomość</h2><p class="copy" data-copy="demoDesc">Wklej podejrzaną wiadomość. Nie wpisuj rzeczywistych kodów, haseł ani danych osobowych. Tekst będzie analizowany wyłącznie w przeglądarce.</p>
-<textarea id="message" aria-label="Message / wiadomość" rows="5" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Wklej tekst wiadomości"></textarea>
+<section class="demo" aria-label="Ochrona przed oszustwami"><h2 data-copy="demo">Sprawdź wiadomość</h2><p class="copy" data-copy="demoDesc">Wklej podejrzaną wiadomość. Nie wpisuj rzeczywistych kodów, haseł ani danych osobowych. Tekst będzie analizowany wyłącznie w przeglądarce.</p>
+<textarea id="message" aria-label="Wiadomość" rows="5" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Wklej tekst wiadomości"></textarea>
+<div class="examples"><label for="scenario" data-copy="scenario">Przykład wiadomości</label><select id="scenario">
+<option value="blik" data-copy="exBlik">BLIK</option>
+<option value="delivery" data-copy="exDelivery">Dopłata do paczki</option>
+<option value="investment" data-copy="exInvestment">Fałszywa inwestycja</option>
+<option value="bank" data-copy="exBank">Rzekoma blokada konta</option>
+<option value="family" data-copy="exFamily">Oszustwo na wnuczka</option>
+<option value="ordinary" data-copy="exOrdinary">Zwykła wiadomość</option>
+</select></div>
 <div class="actions"><button id="check" type="button" class="primary" data-copy="analyze">Sprawdź</button><button id="example" type="button" data-copy="example">Wstaw przykład</button><button id="clear" type="button" data-copy="clear">Wyczyść</button></div>
 <div class="result" id="result" aria-live="polite"><strong id="result-title">Wynik pojawi się tutaj.</strong><ul id="result-list"></ul><p id="guidance"></p></div>
 <p class="small" style="margin-top:12px" data-copy="notAI">To demonstracja reguł, nie model językowy i nie werdykt bezpieczeństwa. Brak ostrzeżeń nie oznacza, że wiadomość jest prawdziwa.</p></section>
 <section><h2 data-copy="modules">Stan modułów</h2><div class="grid">
 <article class="feature"><h3 data-copy="m1">Skaner plików</h3><p data-copy="m1d">Lokalna identyfikacja SHA-256, opcjonalny silnik ClamAV.</p></article>
-<article class="feature"><h3 data-copy="m2">AI Link</h3><p data-copy="m2d">Eksperymentalny model cech hosta.</p></article>
-<article class="feature"><h3 data-copy="m3">Anti-Scam</h3><p data-copy="m3d">Reguły kontekstowe; wklejanie tekstu.</p></article>
-<article class="feature"><h3 data-copy="m4">Password Vault</h3><p data-copy="m4d">Generator haseł. Sejf pozostaje w planie.</p></article>
-<article class="feature"><h3 data-copy="m5">APK Inspect</h3><p data-copy="m5d">Analiza metadanych archiwum. Podpis nie jest weryfikowany.</p></article>
+<article class="feature"><h3 data-copy="m2">Ochrona przed fałszywymi linkami</h3><p data-copy="m2d">Eksperymentalny model cech hosta.</p></article>
+<article class="feature"><h3 data-copy="m3">Ochrona przed oszustwami</h3><p data-copy="m3d">Reguły kontekstowe; wklejanie tekstu.</p></article>
+<article class="feature"><h3 data-copy="m4">Menedżer haseł</h3><p data-copy="m4d">Generator haseł. Sejf pozostaje w planie.</p></article>
+<article class="feature"><h3 data-copy="m5">Analiza plików APK</h3><p data-copy="m5d">Analiza metadanych archiwum. Podpis nie jest weryfikowany.</p></article>
 <article class="feature"><h3 data-copy="m6">Bazy zagrożeń</h3><p data-copy="m6d">Prototyp sprawdzania podpisu Ed25519; brak produkcyjnego klucza.</p></article>
+<article class="feature"><h3 data-copy="m7">Ochrona rodziny</h3><p data-copy="m7d">Planowana: pomoc zaufanej osoby, wyłącznie za zgodą.</p></article>
+<article class="feature"><h3 data-copy="m8">Ochrona bankowości</h3><p data-copy="m8d">Reguły wykrywania podejrzanych żądań płatności; bez dostępu do banku.</p></article>
+<article class="feature"><h3 data-copy="m9">Ochrona przed zdalnym dostępem</h3><p data-copy="m9d">Reguły rozpoznawania próśb o instalację zdalnego dostępu; bez blokowania aplikacji.</p></article>
 </div></section>
-<section class="source"><h2 data-copy="source">Kod źródłowy</h2><p data-copy="sourceDesc">Wersja 0.4.0-alpha · źródła, nie instalator. Nie zastępuje używanego antywirusa.</p><a class="download" href="AI-Security-by-Paker-0.4.0-alpha-source.zip" download data-copy="download">Pobierz źródła ZIP</a><p class="small" style="margin-top:10px">SHA-256: <code>e0a5ca9ace84d4c43bef160e73ac2dc3aca18d2bc010b1fb8d0827c10042991c</code></p><p class="small" data-copy="privacy">Prywatność: demo nie wysyła tekstu, nie zapisuje historii i nie monitoruje innych aplikacji.</p></section>
+<section class="source"><h2 data-copy="source">Kod źródłowy</h2><p data-copy="sourceDesc">Wersja 0.5.0-alpha · źródła, nie instalator. Nie zastępuje używanego antywirusa.</p><a class="download" href="AI-Security-by-Paker-0.5.0-alpha-source.zip" download data-copy="download">Pobierz źródła ZIP</a><p class="small" style="margin-top:10px">SHA-256: <code>4d3aad8aedb9cdc4ae1a3e0960b87321f4ad5871fefe14066d1f9d88b2dceb83</code></p><p class="small" data-copy="privacy">Prywatność: demo nie wysyła tekstu, nie zapisuje historii i nie monitoruje innych aplikacji.</p></section>
 </main>
 </body></html>
