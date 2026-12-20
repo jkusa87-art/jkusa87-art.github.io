@@ -15,6 +15,34 @@
     }
     return text;
   }
+  const MAX_DIAGNOSTICS_LENGTH = 100000;
+  const MAX_TARGETS = 300;
+  const validRepo = value => typeof value === 'string' && /^jkusa87-art\/[A-Za-z0-9][A-Za-z0-9._-]{0,99}$/i.test(value);
+  const validTemplate = value => typeof value === 'string' && /^[A-Za-z0-9][A-Za-z0-9_.-]{0,199}$/.test(value.replaceAll('{version}', '1.0.0'));
+  const validTag = value => typeof value === 'string' && /^[vV]?[0-9]+\.[0-9]+(?:\.[0-9]+){0,2}$/.test(value);
+  const diagnosticPlatforms = ['windows','android','linux','mac-arm','mac-x86'];
+  const diagnosticStatuses = ['ok','missing','unknown'];
+  const issues = ['noRelease','noAssetName','invalidMetadata','Invalid release response','Network / timeout','API rate limit / access'];
+  function diagnostics(text) {
+    if (typeof text !== 'string' || text.length > MAX_DIAGNOSTICS_LENGTH) throw new Error('Invalid diagnostic report');
+    const data = JSON.parse(text);
+    if (!data || data.format !== 1 || data.kind !== 'paker-release-metadata' || !Array.isArray(data.targets) ||
+        data.targets.length === 0 || data.targets.length > MAX_TARGETS) throw new Error('Invalid diagnostic report');
+    const totals = {ok:0,missing:0,unknown:0};
+    const targets = data.targets.map(target => {
+      if (!target || !validRepo(target.repository) || !diagnosticPlatforms.includes(target.platform) ||
+          !validTemplate(target.assetTemplate) || !(target.tag === null || validTag(target.tag)) ||
+          !diagnosticStatuses.includes(target.status) ||
+          !(target.issue === null || (typeof target.issue === 'string' && (issues.includes(target.issue) || /^HTTP [1-5][0-9]{2}$/.test(target.issue))))) {
+        throw new Error('Invalid diagnostic target');
+      }
+      totals[target.status]++;
+      return {repository:target.repository,platform:target.platform,assetTemplate:target.assetTemplate,tag:target.tag,status:target.status,issue:target.issue};
+    });
+    if (!data.totals || diagnosticStatuses.some(status => data.totals[status] !== totals[status])) throw new Error('Invalid diagnostic totals');
+    // Preserve only public distribution metadata. No timestamps, paths, raw API payloads or client information.
+    return {format:1,kind:'paker-release-metadata',totals,targets};
+  }
   function report(input) {
     if (!input || !kinds.includes(input.kind) || !platforms.includes(input.platform)) throw new Error('Invalid selection');
     const data = {
@@ -27,6 +55,10 @@
       steps: clean(input.steps || '', 2000, true)
     };
     if (!data.app || !data.description) throw new Error('Required text missing');
+    if (input.diagnostics !== undefined && input.diagnostics !== '') {
+      data.releaseDiagnostics = diagnostics(input.diagnostics);
+      data.schema = 'paker-feedback/2';
+    }
     return data;
   }
   function format(input) {
@@ -55,5 +87,5 @@
     if (!kinds.includes(kind)) throw new Error('Invalid report kind');
     return 'mailto:pakersoft@gmail.com?subject=' + encodeURIComponent('[PakerSoft] ' + kind.toUpperCase());
   }
-  return Object.freeze({ report, format, prefill, link, emailLink, kinds, platforms });
+  return Object.freeze({ report, format, prefill, link, emailLink, diagnostics, kinds, platforms });
 });
