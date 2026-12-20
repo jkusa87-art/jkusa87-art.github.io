@@ -69,5 +69,6 @@ class LocalizedCatalogTests(unittest.TestCase):
 
     def test_legacy_web_link_uses_new_domain(self):
         data = sample()
+        data["apps"][0]["category"] = "tools"
         data["apps"][0]["web"] = "https://jkusa87-art.github.io/gry/#szachy"
         self.assertIn('href="https://pakersoft.com/gry/#szachy"', render(data))
