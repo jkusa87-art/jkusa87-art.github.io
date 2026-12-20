@@ -16,7 +16,7 @@ h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.2;margin:24px 0 8px}p{color:
 .primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:24px 0 16px}.controls label{display:grid;gap:4px;font-size:.88rem;color:var(--muted)}input{max-width:100%;width:240px}
 .summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:16px 0}.metric,.table-wrap{border:1px solid var(--line);background:var(--panel);border-radius:12px}.metric{padding:12px 16px;color:var(--muted)}.metric strong{display:block;color:var(--ink);font-size:1.8rem}
-.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:780px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:.84rem;color:var(--muted)}tr:last-child td{border-bottom:0}td:first-child{min-width:200px}td small{display:block;color:var(--muted);overflow-wrap:anywhere;max-width:260px}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:780px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:.84rem;color:var(--muted)}tr:last-child td{border-bottom:0}td:first-child{min-width:200px}td>div+div{margin-top:8px}td small{display:block;color:var(--muted);overflow-wrap:anywhere;max-width:260px}
 .good{color:var(--good)}.bad{color:var(--bad)}.warn{color:var(--warn)}.muted{color:var(--muted)}.links{display:flex;gap:12px}
 .notice{border-left:3px solid var(--warn);padding:4px 12px;color:var(--ink)}#status{min-height:1.5em}
 </style>
@@ -41,16 +41,26 @@ h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.2;margin:24px 0 8px}p{color:
 'use strict';
 const OWNER='jkusa87-art', GH='https://github.com/', API='https://api.github.com/repos/';
 const PLATFORMS=['windows','android','linux','mac-arm','mac-x86'];
-const validRepo=r=>typeof r==='string' && /^jkusa87-art\/[A-Za-z0-9._-]+$/.test(r) && !r.endsWith('/.') && !r.endsWith('/..');
+const validRepo=r=>typeof r==='string' && /^jkusa87-art\/[A-Za-z0-9][A-Za-z0-9._-]{0,99}$/i.test(r);
+const validTag=t=>typeof t==='string' && /^[vV]?[0-9]+\.[0-9]+(?:\.[0-9]+){0,2}$/.test(t);
+const validAsset=n=>typeof n==='string' && /^[A-Za-z0-9][A-Za-z0-9_.-]{0,199}$/.test(n);
+const MAX_ASSET_SIZE=4*1024**3;
 function catalogRows(data){
-  if(!data||!Array.isArray(data.apps))throw Error('catalog');
-  const res=[{name:'Menedżer Paker',nameEn:'Paker Manager',repo:OWNER+'/Paker-Menedzer',files:{windows:{repo:OWNER+'/Paker-Menedzer',name:'Paker-Menedzer-Windows.exe'},android:{repo:OWNER+'/Paker-Menedzer',name:'Paker-Menedzer-Android.apk'}}}];
+  if(!data||data.format!==1||!Array.isArray(data.apps))throw Error('catalog');
+  const manager=OWNER+'/Paker-Menedzer';
+  const res=[{name:'Menedżer Paker',nameEn:'Paker Manager',repo:manager,files:{
+    windows:[{repo:manager,name:'Paker-Menedzer-Windows.exe'},{repo:manager,name:'PakerMenedzer-Setup-{version}.exe'},{repo:manager,name:'SHA256SUMS.txt'}],
+    android:[{repo:manager,name:'Paker-Menedzer-Android.apk'}]}}];
   for(const a of data.apps){
     if(!a||a.game||!validRepo(a.repo))continue;
     const files={};
-    for(const p of PLATFORMS){if(typeof a.downloads?.[p]==='string'&&a.downloads[p])files[p]={repo:a.repo,name:a.downloads[p]};}
-    if(typeof a.asset==='string'&&a.asset)files.windows={repo:a.repo,name:a.asset};
-    if(a.android&&validRepo(a.android.repo||a.repo))files.android={repo:a.android.repo||a.repo,name:a.android.asset||null};
+    const add=(p,repo,name)=>{
+      if(!files[p])files[p]=[];
+      if(!files[p].some(f=>f.repo===repo&&f.name===name))files[p].push({repo,name});
+    };
+    if(typeof a.asset==='string'&&a.asset)add('windows',a.repo,a.asset);
+    for(const p of PLATFORMS){if(typeof a.downloads?.[p]==='string'&&a.downloads[p])add(p,a.repo,a.downloads[p]);}
+    if(a.android&&validRepo(a.android.repo||a.repo))add('android',a.android.repo||a.repo,a.android.asset||null);
     if(!Object.keys(files).length)continue;
     res.push({name:a.names?.pl||a.name||a.repo.split('/')[1],nameEn:a.names?.en||a.nameEn||a.name||a.repo.split('/')[1],repo:a.repo,files});
   }
@@ -59,7 +69,7 @@ function catalogRows(data){
 function releaseResult(status,data){
   if(status===404)return {kind:'none'};
   if(status!==200)return {kind:'unknown',reason:'HTTP '+status};
-  if(!data||data.draft!==false||data.prerelease!==false||typeof data.tag_name!=='string'||!Array.isArray(data.assets))return {kind:'unknown',reason:'Invalid release response'};
+  if(!data||data.draft!==false||data.prerelease!==false||!validTag(data.tag_name)||!Array.isArray(data.assets))return {kind:'unknown',reason:'Invalid release response'};
   return {kind:'release',tag:data.tag_name,assets:data.assets,at:data.published_at};
 }
 function inspect(file,result){
@@ -68,9 +78,14 @@ function inspect(file,result){
   if(result.kind==='none')return {kind:'missing',detail:'noRelease'};
   const version=result.tag.replace(/^v/i,'');
   const name=typeof file.name==='string'?file.name.replaceAll('{version}',version):'';
-  if(!name)return {kind:'unknown',detail:'noAssetName',tag:result.tag};
-  const match=result.assets.find(a=>a&&a.name===name&&a.state==='uploaded'&&Number.isFinite(a.size)&&a.size>0);
-  return {kind:match?'ok':'missing',detail:name,tag:result.tag};
+  if(!validAsset(name)||!validRepo(file.repo))return {kind:'unknown',detail:'noAssetName',tag:result.tag};
+  const matches=result.assets.filter(a=>a&&a.name===name);
+  if(matches.length!==1)return {kind:'missing',detail:name,tag:result.tag};
+  const match=matches[0];
+  const expected=GH+file.repo+'/releases/download/'+result.tag+'/'+name;
+  if(match.state!=='uploaded'||match.browser_download_url!==expected||!Number.isSafeInteger(match.size)||match.size<=0||match.size>MAX_ASSET_SIZE||typeof match.digest!=='string'||!/^sha256:[0-9a-f]{64}$/i.test(match.digest))
+    return {kind:'unknown',detail:name,reason:'invalidMetadata',tag:result.tag};
+  return {kind:'ok',detail:name,tag:result.tag};
 }
 function rowState(cells){
   if(cells.some(c=>c.kind==='missing'))return 'missing';
@@ -78,8 +93,8 @@ function rowState(cells){
   return 'ok';
 }
 const I={
-pl:{back:'← Katalog Paker',language:'Język',heading:'Kontrola wydań',lead:'Porównuje pliki wymagane przez aktualny katalog z najnowszym stabilnym wydaniem GitHub. Dane są pobierane dopiero po naciśnięciu przycisku.',hold:'Android – Menedżer Paker: obecność APK nie potwierdza akceptacji przez Play Protect. Nie wyłączaj ochrony ani nie obchodź blokady. ',holdLink:'Zgłoszenie #4',refresh:'Sprawdź wydania',search:'Szukaj aplikacji',filter:'Wynik',all:'Wszystkie',ok:'Komplet plików',missing:'Brak plików',unknown:'Niezweryfikowane',na:'Nie dotyczy',app:'Aplikacja',version:'Wydanie',links:'Szczegóły',releases:'Wydania',actions:'Kompilacje',present:'Jest',absent:'Brak',noRelease:'Brak stabilnego wydania lub repozytorium niedostępne',noAssetName:'Brak wymaganej nazwy pliku',total:'Aplikacje',ready:'Kompletne',waiting:'Niezweryfikowane',start:'Gotowe do sprawdzenia.',loading:'Sprawdzam repozytoria: ',done:'Zakończono sprawdzanie: ',catalogError:'Nie udało się odczytać katalogu. Spróbuj ponownie.',empty:'Brak pasujących aplikacji.',foot:'Panel sprawdza wyłącznie nazwy, stan i niezerowy rozmiar plików. Nie weryfikuje podpisów, sum kontrolnych, działania instalatorów ani zgodności Play Protect. Błąd API i limit zapytań oznaczają brak weryfikacji, a nie brak instalatora.'},
-en:{back:'← Paker catalog',language:'Language',heading:'Release status',lead:'Compares files required by the current catalog with the latest stable GitHub release. Data is fetched only when you press the button.',hold:'Android – Paker Manager: APK availability does not establish Play Protect approval. Do not disable or bypass protection. ',holdLink:'Issue #4',refresh:'Check releases',search:'Find an app',filter:'Result',all:'All',ok:'Complete files',missing:'Missing files',unknown:'Unverified',na:'Not applicable',app:'Application',version:'Release',links:'Details',releases:'Releases',actions:'Builds',present:'Present',absent:'Missing',noRelease:'No stable release or repository unavailable',noAssetName:'Expected filename unspecified',total:'Applications',ready:'Complete',waiting:'Unverified',start:'Ready to check.',loading:'Checking repositories: ',done:'Check completed: ',catalogError:'Could not read the catalog. Try again.',empty:'No matching applications.',foot:'This panel checks only filenames, upload state and nonzero file size. It does not verify signatures, hashes, installer behavior or Play Protect approval. API errors and rate limits mean unverified, not missing.'}
+pl:{back:'← Katalog Paker',language:'Język',heading:'Kontrola wydań',lead:'Porównuje pliki wymagane przez aktualny katalog z najnowszym stabilnym wydaniem GitHub. Dane są pobierane dopiero po naciśnięciu przycisku.',hold:'Android – Menedżer Paker: obecność APK nie potwierdza akceptacji przez Play Protect. Nie wyłączaj ochrony ani nie obchodź blokady. ',holdLink:'Zgłoszenie #4',refresh:'Sprawdź wydania',search:'Szukaj aplikacji',filter:'Wynik',all:'Wszystkie',ok:'Komplet plików',missing:'Brak plików',unknown:'Niezweryfikowane',na:'Nie dotyczy',app:'Aplikacja',version:'Wydanie',links:'Szczegóły',releases:'Wydania',actions:'Kompilacje',present:'Metadane OK',absent:'Brak',noRelease:'Brak stabilnego wydania lub repozytorium niedostępne',noAssetName:'Brak poprawnej nazwy pliku',invalidMetadata:'Niepoprawne metadane pliku (adres, rozmiar, stan lub SHA-256)',total:'Aplikacje',ready:'Kompletne',waiting:'Niezweryfikowane',start:'Gotowe do sprawdzenia.',loading:'Sprawdzam repozytoria: ',done:'Zakończono sprawdzanie: ',catalogError:'Nie udało się odczytać katalogu. Spróbuj ponownie.',empty:'Brak pasujących aplikacji.',foot:'Panel sprawdza nazwy, stan, adresy, rozmiary i obecność SHA-256 w metadanych GitHub, w tym instalator i manifest Menedżera. Nie pobiera binariów ani nie porównuje ich sum kontrolnych, nie weryfikuje podpisów, działania instalatorów ani zgodności Play Protect. Błąd API i limit zapytań oznaczają brak weryfikacji, a nie brak instalatora.'},
+en:{back:'← Paker catalog',language:'Language',heading:'Release status',lead:'Compares files required by the current catalog with the latest stable GitHub release. Data is fetched only when you press the button.',hold:'Android – Paker Manager: APK availability does not establish Play Protect approval. Do not disable or bypass protection. ',holdLink:'Issue #4',refresh:'Check releases',search:'Find an app',filter:'Result',all:'All',ok:'Complete files',missing:'Missing files',unknown:'Unverified',na:'Not applicable',app:'Application',version:'Release',links:'Details',releases:'Releases',actions:'Builds',present:'Metadata OK',absent:'Missing',noRelease:'No stable release or repository unavailable',noAssetName:'Expected filename invalid or unspecified',invalidMetadata:'Invalid asset metadata (URL, size, state or SHA-256)',total:'Applications',ready:'Complete',waiting:'Unverified',start:'Ready to check.',loading:'Checking repositories: ',done:'Check completed: ',catalogError:'Could not read the catalog. Try again.',empty:'No matching applications.',foot:'This panel checks filenames, upload state, URLs, sizes and SHA-256 metadata, including the Manager setup and manifest. It does not download binaries, compare their hashes, verify signatures, installer behavior or Play Protect approval. API errors and rate limits mean unverified, not missing.'}
 };
 let lang=navigator.language?.toLowerCase().startsWith('pl')?'pl':'en', rows=[], outcomes=new Map(), busy=false, state='start', progress='';
 const $=id=>document.getElementById(id), t=k=>I[lang][k]||k;
@@ -95,8 +110,8 @@ function render(){
   for(const o of $('filter').options)o.textContent=t(o.value);
   $('columns').replaceChildren(...[t('app'),t('version'),'Windows','Android','Linux','macOS',t('links')].map(s=>el('th',s)));
   const records=rows.map(row=>{
-    const cells=PLATFORMS.map(p=>inspect(row.files[p],outcomes.get(row.files[p]?.repo)));
-    return {row,cells,state:rowState(cells)};
+    const cells=PLATFORMS.map(p=>row.files[p]?.map(f=>inspect(f,outcomes.get(f.repo)))||[{kind:'na'}]);
+    return {row,cells,state:rowState(cells.flat())};
   });
   const totals={ok:0,missing:0,unknown:0};
   for(const item of records)totals[item.state]++;
@@ -108,16 +123,17 @@ function render(){
     if((filter!=='all'&&filter!==state)||!String(name+' '+row.repo).toLowerCase().includes(q))continue;
     const tr=el('tr'), first=el('td');
     first.append(el('strong',name),el('small',row.repo));tr.append(first);
-    const tags=[...new Set(cells.map(c=>c.tag).filter(Boolean))];
+    const tags=[...new Set(cells.flat().map(c=>c.tag).filter(Boolean))];
     tr.append(el('td',tags.join(' / ')||'—'));
     const cell=(c,label)=>{
       const d=el('div',undefined,c.kind==='ok'?'good':c.kind==='missing'?'bad':c.kind==='unknown'?'warn':'muted');
       d.append(el('span',(label?label+': ':'')+t(c.kind==='ok'?'present':c.kind==='missing'?'absent':c.kind)));
       if(c.detail)d.append(el('small',t(c.detail)));
+      if(c.reason)d.append(el('small',t(c.reason)));
       return d;
     };
-    for(let i=0;i<3;i++){const td=el('td');td.append(cell(cells[i]));tr.append(td);}
-    const mac=el('td');mac.append(cell(cells[3],'ARM'),cell(cells[4],'Intel'));tr.append(mac);
+    for(let i=0;i<3;i++){const td=el('td');td.append(...cells[i].map(c=>cell(c)));tr.append(td);}
+    const mac=el('td');mac.append(...cells[3].map(c=>cell(c,'ARM')),...cells[4].map(c=>cell(c,'Intel')));tr.append(mac);
     const end=el('td'), l=el('div',undefined,'links');
     l.append(link(GH+row.repo+'/releases',t('releases')),link(GH+row.repo+'/actions',t('actions')));end.append(l);tr.append(end);body.append(tr);
   }
@@ -137,7 +153,7 @@ async function refresh(){
     if(!response.ok)throw Error('HTTP '+response.status);
     rows=catalogRows(await response.json());
   }catch(e){state='catalogError';busy=false;render();return;}
-  const repos=[...new Set(rows.flatMap(r=>Object.values(r.files).map(f=>f.repo)))];
+  const repos=[...new Set(rows.flatMap(r=>Object.values(r.files).flat().map(f=>f.repo)))];
   let next=0, finished=0, limited=false;
   async function worker(){
     while(next<repos.length){
