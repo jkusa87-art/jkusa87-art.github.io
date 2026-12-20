@@ -5,6 +5,11 @@ export const NAMES = { pl: "Polski", en: "English", de: "Deutsch", fr: "Françai
 
 const T = {
   pl: {
+    toolbarPos: "Położenie paska narzędzi",
+    barTop: "U góry",
+    barRight: "Z prawej strony",
+    barToRight: "Przenieś pasek na prawą stronę",
+    barToTop: "Przenieś pasek na górę",
     appName: "Edytor PDF by Paker", appShort: "Edytor PDF",
     open: "Otwórz", openTip: "Otwórz plik PDF (Ctrl+O)", save: "Zapisz", saveTip: "Zapisz (Ctrl+S)", saveAs: "Zapisz jako…",
     add: "Dodaj pliki", addTip: "Dołącz inne pliki PDF lub zdjęcia", addMenu: "Dodaj pliki PDF lub zdjęcia…", share: "Udostępnij",
@@ -18,7 +23,7 @@ const T = {
     formNone: "Ta strona nie ma pól formularza. Możesz dodać tekst narzędziem „Tekst”.",
     modeRect: "Kształty", modeRectTip: "Prostokąt, elipsa, linia i strzałka: zakreślacz, zamalowanie, zaczernienie, ramka", modeImage: "Obraz", modeOcr: "OCR", modeOcrAll: "OCR wszystko", modeOcrAllTip: "Rozpoznaj tekst na wszystkich stronach będących obrazem (strony z tekstem są pomijane)", ocrPage: "Strona {i} z {n}:", ocrDoneAll: "Rozpoznano tekst na {p} stronach ({n} akapitów). Kliknij napis, żeby go edytować.", modeOcrTip: "Rozpoznaj tekst na stronie będącej obrazem (np. wydruk z Microsoft Print to PDF), żeby można go było edytować", ocrBusy: "Rozpoznawanie tekstu…", ocrDone: "Rozpoznano tekst ({n} akapitów). Kliknij napis, żeby go edytować.", ocrNone: "Nie znaleziono tekstu na tej stronie.", ocrFail: "Nie udało się rozpoznać tekstu.", ocrRot: "Najpierw obróć stronę do pionu (rozpoznawanie działa na stronach bez obrotu).", ocrHint: "Ta strona nie zawiera tekstu, tylko obraz. Użyj przycisku OCR, żeby rozpoznać tekst.", modeImageTip: "Wstaw obraz (logo, podpis, zdjęcie) na stronę",
     pFont: "Czcionka", pSans: "Bezszeryfowa", pSerif: "Szeryfowa", pMono: "Stałej szerokości", pCalibri: "Calibri (Carlito)", pCambria: "Cambria (Caladea)", pSize: "Rozmiar", pBold: "Pogrubienie", pItalic: "Kursywa", pColor: "Kolor",
-    pDelete: "Usuń (Delete)", pHighlight: "Zakreślacz", pWhite: "Biały (zamaluj)", pBlack: "Czarny (zaczerń)", pKeepAspect: "Obraz zachowuje proporcje",
+    pDelete: "Usuń (Delete)", pHighlight: "Zakreślacz", pWhite: "Biały (tylko zasłania; nie usuwa danych)", pBlack: "Czarny (tylko zasłania; nie usuwa danych)", pKeepAspect: "Obraz zachowuje proporcje",
     editNewText: "Wpisz tekst", editHintCover: "Stary tekst jest przy zapisie usuwany z treści strony. Gdy czcionki nie da się odczytać (lub tekst jest w obiekcie formularza), zostaje tylko ukryty i może dać się skopiować.",
     imgPickFail: "Nie udało się wczytać obrazu.",
     thumbSize: "Rozmiar miniatur", viewGridTip: "Pokaż wszystkie strony jako siatkę", viewPageTip: "Pokaż dużą stronę", prevPage: "Poprzednia strona", nextPage: "Następna strona",
@@ -92,6 +97,11 @@ const T = {
     readerMissing: "Do czytania, podpisywania i wypełniania formularzy służy darmowy „Czytnik PDF by Paker”. Otworzyć stronę pobierania?",
   },
   en: {
+    toolbarPos: "Toolbar position",
+    barTop: "At the top",
+    barRight: "On the right",
+    barToRight: "Move the toolbar to the right",
+    barToTop: "Move the toolbar to the top",
     appName: "PDF Editor by Paker", appShort: "PDF Editor",
     open: "Open", openTip: "Open a PDF file (Ctrl+O)", save: "Save", saveTip: "Save (Ctrl+S)", saveAs: "Save as…",
     add: "Add files", addTip: "Append other PDF files or pictures", addMenu: "Add PDF files or pictures…", share: "Share",
@@ -105,7 +115,7 @@ const T = {
     formNone: "This page has no form fields. You can add text with the Text tool.",
     modeRect: "Shapes", modeRectTip: "Rectangle, ellipse, line and arrow: highlighter, white-out, black box, frame", modeImage: "Picture", modeOcr: "OCR", modeOcrAll: "OCR all", modeOcrAllTip: "Recognise text on every page that is an image (pages with text are skipped)", ocrPage: "Page {i} of {n}:", ocrDoneAll: "Text recognised on {p} pages ({n} paragraphs). Click a line to edit it.", modeOcrTip: "Recognise text on a page that is an image (e.g. a Microsoft Print to PDF output) so it can be edited", ocrBusy: "Recognising text…", ocrDone: "Text recognised ({n} paragraphs). Click a line to edit it.", ocrNone: "No text found on this page.", ocrFail: "Text recognition failed.", ocrRot: "Rotate the page upright first (recognition works on unrotated pages).", ocrHint: "This page has no text, only an image. Use the OCR button to recognise the text.", modeImageTip: "Insert a picture (logo, signature, photo) on the page",
     pFont: "Font", pSans: "Sans-serif", pSerif: "Serif", pMono: "Monospace", pCalibri: "Calibri (Carlito)", pCambria: "Cambria (Caladea)", pSize: "Size", pBold: "Bold", pItalic: "Italic", pColor: "Colour",
-    pDelete: "Delete (Delete key)", pHighlight: "Highlighter", pWhite: "White (cover)", pBlack: "Black (redact)", pKeepAspect: "Picture keeps its proportions",
+    pDelete: "Delete (Delete key)", pHighlight: "Highlighter", pWhite: "White (visual cover only; data remains)", pBlack: "Black (visual cover only; data remains)", pKeepAspect: "Picture keeps its proportions",
     editNewText: "Type text", editHintCover: "On save the old text is removed from the page content. If its font cannot be read (or it sits in a form object) it is only hidden and may still be copyable.",
     imgPickFail: "Could not load the picture.",
     thumbSize: "Thumbnail size", viewGridTip: "Show all pages as a grid", viewPageTip: "Show the large page", prevPage: "Previous page", nextPage: "Next page",
