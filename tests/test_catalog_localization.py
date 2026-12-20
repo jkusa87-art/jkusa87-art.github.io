@@ -118,3 +118,136 @@ assert.ok(!api.emailLink('bug').includes('private'));
         self.assertIn("connect-src 'none'", page)
         self.assertIn("form-action 'none'", page)
         self.assertIn('href="mailto:pakersoft@gmail.com"', page)
+
+
+def catalog_identity_errors(catalog):
+    """Reject ambiguous update identities before the manifest is published."""
+    import re
+    errors = []
+    seen = {}
+    for app in catalog["apps"]:
+        ident = app["id"]
+        android = app.get("android") or {}
+        for namespace, value, required, pattern in (
+            ("id", ident, True, r"[a-z0-9][a-z0-9-]*"),
+            ("uninstallKey", app.get("uninstallKey"), bool(app.get("asset")), r"[A-Za-z0-9_. {}-]+"),
+            ("android.package", android.get("package"), bool(app.get("android")), r"[A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z][A-Za-z0-9_]*)+"),
+        ):
+            if not isinstance(value, str) or not re.fullmatch(pattern, value) or value != value.strip():
+                if required or value is not None:
+                    errors.append(f"{ident}: invalid or missing {namespace}")
+                continue
+            key = (namespace, value.casefold())
+            if key in seen:
+                errors.append(f"{ident}: duplicate {namespace} with {seen[key]}")
+            else:
+                seen[key] = ident
+    return errors
+
+
+def catalog_media_errors(catalog, root):
+    """Check catalog media locally; no network or third-party decoder needed."""
+    import re
+    from urllib.parse import urlsplit
+    errors = []
+    for app in catalog["apps"]:
+        ident = app["id"]
+        for field, suffix in (("icon", "png"), ("anim", "webp"), ("animGif", "gif")):
+            url = app.get(field)
+            if not url:
+                # The separately branded Termo S0-40 is currently iconless.
+                if field == "icon" and ident != "termo-s0-40":
+                    errors.append(f"{ident}: missing icon")
+                elif field != "icon" and (app.get("anim") or app.get("animGif")):
+                    errors.append(f"{ident}: missing {field}")
+                continue
+            try:
+                if not isinstance(url, str):
+                    raise ValueError("unapproved media URL")
+                parsed = urlsplit(url)
+                valid = (parsed.scheme == "https"
+                         and parsed.netloc in ("pakersoft.com", "jkusa87-art.github.io")
+                         and not parsed.fragment
+                         and re.fullmatch(r"/(?:gry/)?img/[a-z0-9-]+\." + suffix, parsed.path))
+                if not valid:
+                    raise ValueError("unapproved media URL")
+                path = root / parsed.path.lstrip("/")
+                if not path.is_file() or not path.resolve().is_relative_to(root.resolve()):
+                    raise ValueError("missing or non-local file")
+                with path.open("rb") as media:
+                    header = media.read(24)
+                size = path.stat().st_size
+                valid_header = (
+                    suffix == "png" and header[:8] == b"\x89PNG\r\n\x1a\n"
+                    and header[12:16] == b"IHDR" and size > 24
+                    or suffix == "webp" and header[:4] == b"RIFF"
+                    and header[8:12] == b"WEBP"
+                    and int.from_bytes(header[4:8], "little") + 8 == size and size > 24
+                    or suffix == "gif" and header[:6] in (b"GIF87a", b"GIF89a") and size > 13
+                )
+                if not valid_header:
+                    raise ValueError("invalid media header or size")
+            except (TypeError, ValueError, OSError) as exc:
+                errors.append(f"{ident}: {field}: {exc}")
+    return errors
+
+
+class CatalogContractTests(unittest.TestCase):
+    def test_published_manifest_identities_and_media(self):
+        import json
+        from pathlib import Path
+        root = Path(__file__).resolve().parents[1]
+        catalog = json.loads((root / "apps.json").read_text(encoding="utf-8-sig"))
+        errors = catalog_identity_errors(catalog) + catalog_media_errors(catalog, root)
+        self.assertEqual([], errors, "\n".join(errors))
+
+    def test_duplicate_identity_and_missing_package(self):
+        catalog = {"apps": [
+            {"id": "one", "asset": "One.exe", "uninstallKey": "PakerOne",
+             "android": {"package": "pl.paker.one"}},
+            {"id": "two", "asset": "Two.exe", "uninstallKey": "pakerone",
+             "android": {"package": "pl.paker.one"}},
+            {"id": "three", "asset": "Three.exe", "android": {"asset": "Three.apk"}},
+        ]}
+        errors = catalog_identity_errors(catalog)
+        self.assertEqual(4, len(errors))
+        self.assertTrue(any("duplicate uninstallKey" in e for e in errors))
+        self.assertTrue(any("duplicate android.package" in e for e in errors))
+        self.assertTrue(any("three: invalid or missing uninstallKey" == e for e in errors))
+        self.assertTrue(any("three: invalid or missing android.package" == e for e in errors))
+
+    def test_rejects_missing_external_and_malformed_media(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "img").mkdir()
+            (root / "img" / "bad.png").write_bytes(b"not an image")
+            catalog = {"apps": [
+                {"id": "missing", "icon": "https://pakersoft.com/img/missing.png"},
+                {"id": "external", "icon": "https://pakersoft.com.evil.example/img/ok.png"},
+                {"id": "malformed", "icon": "https://pakersoft.com/img/bad.png"},
+                {"id": "traversal", "icon": "https://pakersoft.com/img/../img/bad.png"},
+            ]}
+            errors = catalog_media_errors(catalog, root)
+            self.assertEqual(4, len(errors))
+            self.assertTrue(any("missing or non-local file" in e for e in errors))
+            self.assertTrue(any("invalid media header" in e for e in errors))
+            self.assertEqual(2, sum("unapproved media URL" in e for e in errors))
+
+
+    def test_valid_local_media_with_legacy_domain_and_cache_query(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "img").mkdir()
+            (root / "img" / "ok.png").write_bytes(b"\x89PNG\r\n\x1a\n" + b"\0" * 4 + b"IHDR" + b"\0" * 12)
+            body = b"WEBP" + b"\0" * 20
+            (root / "img" / "ok-anim.webp").write_bytes(b"RIFF" + len(body).to_bytes(4, "little") + body)
+            (root / "img" / "ok-anim.gif").write_bytes(b"GIF89a" + b"\0" * 10)
+            catalog = {"apps": [{"id": "ok",
+                "icon": "https://jkusa87-art.github.io/img/ok.png?v=2",
+                "anim": "https://pakersoft.com/img/ok-anim.webp",
+                "animGif": "https://pakersoft.com/img/ok-anim.gif"}]}
+            self.assertEqual([], catalog_media_errors(catalog, root))
