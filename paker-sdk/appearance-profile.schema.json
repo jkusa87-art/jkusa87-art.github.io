@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Paker appearance profile v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "kind",
+    "language",
+    "theme"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "kind": {
+      "const": "paker-appearance"
+    },
+    "language": {
+      "enum": [
+        "system",
+        "en",
+        "pl",
+        "de",
+        "fr",
+        "es",
+        "it",
+        "pt",
+        "nl",
+        "cs",
+        "sk",
+        "uk",
+        "ru",
+        "tr",
+        "zh"
+      ]
+    },
+    "theme": {
+      "enum": [
+        "system",
+        "light",
+        "dark"
+      ]
+    }
+  }
+}
