@@ -27,6 +27,8 @@ def validate_localization(data):
 
     for category in data["categories"]:
         localized(category.get("name"), f"category {category['id']}.name")
+    for section in data.get("sections", []):
+        localized(section.get("name"), f"section {section['id']}.name")
     for app in data["apps"]:
         ident = app["id"]
         for field in ("names", "tagline", "description"):
@@ -64,9 +66,16 @@ def render(data):
         if app["id"] in ids or app["category"] not in category_ids:
             raise ValueError(f"Duplicate ID or unknown category: {app['id']}")
         ids.add(app["id"])
+    key = "category"
+    if "sections" in data:
+        sections = data["sections"]
+        section_ids = {s["id"] for s in sections}
+        if not sections or len(section_ids) != len(sections) or any(a.get("section") not in section_ids for a in apps):
+            raise ValueError("Invalid or incomplete detailed sections")
+        cats, key = sections, "section"
     lines = ['  <section class="fallback-catalog" aria-label="Katalog programów">', '    <h2>Programy i gry</h2>']
     for category in cats:
-        entries = [a for a in apps if a["category"] == category["id"]]
+        entries = [a for a in apps if a[key] == category["id"]]
         if not entries:
             continue
         lines += [f'    <h3>{html.escape(pl(category["name"]))}</h3>', '    <ul>']
