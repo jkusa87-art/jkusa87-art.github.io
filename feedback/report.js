@@ -39,8 +39,15 @@
     return {
       app: /^[a-zA-Z0-9][a-zA-Z0-9._ -]{0,79}$/.test(app) ? app : '',
       version: /^[a-zA-Z0-9][a-zA-Z0-9.+_-]{0,39}$/.test(version) ? version : '',
+      platform: platforms.includes(p.get('platform')) ? p.get('platform') : '',
       lang: p.get('lang') === 'pl' ? 'pl' : p.get('lang') === 'en' ? 'en' : ''
     };
   }
-  return Object.freeze({ report, format, prefill, kinds, platforms });
+  function link(app, lang) {
+    const params = new URLSearchParams();
+    if (typeof app === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9._ -]{0,79}$/.test(app)) params.set('app', app);
+    params.set('lang', lang === 'pl' ? 'pl' : 'en');
+    return 'feedback/index.html#' + params.toString();
+  }
+  return Object.freeze({ report, format, prefill, link, kinds, platforms });
 });
