@@ -1,7 +1,7 @@
 // PDF Editor by Paker – operacje na plikach PDF (pdf-lib). Bez interfejsu – można testować osobno.
 import {
   PDFDocument, StandardFonts, rgb, degrees,
-  PDFName, PDFNumber, PDFDict, PDFArray, PDFRef, PDFStream, PDFRawStream,
+  PDFName, PDFNumber, PDFDict, PDFArray, PDFRef, PDFStream, PDFRawStream, PDFHexString,
 } from "./lib/pdf-lib.esm.min.js";
 
 export { PDFDocument };
@@ -55,6 +55,54 @@ function collectGarbage(doc) {
   for (const [ref] of ctx.enumerateIndirectObjects()) if (!seen.has(ref.tag)) ctx.delete(ref);
 }
 
+/** Dołącz pola AcroForm skopiowanych stron; copyPages kopiuje widżety, ale nie katalog pól. */
+function includeForeignFields(doc, imported) {
+  const ctx = doc.context, widgets = new Set(), roots = new Map();
+  for (const { ref, leaf } of imported) {
+    for (const ar of leaf.Annots()?.asArray() || []) {
+      const dict = ctx.lookupMaybe(ar, PDFDict);
+      if (!(ar instanceof PDFRef) || !dict || dict.get(N("Subtype")) !== N("Widget")) continue;
+      dict.set(N("P"), ref);
+      widgets.add(ar.tag);
+      let rootRef = ar, root = dict;
+      const seen = new Set([ar.tag]);
+      while (root.get(N("Parent")) instanceof PDFRef) {
+        const parent = root.get(N("Parent"));
+        if (seen.has(parent.tag)) throw new Error("Circular PDF form field parent");
+        const pd = ctx.lookupMaybe(parent, PDFDict);
+        if (!pd) break;
+        seen.add(parent.tag); rootRef = parent; root = pd;
+      }
+      roots.set(rootRef.tag, rootRef);
+    }
+  }
+  if (!roots.size) return;
+  const form = doc.getForm();
+  const names = new Set(form.getFields().map(f => f.getName().split(".")[0]));
+  const prune = (ref, seen = new Set()) => {
+    if (!(ref instanceof PDFRef) || seen.has(ref.tag)) return false;
+    seen.add(ref.tag);
+    const dict = ctx.lookupMaybe(ref, PDFDict);
+    if (!dict) return false;
+    const kids = ctx.lookupMaybe(dict.get(N("Kids")), PDFArray);
+    if (!kids) return widgets.has(ref.tag);
+    for (let i = kids.size() - 1; i >= 0; i--) {
+      if (!prune(kids.get(i), seen)) kids.remove(i);
+    }
+    return kids.size() > 0 || widgets.has(ref.tag);
+  };
+  for (const ref of roots.values()) {
+    if (!prune(ref)) continue;
+    const d = ctx.lookup(ref, PDFDict);
+    const original = d.get(N("T"))?.decodeText?.() || "ImportedField";
+    let name = original;
+    for (let n = 2; names.has(name); n++) name = original + " (" + n + ")";
+    if (name !== original || !d.get(N("T"))) d.set(N("T"), PDFHexString.fromText(name));
+    names.add(name);
+    form.acroForm.addField(ref);
+  }
+}
+
 /**
  * Składa nowy dokument z listy stron.
  * list: [{src, idx, rot}] – src to klucz w libs, idx – numer strony (od 0), rot – dodatkowy obrót (90/180/270).
@@ -77,8 +125,24 @@ export async function assemble(list, getSource, baseSrc) {
         if (v) leaf.set(N(k), v);
       }
     }
-    return { ref: p.ref, leaf };
+    return { ref: p.ref, leaf, rotation: p.getRotation().angle };
   });
+
+  // Usuń pola, których wszystkie widżety znajdowały się na usuniętych stronach.
+  // W przeciwnym razie AcroForm utrzymuje odwołania do stron usuniętych z drzewa.
+  if (base.catalog.get(N("AcroForm"))) {
+    const kept = new Set(list.filter(p => p.src === baseSrc).map(p => p.idx));
+    const pageForWidget = w => leaves.findIndex(({ leaf }) =>
+      (leaf.Annots()?.asArray() || []).some(ref => ctx.lookup(ref) === w.dict));
+    const form = base.getForm();
+    for (const field of form.getFields()) {
+      const widgets = field.acroField.getWidgets();
+      const removed = widgets.map((w, i) => ({ i, page: pageForWidget(w) }))
+        .filter(x => x.page >= 0 && !kept.has(x.page));
+      if (removed.length && removed.length === widgets.length) form.removeField(field);
+      else for (const { i } of removed.reverse()) field.acroField.removeWidget(i);
+    }
+  }
 
   // strony z innych plików
   const foreign = new Map();
@@ -87,21 +151,31 @@ export async function assemble(list, getSource, baseSrc) {
     const s = await getSource(src);
     const lib = await loadLib(s.bytes, s.password);
     const idxs = list.filter(p => p.src === src).map(p => p.idx);
-    foreign.set(src, { pages: await base.copyPages(lib, idxs), next: 0 });
+    const unique = [...new Set(idxs)];
+    const initial = await base.copyPages(lib, unique);
+    const first = new Map(unique.map((idx, i) => [idx, initial[i]]));
+    const copies = [];
+    for (const idx of idxs) {
+      if (first.has(idx)) { copies.push(first.get(idx)); first.delete(idx); }
+      else copies.push((await base.copyPages(lib, [idx]))[0]);
+    }
+    foreign.set(src, { pages: copies, next: 0 });
   }
 
   const pagesRef = base.catalog.get(N("Pages"));
-  const kids = [];
+  const kids = [], imported = [];
   const used = new Set();
+  let duplicateLib = null;
   for (const it of list) {
-    let ref, leaf;
+    let ref, leaf, originalRotation;
     if (it.src === baseSrc) {
-      ({ ref, leaf } = leaves[it.idx]);
+      ({ ref, leaf, rotation: originalRotation } = leaves[it.idx]);
       if (used.has(it.idx)) {
-        // powielona strona – kopia słownika strony (treść wspólna, bez pól formularza)
-        leaf = leaf.clone(ctx);
-        leaf.delete(N("Annots"));
-        ref = ctx.register(leaf);
+        // Niezależna kopia strony, włącznie z adnotacjami i widżetami formularza.
+        duplicateLib ||= await loadLib(bs.bytes, bs.password);
+        const copy = (await base.copyPages(duplicateLib, [it.idx]))[0];
+        ref = copy.ref; leaf = copy.node;
+        imported.push({ ref, leaf });
       }
       used.add(it.idx);
     } else {
@@ -109,19 +183,19 @@ export async function assemble(list, getSource, baseSrc) {
       const p = f.pages[f.next++];
       ref = p.ref;
       leaf = p.node;
+      originalRotation = p.getRotation().angle;
+      imported.push({ ref, leaf });
     }
     leaf.set(N("Parent"), pagesRef);
-    if (it.rot) {
-      const r = leaf.get(N("Rotate"));
-      const cur = r instanceof PDFNumber ? r.asNumber() : 0;
-      leaf.set(N("Rotate"), PDFNumber.of((((cur + it.rot) % 360) + 360) % 360));
-    }
+    // Każda kopia ma niezależny dodatkowy obrót, liczony od oryginału.
+    leaf.set(N("Rotate"), PDFNumber.of((((originalRotation + (it.rot || 0)) % 360) + 360) % 360));
     kids.push(ref);
   }
   const pagesDict = ctx.lookup(pagesRef, PDFDict);
   pagesDict.set(N("Kids"), ctx.obj(kids));
   pagesDict.set(N("Count"), PDFNumber.of(kids.length));
   for (const k of INHERITABLE) pagesDict.delete(N(k));
+  includeForeignFields(base, imported);
   collectGarbage(base);
   // pdf-lib trzyma własną listę stron – po przebudowie drzewa trzeba ją odświeżyć
   return PDFDocument.load(await base.save({ useObjectStreams: true, updateFieldAppearances: false }), { updateMetadata: false });
@@ -219,10 +293,10 @@ export function numberLabel(format, n, total, pageWord) {
 export async function addPageNumbers(doc, o) {
   const pages = doc.getPages();
   const total = o.start + pages.length - 1;
-  // Helvetica zna tylko znaki zachodnie (polskie zamieniamy na zbliżone); inne alfabety – osadzona Arimo
+  // Helvetica zna tylko część alfabetów; pozostałe znaki obsługuje osadzona Arimo.
   const sample = numberLabel(o.format, total, total, o.pageWord);
   let font, fix = toWinAnsi, format = o.format;
-  if (/^[\x20-\x7e\u00a0-\u00ff€–—‘’“”…]*$/.test(toWinAnsi(sample)) || !o.io) font = await doc.embedFont(StandardFonts.Helvetica);
+  if (/^[\x20-\x7e\u00a0-\u00ff€–—‘’“”…]*$/.test(sample) || !o.io) font = await doc.embedFont(StandardFonts.Helvetica);
   else {
     doc.registerFontkit(o.io.fontkit);
     font = await doc.embedFont(await o.io.loadFont("Arimo_400Regular.ttf"), { subset: true });

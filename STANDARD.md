@@ -6,7 +6,7 @@ Każdy program z rodziny Paker wygląda, instaluje się i zachowuje tak samo. Te
 
 1. **Jedno źródło prawdy.** Nazwa, opis, ikona, animacja, platformy i linki programu są zapisane raz, w `apps.json` na tej stronie. Strona, Menedżer Paker na Windows i Menedżer na Androida czytają ten sam plik. Zmiana w jednym miejscu zmienia wszystko.
 2. **Nazwa.** Zawsze „<Nazwa> by Paker”, przetłumaczona na 14 języków w polu `names`. Wyjątek stały: po polsku „QR Skaner i Generator by Paker”.
-3. **Autor.** Jedynym autorem jest jkusa87-art. W kodzie, plikach, opisach, licencjach, instalatorach i historii commitów nie ma innych autorów ani współautorów.
+3. **Autor i wydawca.** Aplikacje własne wydaje Paker na koncie `jkusa87-art`. Publiczne opisy, metadane wydawcy, README i informacje o wydaniach koncentrują się na produkcie i marce by Paker, bez zbędnych nazw narzędzi użytych podczas prac. Nie składamy nieprawdziwych deklaracji autorstwa ani nie zmieniamy autentycznych metadanych historii Git. Zachowujemy istniejące informacje o współautorach, pochodzeniu kodu, bibliotekach, licencjach i wymaganych atrybucjach; nie zmieniamy historycznego autorstwa.
 4. **E-mail w commitach.** Wyłącznie adres noreply GitHuba: `282698470+jkusa87-art@users.noreply.github.com`. Nigdy adres prywatny.
 5. **Platformy.** Każdy program powstaje na Windows i Androida; macOS tam, gdzie się da; Linux (AppImage) i wersja w przeglądarce jako dodatek, jeśli technologia na to pozwala.
 6. **Bez konta i bez opłat.** Programy są darmowe, działają bez logowania, a dane zostają na urządzeniu użytkownika.
@@ -68,6 +68,16 @@ Zasady:
 - Znane braki: długie teksty pomocy i komunikaty zwracane przez system mogą być po polsku; Debloat Pro i Phone Backup mają jeszcze tylko PL/EN.
 - Nowy tekst dostaje od razu wszystkie 14 tłumaczeń. Brakujące tłumaczenie pokazuje się po angielsku, nigdy po polsku.
 
+
+### Lokalizowana nazwa aplikacji (obowiązkowa)
+
+- Nazwa wyświetlana jest częścią lokalizacji, nie stałym angielskim napisem. Każda aplikacja ma komplet 14 nazw w polu `names` w `apps.json` (oraz w `wpis-do-apps.json`). Końcówka marki **by Paker** pozostaje niezmienna. Przykład: `pl: Menedżer plików AI by Paker`, `en: File Manager AI by Paker`.
+- W oknie aplikacji, nagłówku, „O programie”, dialogach i banerach nazwa podąża za aktualnym językiem interfejsu: ręczny wybór użytkownika → język systemu → angielski. Zmiana języka aktualizuje nazwę w interfejsie bez restartu, gdy platforma to umożliwia.
+- W systemowym menu aplikacji, na ekranie głównym Androida, w menu Start i ustawieniach systemowych używamy lokalizowanej nazwy zgodnie z mechanizmami platformy. Android: zasób `@string/app_name` w manifeście, domyślny zasób angielski i 13 tłumaczeń w `values-<kod>`. Windows: lokalizowana nazwa pakietu w MSIX, a dla klasycznego instalatora NSIS lokalizowany opis i skrót tworzony według języka instalacji; zmiana nazwy istniejącego skrótu lub wpisu deinstalacji przy zmianie języka tylko tam, gdzie jest bezpiecznie obsługiwana, bez duplikatów. Nie obiecujemy natychmiastowej zmiany nazwy przechowywanej przez system lub launcher.
+- W Google Play i Microsoft Store przygotowujemy lokalizowane tytuły, krótkie opisy i opisy dla wszystkich obsługiwanych lokalizacji, z angielskim jako wersją domyślną; lokalizacja oferty zależy od możliwości, ustawień języka i zasad danego sklepu. Nazwa ma być naturalna, wyszukiwalna w danym języku i zgodna z limitami sklepu (nie dodajemy sztucznych słów kluczowych). Jeżeli pełna nazwa przekracza limit, przygotowujemy zwięzły lokalny tytuł zachowujący markę.
+- Nie zmieniamy technicznej tożsamości aplikacji: package/applicationId, tożsamości MSIX, klucza deinstalacji, identyfikatora katalogu, nazw artefaktów, podpisów, katalogu danych ani adresów aktualizacji z powodu lokalizacji. Menedżer rozpoznaje aplikację po stabilnym ID, nie po wyświetlanej nazwie.
+- Brak tłumaczenia pojedynczej nazwy lub nieobsługiwany język oznacza angielski, nie polski. Weryfikujemy PL, EN, wszystkie pozostałe obsługiwane języki oraz nieobsługiwany język, instalację i aktualizację, zmianę języka interfejsu, widoczne nazwy w systemie oraz lokalizacje ofert sklepowych (jeśli aplikacja jest w sklepie). Aktualizacje nie mogą utworzyć drugiej aplikacji lub zduplikowanych skrótów.
+
 ## 5. Motyw jasny i ciemny
 
 Trzy ustawienia: **Jak w systemie**, **Jasny**, **Ciemny**. Domyślnie, dopóki użytkownik niczego nie zmieni, jest „Jak w systemie”.
@@ -111,6 +121,12 @@ Na dole każdego programu, Menedżera i strony jest ten sam pasek banerowy z inn
 
 Wpis w `apps.json` ma pola: `id`, `name`, `nameEn`, `names`, `tagline`, `description`, `about`, `platforms` (wszystkie w 14 językach), `icon`, `anim`, `category`, `repo`, `asset`, `silentArgs`, `uninstallKey`, `exe`, `android`, `downloads`, `web`, `privacy`, `store`. Repozytorium programu trzyma swój wpis w `wpis-do-apps.json`.
 
+### Kategorie według przeznaczenia
+- Katalog `apps.json` zawiera uporządkowane `sections` oraz dokładnie jedną `section` każdej pozycji. Nazwy sekcji mają 14 języków. Sekcje: `biuro` (biuro i dokumenty), `pliki` (archiwa, menedżery plików), `narzedzia` (system i sprzęt, narzędzia ogólne), `siec` (sieć i pomoc zdalna), `bezpieczenstwo` (antywirus, ochrona przed oszustwami, hasła, kopie zapasowe i weryfikacja urządzeń), `multimedia` (obraz, dźwięk, wideo), `rozrywka` (gry).
+- Kolejność i nazwy zakładek pochodzą z katalogu, nie z ręcznie zakodowanej listy w UI. Nowe aplikacje przypisujemy wg głównej funkcji, bez duplikatów. Nie wpisujemy niewydanych aplikacji jako dostępnych do instalacji.
+- Przejściowo zachowujemy dotychczasowe pola `categories` i `category` jako warstwę zgodności dla starszych Menedżerów. Nowsze klienty i strona używają `sections`/`section`, jeśli zestaw jest kompletny i poprawny; w razie braku lub błędu wracają do starszego układu. Nie zmieniamy identyfikatorów aplikacji ani dystrybucji. Po potwierdzeniu migracji wszystkich wspieranych klientów można uzgodnić usunięcie warstwy zgodności.
+- Zakładki nie mogą zasłaniać treści ani skracać nazw do nieczytelnych fragmentów: przewijanie poziome lub zawijanie na małych ekranach, widoczna wybrana zakładka; testy przy 320 dp, powiększonej czcionce i najdłuższych tłumaczeniach.
+
 ## 7. Repozytorium i wydania
 
 - Nazwa repozytorium: `<Nazwa>-by-Paker`.
@@ -120,18 +136,19 @@ Wpis w `apps.json` ma pola: `id`, `name`, `nameEn`, `names`, `tagline`, `descrip
 - Pliki wydania o stałych nazwach: `<Nazwa>-Windows.exe`, `<Nazwa>-Android.apk`, `<Nazwa>-Linux.AppImage`, `<Nazwa>-macOS-AppleSilicon.dmg`.
 - Ta sama wersja w programie, instalatorze, APK i wydaniu.
 - „O programie”: nazwa, wersja, autor jkusa87-art, licencja, link do strony i repozytorium.
-- Commity: autor i commiter jkusa87-art z adresem noreply GitHuba, opisy po polsku, bez linii `Co-Authored-By`.
+- Commity: adres noreply GitHuba, opisy po polsku; prawdziwe informacje o autorstwie i współautorstwie pozostają zachowane.
 
 ## 8. Lista kontrolna przed wydaniem
 
 - [ ] Ikona i animacja na stronie, w `apps.json`, w instalatorze i na środku okna programu
 - [ ] Instalator: animacja, wybór języka, 14 języków, `English` pierwszy w `MUI_LANGUAGE`
 - [ ] Program startuje w języku systemu, a gdy go nie ma na liście, po angielsku
+- [ ] Nazwa aplikacji jest lokalizowana w interfejsie, katalogu, instalatorze, systemie i ofertach sklepów (jeżeli są dostępne); angielski jako fallback, stabilne identyfikatory instalacji
 - [ ] Pasek w prawym górnym rogu: ustawienia (programy) / ulubione (web), tryb, język – okrągłe 36 px, to samo miejsce
 - [ ] „Ostatnio otwierane” i podobne listy: 3 pozycje, reszta pod „Pokaż więcej”
 - [ ] Pasek banerowy na dole
 - [ ] Windows, Android (macOS, Linux tam, gdzie się da)
-- [ ] Autor tylko jkusa87-art, adres noreply, brak innych autorów w plikach i historii
+- [ ] Wydawca jkusa87-art, adres noreply; zachowane licencje i atrybucje
 
 
 ## 9. Asystent AI by Paker – standard docelowy
@@ -161,10 +178,45 @@ Wszystkie aplikacje rodziny Paker mają docelowo oferować wspólnego asystenta.
 
 ## 10. Utrzymanie wspólnego standardu
 
-- Ten plik pozostaje centralnym źródłem wymagań dla wszystkich repozytoriów i narzędzi programistycznych, w tym ChatGPT i Claude.
+- Ten plik pozostaje centralnym źródłem wymagań dla wszystkich repozytoriów i narzędzi programistycznych.
 - Zmiany standardu najpierw dokumentujemy, następnie wdrażamy we wspólnych komponentach i aplikacjach. Nie zastępujemy istniejących zasad bez uzgodnienia.
 - Docelowo każde repozytorium odsyła do tego dokumentu i ma testy zgodności adekwatne do platformy. Odstępstwa i brakujące funkcje zapisujemy jawnie.
 - Wdrożenie asystenta nie oznacza automatycznego wydania wszystkich aplikacji; każda przechodzi własne testy regresji i aktualizacji.
 
-## 11. Paker SDK – wspólne biblioteki
+## 11. Kontrakt dystrybucji i bezpiecznej aktualizacji
+
+Dotyczy wszystkich aplikacji z wpisem instalacyjnym w `apps.json`. Nie zastępuje wymagań certyfikacji poszczególnych systemów.
+
+- Zachowujemy istniejące identyfikatory pakietu Android, nazwy plików instalacyjnych (w tym starszy, jawny szablon `{version}`), identyfikator deinstalacji Windows i dane użytkownika. Nie zmieniamy ich przy refaktoryzacji lub zmianie UI.
+- Wydanie stabilne ma wszystkie deklarowane pliki gotowe przed publikacją. ZIP/MSIX/portable może być dodatkowym plikiem, ale nie może zastępować instalatora wskazanego przez katalog. Gdy platforma nie jest jeszcze gotowa, nie deklarujemy jej jako dostępnej.
+- Budowanie na poszczególnych platformach i testy odbywają się przed publikacją. Artefakty trafiają do wersji roboczej (draft), a dopiero kompletny i sprawdzony zestaw zostaje oznaczony jako najnowsza stabilna wersja. Nie podmieniamy plików już opublikowanych.
+- Każde wydanie zawiera `SHA256SUMS.txt`; Menedżer sprawdza dokładny plik, rozmiar i SHA-256 z metadanych GitHub Releases. Brak pliku, skrótu lub zgodności blokuje instalację. Sam SHA-256 nie jest podpisem wydawcy; niezależny podpis manifestu pozostaje osobnym etapem.
+- APK: zweryfikować nazwę pakietu, versionName, rosnący versionCode i podpis za pomocą `apksigner`; porównać certyfikat z ostatnią publiczną wersją. Nie publikować APK z nowym kluczem ani kluczem debug w miejsce produkcyjnego. Klucze pozostają wyłącznie w zabezpieczonych sekretach wydawcy. Nie omijać Play Protect.
+- Windows: sprawdzić w izolowanym środowisku tryb interaktywny, `/S`, wykrywanie wersji, uruchamianie, aktualizację poprzedniej wersji i deinstalację. Podpis Authenticode, gdy dostępny, weryfikować przed publikacją; brak certyfikatu jawnie dokumentować. Nie obchodzić SmartScreen.
+- Kod projektu, katalog, wersja aplikacji oraz metadane wydania muszą opisywać ten sam zestaw funkcji. Zachowywać wymagane atrybucje, licencje i informacje o zewnętrznych bibliotekach; nie usuwać ich w ramach ujednolicania autorstwa.
+- Wspólny katalog ma unikalne identyfikatory, znane kategorie i jawne nazwy instalatorów. `python scripts/audit_releases.py --catalog apps.json` sprawdza najnowsze wydania ze wszystkich platform deklarowanych jako pobieralne. Kontrola jest tylko odczytowa; błędy są raportowane, nie są automatycznie naprawiane ani nie wyłączają zabezpieczeń. Weryfikacja metadanych nie zastępuje sprawdzenia podpisu binarnego ani instalacji na urządzeniu.
+
+### Obowiązkowa publikacja aktualizacji w Menedżerze Paker
+
+- Każda zakończona i zweryfikowana zmiana aplikacji przeznaczona do wydania kończy się publikacją kolejnej wersji stabilnej w GitHub Releases (publiczna, nie draft i nie prerelease, oznaczona jako latest). Publikacja jest domyślną częścią zadania, bez ponownego potwierdzenia użytkownika; sam commit, tag, artefakt Actions lub ręczne udostępnienie instalatora nie kończy wydania.
+- Podnosimy numer wersji zgodnie z konwencją projektu; zachowujemy rosnący versionCode, tożsamość instalacji, certyfikaty i dane użytkownika. Instalatory mają nazwy zgodne z aktualnym katalogiem apps.json i zawierają wymagane sumy kontrolne. Publikujemy informacje o zmianach.
+- Po publikacji sprawdzamy, czy publiczne metadane najnowszego wydania oraz pliki odpowiadają katalogowi Menedżera Paker, tak aby aktualizacja była dostępna przez Menedżera aplikacji Paker bez ręcznego pobierania każdej wersji. Wynik audytu katalogu i faktyczne testy dokumentujemy oddzielnie. Nie publikujemy pustych wydań bez zmian.
+- Automatyczna promocja draftu następuje dopiero po przejściu wymaganych testów i kontroli zgodności z poprzednią stabilną wersją. W razie błędu naprawiamy przyczynę i ponawiamy sprawdzenia; do tego czasu zachowujemy poprzednie stabilne wydanie. Jeśli przeszkody nie da się usunąć, raportujemy konkretny blocker zamiast oznaczać niezweryfikowane wydanie jako stabilne.
+
+### Kontrola przed wydaniem
+- [ ] Wszystkie zgłoszone platformy mają gotowe i zweryfikowane artefakty.
+- [ ] APK aktualizuje poprzednią wersję z tym samym podpisem; Windows zachowuje tożsamość instalacji.
+- [ ] Katalog i metadane zgadzają się z faktycznymi plikami oraz wersją.
+- [ ] Testy regresji, tryb offline, języki i motywy nie mają regresji.
+
+
+## 12. Systemowa nawigacja Wstecz na Androidzie
+
+- Przycisk systemowy Wstecz (nawigacja przyciskami) i zakończony gest Wstecz (nawigacja gestami, także predictive back) mają ten sam efekt. Anulowany gest nie wykonuje nawigacji. Używamy aktualnych mechanizmów Android/AndroidX lub odpowiedniego adaptera frameworka; nie przechwytujemy Wstecz bez akcji.
+- Najpierw zamykamy aktywne okno dialogowe, menu, klawiaturę lub widok pełnoekranowy, następnie wracamy do poprzedniego widoku. Na ekranie startowym Wstecz opuszcza aplikację (bez wymuszania zatrzymania procesu i bez utraty danych).
+- Przed opuszczeniem edytora zatwierdzamy bieżącą edycję i sprawdzamy niezapisane zmiany. Przejście następuje dopiero po świadomym wyborze: zapis pliku lub wyraźnie oznaczonego lokalnego szkicu, odrzucenie zmian albo anulowanie (pozostanie w edytorze). Błąd zapisu, brak miejsca, odmowa uprawnień lub anulowanie zapisu nie mogą oznaczać sukcesu ani zamykać edytora. Nie traktujemy udostępnienia lub wydruku jako zapisu.
+- Ta sama ochrona obowiązuje przy przycisku powrotu w aplikacji, zmianie widoku i otwarciu innego dokumentu z systemu. Ochrona nie może zależeć wyłącznie od opóźnionego automatycznego zapisywania szkicu. Interfejs dialogu korzysta z motywu oraz 14 języków.
+- Testy regresji: Wstecz na ekranie startowym i podrzędnym, przycisk i gest, anulowany gest, niezapisana treść (zapis, odrzucenie, anulowanie, błąd zapisu), ponowne wejście do edytora bez powielonych listenerów, Android z przyciskami i gestami oraz aktualna wersja Androida. Faktycznie wykonane testy na urządzeniu/emulatorze odróżniamy od testów jednostkowych.
+
+## 13. Paker SDK – wspólne biblioteki
 Projekt pilotażowy [paker-sdk](paker-sdk/README.md) grupuje wspólne moduły z przypiętymi wersjami. Pierwszy moduł Settings 0.1.0 ujednolica język i motyw, zachowuje dotychczasowe klucze i wspiera jawny eksport/import profilu wyglądu (bez konta, danych użytkownika, uprawnień i zgód). Nieznane wersje odrzucamy bez resetowania. Synchronizacja, mechanizm automatyzacji, wspólny silnik AI, bezpieczeństwo i wzornictwo są rozwijane osobno; wymagają testów i akceptacji platformy przed wydaniem. Użytkownik może zawsze zachować odrębne lokalne preferencje. Nie włączać automatycznie mikrofonu, wykonawcy ani udostępniania danych przez import ustawień.
