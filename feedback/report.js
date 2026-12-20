@@ -1,4 +1,4 @@
-/* Local-only feedback report. No collection, storage or transport. */
+/* Local-only feedback report and optional email composer link. No collection, storage or transport by this page. */
 (function (root, factory) {
   const api = factory();
   if (typeof module === 'object' && module.exports) module.exports = api;
@@ -49,5 +49,11 @@
     params.set('lang', lang === 'pl' ? 'pl' : 'en');
     return 'feedback/index.html#' + params.toString();
   }
-  return Object.freeze({ report, format, prefill, link, kinds, platforms });
+  // Only a fixed recipient and an allowlisted category go into the mailto URL.
+  // Never include report text, device information or other user data in this URL.
+  function emailLink(kind) {
+    if (!kinds.includes(kind)) throw new Error('Invalid report kind');
+    return 'mailto:pakersoft@gmail.com?subject=' + encodeURIComponent('[PakerSoft] ' + kind.toUpperCase());
+  }
+  return Object.freeze({ report, format, prefill, link, emailLink, kinds, platforms });
 });
