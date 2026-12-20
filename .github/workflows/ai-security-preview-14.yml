@@ -1,21 +1,21 @@
-name: AI Security 0.15.0 unsigned preview build
+name: AI Security 0.16.0 unsigned preview build
 on:
   push:
     branches: [main]
     paths:
-      - "ai-security/AI-Security-by-Paker-0.15.0-alpha-source.zip"
+      - "ai-security/AI-Security-by-Paker-0.16.0-alpha-source.zip"
       - ".github/workflows/ai-security-preview-14.yml"
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: ai-security-preview-15-0-${{ github.ref }}
+  group: ai-security-preview-16-0-${{ github.ref }}
   cancel-in-progress: false
 
 env:
   PYTHONUTF8: "1"
-  SOURCE_ARCHIVE: ai-security/AI-Security-by-Paker-0.15.0-alpha-source.zip
-  SOURCE_SHA256: 8edb2e67cea8f97a384c5ce63aaf33d6a2fa897d1eb0306c357d186f03216b5f
+  SOURCE_ARCHIVE: ai-security/AI-Security-by-Paker-0.16.0-alpha-source.zip
+  SOURCE_SHA256: 804e5a7415939c7c2f1f49e75fa4b91b3f9237185017c1501e824d839ebd368b
 
 jobs:
   windows-preview:
@@ -71,7 +71,7 @@ jobs:
       - name: Upload unsigned test-only setup, not a public release
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: AI-Security-0.15.0-Windows-x64-UNSIGNED-TEST-ONLY
+          name: AI-Security-0.16.0-Windows-x64-UNSIGNED-TEST-ONLY
           path: build-input/AI-Security-by-Paker/release-preview/
           if-no-files-found: error
           retention-days: 7
@@ -117,9 +117,9 @@ jobs:
           apk=app/build/outputs/apk/debug/app-debug.apk
           "$tools/apksigner" verify --verbose --print-certs "$apk"
           "$tools/aapt" dump badging "$apk" > /tmp/security-badging.txt
-          grep -F "package: name='io.github.jkusa87art.security' versionCode='16' versionName='0.15.0-alpha'" /tmp/security-badging.txt
+          grep -F "package: name='io.github.jkusa87art.security' versionCode='17' versionName='0.16.0-alpha'" /tmp/security-badging.txt
           mkdir -p preview-artifact
-          cp "$apk" preview-artifact/AI-Security-by-Paker-0.15.0-alpha-DEBUG-TEST-ONLY.apk
+          cp "$apk" preview-artifact/AI-Security-by-Paker-0.16.0-alpha-DEBUG-TEST-ONLY.apk
           cp /tmp/security-badging.txt preview-artifact/
           cp app/build/reports/lint-results-debug.html preview-artifact/ || true
           cd preview-artifact
@@ -128,7 +128,7 @@ jobs:
       - name: Upload debug-only APK and build evidence
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: AI-Security-0.15.0-Android-DEBUG-TEST-ONLY
+          name: AI-Security-0.16.0-Android-DEBUG-TEST-ONLY
           path: build-input/AI-Security-by-Paker/android/preview-artifact/
           if-no-files-found: error
           retention-days: 7
