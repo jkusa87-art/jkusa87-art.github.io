@@ -106,6 +106,7 @@
   <button class="tool" data-act="images" data-t="imagesTip"><svg><use href="#i-image"/></svg><span data-l="imagesShort"></span></button>
   <button class="tool" data-act="numbers" data-t="numbersTip"><svg><use href="#i-number"/></svg><span data-l="numbersShort"></span></button>
   <button class="tool" data-act="watermark" data-t="watermarkTip"><svg><use href="#i-stamp"/></svg><span data-l="watermarkShort"></span></button>
+  <button class="tool" data-act="redact" data-t="redactTip"><svg><use href="#i-lock"/></svg><span data-l="redactShort"></span></button>
   <button class="tool" data-act="compress" data-t="compressTip"><svg><use href="#i-compress"/></svg><span data-l="compressShort"></span></button>
   <button class="tool" data-act="password" data-t="passwordTip"><svg><use href="#i-lock"/></svg><span data-l="passwordShort"></span><i id="lockDot" hidden></i></button>
   <span class="sep" id="barPosSep"></span>
@@ -299,6 +300,15 @@
       </div>
       <div class="pv"><canvas id="wmPreview" width="210" height="297"></canvas></div>
     </div>
+    <div class="buttons"><button value="cancel" data-l="cancel"></button><button value="ok" class="primary" data-l="apply"></button></div>
+  </form>
+</dialog>
+
+<dialog id="dlgChoice" class="dlg">
+  <form method="dialog">
+    <h3 data-l="formChoice"></h3>
+    <p id="choiceField"></p>
+    <label class="field"><span data-l="formChoiceHint"></span><select id="choiceValues"></select></label>
     <div class="buttons"><button value="cancel" data-l="cancel"></button><button value="ok" class="primary" data-l="apply"></button></div>
   </form>
 </dialog>
