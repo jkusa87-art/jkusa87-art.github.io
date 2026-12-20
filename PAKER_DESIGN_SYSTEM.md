@@ -1,3 +1,6 @@
 # PakerSoft — zasoby graficzne
 
 Modernizacja Paker Design System 1.0–1.3 została wycofana na życzenie właściciela. Oryginalne zasoby PNG i WebP oraz przypisania katalogu sprzed audytu (`30c4907be777`) są wersją obowiązującą. Nie generować nowych ikon, zamienników GIF, animacji ani podglądów bez osobnej zgody właściciela. Nie zmieniać niezależnych funkcji i zabezpieczeń.
+
+## Grafiki przekazane przez właściciela (20.12.2026)
+Backup, Speedtest, Monitor, Pobieranie i CAD: pięć klatek PNG na program z dostarczonego archiwum. Bez retuszu, zachowana przezroczystość; 384 × 384, WebP lossless z 5 klatek po 200 ms, pojedynczy przebieg. `animFrames` wskazuje dokładnie 5 zatwierdzonych PNG; obsługa natywna ma wykorzystywać te klatki, nie GIF. Pozostałe grafiki bez zmian. Oryginały 1024 × 1024 pozostają w archiwum właściciela.
