@@ -75,6 +75,18 @@
         "shared-webview"
       ],
       "verification": "ci-tests"
+    },
+    {
+      "id": "office",
+      "state": "pilot",
+      "repo": "jkusa87-art/Office-by-Paker",
+      "commit": "0ff027b89cd782e86e74e680883c4c480be37ab3",
+      "pr": 5,
+      "scope": [
+        "desktop-renderer",
+        "shared-webview"
+      ],
+      "verification": "ci-tests"
     }
   ]
 }

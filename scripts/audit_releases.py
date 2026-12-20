@@ -6,12 +6,13 @@ import os
 from pathlib import Path
 import re
 from urllib.request import Request, build_opener, HTTPRedirectHandler
+from urllib.error import HTTPError
 
 REPO = re.compile(r"jkusa87-art/[a-zA-Z0-9][a-zA-Z0-9_.-]{0,99}", re.I)
 TAG = re.compile(r"[vV]?[0-9]+\.[0-9]+(?:\.[0-9]+){0,2}")
 ASSET = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_.-]{0,199}")
 DIGEST = re.compile(r"sha256:[0-9a-f]{64}", re.I)
-EXTENSIONS = {"Windows": ".exe", "Android": ".apk", "linux": ".AppImage", "mac-arm": ".dmg", "mac-x86": ".dmg"}
+EXTENSIONS = {"Windows": ".exe", "windows": ".zip", "Android": ".apk", "linux": ".AppImage", "mac-arm": ".dmg", "mac-x86": ".dmg"}
 
 
 def targets(catalog):
@@ -65,16 +66,61 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
-def latest(repo):
+def github_json(url):
     headers = {"Accept": "application/vnd.github+json", "User-Agent": "Paker-catalog-audit"}
     if os.environ.get("GITHUB_TOKEN"):
         headers["Authorization"] = "Bearer " + os.environ["GITHUB_TOKEN"]
-    request = Request(f"https://api.github.com/repos/{repo}/releases/latest", headers=headers)
+    request = Request(url, headers=headers)
     with build_opener(NoRedirect()).open(request, timeout=20) as response:
         payload = response.read(4 * 1024 * 1024 + 1)
         if len(payload) > 4 * 1024 * 1024:
             raise ValueError("Release metadata too large")
         return json.loads(payload)
+
+
+def latest(repo):
+    if not REPO.fullmatch(repo):
+        raise ValueError("Invalid repository")
+    return github_json(f"https://api.github.com/repos/{repo}/releases/latest")
+
+
+def public_repositories():
+    # Only public owner repositories; never expose or auto-enrol private projects.
+    for page in range(1, 21):
+        repos = github_json(f"https://api.github.com/users/jkusa87-art/repos?type=owner&per_page=100&page={page}")
+        for repo in repos:
+            if repo.get("private") is False and not repo.get("archived") and not repo.get("fork"):
+                name = repo.get("full_name", "")
+                if REPO.fullmatch(name):
+                    yield name
+        if len(repos) < 100:
+            return
+    raise ValueError("Repository discovery pagination limit reached")
+
+
+def discover(catalog, repositories, fetch=latest):
+    registered = {repo.casefold() for _, _, repo, _ in targets(catalog)}
+    # Manager uses its separate self-update flow, not a catalog tile.
+    registered.add("jkusa87-art/paker-menedzer")
+    candidates = sorted({r for r in repositories if REPO.fullmatch(r) and r.casefold() not in registered})
+    def check(repo):
+        try:
+            release = fetch(repo)
+        except HTTPError as exc:
+            if exc.code == 404:
+                return None
+            return {"repo": repo, "status": "metadata unavailable"}
+        except Exception:
+            return {"repo": repo, "status": "metadata unavailable"}
+        names = [a.get("name", "") for a in release.get("assets", [])]
+        for name in names:
+            if isinstance(name, str) and name.lower().endswith((".exe", ".apk")) and ASSET.fullmatch(name):
+                tag, _, status = check_release(repo, name, release)
+                if status == "OK":
+                    return {"repo": repo, "tag": tag, "status": "unregistered public installer"}
+        return None
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        return [r for r in executor.map(check, candidates) if r is not None]
 
 
 def audit(catalog, fetch=latest):
@@ -99,15 +145,20 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--catalog", type=Path, default=Path("apps.json"))
     parser.add_argument("--json", type=Path)
+    parser.add_argument("--discover", action="store_true")
     args = parser.parse_args()
-    results = audit(json.loads(args.catalog.read_text(encoding="utf-8-sig")))
+    catalog = json.loads(args.catalog.read_text(encoding="utf-8-sig"))
+    results = audit(catalog)
+    discoveries = discover(catalog, public_repositories()) if args.discover else []
+    for item in discoveries:
+        print(f"{item['status']}: {item['repo']} {item.get('tag', '')}")
     for result in results:
         print(f"{result['status']:30} {result['id']} {result['platform']} {result['tag']} {result['asset']}")
     if args.json:
-        args.json.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        args.json.write_text(json.dumps({"targets": results, "discovery": discoveries} if args.discover else results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     good = sum(r["status"] == "OK" for r in results)
     print(f"Verified metadata: {good}/{len(results)}")
-    raise SystemExit(0 if results and good == len(results) else 1)
+    raise SystemExit(0 if results and good == len(results) and not discoveries else 1)
 
 
 if __name__ == "__main__":

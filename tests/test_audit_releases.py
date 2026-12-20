@@ -1,5 +1,5 @@
 import unittest
-from scripts.audit_releases import audit, check_release, targets
+from scripts.audit_releases import audit, check_release, targets, discover
 
 REPO = "jkusa87-art/Paker"
 ASSET = {"name":"Paker-1.0.1.exe", "state":"uploaded", "size":1,
@@ -25,3 +25,18 @@ class AuditTests(unittest.TestCase):
         c={"format":1,"apps":[{"id":"one","repo":REPO,"asset":"A.exe"}]}
         def failed(_): raise TimeoutError()
         self.assertIn("unavailable", audit(c, failed)[0]["status"])
+
+    def test_discovery_excludes_registered_and_self(self):
+        c={"format":1,"apps":[{"id":"one","repo":REPO,"asset":"A.exe"}]}
+        self.assertEqual(discover(c,[REPO,"jkusa87-art/Paker-Menedzer"],lambda _: RELEASE),[])
+    def test_discovery_unregistered_installer(self):
+        repo="jkusa87-art/New-by-Paker"
+        release={**RELEASE,"assets":[{**ASSET,"browser_download_url":ASSET["browser_download_url"].replace(REPO,repo)}]}
+        self.assertEqual(discover({"format":1,"apps":[]},[repo],lambda _:release)[0]["status"],"unregistered public installer")
+    def test_discovery_no_prerelease(self):
+        repo="jkusa87-art/New-by-Paker"
+        self.assertEqual(discover({"format":1,"apps":[]},[repo],lambda _:{**RELEASE,"prerelease":True}),[])
+
+    def test_portable_windows_zip(self):
+        c={"format":1,"apps":[{"id":"termo","repo":"jkusa87-art/termo-s0-40","downloads":{"windows":"TermoS040-{version}-windows.zip"}}]}
+        self.assertEqual(list(targets(c)),[("termo","windows","jkusa87-art/termo-s0-40","TermoS040-{version}-windows.zip")])
