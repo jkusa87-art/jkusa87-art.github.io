@@ -125,9 +125,9 @@ Archive SHA-256: e8ca79aa2ede488b6ea4aec40d0377bf2710926f68f1c8bfc217ef0a9d9e060
 
 ## 0.20.0-beta.1 — Paker family / beta readiness candidate
 
-Local: 401 tests, 393 passed, 8 environment-dependent skips; web UI contract passed; synthetic corpus 160 ordinary files, 10 review fixtures, 7 sample scam messages. First run 50690146437: Windows setup/YARA and ClamAV integration + CERT live check passed; Android compile failed because SeniorActivity duplicated base dp with weaker access. Removed duplicate; added true system-night selection, consistent safe-area insets, development-only web link. Rerun required. No stable release or public catalog update.
+Local: 401 tests, 393 passed, 8 environment-dependent skips; web UI contract passed; synthetic corpus 160 ordinary files, 10 review fixtures, 7 sample scam messages. First run 50690146437: Windows setup/YARA and ClamAV integration + CERT live check passed; Android compile failed because SeniorActivity duplicated base dp with weaker access. Removed duplicate; added true system-night selection, consistent safe-area insets, development-only web link. Second run 50690381754: Android compiled, lint identified API 27 resources in API 26 base. Fixed through values-v27 resources, without disabling lint or raising minimum SDK. Final candidate rerun required. No stable release or public catalog update.
 
-Candidate archive SHA-256: cae4903bec85793d8ef917789f90126196ca1abe099ec42453626a7bbacddd03
+Candidate archive SHA-256: 4131bdd421e7fd7f960ec6df7d8fcd4fed210be4dc5c1f8996858403e781fd01
 
 # Ochrona AI by Paker – 0.20.0-beta.1 (kandydat rozwojowy)
 
