@@ -53,3 +53,28 @@ jobs:
           g++ -std=c++17 -Wall -Wextra -Werror src/connect_preview.cpp test/connect_preview_peer.cpp -o connect-preview-peer
       - name: Test pinned actual source module and C++ peer through broker
         run: node assistant-core/verify-cleaner-repair.mjs "$GITHUB_WORKSPACE/integration/cleaner/src/lib/connect-observation.js" "$GITHUB_WORKSPACE/integration/repair/connect-preview-peer"
+  shared-speech-copies:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: jkusa87-art/QR-by-Paker
+          ref: '32868f22a31ac7e4fe6cb9939bf483348ddf0368'
+          path: integration/qr
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: jkusa87-art/Cleaner-Pro-by-Paker
+          ref: '4cabec2a4a1429d0a81dd86906bf5bb1db6402b2'
+          path: integration/cleaner
+          persist-credentials: false
+      - name: Verify identical shared speech modules
+        run: |
+          set -eu
+          for copy in shared web desktop/app android/app/src/main/assets; do
+            cmp assistant-core/assistant-speech.cjs "integration/qr/$copy/assistant-speech.js"
+          done
+          cmp assistant-core/assistant-speech.cjs integration/cleaner/renderer/assistant-speech.js
