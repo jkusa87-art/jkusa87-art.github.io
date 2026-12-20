@@ -39,13 +39,16 @@
     },
     {
       "id": "qr",
-      "state": "blocked",
+      "state": "pilot",
       "repo": "jkusa87-art/QR-by-Paker",
-      "commit": "32868f22a31ac7e4fe6cb9939bf483348ddf0368",
-      "pr": 3,
-      "scope": [],
-      "verification": "not-tested",
-      "reason": "parallel-branch-conflict"
+      "commit": "6519c1e2467d72b78ecc2e73a8e8bdeef10136b6",
+      "pr": 4,
+      "scope": [
+        "desktop-renderer",
+        "installed-web",
+        "shared-webview"
+      ],
+      "verification": "ci-tests"
     }
   ]
 }

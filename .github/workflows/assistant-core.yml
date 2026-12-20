@@ -128,6 +128,12 @@ jobs:
           ref: 'a3523e14ab7268a92f8dcdae77699e1bde7af024'
           path: integration/transfer-2
           persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: jkusa87-art/QR-by-Paker
+          ref: '6519c1e2467d72b78ecc2e73a8e8bdeef10136b6'
+          path: integration/transfer-3
+          persist-credentials: false
       - name: Verify identical source and profile interoperability
         run: |
           set -eu
@@ -138,7 +144,11 @@ jobs:
           cmp paker-sdk/settings-profile-ui.js integration/transfer-2/web/settings-profile-ui.js
           cmp paker-sdk/settings-profile.css integration/transfer-1/shared/settings-profile.css
           cmp paker-sdk/settings-profile.css integration/transfer-2/web/settings-profile.css
-          node paker-sdk/verify-settings-transfer.mjs "$GITHUB_WORKSPACE/integration/transfer-0/renderer/paker-settings-sdk.js" "$GITHUB_WORKSPACE/integration/transfer-1/shared/paker-settings-sdk.js" "$GITHUB_WORKSPACE/integration/transfer-2/web/paker-settings-sdk.js"
+          cmp paker-sdk/settings.cjs integration/transfer-3/shared/paker-settings-sdk.js
+          cmp paker-sdk/settings-profile-ui.js integration/transfer-3/shared/settings-profile-ui.js
+          cmp paker-sdk/settings-profile.css integration/transfer-3/shared/settings-profile.css
+          (cd integration/transfer-3 && node --test tests/settings-qr.test.cjs)
+          node paker-sdk/verify-settings-transfer.mjs "$GITHUB_WORKSPACE/integration/transfer-0/renderer/paker-settings-sdk.js" "$GITHUB_WORKSPACE/integration/transfer-1/shared/paker-settings-sdk.js" "$GITHUB_WORKSPACE/integration/transfer-2/web/paker-settings-sdk.js" "$GITHUB_WORKSPACE/integration/transfer-3/shared/paker-settings-sdk.js" "$GITHUB_WORKSPACE/integration/transfer-3/shared/qr-appearance.js"
           node paker-sdk/coverage.mjs > sdk-coverage.json
       - uses: actions/upload-artifact@v4
         with:
