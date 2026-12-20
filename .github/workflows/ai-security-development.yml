@@ -14,7 +14,7 @@ concurrency:
 env:
   PYTHONUTF8: "1"
   SOURCE_ARCHIVE: ai-security/development/AI-Security-by-Paker-development-source.zip
-  SOURCE_SHA256: 9de8a6c7278ebbfee8c26cc28b470cf37539d5d9b7b98c883ab9791b77135354
+  SOURCE_SHA256: 13e0ba1bc017703d98c49e6737f509499989c5ec45ab73a84a1891cde559fb6a
 
 jobs:
   windows-preview:
