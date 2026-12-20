@@ -23,7 +23,9 @@ def cyl(n,p,r,d,m,rot=None):
  v=o.modifiers.new('Machined edges','BEVEL');v.width=.035;v.segments=3;o.modifiers.new('Weighted normals','WEIGHTED_NORMAL')
  return addmat(o,m)
 def ball(n,p,r,m):
- bpy.ops.mesh.primitive_uv_sphere_add(segments=24,ring_count=12,radius=r,location=p);o=bpy.context.object;return addmat(o,m)
+ bpy.ops.mesh.primitive_uv_sphere_add(segments=24,ring_count=12,radius=r,location=p);o=bpy.context.object;
+ for p in o.data.polygons:p.use_smooth=(n=="Cartoon bomb")
+ return addmat(o,m)
 def line(n,pts,r,m):
  d=bpy.data.curves.new(n,'CURVE');d.dimensions='3D';d.resolution_u=12;d.bevel_depth=r;d.bevel_resolution=4
  sp=d.splines.new('POLY');sp.points.add(len(pts)-1)
@@ -105,6 +107,75 @@ def scene(id):
   for i,c in enumerate(colors):cube('Thermal scale',(-.8+.4*i,-.75,1.02),(.37,.32,.05),mat('Heat '+str(i),c,.1,.3,.2),.035)
   p=cube('Scan line',(-.8,-.75,1.12),(.07,.38,.07),white,.025)
   anim=lambda t:setattr(p,'location',(-.8+1.6*t,-.75,1.12))
+ elif id=='labirynt':
+  for (x,y,w,h) in [(0,1.08,2.4,.15),(-1.12,0,.15,2.3),(1.12,.42,.15,1.4),(0,-1.08,2.4,.15),(-.49,.43,.15,1.20),(.45,.0,.15,1.4),(0,-.55,1.05,.15),(.47,.67,1.0,.15)]:
+   cube('Maze wall',(x,y,.68),(w,h,.42),steel,.04)
+  p=ball('Runner',(-.79,-.76,.70),.15,gold);anim=lambda t:setattr(p,'location',(-.79,-.76+1.35*t,.70))
+ elif id=='wyscig':
+  cube('Road',(0,0,.45),(2.6,2.9,.12),dark,.08)
+  for y in [-1,0,1]:cube('Lane marking',(0,y,.54),(.09,.47,.03),white,.01)
+  car=[]
+  car.append(cube('Race car body',(0,0,.77),(1.10,1.88,.42),orange,.19))
+  car.append(cube('Cockpit',(0,.20,1.03),(.74,.82,.22),glass,.13))
+  car.append(cube('Spoiler',(0,-.85,1.0),(1.30,.26,.12),steel,.045))
+  for x in [-.58,.58]:
+   for y in [-.61,.62]:car.append(cube('Tire',(x,y,.69),(.29,.50,.30),black,.09))
+  orig=[o.location.copy() for o in car]
+  def anim(t):
+   for o,p in zip(car,orig):o.location=p+Vector((.22*sin(2*pi*t),.25*sin(pi*t),0))
+ elif id=='galaktyka':
+  for x,y in [(-1,-.8),(.96,.57),(-.83,.62),(.72,-.44),(-.34,1.02)]:ball('Star',(x,y,.57),.055,cyan)
+  ship=[]
+  ship.append(cube('Spacecraft hull',(0,0,.78),(.58,1.65,.43),steel,.25))
+  for x in [-.47,.47]:ship.append(cube('Wing',(x,-.27,.68),(.62,.85,.23),orange,.16))
+  ship.append(cube('Canopy',(0,.40,1.02),(.38,.47,.18),glass,.10))
+  p=ball('Ion drive',(0,-.89,.77),.18,cyan)
+  anim=lambda t:setattr(p,'scale',(1,1+.65*sin(pi*t),1))
+ elif id=='tanki':
+  for x in [-.71,.71]:
+   cube('Rubber tracks',(x,0,.63),(.54,2.12,.39),black,.13)
+   for y in [-.78,-.26,.26,.78]:cube('Track tread',(x,y,.86),(.51,.11,.08),steel,.02)
+  cube('Toy armored chassis',(0,0,.75),(1.32,1.82,.44),orange,.16)
+  turret=cyl('Toy swivel',(0,.03,1.06),.58,.27,steel)
+  barrel=cube('Toy barrel',(0,.56,1.18),(.22,1.02,.21),orange,.07)
+  def anim(t):
+   a=.38*sin(2*pi*t);barrel.rotation_euler.z=a;barrel.location=(-.53*sin(a),.03+.53*cos(a),1.18)
+ elif id=='bomby':
+  ball('Cartoon bomb',(0,-.10,.99),.90,edge)
+  cyl('Fuse socket',(0,.49,1.59),.22,.14,orange)
+  line('Cartoon fuse',[(0,.49,1.65),(.20,.75,1.59),(.48,.92,1.42)],.055,white)
+  spark=ball('Spark',(.48,.92,1.42),.14,gold)
+  anim=lambda t:setattr(spark,'scale',(1+.4*sin(2*pi*t),1+.4*sin(2*pi*t),1))
+ elif id=='wieze':
+  for x,y in [(-.71,-.68),(.71,-.68),(0,.68)]:
+   cyl('Defense tower',(x,y,.80),.40,.64,steel);cyl('Tower cap',(x,y,1.19),.46,.21,orange);cyl('Beacon',(x,y,1.34),.12,.11,cyan)
+  p=ball('Moving signal',(-.65,.0,.75),.11,gold);anim=lambda t:setattr(p,'location',(-.65+1.3*t,.02+.45*sin(pi*t),.75))
+ elif id=='lochy':
+  for x in [-.88,.88]:
+   cube('Stone column',(x,.18,.77),(.50,1.86,.64),steel,.09)
+   for y in [-.35,.20,.75]:line('Masonry',[(x-.24,y,1.10),(x+.24,y,1.10)],.015,black)
+  arc('Dungeon arch',0,.41,1.0,.83,0,pi,orange,.13)
+  cube('Wooden door',(0,.02,.69),(1.08,1.42,.18),dark,.09)
+  for x in [-.36,0,.36]:line('Door plank',[(x,-.65,.80),(x,.65,.80)],.025,edge)
+  p=ball('Lantern',(.36,-.10,.96),.17,gold);anim=lambda t:setattr(p,'scale',(1+.30*sin(pi*t),1+.30*sin(pi*t),1))
+ elif id=='przygoda':
+  cube('Treasure chest',(0,-.16,.71),(2.12,1.46,.57),orange,.14)
+  cube('Lid',(0,.10,1.03),(2.12,.78,.26),edge,.10)
+  for x in [-.74,.74]:cube('Chest band',(x,-.10,1.12),(.18,1.35,.10),steel,.04)
+  cyl('Treasure seal',(0,-.54,1.13),.27,.12,gold)
+  p=ball('Discovery jewel',(0,.52,1.25),.22,cyan);anim=lambda t:setattr(p,'location',(0,.52,1.25+.32*sin(pi*t)))
+ elif id=='komando':
+  cube('Mission board',(0,0,.58),(2.4,2.5,.20),edge,.10)
+  for x,y in [(-.72,.70),(.73,.65),(-.35,-.65),(.43,-.45)]:
+   cube('Terrain',(x,y,.8),(.47,.49,.30),dark,.08)
+  line('Mission route',[(-.92,-.90,.84),(-.48,-.10,.84),(.2,-.10,.84),(.68,.84,.84)],.055,cyan)
+  p=cyl('Player marker',(-.9,-.9,.92),.20,.12,orange);anim=lambda t:setattr(p,'location',(-.9+1.57*t,-.9+1.74*t,.92))
+ elif id=='miotla':
+  stick=cube('Broom handle',(0,.11,.89),(.18,2.25,.18),steel,.07);stick.rotation_euler.z=-.55
+  for x in [-.32,-.16,0,.16,.32]:
+   o=cube('Broom bristles',(-.52+x,-.75,.88),(.22,.84,.18),orange,.09);o.rotation_euler.z=-.55
+  for x,y in [(-.8,.65),(.78,-.53),(.54,.91)]:ball('Magic mote',(x,y,.72),.07,cyan)
+  p=ball('Magic trail',(-.60,-.70,.96),.12,gold);anim=lambda t:setattr(p,'location',(-.60-.25*sin(pi*t),-.70-.42*t,.96))
  return anim
 for id in ids:
  base();animate=scene(id);os.makedirs(out+'/frames/'+id,exist_ok=True)
