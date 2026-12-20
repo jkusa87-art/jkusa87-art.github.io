@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>PakerSoft — Feedback Center</title>
+  <link rel="icon" href="../img/paker.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="report.js"></script>
+  <script defer src="ui.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="../" class="home"><img src="../img/paker.png" width="56" height="56" alt=""><span>PakerSoft</span></a>
+      <div><label for="lang" data-text="language">Language</label><select id="lang"><option value="en">English</option><option value="pl">Polski</option></select></div>
+    </header>
+    <h1 data-text="heading">Feedback Center</h1>
+    <p data-text="intro">Prepare a bug report, idea or feedback. Review the content before sharing it.</p>
+    <div class="notice" data-text="privacy">This pilot does not send anything, collect device information, save drafts or request access to your files. Do not enter passwords, keys, private files or personal data. A dedicated support mailbox has not been activated yet.</div>
+    <noscript>JavaScript required to prepare a local report. / Do przygotowania lokalnego zgłoszenia wymagany jest JavaScript.</noscript>
+    <form id="form">
+      <div class="fields">
+        <label><span data-text="app">Application *</span><input id="app" maxlength="100" required autocomplete="off"></label>
+        <label><span data-text="version">Version (optional)</span><input id="version" maxlength="50" autocomplete="off"></label>
+        <label><span data-text="type">Report type *</span><select id="kind" required><option value="bug" data-text="bug">Bug</option><option value="idea" data-text="idea">Feature request</option><option value="opinion" data-text="opinion">Opinion</option><option value="help" data-text="help">Help</option></select></label>
+        <label><span data-text="platform">Platform *</span><select id="platform" required><option>Windows</option><option>Android</option><option>Linux</option><option>macOS</option><option>iOS</option><option>Web</option><option value="Other" data-text="other">Other</option></select></label>
+      </div>
+      <label><span data-text="description">Description *</span><textarea id="description" rows="5" maxlength="4000" required autocomplete="off"></textarea></label>
+      <label><span data-text="steps">Steps to reproduce (optional)</span><textarea id="steps" rows="3" maxlength="2000" autocomplete="off"></textarea></label>
+      <button type="submit" class="primary" data-text="preview">Prepare preview</button>
+    </form>
+    <section id="result" hidden aria-labelledby="preview-title">
+      <h2 id="preview-title" data-text="review">Review the exact report</h2>
+      <label class="sr-only" for="output" data-text="review">Review the exact report</label>
+      <textarea id="output" readonly rows="10" spellcheck="false"></textarea>
+      <div class="actions">
+        <button id="copy" type="button" data-text="copy">Copy report</button>
+        <button id="download" type="button" data-text="download">Save report (.json)</button>
+      </div>
+      <p data-text="publicWarning">For general, non-sensitive feedback only, you can separately open the public Paker issue tracker and paste the reviewed report yourself. Never post personal information, secrets or security vulnerability details there.</p>
+      <a href="https://github.com/jkusa87-art/Paker-Menedzer/issues" rel="noopener noreferrer" target="_blank" data-text="tracker">Open public tracker</a>
+    </section>
+    <p id="status" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>
