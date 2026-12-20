@@ -20,6 +20,7 @@ textarea{display:block;width:100%;resize:vertical;min-height:145px;border:1px so
 .family-panel{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:24px}.family-questions{display:grid;gap:12px;margin:14px 0}.family-question{display:grid;grid-template-columns:1fr minmax(130px,190px);align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.family-question select{width:100%;font:inherit;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:11px}.family-result{margin:14px 0;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:16px}.family-result strong{font-size:1.2rem}.family-result.pause{border-color:var(--danger);color:var(--danger)}.family-result.uncertain{border-color:var(--warn);color:var(--warn)}.family-result p{color:var(--text);margin:8px 0 0}.family-help-text{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:14px;margin:12px 0;user-select:text;white-space:pre-wrap}.senior-toggle{margin:16px 0}.senior-mode{font-size:20px}.senior-mode button,.senior-mode select,.senior-mode textarea{font-size:20px;min-height:56px}.senior-mode h2{font-size:1.7rem}.senior-mode .result strong,.senior-mode .family-result strong{font-size:1.45rem}.senior-mode .small{font-size:1rem}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.feature{border:1px solid var(--line);padding:16px;border-radius:12px;background:var(--panel)}.feature h3{margin:0 0 4px;font-size:1.05rem}.feature p{margin:0;color:var(--muted);font-size:.92rem}.download{display:inline-block;padding:11px 16px;border-radius:8px}.source{border-top:1px solid var(--line);padding-top:22px}.small{font-size:.9rem;color:var(--muted)}code{overflow-wrap:anywhere}
 @media(max-width:680px){main,header{padding:14px 16px}.hero{padding:24px 0 12px}.demo,.family-panel{padding:16px}.family-question{grid-template-columns:1fr;gap:5px}.grid{grid-template-columns:1fr}.actions button{flex:1}.brand{display:none}}@media(prefers-color-scheme:light){:root{--bg:#f4f7fa;--panel:#fff;--line:#cbd6df;--text:#152a38;--muted:#425c6b;--accent:#076a5b;--button:#076a5b;--danger:#9c1b19;--warn:#855000}}
+html[lang="pl"] .preview-en,html[lang="en"] .preview-pl{display:none}
 </style>
 <script src="scam-0.14.1-alpha.js" defer></script>
 </head>
@@ -71,5 +72,22 @@ textarea{display:block;width:100%;resize:vertical;min-height:145px;border:1px so
 <article class="feature"><h3 data-copy="m11">Analiza plików i reguły YARA</h3><p data-copy="m11d">Lokalne sygnały nagłówków i podejrzanych nazw. Opcjonalny adapter YARA wymaga instalacji i rzeczywistych testów silnika; trafienia nie są werdyktem.</p></article>
 </div></section>
 <section class="source"><h2 data-copy="source">Kod źródłowy</h2><p data-copy="sourceDesc">Wersja 0.14.1-alpha · źródła, nie instalator. Nie zastępuje używanego antywirusa.</p><a class="download" href="AI-Security-by-Paker-0.14.1-alpha-source.zip" download data-copy="download">Pobierz źródła ZIP</a><p class="small" style="margin-top:10px">SHA-256: <code>3f42a0a301c4a70541e4854a4e297ff8d8ef087509666135235c638cd68d1d17</code></p><p class="small" data-copy="privacy">Prywatność: demo nie wysyła tekstu, nie zapisuje historii i nie monitoruje innych aplikacji.</p></section>
+
+<section class="source" aria-label="0.14.1 preview builds">
+  <div class="preview-pl" lang="pl">
+    <h2>Pakiety testowe 0.14.1-alpha</h2>
+    <p>Windows x64: kompilacja, test uruchomienia, instalacji i deinstalacji zaliczone. Android: kompilacja i lint zaliczone.</p>
+    <p class="small">Instalator Windows niepodpisany; APK z certyfikatem debug. Pliki nie są stabilnym wydaniem ani aktualizacją w Menedżerze Paker. Nie omijaj ostrzeżeń zabezpieczeń. ClamAV w tej wersji instalatora pozostaje niedostępny. Test na fizycznym telefonie i audyt ochrony pozostają do wykonania.</p>
+    <a class="download" href="https://github.com/jkusa87-art/jkusa87-art.github.io/actions/runs/50622806255">Pakiety testowe i wyniki GitHub Actions</a>
+    <p class="small">W sekcji Artifacts dostępne są Windows x64 UNSIGNED TEST ONLY oraz Android DEBUG TEST ONLY. Wymaga zalogowania do GitHub; artefakty wygasają 27.12.2026.</p>
+  </div>
+  <div class="preview-en" lang="en">
+    <h2>0.14.1-alpha test packages</h2>
+    <p>Windows x64: build, launch, install and uninstall tests passed. Android: build and lint passed.</p>
+    <p class="small">Unsigned Windows setup; debug-signed APK. Not a stable release or Paker Manager update. Do not bypass security warnings. ClamAV remains unavailable in this installer preview. Physical device and security effectiveness tests are pending.</p>
+    <a class="download" href="https://github.com/jkusa87-art/jkusa87-art.github.io/actions/runs/50622806255">Test packages and GitHub Actions results</a>
+    <p class="small">Artifacts include Windows x64 UNSIGNED TEST ONLY and Android DEBUG TEST ONLY. GitHub sign-in is required; artifacts expire December 27, 2026.</p>
+  </div>
+</section>
 </main>
 </body></html>
