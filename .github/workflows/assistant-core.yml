@@ -79,3 +79,13 @@ jobs:
             cmp assistant-core/assistant-speech.cjs "integration/qr/$copy/assistant-speech.js"
           done
           cmp assistant-core/assistant-speech.cjs integration/cleaner/renderer/assistant-speech.js
+  settings-profile-ui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: CHROMIUM="$(command -v google-chrome || command -v chromium)" node paker-sdk/settings-profile-ui.browser.cjs
