@@ -1,5 +1,5 @@
 # Menedżer plików AI by Paker / File Manager AI by Paker
-Wersja źródłowa 0.3.0-alpha.2. **Nie jest wydaniem instalacyjnym.**
+Wersja źródłowa 0.4.0-alpha.1. **Nie jest wydaniem instalacyjnym.**
 
 Wspólny lokalny interfejs HTML/CSS/JS oraz adaptery Electron (Windows) i Android (Storage Access Framework). Wybrano JS zamiast Fluttera, aby współdzielić kod z Office/QR i nie wymagać pełnego dostępu do plików Androida.
 
@@ -19,12 +19,17 @@ Nie dodawać wpisu do produkcyjnego katalogu przed gotowymi instalatorami. Ident
 ## Braki i dalsze kroki
 - Brak natywnej weryfikacji Windows i Androida, instalatora zgodnego z pełnym standardem, ikony/animacji/paska banerowego, pełnych lokalizacji dialogów i nazw skrótów Windows, testów systemowego Wstecz i motywu.
 - Prototyp desktop: przenoszenie/zmiana nazwy pojedynczego pliku na tym samym woluminie przez ekskluzywne utworzenie twardego dowiązania i usunięcie starej nazwy. Wymaga wsparcia systemu plików; blokuje istniejące twarde dowiązania, konflikty i przestarzałe uchwyty. Cofnięcie tylko ostatniego przeniesienia lub zmiany nazwy w bieżącej sesji, bez nadpisania i tylko przy niezmienionym pliku. Zatwierdzanie przez dialog UI. Testy Node/Linux, nie Windows. Android: funkcje zmiany nazwy/przenoszenia/cofania celowo wyłączone do czasu walidacji SAF.
-- Usuwanie, otwieranie pliku, archiwa, dwupanelowość, Paker Connect, wyszukiwanie rekurencyjne i przenoszenie między woluminami nie są gotowe.
+- Usuwanie, otwieranie pliku, archiwa, Paker Connect, wyszukiwanie rekurencyjne i przenoszenie między woluminami nie są gotowe.
 - Nie wykonywać pracy nad plikami w katalogach aktywnie zmienianych przez inne procesy; walidacja ścieżek nie jest atomowa. Android SAF zależy od dostawcy dokumentów i może obejmować dostawców synchronizujących dane poza urządzenie; program sam nie przesyła danych. W razie przerwania operacji lub błędu weryfikacji możliwe jest pozostawienie niepełnej kopii lub dwóch nazw tego samego pliku. Nie wykonujemy automatycznej destrukcyjnej naprawy. Nie ma dziennika odzyskiwania po awarii. Nie używać prototypu na istotnych danych.
 - Przed wydaniem: przegląd zależności, testy na urządzeniach, podpisy, SHA256SUMS.txt, weryfikacja zabezpieczeń, publikacja katalogu.
 
 ## Analiza folderu i duplikaty (0.3.0)
 - Sumowanie znanych rozmiarów plików bez zawartości podfolderów, 5 największych plików, liczba folderów i plików o nieznanym rozmiarze. Nie jest to analiza całego dysku.
 - Grupowanie kandydatów według rozmiaru, następnie SHA-256, bez usuwania. Limity: 256 MiB na plik, 1 GiB i 200 prób haszowania na skan; pliki puste nie są kandydatami. Przy błędach/pominięciu wynik jest oznaczony jako częściowy, zatrzymanie następuje między plikami. Zmiany w trakcie odczytu mogą być niewykrywalne u części dostawców SAF. Identyczny hash nie jest oceną bezpieczeństwa pliku.
-- Workflow test-build.yml przygotowuje testowe EXE i debug APK, kontroluje zawartość APK i sumy SHA-256. Nie tworzy Releases, nie używa sekretów produkcyjnych. Brak lockfile w środowisku lokalnym: CI zachowa wygenerowany lockfile z testowym artefaktem. Przed produkcją zatwierdzić lockfile, aktualność zależności, testy urządzeń i podpis.
+- Workflow test-build.yml przygotowuje testowe EXE i debug APK, kontroluje zawartość APK i sumy SHA-256. Nie tworzy Releases, nie używa sekretów produkcyjnych. Lockfile jest przypięty. Przed produkcją sprawdzić aktualność zależności, testy urządzeń i podpis.
 - Planowana sekcja katalogu: Pliki (pliki); starsze klienty: narzedzia. Nie publikować wpisu instalacyjnego przed zweryfikowanym wydaniem.
+
+## Dwupanelowość i karty (0.4.0-alpha.1)
+- Windows: domyślnie dwa panele; Android: jeden z przełącznikiem dwóch (na małym ekranie jeden pod drugim). Każdy panel ma maksymalnie 8 niezależnych kart z folderem, filtrem i sortowaniem. Przycisk nagłówka panelu wskazuje aktywny cel paska operacji. Po przełączeniu na kartę ze znanym folderem aplikacja ponownie pobiera listę; nie wykonuje automatycznych operacji na nieaktywnym panelu.
+- Kopiowanie: wybierz plik → Kopiuj → aktywuj drugi panel → wybierz folder docelowy → Wklej. Prawy przycisk na pliku (desktop) lub przycisk ⋯ otwiera menu kontekstowe. Android nadal udostępnia wyłącznie kopiowanie. Kosz, podgląd, archiwa i przenoszenie między woluminami nie są zaimplementowane.
+- Test UI opcjonalny: przy dostępnym Playwright i Chromium `CHROMIUM_PATH=/ścieżka/do/chromium node tests/ui-smoke.cjs`. Symulowany most Androida nie zastępuje testu SAF na urządzeniu.

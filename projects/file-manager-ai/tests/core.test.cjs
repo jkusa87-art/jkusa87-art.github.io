@@ -122,3 +122,16 @@ test('real files: identical bytes are grouped while different same-size bytes ar
   assert.deepEqual((await fs.readdir(dir)).sort(),['a.bin','b.bin','c.bin']);
  }finally{await fs.rm(dir,{recursive:true,force:true});}
 });
+test('workspace isolates tabs and panes, caps tabs and preserves hidden right pane',()=>{
+ const w=C.workspace();C.activeTab(w).stack=[{id:'a',name:'A'}];C.activeTab(w).query='report';
+ assert.equal(C.addTab(w,1),false);C.setDual(w,true);assert.equal(C.selectTab(w,1,2),true);assert.deepEqual(C.activeTab(w).stack,[]);C.activeTab(w).stack=[{id:'b',name:'B'}];
+ assert.equal(C.addTab(w),true);assert.equal(C.activeTab(w).stack.length,0);assert.equal(C.closeTab(w,1,C.activeTab(w).id),true);assert.equal(C.activeTab(w).stack[0].id,'b');assert.equal(C.closeTab(w,1,2),false);
+ C.setDual(w,false);assert.equal(w.active,0);assert.equal(C.activeTab(w).query,'report');C.setDual(w,true);assert.equal(C.activeTab(w,1).stack[0].id,'b');
+ for(let i=1;i<C.MAX_TABS;i++)assert.equal(C.addTab(w,0),true);assert.equal(C.addTab(w,0),false);assert.equal(C.selectTab(w,0,999),false);
+});
+test('sorting preserves folder-first ordering, unknown sizes last and numeric names',()=>{
+ const items=[{name:'file10',kind:'file',size:10,modified:20},{name:'file2',kind:'file',size:2,modified:30},{name:'folder',kind:'folder',size:0,modified:0},{name:'unknown',kind:'file',size:-1,modified:-1}];
+ assert.deepEqual(C.ordered(items,'','name').map(i=>i.name),['folder','file2','file10','unknown']);
+ assert.deepEqual(C.ordered(items,'','size').map(i=>i.name),['folder','file10','file2','unknown']);
+ assert.deepEqual(C.ordered(items,'','date').map(i=>i.name),['folder','file2','file10','unknown']);assert.deepEqual(C.ordered(items,'file','size').map(i=>i.name),['file10','file2']);
+});

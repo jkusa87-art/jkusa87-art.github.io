@@ -17,3 +17,8 @@
 # 0.3.0-alpha.2 (preview)
 - Electron 45.8.2 and tar 8.0.2; reproducible npm dependency lock. High-severity npm audit gate remains enabled. Moderate build-tool advisories remain and need review before a stable release.
 - GitHub Actions preview builds in an isolated branch; no production signing or automatic release.
+
+# 0.4.0-alpha.1 (preview)
+- Dwa niezależne panele, karty folderów (maks. 8 na panel), filtrowanie i sortowanie według nazwy, rozmiaru oraz daty modyfikacji.
+- Menu operacji na pliku (prawy przycisk lub ⋯), jawne przełączanie panelu docelowego, czyszczenie schowka; stan kart tylko w sesji.
+- Układ mobilny z przełącznikiem dwóch paneli i 14 zestawów etykiet. Testy izolacji stanu oraz opcjonalny test UI z rzeczywistymi plikami, symulacją mostu Android i szerokością 320 px.

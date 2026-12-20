@@ -10,3 +10,9 @@ Core tests and Android debug build, APK identity, signature and prohibited-permi
 
 ## Alpha.2 dependency correction
 Electron 45.8.2; tar 8.0.2 override; package-lock.json committed. Local npm audit --audit-level=high exited 0 with 12 moderate findings, no high/critical findings. Windows packaging and device interaction still require verification. The tar major-version override needs build compatibility testing.
+
+## Alpha.2 (GitHub Actions 50605780941)
+Core, Windows test build and Android debug build passed, including audit gate, SHA-256, Android identity/signature/permissions checks. No device-install tests or production signing.
+
+## Alpha 0.4.0-alpha.1
+21 Node tests passed. Chromium smoke test using actual filesystem adapter and simulated Android bridge: panel switching, copy integrity, menu, independent tabs, numeric sorting, search, folder navigation, system back handler, English/Polish, dark/light and 320 px width. Not a real Android SAF or Electron/Windows runtime test.
