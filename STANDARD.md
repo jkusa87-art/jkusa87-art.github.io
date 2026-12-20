@@ -165,3 +165,6 @@ Wszystkie aplikacje rodziny Paker mają docelowo oferować wspólnego asystenta.
 - Zmiany standardu najpierw dokumentujemy, następnie wdrażamy we wspólnych komponentach i aplikacjach. Nie zastępujemy istniejących zasad bez uzgodnienia.
 - Docelowo każde repozytorium odsyła do tego dokumentu i ma testy zgodności adekwatne do platformy. Odstępstwa i brakujące funkcje zapisujemy jawnie.
 - Wdrożenie asystenta nie oznacza automatycznego wydania wszystkich aplikacji; każda przechodzi własne testy regresji i aktualizacji.
+
+## 11. Paker SDK – wspólne biblioteki
+Projekt pilotażowy [paker-sdk](paker-sdk/README.md) grupuje wspólne moduły z przypiętymi wersjami. Pierwszy moduł Settings 0.1.0 ujednolica język i motyw, zachowuje dotychczasowe klucze i wspiera jawny eksport/import profilu wyglądu (bez konta, danych użytkownika, uprawnień i zgód). Nieznane wersje odrzucamy bez resetowania. Synchronizacja, mechanizm automatyzacji, wspólny silnik AI, bezpieczeństwo i wzornictwo są rozwijane osobno; wymagają testów i akceptacji platformy przed wydaniem. Użytkownik może zawsze zachować odrębne lokalne preferencje. Nie włączać automatycznie mikrofonu, wykonawcy ani udostępniania danych przez import ustawień.
