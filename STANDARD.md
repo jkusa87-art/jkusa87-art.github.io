@@ -184,3 +184,12 @@ Dotyczy wszystkich aplikacji z wpisem instalacyjnym w `apps.json`. Nie zastępuj
 - [ ] APK aktualizuje poprzednią wersję z tym samym podpisem; Windows zachowuje tożsamość instalacji.
 - [ ] Katalog i metadane zgadzają się z faktycznymi plikami oraz wersją.
 - [ ] Testy regresji, tryb offline, języki i motywy nie mają regresji.
+
+
+## 12. Systemowa nawigacja Wstecz na Androidzie
+
+- Przycisk systemowy Wstecz (nawigacja przyciskami) i zakończony gest Wstecz (nawigacja gestami, także predictive back) mają ten sam efekt. Anulowany gest nie wykonuje nawigacji. Używamy aktualnych mechanizmów Android/AndroidX lub odpowiedniego adaptera frameworka; nie przechwytujemy Wstecz bez akcji.
+- Najpierw zamykamy aktywne okno dialogowe, menu, klawiaturę lub widok pełnoekranowy, następnie wracamy do poprzedniego widoku. Na ekranie startowym Wstecz opuszcza aplikację (bez wymuszania zatrzymania procesu i bez utraty danych).
+- Przed opuszczeniem edytora zatwierdzamy bieżącą edycję i sprawdzamy niezapisane zmiany. Przejście następuje dopiero po świadomym wyborze: zapis pliku lub wyraźnie oznaczonego lokalnego szkicu, odrzucenie zmian albo anulowanie (pozostanie w edytorze). Błąd zapisu, brak miejsca, odmowa uprawnień lub anulowanie zapisu nie mogą oznaczać sukcesu ani zamykać edytora. Nie traktujemy udostępnienia lub wydruku jako zapisu.
+- Ta sama ochrona obowiązuje przy przycisku powrotu w aplikacji, zmianie widoku i otwarciu innego dokumentu z systemu. Ochrona nie może zależeć wyłącznie od opóźnionego automatycznego zapisywania szkicu. Interfejs dialogu korzysta z motywu oraz 14 języków.
+- Testy regresji: Wstecz na ekranie startowym i podrzędnym, przycisk i gest, anulowany gest, niezapisana treść (zapis, odrzucenie, anulowanie, błąd zapisu), ponowne wejście do edytora bez powielonych listenerów, Android z przyciskami i gestami oraz aktualna wersja Androida. Faktycznie wykonane testy na urządzeniu/emulatorze odróżniamy od testów jednostkowych.
