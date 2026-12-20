@@ -140,6 +140,12 @@ jobs:
           ref: '4c082ce5e5ffd01f97c8c34e5b50202c5b6ed4a3'
           path: integration/transfer-4
           persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: jkusa87-art/Audio-Discs-by-Paker
+          ref: 'd8a252e3889891dd6acdd260abb093582a578a35'
+          path: integration/transfer-5
+          persist-credentials: false
       - name: Verify identical source and profile interoperability
         run: |
           set -eu
@@ -157,7 +163,12 @@ jobs:
           cmp paker-sdk/settings.cjs integration/transfer-4/shared/paker-settings-sdk.js
           cmp paker-sdk/settings-profile-ui.js integration/transfer-4/shared/settings-profile-ui.js
           cmp paker-sdk/settings-profile.css integration/transfer-4/shared/settings-profile.css
-          node paker-sdk/verify-settings-transfer.mjs "$GITHUB_WORKSPACE/integration/transfer-0/renderer/paker-settings-sdk.js" "$GITHUB_WORKSPACE/integration/transfer-1/shared/paker-settings-sdk.js" "$GITHUB_WORKSPACE/integration/transfer-2/web/paker-settings-sdk.js" "$GITHUB_WORKSPACE/integration/transfer-3/shared/paker-settings-sdk.js" "$GITHUB_WORKSPACE/integration/transfer-4/shared/paker-settings-sdk.js" "$GITHUB_WORKSPACE/integration/transfer-3/shared/qr-appearance.js"
+          cmp paker-sdk/settings.cjs integration/transfer-5/shared/paker-settings-sdk.js
+          cmp paker-sdk/settings-profile-ui.js integration/transfer-5/shared/settings-profile-ui.js
+          cmp paker-sdk/settings-profile.css integration/transfer-5/shared/settings-profile.css
+          cmp assistant-core/assistant-speech.cjs integration/transfer-5/shared/assistant-speech.js
+          (cd integration/transfer-5 && node --test tests/audio-sdk.test.cjs)
+          node paker-sdk/verify-settings-transfer.mjs "$GITHUB_WORKSPACE/integration/transfer-0/renderer/paker-settings-sdk.js" "$GITHUB_WORKSPACE/integration/transfer-1/shared/paker-settings-sdk.js" "$GITHUB_WORKSPACE/integration/transfer-2/web/paker-settings-sdk.js" "$GITHUB_WORKSPACE/integration/transfer-3/shared/paker-settings-sdk.js" "$GITHUB_WORKSPACE/integration/transfer-4/shared/paker-settings-sdk.js" "$GITHUB_WORKSPACE/integration/transfer-5/shared/paker-settings-sdk.js" "$GITHUB_WORKSPACE/integration/transfer-3/shared/qr-appearance.js"
           node paker-sdk/coverage.mjs > sdk-coverage.json
       - uses: actions/upload-artifact@v4
         with:
