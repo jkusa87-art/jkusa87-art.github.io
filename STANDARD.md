@@ -132,7 +132,7 @@ Wpis w `apps.json` ma pola: `id`, `name`, `nameEn`, `names`, `tagline`, `descrip
 - Nazwa repozytorium: `<Nazwa>-by-Paker`.
 - Pliki w katalogu głównym: `README.md` (polski), `README.en.md` (angielski), `LICENSE.txt`, `PRIVACY.md`, `NOTICE.md` i `THIRD-PARTY-NOTICES.txt` (gdy są biblioteki obce), `wpis-do-apps.json`.
 - Układ folderów: `shared/` (kod wspólny), `desktop/`, `android/`, `web/`, `installer/`, `art/`.
-- Jedna licencja dla całej rodziny.
+- Licencja jest dobierana i weryfikowana osobno dla każdego programu oraz wydania; nie cofamy dotychczas przyznanych praw. Szczegóły: [standard migracji PakerSoft](PAKERSOFT_STANDARD.md).
 - Pliki wydania o stałych nazwach: `<Nazwa>-Windows.exe`, `<Nazwa>-Android.apk`, `<Nazwa>-Linux.AppImage`, `<Nazwa>-macOS-AppleSilicon.dmg`.
 - Ta sama wersja w programie, instalatorze, APK i wydaniu.
 - „O programie”: nazwa, wersja, autor jkusa87-art, licencja, link do strony i repozytorium.
@@ -217,3 +217,7 @@ Dotyczy wszystkich aplikacji z wpisem instalacyjnym w `apps.json`. Nie zastępuj
 - Przed opuszczeniem edytora zatwierdzamy bieżącą edycję i sprawdzamy niezapisane zmiany. Przejście następuje dopiero po świadomym wyborze: zapis pliku lub wyraźnie oznaczonego lokalnego szkicu, odrzucenie zmian albo anulowanie (pozostanie w edytorze). Błąd zapisu, brak miejsca, odmowa uprawnień lub anulowanie zapisu nie mogą oznaczać sukcesu ani zamykać edytora. Nie traktujemy udostępnienia lub wydruku jako zapisu.
 - Ta sama ochrona obowiązuje przy przycisku powrotu w aplikacji, zmianie widoku i otwarciu innego dokumentu z systemu. Ochrona nie może zależeć wyłącznie od opóźnionego automatycznego zapisywania szkicu. Interfejs dialogu korzysta z motywu oraz 14 języków.
 - Testy regresji: Wstecz na ekranie startowym i podrzędnym, przycisk i gest, anulowany gest, niezapisana treść (zapis, odrzucenie, anulowanie, błąd zapisu), ponowne wejście do edytora bez powielonych listenerów, Android z przyciskami i gestami oraz aktualna wersja Androida. Faktycznie wykonane testy na urządzeniu/emulatorze odróżniamy od testów jednostkowych.
+
+## 13. PakerSoft — marka, licencje i pomoc
+
+Zasady migracji dystrybucji, weryfikacji praw i licencji, zachowania starego kanału aktualizacji oraz pilotażu Feedback Center: [PAKERSOFT_STANDARD.md](PAKERSOFT_STANDARD.md). Pilotaż nie jest jeszcze pocztowym systemem wsparcia. Nie aktywujemy niezweryfikowanej domeny, adresu ani zmiany widoczności repozytorium bez spełnienia warunków migracji. Zgłoszenie jest dobrowolne, a dane pozostają lokalne do świadomego udostępnienia.
