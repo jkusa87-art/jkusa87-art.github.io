@@ -78,6 +78,141 @@
       }
     }
   ],
+  "sections": [
+    {
+      "id": "biuro",
+      "name": {
+        "pl": "Biurowe",
+        "en": "Office",
+        "de": "Büro",
+        "fr": "Bureautique",
+        "es": "Oficina",
+        "it": "Ufficio",
+        "pt": "Escritório",
+        "nl": "Kantoor",
+        "cs": "Kancelář",
+        "sk": "Kancelária",
+        "uk": "Офіс",
+        "ru": "Офис",
+        "tr": "Ofis",
+        "zh": "办公"
+      }
+    },
+    {
+      "id": "pliki",
+      "name": {
+        "pl": "Pliki",
+        "en": "Files",
+        "de": "Dateien",
+        "fr": "Fichiers",
+        "es": "Archivos",
+        "it": "File",
+        "pt": "Ficheiros",
+        "nl": "Bestanden",
+        "cs": "Soubory",
+        "sk": "Súbory",
+        "uk": "Файли",
+        "ru": "Файлы",
+        "tr": "Dosyalar",
+        "zh": "文件"
+      }
+    },
+    {
+      "id": "narzedzia",
+      "name": {
+        "pl": "System i narzędzia",
+        "en": "System & tools",
+        "de": "System & Werkzeuge",
+        "fr": "Système et outils",
+        "es": "Sistema y herramientas",
+        "it": "Sistema e strumenti",
+        "pt": "Sistema e ferramentas",
+        "nl": "Systeem en tools",
+        "cs": "Systém a nástroje",
+        "sk": "Systém a nástroje",
+        "uk": "Система й інструменти",
+        "ru": "Система и инструменты",
+        "tr": "Sistem ve araçlar",
+        "zh": "系统与工具"
+      }
+    },
+    {
+      "id": "siec",
+      "name": {
+        "pl": "Sieć i dostęp zdalny",
+        "en": "Network & remote access",
+        "de": "Netzwerk & Fernzugriff",
+        "fr": "Réseau et accès distant",
+        "es": "Red y acceso remoto",
+        "it": "Rete e accesso remoto",
+        "pt": "Rede e acesso remoto",
+        "nl": "Netwerk en externe toegang",
+        "cs": "Síť a vzdálený přístup",
+        "sk": "Sieť a vzdialený prístup",
+        "uk": "Мережа й віддалений доступ",
+        "ru": "Сеть и удалённый доступ",
+        "tr": "Ağ ve uzaktan erişim",
+        "zh": "网络与远程访问"
+      }
+    },
+    {
+      "id": "bezpieczenstwo",
+      "name": {
+        "pl": "Bezpieczeństwo",
+        "en": "Security",
+        "de": "Sicherheit",
+        "fr": "Sécurité",
+        "es": "Seguridad",
+        "it": "Sicurezza",
+        "pt": "Segurança",
+        "nl": "Beveiliging",
+        "cs": "Zabezpečení",
+        "sk": "Bezpečnosť",
+        "uk": "Безпека",
+        "ru": "Безопасность",
+        "tr": "Güvenlik",
+        "zh": "安全"
+      }
+    },
+    {
+      "id": "multimedia",
+      "name": {
+        "pl": "Multimedia",
+        "en": "Multimedia",
+        "de": "Multimedia",
+        "fr": "Multimédia",
+        "es": "Multimedia",
+        "it": "Multimedia",
+        "pt": "Multimédia",
+        "nl": "Multimedia",
+        "cs": "Multimédia",
+        "sk": "Multimédiá",
+        "uk": "Мультимедіа",
+        "ru": "Мультимедиа",
+        "tr": "Multimedya",
+        "zh": "多媒体"
+      }
+    },
+    {
+      "id": "rozrywka",
+      "name": {
+        "pl": "Gry",
+        "en": "Games",
+        "de": "Spiele",
+        "fr": "Jeux",
+        "es": "Juegos",
+        "it": "Giochi",
+        "pt": "Jogos",
+        "nl": "Spellen",
+        "cs": "Hry",
+        "sk": "Hry",
+        "uk": "Ігри",
+        "ru": "Игры",
+        "tr": "Oyunlar",
+        "zh": "游戏"
+      }
+    }
+  ],
   "apps": [
     {
       "id": "paker",
@@ -183,7 +318,8 @@
         "mac-arm": "Paker-macOS-AppleSilicon.dmg",
         "mac-x86": "Paker-macOS-Intel.dmg"
       },
-      "anim": "https://jkusa87-art.github.io/img/paker-anim.webp"
+      "anim": "https://jkusa87-art.github.io/img/paker-anim.webp",
+      "section": "pliki"
     },
     {
       "id": "pdf-reader",
@@ -287,7 +423,8 @@
       "downloads": {
         "linux": "PDFReader-Linux.AppImage"
       },
-      "anim": "https://jkusa87-art.github.io/img/pdf-reader-anim.webp"
+      "anim": "https://jkusa87-art.github.io/img/pdf-reader-anim.webp",
+      "section": "biuro"
     },
     {
       "id": "office",
@@ -389,7 +526,8 @@
       "downloads": {
         "linux": "Office-Linux.AppImage"
       },
-      "anim": "https://jkusa87-art.github.io/img/office-anim.webp"
+      "anim": "https://jkusa87-art.github.io/img/office-anim.webp",
+      "section": "biuro"
     },
     {
       "id": "pdf-editor",
@@ -494,7 +632,8 @@
         "linux": "PDFEditor-Linux.AppImage",
         "mac-arm": "PDFEditor-macOS-AppleSilicon.dmg",
         "mac-x86": "PDFEditor-macOS-Intel.dmg"
-      }
+      },
+      "section": "biuro"
     },
     {
       "id": "print-to-pdf",
@@ -595,7 +734,8 @@
       },
       "store": "https://apps.microsoft.com/detail/9NG607LMFVL6",
       "privacy": "https://github.com/jkusa87-art/Print-to-PDF-by-Paker/blob/main/PRIVACY.md",
-      "anim": "https://jkusa87-art.github.io/img/print-to-pdf-anim.webp"
+      "anim": "https://jkusa87-art.github.io/img/print-to-pdf-anim.webp",
+      "section": "biuro"
     },
     {
       "id": "wifi-scanner",
@@ -697,7 +837,8 @@
       "downloads": {
         "linux": "WiFiScanner-Linux.AppImage"
       },
-      "anim": "https://jkusa87-art.github.io/img/wifi-scanner-anim.webp"
+      "anim": "https://jkusa87-art.github.io/img/wifi-scanner-anim.webp",
+      "section": "siec"
     },
     {
       "id": "disk-tools",
@@ -794,7 +935,8 @@
       "downloads": {
         "linux": "DiskTools-Linux.AppImage"
       },
-      "anim": "https://jkusa87-art.github.io/img/disk-tools-anim.webp"
+      "anim": "https://jkusa87-art.github.io/img/disk-tools-anim.webp",
+      "section": "narzedzia"
     },
     {
       "id": "partition-tools",
@@ -888,7 +1030,8 @@
         "tr": "Windows",
         "zh": "Windows"
       },
-      "anim": "https://jkusa87-art.github.io/img/partition-tools-anim.webp"
+      "anim": "https://jkusa87-art.github.io/img/partition-tools-anim.webp",
+      "section": "narzedzia"
     },
     {
       "id": "qr",
@@ -990,7 +1133,8 @@
       "downloads": {
         "linux": "QR-Linux.AppImage"
       },
-      "anim": "https://jkusa87-art.github.io/img/qr-anim.webp"
+      "anim": "https://jkusa87-art.github.io/img/qr-anim.webp",
+      "section": "narzedzia"
     },
     {
       "id": "ip-scanner",
@@ -1084,7 +1228,8 @@
         "tr": "Windows 10 / 11",
         "zh": "Windows 10 / 11"
       },
-      "anim": "https://jkusa87-art.github.io/img/ip-scanner-anim.webp"
+      "anim": "https://jkusa87-art.github.io/img/ip-scanner-anim.webp",
+      "section": "siec"
     },
     {
       "id": "remote",
@@ -1189,7 +1334,8 @@
         "mac-arm": "Remote-macOS-AppleSilicon.dmg",
         "mac-x86": "Remote-macOS-Intel.dmg"
       },
-      "privacy": "https://github.com/jkusa87-art/Remote-by-Paker/blob/main/PRIVACY.md"
+      "privacy": "https://github.com/jkusa87-art/Remote-by-Paker/blob/main/PRIVACY.md",
+      "section": "siec"
     },
     {
       "id": "cleaner-pro",
@@ -1283,7 +1429,8 @@
         "tr": "Windows 10 / 11",
         "zh": "Windows 10 / 11"
       },
-      "anim": "https://jkusa87-art.github.io/img/cleaner-pro-anim.webp"
+      "anim": "https://jkusa87-art.github.io/img/cleaner-pro-anim.webp",
+      "section": "narzedzia"
     },
     {
       "id": "system-repair",
@@ -1361,7 +1508,8 @@
         "ru": "Windows 10 / 11",
         "tr": "Windows 10 / 11",
         "zh": "Windows 10 / 11"
-      }
+      },
+      "section": "narzedzia"
     },
     {
       "id": "battery-info",
@@ -1460,7 +1608,8 @@
         "tr": "Windows 10 / 11 · Android · Linux (kaynak koddan derleme) · tarayıcı",
         "zh": "Windows 10 / 11 · Android · Linux (从源码构建) · 网页版"
       },
-      "anim": "https://jkusa87-art.github.io/img/battery-info-anim.webp"
+      "anim": "https://jkusa87-art.github.io/img/battery-info-anim.webp",
+      "section": "narzedzia"
     },
     {
       "id": "hardcheck",
@@ -1559,7 +1708,8 @@
         "tr": "Windows 10 / 11 · tarayıcı · Android",
         "zh": "Windows 10 / 11 · 网页版 · Android"
       },
-      "anim": "https://jkusa87-art.github.io/img/hardcheck-anim.webp"
+      "anim": "https://jkusa87-art.github.io/img/hardcheck-anim.webp",
+      "section": "narzedzia"
     },
     {
       "id": "debloat-pro",
@@ -1633,7 +1783,8 @@
         "tr": "bilgisayarda tarayıcı (Chrome, Edge) · USB ile Android telefon",
         "zh": "电脑浏览器(Chrome、Edge)· 通过 USB 连接的 Android 手机"
       },
-      "anim": "https://jkusa87-art.github.io/img/debloat-pro-anim.webp?v=2"
+      "anim": "https://jkusa87-art.github.io/img/debloat-pro-anim.webp?v=2",
+      "section": "narzedzia"
     },
     {
       "id": "phone-backup",
@@ -1711,7 +1862,8 @@
         "tr": "Android · tarayıcı",
         "zh": "Android · 网页版"
       },
-      "anim": "https://jkusa87-art.github.io/img/phone-backup-anim.webp?v=2"
+      "anim": "https://jkusa87-art.github.io/img/phone-backup-anim.webp?v=2",
+      "section": "bezpieczenstwo"
     },
     {
       "id": "gamepad-calibration",
@@ -1789,7 +1941,8 @@
         "tr": "Windows · tarayıcı",
         "zh": "Windows · 网页版"
       },
-      "anim": "https://jkusa87-art.github.io/img/gamepad-calibration-anim.webp?v=2"
+      "anim": "https://jkusa87-art.github.io/img/gamepad-calibration-anim.webp?v=2",
+      "section": "narzedzia"
     },
     {
       "id": "scan",
@@ -1883,7 +2036,8 @@
         "tr": "Windows 10 / 11 · Linux",
         "zh": "Windows 10 / 11 · Linux"
       },
-      "anim": "https://jkusa87-art.github.io/img/scan-anim.webp"
+      "anim": "https://jkusa87-art.github.io/img/scan-anim.webp",
+      "section": "biuro"
     },
     {
       "id": "iptv",
@@ -1988,7 +2142,8 @@
         "mac-x86": "IPTV-macOS-Intel.dmg"
       },
       "privacy": "https://github.com/jkusa87-art/IPTV-by-Paker/blob/main/PRIVACY.md",
-      "web": "https://jkusa87-art.github.io/IPTV-by-Paker/"
+      "web": "https://jkusa87-art.github.io/IPTV-by-Paker/",
+      "section": "multimedia"
     },
     {
       "id": "radio",
@@ -2093,7 +2248,8 @@
         "mac-x86": "Radio-macOS-Intel.dmg"
       },
       "privacy": "https://github.com/jkusa87-art/Radio-by-Paker/blob/main/PRIVACY.md",
-      "web": "https://jkusa87-art.github.io/Radio-by-Paker/"
+      "web": "https://jkusa87-art.github.io/Radio-by-Paker/",
+      "section": "multimedia"
     },
     {
       "id": "video",
@@ -2195,7 +2351,8 @@
       },
       "downloads": {
         "linux": "Video-Linux.AppImage"
-      }
+      },
+      "section": "multimedia"
     },
     {
       "id": "audio-discs",
@@ -2295,7 +2452,8 @@
       "android": {
         "package": "io.github.jkusa87art.audiodiscs",
         "asset": "Audio-Discs-Android.apk"
-      }
+      },
+      "section": "multimedia"
     },
     {
       "id": "photo",
@@ -2400,7 +2558,8 @@
         "mac-x86": "Photo-macOS-Intel.dmg"
       },
       "privacy": "https://github.com/jkusa87-art/Photo-by-Paker/blob/main/PRIVACY.md",
-      "web": "https://jkusa87-art.github.io/Photo-by-Paker/"
+      "web": "https://jkusa87-art.github.io/Photo-by-Paker/",
+      "section": "multimedia"
     },
     {
       "id": "recorder",
@@ -2504,7 +2663,8 @@
         "mac-arm": "Recorder-macOS-AppleSilicon.dmg",
         "mac-x86": "Recorder-macOS-Intel.dmg"
       },
-      "privacy": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/blob/main/PRIVACY.md"
+      "privacy": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/blob/main/PRIVACY.md",
+      "section": "multimedia"
     },
     {
       "id": "pasjans",
@@ -2578,7 +2738,8 @@
         "tr": "Kart oyunları",
         "zh": "纸牌游戏"
       },
-      "anim": "https://jkusa87-art.github.io/gry/img/pasjans-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/pasjans-anim.webp",
+      "section": "rozrywka"
     },
     {
       "id": "pajak",
@@ -2652,7 +2813,8 @@
         "tr": "Kart oyunları",
         "zh": "纸牌游戏"
       },
-      "anim": "https://jkusa87-art.github.io/gry/img/pajak-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/pajak-anim.webp",
+      "section": "rozrywka"
     },
     {
       "id": "freecell",
@@ -2726,7 +2888,8 @@
         "tr": "Kart oyunları",
         "zh": "纸牌游戏"
       },
-      "anim": "https://jkusa87-art.github.io/gry/img/freecell-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/freecell-anim.webp",
+      "section": "rozrywka"
     },
     {
       "id": "kierki",
@@ -2800,7 +2963,8 @@
         "tr": "Kart oyunları",
         "zh": "纸牌游戏"
       },
-      "anim": "https://jkusa87-art.github.io/gry/img/kierki-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/kierki-anim.webp",
+      "section": "rozrywka"
     },
     {
       "id": "piramida",
@@ -2874,7 +3038,8 @@
         "tr": "Kart oyunları",
         "zh": "纸牌游戏"
       },
-      "anim": "https://jkusa87-art.github.io/gry/img/piramida-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/piramida-anim.webp",
+      "section": "rozrywka"
     },
     {
       "id": "tripeaks",
@@ -2948,7 +3113,8 @@
         "tr": "Kart oyunları",
         "zh": "纸牌游戏"
       },
-      "anim": "https://jkusa87-art.github.io/gry/img/tripeaks-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/tripeaks-anim.webp",
+      "section": "rozrywka"
     },
     {
       "id": "oko",
@@ -3021,7 +3187,8 @@
         "ru": "Карточные игры",
         "tr": "Kart oyunları",
         "zh": "纸牌游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "wojna",
@@ -3094,7 +3261,8 @@
         "ru": "Карточные игры",
         "tr": "Kart oyunları",
         "zh": "纸牌游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "kolko",
@@ -3167,7 +3335,8 @@
         "ru": "Настольные игры",
         "tr": "Masa oyunları",
         "zh": "棋类游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "czworki",
@@ -3240,7 +3409,8 @@
         "ru": "Настольные игры",
         "tr": "Masa oyunları",
         "zh": "棋类游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "statki",
@@ -3313,7 +3483,8 @@
         "ru": "Настольные игры",
         "tr": "Masa oyunları",
         "zh": "棋类游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "warcaby",
@@ -3386,7 +3557,8 @@
         "ru": "Настольные игры",
         "tr": "Masa oyunları",
         "zh": "棋类游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "szachy",
@@ -3459,7 +3631,8 @@
         "ru": "Настольные игры",
         "tr": "Masa oyunları",
         "zh": "棋类游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "saper",
@@ -3533,7 +3706,8 @@
         "tr": "Mantık ve bulmaca",
         "zh": "益智解谜"
       },
-      "anim": "https://jkusa87-art.github.io/gry/img/saper-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/saper-anim.webp",
+      "section": "rozrywka"
     },
     {
       "id": "sudoku",
@@ -3607,7 +3781,8 @@
         "tr": "Mantık ve bulmaca",
         "zh": "益智解谜"
       },
-      "anim": "https://jkusa87-art.github.io/gry/img/sudoku-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/sudoku-anim.webp",
+      "section": "rozrywka"
     },
     {
       "id": "mahjong",
@@ -3681,7 +3856,8 @@
         "tr": "Mantık ve bulmaca",
         "zh": "益智解谜"
       },
-      "anim": "https://jkusa87-art.github.io/gry/img/mahjong-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/mahjong-anim.webp",
+      "section": "rozrywka"
     },
     {
       "id": "2048",
@@ -3754,7 +3930,8 @@
         "ru": "Логические игры",
         "tr": "Mantık ve bulmaca",
         "zh": "益智解谜"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "hanoi",
@@ -3827,7 +4004,8 @@
         "ru": "Логические игры",
         "tr": "Mantık ve bulmaca",
         "zh": "益智解谜"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "lights",
@@ -3900,7 +4078,8 @@
         "ru": "Логические игры",
         "tr": "Mantık ve bulmaca",
         "zh": "益智解谜"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "nonogram",
@@ -3973,7 +4152,8 @@
         "ru": "Логические игры",
         "tr": "Mantık ve bulmaca",
         "zh": "益智解谜"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "kakuro",
@@ -4046,7 +4226,8 @@
         "ru": "Логические игры",
         "tr": "Mantık ve bulmaca",
         "zh": "益智解谜"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "memory",
@@ -4119,7 +4300,8 @@
         "ru": "Логические игры",
         "tr": "Mantık ve bulmaca",
         "zh": "益智解谜"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "flow",
@@ -4192,7 +4374,8 @@
         "ru": "Логические игры",
         "tr": "Mantık ve bulmaca",
         "zh": "益智解谜"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "mastermind",
@@ -4265,7 +4448,8 @@
         "ru": "Логические игры",
         "tr": "Mantık ve bulmaca",
         "zh": "益智解谜"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "wisielec",
@@ -4338,7 +4522,8 @@
         "ru": "Игры со словами",
         "tr": "Kelime oyunları",
         "zh": "文字游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "wordle",
@@ -4411,7 +4596,8 @@
         "ru": "Игры со словами",
         "tr": "Kelime oyunları",
         "zh": "文字游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "krzyzowka",
@@ -4484,7 +4670,8 @@
         "ru": "Игры со словами",
         "tr": "Kelime oyunları",
         "zh": "文字游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "wyszukiwanie",
@@ -4557,7 +4744,8 @@
         "ru": "Игры со словами",
         "tr": "Kelime oyunları",
         "zh": "文字游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "waz",
@@ -4630,7 +4818,8 @@
         "ru": "Аркады",
         "tr": "Arcade",
         "zh": "街机游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "tetris",
@@ -4703,7 +4892,8 @@
         "ru": "Аркады",
         "tr": "Arcade",
         "zh": "街机游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "breakout",
@@ -4776,7 +4966,8 @@
         "ru": "Аркады",
         "tr": "Arcade",
         "zh": "街机游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "pong",
@@ -4849,7 +5040,8 @@
         "ru": "Аркады",
         "tr": "Arcade",
         "zh": "街机游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "invaders",
@@ -4922,7 +5114,8 @@
         "ru": "Аркады",
         "tr": "Arcade",
         "zh": "街机游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "flappy",
@@ -4995,7 +5188,8 @@
         "ru": "Аркады",
         "tr": "Arcade",
         "zh": "街机游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "doodle",
@@ -5068,7 +5262,8 @@
         "ru": "Аркады",
         "tr": "Arcade",
         "zh": "街机游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "tanki",
@@ -5141,7 +5336,8 @@
         "ru": "Аркады",
         "tr": "Arcade",
         "zh": "街机游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "labirynt",
@@ -5214,7 +5410,8 @@
         "ru": "Аркады",
         "tr": "Arcade",
         "zh": "街机游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "przygoda",
@@ -5287,7 +5484,8 @@
         "ru": "Аркады",
         "tr": "Arcade",
         "zh": "街机游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "galaktyka",
@@ -5360,7 +5558,8 @@
         "ru": "Аркады",
         "tr": "Arcade",
         "zh": "街机游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "wyscig",
@@ -5433,7 +5632,8 @@
         "ru": "Аркады",
         "tr": "Arcade",
         "zh": "街机游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "komando",
@@ -5506,7 +5706,8 @@
         "ru": "Аркады",
         "tr": "Arcade",
         "zh": "街机游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "lochy",
@@ -5579,7 +5780,8 @@
         "ru": "Аркады",
         "tr": "Arcade",
         "zh": "街机游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "bomby",
@@ -5652,7 +5854,8 @@
         "ru": "Аркады",
         "tr": "Arcade",
         "zh": "街机游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "wieze",
@@ -5725,7 +5928,8 @@
         "ru": "Аркады",
         "tr": "Arcade",
         "zh": "街机游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "miotla",
@@ -5798,7 +6002,8 @@
         "ru": "Аркады",
         "tr": "Arcade",
         "zh": "街机游戏"
-      }
+      },
+      "section": "rozrywka"
     },
     {
       "id": "imei",
@@ -5900,7 +6105,8 @@
       "android": {
         "package": "io.github.jkusa87art.imei",
         "asset": "IMEI-Android.apk"
-      }
+      },
+      "section": "bezpieczenstwo"
     }
   ]
 }

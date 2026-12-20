@@ -1,6 +1,6 @@
 import copy
 import unittest
-from scripts.generate_catalog import LANGUAGES, validate_localization
+from scripts.generate_catalog import LANGUAGES, validate_localization, render
 
 
 def sample():
@@ -36,3 +36,24 @@ class LocalizedCatalogTests(unittest.TestCase):
         data["categories"][0]["name"]["zh"] = None
         with self.assertRaisesRegex(ValueError, "category tools.name.*zh"):
             validate_localization(data)
+
+    def test_detailed_sections(self):
+        data = sample()
+        data["apps"][0]["category"] = "tools"
+        data["apps"][0]["section"] = "files"
+        data["sections"] = [{"id":"files","name":{lang:"Files" for lang in LANGUAGES}}]
+        self.assertIn("<h3>Files</h3>", render(data))
+        self.assertNotIn("<h3>Text pl</h3>", render(data))
+
+    def test_unknown_detailed_section(self):
+        data = sample()
+        data["apps"][0]["category"] = "tools"
+        data["apps"][0]["section"] = "bad"
+        data["sections"] = [{"id":"files","name":{lang:"Files" for lang in LANGUAGES}}]
+        with self.assertRaisesRegex(ValueError, "detailed sections"):
+            render(data)
+
+    def test_legacy_catalog(self):
+        data = sample()
+        data["apps"][0]["category"] = "tools"
+        self.assertIn("<h3>Text pl</h3>", render(data))

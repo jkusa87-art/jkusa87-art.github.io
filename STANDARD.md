@@ -121,6 +121,12 @@ Na dole każdego programu, Menedżera i strony jest ten sam pasek banerowy z inn
 
 Wpis w `apps.json` ma pola: `id`, `name`, `nameEn`, `names`, `tagline`, `description`, `about`, `platforms` (wszystkie w 14 językach), `icon`, `anim`, `category`, `repo`, `asset`, `silentArgs`, `uninstallKey`, `exe`, `android`, `downloads`, `web`, `privacy`, `store`. Repozytorium programu trzyma swój wpis w `wpis-do-apps.json`.
 
+### Kategorie według przeznaczenia
+- Katalog `apps.json` zawiera uporządkowane `sections` oraz dokładnie jedną `section` każdej pozycji. Nazwy sekcji mają 14 języków. Sekcje: `biuro` (biuro i dokumenty), `pliki` (archiwa, menedżery plików), `narzedzia` (system i sprzęt, narzędzia ogólne), `siec` (sieć i pomoc zdalna), `bezpieczenstwo` (antywirus, ochrona przed oszustwami, hasła, kopie zapasowe i weryfikacja urządzeń), `multimedia` (obraz, dźwięk, wideo), `rozrywka` (gry).
+- Kolejność i nazwy zakładek pochodzą z katalogu, nie z ręcznie zakodowanej listy w UI. Nowe aplikacje przypisujemy wg głównej funkcji, bez duplikatów. Nie wpisujemy niewydanych aplikacji jako dostępnych do instalacji.
+- Przejściowo zachowujemy dotychczasowe pola `categories` i `category` jako warstwę zgodności dla starszych Menedżerów. Nowsze klienty i strona używają `sections`/`section`, jeśli zestaw jest kompletny i poprawny; w razie braku lub błędu wracają do starszego układu. Nie zmieniamy identyfikatorów aplikacji ani dystrybucji. Po potwierdzeniu migracji wszystkich wspieranych klientów można uzgodnić usunięcie warstwy zgodności.
+- Zakładki nie mogą zasłaniać treści ani skracać nazw do nieczytelnych fragmentów: przewijanie poziome lub zawijanie na małych ekranach, widoczna wybrana zakładka; testy przy 320 dp, powiększonej czcionce i najdłuższych tłumaczeniach.
+
 ## 7. Repozytorium i wydania
 
 - Nazwa repozytorium: `<Nazwa>-by-Paker`.

@@ -79,7 +79,7 @@
   .tabs a{padding:9px 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:600}
   .tabs a[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
   .apps.off{display:none}
-  @media (max-width:520px){ .tabs{gap:6px;flex-wrap:nowrap} .tabs a{flex:1;text-align:center;padding:9px 6px} }
+  @media (max-width:520px){ .tabs{gap:6px;flex-wrap:wrap} .tabs a{flex:0 1 auto;text-align:center;padding:9px 12px;max-width:100%;overflow-wrap:anywhere} }
   h3.cat{grid-column:1/-1;margin:14px 0 0;font-size:1.15rem;color:var(--accent-ink)}
   h3.cat:first-child{margin-top:0}
 </style>
@@ -133,28 +133,37 @@
     <h2>Programy i gry</h2>
     <h3>Biurowe</h3>
     <ul>
-      <li><strong>Paker by Paker</strong> <span class="description">Archiwizator ZIP, RAR, 7z – darmowy zamiennik WinRAR-a i WinZipa.</span> · <a href="https://github.com/jkusa87-art/Paker/releases/latest">Wydania</a> · <a href="https://jkusa87-art.github.io/Paker/">Otwórz wersję web</a></li>
       <li><strong>Czytnik PDF by Paker</strong> <span class="description">Darmowy Czytnik PDF: wyszukiwanie, druk, formularze, zakreślanie i podpis.</span> · <a href="https://github.com/jkusa87-art/PDF-Reader-by-Paker/releases/latest">Wydania</a> · <a href="https://jkusa87-art.github.io/pdf-reader/">Otwórz wersję web</a></li>
       <li><strong>Office by Paker</strong> <span class="description">Pakiet biurowy: Dokumenty, Tabele i Prezentacje. Otwiera i zapisuje DOCX, XLSX, PPTX oraz ODT, ODS, ODP – eksport do PDF, pliki z hasłem, opcjonalny asystent AI z własnym kluczem – za darmo, pliki przetwarzane lokalnie.</span> · <a href="https://github.com/jkusa87-art/Office-by-Paker/releases/latest">Wydania</a> · <a href="https://jkusa87-art.github.io/Office-by-Paker/">Otwórz wersję web</a></li>
       <li><strong>Edytor PDF by Paker</strong> <span class="description">Darmowy Edytor PDF: obracanie, usuwanie i przestawianie stron, łączenie, dzielenie, numery stron, znak wodny, hasło.</span> · <a href="https://github.com/jkusa87-art/PDF-Editor-by-Paker/releases/latest">Wydania</a> · <a href="https://jkusa87-art.github.io/pdf-editor/">Otwórz wersję web</a></li>
       <li><strong>Drukuj do PDF by Paker</strong> <span class="description">Wirtualna drukarka PDF – łączy wydruki, pliki PDF i zdjęcia w jeden dokument.</span> · <a href="https://github.com/jkusa87-art/Print-to-PDF-by-Paker/releases/latest">Wydania</a> · <a href="https://jkusa87-art.github.io/print-to-pdf/">Otwórz wersję web</a></li>
       <li><strong>Prosty Skaner Dokumentów by Paker</strong> <span class="description">Prosty skaner dokumentów: wybór skanera, podgląd z zaznaczaniem obszaru, ustawienia, stały folder zapisu oraz łączenie skanów i plików PDF w jeden PDF.</span> · <a href="https://github.com/jkusa87-art/Scan-by-Paker/releases/latest">Wydania</a></li>
     </ul>
-    <h3>Narzędzia</h3>
+    <h3>Pliki</h3>
     <ul>
-      <li><strong>Skaner Wi-Fi by Paker</strong> <span class="description">Skaner sieci Wi-Fi: sygnał, kanały, zabezpieczenia, rekomendacja kanału i szukanie routera. Działa też na Androidzie i w przeglądarce.</span> · <a href="https://github.com/jkusa87-art/WiFi-Scanner-by-Paker/releases/latest">Wydania</a> · <a href="https://jkusa87-art.github.io/WiFi-Scanner-by-Paker/">Otwórz wersję web</a></li>
+      <li><strong>Paker by Paker</strong> <span class="description">Archiwizator ZIP, RAR, 7z – darmowy zamiennik WinRAR-a i WinZipa.</span> · <a href="https://github.com/jkusa87-art/Paker/releases/latest">Wydania</a> · <a href="https://jkusa87-art.github.io/Paker/">Otwórz wersję web</a></li>
+    </ul>
+    <h3>System i narzędzia</h3>
+    <ul>
       <li><strong>Narzędzia dysków by Paker</strong> <span class="description">SMART, prędkość i pliki różnej wielkości, bufor SLC, skan powierzchni oraz test prawdziwej pojemności pendrive&#x27;ów i kart (wykrywa podróbki).</span> · <a href="https://github.com/jkusa87-art/Disk-Tools-by-Paker/releases/latest">Wydania</a></li>
       <li><strong>Narzędzia partycji by Paker</strong> <span class="description">Mapa dysków i partycji oraz tworzenie, usuwanie, formatowanie, litery, zmiana rozmiaru i konwersja MBR/GPT. Zmiany czekają w kolejce, aż je zatwierdzisz.</span> · <a href="https://github.com/jkusa87-art/Partition-Tools-by-Paker/releases/latest">Wydania</a></li>
       <li><strong>QR Skaner i Generator by Paker</strong> <span class="description">Skaner i generator kodów QR: odczyt kamerą, ze zdjęcia i z ekranu oraz tworzenie kodów (link, Wi-Fi, kontakt, SMS…) z własnymi kolorami i logo. Działa też na Androidzie i w przeglądarce.</span> · <a href="https://github.com/jkusa87-art/QR-by-Paker/releases/latest">Wydania</a> · <a href="https://jkusa87-art.github.io/QR-by-Paker/">Otwórz wersję web</a></li>
-      <li><strong>Skaner IP by Paker</strong> <span class="description">Skaner sieci lokalnej: urządzenia, nazwy, adresy MAC, porty, wykrywanie nowych urządzeń i Wake-on-LAN.</span> · <a href="https://github.com/jkusa87-art/IP-Scanner-by-Paker/releases/latest">Wydania</a></li>
-      <li><strong>Pomoc Zdalna by Paker</strong> <span class="description">Pomoc zdalna między komputerami, telefonami i telewizorami z Androidem: ID i hasło jednorazowe albo kod QR, zgoda drugiej osoby i trzy poziomy dostępu (podgląd, sterowanie, pełny dostęp). Czat, schowek, pliki, lista programów i zasłonięcie ekranu. Bez konta, połączenie szyfrowane.</span> · <a href="https://github.com/jkusa87-art/Remote-by-Paker/releases/latest">Wydania</a> · <a href="https://jkusa87-art.github.io/Remote-by-Paker/">Otwórz wersję web</a></li>
       <li><strong>Czyszczenie Pro by Paker</strong> <span class="description">Czyszczenie śmieci i rejestru, autostart, odinstalowywanie programów, dodatki przeglądarek, blokada reklam, powiadomienia i debloat Windows.</span> · <a href="https://github.com/jkusa87-art/Cleaner-Pro-by-Paker/releases/latest">Wydania</a></li>
       <li><strong>Naprawa systemu by Paker</strong> <span class="description">Diagnostyka rozruchu, naprawy BCD, SFC, DISM, Windows Update, kopia dokumentów użytkownika i tworzenie pendrive&#x27;a ratunkowego UEFI. Naprawy mogą zmieniać system; utworzenie nośnika usuwa jego dane.</span> · <a href="https://github.com/jkusa87-art/System-Repair-by-Paker/releases/latest">Wydania</a></li>
       <li><strong>Bateria i zasilanie by Paker</strong> <span class="description">Prąd ładowania i poboru, moc, napięcie, zdrowie, cykle i pojemność baterii laptopa, a bez baterii – pobór mocy, zużycie i koszt prądu. Działa też na Androidzie.</span> · <a href="https://github.com/jkusa87-art/Battery-Info-by-Paker/releases/latest">Wydania</a> · <a href="https://jkusa87-art.github.io/Battery-Info-by-Paker/">Otwórz wersję web</a></li>
       <li><strong>HardCheck by Paker</strong> <span class="description">Test sprzętu przed zakupem: pełna specyfikacja, zdrowie dysków i SMART, bateria, porty USB i monitory, test RAM i procesora.</span> · <a href="https://github.com/jkusa87-art/HardCheck-by-Paker/releases/latest">Wydania</a> · <a href="https://jkusa87-art.github.io/hardcheck/">Otwórz wersję web</a></li>
       <li><strong>Debloat Pro na Androida by Paker</strong> <span class="description">Narzędzie w przeglądarce: skanuje telefon przez debugowanie USB i usuwa zbędne aplikacje, reklamy i śledzenie.</span> · <a href="https://jkusa87-art.github.io/debloat-pro/">Otwórz wersję web</a></li>
-      <li><strong>Kopia telefonu by Paker</strong> <span class="description">Kopia i przywracanie SMS-ów, historii połączeń, kontaktów i czatów WhatsApp (format zgodny z SMS Backup &amp; Restore). Kopię zapiszesz na telefonie, w wybranym folderze albo na koncie Google (Dysk) i wczytasz na innym telefonie. Aplikacja na Androida i narzędzie w przeglądarce przez USB.</span> · <a href="https://github.com/jkusa87-art/phone-backup/releases/latest">Wydania</a> · <a href="https://jkusa87-art.github.io/phone-backup/">Otwórz wersję web</a></li>
       <li><strong>Kalibracja pada by Paker</strong> <span class="description">Narzędzie w przeglądarce: test i kalibracja padów Xbox, PS3, PS4, PS5 i Switch – drift, martwa strefa, zakres drążków, triggery, wibracje.</span> · <a href="https://github.com/jkusa87-art/Gamepad-Calibration-by-Paker/releases/latest">Wydania</a> · <a href="https://jkusa87-art.github.io/Gamepad-Calibration-by-Paker/">Otwórz wersję web</a></li>
+    </ul>
+    <h3>Sieć i dostęp zdalny</h3>
+    <ul>
+      <li><strong>Skaner Wi-Fi by Paker</strong> <span class="description">Skaner sieci Wi-Fi: sygnał, kanały, zabezpieczenia, rekomendacja kanału i szukanie routera. Działa też na Androidzie i w przeglądarce.</span> · <a href="https://github.com/jkusa87-art/WiFi-Scanner-by-Paker/releases/latest">Wydania</a> · <a href="https://jkusa87-art.github.io/WiFi-Scanner-by-Paker/">Otwórz wersję web</a></li>
+      <li><strong>Skaner IP by Paker</strong> <span class="description">Skaner sieci lokalnej: urządzenia, nazwy, adresy MAC, porty, wykrywanie nowych urządzeń i Wake-on-LAN.</span> · <a href="https://github.com/jkusa87-art/IP-Scanner-by-Paker/releases/latest">Wydania</a></li>
+      <li><strong>Pomoc Zdalna by Paker</strong> <span class="description">Pomoc zdalna między komputerami, telefonami i telewizorami z Androidem: ID i hasło jednorazowe albo kod QR, zgoda drugiej osoby i trzy poziomy dostępu (podgląd, sterowanie, pełny dostęp). Czat, schowek, pliki, lista programów i zasłonięcie ekranu. Bez konta, połączenie szyfrowane.</span> · <a href="https://github.com/jkusa87-art/Remote-by-Paker/releases/latest">Wydania</a> · <a href="https://jkusa87-art.github.io/Remote-by-Paker/">Otwórz wersję web</a></li>
+    </ul>
+    <h3>Bezpieczeństwo</h3>
+    <ul>
+      <li><strong>Kopia telefonu by Paker</strong> <span class="description">Kopia i przywracanie SMS-ów, historii połączeń, kontaktów i czatów WhatsApp (format zgodny z SMS Backup &amp; Restore). Kopię zapiszesz na telefonie, w wybranym folderze albo na koncie Google (Dysk) i wczytasz na innym telefonie. Aplikacja na Androida i narzędzie w przeglądarce przez USB.</span> · <a href="https://github.com/jkusa87-art/phone-backup/releases/latest">Wydania</a> · <a href="https://jkusa87-art.github.io/phone-backup/">Otwórz wersję web</a></li>
       <li><strong>Sprawdź IMEI i numer seryjny by Paker</strong> <span class="description">Sprawdza telefon po numerze IMEI: model, producent, zdjęcie, parametry, system i rynek, oraz komputer po numerze seryjnym: producent, kraj i data produkcji, odnośniki do gwarancji. Numer sam odczyta ze zdjęcia naklejki.</span> · <a href="https://github.com/jkusa87-art/IMEI-by-Paker/releases/latest">Wydania</a> · <a href="https://jkusa87-art.github.io/IMEI-by-Paker/">Otwórz wersję web</a></li>
     </ul>
     <h3>Multimedia</h3>
@@ -166,7 +175,7 @@
       <li><strong>Przeglądarka i Edytor Zdjęć by Paker</strong> <span class="description">Darmowy zamiennik IrfanView: szybki podgląd zdjęć z folderu, także z iPhone&#x27;a (HEIC → JPG), powiększanie, obracanie, kadrowanie, zmiana rozmiaru, kolory i jasność, efekty, tekst i ramki, informacje EXIF, pokaz slajdów i konwersja wsadowa do JPG, PNG, WEBP, BMP i ICO. Bez konta, zdjęcia zostają na Twoim urządzeniu.</span> · <a href="https://github.com/jkusa87-art/Photo-by-Paker/releases/latest">Wydania</a> · <a href="https://jkusa87-art.github.io/Photo-by-Paker/">Otwórz wersję web</a></li>
       <li><strong>Nagrywanie ekranu by Paker</strong> <span class="description">Darmowy zamiennik OBS, Bandicam i ShareX: nagrywanie całego ekranu, okna albo zaznaczonego obszaru z dźwiękiem systemu i mikrofonem, kamerka w rogu, rysowanie po ekranie, pauza, harmonogram, przycinanie i zapis do MP4, WebM i GIF. Bez konta, bez znaku wodnego i bez limitu czasu, nagrania zostają na Twoim urządzeniu.</span> · <a href="https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/latest">Wydania</a></li>
     </ul>
-    <h3>Rozrywka</h3>
+    <h3>Gry</h3>
     <ul>
       <li><strong>Pasjans</strong> <span class="description">Układaj karty od asa do króla. Dobieranie po 1 lub po 3, cofanie ruchów.</span> · <a href="https://jkusa87-art.github.io/gry/#pasjans">Otwórz wersję web</a></li>
       <li><strong>Pająk</strong> <span class="description">Pasjans pająk w trzech poziomach: 1, 2 lub 4 kolory.</span> · <a href="https://jkusa87-art.github.io/gry/#pajak">Otwórz wersję web</a></li>
@@ -393,8 +402,11 @@
     var tabs=document.getElementById('tabs'), host=document.getElementById('panels');
     tabs.textContent=''; host.textContent='';
     var panels=[], links=[];
-    data.categories.forEach(function(c){
-      var apps=data.apps.filter(function(a){ return a.category===c.id; });
+    // New sections are optional; older clients keep the four legacy categories.
+    var sections=Array.isArray(data.sections)?data.sections:[], ids=new Set(sections.map(function(c){return c&&c.id;}));
+    var detailed=sections.length>0&&ids.size===sections.length&&sections.every(function(c){return c&&typeof c.id==='string'&&c.name&&c.name.en;})&&data.apps.every(function(a){return ids.has(a.section);});
+    (detailed?sections:data.categories).forEach(function(c){
+      var apps=data.apps.filter(function(a){ return (detailed?a.section:a.category)===c.id; });
       if(!apps.length) return;
       var id=TABS[c.id]||c.id, tab=el('a','',tx(c.name)); tab.href='#'+id; tabs.appendChild(tab); links.push(tab);
       var panel=el('div','apps'); panel.id=id; host.appendChild(panel); panels.push(panel);
