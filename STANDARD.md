@@ -14,6 +14,8 @@ Każdy program z rodziny Paker wygląda, instaluje się i zachowuje tak samo. Te
 
 ## 2. Ikona i animacja
 
+- Obowiązuje [Paker Design System](PAKER_DESIGN_SYSTEM.md): zasoby istniejące zachowujemy, a brakujące animacje uzupełniamy z oryginalnego PNG; moduł `paker-sdk/icon-motion.js` jest referencją dla ograniczonego ruchu i bezpiecznego fallbacku.
+
 - Pliki na stronie: `img/<id>.png` (ikona, przezroczyste tło) i `img/<id>-anim.webp` (animacja, przezroczyste klatki). W `apps.json` pola `icon` i `anim` wskazują na te pliki.
 - Strona i Menedżery: po najechaniu na kafelek programu ikona zamienia się na animację. Tak samo na stronie, w Menedżerze na Windows i w Menedżerze na Androidzie (dotknięcie lub przytrzymanie).
 - Środek okna programu: jeśli program pokazuje swoją ikonę na środku okna (ekran startowy, pusty stan typu „przeciągnij plik tutaj”), ta ikona też jest animowana, tą samą animacją.
