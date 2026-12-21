@@ -33,7 +33,7 @@ File Manager integration should pass only an approved capability/profile signal 
 - Do not persist or transmit the app inventory, process list, window titles, file paths or file contents. No monitoring by default. Windows Smart Usage is a separate, explicit session-only opt-in (see below); Android has no usage-access request. Local opt-in feedback persists only a bounded set of validated catalogue IDs via `SmartFeedback.Normalize`, with reset. Use no-backup application storage on Android.
 - Present alternatives separately from missing capabilities. An alternative is optional and never uninstalls or replaces other vendors' software.
 - For installation, resolve IDs against the current verified catalogue, recheck hardware/release readiness, present the exact package list and obtain consent. Use the existing verified installer pipeline; never execute commands or URLs from hints or preferences.
-- New Android Intelligence surfaces remain read-only. No new APK delivery path or permissions under the [release hold](https://github.com/jkusa87-art/Paker-Menedzer/blob/2179953debf9ceb801b1b13ef994ebed4c09b6e8/ANDROID_RELEASE_HOLD.md); preserve signing and identity. Windows preview is not latest/stable.
+- New Android Intelligence surfaces remain read-only. No new APK delivery path or permissions under the [release hold](https://github.com/jkusa87-art/Paker-Menedzer/issues/4); preserve signing and identity. Windows preview is not latest/stable.
 - UI: PakerSoft palette, accessible controls, explicit consent, PL/EN with existing language handling; do not present heuristic scores as calibrated probabilities.
 
 
