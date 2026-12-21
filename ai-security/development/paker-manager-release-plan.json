@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "publication": "blocked",
+  "publish_to_apps_json": false,
+  "source_candidate": "0.20.0-beta.1",
+  "candidate_tree_sha256": "1cd904b3e54e210ba520fd5fe19cd0f3cac83ff582f1af7e6e791bd0aa597788",
+  "catalog_reference_blob": "088b4bb1d97979d29157616a706415f2bd7405c8",
+  "notes": [
+    "SZKIC / DRAFT ONLY. Proposed repository does not yet exist. Artifact names and stable uninstall key are proposals, not observed production assets.",
+    "Do not import into apps.json or resolve/install artifacts until all gates pass. No stable version has been assigned.",
+    "The Windows and Android entries describe distinct feature sets; test packages must not be used as stable installers."
+  ],
+  "required_gates": {
+    "dedicated_repository_created_and_migration_reviewed": false,
+    "windows_production_signature_and_installer_upgrade_uninstall": false,
+    "android_production_signature_and_physical_device_test": false,
+    "verified_legal_signature_sources_and_updates": false,
+    "independent_security_privacy_detection_review": false,
+    "exact_stable_release_assets_and_digest_verified": false,
+    "manager_integration_verified": false
+  },
+  "proposed_catalog_entry": {
+    "id": "security",
+    "name": "Ochrona AI by Paker",
+    "nameEn": "AI Security by Paker",
+    "names": {
+      "en": "AI Security by Paker",
+      "pl": "Ochrona AI by Paker",
+      "de": "KI-Sicherheit by Paker",
+      "fr": "Sécurité IA by Paker",
+      "es": "Seguridad IA by Paker",
+      "it": "Sicurezza IA by Paker",
+      "pt": "Segurança IA by Paker",
+      "nl": "AI-beveiliging by Paker",
+      "cs": "Zabezpečení AI by Paker",
+      "sk": "Ochrana AI by Paker",
+      "uk": "Захист ШІ by Paker",
+      "ru": "Защита ИИ by Paker",
+      "tr": "YZ Güvenliği by Paker",
+      "zh": "AI 安全防护 by Paker"
+    },
+    "category": "narzedzia",
+    "section": "bezpieczenstwo",
+    "description": {
+      "pl": "Lokalny skaner bezpieczeństwa i narzędzia pomocnicze. Nie zastępuje antywirusa systemowego.",
+      "en": "Local security scanner and supporting tools. Does not replace system antivirus."
+    },
+    "repo": "jkusa87-art/AI-Security-by-Paker",
+    "asset": "AI-Security-Windows.exe",
+    "exe": "AI-Security-by-Paker.exe",
+    "uninstallKey": "PakerSecurity",
+    "silentArgs": "/S",
+    "android": {
+      "package": "io.github.jkusa87art.security",
+      "asset": "AI-Security-Android.apk"
+    },
+    "icon": "https://jkusa87-art.github.io/img/security.png",
+    "anim": "https://jkusa87-art.github.io/img/security-anim.webp"
+  }
+}
