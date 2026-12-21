@@ -1,0 +1,103 @@
+name: AI Security Tk 9 source geometry diagnostic (no release)
+on:
+  push:
+    branches: [ai-security-beta1-candidate]
+    paths:
+      - ".github/workflows/ai-security-beta1-tk315-diagnostic.yml"
+permissions:
+  contents: read
+env:
+  PYTHONUTF8: "1"
+  SOURCE_ARCHIVE: ai-security/development/AI-Security-by-Paker-development-source.zip
+  SOURCE_SHA256: ff29b502fd379c71996a8855c7cb43435833eb1343a4bc12f7bb87363987e53a
+jobs:
+  windows-python315:
+    name: Windows source startup on Python 3.15 (physical-test regression)
+    runs-on: windows-2022
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.15"
+          architecture: x64
+      - name: Verify base archive, exact patch and candidate file tree
+        shell: pwsh
+        run: |
+          $actual = (Get-FileHash $env:SOURCE_ARCHIVE -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($actual -ne $env:SOURCE_SHA256) { throw "Base archive digest mismatch" }
+          $patch = (Resolve-Path "ai-security/development/Ochrona-AI-beta1-release-candidate.diff").Path
+          python -c "from pathlib import Path; import sys; p=Path(sys.argv[1]); p.write_bytes(p.read_bytes().replace(bytes([13,10]), bytes([10])))" $patch
+          if ((Get-FileHash $patch -Algorithm SHA256).Hash.ToLowerInvariant() -ne "ecdeb40e3976f9e52165b824baa757dbc78146878983064dbfa6c3b9ce7171e1") { throw "Patch digest mismatch" }
+          python -m zipfile -e $env:SOURCE_ARCHIVE py315-input
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Push-Location py315-input/AI-Security-by-Paker
+          git init -q
+          git -c core.autocrlf=false apply --check $patch
+          if ($LASTEXITCODE -ne 0) { throw "Patch check failed" }
+          git -c core.autocrlf=false apply $patch
+          if ($LASTEXITCODE -ne 0) { throw "Patch failed" }
+          Pop-Location
+          @'
+          from pathlib import Path
+          import zipfile, hashlib, sys
+          root = Path(sys.argv[1])
+          pairs = sorted((f.relative_to(root).as_posix(), f) for f in root.rglob("*") if f.is_file() and ".git" not in f.relative_to(root).parts)
+          items = [("AI-Security-by-Paker/" + name, f.read_bytes()) for name, f in pairs]
+          digest = hashlib.sha256(b"".join(n.encode("utf-8") + bytes([0]) + hashlib.sha256(data).digest() for n,data in items)).hexdigest()
+          assert len(items) == 229 and digest == "944dcc4686a8aabeca5a949a63aa1f8c0409fd55d575a320645f05bbfef6491c", (len(items), digest)
+          with zipfile.ZipFile("AI-Security-by-Paker-0.20.0-beta.1-candidate-source.zip", "w", compression=zipfile.ZIP_STORED) as z:
+              for n,data in items:
+                  z.writestr(zipfile.ZipInfo(n), data)
+          print("Candidate source contents verified:", digest, len(items))
+          '@ | python - "py315-input/AI-Security-by-Paker"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Inspect mapped Tk 9 dashboard and actual geometry
+        working-directory: py315-input/AI-Security-by-Paker
+        shell: pwsh
+        timeout-minutes: 3
+        run: |
+          @'
+          import faulthandler,os,tempfile,time,tkinter as tk
+          from pathlib import Path
+          from desktop.app import App
+          from dev.ui_visual_review import capture
+          faulthandler.dump_traceback_later(50,exit=True)
+          def inspect(withdraw):
+              with tempfile.TemporaryDirectory() as t:
+                  os.environ["APPDATA"]=t;os.environ["LOCALAPPDATA"]=t
+                  root=tk.Tk()
+                  if withdraw:root.withdraw()
+                  errors=[]
+                  root.report_callback_exception=lambda t,v,tb:errors.append(str(v))
+                  def settle():
+                      root.after(100,root.quit)
+                      root.mainloop()
+                  app=App(root);app.lang="pl";app.theme="dark";app.refresh()
+                  root.geometry("960x700+0+0")
+                  if withdraw:
+                      settle();root.deiconify()
+                  for i in range(10):
+                      settle()
+                      if app.empty_label.winfo_ismapped():break
+                  print("MODE",withdraw,"tk",root.tk.call("info","patchlevel"),"state",root.state(),"scaling",root.tk.call("tk","scaling"),"selected",app.tabs.select(),flush=True)
+                  for name,widget in [(name,getattr(app,name)) for name in ("warning","tabs","scan_tab","hero","hero_actions","metrics","results_card","empty_label")]+[("root",root)]:
+                      print(name,"mapped",widget.winfo_ismapped(),"geom",widget.winfo_geometry(),"req",widget.winfo_reqwidth(),widget.winfo_reqheight(),"mgr",widget.winfo_manager(),flush=True)
+                  print("errors",errors,flush=True)
+                  os.makedirs("diag",exist_ok=True)
+                  try:capture(root,Path("diag")/("withdraw.png" if withdraw else "normal.png"),"#0b1120")
+                  except Exception as e:print("capture failed",type(e).__name__,str(e))
+                  root.destroy()
+          inspect(False)
+          inspect(True)
+          '@ | python -u -
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Upload diagnostic screenshots
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Paker-Tk9-diagnostic
+          path: py315-input/AI-Security-by-Paker/diag/*.png
+          retention-days: 7
+          if-no-files-found: warn
