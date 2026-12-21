@@ -1,0 +1,85 @@
+name: PakerSoft web interface tests
+on:
+  push:
+    branches: [test/site-complete-1221]
+    paths: ['.github/workflows/live-links.yml']
+permissions:
+  contents: read
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: npm install --ignore-scripts --no-save playwright-core@1.55.0 axe-core@4.10.3
+      - run: |
+          ls gry/img/*anim* | wc -l
+          node <<'JS'
+          const apps=require('./apps.json').apps;
+          (async()=>{
+            const browser=await require('playwright-core').chromium.launch({channel:'chrome'});
+            const work=apps.filter(a=>a.id==="office").flatMap(a=>a.game?[[a,390]]:[[a,390],[a,1366]]);
+            async function run(){
+              while(work.length){
+                const [app,width]=work.shift();
+                const page=await browser.newPage({viewport:{width,height:850},locale:'pl-PL',colorScheme:[390,1365].includes(width)?'dark':'light',acceptDownloads:false});
+                const out={id:app.id,width,err:0};
+                page.on('pageerror',()=>out.err++);
+                try{
+                  const u=new URL(app.web);
+                  const resp=await page.goto('https://pakersoft.com'+u.pathname+u.hash,{waitUntil:'domcontentloaded',timeout:15000});
+                  out.status=resp.status();
+                  await page.waitForTimeout(750);
+                  Object.assign(out,await page.evaluate(()=>({
+                    url:location.pathname,css:[...document.styleSheets].map(x=>x.href?.split("/").pop()).filter(Boolean),mode:[document.documentElement.className,document.documentElement.dataset.theme,document.body.className],overflow:document.documentElement.scrollWidth-innerWidth,
+                    chars:document.body.innerText.trim().length,draw:document.querySelectorAll('canvas,iframe,svg').length,
+                    broken:[...document.images].filter(el=>el.offsetWidth&&el.complete&&!el.naturalWidth).length
+                  })));
+                  if(!app.game){
+                    out.samples=await page.evaluate(()=>{
+                      function rgb(value){const a=value.match(/[0-9.]+/g)?.map(Number);return a&&(a.length===3||a[3]===1)?a.slice(0,3):null}
+                      function lum(a){return a.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0)}
+                      const seen=new Set(),problems=[];
+                      for(const el of document.body.querySelectorAll('*')){
+                        if(![...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())||!el.getClientRects().length||el.matches(':disabled'))continue;
+                        const cs=getComputedStyle(el),fg=rgb(cs.color);if(!fg||cs.visibility!=='visible')continue;
+                        let bg=null,skip=false;
+                        for(let p=el;p;p=p.parentElement){
+                          const s=getComputedStyle(p);if(s.backgroundImage!=='none'||s.opacity<1){skip=true;break}
+                          if(bg=rgb(s.backgroundColor))break;
+                        }
+                        if(!bg||skip)continue;
+                        const l1=lum(fg),l2=lum(bg),ratio=(Math.max(l1,l2)+.05)/(Math.min(l1,l2)+.05);
+                        const limit=(parseFloat(cs.fontSize)>=24||parseFloat(cs.fontSize)>=18.67&&Number(cs.fontWeight)>=700)?3:4.5;
+                        const key=fg.join(',')+'/'+bg.join(',');
+                        if(ratio<limit){seen.add(key);problems.push([[el.parentElement.className,el.tagName,el.id,el.className].join(' '),ratio.toFixed(2),key])}
+                      }
+                      return problems.slice(0,18);
+                    });
+                  }
+                }catch(e){out.issue=e.message.slice(0,50)}
+                console.log('WEBUI '+JSON.stringify(out));
+                await page.close();
+              }
+            }
+            await Promise.all([run(),run(),run()]);
+            await browser.close();
+          })()
+          JS
+      - run: |
+          node <<'JS'
+          (async()=>{
+            const browser=await require('playwright-core').chromium.launch({channel:'chrome'});
+            const page=await browser.newPage({viewport:{width:1366,height:840},locale:'pl-PL'});
+            for(const a of require('./apps.json').apps.filter(a=>a.web&&!a.game)){
+              try{
+                await page.goto('https://pakersoft.com'+new URL(a.web).pathname,{waitUntil:'domcontentloaded',timeout:15000});
+                await page.waitForTimeout(1000);
+                console.log('BAR',a.id,await page.evaluate(()=>document.querySelector('#paker-ad')?.href||'none'));
+              }catch(e){console.log('FAIL',a.id)}
+            }
+            await browser.close();
+          })()
+          JS
