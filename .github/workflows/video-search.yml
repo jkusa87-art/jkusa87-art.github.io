@@ -1,0 +1,25 @@
+name: Video search regression
+on:
+  pull_request:
+    paths: ['wideo/**', '.github/workflows/video-search.yml']
+  push:
+    branches: [main]
+    paths: ['wideo/**', '.github/workflows/video-search.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: |
+          node wideo/tests/auth.test.cjs
+          node wideo/tests/api.test.cjs
+          node --check wideo/app.js
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          python wideo/tests/search-browser.py

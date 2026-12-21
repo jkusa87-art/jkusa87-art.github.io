@@ -5,6 +5,7 @@
 (function () {
   'use strict';
   const CFG = window.PAKER_VIDEO_CONFIG || {};
+  const API = window.PakerVideoApi;
   const desktop = !!window.paker, android = !!window.PakerAndroid;
   const localPlayer = desktop && typeof window.paker.openLocal === 'function';
   let tv = false; try { tv = android && !!window.PakerAndroid.isTv && window.PakerAndroid.isTv(); } catch (e) { /* stary most */ }
@@ -165,10 +166,12 @@
     const h = {};
     if (signedIn()) h.Authorization = 'Bearer ' + auth.token; else if (CFG.API_KEY) q.set('key', CFG.API_KEY);
     else throw new Error('nokey');
-    const r = await fetch('https://www.googleapis.com/youtube/v3/' + path + '?' + q, { headers: h, redirect: 'error', credentials: 'omit' });
+    let r;
+    try { r = await fetch('https://www.googleapis.com/youtube/v3/' + path + '?' + q, { headers: h, redirect: 'error', credentials: 'omit', signal: typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(20000) : undefined }); }
+    catch { throw new Error('network'); }
     const j = await r.json().catch(() => ({}));
     if (r.status === 401 && signedIn()) { auth = null; store.del('auth'); renderAccount(); throw new Error('expired'); }
-    if (!r.ok) { const re = j.error && j.error.errors && j.error.errors[0] && j.error.errors[0].reason; throw new Error(re === 'quotaExceeded' || re === 'dailyLimitExceeded' ? 'quota' : 'api'); }
+    if (!r.ok) throw new Error(API.errorCode(r.status, j));
     return j;
   }
   const best = (th) => th && (th.medium || th.high || th.default || {}).url || '';
@@ -481,10 +484,12 @@
   $('#gear').onclick = openSettings;
 
   /* ====================== widoki ====================== */
+  let listGeneration = 0;
   let view = { name: 'home', arg: null }, src = null, items = [], nextTok = null, pageIx = 0, perPage = 12, loading = false, chInfo = null, player = null, curVideo = null;
   const main = $('#main');
 
   function go(name, arg, replace) {
+    listGeneration++; loading = false;
     if (name !== 'watch' && android && window.PakerAndroid.setWatching) window.PakerAndroid.setWatching(false);
     if (player && name !== 'watch') { savePos(); clearInterval(posTimer); try { player.destroy(); } catch (e) { /* nic */ } player = null; }
     view = { name, arg: arg == null ? null : arg };
@@ -550,26 +555,39 @@
     main.innerHTML = `<div class="lh" id="lh"></div><div class="grid" id="grid"></div><div class="pager" id="pager"></div>`;
     renderHead();
     if (src.needs === 'login' && !signedIn()) { empty(T('Zaloguj się na konto Google, aby zobaczyć swoje subskrypcje, playlisty i polubione filmy.'), true); return; }
-    if (src.needs === 'api' && !canApi()) { empty(T('Wyszukiwanie i strona główna działają po zalogowaniu się na konto Google.') + ' ' + T('Bez logowania możesz wkleić w pole wyszukiwania link do filmu.'), !!CFG.CLIENT_ID); return; }
+    if (src.needs === 'api' && !canApi()) { empty(T('Wyszukiwanie i strona główna działają po zalogowaniu się na konto Google.') + ' ' + T('Bez logowania możesz wkleić w pole wyszukiwania link do filmu.'), !!CFG.CLIENT_ID, false, view.name === 'search'); return; }
     if (await fetchMore()) draw();
   }
-  function empty(msg, withLogin, browse) {
+  function empty(msg, withLogin, browse, searchFallback = false, retry = false) {
     $('#grid').innerHTML = `<div class="empty"><img src="icon.png" alt="" class="eico"><p>${esc(msg)}</p>${withLogin && !signedIn() ? `<button class="btn pri" id="eLogin">${ICO.user}<span>${T('Zaloguj się')}</span></button>` : ''}${browse ? `<button class="btn pri" id="eBrowse">${ICO.home}<span>${T('Przeglądaj filmy')}</span></button>` : ''}</div>`;
+    const toolbar = $('#grid .empty');
+    if (searchFallback && view.name === 'search') {
+      const query = view.arg;
+      const b = document.createElement('button'); b.className = 'btn pri'; b.id = 'eYouTube'; b.textContent = T('Szukaj bezpośrednio w YouTube');
+      b.onclick = () => openExt(API.officialSearch(query)); toolbar.appendChild(b);
+    }
+    if (retry) { const b = document.createElement('button'); b.className = 'btn sm'; b.textContent = T('Spróbuj ponownie'); b.id = 'eRetry'; b.onclick = () => go(view.name, view.arg, true); toolbar.appendChild(b); }
     $('#pager').innerHTML = '';
     if ($('#eLogin')) $('#eLogin').onclick = signIn;
     if ($('#eBrowse')) $('#eBrowse').onclick = () => go('home');
   }
   async function fetchMore() {
-    if (loading) return; loading = true;
+    if (loading) return false; loading = true;
+    const generation = listGeneration, source = src;
     const g = $('#grid'); if (g && !items.length) g.innerHTML = `<div class="empty"><div class="spin"></div></div>`;
     try {
-      const r = await src.page(nextTok);
+      const r = await source.page(nextTok);
+      if (generation !== listGeneration) return false;
       items = items.concat(r.items || []); nextTok = r.next || null;
     } catch (e) {
+      if (generation !== listGeneration) return false;
       const m = e.message === 'quota' ? T('Dzienny limit zapytań do YouTube został wyczerpany. Spróbuj jutro.') + ' ' + T('Możesz nadal wkleić link do filmu w polu wyszukiwania.')
         : e.message === 'expired' ? T('Sesja wygasła – zaloguj się ponownie.')
-          : e.message === 'nokey' ? T('Ta funkcja wymaga zalogowania.') : T('Nie udało się pobrać listy. Sprawdź połączenie z internetem.');
-      loading = false; empty(m, e.message !== 'quota' && e.message !== 'api'); return false;
+          : e.message === 'nokey' ? T('Ta funkcja wymaga zalogowania.')
+          : e.message === 'permission' ? T('YouTube odrzucił dostęp do API. Wymagana jest konfiguracja dostępu przez administratora.')
+          : e.message === 'network' ? T('Nie udało się pobrać listy. Sprawdź połączenie z internetem.')
+          : T('Usługa YouTube jest chwilowo niedostępna. Spróbuj ponownie.');
+      loading = false; empty(m, e.message === 'expired' || e.message === 'nokey', false, view.name === 'search', true); return false;
     }
     loading = false; return true;
   }
@@ -616,7 +634,7 @@
       <span class="pn">${pageIx + 1} / ${pages}${more ? '+' : ''}</span>
       <button class="btn sm" id="pNext" ${pageIx < pages - 1 || more ? '' : 'disabled'}><span>${T('Następne')}</span>${ICO.next}</button>`;
     $('#pPrev').onclick = () => { pageIx--; draw(); };
-    $('#pNext').onclick = async () => { pageIx++; if ((pageIx + 1) * perPage > items.length && nextTok) { $('#pNext').disabled = true; await fetchMore(); } draw(); };
+    $('#pNext').onclick = async () => { pageIx++; if ((pageIx + 1) * perPage > items.length && nextTok) { $('#pNext').disabled = true; if (!await fetchMore()) return; } draw(); };
     if (tv && (!document.activeElement || document.activeElement === document.body)) { const f = g.querySelector('.card'); if (f) f.focus(); }
     g.querySelectorAll('.card').forEach((c) => {
       const open = () => openItem(items[+c.dataset.i]);
