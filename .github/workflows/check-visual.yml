@@ -1,0 +1,38 @@
+name: Check catalog web destinations and artwork
+on:
+  push:
+    branches: [audit/paker-standard-1221]
+    paths: ['.github/workflows/check-visual.yml']
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: npm install --ignore-scripts --no-save sharp@0.34.5
+      - run: |
+          node <<'JS'
+          const sharp=require('sharp'),apps=require('./apps.json').apps;
+          (async()=>{
+            const links=new Set(apps.filter(a=>a.web).map(a=>'https://pakersoft.com'+new URL(a.web).pathname));
+            for(const url of links){
+              try{const r=await fetch(url,{signal:AbortSignal.timeout(9000)}); console.log('WEBTEST',url,r.status,r.url,(await r.text()).length)}
+              catch(e){console.log('WEBTEST',url,e.message)}
+            }
+            const tiles=[];
+            let i=0;
+            for(const a of apps.filter(a=>a.anim)){
+              const left=(i%5)*132,top=Math.floor(i/5)*64;
+              for(const [index,url] of [a.icon,a.anim].entries()){
+                const input=await sharp(new URL(url).pathname.slice(1)).resize(60,60,{fit:'contain',background:'#ffffff'}).png().toBuffer();
+                tiles.push({input,top,left:left+index*60});
+              }
+              i++;
+            }
+            const sheet=await sharp({create:{width:660,height:Math.ceil(i/5)*64,channels:3,background:'#dde5ee'}}).composite(tiles).jpeg({quality:76}).toBuffer();
+            for(const chunk of sheet.toString('base64').match(/.{1,3500}/g))console.log('COMPARE64:'+chunk);
+          })()
+          JS
