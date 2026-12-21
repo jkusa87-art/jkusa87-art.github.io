@@ -6,6 +6,7 @@
   'use strict';
   const CFG = window.PAKER_VIDEO_CONFIG || {};
   const desktop = !!window.paker, android = !!window.PakerAndroid;
+  const localPlayer = desktop && typeof window.paker.openLocal === 'function';
   let tv = false; try { tv = android && !!window.PakerAndroid.isTv && window.PakerAndroid.isTv(); } catch (e) { /* stary most */ }
   if (tv) document.documentElement.classList.add('tv');
   const $ = (s, r) => (r || document).querySelector(s);
@@ -308,7 +309,7 @@
     <select id="lang" hidden aria-label="${T('Język')}">${Object.keys(I.NAMES).map((c) => `<option value="${c}"${c === LANG ? ' selected' : ''}>${I.NAMES[c]}</option>`).join('')}</select>
   </header>
   <div class="body">
-    <nav id="nav" class="nav">${NAV.map(([id, ico, lbl]) => `${id === 'playlists' || id === 'sites' ? '<hr>' : ''}<button data-v="${id}" title="${T(lbl)}">${ICO[ico]}<span>${T(lbl)}</span></button>`).join('')}</nav>
+    <nav id="nav" class="nav">${NAV.map(([id, ico, lbl]) => `${id === 'playlists' || id === 'sites' ? '<hr>' : ''}<button data-v="${id}" title="${T(lbl)}">${ICO[ico]}<span>${T(lbl)}</span></button>`).join('')}${localPlayer ? `<hr><button id="openLocal" title="${esc(T('Filmy i muzyka z dysku'))}">${ICO.folder}<span>${T('Filmy i muzyka z dysku')}</span></button>` : ''}</nav>
     <main id="main"></main>
   </div>
   <div class="foot">${T('Filmy odtwarza oficjalny odtwarzacz YouTube.')} <a href="https://jkusa87-art.github.io/" target="_blank" rel="noopener">${T('Program z rodziny Paker')}</a> · ${T('YouTube jest znakiem towarowym Google LLC.')} <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">${T('Warunki YouTube')}</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">${T('Prywatność Google')}</a></div>`;
@@ -512,7 +513,8 @@
   }
   window.onPip = (on) => { document.body.classList.toggle('pip', !!on); setTimeout(() => { if (view.name === 'watch') layoutWatch(); }, 150); };
   window.addEventListener('popstate', (e) => { const s = e.state; if (s && s.v) go(s.v, s.a, true); });
-  document.querySelectorAll('#nav button').forEach((b) => { b.onclick = () => go(b.dataset.v); });
+  document.querySelectorAll('#nav button[data-v]').forEach((b) => { b.onclick = () => go(b.dataset.v); });
+  if ($('#openLocal')) $('#openLocal').onclick = async () => { try { if (!await window.paker.openLocal()) toast(T('Nie można uruchomić odtwarzacza lokalnego.')); } catch { toast(T('Nie można uruchomić odtwarzacza lokalnego.')); } };
   $('#logo').onclick = () => go('home');
 
   function renderHead() {
