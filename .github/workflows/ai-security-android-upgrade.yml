@@ -105,16 +105,19 @@ jobs:
         run: |
           set -euo pipefail
           tools="$ANDROID_HOME/build-tools/35.0.0"
-          prior=baseline/android/app/build/outputs/apk/pilot/app-pilot.apk
+          old=baseline/android/app/build/outputs/apk/pilot/app-pilot.apk
           next=build-input/AI-Security-by-Paker/android/app/build/outputs/apk/pilot/app-pilot-unsigned.apk
-          test -f "$HOME/.android/debug.keystore"
           mkdir -p "$RUNNER_TEMP/paker-ci-fixtures"
           dst="$RUNNER_TEMP/paker-ci-fixtures"
-          # The old build's debug signer is a disposable regression fixture, never a distribution key.
-          "$tools/apksigner" verify --print-certs "$prior" | tee "$dst/prior-certificate.txt"
-          pin=$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' "$dst/prior-certificate.txt")
+          # Independent disposable fixture. Never upload the key or either signed APK.
+          keytool -genkeypair -keystore "$dst/fixture.p12" -storetype PKCS12 -storepass changeit -keypass changeit -alias fixture -keyalg RSA -keysize 2048 -validity 365 -dname "CN=CI update fixture" >/dev/null 2>&1
+          keytool -exportcert -alias fixture -keystore "$dst/fixture.p12" -storepass changeit -file "$dst/fixture.der" >/dev/null 2>&1
+          pin=$(sha256sum "$dst/fixture.der" | cut -d' ' -f1)
+          "$tools/zipalign" -f -p 4 "$old" "$dst/previous-aligned.apk"
           "$tools/zipalign" -f -p 4 "$next" "$dst/aligned.apk"
-          "$tools/apksigner" sign --ks "$HOME/.android/debug.keystore" --ks-key-alias androiddebugkey --ks-pass pass:android --key-pass pass:android --out "$dst/update.apk" "$dst/aligned.apk"
+          prior="$dst/previous.apk"
+          "$tools/apksigner" sign --ks "$dst/fixture.p12" --ks-key-alias fixture --ks-pass pass:changeit --out "$prior" "$dst/previous-aligned.apk"
+          "$tools/apksigner" sign --ks "$dst/fixture.p12" --ks-key-alias fixture --ks-pass pass:changeit --out "$dst/update.apk" "$dst/aligned.apk"
           verify=build-input/AI-Security-by-Paker/dev/verify_android_upgrade.py
           python3 "$verify" --tools "$tools" --channel pilot --certificate-sha256 "$pin" "$prior" "$dst/update.apk"
           keytool -genkeypair -keystore "$dst/mismatch.p12" -storetype PKCS12 -storepass changeit -keypass changeit -alias fixture -keyalg RSA -keysize 2048 -validity 365 -dname "CN=CI mismatch fixture" >/dev/null 2>&1
@@ -159,7 +162,7 @@ jobs:
           adb shell input keyevent 82
           pkg=io.github.jkusa87art.security.pilot
           dst="$RUNNER_TEMP/paker-ci-fixtures"
-          adb install baseline/android/app/build/outputs/apk/pilot/app-pilot.apk
+          adb install "$dst/previous.apk"
           adb shell am start -W -n "$pkg/io.github.jkusa87art.security.MainActivity" | grep -F 'Status: ok'
           sleep 3
           adb shell uiautomator dump /sdcard/paker-upgrade.xml
