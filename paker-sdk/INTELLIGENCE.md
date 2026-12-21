@@ -1,6 +1,6 @@
 # Paker Intelligence — kontrakt integracji / integration contract
 
-Status: SDK 0.1.0-preview.1 integration candidate (Manager PR #31). Both Manager projects consume the same platform-neutral .NET 8 library; CI has built the local NuGet preview package. This is not a stable distribution or a public NuGet feed. Windows 1.3.12 publication is separately gated on upgrade checks.
+Status: SDK 0.1.0-preview.1 integrated (Manager PR #31), published as a verified local NuGet package alongside [Manager Windows 1.3.12 technical preview](https://github.com/jkusa87-art/Paker-Menedzer/releases/tag/v1.3.12-preview.1). Both Manager projects consume the same platform-neutral .NET 8 library. This is not a stable distribution or a public NuGet feed.
 Source reviewed in [Paker-Menedzer, pinned commit 7ee4d69](https://github.com/jkusa87-art/Paker-Menedzer/blob/7ee4d695039a86e0e2db26d6a6326e6fc2fb318b/Shared/IntelligenceEngine.cs). It reuses the platform-neutral `Paker.Intelligence` rules and the catalogue ID validator in `Shared/ReleaseIntegrity.cs`. Keep both dependencies pinned and run the [contract regression suite](https://github.com/jkusa87-art/Paker-Menedzer/tree/7ee4d695039a86e0e2db26d6a6326e6fc2fb318b/tests/ReleaseIntegrity) before redistributing. Existing contract version 1 gains additive helpers; no wire-format changes.
 
 ## Dane wejściowe / inputs
@@ -26,7 +26,7 @@ var gaps = IntelligenceEngine.Recommend(candidates, confirmedProfiles, external)
 var alternatives = IntelligenceEngine.PakerAlternatives(candidates, confirmedProfiles, external);
 ```
 
-File Manager integration should pass only an approved capability/profile signal from an explicitly user-initiated file action, never the filename, path or content. There is no separate File Manager repository available in the linked account at review time; this is an integration contract, not a deployed File Manager feature.
+File Manager integration should pass only an approved capability/profile signal from an explicitly user-initiated file action, never the filename, path or content. The existing File Manager source is in the isolated website branch [file-manager-ai-preview](https://github.com/jkusa87-art/jkusa87-art.github.io/tree/72e7f0035d3b46b34e72cf5af1db4257a618e495/projects/file-manager-ai). Its 0.9 alpha uses a JS adapter for these capability IDs: explicit consent per selected-file extension, static local Paker catalogue ID suggestions, optional bounded session request counts (not actual app launches or usage duration). No new permissions, installation or deployment claim; existing native test workflow remains separate.
 
 ## Zasady / guardrails
 
@@ -44,7 +44,7 @@ The reviewed [SmartUsage.cs](https://github.com/jkusa87-art/Paker-Menedzer/blob/
 - Default off; deliberate, session-scoped consent, prominently visible active indicator, Stop and Delete. Never restart on launch. Stop on close. Only a recognized foreground capability while the current session is active, with recent input; do not infer occupation or identity.
 - DateOnly UTC day + allowlisted capability ID + approximate seconds + sample count. Local file only; 90-day normalization window and 256 KiB cap. Read/use the aggregates in recommendations only after separate permission. Reports display 7/30/90-day estimated duration and active days, not exact use.
 - SDK integrations must not start a parallel watcher, export the history, use it for ads, or request Android usage access. Ask before sharing a local capability snapshot with a local assistant. Declining must not impede file management or catalogue installation.
-- File Manager integration: only after an explicit user action, convert an approved type/operation into a capability signal, with no path or filename. User confirms profile before recommendations; use verified catalogue IDs for install. No implementation claim for inaccessible File Manager source.
+- File Manager integration: only after an explicit user action, convert an approved type/operation into a capability signal, with no path or filename. User confirms profile before recommendations; use verified catalogue IDs for install. File Manager 0.9 alpha source implements the limited JS suggestions adapter in the isolated preview branch; no production package is implied.
 
 ```csharp
 // Optional aggregate use: make this call only after separate consent.
