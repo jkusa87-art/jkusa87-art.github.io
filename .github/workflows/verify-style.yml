@@ -1,0 +1,86 @@
+name: PakerSoft web interface tests
+on:
+  push:
+    branches: [verify/standard-refresh-20261221]
+    paths: ['.github/workflows/verify-style.yml']
+permissions:
+  contents: read
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: npm install --ignore-scripts --no-save playwright-core@1.55.0 axe-core@4.10.3
+      - run: |
+          ls gry/img/*anim* | wc -l
+          node <<'JS'
+          const fixes={"cad":"\n/* PakerSoft: kontrast i czytelność sterowania */\n:root[data-theme=\"light\"] { --acc:#1556a5; --mut:#475569; }\n:root[data-theme=\"light\"] .btn.pri, :root[data-theme=\"light\"] .vtab.on,\n:root[data-theme=\"light\"] .seg button.on, :root[data-theme=\"light\"] .chip.on { color:#fff; }\n@media (max-width:760px) {\n  .cadmain { min-width:0; overflow:clip; }\n  .side { visibility:hidden; pointer-events:none; }\n  .side.open { visibility:visible; pointer-events:auto; }\n  .cadbar { gap:8px; padding:8px 10px; }\n  .cadbar .btn { min-height:40px; }\n  .stage .empty { padding:16px; overflow-wrap:anywhere; }\n}\n@media (prefers-reduced-motion:reduce) { .side { transition:none; } }\n","backup":"\n/* PakerSoft: kontrast i czytelność sterowania */\n:root[data-theme=\"light\"] { --acc:#1556a5; --mut:#475569; }\n:root[data-theme=\"light\"] .btn.pri, :root[data-theme=\"light\"] .vtab.on,\n:root[data-theme=\"light\"] .seg button.on, :root[data-theme=\"light\"] .chip.on { color:#fff; }\n","speedtest":"\n/* PakerSoft: kontrast i czytelność sterowania */\n:root[data-theme=\"light\"] { --acc:#1556a5; --mut:#475569; }\n:root[data-theme=\"light\"] .btn.pri, :root[data-theme=\"light\"] .vtab.on,\n:root[data-theme=\"light\"] .seg button.on, :root[data-theme=\"light\"] .chip.on { color:#fff; }\n","books":"\n/* PakerSoft: kontrast i czytelność sterowania */\n:root[data-theme=\"light\"] { --acc:#1556a5; --mut:#475569; }\n:root[data-theme=\"light\"] .btn.pri, :root[data-theme=\"light\"] .vtab.on,\n:root[data-theme=\"light\"] .seg button.on, :root[data-theme=\"light\"] .chip.on { color:#fff; }\n","monitor":"\n/* PakerSoft: kontrast i czytelność sterowania */\n:root[data-theme=\"light\"] { --acc:#1556a5; --mut:#475569; }\n:root[data-theme=\"light\"] .btn.pri, :root[data-theme=\"light\"] .vtab.on,\n:root[data-theme=\"light\"] .seg button.on, :root[data-theme=\"light\"] .chip.on { color:#fff; }\n","notepad":"\n/* PakerSoft: kontrast i czytelność sterowania */\n:root[data-theme=\"light\"] { --acc:#1556a5; --mut:#475569; }\n:root[data-theme=\"light\"] .btn.pri, :root[data-theme=\"light\"] .vtab.on,\n:root[data-theme=\"light\"] .seg button.on, :root[data-theme=\"light\"] .chip.on { color:#fff; }\n","wifi-scanner":"\n/* PakerSoft: kontrast i czytelność sterowania */\n:root[data-theme=\"light\"] { --acc:#1556a5; --mut:#475569; }\n:root[data-theme=\"light\"] .btn.pri, :root[data-theme=\"light\"] .vtab.on,\n:root[data-theme=\"light\"] .seg button.on, :root[data-theme=\"light\"] .chip.on { color:#fff; }\n","qr":"\n/* PakerSoft: kontrast i czytelność sterowania */\n:root[data-theme=\"light\"] { --acc:#1556a5; --mut:#475569; }\n:root[data-theme=\"light\"] .btn.pri, :root[data-theme=\"light\"] .vtab.on,\n:root[data-theme=\"light\"] .seg button.on, :root[data-theme=\"light\"] .chip.on { color:#fff; }\n.vwrap .ph { color:#e2e8f0; }\n","remote":"\n/* PakerSoft: kontrast i czytelność sterowania */\n:root[data-theme=\"light\"] { --acc:#1556a5; --mut:#475569; }\n:root[data-theme=\"light\"] .btn.pri, :root[data-theme=\"light\"] .vtab.on,\n:root[data-theme=\"light\"] .seg button.on, :root[data-theme=\"light\"] .chip.on { color:#fff; }\n","radio":"\n/* PakerSoft: kontrast i czytelność sterowania */\n.tab.on, .btn.pri, .seg button.on, .ic.on { color:#110b04; }\nhtml[data-theme=\"light\"] { --acc2:#9a3412; }\n","audio-discs":"\n/* PakerSoft: kontrast i czytelność sterowania */\n.tab.on, .btn.pri, .seg button.on, .ic.on { color:#110b04; }\nhtml[data-theme=\"light\"] { --acc2:#9a3412; }\n","photo":"\n/* PakerSoft: kontrast i czytelność sterowania */\n.tab.on, .btn.pri, .seg button.on, .ic.on { color:#110b04; }\nhtml[data-theme=\"light\"] { --acc2:#9a3412; }\n.btn:not(.ghost):not(.sec) { color:#110b04; }\n","imei":"\n/* PakerSoft: kontrast i czytelność sterowania */\n:root[data-theme=\"light\"] .btn.pri { color:#110b04; }\n","battery-info":"\n/* PakerSoft: kontrast i czytelność sterowania */\n:root { --muted:#455a64; --head:#263746; }\n.flow { --c:#b2f5ea; }\n","video":"\n/* PakerSoft: kontrast i czytelność sterowania */\n:root[data-theme=\"light\"] { --acc:#a83c05; --acc2:#9a3412; }\n.btn.pri, .seg button.on, .chips button.on { color:#110b04; }\n:root[data-theme=\"light\"] :is(.btn.pri,.seg button.on,.chips button.on) { color:#fff; }\n","paker":"\n/* PakerSoft: kontrast i czytelność sterowania */\nbutton.primary, .big.primary, .big.primary small { color:#110b04; }\nbutton.primary:hover, .big.primary:hover { background:#ea580c; }\n.foot a { color:#963b0e; }\n:root[data-theme=\"dark\"] .foot a { color:#fdba74; }\n@media (prefers-color-scheme:dark) { :root:not([data-theme]) .foot a { color:#fdba74; } }\n","office":"\n/* PakerSoft: kontrast i czytelność sterowania */\n:root { --muted:#475569; }\n.tile em { color:color-mix(in srgb,var(--c) 66%,black); }\n","debloat-pro":"\n/* PakerSoft: kontrast i czytelność sterowania */\n.btn.pri, .kicker .pill.cur, nav.steps a.cur, .lang button[aria-pressed=true],\n.num, .pbig, html.wait .ptap, .grp input:checked+span, #dlCard .btn[aria-pressed=\"true\"] { color:#110b04; }\n:root { --brand-ink:light-dark(#93390a,#fdba74); }\n.tag.k, #cats .trash.on, .seg .s-rm input:checked+span, dialog.dlg.crit .dh { color:light-dark(white,#110b04); }\n.lead a { color:var(--brand-ink); }\n","phone-backup":"\n/* PakerSoft: kontrast i czytelność sterowania */\n.num, .lang button[aria-pressed=true] { color:#110b04; }\n.infoh { color:light-dark(#9a3412,#fdba74); }\n","pdf-reader":"\n/* PakerSoft: kontrast i czytelność sterowania */\n:root[data-theme=\"dark\"] .primary { color:#110b04; }\n","pdf-editor":"\n/* PakerSoft: kontrast i czytelność sterowania */\n:root[data-theme=\"dark\"] .primary { color:#110b04; }\n","print-to-pdf":"\n/* PakerSoft: kontrast i czytelność sterowania */\n:root { --accent-ink:#110b04; }\na, .drop-icon { color:#9a3412; }\n@media (prefers-color-scheme:dark) { a, .drop-icon { color:#fdba74; } }\n","hardcheck":"\n/* PakerSoft: kontrast i czytelność sterowania */\n.card.disabled { opacity:1; border-style:dashed; box-shadow:none; }\n.card.disabled .cico { filter:grayscale(1); }\n.card.disabled .cardbtn { cursor:default; color:var(--mut); }\n.btn.primary,.key.down { color:#110b04; }\n@media (prefers-reduced-motion:reduce) { .shield { animation:none; } }\n"};
+          const apps=require('./apps.json').apps;
+          (async()=>{
+            const browser=await require('playwright-core').chromium.launch({channel:'chrome'});
+            const work=apps.filter(a=>fixes[a.id]).flatMap(a=>a.game?[[a,390]]:[[a,390],[a,1366]]);
+            async function run(){
+              while(work.length){
+                const [app,width]=work.shift();
+                const page=await browser.newPage({viewport:{width,height:850},locale:'pl-PL',colorScheme:[390,1365].includes(width)?'dark':'light',acceptDownloads:false});
+                const out={id:app.id,width,err:0};
+                page.on('pageerror',()=>out.err++);
+                try{
+                  const u=new URL(app.web);
+                  await page.route('**/*',async route=>{
+                    const req=route.request(), uri=new URL(req.url());
+                    const doc=['debloat-pro','phone-backup'].includes(app.id)&&req.resourceType()==='document';
+                    const style=req.resourceType()==='stylesheet'&&/\/(style|app|index-[^/]+)\.css$/.test(uri.pathname);
+                    if(uri.hostname!=='pakersoft.com'||(!doc&&!style))return route.continue();
+                    const r=await route.fetch(),source=await r.text();
+                    out.applied=true;
+                    await route.fulfill({response:r,body:doc?source.replace('</head>','<style>'+fixes[app.id]+'</style></head>'):source+fixes[app.id]});
+                  });
+                  const resp=await page.goto('https://pakersoft.com'+u.pathname+u.hash,{waitUntil:'domcontentloaded',timeout:15000});
+                  out.status=resp.status();
+                  await page.waitForTimeout(750);
+                  Object.assign(out,await page.evaluate(()=>({
+                    url:location.pathname,css:[...document.styleSheets].map(x=>x.href?.split("/").pop()).filter(Boolean),mode:[document.documentElement.className,document.documentElement.dataset.theme,document.body.className],overflow:document.documentElement.scrollWidth-innerWidth,
+                    chars:document.body.innerText.trim().length,draw:document.querySelectorAll('canvas,iframe,svg').length,
+                    broken:[...document.images].filter(el=>el.offsetWidth&&el.complete&&!el.naturalWidth).length
+                  })));
+                  if(!app.game){
+                    if(app.id==='cad'&&width===390){
+                      await page.click('#bSide',{timeout:3500});
+                      await page.waitForTimeout(300);
+                      out.panel=await page.locator('.side').evaluate(n=>n.getBoundingClientRect().right<=innerWidth+1&&n.getBoundingClientRect().left>=0&&getComputedStyle(n).visibility==='visible');
+                      await page.click('#bSide',{timeout:3500});
+                    }
+                    out.samples=await page.evaluate(()=>{
+                      function rgb(value){const a=value.match(/[0-9.]+/g)?.map(Number);return a&&(a.length===3||a[3]===1)?a.slice(0,3):null}
+                      function lum(a){return a.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0)}
+                      const seen=new Set(),problems=[];
+                      for(const el of document.body.querySelectorAll('*')){
+                        if(![...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())||!el.getClientRects().length||el.matches(':disabled'))continue;
+                        const cs=getComputedStyle(el),fg=rgb(cs.color);if(!fg||cs.visibility!=='visible')continue;
+                        let bg=null,skip=false;
+                        for(let p=el;p;p=p.parentElement){
+                          const s=getComputedStyle(p);if(s.backgroundImage!=='none'||s.opacity<1){skip=true;break}
+                          if(bg=rgb(s.backgroundColor))break;
+                        }
+                        if(!bg||skip)continue;
+                        const l1=lum(fg),l2=lum(bg),ratio=(Math.max(l1,l2)+.05)/(Math.min(l1,l2)+.05);
+                        const limit=(parseFloat(cs.fontSize)>=24||parseFloat(cs.fontSize)>=18.67&&Number(cs.fontWeight)>=700)?3:4.5;
+                        const key=fg.join(',')+'/'+bg.join(',');
+                        if(ratio<limit){seen.add(key);problems.push([[el.parentElement.className,el.tagName,el.id,el.className].join(' '),ratio.toFixed(2),key])}
+                      }
+                      return problems.slice(0,18);
+                    });
+                  }
+                }catch(e){out.issue=e.message.slice(0,50)}
+                console.log('WEBUI '+JSON.stringify(out));
+                await page.close();
+              }
+            }
+            await Promise.all([run(),run(),run()]);
+            await browser.close();
+          })()
+          JS
