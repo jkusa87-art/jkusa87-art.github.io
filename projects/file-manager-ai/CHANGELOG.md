@@ -45,3 +45,9 @@
 - Shared filename validation and independent native directory preflight, case-insensitive conflict screening and exclusive hardlink relocation.
 - Stop on failure; report verified, failed and not-started entries, no automatic rollback.
 - Android action stays hidden until safe provider validation; 14 localized interfaces.
+
+
+# 0.9.0-alpha.1 (test preview)
+- Read-only file-type app suggestions by recognized extension, explicitly confirmed, no file reads or installation.
+- Optional in-memory session learning from repeated suggestion requests. Off by default, Stop clears, Reset available; no app usage monitoring in File Manager. PL/EN labels, English fallback for new text; no changes to native permissions or identity.
+- Existing Windows test-only / Android debug-only build gate, not a stable distribution.

@@ -122,5 +122,36 @@ function decodePreview(name,result){
  if(!width||!height||width>4096||height>4096||width*height>8000000)throw Error('image dimensions');
  return {kind:'image',value:'data:image/'+spec.kind+';base64,'+result.base64,width,height};
 }
-return {validName,filenameKey,planRename,previewSpec,decodePreview,names,locale,filter,capabilities,intent,execute,folderStats,duplicates,LIMITS,workspace,activeTab,selectTab,addTab,closeTab,setDual,ordered,MAX_TABS,MAX_BATCH,chosenFiles,makeQueue,advanceQueue,searchTree,SEARCH_LIMITS};
+// SDK capability IDs only. The host converts the extension of a deliberately selected file;
+// never send paths, filenames, content, identifiers, or history to this adapter.
+const fileTypes=Object.freeze({
+ pdf:'pdf-read',doc:'documents',docx:'documents',odt:'documents',xls:'documents',xlsx:'documents',ods:'documents',ppt:'documents',pptx:'documents',odp:'documents',
+ zip:'archive','7z':'archive',rar:'archive',tar:'archive',gz:'archive',
+ jpg:'photo-edit',jpeg:'photo-edit',png:'photo-edit',webp:'photo-edit',heic:'photo-edit'
+});
+const matchingTools=Object.freeze({
+ 'pdf-read':Object.freeze(['pdf-reader','pdf-editor']),
+ documents:Object.freeze(['office','print-to-pdf']),
+ archive:Object.freeze(['paker']),
+ 'photo-edit':Object.freeze(['photo'])
+});
+function fileCapability(extension){
+ if(typeof extension!=='string'||!/^([a-z0-9]{1,8})$/i.test(extension))return null;
+ const key=extension.toLowerCase();return Object.hasOwn(fileTypes,key)?fileTypes[key]:null;
+}
+function taskRecommendations(capability){
+ return typeof capability==='string'&&Object.hasOwn(matchingTools,capability)?[...matchingTools[capability]]:[];
+}
+function createTaskPreferences(){
+ let enabled=false,counts=Object.create(null);
+ return Object.freeze({
+  get enabled(){return enabled;},
+  // Explicit session opt-in. Disable immediately clears the session.
+  setEnabled(approved){enabled=approved===true;if(!enabled)counts=Object.create(null);},
+  reset(){counts=Object.create(null);},
+  record(capability){if(!enabled||!taskRecommendations(capability).length)return false;counts[capability]=Math.min(100,(counts[capability]||0)+1);return true;},
+  hints(){return Object.keys(counts).filter(cap=>counts[cap]>=2).sort((a,b)=>counts[b]-counts[a]||a.localeCompare(b,'en')).map(cap=>({capability:cap,requests:counts[cap],apps:taskRecommendations(cap)}));}
+ });
+}
+return {fileCapability,taskRecommendations,createTaskPreferences,validName,filenameKey,planRename,previewSpec,decodePreview,names,locale,filter,capabilities,intent,execute,folderStats,duplicates,LIMITS,workspace,activeTab,selectTab,addTab,closeTab,setDual,ordered,MAX_TABS,MAX_BATCH,chosenFiles,makeQueue,advanceQueue,searchTree,SEARCH_LIMITS};
 });

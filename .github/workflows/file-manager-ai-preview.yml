@@ -18,6 +18,14 @@ jobs:
           node-version: '24'
       - run: npm test
       - run: node --check shared/app.js && node --check shared/core.js && node --check desktop/main.cjs
+      - name: Test consent and local suggestions with desktop and Android bridge simulation
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/paker-ui" --no-save playwright@1.62.1
+          export NODE_PATH="$RUNNER_TEMP/paker-ui/node_modules"
+          "$NODE_PATH/.bin/playwright" install --with-deps chromium
+          export CHROMIUM_PATH="$(node -p "require('playwright').chromium.executablePath()")"
+          node tests/intelligence-ui-smoke.cjs
   windows:
     needs: core
     runs-on: windows-latest

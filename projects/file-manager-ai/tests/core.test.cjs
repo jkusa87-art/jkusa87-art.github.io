@@ -248,3 +248,34 @@ test('batch stops after late destination collision and reports verified, failed 
   assert.equal(await fs.readFile(path.join(dir,r.completed[0].to),'utf8'),r.completed[0].from);assert.equal(calls,2);
  }finally{fs.link=originalLink;await fs.rm(dir,{recursive:true,force:true});}
 });
+
+
+test('file suggestion adapter accepts only bounded extension and SDK capability IDs',()=>{
+ assert.equal(C.fileCapability('PDF'),'pdf-read');
+ assert.equal(C.fileCapability('docx'),'documents');
+ assert.equal(C.fileCapability('7z'),'archive');
+ assert.equal(C.fileCapability('private.pdf'),null);
+ assert.equal(C.fileCapability('/tmp/report.pdf'),null);
+ assert.equal(C.fileCapability('__proto__'),null);
+ assert.equal(C.fileCapability('exe'),null);
+ assert.equal(C.fileCapability('mp4'),null); // no verified local video-play match
+ assert.deepEqual(C.taskRecommendations('pdf-read'),['pdf-reader','pdf-editor']);
+ assert.deepEqual(C.taskRecommendations('private.pdf'),[]);
+ assert.deepEqual(C.taskRecommendations('__proto__'),[]);
+ const result=C.taskRecommendations('archive');result.push('unknown');
+ assert.deepEqual(C.taskRecommendations('archive'),['paker']);
+});
+test('session learning explicit, bounded, clearable, counts requests not launches',()=>{
+ const pref=C.createTaskPreferences();
+ assert.equal(pref.record('documents'),false);
+ pref.setEnabled('true');assert.equal(pref.enabled,false);
+ pref.setEnabled(true);
+ assert.equal(pref.record('documents'),true);assert.deepEqual(pref.hints(),[]);
+ pref.record('documents');assert.deepEqual(pref.hints(),[{capability:'documents',requests:2,apps:['office','print-to-pdf']}]);
+ assert.equal(pref.record('C:/private.docx'),false);
+ for(let i=0;i<200;i++)pref.record('documents');
+ assert.equal(pref.hints()[0].requests,100);
+ pref.reset();assert.deepEqual(pref.hints(),[]);
+ pref.record('archive');pref.record('archive');pref.setEnabled(false);pref.setEnabled(true);
+ assert.deepEqual(pref.hints(),[]);assert.deepEqual(C.createTaskPreferences().hints(),[]);
+});
