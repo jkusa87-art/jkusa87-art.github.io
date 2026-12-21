@@ -1,4 +1,4 @@
-/* Wideo by Paker – YouTube w oknie Paker. GPL-3.0, (C) 2026 jkusa87-art
+/* Wideo by Paker – YouTube w oknie Paker. GPL-3.0, (C) 2026 PakerSoft (pakersoft.com)
    Filmy odtwarza oficjalny odtwarzacz YouTube (IFrame Player API), listy pochodzą z YouTube Data API v3.
    Logowanie: konto Google (OAuth, tylko odczyt: subskrypcje, playlisty, polubione).
    Ten sam kod działa w przeglądarce, w programie na Windows (Electron) i na Androidzie (WebView). */
