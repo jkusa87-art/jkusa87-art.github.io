@@ -26,7 +26,7 @@ var gaps = IntelligenceEngine.Recommend(candidates, confirmedProfiles, external)
 var alternatives = IntelligenceEngine.PakerAlternatives(candidates, confirmedProfiles, external);
 ```
 
-File Manager integration should pass only an approved capability/profile signal from an explicitly user-initiated file action, never the filename, path or content. The existing File Manager source is in the isolated website branch [file-manager-ai-preview](https://github.com/jkusa87-art/jkusa87-art.github.io/tree/5f5a2499a70a20b9f39aa1fd65bd8917ac58fb77/projects/file-manager-ai). Its 0.9.0-alpha.2 test build uses a JS adapter for these capability IDs: explicit consent per selected-file extension, static local Paker catalogue ID suggestions, optional bounded session request counts (not actual app launches or usage duration). No new permissions, installation or deployment claim; existing native test workflow remains separate.
+[File Manager 0.9.0-rc.2](https://github.com/jkusa87-art/jkusa87-art.github.io/tree/84e3e0a161371854a407575c1a8c8706a07247d0/projects/file-manager-ai) uses consented extension categories and optional session request counts. The user can build a pack manually with no folder access or learning. There is no second process watcher. App launch observations remain in the Manager.
 
 ## Zasady / guardrails
 
@@ -44,7 +44,7 @@ The reviewed [SmartUsage.cs](https://github.com/jkusa87-art/Paker-Menedzer/blob/
 - Default off; deliberate, session-scoped consent, prominently visible active indicator, Stop and Delete. Never restart on launch. Stop on close. Only a recognized foreground capability while the current session is active, with recent input; do not infer occupation or identity.
 - DateOnly UTC day + allowlisted capability ID + approximate seconds + sample count. Local file only; 90-day normalization window and 256 KiB cap. Read/use the aggregates in recommendations only after separate permission. Reports display 7/30/90-day estimated duration and active days, not exact use.
 - SDK integrations must not start a parallel watcher, export the history, use it for ads, or request Android usage access. Ask before sharing a local capability snapshot with a local assistant. Declining must not impede file management or catalogue installation.
-- File Manager integration: only after an explicit user action, convert an approved type/operation into a capability signal, with no path or filename. User confirms profile before recommendations; use verified catalogue IDs for install. File Manager 0.9 alpha source implements the limited JS suggestions adapter in the isolated preview branch; no production package is implied.
+- File Manager integration: only after an explicit user action, convert an approved type/operation into a capability signal, with no path or filename. User confirms profile before recommendations; use verified catalogue IDs for install. The RC2 source exports only reviewed IDs. Stable publication remains separate.
 
 ```csharp
 // Optional aggregate use: make this call only after separate consent.
@@ -66,3 +66,25 @@ Source: [Paker.Sdk.csproj](https://github.com/jkusa87-art/Paker-Menedzer/blob/7e
 ### File Manager 0.9.0-alpha.2 test evidence
 
 [CI run 50761115461](https://github.com/jkusa87-art/jkusa87-art.github.io/actions/runs/50761115461) succeeded on the pinned File Manager preview source. The build replaced Electron Builder 26.18.1 with pinned pre-release 27.0.0-alpha.18, retained Electron 45.8.2, and the generated npm lockfile reports zero findings in npm audit at the time of this run. 39 unit/integration tests and both local-consent UI simulations passed. The hosted Windows machine installed alpha.1, upgraded to alpha.2, preserved registry identity, directory and synthetic app data, then uninstalled without deleting its synthetic data. Android debug APK identity and permission checks passed. Test artifacts only: Windows is unsigned and Android uses a debug key; no public stable installer or Play Protect acceptance is claimed. npm audit is not an exhaustive audit of the Electron/Chromium runtime.
+
+## Pakiety aplikacji Paker / SmartWorkspace format 1
+
+Zestaw zawiera dokładnie dwa pola. Pole `format` ma wartość 1, a `apps` zawiera identyfikatory zatwierdzone przez użytkownika. Nie dodawaj ścieżek, danych statystycznych, komend ani adresów instalatorów. Do zapisu stosuj rozszerzenie `.pakerpack.json`. Nie zaznaczaj żadnej aplikacji bez decyzji użytkownika.
+
+```js
+// Pass rows from the host's validated catalogue for the target platform.
+const pack = PakerSmartPack.encodePack(['office', 'pdf-reader'], catalogRows);
+// Save only via an explicit system picker. The SDK performs no I/O.
+```
+
+The [JavaScript pack helper](smart-pack.js) emits only the version and selected IDs. Source catalogue rows may contain translated names and other metadata. Only the ID allowlist is used. Import with the existing .NET SDK after the user picks a document.
+
+```csharp
+var ids = SmartWorkspace.DecodePack(SmartWorkspace.ReadPack(stream));
+var review = SmartWorkspace.ResolvePack(ids, currentVerifiedApps);
+// Apply hardware and local exclusion rules. Revalidate at confirmation.
+```
+
+The Windows Smart Migration flow checks installation eligibility and asks the user to select packages. The [Android review](https://github.com/jkusa87-art/Paker-Menedzer/pull/34) supports a session-only list with no APK action. [Provider read limits](https://github.com/jkusa87-art/Paker-Menedzer/pull/35) prevent concurrent reads if a document provider stops responding. Android changes are in source only and respect the release hold.
+
+[Cross-platform checks](https://github.com/jkusa87-art/jkusa87-art.github.io/actions/runs/50771379682) used the published .NET package and verified 20 application mappings, 23 signals and 12 packs. [Android instrumentation](https://github.com/jkusa87-art/jkusa87-art.github.io/actions/runs/50771919365) checked a debug RC1 to RC2 upgrade and compared a pack created by the native system picker with the expected SDK bytes. This is separate from production signing, a physical device test and Play Protect verification.
