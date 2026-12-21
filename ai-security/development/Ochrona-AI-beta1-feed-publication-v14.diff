@@ -1,0 +1,285 @@
+diff --git a/dev/sign_android_feed.py b/dev/sign_android_feed.py
+index 1c30326..5932c51 100644
+--- a/dev/sign_android_feed.py
++++ b/dev/sign_android_feed.py
+@@ -9,11 +9,13 @@ import re
+ import struct
+ import time
+ import unicodedata
++from dataclasses import dataclass
+ 
+ MAX_PAYLOAD = 4 * 1024 * 1024
+ MAX_SEQUENCE = 9007199254740991
+ MAX_TIME = 4102444800
+ MAX_LIFETIME = 14 * 86400
++MAX_ENVELOPE = 32 + MAX_PAYLOAD + 2 + 80
+ 
+ 
+ def validate_payload(payload: bytes) -> None:
+@@ -57,31 +59,101 @@ def envelope(payload: bytes, key, sequence: int, issued: int, expires: int) -> b
+     return body + struct.pack(">H", len(signature)) + signature
+ 
+ 
++@dataclass(frozen=True)
++class VerifiedFeed:
++    sequence: int
++    issued: int
++    expires: int
++    payload_sha256: str
++
++
++def check_digest(raw: bytes, expected: str, purpose: str) -> None:
++    if not re.fullmatch(r"[a-fA-F0-9]{64}", expected) or hashlib.sha256(raw).hexdigest() != expected.lower():
++        raise ValueError(f"{purpose} digest mismatch")
++
++
++def read_bounded(path: Path, limit: int) -> bytes:
++    with path.open("rb") as f:
++        data = f.read(limit + 1)
++    if not 1 <= len(data) <= limit:
++        raise ValueError("file size")
++    return data
++
++
++def verify_existing(raw: bytes, public_key, expected_sha256: str) -> VerifiedFeed:
++    """Authenticate even an expired predecessor; expiry does not reset sequence."""
++    from cryptography.hazmat.primitives import hashes
++    from cryptography.hazmat.primitives.asymmetric import ec
++    check_digest(raw, expected_sha256, "previous envelope")
++    if not isinstance(public_key, ec.EllipticCurvePublicKey) or not isinstance(public_key.curve, ec.SECP256R1):
++        raise ValueError("P-256 feed-only signing key required")
++    if not 35 <= len(raw) <= MAX_ENVELOPE:
++        raise ValueError("envelope size")
++    magic, sequence, issued, expires, size = struct.unpack(">IqqqI", raw[:32])
++    if magic != 0x50484631 or not 1 <= sequence <= MAX_SEQUENCE or not 0 < issued < expires <= MAX_TIME or expires - issued > MAX_LIFETIME:
++        raise ValueError("envelope header")
++    if not 1 <= size <= MAX_PAYLOAD or 32 + size + 2 > len(raw):
++        raise ValueError("payload size")
++    end = 32 + size
++    sig_size = struct.unpack(">H", raw[end:end+2])[0]
++    if not 8 <= sig_size <= 80 or end + 2 + sig_size != len(raw):
++        raise ValueError("signature size")
++    public_key.verify(raw[end+2:], raw[:end], ec.ECDSA(hashes.SHA256()))
++    payload = raw[32:end]
++    validate_payload(payload)
++    return VerifiedFeed(sequence, issued, expires, hashlib.sha256(payload).hexdigest())
++
++
++def check_transition(sequence: int, issued: int, previous: VerifiedFeed | None, *, initial: bool) -> None:
++    """No skipped or repeated release numbers, nor a backwards publisher clock."""
++    if not 1 <= sequence <= MAX_SEQUENCE or not 0 < issued <= MAX_TIME:
++        raise ValueError("invalid release number or issue time")
++    if initial:
++        if previous is not None or sequence != 1:
++            raise ValueError("initial release must be sequence 1 without a predecessor")
++        return
++    if previous is None or sequence != previous.sequence + 1 or issued < previous.issued:
++        raise ValueError("expected next sequence and nondecreasing issue time")
++
+ def main():
+     from cryptography.hazmat.primitives import serialization
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument("--reviewed-tsv", required=True, type=Path)
++    parser.add_argument("--reviewed-tsv-sha256", required=True, help="Independently approved exact TSV digest")
+     parser.add_argument("--encrypted-key", required=True, type=Path)
+     parser.add_argument("--expected-spki-sha256", required=True)
+     parser.add_argument("--sequence", required=True, type=int)
++    mode = parser.add_mutually_exclusive_group(required=True)
++    mode.add_argument("--initial", action="store_true", help="Explicit unpublished sequence 1 only")
++    mode.add_argument("--previous-feed", type=Path, help="Exact last published envelope, even if expired")
++    parser.add_argument("--previous-feed-sha256", help="Independently recorded last published artifact digest")
+     parser.add_argument("--expires-days", default=7, type=int)
+     parser.add_argument("--output", required=True, type=Path)
+     args = parser.parse_args()
+     if not 1 <= args.expires_days <= 14:
+         parser.error("expiry must be 1–14 days")
+-    with args.reviewed_tsv.open("rb") as f:
+-        payload = f.read(MAX_PAYLOAD + 1)
++    if bool(args.previous_feed) != bool(args.previous_feed_sha256):
++        parser.error("previous feed and its independent SHA-256 are both required")
++    payload = read_bounded(args.reviewed_tsv, MAX_PAYLOAD)
++    check_digest(payload, args.reviewed_tsv_sha256, "reviewed TSV")
+     validate_payload(payload)
+-    with args.encrypted_key.open("rb") as f:
+-        pem = f.read(16 * 1024 + 1)
++    pem = read_bounded(args.encrypted_key, 16 * 1024)
+     if len(pem) > 16 * 1024 or not pem.startswith(b"-----BEGIN ENCRYPTED PRIVATE KEY-----"):
+         parser.error("encrypted PKCS#8 PEM required")
+     key = serialization.load_pem_private_key(pem, getpass.getpass("Feed signing key password: ").encode("utf-8"))
+     spki = key.public_key().public_bytes(serialization.Encoding.DER, serialization.PublicFormat.SubjectPublicKeyInfo)
+     if hashlib.sha256(spki).hexdigest() != args.expected_spki_sha256.lower():
+         parser.error("unexpected key identity")
++    previous = None
++    if args.previous_feed:
++        previous = verify_existing(read_bounded(args.previous_feed, MAX_ENVELOPE),
++                                   key.public_key(), args.previous_feed_sha256)
+     issued = int(time.time())
++    check_transition(args.sequence, issued, previous, initial=args.initial)
+     signed = envelope(payload, key, args.sequence, issued, issued + args.expires_days * 86400)
++    verified = verify_existing(signed, key.public_key(), hashlib.sha256(signed).hexdigest())
++    if verified.payload_sha256 != args.reviewed_tsv_sha256.lower() or verified.sequence != args.sequence:
++        raise ValueError("signed artifact mismatch")
+     # Never overwrite an existing artifact. This is a local offline operation.
+     with args.output.open("xb") as f:
+         f.write(signed)
+diff --git a/docs/ANDROID_HASH_INDICATORS.md b/docs/ANDROID_HASH_INDICATORS.md
+index a94e066..6d85d44 100644
+--- a/docs/ANDROID_HASH_INDICATORS.md
++++ b/docs/ANDROID_HASH_INDICATORS.md
+@@ -87,3 +87,21 @@ kanoniczny TSV i już istniejący zaszyfrowany klucz PKCS#8 P-256, weryfikuje
+ oczekiwany odcisk SPKI i tworzy nową kopertę. Nie generuje kluczy, nie
+ pobiera danych ani nie publikuje. Wpisywanie hasła przez getpass, nigdy w
+ argumentach. Nie przechowywać prywatnego klucza w repozytorium lub artefakcie.
++
++### Kontrola publikacji offline
++
++Przed podpisaniem wymagane jest podanie niezależnie zatwierdzonego
++`--reviewed-tsv-sha256` (dokładne bajty, bez automatycznego pobrania).
++Pierwsze wydanie wymaga jawnego `--initial --sequence 1`. Każde następne
++wymaga `--previous-feed` (ostatnia publicznie wydana koperta) i
++`--previous-feed-sha256` z niezależnego rejestru wydań, poprawnego podpisu
++tej koperty tym samym kluczem, numeru dokładnie +1 i niecofniętego czasu
++wydania. Wygasła koperta nadal zachowuje dolną granicę sekwencji.
++Przed zapisem nowa koperta jest ponownie weryfikowana wraz z zatwierdzonym
++skrótem TSV. Istniejący plik wyjściowy nie jest nadpisywany.
++
++Te kontrole nie zastępują chronionego, niezależnego rejestru ostatniej
++publikacji: operator musi potwierdzić, że wskazany poprzednik jest
++rzeczywiście ostatnim publicznym wydaniem. Nie używać trybu initial w
++celu resetowania sekwencji ani powtórnego wydania. Nie ma jeszcze
++produkcyjnego klucza ani automatycznego publikowania.
+diff --git a/tests/test_feed_publication_preflight.py b/tests/test_feed_publication_preflight.py
+new file mode 100644
+index 0000000..2549992
+--- /dev/null
++++ b/tests/test_feed_publication_preflight.py
+@@ -0,0 +1,129 @@
++"""Offline publication guard: never use a real publisher's key or live feed."""
++import hashlib
++import unittest
++from pathlib import Path
++import tempfile
++from unittest.mock import patch
++from dev.sign_android_feed import main
++from dev.sign_android_feed import (
++    check_digest, check_transition, envelope, read_bounded, verify_existing,
++    MAX_SEQUENCE, MAX_ENVELOPE,
++)
++try:
++    from cryptography.hazmat.primitives.asymmetric import ec
++    from cryptography.exceptions import InvalidSignature
++except ImportError:
++    ec = None
++
++PAYLOAD=b"c"*64+b"\tFixture review\n"
++
++def digest(data):
++    return hashlib.sha256(data).hexdigest()
++
++class PublicationInputTests(unittest.TestCase):
++    def test_exact_review_pin(self):
++        check_digest(PAYLOAD,digest(PAYLOAD).upper(),"reviewed")
++        for value in ("", "f"*64, " "*64, digest(PAYLOAD)+"\n"):
++            with self.assertRaises(ValueError):
++                check_digest(PAYLOAD,value,"reviewed")
++        with self.assertRaises(ValueError):
++            check_digest(PAYLOAD+b"x",digest(PAYLOAD),"reviewed")
++
++    def test_bounded_input(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            p=Path(tmp)/"test"
++            p.write_bytes(b"abc")
++            self.assertEqual(read_bounded(p,3),b"abc")
++            with self.assertRaises(ValueError):read_bounded(p,2)
++            p.write_bytes(b"")
++            with self.assertRaises(ValueError):read_bounded(p,3)
++
++    def test_initial_must_be_one(self):
++        check_transition(1,1800000000,None,initial=True)
++        for seq in (0,2,MAX_SEQUENCE+1):
++            with self.assertRaises(ValueError):
++                check_transition(seq,1800000000,None,initial=True)
++        with self.assertRaises(ValueError):
++            check_transition(1,1800000000,None,initial=False)
++
++@unittest.skipIf(ec is None, "cryptography unavailable")
++class PublicationSignatureTests(unittest.TestCase):
++    def setUp(self):
++        self.key=ec.generate_private_key(ec.SECP256R1())
++        self.raw=envelope(PAYLOAD,self.key,7,1700000000,1700003600)
++
++    def verify(self,raw):
++        return verify_existing(raw,self.key.public_key(),digest(raw))
++
++    def test_expired_predecessor_preserves_floor(self):
++        old=self.verify(self.raw)
++        self.assertEqual(old.sequence,7)
++        self.assertEqual(old.payload_sha256,digest(PAYLOAD))
++        check_transition(8,1800000000,old,initial=False)
++        for seq in (1,6,7,9):
++            with self.assertRaises(ValueError):
++                check_transition(seq,1800000000,old,initial=False)
++        with self.assertRaises(ValueError):
++            check_transition(8,1699999999,old,initial=False)
++        with self.assertRaises(ValueError):
++            check_transition(1,1800000000,old,initial=True)
++
++    def test_wrong_predecessor_identity(self):
++        with self.assertRaises(ValueError):
++            verify_existing(self.raw,self.key.public_key(),"f"*64)
++        other=ec.generate_private_key(ec.SECP256R1())
++        with self.assertRaises(InvalidSignature):
++            verify_existing(self.raw,other.public_key(),digest(self.raw))
++
++    def test_modified_bytes_rejected_even_with_matching_digest(self):
++        raw=bytearray(self.raw)
++        raw[33]^=1
++        with self.assertRaises(InvalidSignature):self.verify(bytes(raw))
++        for malformed in (self.raw[:-1],self.raw+b"x",b"x"*MAX_ENVELOPE+b"x",b""):
++            with self.assertRaises(ValueError):self.verify(malformed)
++
++    def test_cli_initial_and_update(self):
++        from cryptography.hazmat.primitives import serialization
++        with tempfile.TemporaryDirectory() as tmp:
++            root=Path(tmp)
++            tsv=root/"reviewed.tsv"
++            tsv.write_bytes(PAYLOAD)
++            pem=root/"fixture-key.pem"
++            pem.write_bytes(self.key.private_bytes(serialization.Encoding.PEM,
++                serialization.PrivateFormat.PKCS8,serialization.BestAvailableEncryption(b"fixture-only")))
++            spki=self.key.public_key().public_bytes(serialization.Encoding.DER,
++                serialization.PublicFormat.SubjectPublicKeyInfo)
++            args=["sign_android_feed.py","--reviewed-tsv",str(tsv),
++                  "--reviewed-tsv-sha256",digest(PAYLOAD),"--encrypted-key",str(pem),
++                  "--expected-spki-sha256",digest(spki)]
++            first=root/"first.phf"
++            next_file=root/"next.phf"
++            def invoke(extra):
++                with patch("sys.argv",args+extra),patch("getpass.getpass",return_value="fixture-only"):
++                    main()
++            first_args=["--initial","--sequence","1","--output",str(first)]
++            invoke(first_args)
++            self.assertEqual(self.verify(first.read_bytes()).sequence,1)
++            original=first.read_bytes()
++            with self.assertRaises(FileExistsError):invoke(first_args)
++            self.assertEqual(first.read_bytes(),original)
++            next_args=["--previous-feed",str(first),"--previous-feed-sha256",digest(original),
++                       "--sequence","2","--output",str(next_file)]
++            invoke(next_args)
++            self.assertEqual(self.verify(next_file.read_bytes()).sequence,2)
++            invalid=root/"invalid.phf"
++            with self.assertRaises(ValueError):
++                invoke(["--previous-feed",str(first),"--previous-feed-sha256",digest(original),
++                        "--sequence","1","--output",str(invalid)])
++            self.assertFalse(invalid.exists())
++
++    def test_next_envelope(self):
++        old=self.verify(self.raw)
++        updated=PAYLOAD.replace(b"Fixture",b"Reviewed")
++        check_transition(8,1800000000,old,initial=False)
++        new=self.verify(envelope(updated,self.key,8,1800000000,1800003600))
++        self.assertEqual(new.sequence,8)
++        self.assertEqual(new.payload_sha256,digest(updated))
++
++if __name__=="__main__":
++    unittest.main()
