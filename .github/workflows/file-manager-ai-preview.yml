@@ -4,6 +4,7 @@ on:
     branches: [file-manager-ai-preview]
 permissions:
   contents: read
+  actions: read
 defaults:
   run:
     working-directory: projects/file-manager-ai
@@ -35,16 +36,26 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Install dependencies (lockfile required if available)
+      - name: Install dependencies from required lockfile
         shell: pwsh
         run: |
-          if (Test-Path package-lock.json) { npm ci } else { npm install }
+          if (!(Test-Path package-lock.json)) { throw 'Lockfile required' }
+          npm ci
           if ($LASTEXITCODE -ne 0) { exit 1 }
       - name: Audit dependency tree before creating test installer
-        run: npm audit --audit-level=high
+        run: npm audit --audit-level=low
       - run: npm test
       - name: Build Windows test installer without release publishing
         run: npm run dist -- --publish never
+      - uses: actions/download-artifact@v4
+        with:
+          name: Windows-TEST-only
+          run-id: 50758232599
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/file-manager-alpha1
+      - name: Verify upgrade from previous test installer (no production signing)
+        shell: pwsh
+        run: ./tests/test-windows-upgrade.ps1 -PreviousDirectory "$env:RUNNER_TEMP/file-manager-alpha1" -Candidate "dist/File-Manager-AI-Windows.exe"
       - name: SHA-256 and test-only output
         shell: pwsh
         run: |

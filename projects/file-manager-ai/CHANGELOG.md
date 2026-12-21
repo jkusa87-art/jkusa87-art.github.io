@@ -51,3 +51,8 @@
 - Read-only file-type app suggestions by recognized extension, explicitly confirmed, no file reads or installation.
 - Optional in-memory session learning from repeated suggestion requests. Off by default, Stop clears, Reset available; no app usage monitoring in File Manager. PL/EN labels, English fallback for new text; no changes to native permissions or identity.
 - Existing Windows test-only / Android debug-only build gate, not a stable distribution.
+
+
+# 0.9.0-alpha.2 (test preview)
+- Replace vulnerable Electron Builder dependency tree with pinned 27.0.0-alpha.18, retaining Electron 45.8.2 and application identity. Generated lockfile: 0 findings in local npm audit at time of review.
+- CI rejects all reported audit findings, requires npm ci, and verifies upgrade from the previous test-only Windows installer, preserving application data and registry identity. The builder is itself pre-release; no production signing or public stable release implied.
