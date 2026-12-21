@@ -19,7 +19,9 @@ if printf '%s\n' "$permissions" | grep -Eq '^[[:space:]]*uses-permission'; then
   exit 1
 fi
 certs="$("$tools/apksigner" verify --verbose --print-certs "$apk")"
-mapfile -t hashes < <(printf '%s\n' "$certs" | sed -n 's/^Signer #[0-9]* certificate SHA-256 digest: //p')
+# New apksigner versions prefix v3 fingerprints with "V3.0 Signer:".
+[[ "$(printf '%s\n' "$certs" | grep -Fx 'Number of signers: 1')" == 'Number of signers: 1' ]] || { echo "Expected exactly one signer" >&2; exit 1; }
+mapfile -t hashes < <(printf '%s\n' "$certs" | sed -nE 's/^(Signer #[0-9]+ |V[0-9]+\.[0-9]+ Signer: )certificate SHA-256 digest: ([[:xdigit:]]{64})$/\2/p' | tr '[:upper:]' '[:lower:]' | sort -u)
 [[ "${#hashes[@]}" -eq 1 ]] || { echo "Expected exactly one SHA-256 certificate fingerprint" >&2; printf "%s\n" "$certs" >&2; exit 1; }
 [[ "${hashes[0],,}" == "${expected_fingerprint,,}" ]] || { echo "Certificate SHA-256 mismatch" >&2; exit 1; }
 if printf '%s\n' "$certs" | grep -qi 'Android Debug'; then

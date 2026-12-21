@@ -97,7 +97,7 @@ jobs:
           "$tools/aapt" dump badging "$tmp/fixture.apk"
           "$tools/apksigner" verify --verbose --print-certs "$tmp/fixture.apk" > "$tmp/cert-report.txt"
           cat "$tmp/cert-report.txt"
-          pin="$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' "$tmp/cert-report.txt")"
+          pin="$(keytool -exportcert -keystore "$tmp/fixture.jks" -alias fixture -storepass fixture123 | sha256sum | cut -d ' ' -f1)"
           bash installer/verify-apk.sh "$tmp/fixture.apk" 0.9.0-rc.1 12 "$pin" "$tools"
           if bash installer/verify-apk.sh "$tmp/fixture.apk" 0.9.0-rc.1 12 "$(printf '%064d' 0)" "$tools"; then exit 1; fi
           if bash installer/verify-apk.sh "$tmp/fixture.apk" 0.0.0 12 "$pin" "$tools"; then exit 1; fi
