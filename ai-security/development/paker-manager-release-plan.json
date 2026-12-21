@@ -3,12 +3,13 @@
   "publication": "blocked",
   "publish_to_apps_json": false,
   "source_candidate": "0.20.0-beta.1",
-  "candidate_tree_sha256": "1cd904b3e54e210ba520fd5fe19cd0f3cac83ff582f1af7e6e791bd0aa597788",
+  "candidate_tree_sha256": "61d0286cfae12a7b3b0229aaa5fd9abdf6507a5e8c9cefccc1e42c91638eef18",
   "catalog_reference_blob": "088b4bb1d97979d29157616a706415f2bd7405c8",
   "notes": [
     "SZKIC / DRAFT ONLY. Proposed repository does not yet exist. Artifact names and stable uninstall key are proposals, not observed production assets.",
     "Do not import into apps.json or resolve/install artifacts until all gates pass. No stable version has been assigned.",
-    "The Windows and Android entries describe distinct feature sets; test packages must not be used as stable installers."
+    "The Windows and Android entries describe distinct feature sets; test packages must not be used as stable installers.",
+    "Physical launch of pre-redesign Android pilot confirmed by owner's screenshots. New UI candidate passed API 35 emulator (37 instrumentation checks), builds/lint, and light/dark screenshot review in run 50794015249. New pilot APK SHA-256 2ffdafcf067402cfbe2ed37e7f7049902552c197eda4a1f6920ada74cee37823. Production signing and physical-device regression remain required. No stable publication."
   ],
   "required_gates": {
     "dedicated_repository_created_and_migration_reviewed": false,
