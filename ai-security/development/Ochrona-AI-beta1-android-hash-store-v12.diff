@@ -1,0 +1,1100 @@
+diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
+index 008e61c..f9e4355 100644
+--- a/.github/workflows/check.yml
++++ b/.github/workflows/check.yml
+@@ -33,6 +33,7 @@ jobs:
+       - uses: gradle/actions/setup-gradle@v4
+         with:
+           gradle-version: '8.9'
+-      - run: mkdir -p /tmp/paker-test && javac -d /tmp/paker-test android/app/src/main/java/io/github/jkusa87art/security/{HashScanner,ProfileModel,GeneratedProfile,UrlInspector,GeneratedUrl,ScamInspector,GeneratedScamRules,PasswordGenerator,CertWarningList,CertHttpsDownload}.java tests/java/{HashScannerTest,UrlInspectorTest,ScamPasswordTest,CertWarningListTest}.java && java -cp /tmp/paker-test io.github.jkusa87art.security.HashScannerTest && java -cp /tmp/paker-test io.github.jkusa87art.security.UrlInspectorTest && java -cp /tmp/paker-test io.github.jkusa87art.security.ScamPasswordTest && java -cp /tmp/paker-test io.github.jkusa87art.security.CertWarningListTest
++      - run: mkdir -p /tmp/paker-test && javac -d /tmp/paker-test android/app/src/main/java/io/github/jkusa87art/security/{HashScanner,HashListStore,ProfileModel,GeneratedProfile,UrlInspector,GeneratedUrl,ScamInspector,GeneratedScamRules,PasswordGenerator,CertWarningList,CertHttpsDownload}.java tests/java/{HashScannerTest,HashListStoreTest,UrlInspectorTest,ScamPasswordTest,CertWarningListTest}.java && java -cp /tmp/paker-test io.github.jkusa87art.security.HashScannerTest && java -cp /tmp/paker-test io.github.jkusa87art.security.HashListStoreTest && java -cp /tmp/paker-test io.github.jkusa87art.security.UrlInspectorTest && java -cp /tmp/paker-test io.github.jkusa87art.security.ScamPasswordTest && java -cp /tmp/paker-test io.github.jkusa87art.security.CertWarningListTest
++      - run: python3 dev/export_android_indicators.py --check
+       - run: gradle :app:assembleDebug :app:lintDebug
+         working-directory: android
+diff --git a/PRIVACY.md b/PRIVACY.md
+index 4eb870e..53a76a6 100644
+--- a/PRIVACY.md
++++ b/PRIVACY.md
+@@ -10,7 +10,7 @@ dokumentów może niezależnie pobierać plik z chmury, jeśli użytkownik wybie
+ taki dokument.
+ 
+ Desktop zapamiętuje jedynie wybrany język oraz motyw w lokalnym pliku preferencji.
+-Historia skanowania i zaimportowana niepodpisana lista skrótów są w pamięci.
++Historia skanowania i zaimportowana niepodpisana lista skrótów na desktopie są w pamięci. Android od versionCode 24 przechowuje ręcznie importowaną listę skrótów i etykiet w prywatnym katalogu no-backup. Nie przechowuje ścieżki pierwotnego pliku listy ani jej komentarzy. Użytkownik może zastąpić lub usunąć listę; nie jest ona wysyłana.
+ Podpisana baza jest zapisywana lokalnie zgodnie z opisem 0.11. Raport
+ eksportowany na żądanie zawiera ścieżki, skróty i wyniki; może zawierać dane
+ wrażliwe. Nie udostępniaj raportu bez sprawdzenia. Android: brak trwałych
+diff --git a/THIRD-PARTY-NOTICES.txt b/THIRD-PARTY-NOTICES.txt
+index 88b0707..d4fbb44 100644
+--- a/THIRD-PARTY-NOTICES.txt
++++ b/THIRD-PARTY-NOTICES.txt
+@@ -39,3 +39,10 @@ UK National Cyber Security Centre, Hexed Noodle, 26 July 2021, metadata table.
+ https://www.ncsc.gov.uk/static-assets/documents/malware-analysis-reports/hexed-noodle/NCSC-MAR-Hexed-Noodle.pdf
+ https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+ No NCSC affiliation or endorsement. These indicators are historical, not a maintained feed.
++
++Android historical ESET Research indicator snapshots (49 SHA-256 hashes);
++source and exact original Git blob identifiers: third_party/eset-ioc/sources.json.
++BSD-2-Clause licence/copyright/disclaimer is reproduced in:
++android/app/src/main/res/raw/eset_ioc_license.txt (also displayed in the Android
++Sources and licence dialog). No ESET affiliation or endorsement. Only hashes,
++not malware samples, signature engines, C2 URLs or other ESET binaries.
+diff --git a/android/README.md b/android/README.md
+index 8bf56f1..08d4afe 100644
+--- a/android/README.md
++++ b/android/README.md
+@@ -4,7 +4,7 @@ Wstępny package ID: io.github.jkusa87art.security. Nie jest jeszcze zatwierdzon
+ identyfikatorem dystrybucyjnym. Budowa: w tym folderze `gradle :app:assembleDebug`.
+ Nie dystrybuować debugowego APK jako stabilnej aplikacji.
+ Skanuje wyłącznie strumień pliku wybranego w systemowym selektorze.
+-Hash-lista jest importowana do pamięci, bez zapisu. INTERNET od 0.13 służy wyłącznie opcjonalnej Liście Ostrzeżeń CERT Polska.
++Od versionCode 24 ręczna lista skrótów jest zapisana lokalnie w prywatnym katalogu no-backup. Import zastępuje poprzednią listę po udanym zapisie; usunięcie wymaga potwierdzenia. Jest to lista niezweryfikowana. INTERNET od 0.13 służy wyłącznie opcjonalnej Liście Ostrzeżeń CERT Polska.
+ Brak skanowania zainstalowanych aplikacji oraz pełnego silnika sygnaturowego.
+ Dostawca dokumentów może udostępniać pliki z chmury niezależnie od aplikacji.
+ 14 wersji zasobów językowych, wybór wg ustawień systemu, brak ręcznego przełącznika.
+diff --git a/android/app/build.gradle b/android/app/build.gradle
+index 030bbc7..0649fe4 100644
+--- a/android/app/build.gradle
++++ b/android/app/build.gradle
+@@ -7,7 +7,7 @@ android {
+         applicationId 'io.github.jkusa87art.security'
+         minSdk 26
+         targetSdk 35
+-        versionCode 23
++        versionCode 24
+         versionName '0.20.0-beta.1'
+         testInstrumentationRunner 'io.github.jkusa87art.security.RegressionInstrumentation'
+     }
+@@ -17,7 +17,7 @@ android {
+         pilot {
+             initWith debug
+             applicationIdSuffix '.pilot'
+-            versionNameSuffix '-pilot.3'
++            versionNameSuffix '-pilot.4'
+             signingConfig null
+             matchingFallbacks = ['debug']
+         }
+diff --git a/android/app/src/androidTest/java/io/github/jkusa87art/security/RegressionInstrumentation.java b/android/app/src/androidTest/java/io/github/jkusa87art/security/RegressionInstrumentation.java
+index cea756f..b5ab081 100644
+--- a/android/app/src/androidTest/java/io/github/jkusa87art/security/RegressionInstrumentation.java
++++ b/android/app/src/androidTest/java/io/github/jkusa87art/security/RegressionInstrumentation.java
+@@ -93,6 +93,7 @@ public class RegressionInstrumentation extends Instrumentation {
+         byte[] harmless="Paker harmless Android test".getBytes(StandardCharsets.UTF_8);
+         Files.write(file.toPath(),harmless);
+         try {
++            awaitText(a,a.getString(R.string.mobile_ready),"hash_store_startup");
+             ui(()->{
+                 check(contains(a,a.getString(R.string.app_name)),"main_title");
+                 check(button(a,R.string.mobile_scan).isSelected(),"scan_nav_selected");
+@@ -101,7 +102,7 @@ public class RegressionInstrumentation extends Instrumentation {
+                 button(a,R.string.mobile_bases).performClick();
+                 check(button(a,R.string.mobile_bases).isSelected()&&button(a,R.string.cert_enable).isShown(),"bases_cert_visible");
+                 check(button(a,R.string.hashes).isShown(),"hash_import_visible");
+-                check(contains(a,a.getString(R.string.hash_db_count,2,0)),"historical_hash_count");
++                check(contains(a,a.getString(R.string.hash_db_count,51,0)),"historical_hash_count");
+                 check(contains(a,a.getString(R.string.hash_db_historical)),"historical_hash_caveat");
+                 check(button(a,R.string.hash_db_source).isShown(),"hash_provenance_visible");
+                 check(!button(a,R.string.files).isShown(),"scan_hidden_in_bases");
+@@ -125,6 +126,56 @@ public class RegressionInstrumentation extends Instrumentation {
+             });
+         }finally{finishActivity(a);Files.deleteIfExists(file.toPath());}
+     }
++    private void storedHashes() throws Exception {
++        Context c=getTargetContext();
++        HashListStore store=new HashListStore(c.getNoBackupFilesDir());
++        File data=new File(c.getCacheDir(),"paker-list-payload.txt");
++        File list=new File(c.getCacheDir(),"paker-list-input.tsv");
++        byte[] harmless="abc".getBytes(StandardCharsets.UTF_8);
++        String digest="ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad";
++        Files.write(data.toPath(),harmless);
++        Files.write(list.toPath(),(digest+"\tFixture\n").getBytes(StandardCharsets.UTF_8));
++        MainActivity a=(MainActivity)launch(MainActivity.class);
++        try{
++            awaitText(a,a.getString(R.string.mobile_ready),"hash_store_initial_ready");
++            ui(()->a.onActivityResult(12,Activity.RESULT_OK,new Intent().setData(Uri.fromFile(list))));
++            awaitText(a,a.getString(R.string.hash_db_saved),"manual_list_saved");
++            check(store.load().size()==1,"manual_list_saved_on_disk");
++            Files.write(list.toPath(),"malformed".getBytes(StandardCharsets.UTF_8));
++            ui(()->a.onActivityResult(12,Activity.RESULT_OK,new Intent().setData(Uri.fromFile(list))));
++            awaitText(a,"IOException","malformed_list_rejected");
++            check(store.load().containsKey(digest),"failed_import_keeps_old_list");
++        }finally{finishActivity(a);}
++        MainActivity reopened=(MainActivity)launch(MainActivity.class);
++        try {
++            awaitText(reopened,reopened.getString(R.string.mobile_ready),"hash_store_relaunch_ready");
++            ui(()->{
++                button(reopened,R.string.mobile_bases).performClick();
++                check(contains(reopened,reopened.getString(R.string.hash_db_count,51,1)),"manual_list_count_after_restart");
++                check(button(reopened,R.string.hash_db_clear).isEnabled(),"manual_list_clear_enabled");
++                button(reopened,R.string.mobile_scan).performClick();
++                reopened.onActivityResult(11,Activity.RESULT_OK,new Intent().setData(Uri.fromFile(data)));
++            });
++            awaitText(reopened,"Fixture","restored_indicators_match");
++            ui(()->check(contains(reopened,reopened.getString(R.string.review)),"restored_match_review"));
++        }finally{finishActivity(reopened);}
++        Files.write(new File(c.getNoBackupFilesDir(),"manual-hashes-v1.bin").toPath(),new byte[]{0,1});
++        MainActivity damaged=(MainActivity)launch(MainActivity.class);
++        try {
++            awaitText(damaged,damaged.getString(R.string.mobile_ready),"corrupt_store_ready");
++            ui(()->{
++                boolean visible=false;
++                for(View v:views(damaged))if(v instanceof TextView&&v.isShown()&&((TextView)v).getText().toString().equals(damaged.getString(R.string.hash_db_local_error)))visible=true;
++                check(visible,"corrupt_store_warning_visible");
++                button(damaged,R.string.mobile_bases).performClick();
++                check(button(damaged,R.string.hash_db_clear).isEnabled(),"corrupt_store_clear_enabled");
++            });
++        }finally{
++            finishActivity(damaged);store.replace(java.util.Collections.emptyMap(),new AtomicBoolean());
++            Files.deleteIfExists(data.toPath());Files.deleteIfExists(list.toPath());
++        }
++        check(store.load().isEmpty(),"manual_list_cleared_on_disk");
++    }
+     private void scam() {
+         Activity a=launch(ScamActivity.class);
+         try{
+@@ -240,7 +291,7 @@ public class RegressionInstrumentation extends Instrumentation {
+             // Disposable CI only, force Polish + dark UI and test English startup afterward.
+             c.getSharedPreferences("paker-presentation",Context.MODE_PRIVATE).edit().putString("language","pl").putString("theme","dark").commit();
+             c.getSharedPreferences(CertSessionView.PREFERENCES,Context.MODE_PRIVATE).edit().clear().putBoolean(CertSessionView.OFFERED,true).commit();
+-            mainScan();scam();senior();password();certConsent();
++            mainScan();storedHashes();scam();senior();password();certConsent();
+             c.getSharedPreferences("paker-presentation",Context.MODE_PRIVATE).edit().putString("language","en").putString("theme","light").commit();
+             mainScan();
+             result.putString("stream","PAKER_ANDROID_UI_PASS: "+checks+" checks\n");
+diff --git a/android/app/src/main/java/io/github/jkusa87art/security/HashListStore.java b/android/app/src/main/java/io/github/jkusa87art/security/HashListStore.java
+new file mode 100644
+index 0000000..898461b
+--- /dev/null
++++ b/android/app/src/main/java/io/github/jkusa87art/security/HashListStore.java
+@@ -0,0 +1,73 @@
++// GPL-3.0-only. App-private storage of explicitly imported, UNTRUSTED indicators.
++package io.github.jkusa87art.security;
++
++import java.io.*;
++import java.nio.charset.StandardCharsets;
++import java.nio.file.*;
++import java.security.*;
++import java.util.*;
++import java.util.concurrent.atomic.AtomicBoolean;
++
++final class HashListStore {
++    private static final int MAGIC=0x50484c31; // PHL1
++    private static final Object LOCK=new Object();
++    private final Path file;
++
++    HashListStore(File privateDirectory) {
++        file=privateDirectory.toPath().resolve("manual-hashes-v1.bin");
++    }
++
++    // Distinguish a missing list (normal) from broken or unreadable local state.
++    Map<String,String> load() throws Exception {
++        synchronized(LOCK) {
++            try(DataInputStream in=new DataInputStream(new BufferedInputStream(Files.newInputStream(file)))) {
++                if(in.readInt()!=MAGIC)throw new IOException("local_list_format");
++                int size=in.readInt();
++                if(size<0||size>HashScanner.LIST_LIMIT)throw new IOException("local_list_limit");
++                byte[] sum=new byte[32], payload=new byte[size];
++                in.readFully(sum);in.readFully(payload);
++                if(in.read()!=-1||!MessageDigest.isEqual(sum,digest(payload)))throw new IOException("local_list_integrity");
++                return Collections.unmodifiableMap(HashScanner.readList(new ByteArrayInputStream(payload),new AtomicBoolean()));
++            } catch(NoSuchFileException absent) {return Collections.emptyMap();}
++        }
++    }
++
++    // Manual replacement, including an explicit empty list for clearing.
++    // Canonical data only; never retain source paths, comments, or file contents.
++    void replace(Map<String,String> hashes,AtomicBoolean stop) throws Exception {
++        synchronized(LOCK) {
++            check(stop);
++            if(hashes.size()>HashScanner.MAX_ROWS)throw new IOException("list_limit");
++            ByteArrayOutputStream data=new ByteArrayOutputStream();
++            for(Map.Entry<String,String> entry:new TreeMap<>(hashes).entrySet()) {
++                check(stop);
++                byte[] line=(entry.getKey()+"\t"+entry.getValue()+"\n").getBytes(StandardCharsets.UTF_8);
++                if(data.size()+line.length>HashScanner.LIST_LIMIT)throw new IOException("list_limit");
++                data.write(line);
++            }
++            byte[] payload=data.toByteArray();
++            if(!HashScanner.readList(new ByteArrayInputStream(payload),stop).equals(hashes))throw new IOException("local_list_format");
++            Path temp=Files.createTempFile(file.getParent(),"manual-hashes-",".tmp");
++            boolean committed=false;
++            try {
++                try(FileOutputStream output=new FileOutputStream(temp.toFile());
++                    DataOutputStream out=new DataOutputStream(new BufferedOutputStream(output))) {
++                    out.writeInt(MAGIC);out.writeInt(payload.length);out.write(digest(payload));out.write(payload);
++                    out.flush();output.getFD().sync();
++                }
++                check(stop);
++                // No non-atomic fallback: previous valid state survives a failed update.
++                Files.move(temp,file,StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING);
++                committed=true;
++                // Commit point. Caller must report success even if cancelled just after commit.
++            } finally {if(!committed)Files.deleteIfExists(temp);}
++        }
++    }
++
++    private static byte[] digest(byte[] raw)throws GeneralSecurityException {
++        return MessageDigest.getInstance("SHA-256").digest(raw);
++    }
++    private static void check(AtomicBoolean stop)throws InterruptedException {
++        if(stop.get()||Thread.currentThread().isInterrupted())throw new InterruptedException();
++    }
++}
+diff --git a/android/app/src/main/java/io/github/jkusa87art/security/HashScanner.java b/android/app/src/main/java/io/github/jkusa87art/security/HashScanner.java
+index e26ddb3..9abef66 100644
+--- a/android/app/src/main/java/io/github/jkusa87art/security/HashScanner.java
++++ b/android/app/src/main/java/io/github/jkusa87art/security/HashScanner.java
+@@ -1,7 +1,8 @@
+ // GPL-3.0-only. Local read-only scanning of streams provided by Android's picker.
+ package io.github.jkusa87art.security;
+ 
+-import java.io.ByteArrayOutputStream;
++import java.io.FilterInputStream;
++import java.io.InputStreamReader;
+ import java.io.InputStream;
+ import java.io.IOException;
+ import java.nio.charset.StandardCharsets;
+@@ -14,16 +15,69 @@ import java.util.concurrent.atomic.AtomicBoolean;
+ 
+ public final class HashScanner {
+     public static final long FILE_LIMIT = 512L * 1024 * 1024;
+-    private static final int LIST_LIMIT = 16 * 1024 * 1024;
++    static final int LIST_LIMIT = 16 * 1024 * 1024;
++    static final int MAX_ROWS=100_000;
++    private static final int MAX_LINES=MAX_ROWS+1000;
+     static final String EICAR = "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f";
+ 
+-    // A deliberately tiny, historical offline seed, NOT a maintained threat feed.
++    // Historical research indicators, NOT a maintained threat feed.
+     // NCSC, Hexed Noodle, 26 July 2021, metadata table; see docs/ANDROID_HASH_INDICATORS.md.
+     private static final Map<String,String> BUNDLED_INDICATORS;
+     static {
+         Map<String,String> seed=new HashMap<>();
+         seed.put("2365a48f7d6cf6dcc83195f06ea11b93c955c3a491c60b50ba42788917ba22e2","NCSC: Hexed Noodle (2021)");
+         seed.put("98909e68fe603a86de5488b8f8860a33dafdace03eebf56f9d680a84c2b66521","NCSC: Hexed Noodle (2021)");
++        // BEGIN GENERATED ESET RESEARCH HASHES
++        seed.put("016c602caf1731d2d53e7f93dd41c04b26778a65c5c27e64a2f0c2c8d5fb87e0","ESET Research: Kamran");
++        seed.put("05417b82e39c76b0d2582709ff2d643c348837d0434c842d6d80da31e816210a","ESET Research: NGate");
++        seed.put("0cb41557841ff6f314c398250a165706e0b18f93674a7c12f4489018a1661673","ESET Research: AridSpy");
++        seed.put("0ef295b8e4eeb1374d44f9fcf68e28815a7ec8eabb22e3d3ddb5b20d9dc1f4dd","ESET Research: NGate");
++        seed.put("0fe1d40300ed1974391f9d4e15d5f0c95119c11160d096d6571efff8119bf072","ESET Research: NGate");
++        seed.put("13d67a630b8536f27c95a0df268741a27fb08ff0ccd27bb5424a5eeeb0741f52","ESET Research: NGate");
++        seed.put("162f8c6bafe0c343c37f173344c4f6880eaec0aea7b491565db874366b161784","ESET Research: NGate");
++        seed.put("17a16f08108e25af1c8b058adbaca2cada6a93c2d38c9854148f9e9caac76ac3","ESET Research: NGate");
++        seed.put("19df327e7c0ffe8bd883f044c3906424cefe893d50a0d5386e8445668d2dd1e4","ESET Research: AridSpy");
++        seed.put("1b916c486ec621fb66bd4521dddad5df69bd35c4b76a980c0b924babf566cb84","ESET Research: NGate");
++        seed.put("1d126e5904dde3b46175a4aae89eec1fb8a6b80e35b1f473878e5dd288f8aae6","ESET Research: NGate");
++        seed.put("20505a62147fa01fd4e66fd9568725189899456083e17d9a895aeb8274290139","ESET Research: AridSpy");
++        seed.put("22b8e11e8ec946800381942a33b8b317747d14e697cb32e426f3e6fbb5c8ab3b","ESET Research: NGate");
++        seed.put("47430361b57ffdb0384353178e5a46af50595a4adb7474fa19951c7fb7a2868f","ESET Research: AridSpy");
++        seed.put("4b524358dc37e7ffda77573bcee1c8ef9d3183f5cb67e5b19ae7e172bd60163f","ESET Research: GREF / BadBazaar");
++        seed.put("4ebdfa738ef74945f6165e337050889dfa0aad61115b738672bbeda648a59dab","ESET Research: GravityRAT");
++        seed.put("52ff338f0f85c32678e7f614f0ce9ceeeea9e7d9cf4ddc3abb4446a2935949f2","ESET Research: GREF / BadBazaar");
++        seed.put("549d726fe2b775cfdd1304c2d689dfd779731336a3143225dc3c095440f69ed0","ESET Research: GREF / BadBazaar");
++        seed.put("58ccc0f239241cbcd023a5eb0800786a20df9303854e6365ac66b99038c76d72","ESET Research: GREF / BadBazaar");
++        seed.put("5c28134dee20ddff2f35385867cb77727da73183b0aea42ac42a5e32007625e8","ESET Research: NGate");
++        seed.put("6290d860b12c4981180f1acba8277dcd6ff7c50b811c267b80044f32126f8055","ESET Research: AridSpy");
++        seed.put("6a75ce2897a5ade56c4f7e5240cbefe7fc7fde599dd6f95949289a2640e3ad22","ESET Research: NGate");
++        seed.put("6e3eea7fb31b8e81026021307247f6eecc5b7f97f35e900796f4786746cde3b8","ESET Research: NGate");
++        seed.put("750886cf50faa37df1b9eb4ae48af1758d35badf8269242e310ec4db1ac1d6e5","ESET Research: AridSpy");
++        seed.put("7aac86b914b56baebf002e4f4ab93f5145be77fe99fcba8bb2845b1058bb203e","ESET Research: AridSpy");
++        seed.put("89ea177e5043876829228a5b5f736b43b8215480ab646592be808d2708f8c9b0","ESET Research: AridSpy");
++        seed.put("8c93845d33f36a96a72deb5d0a07a9be93589461dd3bce8c87293d82d18459af","ESET Research: NGate");
++        seed.put("914b290675a688bb63ff147104b170afffd1c20e602ede16c45e40d03381ea7d","ESET Research: AridSpy");
++        seed.put("95d906dca5a3be5cf066268662b3c953860e54e9cdcfcd427faf0aaa9cb62bad","ESET Research: NGate");
++        seed.put("9bad10b87be2a9b52ea5778036eef5a6fd43527e5140596d0e9b0481fec6b88d","ESET Research: NGate");
++        seed.put("9d3f0d7a99c12c031b92f855c32971de7bd6bacdbff0b54482ecfe75497662d5","ESET Research: NGate");
++        seed.put("a4e74f74e675a08fdf8e0b55d5da59af8f1c67a2820c97ba6c6790b29589663d","ESET Research: AridSpy");
++        seed.put("b028c30f784919c53a74089b5eee6a554fb9b9c7dd914f2d0a434dd2aacf4a0a","ESET Research: NGate");
++        seed.put("b13a41d094c4d26b413c3dc1c7d180a9e164f599964e114a78e2bb219c578f2e","ESET Research: NGate");
++        seed.put("b696f443fa40dbbb775ade3645c9e7ab0976dc14d9b36d5ab0851ab39a20999e","ESET Research: AridSpy");
++        seed.put("cace16a3ef7594ac9881a5a3baa3426b30a4d8c5f0f5caf378946f6ca72a4868","ESET Research: AridSpy");
++        seed.put("caf0a39318cfc1e65eae773a28de62ce08b7cf1b9d4264e843576165411e2a84","ESET Research: GravityRAT");
++        seed.put("d6140ef329f2a8f141a05055b1d583a40dc9f5b26b00c63c72c7ebd82fa3c7ec","ESET Research: AridSpy");
++        seed.put("daf3d2cb6f1bbb7c8d1cfb5fc0db23afc304a622ebb24aa940228be691bcda2d","ESET Research: GREF / BadBazaar");
++        seed.put("ddb91e692d0276684ac1a8af5f9ce5215fe53175c5918ce76906d45cfc2c7a03","ESET Research: AridSpy");
++        seed.put("ddd9e5cfa9e1ddd8d849baef2b487a1608d1695f44c70f246c101de1275887dd","ESET Research: NGate");
++        seed.put("e19a7c8e4994ea4ed680136c9e3a6fff7b82c72f5743952821a446b6cb830f06","ESET Research: NGate");
++        seed.put("e494ce6af136876cba1adfe3f9d6e151f1dcf9a38059897cfb509e30e12b8c7b","ESET Research: NGate");
++        seed.put("e9edf3dce24f4e5057f56a3a68c8f4bc3528158e4431be64c031b7a738b312ab","ESET Research: GravityRAT");
++        seed.put("f19a8bd4ebd1ef6c60f3e83d04638beb5ef4a51b01fa6d5a68d565bdf0b46219","ESET Research: NGate");
++        seed.put("f4ddfd426440829bcbbbe789cb0c18fa3a23798eb5643f1c88b7986390b3d648","ESET Research: AridSpy");
++        seed.put("f4f39a97845c67f655e7fd69aa5bb1b1809054bdebc7cd06cec86345e93e1d65","ESET Research: NGate");
++        seed.put("f56170fc141e2fce7449a01af9bda7b22b8909b6c8eaf698e5a149e3da75eeac","ESET Research: NGate");
++        seed.put("f636a7a0c57061536c0c7ad6f02d9e3b1b1b91189b9bb8e6fc763d31e940c2b5","ESET Research: NGate");
++        // END GENERATED ESET RESEARCH HASHES
+         BUNDLED_INDICATORS=Collections.unmodifiableMap(seed);
+     }
+     public static int bundledCount() {return BUNDLED_INDICATORS.size();}
+@@ -83,29 +137,63 @@ public final class HashScanner {
+     }
+ 
+     public static Map<String,String> readList(InputStream in,AtomicBoolean stop) throws Exception {
+-        ByteArrayOutputStream out=new ByteArrayOutputStream();
+-        byte[] buffer=new byte[65536];
+-        int n;
+-        while((n=in.read(buffer))!=-1) {
+-            check(stop);
+-            if(out.size()+n>LIST_LIMIT) throw new IOException("list_limit");
+-            out.write(buffer,0,n);
+-        }
+-        String text=StandardCharsets.UTF_8.newDecoder().decode(java.nio.ByteBuffer.wrap(out.toByteArray())).toString();
+-        if(text.startsWith("\uFEFF")) text=text.substring(1);
++        check(stop);
++        // Stream within hard byte, line, and entry limits (avoid splitting a
++        // hostile 16 MiB list into millions of temporary strings).
++        InputStream bounded=new FilterInputStream(in) {
++            private long total=0;
++            private void count(int n)throws IOException {
++                if(n>0&&(total+=n)>LIST_LIMIT)throw new IOException("list_limit");
++            }
++            @Override public int read(byte[] b,int off,int len)throws IOException {
++                int n=super.read(b,off,len);count(n);return n;
++            }
++            @Override public int read()throws IOException {
++                int n=super.read();if(n!=-1)count(1);return n;
++            }
++        };
++        InputStreamReader reader=new InputStreamReader(bounded,StandardCharsets.UTF_8.newDecoder());
+         Map<String,String> result=new HashMap<>();
+-        for(String line:text.split("\\R")) {
++        char[] chunk=new char[8192];
++        StringBuilder line=new StringBuilder();
++        boolean first=true, cr=false;
++        int n, lines=0;
++        while((n=reader.read(chunk))!=-1) {
+             check(stop);
+-            if(line.trim().isEmpty() || line.trim().startsWith("#")) continue;
+-            String[] parts=line.split("\\t",-1);
+-            String hash=parts[0].trim().toLowerCase(Locale.ROOT);
+-            if(parts.length!=2 || !hash.matches("[0-9a-f]{64}") || parts[1].trim().isEmpty()
+-                    || parts[1].length()>160 || parts[1].matches(".*[\\p{Cntrl}].*"))
+-                throw new IOException("invalid_hash_list");
+-            String label=parts[1].trim();
+-            if(result.containsKey(hash) && !result.get(hash).equals(label)) throw new IOException("duplicate_hash");
+-            result.put(hash,label);
++            for(int i=0;i<n;i++) {
++                char c=chunk[i];
++                if(first){first=false;if(c=='\uFEFF')continue;}
++                if(cr&&c!='\n')throw new IOException("invalid_hash_list");
++                if(c=='\r'){cr=true;continue;}
++                if(c=='\n'){
++                    cr=false;
++                    if(++lines>MAX_LINES)throw new IOException("list_limit");
++                    parseLine(line.toString(),result);line.setLength(0);
++                } else {
++                    if(line.length()>=1024)throw new IOException("list_limit");
++                    line.append(c);
++                }
++            }
++        }
++        check(stop);
++        if(cr)throw new IOException("invalid_hash_list");
++        if(line.length()>0){
++            if(++lines>MAX_LINES)throw new IOException("list_limit");
++            parseLine(line.toString(),result);
+         }
+         return result;
+     }
++
++    private static void parseLine(String line,Map<String,String> result)throws IOException {
++        if(line.trim().isEmpty()||line.trim().startsWith("#"))return;
++        String[] parts=line.split("\\t",-1);
++        String hash=parts[0].trim().toLowerCase(Locale.ROOT);
++        if(parts.length!=2||!hash.matches("[0-9a-f]{64}")||parts[1].trim().isEmpty()
++            ||parts[1].length()>160||parts[1].codePoints().anyMatch(c->Character.isISOControl(c)||Character.getType(c)==Character.FORMAT||Character.getType(c)==Character.LINE_SEPARATOR||Character.getType(c)==Character.PARAGRAPH_SEPARATOR))
++            throw new IOException("invalid_hash_list");
++        String label=parts[1].trim();
++        if(result.containsKey(hash)&&!result.get(hash).equals(label))throw new IOException("duplicate_hash");
++        if(!result.containsKey(hash)&&result.size()>=MAX_ROWS)throw new IOException("list_limit");
++        result.put(hash,label);
++    }
+ }
+diff --git a/android/app/src/main/java/io/github/jkusa87art/security/MainActivity.java b/android/app/src/main/java/io/github/jkusa87art/security/MainActivity.java
+index 6a4258c..3d5884b 100644
+--- a/android/app/src/main/java/io/github/jkusa87art/security/MainActivity.java
++++ b/android/app/src/main/java/io/github/jkusa87art/security/MainActivity.java
+@@ -25,16 +25,18 @@ import java.util.concurrent.atomic.AtomicBoolean;
+ 
+ public final class MainActivity extends PakerActivity {
+     private static final int CHOOSE_FILE=11, CHOOSE_HASHES=12;
+-    private TextView status, details, database, emptyResults, resultCaveat;
++    private TextView status, details, database, emptyResults, resultCaveat, scanDatabaseWarning;
+     private ScrollView scroll;
+     private final LinearLayout[] pages=new LinearLayout[3];
+     private final Button[] navigation=new Button[3];
+     private int selectedPage;
+-    private Button scan, list, cancel;
++    private Button scan, list, cancel, clearList;
+     private CheckBox aiLab;
+     private CertSessionView cert;
+     private ProgressBar progress;
+     private Map<String,String> hashes=Collections.emptyMap();
++    private HashListStore hashStore;
++    private boolean loading=true, hashStoreUnreadable=false;
+     private AtomicBoolean stop=new AtomicBoolean();
+     private volatile boolean busy=false;
+     private volatile boolean destroyed=false;
+@@ -60,6 +62,7 @@ public final class MainActivity extends PakerActivity {
+         status=label(hero,R.string.mobile_ready,23,true);
+         status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+         label(hero,R.string.engine_off,14,false);
++        scanDatabaseWarning=label(hero,R.string.hash_db_local_error,14,false);warningStyle(scanDatabaseWarning);
+         scan=action(hero,R.string.files,true,v->choose(CHOOSE_FILE));
+         Button link=action(hero,R.string.url_check,false,v->checkLink());
+         cancel=action(hero,R.string.cancel,false,v->cancelScan());
+@@ -79,6 +82,7 @@ public final class MainActivity extends PakerActivity {
+         database=label(engines,0,14,false);
+         label(engines,R.string.hash_db_historical,14,false);
+         list=action(engines,R.string.hashes,false,v->choose(CHOOSE_HASHES));
++        clearList=action(engines,R.string.hash_db_clear,false,v->confirmClearList());
+         action(engines,R.string.hash_db_source,false,v->showHashSource());
+         LinearLayout warnings=card(pages[1]);label(warnings,R.string.module_url,18,true);
+         cert=new CertSessionView(this,warnings);
+@@ -107,7 +111,9 @@ public final class MainActivity extends PakerActivity {
+             LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,-2,1f);lp.setMargins(dp(2),0,dp(2),0);nav.addView(b,lp);
+         }
+         root.addView(nav,new LinearLayout.LayoutParams(-1,-2));
+-        setContentView(root);selectPage(0);updateButtons();
++        setContentView(root);selectPage(0);
++        hashStore=new HashListStore(getNoBackupFilesDir());
++        loadStoredHashes();
+     }
+     private void selectPage(int page){
+         if(busy&&page!=0)return;
+@@ -121,7 +127,8 @@ public final class MainActivity extends PakerActivity {
+     }
+     @Override public void onBackPressed(){if(selectedPage!=0&&!busy)selectPage(0);else super.onBackPressed();}
+     @Override protected boolean presentationAllowed(){return !busy;}
+-    @Override protected boolean presentationHasSession(){return !hashes.isEmpty()||(details!=null&&details.length()>0);}
++    @Override protected boolean presentationHasSession(){return details!=null&&details.length()>0;}
++    @Override protected int presentationResetMessage(){return R.string.hash_db_presentation_reset;}
+     private void checkLink() {
+         EditText field=new EditText(this);
+         field.setSingleLine(true); field.setSaveEnabled(false);
+@@ -150,16 +157,24 @@ public final class MainActivity extends PakerActivity {
+             }).setOnDismissListener(d->field.setText("")).show();
+     }
+     private void showHashSource() {
++        String attribution=getString(R.string.hash_db_attribution);
++        try(InputStream in=getResources().openRawResource(R.raw.eset_ioc_license)) {
++            java.io.ByteArrayOutputStream bytes=new java.io.ByteArrayOutputStream();
++            byte[] buffer=new byte[2048];int n;
++            while((n=in.read(buffer))!=-1)bytes.write(buffer,0,n);
++            attribution+="\n\n"+new String(bytes.toByteArray(),java.nio.charset.StandardCharsets.UTF_8);
++        } catch(java.io.IOException e){attribution+="\n\n"+getString(R.string.hash_db_license_error);}
+         AlertDialog dialog=new AlertDialog.Builder(this).setTitle(R.string.hash_db_source)
+-            .setMessage(R.string.hash_db_attribution).setPositiveButton(android.R.string.ok,null).show();
++            .setMessage(attribution).setPositiveButton(android.R.string.ok,null).show();
+         TextView message=dialog.findViewById(android.R.id.message);
+         // Fixed provenance URLs, copyable; no network request unless the user opens a URL.
+         if(message!=null) message.setTextIsSelectable(true);
+     }
+     private void updateButtons() {
+         aiLab.setEnabled(!busy);
+-        scan.setEnabled(!busy); list.setEnabled(!busy); cancel.setEnabled(busy);
+-        cancel.setVisibility(busy?View.VISIBLE:View.GONE);
++        scan.setEnabled(!busy); list.setEnabled(!busy); clearList.setEnabled(!busy&&(!hashes.isEmpty()||hashStoreUnreadable));
++        cancel.setEnabled(busy&&!loading);
++        cancel.setVisibility(busy&&!loading?View.VISIBLE:View.GONE);
+         for(int i=0;i<navigation.length;i++)navigation[i].setEnabled(!busy||i==0);
+         boolean hasDetails=details.length()>0;
+         details.setVisibility(hasDetails?View.VISIBLE:View.GONE);
+@@ -168,7 +183,44 @@ public final class MainActivity extends PakerActivity {
+         resultCaveat.setVisibility(unknown?View.VISIBLE:View.GONE);
+         status.setTextColor(unknown||busy||status.getText().toString().equals(getString(R.string.incomplete))||status.getText().toString().equals(getString(R.string.review))?warningText():primaryText());
+         progress.setVisibility(busy?View.VISIBLE:View.GONE);
+-        database.setText(getString(R.string.engine_off)+"\n"+getString(R.string.hash_db_count,HashScanner.bundledCount(),hashes.size()));
++        String dbState=loading?getString(R.string.hash_db_loading):getString(R.string.hash_db_count,HashScanner.bundledCount(),hashes.size());
++        database.setText(getString(R.string.engine_off)+"\n"+dbState+(hashStoreUnreadable?"\n"+getString(R.string.hash_db_local_error):""));
++        scanDatabaseWarning.setVisibility(hashStoreUnreadable?View.VISIBLE:View.GONE);
++    }
++    private void loadStoredHashes() {
++        busy=true;loading=true;status.setText(R.string.hash_db_loading);updateButtons();
++        new Thread(()->{
++            Map<String,String> loaded=Collections.emptyMap();
++            boolean failed=false;
++            try {loaded=hashStore.load();}catch(Exception e){failed=true;}
++            final Map<String,String> result=loaded;final boolean bad=failed;
++            runOnUiThread(()->{
++                if(destroyed)return;
++                hashes=result;hashStoreUnreadable=bad;loading=false;busy=false;
++                status.setText(R.string.mobile_ready);updateButtons();
++            });
++        },"paker-hash-load").start();
++    }
++    private void confirmClearList() {
++        if(busy)return;
++        new AlertDialog.Builder(this).setTitle(R.string.hash_db_clear)
++            .setMessage(R.string.hash_db_clear_confirm).setNegativeButton(R.string.cancel,null)
++            .setPositiveButton(android.R.string.ok,(d,w)->{
++                if(busy)return;
++                selectPage(0);busy=true;stop=new AtomicBoolean();final AtomicBoolean token=stop;
++                status.setText(R.string.scanning);details.setText("");updateButtons();
++                new Thread(()->{
++                    boolean committed=false;
++                    try{hashStore.replace(Collections.emptyMap(),token);committed=true;}catch(Exception e){/* No state change on failure. */}
++                    final boolean saved=committed;
++                    runOnUiThread(()->{
++                        if(destroyed)return;busy=false;
++                        if(saved){hashes=Collections.emptyMap();hashStoreUnreadable=false;status.setText(R.string.hash_db_removed);}
++                        else status.setText(token.get()?R.string.cancelled:R.string.incomplete);
++                        updateButtons();
++                    });
++                },"paker-hash-clear").start();
++            }).show();
+     }
+     private void choose(int request) {
+         if(busy) return;
+@@ -197,8 +249,12 @@ public final class MainActivity extends PakerActivity {
+                 if(input==null) throw new java.io.IOException("no_stream");
+                 activeStream=input;
+                 if(token.get()) throw new InterruptedException();
+-                if(request==CHOOSE_HASHES) imported=HashScanner.readList(input,token);
+-                else output=HashScanner.scan(input,hashes,token,useAI);
++                if(request==CHOOSE_HASHES) {
++                    Map<String,String> parsed=HashScanner.readList(input,token);
++                    if(parsed.isEmpty())throw new java.io.IOException("empty_list");
++                    hashStore.replace(parsed,token);
++                    imported=Collections.unmodifiableMap(parsed);
++                } else output=HashScanner.scan(input,hashes,token,useAI);
+             } catch(Exception e) {
+                 error=e.getClass().getSimpleName();
+             } finally { activeStream=null; }
+@@ -208,11 +264,13 @@ public final class MainActivity extends PakerActivity {
+             runOnUiThread(()->{
+                 if(destroyed) return;
+                 busy=false;
+-                if(token.get()) status.setText(R.string.cancelled);
++                // Once the atomic replacement committed, report success even if
++                // cancellation or lifecycle shutdown arrived just after commit.
++                if(finalImported!=null) {
++                    hashes=finalImported;hashStoreUnreadable=false;status.setText(R.string.hash_db_saved);
++                } else if(token.get()) status.setText(R.string.cancelled);
+                 else if(finalError!=null) {
+                     status.setText(R.string.incomplete); details.setText(finalError);
+-                } else if(finalImported!=null) {
+-                    hashes=finalImported; status.setText(R.string.mobile_ready);
+                 } else if(finalOutput!=null) {
+                     int id=getResources().getIdentifier(finalOutput.state,"string",getPackageName());
+                     status.setText(id==0?R.string.incomplete:id);
+diff --git a/android/app/src/main/java/io/github/jkusa87art/security/PakerActivity.java b/android/app/src/main/java/io/github/jkusa87art/security/PakerActivity.java
+index e7fb0b2..92d6d61 100644
+--- a/android/app/src/main/java/io/github/jkusa87art/security/PakerActivity.java
++++ b/android/app/src/main/java/io/github/jkusa87art/security/PakerActivity.java
+@@ -114,6 +114,7 @@ abstract class PakerActivity extends Activity {
+     }
+     protected boolean presentationAllowed(){return true;}
+     protected boolean presentationHasSession(){return false;}
++    protected int presentationResetMessage(){return R.string.presentation_reset;}
+     private String currentLanguage(){
+         String value=choice(presentation(),"language",CODES);
+         if("system".equals(value)){
+@@ -128,7 +129,7 @@ abstract class PakerActivity extends Activity {
+         if(presentationHasSession()){
+             // A screen recreation intentionally does not retain private results.
+             new AlertDialog.Builder(this).setTitle(R.string.settings)
+-                .setMessage(R.string.presentation_reset)
++                .setMessage(presentationResetMessage())
+                 .setNegativeButton(R.string.cancel,null)
+                 .setPositiveButton(android.R.string.ok,(d,w)->change.run()).show();
+         }else change.run();
+diff --git a/android/app/src/main/res/raw/eset_ioc_license.txt b/android/app/src/main/res/raw/eset_ioc_license.txt
+new file mode 100644
+index 0000000..c37ba14
+--- /dev/null
++++ b/android/app/src/main/res/raw/eset_ioc_license.txt
+@@ -0,0 +1,23 @@
++Copyright (c) 2014-2018 ESET spol. s r.o.
++All rights reserved.
++
++Redistribution and use in source and binary forms, with or without
++modification, are permitted provided that the following conditions are met:
++
++1. Redistributions of source code must retain the above copyright notice, this
++list of conditions and the following disclaimer.
++
++2. Redistributions in binary form must reproduce the above copyright notice,
++this list of conditions and the following disclaimer in the documentation
++and/or other materials provided with the distribution.
++
++THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
++AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
++IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
++DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
++FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
++DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
++SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
++CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
++OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
++OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+diff --git a/android/app/src/main/res/values-pl/hash_indicators.xml b/android/app/src/main/res/values-pl/hash_indicators.xml
+index 7dd8dbf..60debc3 100644
+--- a/android/app/src/main/res/values-pl/hash_indicators.xml
++++ b/android/app/src/main/res/values-pl/hash_indicators.xml
+@@ -1,7 +1,15 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="hash_db_count">SHA-256: %1$d wbudowane · %2$d importowane + EICAR (test)</string>
+-    <string name="hash_db_historical">Wbudowane wskaźniki są historyczne (2021), a nie aktualną bazą zagrożeń. Importowane listy działają tylko w bieżącej sesji. Brak trafienia nie oznacza bezpieczeństwa.</string>
++    <string name="hash_db_count">SHA-256: %1$d wbudowane · %2$d niezweryfikowane + EICAR (test)</string>
++    <string name="hash_db_historical">Wbudowane wskaźniki badawcze (NCSC 2021 i zbiór ESET) nie są aktualną bazą zagrożeń. Ręczny import zastępuje poprzednią listę i pozostaje lokalnie na urządzeniu. Lista nie jest zweryfikowana. Brak trafienia nie oznacza bezpieczeństwa.</string>
+     <string name="hash_db_source">Źródła i licencja wskaźników</string>
+-    <string name="hash_db_attribution">Brytyjskie National Cyber Security Centre (NCSC), raport Hexed Noodle, 26 lipca 2021. Tylko dwa historyczne skróty SHA-256 dla Androida. Brak powiązania z NCSC i rekomendacji NCSC.\n\nContains public sector information licensed under the Open Government Licence v3.0.\n\nRaport: https://www.ncsc.gov.uk/static-assets/documents/malware-analysis-reports/hexed-noodle/NCSC-MAR-Hexed-Noodle.pdf\n\nLicencja: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/</string>
++    <string name="hash_db_attribution">Brytyjskie National Cyber Security Centre (NCSC), raport Hexed Noodle, 26 lipca 2021. Dwa historyczne skróty SHA-256 dla Androida. Brak powiązania z NCSC i rekomendacji NCSC.\n\nContains public sector information licensed under the Open Government Licence v3.0.\n\nRaport: https://www.ncsc.gov.uk/static-assets/documents/malware-analysis-reports/hexed-noodle/NCSC-MAR-Hexed-Noodle.pdf\n\nLicencja: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/\n\nESET Research: 49 wskaźników SHA-256 z pięciu folderów badań dotyczących Androida, migawka zweryfikowana 21 grudnia 2026. BSD-2-Clause. Brak powiązania, rekomendacji i automatycznej aktualizacji tej bazy.\nŹródło: https://github.com/eset/malware-ioc</string>
++    <string name="hash_db_clear">Usuń importowaną listę</string>
++    <string name="hash_db_clear_confirm">Usunąć wszystkie ręcznie importowane wskaźniki? Wbudowane wskaźniki i pozostałe ustawienia ochrony pozostaną bez zmian.</string>
++    <string name="hash_db_loading">Wczytywanie lokalnej listy wskaźników…</string>
++    <string name="hash_db_local_error">Nie można odczytać zapisanej listy. Dostępne są tylko wbudowane wskaźniki. Zaimportuj ponownie lub usuń uszkodzoną listę.</string>
++    <string name="hash_db_saved">Lista ręczna zapisana na urządzeniu</string>
++    <string name="hash_db_removed">Lista ręczna usunięta</string>
++    <string name="hash_db_presentation_reset">Zmiana wyglądu lub języka wyczyści bieżące wyniki. Zapisana lista pozostanie. Kontynuować?</string>
++    <string name="hash_db_license_error">Nie można wyświetlić dołączonej licencji ESET.</string>
+ </resources>
+diff --git a/android/app/src/main/res/values/hash_indicators.xml b/android/app/src/main/res/values/hash_indicators.xml
+index 25207d7..c0496ce 100644
+--- a/android/app/src/main/res/values/hash_indicators.xml
++++ b/android/app/src/main/res/values/hash_indicators.xml
+@@ -1,7 +1,15 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="hash_db_count">SHA-256: %1$d built-in · %2$d imported + EICAR (test)</string>
+-    <string name="hash_db_historical">Built-in indicators are historical (2021), not a current threat database. Imported lists are session-only. No match is not proof of safety.</string>
++    <string name="hash_db_count">SHA-256: %1$d built-in · %2$d unverified + EICAR (test)</string>
++    <string name="hash_db_historical">Built-in research indicators (NCSC 2021 and ESET snapshot) are not a current threat database. Manual imports replace the previous list and remain offline on this device. They are not verified. No match is not proof of safety.</string>
+     <string name="hash_db_source">Indicator sources and licence</string>
+-    <string name="hash_db_attribution">UK National Cyber Security Centre (NCSC), Hexed Noodle, 26 July 2021. Two historical Android SHA-256 indicators only. No affiliation or endorsement.\n\nContains public sector information licensed under the Open Government Licence v3.0.\n\nReport: https://www.ncsc.gov.uk/static-assets/documents/malware-analysis-reports/hexed-noodle/NCSC-MAR-Hexed-Noodle.pdf\n\nLicence: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/</string>
++    <string name="hash_db_attribution">UK National Cyber Security Centre (NCSC), Hexed Noodle, 26 July 2021. Two historical Android SHA-256 indicators. No affiliation or endorsement.\n\nContains public sector information licensed under the Open Government Licence v3.0.\n\nReport: https://www.ncsc.gov.uk/static-assets/documents/malware-analysis-reports/hexed-noodle/NCSC-MAR-Hexed-Noodle.pdf\n\nLicence: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/\n\nESET Research: 49 SHA-256 indicators from five Android-related research folders, snapshot verified 21 December 2026. BSD-2-Clause. No affiliation, endorsement or automated feed.\nSource: https://github.com/eset/malware-ioc</string>
++    <string name="hash_db_clear">Clear imported list</string>
++    <string name="hash_db_clear_confirm">Remove all manually imported indicators? Built-in indicators and other protection settings are not affected.</string>
++    <string name="hash_db_loading">Loading local indicator list…</string>
++    <string name="hash_db_local_error">Could not read the saved manual list. Only built-in indicators are available. Re-import or clear the damaged list.</string>
++    <string name="hash_db_saved">Manual list saved on this device</string>
++    <string name="hash_db_removed">Manual list cleared</string>
++    <string name="hash_db_presentation_reset">Changing presentation clears current scan results. The saved manual list remains. Continue?</string>
++    <string name="hash_db_license_error">Could not display the bundled ESET licence.</string>
+ </resources>
+diff --git a/dev/export_android_indicators.py b/dev/export_android_indicators.py
+new file mode 100644
+index 0000000..6b85f44
+--- /dev/null
++++ b/dev/export_android_indicators.py
+@@ -0,0 +1,73 @@
++"""Generate Android review-only historical research indicators from pinned source blobs.
++
++No network, no source key, no malware downloads. A maintainer can replace the
++five snapshots and their independent provenance pins after reviewing upstream
++changes. This generator never fetches or implicitly trusts a moving branch.
++"""
++from pathlib import Path
++import argparse
++import hashlib
++import json
++import re
++
++ROOT = Path(__file__).resolve().parents[1]
++DATA = ROOT / "third_party/eset-ioc"
++TARGET = ROOT / "android/app/src/main/java/io/github/jkusa87art/security/HashScanner.java"
++LICENSE = ROOT / "android/app/src/main/res/raw/eset_ioc_license.txt"
++BEGIN = "        // BEGIN GENERATED ESET RESEARCH HASHES\n"
++END = "        // END GENERATED ESET RESEARCH HASHES"
++ALLOWED = {"aridspy": "AridSpy", "gref": "GREF / BadBazaar", "kamran": "Kamran",
++           "gravityrat": "GravityRAT", "ngate": "NGate"}
++
++def git_blob(data):
++    return hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
++
++def checked_rows():
++    index = json.loads((DATA / "sources.json").read_text())
++    if index["license"] != "BSD-2-Clause" or index["repository"] != "https://github.com/eset/malware-ioc":
++        raise ValueError("unexpected_source")
++    if git_blob(LICENSE.read_bytes()) != index["license_git_blob"]:
++        raise ValueError("license_pin")
++    seen_sources, entries = set(), {}
++    for item in index["sources"]:
++        name = item["local"].removesuffix(".sha256")
++        if name not in ALLOWED or name in seen_sources or item["local"] != f"{name}.sha256" or item["path"] != f"{name}/samples.sha256" or item["label"] != ALLOWED[name]:
++            raise ValueError("source_not_reviewed")
++        seen_sources.add(name)
++        raw = (DATA / item["local"]).read_bytes()
++        if len(raw) > 1024 * 1024 or git_blob(raw) != item["git_blob"]:
++            raise ValueError("source_blob_pin")
++        hashes = raw.decode("ascii").splitlines()
++        if not hashes or len(hashes) != item["count"]:
++            raise ValueError("source_count")
++        for value in hashes:
++            if not re.fullmatch(r"[a-fA-F0-9]{64}", value):
++                raise ValueError("bad_digest")
++            value = value.lower()
++            if value in entries:
++                raise ValueError("duplicate_digest")
++            entries[value] = "ESET Research: " + ALLOWED[name]
++    if seen_sources != set(ALLOWED):
++        raise ValueError("source_missing")
++    return entries
++
++def generate(check=False):
++    data = checked_rows()
++    original = TARGET.read_text()
++    before, mid = original.split(BEGIN)
++    _, after = mid.split(END)
++    # Prevent an ESET source from relabeling NCSC or EICAR.
++    if any(h in before for h in data):
++        raise ValueError("built_in_collision")
++    generated = before + BEGIN + "".join(f'        seed.put("{h}","{label}");\n' for h, label in sorted(data.items())) + END + after
++    if check and generated != original:
++        raise ValueError("generated_source_stale")
++    if not check:
++        TARGET.write_text(generated)
++    return len(data)
++
++if __name__ == "__main__":
++    parser = argparse.ArgumentParser()
++    parser.add_argument("--check", action="store_true")
++    args = parser.parse_args()
++    print("Verified ESET research indicators:", generate(args.check))
+diff --git a/docs/ANDROID_HASH_INDICATORS.md b/docs/ANDROID_HASH_INDICATORS.md
+index e724f24..bb0d415 100644
+--- a/docs/ANDROID_HASH_INDICATORS.md
++++ b/docs/ANDROID_HASH_INDICATORS.md
+@@ -12,8 +12,32 @@ Brak powiązania z NCSC ani jego rekomendacji.
+ - Nie zawiera plików malware ani adresów infrastruktury przestępczej.
+ - Trafienie daje wynik Do sprawdzenia, nigdy automatyczne usunięcie.
+ - Brak trafienia nadal oznacza Nieznany. EICAR jest osobno oznaczony jako test.
+-- Import własnej listy jest wyłącznie sesyjny; nie może przesłonić wbudowanego źródła.
++- Od kandydata versionCode 24 import własnej listy jest trwały w prywatnym katalogu no-backup, nie może przesłonić wbudowanego źródła. Nie jest listą zweryfikowaną przez wydawcę.
+ - Lista CERT Polska jest odrębnym, aktualizowanym źródłem domen i nie jest bazą plików.
+ - Rozbudowa bazy wymaga zweryfikowanego prawa do dystrybucji, osobno autoryzowanego
+   źródła, podpisanego manifestu, weryfikacji integralności, ograniczeń rozmiaru,
+   kontroli wieku i wycofywania wskaźników. Nie oznaczać tej funkcji jako gotowej.
++
++## Lokalna lista ręczna (versionCode 24)
++
++- Ręczny import TSV zastępuje poprzednią listę dopiero po weryfikacji formatu i atomowym zapisie. Pusty import jest odrzucany; osobny przycisk usuwa listę po potwierdzeniu.
++- Zapisywany jest wyłącznie kanoniczny TSV (skróty, etykiety, bez ścieżki źródła i komentarzy), w kontenerze z nagłówkiem, rozmiarem i SHA-256. Weryfikacja integralności przy każdym wczytaniu wykrywa przypadkowe uszkodzenie, nie zapewnia autentyczności przeciw procesowi mogącemu zapisać ten katalog.
++- Limit 16 MiB, 100 000 unikatowych wpisów, 101 000 wierszy i 1 024 jednostki UTF-16 na wiersz; brak znaków sterujących i formatujących w etykietach. Import odbywa się w tle; skaner czeka na wczytanie listy.
++- Dane są zapisywane z fsync i atomową zamianą w katalogu aplikacji bez mechanizmu nieatomowego zapisu awaryjnego; awaria zasilania lub uszkodzenie całego katalogu nie są objęte gwarancją. Anulowanie przed punktem zatwierdzenia nie nadpisuje listy. Po zatwierdzeniu operacja jest traktowana jako udana.
++- Uszkodzony stan nie jest aktywowany, interfejs wyświetla problem. Dotychczasowe ustawienia CERT i AI Lab pozostają odrębne. Nie zapisujemy wyników skanowania.
++- Jeszcze nie ma automatycznie pobieranej, podpisanej bazy dynamicznej. Lista ręczna nie może udawać aktualnej komercyjnej ochrony.
++
++## Zbiór badawczy ESET (versionCode 24)
++
++Dodatkowe 49 skrótów z pięciu katalogów (AridSpy, GREF/BadBazaar, Kamran,
++GravityRAT, NGate) w [repozytorium badawczym ESET](https://github.com/eset/malware-ioc).
++Zachowano oryginalne pliki, licencję BSD-2-Clause oraz identyfikatory Git blob
++w `third_party/eset-ioc/sources.json`. Pełna licencja jest również wbudowana
++w aplikację. Dane to wskaźniki badań dotyczących Androida, a nie gwarancja,
++że każdy wariant APK będzie wykryty. Razem z NCSC: 51 unikatowych skrótów
++dostępnych offline; każdy trafiony plik otrzymuje tylko status do sprawdzenia.
++
++Po ręcznym przeglądzie nowego źródłowego zestawu i przypięciu nowego blobu
++`python dev/export_android_indicators.py` odtwarza kod, a `--check` wykrywa
++zmianę danych bez przeglądu albo niespójny kod. Nie pobiera próbek, nie
++pobiera danych na telefon i nie podszywa się pod aktualizowaną bazę ESET.
+diff --git a/tests/java/HashListStoreTest.java b/tests/java/HashListStoreTest.java
+new file mode 100644
+index 0000000..ebdf6d1
+--- /dev/null
++++ b/tests/java/HashListStoreTest.java
+@@ -0,0 +1,61 @@
++package io.github.jkusa87art.security;
++
++import java.io.*;
++import java.nio.charset.StandardCharsets;
++import java.nio.file.*;
++import java.util.*;
++import java.util.concurrent.atomic.AtomicBoolean;
++
++public final class HashListStoreTest {
++    private static int checks=0;
++    private static void check(boolean yes){if(!yes)throw new AssertionError("case "+(checks+1));checks++;}
++    interface Operation {void run()throws Exception;}
++    static void refuses(Operation op)throws Exception {
++        try{op.run();throw new AssertionError("expected rejection");}
++        catch(IOException|InterruptedException expected){checks++;}
++    }
++    static ByteArrayInputStream stream(String s){return new ByteArrayInputStream(s.getBytes(StandardCharsets.UTF_8));}
++    public static void main(String[] args)throws Exception{
++        Path dir=Files.createTempDirectory("paker-list-test");
++        Path path=dir.resolve("manual-hashes-v1.bin");
++        AtomicBoolean stop=new AtomicBoolean();
++        String a="ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad";
++        String b="0000000000000000000000000000000000000000000000000000000000000000";
++        Map<String,String> one=Collections.singletonMap(a,"Fixture");
++        Map<String,String> two=Collections.singletonMap(b,"Other");
++        try {
++            HashListStore store=new HashListStore(dir.toFile());
++            check(store.load().isEmpty());
++            check(HashScanner.readList(stream("\uFEFF# comment\r\n"+a+"\tFixture\r\n"),stop).equals(one));
++            store.replace(one,stop);
++            check(new HashListStore(dir.toFile()).load().equals(one));
++            check(HashScanner.scan(stream("abc"),store.load(),stop).state.equals("review"));
++            byte[] baseline=Files.readAllBytes(path);
++            stop.set(true);
++            refuses(()->store.replace(two,stop));
++            check(Arrays.equals(baseline,Files.readAllBytes(path)));
++            stop.set(false);
++            refuses(()->store.replace(Collections.singletonMap(b,"invalid\tlabel"),stop));
++            check(store.load().equals(one));
++            refuses(()->HashScanner.readList(stream(b+"\tbad\u202e"),stop));
++            refuses(()->HashScanner.readList(stream("#"+"x".repeat(1025)),stop));
++            refuses(()->HashScanner.readList(stream("\n".repeat(101001)),stop));
++            refuses(()->HashScanner.readList(stream(a+"\tA\r"+b+"\tB"),stop));
++            refuses(()->HashScanner.readList(new ByteArrayInputStream(new byte[]{(byte)0xc3,(byte)0x28}),stop));
++            store.replace(two,stop);
++            check(store.load().equals(two)&&!store.load().containsKey(a));
++            check(HashScanner.scan(stream("abc"),store.load(),stop).state.equals("unknown"));
++            byte[] damaged=Files.readAllBytes(path);
++            damaged[damaged.length-1]^=1;Files.write(path,damaged);
++            refuses(store::load);
++            store.replace(one,stop);
++            check(store.load().equals(one));
++            Files.write(path,new byte[]{1,2,3});
++            refuses(store::load);
++            store.replace(Collections.emptyMap(),stop);
++            check(store.load().isEmpty());
++            try(java.util.stream.Stream<Path> files=Files.list(dir)){check(files.count()==1);}
++        } finally {Files.deleteIfExists(path);Files.deleteIfExists(dir);}
++        System.out.println("Java private hash store: "+checks+" checks passed");
++    }
++}
+diff --git a/tests/java/HashScannerTest.java b/tests/java/HashScannerTest.java
+index dc764ad..3a6ea57 100644
+--- a/tests/java/HashScannerTest.java
++++ b/tests/java/HashScannerTest.java
+@@ -29,7 +29,8 @@ public class HashScannerTest {
+         // Match published fingerprints without downloading or running malware.
+         String first="2365a48f7d6cf6dcc83195f06ea11b93c955c3a491c60b50ba42788917ba22e2";
+         String second="98909e68fe603a86de5488b8f8860a33dafdace03eebf56f9d680a84c2b66521";
+-        check(HashScanner.bundledCount()==2);
++        check(HashScanner.bundledCount()==51);
++        check(HashScanner.indicatorLabel("162f8c6bafe0c343c37f173344c4f6880eaec0aea7b491565db874366b161784",Collections.emptyMap()).equals("ESET Research: NGate"));
+         check(first.matches("[0-9a-f]{64}")&&second.matches("[0-9a-f]{64}")&&!first.equals(second));
+         check(HashScanner.indicatorLabel(first,Collections.emptyMap()).equals("NCSC: Hexed Noodle (2021)"));
+         check(HashScanner.indicatorLabel(second,Collections.emptyMap()).equals("NCSC: Hexed Noodle (2021)"));
+diff --git a/tests/test_android_mobile_ui.py b/tests/test_android_mobile_ui.py
+index 12af84c..27a8652 100644
+--- a/tests/test_android_mobile_ui.py
++++ b/tests/test_android_mobile_ui.py
+@@ -20,7 +20,7 @@ class MobileUIContract(unittest.TestCase):
+         self.assertIn('Nieznany',pl['mobile_unknown'])
+     def test_scan_busy_and_navigation_keep_real_states(self):
+         src=(JAVA/'MainActivity.java').read_text()
+-        for statement in ('cancel.setVisibility(busy?View.VISIBLE:View.GONE)', 'if(busy&&page!=0)return;', 'pages[i].setVisibility(i==page?View.VISIBLE:View.GONE)', 'resultCaveat.setVisibility(unknown?View.VISIBLE:View.GONE)', 'new CertSessionView(this,warnings)'):
++        for statement in ('cancel.setVisibility(busy&&!loading?View.VISIBLE:View.GONE)', 'if(busy&&page!=0)return;', 'pages[i].setVisibility(i==page?View.VISIBLE:View.GONE)', 'resultCaveat.setVisibility(unknown?View.VISIBLE:View.GONE)', 'new CertSessionView(this,warnings)'):
+             self.assertIn(statement,src)
+         self.assertIn('aiLab.setChecked(false)',src)
+         self.assertIn('Intent.FLAG_GRANT_READ_URI_PERMISSION',src)
+@@ -28,7 +28,7 @@ class MobileUIContract(unittest.TestCase):
+     def test_historical_hash_sources_explain_limits_in_pl_en(self):
+         for locale in ('values','values-pl'):
+             entries={e.get('name'):e.text for e in ET.parse(RES/locale/'hash_indicators.xml').getroot()}
+-            self.assertEqual(set(entries),{'hash_db_count','hash_db_historical','hash_db_source','hash_db_attribution'})
++            self.assertTrue({'hash_db_count','hash_db_historical','hash_db_source','hash_db_attribution','hash_db_local_error','hash_db_clear','hash_db_saved'} <= set(entries))
+             self.assertIn('%1$d',entries['hash_db_count'])
+             self.assertIn('%2$d',entries['hash_db_count'])
+             self.assertIn('2021',entries['hash_db_historical'])
+@@ -38,6 +38,15 @@ class MobileUIContract(unittest.TestCase):
+         self.assertIn('getString(R.string.hash_db_count,HashScanner.bundledCount(),hashes.size())',src)
+         self.assertIn('R.string.hash_db_historical',src)
+         self.assertIn('R.string.hash_db_attribution',src)
++    def test_hash_storage_is_private_and_atomic(self):
++        src=(JAVA/'MainActivity.java').read_text()
++        store=(JAVA/'HashListStore.java').read_text()
++        for statement in ('new HashListStore(getNoBackupFilesDir())','hashStore.replace(parsed,token)','hashStore.load()','if(parsed.isEmpty())','hashStoreUnreadable=bad'):
++            self.assertIn(statement,src)
++        self.assertIn('StandardCopyOption.ATOMIC_MOVE',store)
++        self.assertIn('MessageDigest.isEqual',store)
++        self.assertIn('getFD().sync()',store)
++        self.assertIn('synchronized(LOCK)',store)
+     def test_family_theme_and_touch_targets(self):
+         src=(JAVA/'PakerActivity.java').read_text()
+         for color in ('0xFF0B1120','0xFF111827','0xFFF97316','0xFFF8FAFC','0xFF0F172A'):
+diff --git a/tests/test_android_pilot_contract.py b/tests/test_android_pilot_contract.py
+index ca52e98..9c46fba 100644
+--- a/tests/test_android_pilot_contract.py
++++ b/tests/test_android_pilot_contract.py
+@@ -12,8 +12,8 @@ class PilotContract(unittest.TestCase):
+         gradle=(APP/"build.gradle").read_text()
+         self.assertIn("applicationId 'io.github.jkusa87art.security'",gradle)
+         self.assertIn("applicationIdSuffix '.pilot'",gradle)
+-        self.assertIn("versionNameSuffix '-pilot.3'",gradle)
+-        self.assertIn("versionCode 23",gradle)
++        self.assertIn("versionNameSuffix '-pilot.4'",gradle)
++        self.assertIn("versionCode 24",gradle)
+         self.assertIn("testInstrumentationRunner 'io.github.jkusa87art.security.RegressionInstrumentation'",gradle)
+         self.assertIn("signingConfig null",gradle)
+         self.assertNotIn("signingConfig signingConfigs.debug",gradle)
+diff --git a/tests/test_android_research_indicators.py b/tests/test_android_research_indicators.py
+new file mode 100644
+index 0000000..2295cbd
+--- /dev/null
++++ b/tests/test_android_research_indicators.py
+@@ -0,0 +1,38 @@
++"""Reproducible research snapshots with binary-distribution licence."""
++import json
++from pathlib import Path
++import tempfile
++import shutil
++import unittest
++from unittest.mock import patch
++from dev import export_android_indicators as exporter
++
++class ResearchIndicators(unittest.TestCase):
++    def test_exact_published_counts_and_generated_source(self):
++        rows=exporter.checked_rows()
++        self.assertEqual(len(rows),49)
++        self.assertEqual(exporter.generate(check=True),49)
++        self.assertEqual(rows["162f8c6bafe0c343c37f173344c4f6880eaec0aea7b491565db874366b161784"],"ESET Research: NGate")
++        self.assertIn("ESET spol. s r.o.",exporter.LICENSE.read_text())
++
++    def test_reject_modified_snapshot_without_review(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            root=Path(tmp)/"data"
++            shutil.copytree(exporter.DATA,root)
++            file=root/"ngate.sha256"
++            file.write_bytes(file.read_bytes()+b"0"*64+b"\n")
++            with patch.object(exporter,"DATA",root):
++                with self.assertRaisesRegex(ValueError,"source_blob_pin"):
++                    exporter.checked_rows()
++
++    def test_reject_unknown_source_even_if_manifest_edited(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            root=Path(tmp)/"data"
++            shutil.copytree(exporter.DATA,root)
++            manifest=root/"sources.json"
++            index=json.loads(manifest.read_text())
++            index["sources"][0]["path"]="other/samples.sha256"
++            manifest.write_text(json.dumps(index))
++            with patch.object(exporter,"DATA",root):
++                with self.assertRaisesRegex(ValueError,"source_not_reviewed"):
++                    exporter.checked_rows()
+diff --git a/third_party/eset-ioc/aridspy.sha256 b/third_party/eset-ioc/aridspy.sha256
+new file mode 100644
+index 0000000..e87510d
+--- /dev/null
++++ b/third_party/eset-ioc/aridspy.sha256
+@@ -0,0 +1,15 @@
++0cb41557841ff6f314c398250a165706e0b18f93674a7c12f4489018a1661673
++7aac86b914b56baebf002e4f4ab93f5145be77fe99fcba8bb2845b1058bb203e
++f4ddfd426440829bcbbbe789cb0c18fa3a23798eb5643f1c88b7986390b3d648
++cace16a3ef7594ac9881a5a3baa3426b30a4d8c5f0f5caf378946f6ca72a4868
++47430361b57ffdb0384353178e5a46af50595a4adb7474fa19951c7fb7a2868f
++d6140ef329f2a8f141a05055b1d583a40dc9f5b26b00c63c72c7ebd82fa3c7ec
++ddb91e692d0276684ac1a8af5f9ce5215fe53175c5918ce76906d45cfc2c7a03
++6290d860b12c4981180f1acba8277dcd6ff7c50b811c267b80044f32126f8055
++19df327e7c0ffe8bd883f044c3906424cefe893d50a0d5386e8445668d2dd1e4
++750886cf50faa37df1b9eb4ae48af1758d35badf8269242e310ec4db1ac1d6e5
++b696f443fa40dbbb775ade3645c9e7ab0976dc14d9b36d5ab0851ab39a20999e
++914b290675a688bb63ff147104b170afffd1c20e602ede16c45e40d03381ea7d
++89ea177e5043876829228a5b5f736b43b8215480ab646592be808d2708f8c9b0
++20505a62147fa01fd4e66fd9568725189899456083e17d9a895aeb8274290139
++a4e74f74e675a08fdf8e0b55d5da59af8f1c67a2820c97ba6c6790b29589663d
+\ No newline at end of file
+diff --git a/third_party/eset-ioc/gravityrat.sha256 b/third_party/eset-ioc/gravityrat.sha256
+new file mode 100644
+index 0000000..53e9f74
+--- /dev/null
++++ b/third_party/eset-ioc/gravityrat.sha256
+@@ -0,0 +1,3 @@
++caf0a39318cfc1e65eae773a28de62ce08b7cf1b9d4264e843576165411e2a84
++4ebdfa738ef74945f6165e337050889dfa0aad61115b738672bbeda648a59dab
++e9edf3dce24f4e5057f56a3a68c8f4bc3528158e4431be64c031b7a738b312ab
+diff --git a/third_party/eset-ioc/gref.sha256 b/third_party/eset-ioc/gref.sha256
+new file mode 100644
+index 0000000..ad3f3b6
+--- /dev/null
++++ b/third_party/eset-ioc/gref.sha256
+@@ -0,0 +1,5 @@
++52ff338f0f85c32678e7f614f0ce9ceeeea9e7d9cf4ddc3abb4446a2935949f2
++4b524358dc37e7ffda77573bcee1c8ef9d3183f5cb67e5b19ae7e172bd60163f
++549d726fe2b775cfdd1304c2d689dfd779731336a3143225dc3c095440f69ed0
++58ccc0f239241cbcd023a5eb0800786a20df9303854e6365ac66b99038c76d72
++daf3d2cb6f1bbb7c8d1cfb5fc0db23afc304a622ebb24aa940228be691bcda2d
+diff --git a/third_party/eset-ioc/kamran.sha256 b/third_party/eset-ioc/kamran.sha256
+new file mode 100644
+index 0000000..96c83ac
+--- /dev/null
++++ b/third_party/eset-ioc/kamran.sha256
+@@ -0,0 +1 @@
++016c602caf1731d2d53e7f93dd41c04b26778a65c5c27e64a2f0c2c8d5fb87e0
+diff --git a/third_party/eset-ioc/ngate.sha256 b/third_party/eset-ioc/ngate.sha256
+new file mode 100644
+index 0000000..b2f8952
+--- /dev/null
++++ b/third_party/eset-ioc/ngate.sha256
+@@ -0,0 +1,25 @@
++162f8c6bafe0c343c37f173344c4f6880eaec0aea7b491565db874366b161784
++17a16f08108e25af1c8b058adbaca2cada6a93c2d38c9854148f9e9caac76ac3
++1d126e5904dde3b46175a4aae89eec1fb8a6b80e35b1f473878e5dd288f8aae6
++e19a7c8e4994ea4ed680136c9e3a6fff7b82c72f5743952821a446b6cb830f06
++ddd9e5cfa9e1ddd8d849baef2b487a1608d1695f44c70f246c101de1275887dd
++95d906dca5a3be5cf066268662b3c953860e54e9cdcfcd427faf0aaa9cb62bad
++6e3eea7fb31b8e81026021307247f6eecc5b7f97f35e900796f4786746cde3b8
++8c93845d33f36a96a72deb5d0a07a9be93589461dd3bce8c87293d82d18459af
++f636a7a0c57061536c0c7ad6f02d9e3b1b1b91189b9bb8e6fc763d31e940c2b5
++b028c30f784919c53a74089b5eee6a554fb9b9c7dd914f2d0a434dd2aacf4a0a
++9d3f0d7a99c12c031b92f855c32971de7bd6bacdbff0b54482ecfe75497662d5
++0ef295b8e4eeb1374d44f9fcf68e28815a7ec8eabb22e3d3ddb5b20d9dc1f4dd
++0fe1d40300ed1974391f9d4e15d5f0c95119c11160d096d6571efff8119bf072
++22b8e11e8ec946800381942a33b8b317747d14e697cb32e426f3e6fbb5c8ab3b
++f56170fc141e2fce7449a01af9bda7b22b8909b6c8eaf698e5a149e3da75eeac
++b13a41d094c4d26b413c3dc1c7d180a9e164f599964e114a78e2bb219c578f2e
++e494ce6af136876cba1adfe3f9d6e151f1dcf9a38059897cfb509e30e12b8c7b
++05417b82e39c76b0d2582709ff2d643c348837d0434c842d6d80da31e816210a
++9bad10b87be2a9b52ea5778036eef5a6fd43527e5140596d0e9b0481fec6b88d
++6a75ce2897a5ade56c4f7e5240cbefe7fc7fde599dd6f95949289a2640e3ad22
++5c28134dee20ddff2f35385867cb77727da73183b0aea42ac42a5e32007625e8
++f4f39a97845c67f655e7fd69aa5bb1b1809054bdebc7cd06cec86345e93e1d65
++f19a8bd4ebd1ef6c60f3e83d04638beb5ef4a51b01fa6d5a68d565bdf0b46219
++1b916c486ec621fb66bd4521dddad5df69bd35c4b76a980c0b924babf566cb84
++13d67a630b8536f27c95a0df268741a27fb08ff0ccd27bb5424a5eeeb0741f52
+diff --git a/third_party/eset-ioc/sources.json b/third_party/eset-ioc/sources.json
+new file mode 100644
+index 0000000..b431ee4
+--- /dev/null
++++ b/third_party/eset-ioc/sources.json
+@@ -0,0 +1,43 @@
++{
++  "license": "BSD-2-Clause",
++  "license_git_blob": "c37ba14fb7cc54dd842fabdfcf27fca5ea5125aa",
++  "repository": "https://github.com/eset/malware-ioc",
++  "snapshot_date": "2026-12-21",
++  "sources": [
++    {
++      "path": "aridspy/samples.sha256",
++      "local": "aridspy.sha256",
++      "label": "AridSpy",
++      "git_blob": "e87510d8ef7f3550a76a3c666b1d47fd037970b4",
++      "count": 15
++    },
++    {
++      "path": "gref/samples.sha256",
++      "local": "gref.sha256",
++      "label": "GREF / BadBazaar",
++      "git_blob": "ad3f3b6f5c9c19188d26f451ecab0a29ca6b06b7",
++      "count": 5
++    },
++    {
++      "path": "kamran/samples.sha256",
++      "local": "kamran.sha256",
++      "label": "Kamran",
++      "git_blob": "96c83ac39a21fb04d3bc54cc30af1721d54ef425",
++      "count": 1
++    },
++    {
++      "path": "gravityrat/samples.sha256",
++      "local": "gravityrat.sha256",
++      "label": "GravityRAT",
++      "git_blob": "53e9f74716a84378f49871b5f1cfbe24901e8ad3",
++      "count": 3
++    },
++    {
++      "path": "ngate/samples.sha256",
++      "local": "ngate.sha256",
++      "label": "NGate",
++      "git_blob": "b2f895272213a2952c1ebb0b175843bbb29e6f16",
++      "count": 25
++    }
++  ]
++}
