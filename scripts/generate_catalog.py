@@ -97,6 +97,28 @@ def render(data):
     return "\n".join(lines)
 
 
+def sync_banner_links(apps, check):
+    """Derive each destination from the advertised app, regardless of the host app."""
+    file = ROOT / "banners.json"
+    data = json.loads(file.read_text(encoding="utf-8"))
+    sections = {app["id"]: app["section"] for app in apps}
+    changed = []
+    for banner in data["banners"]:
+        app_id = banner["id"]
+        if app_id not in sections or not re.fullmatch(r"[a-z0-9-]+", app_id):
+            raise ValueError(f"Unknown banner application {app_id}")
+        section = sections[app_id]
+        tab = "biurowe" if section == "biuro" else section
+        url = f"https://jkusa87-art.github.io/?app={app_id}#{tab}"
+        if banner.get("url") != url:
+            changed.append(app_id)
+            banner["url"] = url
+    if changed:
+        if check:
+            raise SystemExit(f"Run python scripts/generate_catalog.py to update banners {changed}")
+        file.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
@@ -107,7 +129,9 @@ def main():
         raise ValueError("Missing or repeated catalog markers")
     prefix, rest = original.split(START)
     _, suffix = rest.split(END)
-    generated = prefix + START + "\n" + render(json.loads((ROOT / "apps.json").read_text(encoding="utf-8"))) + "\n  " + END + suffix
+    data = json.loads((ROOT / "apps.json").read_text(encoding="utf-8"))
+    sync_banner_links(data["apps"], args.check)
+    generated = prefix + START + "\n" + render(data) + "\n  " + END + suffix
     if args.check:
         if original != generated:
             raise SystemExit("Static catalog out of date. Run python scripts/generate_catalog.py.")
