@@ -3,13 +3,14 @@
   "publication": "blocked",
   "publish_to_apps_json": false,
   "source_candidate": "0.20.0-beta.1",
-  "candidate_tree_sha256": "61d0286cfae12a7b3b0229aaa5fd9abdf6507a5e8c9cefccc1e42c91638eef18",
+  "candidate_tree_sha256": "bd2f2254e5052d9699d374bb0a39f4ea3e49435502736a782031dd2de4f4bf17",
   "catalog_reference_blob": "088b4bb1d97979d29157616a706415f2bd7405c8",
   "notes": [
     "SZKIC / DRAFT ONLY. Proposed repository does not yet exist. Artifact names and stable uninstall key are proposals, not observed production assets.",
     "Do not import into apps.json or resolve/install artifacts until all gates pass. No stable version has been assigned.",
     "The Windows and Android entries describe distinct feature sets; test packages must not be used as stable installers.",
-    "Physical launch of pre-redesign Android pilot confirmed by owner's screenshots. New UI candidate passed API 35 emulator (37 instrumentation checks), builds/lint, and light/dark screenshot review in run 50794015249. New pilot APK SHA-256 2ffdafcf067402cfbe2ed37e7f7049902552c197eda4a1f6920ada74cee37823. Production signing and physical-device regression remain required. No stable publication."
+    "Physical launch of pre-redesign Android pilot confirmed by owner's screenshots. New UI candidate passed API 35 emulator (37 instrumentation checks), builds/lint, and light/dark screenshot review in run 50794015249. New pilot APK SHA-256 2ffdafcf067402cfbe2ed37e7f7049902552c197eda4a1f6920ada74cee37823. Production signing and physical-device regression remain required. No stable publication.",
+    "Physical launch of redesigned Android UI (all three tabs) confirmed by owner's screenshots. Candidate v9 adds one-time revocable CERT consent, foreground-only shared public RAM snapshot, and real domain count. Run 50798721820 passed 56 emulator instrumentation checks (including synthetic CERT fixture), build/lint, and pilot installation. Candidate APK SHA-256 a61a6e55bac6ca1322bc231b4eda576bf548b004e998c76fcb1f93eb8455b21d. v9 not yet tested on physical device; verified legal file hash feed and production signing still required. No stable publication."
   ],
   "required_gates": {
     "dedicated_repository_created_and_migration_reviewed": false,
