@@ -250,3 +250,6 @@ Owner requested real running desktop UI aligned with the updated PakerSoft websi
 
 
 Visual run 50753700732 opened the actual Windows app but failed the existing minimum table-height assertion. Moved detail panel beside the result tree, reduced vertical padding; added actual client sizing diagnostics and capture before layout assertion; test still enforces the original minimum. Full pre-layout-fix source suite: 429 cases (419 passed, 10 environment skips). New source SHA-256 d5c8489b4c788757a0fe943748f109874e214511478a1988d708c2f224ca32ac. Windows visual retest pending. No new release.
+
+
+Visual run 50753974862 PASSED: actual Windows client captures in PL dark/light, engines/tools; real synthetic source scan; all fourteen locale and three theme combinations. Result tree 727x189 at observed 1028x749 client (29px rows). Manual screenshot inspection detected clipping at right/bottom from small CI desktop and last table column truncated. Fit initial window to available screen, size actual columns on resize and use clear secondary button borders. Capture verifies all client corners are the expected app background and emits all four synthetic shots for review. New candidate SHA-256 ff29b502fd379c71996a8855c7cb43435833eb1343a4bc12f7bb87363987e53a; retest pending. Runtime scanner/Android unchanged.

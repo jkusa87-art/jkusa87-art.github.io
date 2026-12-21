@@ -13,7 +13,7 @@ concurrency:
 env:
   PYTHONUTF8: "1"
   SOURCE_ARCHIVE: ai-security/development/AI-Security-by-Paker-development-source.zip
-  SOURCE_SHA256: d5c8489b4c788757a0fe943748f109874e214511478a1988d708c2f224ca32ac
+  SOURCE_SHA256: ff29b502fd379c71996a8855c7cb43435833eb1343a4bc12f7bb87363987e53a
 jobs:
   visual:
     name: Open real Polish desktop app, capture visual review
