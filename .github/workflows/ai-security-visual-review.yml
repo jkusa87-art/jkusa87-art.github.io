@@ -1,0 +1,46 @@
+name: AI Security desktop visual review (real Windows UI)
+on:
+  push:
+    branches: [ai-security-development]
+    paths:
+      - "ai-security/development/AI-Security-by-Paker-development-source.zip"
+      - ".github/workflows/ai-security-visual-review.yml"
+permissions:
+  contents: read
+concurrency:
+  group: paker-security-ui-review
+  cancel-in-progress: false
+env:
+  PYTHONUTF8: "1"
+  SOURCE_ARCHIVE: ai-security/development/AI-Security-by-Paker-development-source.zip
+  SOURCE_SHA256: a0ad98f52840d3391eacd6b55fe423f6ffc9dc2b165341cf73f41c69eac57cd6
+jobs:
+  visual:
+    name: Open real Polish desktop app, capture visual review
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+          architecture: x64
+      - name: Verify source and extract
+        shell: pwsh
+        run: |
+          if ((Get-FileHash $env:SOURCE_ARCHIVE -Algorithm SHA256).Hash.ToLowerInvariant() -ne $env:SOURCE_SHA256) {
+            throw "Source digest mismatch"
+          }
+          python -m zipfile -e $env:SOURCE_ARCHIVE build-input
+      - name: Run actual app and render screenshots (synthetic data only)
+        working-directory: build-input/AI-Security-by-Paker
+        run: python dev/ui_visual_review.py visual-output
+      - name: Upload visual review screenshots only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Paker-Ochrona-AI-Windows-visual-review
+          path: build-input/AI-Security-by-Paker/visual-output/*.png
+          if-no-files-found: error
+          retention-days: 7
