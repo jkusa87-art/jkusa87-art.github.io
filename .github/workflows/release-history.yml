@@ -1,0 +1,47 @@
+name: Check Paker release inputs
+on:
+  push:
+    branches: [verify/standard-refresh-20261221]
+    paths: ['.github/workflows/release-history.yml']
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node <<'JS'
+          const run=(cmd,a,cwd='.')=>require('child_process').execFileSync(cmd,a,{cwd,encoding:'utf8',timeout:90000,maxBuffer:16000000,stdio:['ignore','pipe','pipe']});
+          for(const a of require('./apps.json').apps.filter(a=>a.web&&!a.game)){
+            const repo=a.repo||'jkusa87-art/debloat-pro';
+            try{
+              const dst='/tmp/'+a.id;
+              run('git',['clone','-q','--depth=1','--no-checkout','https://github.com/'+repo+'.git',dst]);
+              const git=(...args)=>run('git',args,dst);
+              let r={id:a.id,sha:git('rev-parse','HEAD').trim(),branch:git('branch','--show-current').trim()};
+              try{const rel=JSON.parse(run('gh',['api','repos/'+repo+'/releases/latest']));r.tag=rel.tag_name;r.published=rel.published_at}catch{}
+              if(r.tag){
+                git('fetch','-q','--unshallow','--filter=blob:none','origin','tag',r.tag);
+                const tag=git('rev-parse',r.tag+'^{}').trim();
+                const base=git('merge-base','HEAD',tag).trim();
+                const files=git('diff','--name-only',tag,'HEAD').trim().split('\n').filter(Boolean);
+                console.log('BASE '+JSON.stringify([a.id,tag,r.tag,r.sha,base===tag?'main':base===r.sha?'tag':'both',files.length,files.slice(0,20)]));
+              }
+              continue;
+              const files=git('ls-tree','-r','--name-only','HEAD').split('\n').filter(f=>!/(node_modules|\/vendor\/|third.party|\/dist\/|\/bin\/|\/obj\/|^test[s]?\/|gry\/)/i.test(f));
+              r.v=[];r.noBom=[];r.agents=files.includes('AGENTS.md');
+              for(const f of files.filter(f=>/(^|\/)(package(-lock)?\.json|.*\.csproj|.*\.gradle(\.kts)?|[^/]*\.nsi|[^/]*\.nsh|VERSION(\.txt)?|tauri\.conf\.json|Cargo\.(toml|lock)|sw\.js|.*\.props|.*version.*\.(js|json|cs|py|ts|txt)|.*\.iss|AndroidManifest.xml)$/i.test(f))){
+                const s=git('show','HEAD:'+f);
+                if(/\.ns[hi]$/.test(f)&&s.charCodeAt(0)!==65279)r.noBom.push(f);
+                if(r.tag&&s.includes(r.tag.replace(/^v/,'')))r.v.push(f);
+              }
+              r.extra=files.filter(f=>/release.*(sh|py|js|ps1)$|^VERSION|^AGENTS.md|^RELEASE.md|^scripts\/.*(sync|verify)/.test(f)).slice(0,20);
+              console.log('VERS '+JSON.stringify(r));
+            }catch(e){console.log('FAIL '+a.id)}
+          }
+          JS
