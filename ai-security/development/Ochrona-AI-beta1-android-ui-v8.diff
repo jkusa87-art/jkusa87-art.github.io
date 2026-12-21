@@ -1,0 +1,802 @@
+diff --git a/android/app/src/androidTest/java/io/github/jkusa87art/security/RegressionInstrumentation.java b/android/app/src/androidTest/java/io/github/jkusa87art/security/RegressionInstrumentation.java
+index 6e5278d..bbc22f5 100644
+--- a/android/app/src/androidTest/java/io/github/jkusa87art/security/RegressionInstrumentation.java
++++ b/android/app/src/androidTest/java/io/github/jkusa87art/security/RegressionInstrumentation.java
+@@ -89,6 +89,17 @@ public class RegressionInstrumentation extends Instrumentation {
+         try {
+             ui(()->{
+                 check(contains(a,a.getString(R.string.app_name)),"main_title");
++                check(button(a,R.string.mobile_scan).isSelected(),"scan_nav_selected");
++                check(button(a,R.string.files).isShown(),"scan_visible");
++                check(!button(a,R.string.cancel).isShown(),"idle_cancel_hidden");
++                button(a,R.string.mobile_bases).performClick();
++                check(button(a,R.string.mobile_bases).isSelected()&&button(a,R.string.cert_enable).isShown(),"bases_cert_visible");
++                check(button(a,R.string.hashes).isShown(),"hash_import_visible");
++                check(!button(a,R.string.files).isShown(),"scan_hidden_in_bases");
++                button(a,R.string.mobile_tools).performClick();
++                check(button(a,R.string.mobile_tools).isSelected()&&button(a,R.string.password_generate).isShown(),"tools_visible");
++                a.onBackPressed();
++                check(button(a,R.string.files).isShown()&&button(a,R.string.mobile_scan).isSelected(),"back_to_scan");
+                 // Exercise the real selected-file callback using an app-owned
+                 // temporary file; no actual user file, no broad storage grant.
+                 a.onActivityResult(11,Activity.RESULT_OK,new Intent().setData(Uri.fromFile(file)));
+@@ -98,6 +109,11 @@ public class RegressionInstrumentation extends Instrumentation {
+             for(byte b:MessageDigest.getInstance("SHA-256").digest(harmless))
+                 hash.append(String.format(Locale.ROOT,"%02x",b&255));
+             awaitText(a,hash.toString(),"local_scan_sha256");
++            ui(()->{
++                check(contains(a,a.getString(R.string.mobile_unknown)),"unknown_caveat");
++                button(a,R.string.mobile_bases).performClick();button(a,R.string.mobile_scan).performClick();
++                check(contains(a,hash.toString()),"result_preserved_on_navigation");
++            });
+         }finally{finishActivity(a);Files.deleteIfExists(file.toPath());}
+     }
+     private void scam() {
+diff --git a/android/app/src/main/java/io/github/jkusa87art/security/CertSessionView.java b/android/app/src/main/java/io/github/jkusa87art/security/CertSessionView.java
+index 9925307..187d8e2 100644
+--- a/android/app/src/main/java/io/github/jkusa87art/security/CertSessionView.java
++++ b/android/app/src/main/java/io/github/jkusa87art/security/CertSessionView.java
+@@ -21,8 +21,12 @@ final class CertSessionView {
+     private CertWarningList.Snapshot snapshot;
+     CertSessionView(Activity activity,LinearLayout layout){
+         this.activity=activity;
+-        toggle=new Button(activity);layout.addView(toggle);
+-        status=new TextView(activity);layout.addView(status);
++        toggle=new Button(activity);
++        status=new TextView(activity);
++        if(activity instanceof PakerActivity){
++            PakerActivity p=(PakerActivity)activity;p.styleButton(toggle,false);status.setTextColor(p.secondaryText());
++        }
++        layout.addView(toggle);status.setPadding(0,8,0,0);layout.addView(status);
+         toggle.setOnClickListener(v->{
+             if(enabled){stop();return;}
+             new AlertDialog.Builder(activity).setTitle(R.string.cert_enable)
+diff --git a/android/app/src/main/java/io/github/jkusa87art/security/MainActivity.java b/android/app/src/main/java/io/github/jkusa87art/security/MainActivity.java
+index 5edeef6..cbf4e1c 100644
+--- a/android/app/src/main/java/io/github/jkusa87art/security/MainActivity.java
++++ b/android/app/src/main/java/io/github/jkusa87art/security/MainActivity.java
+@@ -12,6 +12,7 @@ import android.view.View;
+ import android.view.inputmethod.EditorInfo;
+ import android.widget.Button;
+ import android.widget.CheckBox;
++import android.view.Gravity;
+ import java.util.Locale;
+ import android.widget.LinearLayout;
+ import android.widget.ProgressBar;
+@@ -24,7 +25,11 @@ import java.util.concurrent.atomic.AtomicBoolean;
+ 
+ public final class MainActivity extends PakerActivity {
+     private static final int CHOOSE_FILE=11, CHOOSE_HASHES=12;
+-    private TextView status, details, database;
++    private TextView status, details, database, emptyResults, resultCaveat;
++    private ScrollView scroll;
++    private final LinearLayout[] pages=new LinearLayout[3];
++    private final Button[] navigation=new Button[3];
++    private int selectedPage;
+     private Button scan, list, cancel;
+     private CheckBox aiLab;
+     private CertSessionView cert;
+@@ -37,43 +42,82 @@ public final class MainActivity extends PakerActivity {
+ 
+     @Override public void onCreate(Bundle state) {
+         super.onCreate(state);
+-        ScrollView scroll=new ScrollView(this);
+-        LinearLayout layout=new LinearLayout(this);
+-        layout.setOrientation(LinearLayout.VERTICAL);
+-        int p=(int)(20*getResources().getDisplayMetrics().density);
+-        layout.setPadding(p,p,p,p);
+-        scroll.addView(layout);
+-        applyContentInsets(scroll);
++        LinearLayout root=new LinearLayout(this);root.setOrientation(LinearLayout.VERTICAL);root.setBackgroundColor(background());
++        applyContentInsets(root);
++        scroll=new ScrollView(this);scroll.setFillViewport(true);scroll.setClipToPadding(false);
++        root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1f));
++        LinearLayout layout=new LinearLayout(this);layout.setOrientation(LinearLayout.VERTICAL);
++        layout.setPadding(dp(16),dp(12),dp(16),dp(16));scroll.addView(layout);
+         setTitle(R.string.app_name);
+         layout.addView(familyHeader(R.string.app_name));
+-        TextView subtitle=new TextView(this); subtitle.setText(R.string.subtitle); subtitle.setTextSize(16); layout.addView(subtitle);
+-        TextView warning=new TextView(this); warning.setText(R.string.warning); warning.setPadding(0,p,0,p); layout.addView(warning);
+-        aiLab=new CheckBox(this); aiLab.setText(R.string.ai_lab); aiLab.setChecked(false); layout.addView(aiLab);
+-        TextView aiNotice=new TextView(this); aiNotice.setText(R.string.ai_warning); layout.addView(aiNotice);
+-        scan=new Button(this); scan.setText(R.string.files); scan.setOnClickListener(v->choose(CHOOSE_FILE)); layout.addView(scan);
+-        list=new Button(this); list.setText(R.string.hashes); list.setOnClickListener(v->choose(CHOOSE_HASHES)); layout.addView(list);
+-        cancel=new Button(this); cancel.setText(R.string.cancel); cancel.setOnClickListener(v->cancelScan()); layout.addView(cancel);
+-        Button link=new Button(this); link.setText(R.string.url_check);
+-        link.setOnClickListener(v->checkLink()); layout.addView(link);
+-        cert=new CertSessionView(this,layout);
+-        Button scam=new Button(this); scam.setText(R.string.scam_check);
+-        scam.setOnClickListener(v->startActivity(new Intent(this,ScamActivity.class))); layout.addView(scam);
+-        Button senior=new Button(this); senior.setText(R.string.family_senior);
+-        senior.setAllCaps(false); senior.setTextSize(20);
+-        senior.setMinHeight(Math.round(56*getResources().getDisplayMetrics().density));
+-        senior.setOnClickListener(v->startActivity(new Intent(this,SeniorActivity.class))); layout.addView(senior);
+-        Button password=new Button(this); password.setText(R.string.password_generate);
+-        password.setOnClickListener(v->startActivity(new Intent(this,PasswordActivity.class))); layout.addView(password);
+-        database=new TextView(this); layout.addView(database);
++        label(layout,R.string.subtitle,14,false);
++        TextView warning=label(layout,R.string.mobile_beta,13,false);warningStyle(warning);
++        for(int i=0;i<pages.length;i++){
++            pages[i]=new LinearLayout(this);pages[i].setOrientation(LinearLayout.VERTICAL);
++            pages[i].setPadding(0,dp(8),0,0);layout.addView(pages[i]);
++        }
++        LinearLayout hero=card(pages[0]);
++        status=label(hero,R.string.mobile_ready,23,true);
++        status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
++        label(hero,R.string.engine_off,14,false);
++        scan=action(hero,R.string.files,true,v->choose(CHOOSE_FILE));
++        Button link=action(hero,R.string.url_check,false,v->checkLink());
++        cancel=action(hero,R.string.cancel,false,v->cancelScan());
+         progress=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);
+-        progress.setIndeterminate(true); layout.addView(progress);
+-        status=new TextView(this); status.setText(R.string.ready); status.setTextSize(21); status.setPadding(0,p,0,p); layout.addView(status);
+-        details=new TextView(this); details.setTextIsSelectable(true); layout.addView(details);
+-        TextView about=new TextView(this); about.setText(BuildConfig.VERSION_NAME+" · GPL-3.0 · PakerSoft.com"); about.setPadding(0,p,0,0); layout.addView(about);
+-        familyFooter(layout);
+-        setContentView(scroll);
+-        updateButtons();
++        progress.setIndeterminate(true);hero.addView(progress,new LinearLayout.LayoutParams(-1,dp(8)));
++        LinearLayout results=card(pages[0]);label(results,R.string.detail,18,true);
++        emptyResults=label(results,R.string.mobile_empty,14,false);
++        details=label(results,0,15,false);details.setTextColor(primaryText());details.setTextIsSelectable(true);details.setSaveEnabled(false);
++        resultCaveat=label(results,R.string.mobile_unknown,14,false);warningStyle(resultCaveat);
++        // Fraud and senior tools are prominent on the home screen and still grouped in their own page.
++        LinearLayout quick=card(pages[0]);label(quick,R.string.module_scam,18,true);
++        action(quick,R.string.scam_check,false,v->startActivity(new Intent(this,ScamActivity.class)));
++        Button seniorHome=action(quick,R.string.family_senior,false,v->startActivity(new Intent(this,SeniorActivity.class)));
++        seniorHome.setTextSize(17);seniorHome.setMinHeight(dp(56));
++
++        LinearLayout engines=card(pages[1]);label(engines,R.string.module_threats,19,true);
++        database=label(engines,0,14,false);
++        list=action(engines,R.string.hashes,false,v->choose(CHOOSE_HASHES));
++        LinearLayout warnings=card(pages[1]);label(warnings,R.string.module_url,18,true);
++        cert=new CertSessionView(this,warnings);
++        LinearLayout laboratory=card(pages[1]);
++        aiLab=new CheckBox(this);aiLab.setText(R.string.ai_lab);aiLab.setChecked(false);
++        aiLab.setTextColor(primaryText());aiLab.setMinHeight(dp(48));laboratory.addView(aiLab);
++        label(laboratory,R.string.ai_warning,14,false);
++
++        LinearLayout protection=card(pages[2]);label(protection,R.string.module_scam,19,true);
++        action(protection,R.string.scam_check,true,v->startActivity(new Intent(this,ScamActivity.class)));
++        action(protection,R.string.url_check,false,v->checkLink());
++        LinearLayout family=card(pages[2]);label(family,R.string.module_family,19,true);
++        Button senior=action(family,R.string.family_senior,false,v->startActivity(new Intent(this,SeniorActivity.class)));
++        senior.setTextSize(18);senior.setMinHeight(dp(56));
++        LinearLayout passwordCard=card(pages[2]);label(passwordCard,R.string.module_password,19,true);
++        action(passwordCard,R.string.password_generate,false,v->startActivity(new Intent(this,PasswordActivity.class)));
++        TextView about=label(pages[2],0,13,false);about.setText(BuildConfig.VERSION_NAME+" · GPL-3.0 · PakerSoft.com");
++        familyFooter(pages[2]);
++
++        LinearLayout nav=new LinearLayout(this);nav.setOrientation(LinearLayout.HORIZONTAL);nav.setGravity(Gravity.CENTER);
++        nav.setBackground(rounded(surface(),outline(),0));nav.setPadding(dp(6),dp(6),dp(6),dp(6));
++        int[] titles={R.string.mobile_scan,R.string.mobile_bases,R.string.mobile_tools};
++        for(int i=0;i<titles.length;i++){
++            final int page=i;Button b=new Button(this);b.setText(titles[i]);
++            b.setOnClickListener(v->selectPage(page));navigation[i]=b;
++            LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,-2,1f);lp.setMargins(dp(2),0,dp(2),0);nav.addView(b,lp);
++        }
++        root.addView(nav,new LinearLayout.LayoutParams(-1,-2));
++        setContentView(root);selectPage(0);updateButtons();
++    }
++    private void selectPage(int page){
++        if(busy&&page!=0)return;
++        selectedPage=page;
++        for(int i=0;i<pages.length;i++){
++            pages[i].setVisibility(i==page?View.VISIBLE:View.GONE);
++            navigation[i].setSelected(i==page);styleButton(navigation[i],i==page);
++            navigation[i].setTextSize(14);navigation[i].setPadding(dp(4),dp(8),dp(4),dp(8));
++        }
++        scroll.post(()->scroll.scrollTo(0,0));
+     }
++    @Override public void onBackPressed(){if(selectedPage!=0&&!busy)selectPage(0);else super.onBackPressed();}
+     @Override protected boolean presentationAllowed(){return !busy;}
+     @Override protected boolean presentationHasSession(){return !hashes.isEmpty()||(details!=null&&details.length()>0);}
+     private void checkLink() {
+@@ -106,6 +150,14 @@ public final class MainActivity extends PakerActivity {
+     private void updateButtons() {
+         aiLab.setEnabled(!busy);
+         scan.setEnabled(!busy); list.setEnabled(!busy); cancel.setEnabled(busy);
++        cancel.setVisibility(busy?View.VISIBLE:View.GONE);
++        for(int i=0;i<navigation.length;i++)navigation[i].setEnabled(!busy||i==0);
++        boolean hasDetails=details.length()>0;
++        details.setVisibility(hasDetails?View.VISIBLE:View.GONE);
++        emptyResults.setVisibility(!busy&&!hasDetails?View.VISIBLE:View.GONE);
++        boolean unknown=status.getText().toString().equals(getString(R.string.unknown));
++        resultCaveat.setVisibility(unknown?View.VISIBLE:View.GONE);
++        status.setTextColor(unknown||busy||status.getText().toString().equals(getString(R.string.incomplete))||status.getText().toString().equals(getString(R.string.review))?warningText():primaryText());
+         progress.setVisibility(busy?View.VISIBLE:View.GONE);
+         database.setText(getString(R.string.engine_off)+"\nSHA-256: "+hashes.size()+" + EICAR");
+     }
+@@ -122,6 +174,7 @@ public final class MainActivity extends PakerActivity {
+         if(result!=RESULT_OK || data==null || data.getData()==null || busy) return;
+         if(request!=CHOOSE_FILE && request!=CHOOSE_HASHES) return;
+         Uri uri=data.getData();
++        selectPage(0);
+         busy=true;
+         stop=new AtomicBoolean();
+         final AtomicBoolean token=stop;
+@@ -150,7 +203,7 @@ public final class MainActivity extends PakerActivity {
+                 else if(finalError!=null) {
+                     status.setText(R.string.incomplete); details.setText(finalError);
+                 } else if(finalImported!=null) {
+-                    hashes=finalImported; status.setText(R.string.ready);
++                    hashes=finalImported; status.setText(R.string.mobile_ready);
+                 } else if(finalOutput!=null) {
+                     int id=getResources().getIdentifier(finalOutput.state,"string",getPackageName());
+                     status.setText(id==0?R.string.incomplete:id);
+diff --git a/android/app/src/main/java/io/github/jkusa87art/security/PakerActivity.java b/android/app/src/main/java/io/github/jkusa87art/security/PakerActivity.java
+index 7205fe9..e7fb0b2 100644
+--- a/android/app/src/main/java/io/github/jkusa87art/security/PakerActivity.java
++++ b/android/app/src/main/java/io/github/jkusa87art/security/PakerActivity.java
+@@ -7,6 +7,11 @@ import android.content.Context;
+ import android.content.Intent;
+ import android.content.SharedPreferences;
+ import android.content.res.Configuration;
++import android.content.res.ColorStateList;
++import android.graphics.Typeface;
++import android.graphics.drawable.RippleDrawable;
++import android.graphics.drawable.StateListDrawable;
++import android.view.View;
+ import android.graphics.Color;
+ import android.graphics.drawable.GradientDrawable;
+ import android.net.Uri;
+@@ -20,6 +25,15 @@ import java.util.Arrays;
+ import java.util.Locale;
+ 
+ abstract class PakerActivity extends Activity {
++    private boolean darkMode;
++    protected int background(){return darkMode?0xFF0B1120:0xFFF8FAFC;}
++    protected int surface(){return darkMode?0xFF111827:0xFFFFFFFF;}
++    protected int outline(){return darkMode?0xFF293548:0xFFE2E8F0;}
++    protected int primaryText(){return darkMode?0xFFF8FAFC:0xFF0F172A;}
++    protected int secondaryText(){return darkMode?0xFF94A3B8:0xFF475569;}
++    protected int accent(){return 0xFFF97316;}
++    protected int warningText(){return darkMode?0xFFFCD34D:0xFF92400E;}
++    protected int warningSurface(){return darkMode?0xFF382919:0xFFFFF7E8;}
+     private static final String PREFERENCES="paker-presentation";
+     private static final String[] CODES={"system","en","pl","de","fr","es","it","pt","nl","cs","sk","uk","ru","tr","zh"};
+     private static final String[] NAMES={"","English","Polski","Deutsch","Français","Español","Italiano","Português","Nederlands","Čeština","Slovenčina","Українська","Русский","Türkçe","中文"};
+@@ -41,7 +55,8 @@ abstract class PakerActivity extends Activity {
+     @Override protected void onCreate(Bundle state){
+         String theme=choice(presentation(),"theme",THEMES);
+         boolean systemDark=(getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)==Configuration.UI_MODE_NIGHT_YES;
+-        setTheme("dark".equals(theme)||("system".equals(theme)&&systemDark)?R.style.PakerDark:R.style.PakerLight);
++        darkMode="dark".equals(theme)||("system".equals(theme)&&systemDark);
++        setTheme(darkMode?R.style.PakerDark:R.style.PakerLight);
+         super.onCreate(state);
+     }
+     protected void applyContentInsets(android.view.View content){
+@@ -58,6 +73,45 @@ abstract class PakerActivity extends Activity {
+         content.requestApplyInsets();
+     }
+     protected int dp(int value){return Math.round(value*getResources().getDisplayMetrics().density);}
++    protected GradientDrawable rounded(int fill,int border,int radius){
++        GradientDrawable shape=new GradientDrawable();shape.setColor(fill);shape.setCornerRadius(dp(radius));
++        if(border!=0)shape.setStroke(dp(1),border);return shape;
++    }
++    protected LinearLayout card(LinearLayout parent){
++        LinearLayout c=new LinearLayout(this);c.setOrientation(LinearLayout.VERTICAL);
++        c.setPadding(dp(16),dp(14),dp(16),dp(14));c.setBackground(rounded(surface(),outline(),12));
++        LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);lp.bottomMargin=dp(12);parent.addView(c,lp);return c;
++    }
++    protected TextView label(LinearLayout parent,int resource,int sp,boolean heading){
++        TextView t=new TextView(this);if(resource!=0)t.setText(resource);t.setTextSize(sp);
++        t.setTextColor(heading?primaryText():secondaryText());
++        if(heading){t.setTypeface(null,Typeface.BOLD);if(android.os.Build.VERSION.SDK_INT>=28)t.setAccessibilityHeading(true);}
++        LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);lp.bottomMargin=dp(6);parent.addView(t,lp);return t;
++    }
++    protected void styleButton(Button b,boolean primary){
++        b.setAllCaps(false);b.setTextSize(15);b.setMinHeight(dp(48));b.setMinimumHeight(dp(48));
++        b.setMinWidth(0);b.setMinimumWidth(0);b.setPadding(dp(12),dp(10),dp(12),dp(10));
++        b.setTextColor(new ColorStateList(new int[][]{new int[]{-android.R.attr.state_enabled},new int[]{}},
++                new int[]{secondaryText(),primary?0xFF16110C:primaryText()}));
++        StateListDrawable states=new StateListDrawable();
++        states.addState(new int[]{-android.R.attr.state_enabled},rounded(background(),outline(),8));
++        states.addState(new int[]{},rounded(primary?accent():surface(),primary?0:outline(),8));
++        b.setBackgroundTintList(null);
++        b.setBackground(new RippleDrawable(ColorStateList.valueOf(0x337F7F7F),states,rounded(Color.WHITE,0,8)));
++        b.setStateListAnimator(null);
++    }
++    protected Button action(LinearLayout parent,int resource,boolean primary,View.OnClickListener listener){
++        Button b=new Button(this);b.setText(resource);styleButton(b,primary);b.setOnClickListener(listener);
++        LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);lp.topMargin=dp(6);parent.addView(b,lp);return b;
++    }
++    protected void styleInput(android.widget.EditText edit){
++        edit.setTextColor(primaryText());edit.setHintTextColor(secondaryText());edit.setBackground(rounded(background(),outline(),8));
++        edit.setPadding(dp(12),dp(12),dp(12),dp(12));
++    }
++    protected void warningStyle(TextView warning){
++        warning.setTextColor(warningText());warning.setBackground(rounded(warningSurface(),0,8));
++        warning.setPadding(dp(12),dp(10),dp(12),dp(10));
++    }
+     protected boolean presentationAllowed(){return true;}
+     protected boolean presentationHasSession(){return false;}
+     private String currentLanguage(){
+@@ -111,15 +165,15 @@ abstract class PakerActivity extends Activity {
+     }
+     private Button round(String text,int label,Runnable action){
+         Button b=new Button(this);
+-        b.setText(text);b.setAllCaps(false);b.setTextSize(15);b.setPadding(0,0,0,0);
++        b.setText(text);b.setAllCaps(false);b.setTextColor(primaryText());b.setTextSize(15);b.setPadding(0,0,0,0);
+         b.setMinWidth(0);b.setMinHeight(0);b.setMinimumWidth(0);b.setMinimumHeight(0);
+         b.setContentDescription(getString(label));
+         GradientDrawable shape=new GradientDrawable();
+-        shape.setShape(GradientDrawable.OVAL);shape.setColor(Color.TRANSPARENT);shape.setStroke(dp(1),Color.GRAY);
++        shape.setShape(GradientDrawable.OVAL);shape.setColor(Color.TRANSPARENT);shape.setStroke(dp(1),outline());
+         android.util.TypedValue highlight=new android.util.TypedValue();
+         getTheme().resolveAttribute(android.R.attr.colorControlHighlight,highlight,true);
+         b.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(highlight.data),shape,null));
+-        LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(dp(36),dp(36));lp.leftMargin=dp(8);b.setLayoutParams(lp);
++        LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(dp(48),dp(48));lp.leftMargin=dp(3);b.setLayoutParams(lp);
+         b.setOnClickListener(v->{if(presentationAllowed())action.run();});
+         return b;
+     }
+@@ -131,7 +185,7 @@ abstract class PakerActivity extends Activity {
+         logo.setImportantForAccessibility(android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+         LinearLayout.LayoutParams mark=new LinearLayout.LayoutParams(dp(42),dp(42));mark.rightMargin=dp(8);
+         bar.addView(logo,mark);
+-        TextView text=new TextView(this);text.setText(title);text.setTextSize(22);text.setTextAppearance(android.R.style.TextAppearance_Material_Title);
++        TextView text=new TextView(this);text.setText(title);text.setTextSize(19);text.setTextColor(primaryText());text.setTypeface(null,Typeface.BOLD);
+         bar.addView(text,new LinearLayout.LayoutParams(0,LinearLayout.LayoutParams.WRAP_CONTENT,1f));
+         bar.addView(round(currentLanguage().toUpperCase(Locale.ROOT),R.string.language_label,this::languages));
+         bar.addView(round("◐",R.string.theme_label,this::themes));
+@@ -140,6 +194,6 @@ abstract class PakerActivity extends Activity {
+     }
+     protected void familyFooter(LinearLayout layout){
+         Button other=new Button(this);other.setAllCaps(false);other.setText(R.string.family_apps);
+-        other.setOnClickListener(v->openExternal("https://pakersoft.com/"));layout.addView(other);
++        styleButton(other,false);other.setOnClickListener(v->openExternal("https://pakersoft.com/"));layout.addView(other);
+     }
+ }
+diff --git a/android/app/src/main/java/io/github/jkusa87art/security/PasswordActivity.java b/android/app/src/main/java/io/github/jkusa87art/security/PasswordActivity.java
+index 58087b3..e8babec 100644
+--- a/android/app/src/main/java/io/github/jkusa87art/security/PasswordActivity.java
++++ b/android/app/src/main/java/io/github/jkusa87art/security/PasswordActivity.java
+@@ -20,15 +20,17 @@ public final class PasswordActivity extends PakerActivity {
+         ScrollView scroll=new ScrollView(this);
+         LinearLayout l=new LinearLayout(this);l.setOrientation(LinearLayout.VERTICAL);
+         int p=(int)(20*getResources().getDisplayMetrics().density);l.setPadding(p,p,p,p);
+-        scroll.addView(l);
+-        TextView notice=new TextView(this);notice.setText(R.string.password_notice);notice.setTextSize(17);l.addView(notice);
++        scroll.addView(l);l.setBackgroundColor(background());
++        label(l,R.string.module_password,24,true);
++        LinearLayout panel=card(l);
++        TextView notice=new TextView(this);notice.setText(R.string.password_notice);notice.setTextSize(17);panel.addView(notice);
+         EditText length=new EditText(this);length.setInputType(InputType.TYPE_CLASS_NUMBER);
+-        length.setHint(R.string.password_length);length.setText(String.valueOf(PasswordGenerator.DEFAULT));l.addView(length);
+-        Button generate=new Button(this);generate.setText(R.string.password_generate);l.addView(generate);
++        length.setHint(R.string.password_length);length.setText(String.valueOf(PasswordGenerator.DEFAULT));styleInput(length);panel.addView(length);
++        Button generate=new Button(this);generate.setText(R.string.password_generate);styleButton(generate,true);panel.addView(generate);
+         output=new TextView(this);output.setTextSize(22);output.setTextIsSelectable(true);
+         output.setSaveEnabled(false);output.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
+-        l.addView(output);
+-        Button clear=new Button(this);clear.setText(R.string.password_clear);l.addView(clear);
++        panel.addView(output);
++        Button clear=new Button(this);clear.setText(R.string.password_clear);styleButton(clear,false);panel.addView(clear);
+         generate.setOnClickListener(v->{
+             output.setText("");
+             try {output.setText(PasswordGenerator.generate(Integer.parseInt(length.getText().toString())));}
+diff --git a/android/app/src/main/java/io/github/jkusa87art/security/ScamActivity.java b/android/app/src/main/java/io/github/jkusa87art/security/ScamActivity.java
+index 253d08d..6816a4d 100644
+--- a/android/app/src/main/java/io/github/jkusa87art/security/ScamActivity.java
++++ b/android/app/src/main/java/io/github/jkusa87art/security/ScamActivity.java
+@@ -34,20 +34,22 @@ public final class ScamActivity extends PakerActivity {
+         LinearLayout layout=new LinearLayout(this);
+         layout.setOrientation(LinearLayout.VERTICAL);
+         int p=(int)(20*getResources().getDisplayMetrics().density);layout.setPadding(p,p,p,p);
+-        scroll.addView(layout);
++        scroll.addView(layout);layout.setBackgroundColor(background());
+         TextView title=new TextView(this);title.setText(R.string.module_scam);title.setTextSize(27);layout.addView(title);
+         TextView intro=new TextView(this);intro.setText(R.string.scam_intro);intro.setTextSize(senior?21:17);layout.addView(intro);
+-        cert=new CertSessionView(this,layout);
++        LinearLayout certCard=card(layout);
++        cert=new CertSessionView(this,certCard);
++        LinearLayout reviewCard=card(layout);
+         message=new EditText(this);message.setMinLines(4);message.setMaxLines(8);message.setTextSize(senior?23:18);
+         message.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_FLAG_MULTI_LINE|InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+         message.setImeOptions(EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING);
+         message.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
+-        message.setSaveEnabled(false);message.setHint(R.string.scam_prompt);layout.addView(message);
+-        inputCount=new TextView(this);inputCount.setTextSize(senior?18:14);layout.addView(inputCount);
+-        analyze=new Button(this);analyze.setText(R.string.scam_check);analyze.setTextSize(senior?23:18);layout.addView(analyze);
++        message.setSaveEnabled(false);message.setHint(R.string.scam_prompt);styleInput(message);reviewCard.addView(message);
++        inputCount=new TextView(this);inputCount.setTextSize(senior?18:14);reviewCard.addView(inputCount);
++        analyze=new Button(this);analyze.setText(R.string.scam_check);styleButton(analyze,true);analyze.setTextSize(senior?23:18);reviewCard.addView(analyze);
+         result=new TextView(this);result.setTextSize(senior?24:20);result.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+-        result.setSaveEnabled(false);layout.addView(result);
+-        Button clear=new Button(this);clear.setText(R.string.scam_clear);layout.addView(clear);
++        result.setSaveEnabled(false);reviewCard.addView(result);
++        Button clear=new Button(this);clear.setText(R.string.scam_clear);styleButton(clear,false);reviewCard.addView(clear);
+         clear.setOnClickListener(v->clearReview());
+         message.addTextChangedListener(new TextWatcher(){
+             @Override public void beforeTextChanged(CharSequence s,int start,int count,int after){}
+@@ -58,7 +60,7 @@ public final class ScamActivity extends PakerActivity {
+             @Override public void afterTextChanged(Editable e){}
+         });
+         updateCount();
+-        Button help=new Button(this);help.setText(R.string.scam_share);
++        Button help=new Button(this);help.setText(R.string.scam_share);styleButton(help,false);
+         if(senior){help.setTextSize(21);help.setAllCaps(false);
+             clear.setTextSize(21);clear.setAllCaps(false);clear.setMinHeight(Math.round(56*getResources().getDisplayMetrics().density));
+             analyze.setAllCaps(false);help.setMinHeight(Math.round(56*getResources().getDisplayMetrics().density));
+diff --git a/android/app/src/main/java/io/github/jkusa87art/security/SeniorActivity.java b/android/app/src/main/java/io/github/jkusa87art/security/SeniorActivity.java
+index 23b8ee8..c42a3d2 100644
+--- a/android/app/src/main/java/io/github/jkusa87art/security/SeniorActivity.java
++++ b/android/app/src/main/java/io/github/jkusa87art/security/SeniorActivity.java
+@@ -37,7 +37,7 @@ public final class SeniorActivity extends PakerActivity {
+         t.setSaveEnabled(false);return t;
+     }
+     private Button button(LinearLayout parent,int resource,View.OnClickListener action){
+-        Button b=new Button(this);b.setText(resource);b.setAllCaps(false);b.setTextSize(20);
++        Button b=new Button(this);b.setText(resource);styleButton(b,resource==R.string.family_message_title||resource==R.string.family_call);b.setTextSize(20);
+         b.setMinHeight(dp(56));b.setPadding(dp(12),dp(10),dp(12),dp(10));
+         b.setOnClickListener(action);parent.addView(b);return b;
+     }
+@@ -54,7 +54,7 @@ public final class SeniorActivity extends PakerActivity {
+         layout=new LinearLayout(this);
+         layout.setOrientation(LinearLayout.VERTICAL);
+         layout.setPadding(dp(18),dp(16),dp(18),dp(22));
+-        scroll.addView(layout);
++        scroll.addView(layout);layout.setBackgroundColor(background());
+         applyContentInsets(scroll);
+         heading(layout,R.string.family_title);
+         text(layout,R.string.family_intro,19);
+@@ -72,7 +72,7 @@ public final class SeniorActivity extends PakerActivity {
+         number.setInputType(InputType.TYPE_CLASS_PHONE);
+         number.setImeOptions(EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING);
+         number.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
+-        number.setSaveEnabled(false);layout.addView(number);
++        number.setSaveEnabled(false);styleInput(number);layout.addView(number);
+         button(layout,R.string.family_save_number,v->saveContact());
+         forget=button(layout,R.string.family_forget_number,v->forgetContact());
+         dial=button(layout,R.string.family_dial,v->prepareHelp(false));
+diff --git a/android/app/src/main/res/values-cs/mobile_ui.xml b/android/app/src/main/res/values-cs/mobile_ui.xml
+new file mode 100644
+index 0000000..1036fd6
+--- /dev/null
++++ b/android/app/src/main/res/values-cs/mobile_ui.xml
+@@ -0,0 +1,10 @@
++<?xml version='1.0' encoding='utf-8'?>
++<resources>
++    <string name="mobile_scan">Skenování</string>
++    <string name="mobile_bases">Databáze</string>
++    <string name="mobile_tools">Nástroje</string>
++    <string name="mobile_ready">Připraveno ke skenování</string>
++    <string name="mobile_empty">Vyberte soubor a zobrazte výsledek.</string>
++    <string name="mobile_beta">Beta test · ponechte stávající ochranu zapnutou.</string>
++    <string name="mobile_unknown">Neznámý neznamená bezpečný.</string>
++</resources>
+\ No newline at end of file
+diff --git a/android/app/src/main/res/values-de/mobile_ui.xml b/android/app/src/main/res/values-de/mobile_ui.xml
+new file mode 100644
+index 0000000..3ca72bc
+--- /dev/null
++++ b/android/app/src/main/res/values-de/mobile_ui.xml
+@@ -0,0 +1,10 @@
++<?xml version='1.0' encoding='utf-8'?>
++<resources>
++    <string name="mobile_scan">Scan</string>
++    <string name="mobile_bases">Datenbanken</string>
++    <string name="mobile_tools">Werkzeuge</string>
++    <string name="mobile_ready">Bereit zum Scannen</string>
++    <string name="mobile_empty">Wähle eine Datei, um das Ergebnis zu sehen.</string>
++    <string name="mobile_beta">Beta-Test · vorhandenen Schutz aktiv lassen.</string>
++    <string name="mobile_unknown">Unbekannt bedeutet nicht sicher.</string>
++</resources>
+\ No newline at end of file
+diff --git a/android/app/src/main/res/values-es/mobile_ui.xml b/android/app/src/main/res/values-es/mobile_ui.xml
+new file mode 100644
+index 0000000..48b41d0
+--- /dev/null
++++ b/android/app/src/main/res/values-es/mobile_ui.xml
+@@ -0,0 +1,10 @@
++<?xml version='1.0' encoding='utf-8'?>
++<resources>
++    <string name="mobile_scan">Análisis</string>
++    <string name="mobile_bases">Bases</string>
++    <string name="mobile_tools">Herramientas</string>
++    <string name="mobile_ready">Listo para analizar</string>
++    <string name="mobile_empty">Selecciona un archivo para ver el resultado.</string>
++    <string name="mobile_beta">Prueba beta · mantén activa la protección.</string>
++    <string name="mobile_unknown">Desconocido no significa seguro.</string>
++</resources>
+\ No newline at end of file
+diff --git a/android/app/src/main/res/values-fr/mobile_ui.xml b/android/app/src/main/res/values-fr/mobile_ui.xml
+new file mode 100644
+index 0000000..c30464e
+--- /dev/null
++++ b/android/app/src/main/res/values-fr/mobile_ui.xml
+@@ -0,0 +1,10 @@
++<?xml version='1.0' encoding='utf-8'?>
++<resources>
++    <string name="mobile_scan">Analyse</string>
++    <string name="mobile_bases">Bases</string>
++    <string name="mobile_tools">Outils</string>
++    <string name="mobile_ready">Prêt à analyser</string>
++    <string name="mobile_empty">Sélectionnez un fichier pour voir le résultat.</string>
++    <string name="mobile_beta">Test bêta · laissez votre protection active.</string>
++    <string name="mobile_unknown">Inconnu ne signifie pas sûr.</string>
++</resources>
+\ No newline at end of file
+diff --git a/android/app/src/main/res/values-it/mobile_ui.xml b/android/app/src/main/res/values-it/mobile_ui.xml
+new file mode 100644
+index 0000000..479eb76
+--- /dev/null
++++ b/android/app/src/main/res/values-it/mobile_ui.xml
+@@ -0,0 +1,10 @@
++<?xml version='1.0' encoding='utf-8'?>
++<resources>
++    <string name="mobile_scan">Scansione</string>
++    <string name="mobile_bases">Database</string>
++    <string name="mobile_tools">Strumenti</string>
++    <string name="mobile_ready">Pronto per la scansione</string>
++    <string name="mobile_empty">Seleziona un file per vedere il risultato.</string>
++    <string name="mobile_beta">Test beta · mantieni attiva la protezione.</string>
++    <string name="mobile_unknown">Sconosciuto non significa sicuro.</string>
++</resources>
+\ No newline at end of file
+diff --git a/android/app/src/main/res/values-night/styles.xml b/android/app/src/main/res/values-night/styles.xml
+index f19a238..2865c51 100644
+--- a/android/app/src/main/res/values-night/styles.xml
++++ b/android/app/src/main/res/values-night/styles.xml
+@@ -1,7 +1,7 @@
+ <resources>
+     <style name="AppTheme" parent="android:style/Theme.Material.NoActionBar">
+         <item name="android:fontFamily">sans</item>
+-        <item name="android:colorAccent">#7CBDFF</item>
++        <item name="android:colorAccent">#F97316</item>
+         <item name="android:windowLightStatusBar">false</item>
+     </style>
+ </resources>
+diff --git a/android/app/src/main/res/values-nl/mobile_ui.xml b/android/app/src/main/res/values-nl/mobile_ui.xml
+new file mode 100644
+index 0000000..64a9b9b
+--- /dev/null
++++ b/android/app/src/main/res/values-nl/mobile_ui.xml
+@@ -0,0 +1,10 @@
++<?xml version='1.0' encoding='utf-8'?>
++<resources>
++    <string name="mobile_scan">Scannen</string>
++    <string name="mobile_bases">Databases</string>
++    <string name="mobile_tools">Hulpmiddelen</string>
++    <string name="mobile_ready">Klaar om te scannen</string>
++    <string name="mobile_empty">Kies een bestand om het resultaat te zien.</string>
++    <string name="mobile_beta">Bètatest · laat uw bestaande bescherming aan.</string>
++    <string name="mobile_unknown">Onbekend betekent niet veilig.</string>
++</resources>
+\ No newline at end of file
+diff --git a/android/app/src/main/res/values-pl/mobile_ui.xml b/android/app/src/main/res/values-pl/mobile_ui.xml
+new file mode 100644
+index 0000000..cb3b8a4
+--- /dev/null
++++ b/android/app/src/main/res/values-pl/mobile_ui.xml
+@@ -0,0 +1,10 @@
++<?xml version='1.0' encoding='utf-8'?>
++<resources>
++    <string name="mobile_scan">Skanowanie</string>
++    <string name="mobile_bases">Bazy</string>
++    <string name="mobile_tools">Narzędzia</string>
++    <string name="mobile_ready">Gotowy do skanowania</string>
++    <string name="mobile_empty">Wybierz plik, aby zobaczyć wynik.</string>
++    <string name="mobile_beta">Wersja beta · pozostaw dotychczasową ochronę włączoną.</string>
++    <string name="mobile_unknown">Nieznany nie oznacza bezpieczny.</string>
++</resources>
+\ No newline at end of file
+diff --git a/android/app/src/main/res/values-pt/mobile_ui.xml b/android/app/src/main/res/values-pt/mobile_ui.xml
+new file mode 100644
+index 0000000..67afaf4
+--- /dev/null
++++ b/android/app/src/main/res/values-pt/mobile_ui.xml
+@@ -0,0 +1,10 @@
++<?xml version='1.0' encoding='utf-8'?>
++<resources>
++    <string name="mobile_scan">Análise</string>
++    <string name="mobile_bases">Bases</string>
++    <string name="mobile_tools">Ferramentas</string>
++    <string name="mobile_ready">Pronto para analisar</string>
++    <string name="mobile_empty">Selecione um ficheiro para ver o resultado.</string>
++    <string name="mobile_beta">Teste beta · mantenha a proteção ativa.</string>
++    <string name="mobile_unknown">Desconhecido não significa seguro.</string>
++</resources>
+\ No newline at end of file
+diff --git a/android/app/src/main/res/values-ru/mobile_ui.xml b/android/app/src/main/res/values-ru/mobile_ui.xml
+new file mode 100644
+index 0000000..9fc082e
+--- /dev/null
++++ b/android/app/src/main/res/values-ru/mobile_ui.xml
+@@ -0,0 +1,10 @@
++<?xml version='1.0' encoding='utf-8'?>
++<resources>
++    <string name="mobile_scan">Сканирование</string>
++    <string name="mobile_bases">Базы</string>
++    <string name="mobile_tools">Инструменты</string>
++    <string name="mobile_ready">Готово к сканированию</string>
++    <string name="mobile_empty">Выберите файл, чтобы увидеть результат.</string>
++    <string name="mobile_beta">Бета-тест · оставьте текущую защиту включённой.</string>
++    <string name="mobile_unknown">Неизвестный не означает безопасный.</string>
++</resources>
+\ No newline at end of file
+diff --git a/android/app/src/main/res/values-sk/mobile_ui.xml b/android/app/src/main/res/values-sk/mobile_ui.xml
+new file mode 100644
+index 0000000..0227420
+--- /dev/null
++++ b/android/app/src/main/res/values-sk/mobile_ui.xml
+@@ -0,0 +1,10 @@
++<?xml version='1.0' encoding='utf-8'?>
++<resources>
++    <string name="mobile_scan">Skenovanie</string>
++    <string name="mobile_bases">Databázy</string>
++    <string name="mobile_tools">Nástroje</string>
++    <string name="mobile_ready">Pripravené na skenovanie</string>
++    <string name="mobile_empty">Vyberte súbor a zobrazte výsledok.</string>
++    <string name="mobile_beta">Beta test · ponechajte existujúcu ochranu zapnutú.</string>
++    <string name="mobile_unknown">Neznámy neznamená bezpečný.</string>
++</resources>
+\ No newline at end of file
+diff --git a/android/app/src/main/res/values-tr/mobile_ui.xml b/android/app/src/main/res/values-tr/mobile_ui.xml
+new file mode 100644
+index 0000000..09a27d7
+--- /dev/null
++++ b/android/app/src/main/res/values-tr/mobile_ui.xml
+@@ -0,0 +1,10 @@
++<?xml version='1.0' encoding='utf-8'?>
++<resources>
++    <string name="mobile_scan">Tarama</string>
++    <string name="mobile_bases">Veritabanları</string>
++    <string name="mobile_tools">Araçlar</string>
++    <string name="mobile_ready">Taramaya hazır</string>
++    <string name="mobile_empty">Sonucu görmek için bir dosya seçin.</string>
++    <string name="mobile_beta">Beta testi · mevcut korumayı açık tutun.</string>
++    <string name="mobile_unknown">Bilinmeyen, güvenli demek değildir.</string>
++</resources>
+\ No newline at end of file
+diff --git a/android/app/src/main/res/values-uk/mobile_ui.xml b/android/app/src/main/res/values-uk/mobile_ui.xml
+new file mode 100644
+index 0000000..7506dae
+--- /dev/null
++++ b/android/app/src/main/res/values-uk/mobile_ui.xml
+@@ -0,0 +1,10 @@
++<?xml version='1.0' encoding='utf-8'?>
++<resources>
++    <string name="mobile_scan">Сканування</string>
++    <string name="mobile_bases">Бази</string>
++    <string name="mobile_tools">Інструменти</string>
++    <string name="mobile_ready">Готово до сканування</string>
++    <string name="mobile_empty">Виберіть файл, щоб побачити результат.</string>
++    <string name="mobile_beta">Бета-тест · залишайте наявний захист увімкненим.</string>
++    <string name="mobile_unknown">Невідомий не означає безпечний.</string>
++</resources>
+\ No newline at end of file
+diff --git a/android/app/src/main/res/values-v27/styles.xml b/android/app/src/main/res/values-v27/styles.xml
+index 43172a2..2fefcda 100644
+--- a/android/app/src/main/res/values-v27/styles.xml
++++ b/android/app/src/main/res/values-v27/styles.xml
+@@ -2,7 +2,7 @@
+ <resources>
+     <style name="PakerLight" parent="PakerLightBase">
+         <item name="android:windowLightNavigationBar">true</item>
+-        <item name="android:navigationBarColor">#F1F5F9</item>
++        <item name="android:navigationBarColor">#F8FAFC</item>
+     </style>
+     <style name="PakerDark" parent="PakerDarkBase">
+         <item name="android:windowLightNavigationBar">false</item>
+diff --git a/android/app/src/main/res/values-zh/mobile_ui.xml b/android/app/src/main/res/values-zh/mobile_ui.xml
+new file mode 100644
+index 0000000..a519aac
+--- /dev/null
++++ b/android/app/src/main/res/values-zh/mobile_ui.xml
+@@ -0,0 +1,10 @@
++<?xml version='1.0' encoding='utf-8'?>
++<resources>
++    <string name="mobile_scan">扫描</string>
++    <string name="mobile_bases">数据库</string>
++    <string name="mobile_tools">工具</string>
++    <string name="mobile_ready">准备扫描</string>
++    <string name="mobile_empty">选择文件以查看结果。</string>
++    <string name="mobile_beta">测试版 · 请保持现有防护开启。</string>
++    <string name="mobile_unknown">未知不代表安全。</string>
++</resources>
+\ No newline at end of file
+diff --git a/android/app/src/main/res/values/mobile_ui.xml b/android/app/src/main/res/values/mobile_ui.xml
+new file mode 100644
+index 0000000..d47089d
+--- /dev/null
++++ b/android/app/src/main/res/values/mobile_ui.xml
+@@ -0,0 +1,10 @@
++<?xml version='1.0' encoding='utf-8'?>
++<resources>
++    <string name="mobile_scan">Scan</string>
++    <string name="mobile_bases">Databases</string>
++    <string name="mobile_tools">Tools</string>
++    <string name="mobile_ready">Ready to scan</string>
++    <string name="mobile_empty">Select a file to see its result.</string>
++    <string name="mobile_beta">Beta test · keep your existing protection enabled.</string>
++    <string name="mobile_unknown">Unknown does not mean safe.</string>
++</resources>
+\ No newline at end of file
+diff --git a/android/app/src/main/res/values/styles.xml b/android/app/src/main/res/values/styles.xml
+index 0c674cd..db29ed0 100644
+--- a/android/app/src/main/res/values/styles.xml
++++ b/android/app/src/main/res/values/styles.xml
+@@ -1,22 +1,22 @@
+ <resources>
+     <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+         <item name="android:fontFamily">sans</item>
+-        <item name="android:colorAccent">#1765A6</item>
++        <item name="android:colorAccent">#F97316</item>
+         <item name="android:windowLightStatusBar">true</item>
+     </style>
+     <style name="PakerLightBase" parent="android:style/Theme.Material.Light.NoActionBar">
+         <item name="android:fontFamily">sans</item>
+-        <item name="android:colorAccent">#1765A6</item>
++        <item name="android:colorAccent">#F97316</item>
+         <item name="android:windowLightStatusBar">true</item>
+-        <item name="android:navigationBarColor">#142A3B</item>
+-        <item name="android:windowBackground">#F1F5F9</item>
++        <item name="android:navigationBarColor">#0F172A</item>
++        <item name="android:windowBackground">#F8FAFC</item>
+     </style>
+     <style name="PakerDarkBase" parent="android:style/Theme.Material.NoActionBar">
+         <item name="android:fontFamily">sans</item>
+-        <item name="android:colorAccent">#7CBDFF</item>
++        <item name="android:colorAccent">#F97316</item>
+         <item name="android:windowLightStatusBar">false</item>
+-        <item name="android:navigationBarColor">#101924</item>
+-        <item name="android:windowBackground">#101924</item>
++        <item name="android:navigationBarColor">#0B1120</item>
++        <item name="android:windowBackground">#0B1120</item>
+     </style>
+     <style name="PakerLight" parent="PakerLightBase"/>
+     <style name="PakerDark" parent="PakerDarkBase"/>
+diff --git a/tests/test_android_mobile_ui.py b/tests/test_android_mobile_ui.py
+new file mode 100644
+index 0000000..fa69971
+--- /dev/null
++++ b/tests/test_android_mobile_ui.py
+@@ -0,0 +1,33 @@
++"""Visual UI contract. Actual interactions are exercised by Android instrumentation."""
++import unittest
++from pathlib import Path
++from xml.etree import ElementTree as ET
++
++ROOT=Path(__file__).resolve().parents[1]
++RES=ROOT/'android/app/src/main/res'
++JAVA=ROOT/'android/app/src/main/java/io/github/jkusa87art/security'
++class MobileUIContract(unittest.TestCase):
++    def test_mobile_labels_in_every_supported_locale(self):
++        keys={'mobile_scan','mobile_bases','mobile_tools','mobile_ready','mobile_empty','mobile_beta','mobile_unknown'}
++        files=list(RES.glob('values*/mobile_ui.xml'))
++        self.assertEqual(len(files),14)
++        for p in files:
++            entries={e.get('name'):e.text for e in ET.parse(p).getroot()}
++            self.assertEqual(set(entries),keys,p)
++            self.assertTrue(all(entries.values()),p)
++        pl={e.get('name'):e.text for e in ET.parse(RES/'values-pl/mobile_ui.xml').getroot()}
++        self.assertIn('beta',pl['mobile_beta'])
++        self.assertIn('Nieznany',pl['mobile_unknown'])
++    def test_scan_busy_and_navigation_keep_real_states(self):
++        src=(JAVA/'MainActivity.java').read_text()
++        for statement in ('cancel.setVisibility(busy?View.VISIBLE:View.GONE)', 'if(busy&&page!=0)return;', 'pages[i].setVisibility(i==page?View.VISIBLE:View.GONE)', 'resultCaveat.setVisibility(unknown?View.VISIBLE:View.GONE)', 'new CertSessionView(this,warnings)'):
++            self.assertIn(statement,src)
++        self.assertIn('aiLab.setChecked(false)',src)
++        self.assertIn('Intent.FLAG_GRANT_READ_URI_PERMISSION',src)
++        self.assertNotIn('FLAG_GRANT_WRITE_URI_PERMISSION',src)
++    def test_family_theme_and_touch_targets(self):
++        src=(JAVA/'PakerActivity.java').read_text()
++        for color in ('0xFF0B1120','0xFF111827','0xFFF97316','0xFFF8FAFC','0xFF0F172A'):
++            self.assertIn(color,src)
++        self.assertIn('b.setMinHeight(dp(48))',src)
++        self.assertIn('new LinearLayout.LayoutParams(dp(48),dp(48))',src)
+diff --git a/tests/test_paker_standard.py b/tests/test_paker_standard.py
+index d472d4e..f95d3e2 100644
+--- a/tests/test_paker_standard.py
++++ b/tests/test_paker_standard.py
+@@ -53,7 +53,7 @@ class PakerStandardTests(unittest.TestCase):
+         self.assertNotIn('windowLightNavigationBar',(res/'values/styles.xml').read_text(encoding='utf-8'))
+         self.assertIn('windowLightNavigationBar',(res/'values-v27/styles.xml').read_text(encoding='utf-8'))
+         for name in ('MainActivity','ScamActivity','SeniorActivity','PasswordActivity'):
+-            self.assertIn('applyContentInsets(scroll)',(base/(name+'.java')).read_text(encoding='utf-8'))
++            self.assertIn('applyContentInsets(root)' if name=='MainActivity' else 'applyContentInsets(scroll)',(base/(name+'.java')).read_text(encoding='utf-8'))
+     def test_no_unreleased_web_download(self):
+         html=(ROOT/'web/index.html').read_text(encoding='utf-8')
+         self.assertNotIn('ARCHIVE_SHA256',html)
