@@ -39,14 +39,14 @@ if (!$expected.Success) { throw 'Invalid previous checksum manifest' }
 if ((Get-FileHash -LiteralPath $previous -Algorithm SHA256).Hash -ne $expected.Groups[1].Value) { throw 'Previous installer checksum mismatch' }
 Write-Host 'PASS: previous build artifact checksum matches'
 Install-Test $previous
-$old = Read-Entry '0.9.0-alpha.1'
+$old = Read-Entry '0.9.0-alpha.2'
 Launch-Test $old.Exe
 $paths = @((Join-Path $env:APPDATA 'File Manager AI by Paker'),(Join-Path $env:APPDATA 'file-manager-ai-by-paker')) | Where-Object { Test-Path -LiteralPath $_ -PathType Container }
 if (@($paths).Count -eq 0) { throw 'No known app user-data directory after startup' }
 $markers = @($paths | ForEach-Object { Join-Path $_ 'paker-ci-synthetic-data.txt' })
 foreach ($marker in $markers) { Set-Content -LiteralPath $marker -Value 'paker-ci-sentinel' -Encoding ascii }
 Install-Test $Candidate
-$new = Read-Entry '0.9.0-alpha.2'
+$new = Read-Entry '0.9.0-rc.1'
 if ($old.Key -ne $new.Key -or $old.Exe -ne $new.Exe) { throw 'Upgrade changed registry identity or application location' }
 Launch-Test $new.Exe
 foreach ($marker in $markers) {
@@ -57,6 +57,13 @@ $uninstallMatch = [regex]::Match([string]$new.Uninstall,'^"([^"]+)"\s+/currentus
 if (!$uninstallMatch.Success) { throw 'Unexpected current-user uninstaller arguments' }
 $uninstaller = $uninstallMatch.Groups[1].Value
 if ((Split-Path -Parent $uninstaller) -ne (Split-Path -Parent $new.Exe) -or !(Test-Path -LiteralPath $uninstaller -PathType Leaf)) { throw 'Unexpected uninstaller location' }
+if ($env:FILE_MANAGER_WINDOWS_PUBLISHER_SUBJECT) {
+    foreach ($file in @($new.Exe,$uninstaller)) {
+        $sig = Get-AuthenticodeSignature -LiteralPath $file
+        if ($sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -cne $env:FILE_MANAGER_WINDOWS_PUBLISHER_SUBJECT -or !$sig.TimeStamperCertificate) { throw 'Installed executable or uninstaller signature failed' }
+    }
+    Write-Host 'PASS: trusted installed application and uninstaller'
+}
 $p = Start-Process -FilePath $uninstaller -ArgumentList '/currentuser','/S' -Wait -PassThru
 if ($p.ExitCode -ne 0 -or @(Entries).Count -ne 0 -or (Test-Path -LiteralPath $new.Exe)) { throw 'Uninstall failed' }
 foreach ($marker in $markers) {

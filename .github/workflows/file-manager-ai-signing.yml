@@ -1,0 +1,221 @@
+name: File Manager AI - signing readiness and candidates
+on:
+  push:
+    branches: [file-manager-ai-signing, 'file-manager-ai-candidate-*']
+permissions:
+  contents: read
+  actions: read
+defaults:
+  run:
+    working-directory: projects/file-manager-ai
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm test
+      - run: bash -n installer/verify-apk.sh
+      - run: node --check shared/app.js && node --check shared/core.js && node --check desktop/main.cjs
+      - name: Test consent and local suggestions with desktop and Android bridge simulation
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/paker-ui" --no-save playwright@1.62.1
+          export NODE_PATH="$RUNNER_TEMP/paker-ui/node_modules"
+          "$NODE_PATH/.bin/playwright" install --with-deps chromium
+          export CHROMIUM_PATH="$(node -p "require('playwright').chromium.executablePath()")"
+          node tests/intelligence-ui-smoke.cjs
+  windows:
+    needs: core
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Parse upgrade-test script before packaging
+        shell: pwsh
+        run: |
+          $tokens = $null
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path './tests/test-windows-upgrade.ps1'), [ref]$tokens, [ref]$errors) | Out-Null
+          if ($errors.Count -ne 0) { $errors | Format-List; throw 'Upgrade-test syntax error' }
+      - name: Install dependencies from required lockfile
+        shell: pwsh
+        run: |
+          if (!(Test-Path package-lock.json)) { throw 'Lockfile required' }
+          npm ci
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+      - name: Audit dependency tree before creating test installer
+        run: npm audit --audit-level=low
+      - run: npm test
+      - name: Build Windows test installer without release publishing
+        run: npm run dist -- --publish never
+      - uses: actions/download-artifact@v4
+        with:
+          name: Windows-TEST-only
+          run-id: 50761115461
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/file-manager-alpha2
+      - name: Verify upgrade from previous test installer (no production signing)
+        shell: pwsh
+        run: ./tests/test-windows-upgrade.ps1 -PreviousDirectory "$env:RUNNER_TEMP/file-manager-alpha2" -Candidate "dist/File-Manager-AI-Windows.exe"
+      - name: Unsigned installer must fail production validation
+        shell: pwsh
+        run: |
+          & pwsh -NoProfile -File ./installer/verify-windows-signatures.ps1 -Installer dist/File-Manager-AI-Windows.exe -AppDirectory dist/win-unpacked -PublisherSubject "CN=Fixture only"
+          if ($LASTEXITCODE -eq 0) { throw 'Unsigned build was accepted' }
+          $global:LASTEXITCODE = 0
+  android:
+    needs: core
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Exercise verifier with ephemeral fixture only
+        shell: bash
+        run: |
+          set -euo pipefail
+          gradle -p android assembleRelease
+          tools="$(find "${ANDROID_HOME:?}/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          keytool -genkeypair -keystore "$tmp/fixture.jks" -alias fixture -storepass fixture123 -keypass fixture123 -dname "CN=Paker CI fixture, O=Test only" -keyalg RSA -keysize 2048 -validity 2
+          "$tools/zipalign" -f -p 4 android/app/build/outputs/apk/release/app-release-unsigned.apk "$tmp/aligned.apk"
+          "$tools/apksigner" sign --ks "$tmp/fixture.jks" --ks-pass pass:fixture123 --key-pass pass:fixture123 --ks-key-alias fixture --out "$tmp/fixture.apk" "$tmp/aligned.apk"
+          pin="$("$tools/apksigner" verify --print-certs "$tmp/fixture.apk" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')"
+          bash installer/verify-apk.sh "$tmp/fixture.apk" 0.9.0-rc.1 12 "$pin" "$tools"
+          if bash installer/verify-apk.sh "$tmp/fixture.apk" 0.9.0-rc.1 12 "$(printf '%064d' 0)" "$tools"; then exit 1; fi
+          if bash installer/verify-apk.sh "$tmp/fixture.apk" 0.0.0 12 "$pin" "$tools"; then exit 1; fi
+          if bash installer/verify-apk.sh "$tmp/aligned.apk" 0.9.0-rc.1 12 "$pin" "$tools"; then exit 1; fi
+  signed-windows:
+    if: startsWith(github.ref, 'refs/heads/file-manager-ai-candidate-')
+    needs: [core, windows, android]
+    runs-on: windows-latest
+    timeout-minutes: 30
+    environment: file-manager-windows-signing
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm audit --audit-level=low
+      - name: Require authorized signing
+        env:
+          ENABLED: ${{ vars.FILE_MANAGER_SIGNING_ENABLED }}
+        shell: pwsh
+        run: if ($env:ENABLED -cne 'true') { throw 'Signing environment not enabled' }
+      - name: Build signed candidate without release publication
+        shell: pwsh
+        env:
+          FILE_MANAGER_WINDOWS_PROVIDER: ${{ vars.FILE_MANAGER_WINDOWS_PROVIDER }}
+          FILE_MANAGER_WINDOWS_PUBLISHER_SUBJECT: ${{ vars.FILE_MANAGER_WINDOWS_PUBLISHER_SUBJECT }}
+          FILE_MANAGER_AZURE_ENDPOINT: ${{ vars.FILE_MANAGER_AZURE_ENDPOINT }}
+          FILE_MANAGER_AZURE_ACCOUNT: ${{ vars.FILE_MANAGER_AZURE_ACCOUNT }}
+          FILE_MANAGER_AZURE_PROFILE: ${{ vars.FILE_MANAGER_AZURE_PROFILE }}
+          WIN_CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
+          WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+        run: |
+          $cfg = Join-Path $env:RUNNER_TEMP paker-signing.json
+          $pfx = Join-Path $env:RUNNER_TEMP paker-signing.pfx
+          try {
+            if ($env:FILE_MANAGER_WINDOWS_PROVIDER -eq 'pfx') {
+              [IO.File]::WriteAllBytes($pfx,[Convert]::FromBase64String($env:WIN_CSC_LINK))
+              $env:WIN_CSC_LINK = $pfx
+            }
+            node installer/windows-signing-config.cjs $cfg
+            if ($LASTEXITCODE -ne 0) { throw 'Signing configuration invalid' }
+            npm run dist -- --config "$cfg" --publish never
+            if ($LASTEXITCODE -ne 0) { throw 'Signed build failed' }
+          } finally {
+            Remove-Item -LiteralPath $cfg,$pfx -Force -ErrorAction SilentlyContinue
+          }
+      - name: Verify signed payload
+        shell: pwsh
+        env:
+          FILE_MANAGER_WINDOWS_PUBLISHER_SUBJECT: ${{ vars.FILE_MANAGER_WINDOWS_PUBLISHER_SUBJECT }}
+        run: ./installer/verify-windows-signatures.ps1 -Installer dist/File-Manager-AI-Windows.exe -AppDirectory dist/win-unpacked -PublisherSubject $env:FILE_MANAGER_WINDOWS_PUBLISHER_SUBJECT
+      - uses: actions/download-artifact@v4
+        with:
+          name: Windows-TEST-only
+          run-id: 50761115461
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/file-manager-alpha2
+      - name: Verify upgrade and installed signatures
+        shell: pwsh
+        env:
+          FILE_MANAGER_WINDOWS_PUBLISHER_SUBJECT: ${{ vars.FILE_MANAGER_WINDOWS_PUBLISHER_SUBJECT }}
+        run: ./tests/test-windows-upgrade.ps1 -PreviousDirectory "$env:RUNNER_TEMP/file-manager-alpha2" -Candidate "dist/File-Manager-AI-Windows.exe"
+      - name: Stage signed candidate
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force artifacts | Out-Null
+          Copy-Item dist/File-Manager-AI-Windows.exe artifacts/File-Manager-AI-Windows-0.9.0-rc.1.exe
+          $hash = (Get-FileHash artifacts/File-Manager-AI-Windows-0.9.0-rc.1.exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  File-Manager-AI-Windows-0.9.0-rc.1.exe" | Set-Content artifacts/SHA256SUMS.txt -Encoding ascii
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Windows-SIGNED-CANDIDATE
+          path: projects/file-manager-ai/artifacts/
+  signed-android:
+    if: startsWith(github.ref, 'refs/heads/file-manager-ai-candidate-')
+    needs: [core, windows, android]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment: file-manager-android-signing
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - run: gradle -p android assembleRelease
+      - name: Sign and validate candidate
+        shell: bash
+        env:
+          ENABLED: ${{ vars.FILE_MANAGER_SIGNING_ENABLED }}
+          KS: ${{ secrets.FILE_MANAGER_ANDROID_KEYSTORE_BASE64 }}
+          STOREPASS: ${{ secrets.FILE_MANAGER_ANDROID_STORE_PASSWORD }}
+          KEYPASS: ${{ secrets.FILE_MANAGER_ANDROID_KEY_PASSWORD }}
+          ALIAS: ${{ vars.FILE_MANAGER_ANDROID_ALIAS }}
+          PIN: ${{ vars.FILE_MANAGER_ANDROID_CERT_SHA256 }}
+        run: |
+          set -euo pipefail
+          [[ "$ENABLED" == true && -n "$KS" && -n "$STOREPASS" && -n "$KEYPASS" && -n "$ALIAS" && "$PIN" =~ ^[0-9a-fA-F]{64}$ ]]
+          umask 077
+          tools="$(find "${ANDROID_HOME:?}/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          printf '%s' "$KS" | base64 -d > "$tmp/key"
+          unset KS
+          "$tools/zipalign" -f -p 4 android/app/build/outputs/apk/release/app-release-unsigned.apk "$tmp/aligned.apk"
+          mkdir artifacts
+          apk=artifacts/File-Manager-AI-Android-0.9.0-rc.1.apk
+          "$tools/apksigner" sign --ks "$tmp/key" --ks-pass env:STOREPASS --key-pass env:KEYPASS --ks-key-alias "$ALIAS" --out "$apk" "$tmp/aligned.apk"
+          bash installer/verify-apk.sh "$apk" 0.9.0-rc.1 12 "$PIN" "$tools"
+          cd artifacts
+          sha256sum File-Manager-AI-Android-0.9.0-rc.1.apk > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Android-SIGNED-CANDIDATE
+          path: |
+            projects/file-manager-ai/artifacts/*.apk
+            projects/file-manager-ai/artifacts/SHA256SUMS.txt

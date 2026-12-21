@@ -56,3 +56,7 @@
 # 0.9.0-alpha.2 (test preview)
 - Replace vulnerable Electron Builder dependency tree with pinned 27.0.0-alpha.18, retaining Electron 45.8.2 and application identity. Generated lockfile: 0 findings in local npm audit at time of review.
 - CI rejects all reported audit findings, requires npm ci, and verifies upgrade from the previous test-only Windows installer, preserving application data and registry identity. The builder is itself pre-release; no production signing or public stable release implied.
+
+
+# 0.9.0-rc.1 (signing readiness; not a public release)
+- Isolated candidate branch, same application identity and runtime. Fail-closed authenticated Windows installer and pinned Android signing certificate verification. Signed candidate artifacts require explicitly configured, dedicated signing environments. No automatic public release or catalogue registration.
