@@ -26,7 +26,7 @@ var gaps = IntelligenceEngine.Recommend(candidates, confirmedProfiles, external)
 var alternatives = IntelligenceEngine.PakerAlternatives(candidates, confirmedProfiles, external);
 ```
 
-[File Manager 0.9.0-rc.2](https://github.com/jkusa87-art/jkusa87-art.github.io/tree/84e3e0a161371854a407575c1a8c8706a07247d0/projects/file-manager-ai) uses consented extension categories and optional session request counts. The user can build a pack manually with no folder access or learning. There is no second process watcher. App launch observations remain in the Manager.
+[File Manager 0.9.0-rc.2](https://github.com/jkusa87-art/jkusa87-art.github.io/tree/d42d63334016d381cd350744c13b9fe64b54c5bb/projects/file-manager-ai) uses consented extension categories and optional session request counts. The user can build a pack manually with no folder access or learning. There is no second process watcher. App launch observations remain in the Manager.
 
 ## Zasady / guardrails
 
@@ -85,6 +85,6 @@ var review = SmartWorkspace.ResolvePack(ids, currentVerifiedApps);
 // Apply hardware and local exclusion rules. Revalidate at confirmation.
 ```
 
-The Windows Smart Migration flow checks installation eligibility and asks the user to select packages. The [Android review](https://github.com/jkusa87-art/Paker-Menedzer/pull/34) supports a session-only list with no APK action. [Provider read limits](https://github.com/jkusa87-art/Paker-Menedzer/pull/35) prevent concurrent reads if a document provider stops responding. Android changes are in source only and respect the release hold.
+The [Windows Smart Migration review](https://github.com/jkusa87-art/Paker-Menedzer/pull/36) filters hidden recommendations, checks availability and requires the user to choose packages. A second check runs before installation. The [Android review](https://github.com/jkusa87-art/Paker-Menedzer/pull/34) supports a session-only list with no APK action. [Provider read limits](https://github.com/jkusa87-art/Paker-Menedzer/pull/35) prevent concurrent reads if a document provider stops responding. Android changes are in source only and respect the release hold.
 
-[Cross-platform checks](https://github.com/jkusa87-art/jkusa87-art.github.io/actions/runs/50771379682) used the published .NET package and verified 20 application mappings, 23 signals and 12 packs. [Android instrumentation](https://github.com/jkusa87-art/jkusa87-art.github.io/actions/runs/50771919365) checked a debug RC1 to RC2 upgrade and compared a pack created by the native system picker with the expected SDK bytes. This is separate from production signing, a physical device test and Play Protect verification.
+[Cross-platform checks](https://github.com/jkusa87-art/jkusa87-art.github.io/actions/runs/50773838519) used the published .NET package and verified 20 application mappings, 23 signals and 12 packs. [Android instrumentation](https://github.com/jkusa87-art/jkusa87-art.github.io/actions/runs/50773838557) checked a debug RC1 to RC2 upgrade and checked rapid Back/reopen and compared a pack created by the native system picker with the expected SDK bytes. This is separate from production signing, a physical device test and Play Protect verification.
