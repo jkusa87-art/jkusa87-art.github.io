@@ -5,3 +5,5 @@ Uwaga: dostawca dokumentów SAF wybrany przez użytkownika może sam synchronizo
 
 
 Sugestie aplikacji: po osobnym potwierdzeniu analizowane jest wyłącznie rozszerzenie jawnie wybranego pliku, bez odczytu jego zawartości. Adapter dostaje kategorię; sugestie są statycznymi identyfikatorami katalogu Paker. Opcjonalne uczenie (domyślnie wyłączone) liczy tylko prośby według kategorii w pamięci sesji, nie uruchomienia innych aplikacji. Zatrzymanie lub zamknięcie okna usuwa dane. Nie instalujemy ani nie otwieramy zewnętrznych aplikacji. Bez nowych uprawnień, transmisji, zapisu nazw lub historii.
+
+Zestaw aplikacji zapisuje się wyłącznie na żądanie użytkownika w wybranym przez niego miejscu. Plik .pakerpack.json zawiera numer formatu oraz wybrane identyfikatory aplikacji z katalogu. Nie zawiera danych skanowania, liczników, nazw dokumentów, adresów pobierania ani ścieżek. Wybór miejsca zapisu w usłudze chmurowej może spowodować synchronizację zestawu przez tę usługę. Wyłączenie nauki usuwa liczniki sesji, a zapisane przez użytkownika zestawy pozostają na dysku do ręcznego usunięcia.

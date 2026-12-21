@@ -18,6 +18,11 @@ jobs:
         with:
           node-version: '24'
       - run: npm test
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Verify packs and catalogue with published Paker SDK
+        run: bash tests/sdk/check.sh
       - run: bash -n installer/verify-apk.sh
       - run: node --check shared/app.js && node --check shared/core.js && node --check desktop/main.cjs
       - name: Test consent and local suggestions with desktop and Android bridge simulation
@@ -98,10 +103,10 @@ jobs:
           "$tools/apksigner" verify --verbose --print-certs "$tmp/fixture.apk" > "$tmp/cert-report.txt"
           cat "$tmp/cert-report.txt"
           pin="$(keytool -exportcert -keystore "$tmp/fixture.jks" -alias fixture -storepass fixture123 | sha256sum | cut -d ' ' -f1)"
-          bash installer/verify-apk.sh "$tmp/fixture.apk" 0.9.0-rc.1 12 "$pin" "$tools"
-          if bash installer/verify-apk.sh "$tmp/fixture.apk" 0.9.0-rc.1 12 "$(printf '%064d' 0)" "$tools"; then exit 1; fi
-          if bash installer/verify-apk.sh "$tmp/fixture.apk" 0.0.0 12 "$pin" "$tools"; then exit 1; fi
-          if bash installer/verify-apk.sh "$tmp/aligned.apk" 0.9.0-rc.1 12 "$pin" "$tools"; then exit 1; fi
+          bash installer/verify-apk.sh "$tmp/fixture.apk" 0.9.0-rc.2 13 "$pin" "$tools"
+          if bash installer/verify-apk.sh "$tmp/fixture.apk" 0.9.0-rc.2 13 "$(printf '%064d' 0)" "$tools"; then exit 1; fi
+          if bash installer/verify-apk.sh "$tmp/fixture.apk" 0.0.0 13 "$pin" "$tools"; then exit 1; fi
+          if bash installer/verify-apk.sh "$tmp/aligned.apk" 0.9.0-rc.2 13 "$pin" "$tools"; then exit 1; fi
   signed-windows:
     if: startsWith(github.ref, 'refs/heads/file-manager-ai-candidate-')
     needs: [core, windows, android]
@@ -168,9 +173,9 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force artifacts | Out-Null
-          Copy-Item dist/File-Manager-AI-Windows.exe artifacts/File-Manager-AI-Windows-0.9.0-rc.1.exe
-          $hash = (Get-FileHash artifacts/File-Manager-AI-Windows-0.9.0-rc.1.exe -Algorithm SHA256).Hash.ToLowerInvariant()
-          "$hash  File-Manager-AI-Windows-0.9.0-rc.1.exe" | Set-Content artifacts/SHA256SUMS.txt -Encoding ascii
+          Copy-Item dist/File-Manager-AI-Windows.exe artifacts/File-Manager-AI-Windows-0.9.0-rc.2.exe
+          $hash = (Get-FileHash artifacts/File-Manager-AI-Windows-0.9.0-rc.2.exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  File-Manager-AI-Windows-0.9.0-rc.2.exe" | Set-Content artifacts/SHA256SUMS.txt -Encoding ascii
       - uses: actions/upload-artifact@v4
         with:
           name: Windows-SIGNED-CANDIDATE
@@ -211,11 +216,11 @@ jobs:
           unset KS
           "$tools/zipalign" -f -p 4 android/app/build/outputs/apk/release/app-release-unsigned.apk "$tmp/aligned.apk"
           mkdir artifacts
-          apk=artifacts/File-Manager-AI-Android-0.9.0-rc.1.apk
+          apk=artifacts/File-Manager-AI-Android-0.9.0-rc.2.apk
           "$tools/apksigner" sign --ks "$tmp/key" --ks-pass env:STOREPASS --key-pass env:KEYPASS --ks-key-alias "$ALIAS" --out "$apk" "$tmp/aligned.apk"
-          bash installer/verify-apk.sh "$apk" 0.9.0-rc.1 12 "$PIN" "$tools"
+          bash installer/verify-apk.sh "$apk" 0.9.0-rc.2 13 "$PIN" "$tools"
           cd artifacts
-          sha256sum File-Manager-AI-Android-0.9.0-rc.1.apk > SHA256SUMS.txt
+          sha256sum File-Manager-AI-Android-0.9.0-rc.2.apk > SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
           name: Android-SIGNED-CANDIDATE

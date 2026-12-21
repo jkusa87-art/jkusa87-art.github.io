@@ -18,18 +18,52 @@
     "tr": "Dosya Yöneticisi AI by Paker",
     "zh": "AI 文件管理器 by Paker"
   },
-  "repo": "jkusa87-art/File-Manager-AI-by-Paker",
-  "platforms": [],
+  "tagline": {
+    "pl": "Pliki i duplikaty w wybranym folderze",
+    "en": "Files and duplicates in a folder you choose",
+    "de": "Dateien und Duplikate im ausgewählten Ordner",
+    "fr": "Fichiers et doublons dans le dossier choisi",
+    "es": "Archivos y duplicados en la carpeta elegida",
+    "it": "File e duplicati nella cartella scelta",
+    "pt": "Ficheiros e duplicados na pasta escolhida",
+    "nl": "Bestanden en duplicaten in de gekozen map",
+    "cs": "Soubory a duplicity ve vybrané složce",
+    "sk": "Súbory a duplikáty vo vybranom priečinku",
+    "uk": "Файли й дублікати у вибраній папці",
+    "ru": "Файлы и дубликаты в выбранной папке",
+    "tr": "Seçtiğiniz klasördeki dosyalar ve kopyaları",
+    "zh": "查看所选文件夹中的文件和重复项"
+  },
+  "description": {
+    "pl": "Przeglądaj i kopiuj pliki oraz wyszukuj duplikaty. Za Twoją zgodą aplikacja lokalnie podpowie narzędzia Paker na podstawie rozszerzenia wybranego pliku.",
+    "en": "Browse and copy files and find duplicates. With your permission, the app suggests Paker tools locally based on the selected file’s extension.",
+    "de": "Dateien durchsuchen, kopieren und Duplikate finden. Mit deiner Zustimmung schlägt die App lokal passende Paker-Werkzeuge anhand der Endung der ausgewählten Datei vor.",
+    "fr": "Parcourez et copiez vos fichiers, puis repérez les doublons. Avec votre accord, l’application suggère localement des outils Paker selon l’extension du fichier sélectionné.",
+    "es": "Explora y copia archivos y busca duplicados. Con tu permiso, la aplicación sugiere herramientas de Paker en el dispositivo según la extensión del archivo seleccionado.",
+    "it": "Sfoglia e copia i file e cerca i duplicati. Con il tuo consenso, l’app suggerisce sul dispositivo strumenti Paker in base all’estensione del file selezionato.",
+    "pt": "Explore e copie ficheiros e encontre duplicados. Com a sua autorização, a aplicação sugere localmente ferramentas Paker com base na extensão do ficheiro selecionado.",
+    "nl": "Blader door bestanden, kopieer ze en zoek duplicaten. Met je toestemming stelt de app op je apparaat Paker-tools voor op basis van de extensie van het geselecteerde bestand.",
+    "cs": "Procházejte a kopírujte soubory a vyhledávejte duplicity. S vaším souhlasem aplikace přímo v zařízení doporučí nástroje Paker podle přípony vybraného souboru.",
+    "sk": "Prezerajte a kopírujte súbory a vyhľadávajte duplikáty. S vaším súhlasom aplikácia priamo v zariadení odporučí nástroje Paker podľa prípony vybraného súboru.",
+    "uk": "Переглядайте й копіюйте файли та шукайте дублікати. За вашою згодою програма на пристрої запропонує інструменти Paker за розширенням вибраного файлу.",
+    "ru": "Просматривайте и копируйте файлы, находите дубликаты. С вашего согласия приложение на устройстве предложит инструменты Paker по расширению выбранного файла.",
+    "tr": "Dosyalara göz atın, dosyaları kopyalayın ve yinelenenleri bulun. İzin verirseniz uygulama, seçtiğiniz dosyanın uzantısına göre cihazınızda Paker araçları önerir.",
+    "zh": "浏览和复制文件，查找重复项。经你同意，应用会在本机根据所选文件的扩展名推荐合适的 Paker 工具。"
+  },
+  "category": "narzedzia",
+  "section": "pliki",
+  "status": "release-candidate-not-for-public-catalog",
+  "plannedRepo": "jkusa87-art/File-Manager-AI-by-Paker",
   "plannedPlatforms": [
     "windows",
     "android"
   ],
-  "status": "source-alpha-not-for-public-catalog",
-  "plannedAsset": "File-Manager-AI-Windows.exe",
+  "plannedAsset": "File-Manager-AI-Windows-{version}.exe",
   "plannedAndroid": {
     "package": "io.github.jkusa87art.filemanager",
-    "asset": "File-Manager-AI-Android.apk"
+    "asset": "File-Manager-AI-Android-{version}.apk"
   },
-  "category": "narzedzia",
-  "section": "pliki"
+  "smartCapabilities": [
+    "files"
+  ]
 }

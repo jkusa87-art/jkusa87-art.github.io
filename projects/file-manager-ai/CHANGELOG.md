@@ -60,3 +60,9 @@
 
 # 0.9.0-rc.1 (signing readiness; not a public release)
 - Isolated candidate branch, same application identity and runtime. Fail-closed authenticated Windows installer and pinned Android signing certificate verification. Signed candidate artifacts require explicitly configured, dedicated signing environments. No automatic public release or catalogue registration.
+
+# 0.9.0-rc.2
+- Editable Paker pack export on Windows and Android, using the system file picker. Exports only approved application IDs.
+- Local selection of 20 catalogue entries, scoped to the current platform. Separate direct recommendations from related actions. Pack UI in 14 languages.
+- Hardware, installed app detection, availability and installation approval remain with Paker Manager. No installation from File Manager.
+- Verify export against published PakerSoft.Intelligence 0.1.0-preview.1 and the pinned PakerSoft catalogue. Android versionCode 13.

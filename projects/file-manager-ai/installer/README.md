@@ -1,4 +1,4 @@
-# Menedżer plików — kandydat 0.9.0-rc.1
+# Menedżer plików — kandydat 0.9.0-rc.2
 
 Gałąź file-manager-ai-signing uruchamia testy bez kluczy produkcyjnych. Nie publikuje instalatorów. Osobna gałąź file-manager-ai-candidate-* uruchamia podpisywanie po udanych testach. Ogranicz deployment branches obu środowisk GitHub do uzgodnionych gałęzi kandydackich i wymagaj autoryzacji wydawcy. Nie przechowuj kluczy w repozytorium lub w czacie.
 

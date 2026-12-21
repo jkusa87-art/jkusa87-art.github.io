@@ -129,29 +129,65 @@ const fileTypes=Object.freeze({
  zip:'archive','7z':'archive',rar:'archive',tar:'archive',gz:'archive',
  jpg:'photo-edit',jpeg:'photo-edit',png:'photo-edit',webp:'photo-edit',heic:'photo-edit'
 });
-const matchingTools=Object.freeze({
- 'pdf-read':Object.freeze(['pdf-reader','pdf-editor']),
- documents:Object.freeze(['office','print-to-pdf']),
- archive:Object.freeze(['paker']),
- 'photo-edit':Object.freeze(['photo'])
+const catalog=typeof module==='object'?require('./catalog.js'):globalThis.PakerCatalog;
+const activeProfiles=Object.freeze({
+ documents:'office','pdf-read':'office','pdf-edit':'office','photo-edit':'photo',
+ archive:'home','disk-health':'service',hardware:'service',partition:'service',
+ record:'video','video-play':'video','video-edit':'video','audio-edit':'video',code:'developer',games:'games'
 });
+const groups=Object.freeze({
+ office:['documents','pdf-read','pdf-edit','pdf-print','scan'],
+ photo:['photo-edit','scan'],archive:['archive'],
+ service:['disk-health','partition','hardware','repair','network','backup','battery'],
+ media:['record','video-stream','radio']
+});
+function profilesFor(capability){
+ return typeof capability==='string'&&Object.hasOwn(activeProfiles,capability)?[activeProfiles[capability]]:[];
+}
+function catalogFor(platform,group='all'){
+ if(!['android','windows'].includes(platform)||typeof group!=='string')return [];
+ if(group!=='all'&&!Object.hasOwn(groups,group))return [];
+ return catalog.filter(a=>a[platform]&&(group==='all'||groups[group].includes(a.capability)));
+}
+function taskChoices(capability,platform){
+ if(typeof capability!=='string'||!Object.values(fileTypes).includes(capability))return {direct:[],related:[]};
+ const related=capability==='pdf-read'?'pdf-edit':capability==='documents'?'pdf-print':null;
+ const rows=catalogFor(platform);
+ return {direct:rows.filter(a=>a.capability===capability).map(a=>a.id),
+         related:rows.filter(a=>a.capability===related).map(a=>a.id)};
+}
+function taskRecommendations(capability,platform='windows'){
+ const {direct,related}=taskChoices(capability,platform);
+ return direct.concat(related);
+}
+// Same wire format as Paker.Intelligence.SmartWorkspace.EncodePack.
+// Never accept paths, commands, download URLs or any other metadata.
+function encodePack(ids,platform){
+ const allowed=new Set(catalogFor(platform).map(a=>a.id));
+ if(!Array.isArray(ids)||ids.length===0||ids.length>allowed.size||
+    new Set(ids).size!==ids.length||Array.from(ids).some(id=>!allowed.has(id)))throw Error('Invalid pack IDs');
+ return JSON.stringify({format:1,apps:Array.from(ids)});
+}
+function validatePack(payload,platform){
+ if(typeof payload!=='string'||payload.length>4096)throw Error('Invalid pack size');
+ const canonical=encodePack(JSON.parse(payload)?.apps,platform);
+ if(payload!==canonical)throw Error('Invalid pack format');
+ return canonical;
+}
 function fileCapability(extension){
  if(typeof extension!=='string'||!/^([a-z0-9]{1,8})$/i.test(extension))return null;
  const key=extension.toLowerCase();return Object.hasOwn(fileTypes,key)?fileTypes[key]:null;
 }
-function taskRecommendations(capability){
- return typeof capability==='string'&&Object.hasOwn(matchingTools,capability)?[...matchingTools[capability]]:[];
-}
-function createTaskPreferences(){
+function createTaskPreferences(platform='windows'){
  let enabled=false,counts=Object.create(null);
  return Object.freeze({
   get enabled(){return enabled;},
   // Explicit session opt-in. Disable immediately clears the session.
   setEnabled(approved){enabled=approved===true;if(!enabled)counts=Object.create(null);},
   reset(){counts=Object.create(null);},
-  record(capability){if(!enabled||!taskRecommendations(capability).length)return false;counts[capability]=Math.min(100,(counts[capability]||0)+1);return true;},
-  hints(){return Object.keys(counts).filter(cap=>counts[cap]>=2).sort((a,b)=>counts[b]-counts[a]||a.localeCompare(b,'en')).map(cap=>({capability:cap,requests:counts[cap],apps:taskRecommendations(cap)}));}
+  record(capability){if(!enabled||!taskRecommendations(capability,platform).length)return false;counts[capability]=Math.min(100,(counts[capability]||0)+1);return true;},
+  hints(){return Object.keys(counts).filter(cap=>counts[cap]>=2).sort((a,b)=>counts[b]-counts[a]||a.localeCompare(b,'en')).map(cap=>({capability:cap,requests:counts[cap],apps:taskRecommendations(cap,platform)}));}
  });
 }
-return {fileCapability,taskRecommendations,createTaskPreferences,validName,filenameKey,planRename,previewSpec,decodePreview,names,locale,filter,capabilities,intent,execute,folderStats,duplicates,LIMITS,workspace,activeTab,selectTab,addTab,closeTab,setDual,ordered,MAX_TABS,MAX_BATCH,chosenFiles,makeQueue,advanceQueue,searchTree,SEARCH_LIMITS};
+return {catalogFor,profilesFor,taskChoices,encodePack,validatePack,fileCapability,taskRecommendations,createTaskPreferences,validName,filenameKey,planRename,previewSpec,decodePreview,names,locale,filter,capabilities,intent,execute,folderStats,duplicates,LIMITS,workspace,activeTab,selectTab,addTab,closeTab,setDual,ordered,MAX_TABS,MAX_BATCH,chosenFiles,makeQueue,advanceQueue,searchTree,SEARCH_LIMITS};
 });

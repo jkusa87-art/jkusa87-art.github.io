@@ -35,7 +35,7 @@ public class MainActivity extends Activity {
    @Override public boolean shouldOverrideUrlLoading(WebView w,WebResourceRequest r){return true;}
    @Override public WebResourceResponse shouldInterceptRequest(WebView w,WebResourceRequest r){
     String u=r.getUrl().toString();
-    if(u.equals(HOME)||u.equals("file:///android_asset/core.js")||u.equals("file:///android_asset/app.js")||u.equals("file:///android_asset/style.css"))return null;
+    if(u.equals(HOME)||u.equals("file:///android_asset/catalog.js")||u.equals("file:///android_asset/core.js")||u.equals("file:///android_asset/app.js")||u.equals("file:///android_asset/style.css"))return null;
     return new WebResourceResponse("text/plain","UTF-8",new ByteArrayInputStream(new byte[0]));
    }
   });
@@ -131,10 +131,66 @@ public class MainActivity extends Activity {
   if(!MessageDigest.isEqual(expected,digest(out))||!MessageDigest.isEqual(expected,digest(src.uri)))throw new IOException("copy unverified; inspect destination");
   return new JSONObject().put("status","success");
  }
+ private String packRequest;
+ private byte[] pendingPack;
+ private static final Set<String> PACK_APPS=Collections.unmodifiableSet(new HashSet<>(Arrays.asList(
+  "pdf-reader", "pdf-editor", "office", "print-to-pdf", "photo", "paker", "hardcheck", "battery-info", "wifi-scanner", "backup", "phone-backup", "recorder", "video", "radio"
+ )));
+ // Rebuild the exact wire format from known catalogue IDs. No supplied file names or URLs.
+ private static byte[] validatePack(String args)throws Exception{
+  JSONArray values=new JSONArray(args);
+  if(values.length()!=1||!(values.get(0) instanceof String))throw new IOException();
+  String payload=values.getString(0);
+  JSONObject pack=new JSONObject(payload);
+  JSONArray ids=pack.getJSONArray("apps");
+  if(ids.length()==0||ids.length()>PACK_APPS.size())throw new IOException();
+  Set<String> seen=new HashSet<>();
+  StringBuilder clean=new StringBuilder("{\"format\":1,\"apps\":[");
+  for(int i=0;i<ids.length();i++){
+   Object value=ids.get(i);
+   if(!(value instanceof String)||!PACK_APPS.contains(value)||!seen.add((String)value))throw new IOException();
+   if(i>0)clean.append(',');
+   clean.append(JSONObject.quote((String)value));
+  }
+  clean.append("]}");
+  if(!payload.equals(clean.toString()))throw new IOException();
+  return payload.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+ }
+ private void choosePack(String id,String args){
+  if(pickRequest!=null||packRequest!=null){reply(id,false,null);return;}
+  try{
+   byte[] verified=validatePack(args);
+   Intent create=new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+     .setType("application/json").putExtra(Intent.EXTRA_TITLE,"Paker.pakerpack.json");
+   pendingPack=verified;packRequest=id;
+   startActivityForResult(create,2);
+  }catch(Exception e){packRequest=null;pendingPack=null;reply(id,false,null);}
+ }
+ private void finishPack(int result,Intent data){
+  final String id=packRequest;final byte[] bytes=pendingPack;packRequest=null;pendingPack=null;
+  if(id==null||bytes==null)return;
+  if(result==RESULT_CANCELED){reply(id,true,JSONObject.NULL);return;}
+  final Uri dest=data==null?null:data.getData();
+  if(result!=RESULT_OK||dest==null||!"content".equals(dest.getScheme())){reply(id,false,null);return;}
+  worker.submit(()->{try{
+   if(!displayName(dest).toLowerCase(Locale.ROOT).endsWith(".pakerpack.json"))throw new IOException();
+   try(OutputStream os=getContentResolver().openOutputStream(dest,"w")){
+    if(os==null)throw new IOException();
+    os.write(bytes);
+   }
+   try(InputStream in=getContentResolver().openInputStream(dest)){
+    if(in==null)throw new IOException();
+    for(byte b:bytes)if(in.read()!=(b&255))throw new IOException();
+    if(in.read()!=-1)throw new IOException();
+   }
+   reply(id,true,new JSONObject().put("status","saved"));
+  }catch(Exception e){reply(id,false,null);}});
+ }
  private class Bridge {
   @JavascriptInterface public void request(String id,String method,String args){
    if(id==null||!id.matches("[0-9]{1,12}")||args==null||args.length()>4096)return;
-   if("pick".equals(method)){runOnUiThread(()->{if(pickRequest!=null){reply(id,false,null);return;}pickRequest=id;try{Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_GRANT_WRITE_URI_PERMISSION);startActivityForResult(i,1);}catch(Exception e){pickRequest=null;reply(id,false,null);}});return;}
+   if("savePack".equals(method)){runOnUiThread(()->choosePack(id,args));return;}
+   if("pick".equals(method)){runOnUiThread(()->{if(pickRequest!=null||packRequest!=null){reply(id,false,null);return;}pickRequest=id;try{Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_GRANT_WRITE_URI_PERMISSION);startActivityForResult(i,1);}catch(Exception e){pickRequest=null;reply(id,false,null);}});return;}
    worker.submit(()->{try{
     JSONArray a=new JSONArray(args);Object result;
     switch(method){
@@ -150,9 +206,10 @@ public class MainActivity extends Activity {
  }
  @Override protected void onActivityResult(int request,int result,Intent data){
   super.onActivityResult(request,result,data);
+  if(request==2){finishPack(result,data);return;}
   if(request!=1||pickRequest==null)return;String id=pickRequest;pickRequest=null;
   if(result!=RESULT_OK||data==null||data.getData()==null){reply(id,true,JSONObject.NULL);return;}
   Uri tree=data.getData();worker.submit(()->{try{reply(id,true,json(root(tree),0,0));}catch(Exception e){reply(id,false,null);}});
  }
- @Override protected void onDestroy(){worker.shutdownNow();web.removeJavascriptInterface("AndroidFiles");web.destroy();super.onDestroy();}
+ @Override protected void onDestroy(){packRequest=null;pendingPack=null;worker.shutdownNow();web.removeJavascriptInterface("AndroidFiles");web.destroy();super.onDestroy();}
 }

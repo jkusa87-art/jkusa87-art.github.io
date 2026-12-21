@@ -31,7 +31,7 @@ fi
 python3 - "$apk" <<'PY'
 import sys, zipfile
 with zipfile.ZipFile(sys.argv[1]) as z:
-    for f in ["index.html","app.js","core.js","style.css"]:
+    for f in ["index.html","catalog.js","app.js","core.js","style.css"]:
         assert z.read("assets/"+f), f
 PY
 printf '%s\n' 'PASS: expected package, exact version, no requested permissions and pinned non-debug certificate'

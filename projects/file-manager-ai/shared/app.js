@@ -167,41 +167,112 @@ $('batchRename').onclick=()=>task(async()=>{
 $('rename').onclick=()=>task(async()=>{const f=view().selected;if(!f||!desktop)return;const name=await ask(e(4),f.name,f.name);if(!name||name===f.name)return;undoAvailable=false;await api('rename',f.id,name);undoAvailable=true;clipboard=null;await load(view().stack);$('status').textContent=e(8);});
 $('undo').onclick=()=>task(async()=>{if(!await ask(e(6),''))return;undoAvailable=false;await api('undo');clipboard=null;await load(view().stack);$('status').textContent=e(8);});
 // This host sees the selected filename already; only its allowlisted extension is passed to the SDK adapter.
-const taskPreferences=C.createTaskPreferences();
-const taskWords={
- en:['App suggestions','Learn from requests (session)','Stop and clear learning','Clear suggestions','Suggest Paker apps from only the selected file extension? No file access, upload or installation.','Remember only category request counts until this window closes? No file names, paths, contents or persistence.','No recognized file type.','Find in Paker Manager: ','Repeated requests (session): ','No repeated requests yet.'],
- pl:['Sugestie aplikacji','Ucz się z próśb (sesja)','Zatrzymaj i wyczyść uczenie','Wyczyść sugestie','Zasugerować aplikacje Paker tylko na podstawie rozszerzenia wybranego pliku? Bez odczytu pliku, wysyłania i instalacji.','Zapamiętywać wyłącznie liczniki próśb według kategorii do zamknięcia okna? Bez nazw, ścieżek, treści i trwałego zapisu.','Nie rozpoznano rodzaju pliku.','Znajdź w Menedżerze Paker: ','Powtarzające się prośby (sesja): ','Brak powtarzających się próśb.']
-};
-const taskLabels={ 'pdf-reader':'PDF Reader by Paker','pdf-editor':'PDF Editor by Paker','office':'Office by Paker','print-to-pdf':'Print to PDF by Paker','paker':'Paker','photo':'Photo by Paker' };
+const platform=desktop?'windows':'android';
+const taskPreferences=C.createTaskPreferences(platform);
+const taskWords={"en": ["App suggestions", "Learn from requests (session)", "Stop and clear learning", "Clear suggestions", "Suggest apps based only on the selected file extension? No file contents will be read or sent.", "Count requests by category until you close this window? No names or file contents are saved.", "Unrecognized file type.", "Recommended", "Repeated requests", "No repeated requests yet.", "Create app pack", "Choose apps", "Save pack", "Cancel", "Also useful", "Only app IDs will be saved. Review availability and installation in Paker Manager.", "Pack saved.", "Pack not saved. Choose a new file and try again.", "Selected", "Documents", "Photos", "Archives", "Disk service", "Video and audio", "All apps", "No installation or download.", "Pack for Paker Manager", "Save a .pakerpack.json file?"], "pl": ["Propozycje aplikacji", "Ucz się z zapytań w tej sesji", "Zatrzymaj naukę i usuń dane", "Wyczyść propozycje", "Zaproponować aplikacje na podstawie samego rozszerzenia wybranego pliku? Zawartość pliku nie będzie odczytywana ani wysyłana.", "Zliczać zapytania według kategorii do zamknięcia tego okna? Nazwy i zawartość plików nie będą zapisywane.", "Nierozpoznany typ pliku.", "Polecane", "Powtarzające się zapytania", "Brak powtarzających się zapytań.", "Utwórz pakiet aplikacji", "Wybierz aplikacje", "Zapisz pakiet", "Anuluj", "Mogą się też przydać", "Zapisane zostaną tylko identyfikatory aplikacji. Sprawdź dostępność i opcje instalacji w Menedżerze Paker.", "Pakiet zapisany.", "Nie zapisano pakietu. Wybierz nowy plik i spróbuj ponownie.", "Wybrane", "Dokumenty", "Zdjęcia", "Archiwa", "Serwis dysków", "Wideo i dźwięk", "Wszystkie aplikacje", "Bez instalowania i pobierania.", "Pakiet dla Menedżera Paker", "Zapisać plik .pakerpack.json?"], "de": ["App-Vorschläge", "In dieser Sitzung aus Anfragen lernen", "Lernen beenden und Lerndaten löschen", "Vorschläge löschen", "Apps nur anhand der Endung der ausgewählten Datei vorschlagen? Der Dateiinhalt wird weder gelesen noch gesendet.", "Anfragen nach Kategorie zählen, bis du dieses Fenster schließt? Namen und Dateiinhalte werden nicht gespeichert.", "Unbekannter Dateityp.", "Empfohlen", "Wiederholte Anfragen", "Noch keine wiederholten Anfragen.", "App-Paket erstellen", "Apps auswählen", "Paket speichern", "Abbrechen", "Auch hilfreich", "Nur App-IDs werden gespeichert. Prüfe Verfügbarkeit und Installationsoptionen im Paker Manager.", "Paket gespeichert.", "Paket nicht gespeichert. Wähle eine neue Datei und versuche es erneut.", "Ausgewählt", "Dokumente", "Fotos", "Archive", "Datenträgerwartung", "Video und Audio", "Alle Apps", "Keine Installation oder Downloads.", "Paket für Paker Manager", "Eine .pakerpack.json-Datei speichern?"], "fr": ["Suggestions d’applications", "Apprendre des demandes de la session", "Arrêter et effacer les données d’apprentissage", "Effacer les suggestions", "Suggérer des applications selon la seule extension du fichier sélectionné ? Son contenu ne sera ni lu ni envoyé.", "Compter les demandes par catégorie jusqu’à la fermeture de cette fenêtre ? Aucun nom ni contenu de fichier ne sera enregistré.", "Type de fichier inconnu.", "Recommandations", "Demandes répétées", "Aucune demande répétée pour le moment.", "Créer un pack d’applications", "Choisir les applications", "Enregistrer le pack", "Annuler", "Également utiles", "Seuls les identifiants des applications seront enregistrés. Vérifiez la disponibilité et les options d’installation dans Paker Manager.", "Pack enregistré.", "Pack non enregistré. Choisissez un nouveau fichier et réessayez.", "Sélection", "Documents", "Photos", "Archives", "Maintenance des disques", "Vidéo et audio", "Toutes les applications", "Aucune installation ni aucun téléchargement.", "Pack pour Paker Manager", "Enregistrer un fichier .pakerpack.json ?"], "es": ["Sugerencias de aplicaciones", "Aprender de las consultas de esta sesión", "Detener y borrar el aprendizaje", "Borrar sugerencias", "¿Sugerir aplicaciones solo por la extensión del archivo seleccionado? No se leerá ni enviará su contenido.", "¿Contar las consultas por categoría hasta cerrar esta ventana? No se guardarán nombres ni contenidos de archivos.", "Tipo de archivo desconocido.", "Recomendadas", "Consultas repetidas", "Aún no hay consultas repetidas.", "Crear paquete de aplicaciones", "Elegir aplicaciones", "Guardar paquete", "Cancelar", "También útiles", "Solo se guardarán los identificadores de las aplicaciones. Consulta la disponibilidad y las opciones de instalación en Paker Manager.", "Paquete guardado.", "No se guardó el paquete. Elige un archivo nuevo y vuelve a intentarlo.", "Seleccionadas", "Documentos", "Fotos", "Archivos comprimidos", "Mantenimiento de discos", "Vídeo y audio", "Todas las aplicaciones", "Sin instalaciones ni descargas.", "Paquete para Paker Manager", "¿Guardar un archivo .pakerpack.json?"], "it": ["Suggerimenti per le app", "Impara dalle richieste di questa sessione", "Interrompi e cancella i dati di apprendimento", "Cancella suggerimenti", "Suggerire app solo in base all’estensione del file selezionato? Il contenuto non verrà letto né inviato.", "Contare le richieste per categoria fino alla chiusura di questa finestra? Non verranno salvati nomi o contenuti dei file.", "Tipo di file sconosciuto.", "Consigliate", "Richieste ripetute", "Ancora nessuna richiesta ripetuta.", "Crea pacchetto di app", "Scegli le app", "Salva pacchetto", "Annulla", "Altre app utili", "Verranno salvati solo gli ID delle app. Verifica la disponibilità e le opzioni di installazione in Paker Manager.", "Pacchetto salvato.", "Pacchetto non salvato. Scegli un nuovo file e riprova.", "Selezionate", "Documenti", "Foto", "Archivi", "Manutenzione dischi", "Video e audio", "Tutte le app", "Nessuna installazione o download.", "Pacchetto per Paker Manager", "Salvare un file .pakerpack.json?"], "pt": ["Sugestões de aplicações", "Aprender com os pedidos desta sessão", "Parar e apagar os dados de aprendizagem", "Limpar sugestões", "Sugerir aplicações apenas pela extensão do ficheiro selecionado? O conteúdo não será lido nem enviado.", "Contar os pedidos por categoria até fechar esta janela? Não serão guardados nomes nem conteúdos dos ficheiros.", "Tipo de ficheiro desconhecido.", "Recomendadas", "Pedidos repetidos", "Ainda não há pedidos repetidos.", "Criar pacote de aplicações", "Escolher aplicações", "Guardar pacote", "Cancelar", "Também úteis", "Só serão guardados os identificadores das aplicações. Consulte a disponibilidade e as opções de instalação no Paker Manager.", "Pacote guardado.", "O pacote não foi guardado. Escolha um novo ficheiro e tente novamente.", "Selecionadas", "Documentos", "Fotografias", "Arquivos comprimidos", "Manutenção de discos", "Vídeo e áudio", "Todas as aplicações", "Sem instalações nem transferências.", "Pacote para o Paker Manager", "Guardar um ficheiro .pakerpack.json?"], "nl": ["App-suggesties", "Leren van aanvragen in deze sessie", "Leren stoppen en leergegevens wissen", "Suggesties wissen", "Apps voorstellen op basis van alleen de extensie van het gekozen bestand? De inhoud wordt niet gelezen of verzonden.", "Aanvragen per categorie tellen tot je dit venster sluit? Bestandsnamen en inhoud worden niet opgeslagen.", "Onbekend bestandstype.", "Aanbevolen", "Herhaalde aanvragen", "Nog geen herhaalde aanvragen.", "App-pakket maken", "Apps kiezen", "Pakket opslaan", "Annuleren", "Ook handig", "Alleen app-ID’s worden opgeslagen. Bekijk de beschikbaarheid en installatieopties in Paker Manager.", "Pakket opgeslagen.", "Pakket niet opgeslagen. Kies een nieuw bestand en probeer het opnieuw.", "Geselecteerd", "Documenten", "Foto’s", "Archieven", "Schijfonderhoud", "Video en audio", "Alle apps", "Geen installatie of download.", "Pakket voor Paker Manager", "Een .pakerpack.json-bestand opslaan?"], "cs": ["Návrhy aplikací", "Učit se z dotazů v této relaci", "Zastavit učení a smazat jeho data", "Vymazat návrhy", "Navrhnout aplikace pouze podle přípony vybraného souboru? Obsah souboru se nebude číst ani odesílat.", "Počítat dotazy podle kategorií až do zavření tohoto okna? Názvy ani obsah souborů se neuloží.", "Neznámý typ souboru.", "Doporučené", "Opakované dotazy", "Zatím žádné opakované dotazy.", "Vytvořit balíček aplikací", "Vybrat aplikace", "Uložit balíček", "Zrušit", "Další užitečné aplikace", "Uloží se pouze identifikátory aplikací. Dostupnost a možnosti instalace ověřte v Paker Manageru.", "Balíček uložen.", "Balíček se nepodařilo uložit. Vyberte nový soubor a zkuste to znovu.", "Vybrané", "Dokumenty", "Fotografie", "Archivy", "Údržba disků", "Video a zvuk", "Všechny aplikace", "Bez instalace a stahování.", "Balíček pro Paker Manager", "Uložit soubor .pakerpack.json?"], "sk": ["Návrhy aplikácií", "Učiť sa z požiadaviek v tejto relácii", "Zastaviť učenie a vymazať jeho údaje", "Vymazať návrhy", "Navrhnúť aplikácie len podľa prípony vybraného súboru? Obsah súboru sa nebude čítať ani odosielať.", "Počítať požiadavky podľa kategórií až do zatvorenia tohto okna? Názvy ani obsah súborov sa neuložia.", "Neznámy typ súboru.", "Odporúčané", "Opakované požiadavky", "Zatiaľ žiadne opakované požiadavky.", "Vytvoriť balík aplikácií", "Vybrať aplikácie", "Uložiť balík", "Zrušiť", "Ďalšie užitočné aplikácie", "Uložia sa len identifikátory aplikácií. Dostupnosť a možnosti inštalácie overte v Paker Manageri.", "Balík je uložený.", "Balík sa nepodarilo uložiť. Vyberte nový súbor a skúste to znova.", "Vybrané", "Dokumenty", "Fotografie", "Archívy", "Údržba diskov", "Video a zvuk", "Všetky aplikácie", "Bez inštalácie a sťahovania.", "Balík pre Paker Manager", "Uložiť súbor .pakerpack.json?"], "uk": ["Рекомендації програм", "Навчатися на запитах цього сеансу", "Зупинити навчання та стерти його дані", "Очистити рекомендації", "Запропонувати програми лише за розширенням вибраного файлу? Вміст файлу не буде прочитано чи надіслано.", "Рахувати запити за категоріями до закриття цього вікна? Назви та вміст файлів не зберігатимуться.", "Невідомий тип файлу.", "Рекомендовані", "Повторні запити", "Повторних запитів поки немає.", "Створити пакет програм", "Вибрати програми", "Зберегти пакет", "Скасувати", "Також можуть знадобитися", "Буде збережено лише ідентифікатори програм. Перевірте доступність і варіанти встановлення в Paker Manager.", "Пакет збережено.", "Не вдалося зберегти пакет. Виберіть новий файл і повторіть спробу.", "Вибрано", "Документи", "Фото", "Архіви", "Обслуговування дисків", "Відео й аудіо", "Усі програми", "Без встановлення та завантаження.", "Пакет для Paker Manager", "Зберегти файл .pakerpack.json?"], "ru": ["Рекомендации приложений", "Учиться на запросах этого сеанса", "Остановить обучение и удалить его данные", "Очистить рекомендации", "Предложить приложения только по расширению выбранного файла? Содержимое файла не будет прочитано или отправлено.", "Считать запросы по категориям до закрытия этого окна? Имена и содержимое файлов не сохраняются.", "Неизвестный тип файла.", "Рекомендуемые", "Повторные запросы", "Повторных запросов пока нет.", "Создать пакет приложений", "Выбрать приложения", "Сохранить пакет", "Отмена", "Также могут пригодиться", "Сохранятся только идентификаторы приложений. Проверьте доступность и варианты установки в Paker Manager.", "Пакет сохранён.", "Не удалось сохранить пакет. Выберите новый файл и повторите попытку.", "Выбрано", "Документы", "Фото", "Архивы", "Обслуживание дисков", "Видео и аудио", "Все приложения", "Без установки и скачивания.", "Пакет для Paker Manager", "Сохранить файл .pakerpack.json?"], "tr": ["Uygulama önerileri", "Bu oturumdaki isteklerden öğren", "Öğrenmeyi durdur ve verilerini sil", "Önerileri temizle", "Yalnızca seçilen dosyanın uzantısına göre uygulama önerilsin mi? Dosya içeriği okunmaz veya gönderilmez.", "Bu pencere kapanana kadar istekler kategoriye göre sayılsın mı? Dosya adları ve içerikleri kaydedilmez.", "Dosya türü tanınmadı.", "Önerilenler", "Tekrarlanan istekler", "Henüz tekrarlanan istek yok.", "Uygulama paketi oluştur", "Uygulamaları seç", "Paketi kaydet", "İptal", "Diğer yararlı uygulamalar", "Yalnızca uygulama kimlikleri kaydedilir. Kullanılabilirliği ve kurulum seçeneklerini Paker Manager’da kontrol edin.", "Paket kaydedildi.", "Paket kaydedilemedi. Yeni bir dosya seçip tekrar deneyin.", "Seçilenler", "Belgeler", "Fotoğraflar", "Arşivler", "Disk bakımı", "Video ve ses", "Tüm uygulamalar", "Kurulum veya indirme yapılmaz.", "Paker Manager paketi", ".pakerpack.json dosyası kaydedilsin mi?"], "zh": ["应用推荐", "根据本次会话的请求学习", "停止学习并清除学习数据", "清除推荐", "仅根据所选文件的扩展名推荐应用吗？不会读取或发送文件内容。", "按类别统计请求次数，直到关闭此窗口吗？不会保存文件名或文件内容。", "无法识别文件类型。", "推荐应用", "重复请求", "暂无重复请求。", "创建应用包", "选择应用", "保存应用包", "取消", "其他实用应用", "仅保存应用 ID。请在 Paker Manager 中查看可用性和安装选项。", "应用包已保存。", "未能保存应用包。请选择新文件后重试。", "已选", "文档", "照片", "压缩包", "磁盘维护", "视频和音频", "所有应用", "不会安装或下载任何内容。", "用于 Paker Manager 的应用包", "保存 .pakerpack.json 文件吗？"]};
 const tw=i=>(taskWords[language]||taskWords.en)[i];
+const taskLabels=new Map(C.catalogFor(platform).map(a=>[a.id,a.names]));
+const taskName=id=>taskLabels.get(id)?.[language]||taskLabels.get(id)?.en||id;
+let lastCapability=null;
+function showRecommendations(cap){
+ lastCapability=cap;
+ const {direct,related}=C.taskChoices(cap,platform);
+ $('reply').textContent=direct.length?
+  tw(7)+' · '+direct.map(taskName).join(' / ')+(related.length?'\n'+tw(14)+' · '+related.map(taskName).join(' / '):''):tw(6);
+}
+function clearTaskData(){
+ taskPreferences.reset();
+ lastCapability=null;
+ $('reply').textContent='';$('packStatus').textContent='';
+ renderTaskHints();
+}
 function renderTaskHints(){
  $('taskRecommend').textContent=tw(0);$('taskLearning').textContent=tw(taskPreferences.enabled?2:1);$('taskReset').textContent=tw(3);
  $('taskLearning').setAttribute('aria-pressed',String(taskPreferences.enabled));
  $('taskReset').disabled=!taskPreferences.enabled;
+ $('packOpen').textContent=tw(10);
  const hints=taskPreferences.hints();
- $('taskHints').textContent=taskPreferences.enabled?(hints.length?tw(8)+hints.map(h=>h.apps.map(id=>taskLabels[id]).join(' / ')+' ('+h.requests+')').join('; '):tw(9)):'';
+ $('taskHints').textContent=taskPreferences.enabled?(hints.length?tw(8)+' · '+hints.map(h=>C.taskChoices(h.capability,platform).direct.map(taskName).join(' / ')+' ('+h.requests+')').join(' · '):tw(9)):'';
+ if(lastCapability)showRecommendations(lastCapability);
 }
 $('taskLearning').onclick=async()=>{
  if(busy)return;
- if(taskPreferences.enabled){taskPreferences.setEnabled(false);renderTaskHints();return;}
+ if(taskPreferences.enabled){taskPreferences.setEnabled(false);clearTaskData();return;}
  if(await ask(tw(1),tw(5)))taskPreferences.setEnabled(true);
  renderTaskHints();
 };
-$('taskReset').onclick=()=>{taskPreferences.reset();renderTaskHints();};
+$('taskReset').onclick=clearTaskData;
 $('taskRecommend').onclick=async()=>{
  if(busy)return;
  const f=view().selected;if(!f||f.kind!=='file'||view().marked.size)return;
- if(!await ask(tw(0),tw(4)))return;
- // Read only the suffix, never the file contents, and never serialize the name.
+ if(!await ask(tw(0),tw(4))||view().selected!==f||view().marked.size)return;
  const dot=f.name.lastIndexOf('.');
  const cap=C.fileCapability(dot>0?f.name.slice(dot+1):'');
- const apps=C.taskRecommendations(cap);
  if(cap)taskPreferences.record(cap);
  $('assistant').hidden=false;
- $('reply').textContent=apps.length?tw(7)+apps.map(id=>taskLabels[id]).join(' · '):tw(6);
+ $('packStatus').textContent='';
+ showRecommendations(cap);
  renderTaskHints();
+ $('assistant').scrollIntoView({block:'nearest'});
 };
-$('ai').onclick=()=>{$('assistant').hidden=!$('assistant').hidden;};$('run').onclick=()=>{if(busy)return;const tab=view(),r=C.execute(C.intent($('command').value),tab.items);if(r.status==='success'){tab.query=r.query;tab.selected=null;tab.marked.clear();render();$('reply').textContent=String(r.messageArgs.count);}else $('reply').textContent=t(13);};
+const packDialog=$('packDialog');
+const packIds=new Set();
+let recommendedIds=new Set();
+function updatePackCount(){
+ $('packCount').textContent=tw(18)+' · '+packIds.size;
+ $('packSave').disabled=packIds.size===0;
+}
+function renderPack(){
+ const list=$('packList');list.replaceChildren();
+ const group=$('packGroup').value;
+ const rows=C.catalogFor(platform,group==='selected'?'all':group)
+  .filter(row=>group!=='selected'||packIds.has(row.id))
+  .sort((a,b)=>Number(recommendedIds.has(b.id))-Number(recommendedIds.has(a.id)));
+ for(const app of rows){
+  const row=document.createElement('label'),check=document.createElement('input');
+  check.type='checkbox';check.value=app.id;check.checked=packIds.has(app.id);
+  check.onchange=()=>{
+   if(check.checked)packIds.add(app.id);else packIds.delete(app.id);
+   updatePackCount();
+  };
+  const title=document.createElement('span');title.textContent=taskName(app.id);
+  row.append(check,title);
+  if(recommendedIds.has(app.id)){
+   const mark=document.createElement('small');mark.textContent=tw(7);row.append(mark);
+  }
+  list.append(row);
+ }
+ list.scrollTop=0;updatePackCount();
+}
+$('packOpen').onclick=()=>{
+ if(busy||packDialog.open)return;
+ $('packStatus').textContent='';
+ $('packTitle').textContent=tw(11);$('packHelp').textContent=tw(15);
+ $('packSave').textContent=tw(12);$('packCancel').textContent=tw(13);
+ $('packGroup').setAttribute('aria-label',tw(26));
+ const groups=[['all',24],['selected',18],['office',19],['photo',20],['archive',21],['service',22],['media',23]];
+ $('packGroup').replaceChildren(...groups.map(([id,n])=>new Option(tw(n),id)));
+ const evidence=[lastCapability,...taskPreferences.hints().map(h=>h.capability)];
+ recommendedIds=new Set(evidence.flatMap(cap=>C.taskChoices(cap,platform).direct));
+ packIds.clear();renderPack();packDialog.showModal();
+};
+$('packGroup').onchange=renderPack;
+$('packCancel').onclick=()=>packDialog.close();
+packDialog.onclose=()=>{packIds.clear();recommendedIds.clear();$('packList').replaceChildren();};
+$('packSave').onclick=async()=>{
+ if(busy||!packDialog.open||!packIds.size)return;
+ const selected=[...packIds];
+ packDialog.close();
+ const names=selected.map(taskName).join(' · ');
+ if(!await ask(tw(27),names+'\n'+tw(25)))return;
+ await task(async()=>{
+  try{
+   const result=await api('savePack',C.encodePack(selected,platform));
+   $('packStatus').textContent=!result||result.status==='cancelled'?'':result.status==='saved'?tw(16):tw(17);
+  }catch{$('packStatus').textContent=tw(17);}
+ });
+};
+$('ai').onclick=()=>{$('assistant').hidden=!$('assistant').hidden;};$('run').onclick=()=>{if(busy)return;lastCapability=null;const tab=view(),r=C.execute(C.intent($('command').value),tab.items);if(r.status==='success'){tab.query=r.query;tab.selected=null;tab.marked.clear();render();$('reply').textContent=String(r.messageArgs.count);}else $('reply').textContent=t(13);};
 $('theme').value=localStorage.getItem('paker-theme')||'system';const theme=()=>{document.documentElement.dataset.theme=$('theme').value;localStorage.setItem('paker-theme',$('theme').value);};$('theme').onchange=theme;theme();
 const sys=document.createElement('option');sys.value='system';sys.textContent='🌐 System';$('lang').append(sys);for(const k of Object.keys(C.names)){const o=document.createElement('option');o.value=k;o.textContent=new Intl.DisplayNames([k],{type:'language'}).of(k);$('lang').append(o);}$('lang').value=localStorage.getItem('paker-lang')||'system';$('lang').onchange=()=>{localStorage.setItem('paker-lang',$('lang').value);language=C.locale($('lang').value,navigator.language);labels();};
-window.pakerBack=()=>{if($('renameDialog').open){$('renameDialog').close('cancel');return true;}if($('previewDialog').open){$('previewDialog').close();return true;}if($('fileMenu').open){$('fileMenu').close();return true;}if($('actionDialog').open){$('actionDialog').close('cancel');return true;}if(scanning){stopRequested=true;renderAnalysis();return true;}if(queue?.running){queuePause=true;renderQueue();return true;}if(recursiveRunning){recursiveStop=true;renderRecursive();return true;}if(busy)return true;if(!$('trashPanel').hidden){$('trashPanel').hidden=true;return true;}if(!$('recursive').hidden){closeRecursive();return true;}if(!$('analysis').hidden){closeAnalysis();return true;}if(!$('assistant').hidden){$('assistant').hidden=true;return true;}if(view().stack.length>1){$('up').click();return true;}return false;};labels();
+window.pakerBack=()=>{if(packDialog.open){packDialog.close();return true;}if($('renameDialog').open){$('renameDialog').close('cancel');return true;}if($('previewDialog').open){$('previewDialog').close();return true;}if($('fileMenu').open){$('fileMenu').close();return true;}if($('actionDialog').open){$('actionDialog').close('cancel');return true;}if(scanning){stopRequested=true;renderAnalysis();return true;}if(queue?.running){queuePause=true;renderQueue();return true;}if(recursiveRunning){recursiveStop=true;renderRecursive();return true;}if(busy)return true;if(!$('trashPanel').hidden){$('trashPanel').hidden=true;return true;}if(!$('recursive').hidden){closeRecursive();return true;}if(!$('analysis').hidden){closeAnalysis();return true;}if(!$('assistant').hidden){$('assistant').hidden=true;return true;}if(view().stack.length>1){$('up').click();return true;}return false;};labels();

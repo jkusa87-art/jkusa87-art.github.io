@@ -46,8 +46,9 @@ if (@($paths).Count -eq 0) { throw 'No known app user-data directory after start
 $markers = @($paths | ForEach-Object { Join-Path $_ 'paker-ci-synthetic-data.txt' })
 foreach ($marker in $markers) { Set-Content -LiteralPath $marker -Value 'paker-ci-sentinel' -Encoding ascii }
 Install-Test $Candidate
-$new = Read-Entry '0.9.0-rc.1'
+$new = Read-Entry '0.9.0-rc.2'
 if ($old.Key -ne $new.Key -or $old.Exe -ne $new.Exe) { throw 'Upgrade changed registry identity or application location' }
+Write-Host "Candidate uninstall key: $($new.Key); executable: $(Split-Path -Leaf $new.Exe)"
 Launch-Test $new.Exe
 foreach ($marker in $markers) {
     if (!(Test-Path -LiteralPath $marker) -or (Get-Content -LiteralPath $marker -Raw).Trim() -ne 'paker-ci-sentinel') { throw 'Upgrade lost synthetic app data' }
