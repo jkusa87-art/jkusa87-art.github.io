@@ -1,4 +1,4 @@
-import http.server, threading, json, pathlib
+import http.server, threading, json, pathlib, os
 from functools import partial
 from playwright.sync_api import sync_playwright
 ROOT=pathlib.Path(__file__).resolve().parents[2]
@@ -8,7 +8,7 @@ server=http.server.ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=s
 threading.Thread(target=server.serve_forever,daemon=True).start()
 base=f'http://127.0.0.1:{server.server_port}/wideo/'
 with sync_playwright() as pw:
-    browser=pw.chromium.launch(headless=True)
+    browser=pw.chromium.launch(headless=True, **({"executable_path":os.environ["CHROMIUM_PATH"]} if os.environ.get("CHROMIUM_PATH") else {}))
     for width,height in [(1280,800),(390,844)]:
         page=browser.new_page(viewport={'width':width,'height':height})
         mode={'value':'success'}
