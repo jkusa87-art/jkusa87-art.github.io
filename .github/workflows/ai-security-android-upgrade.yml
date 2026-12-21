@@ -1,0 +1,229 @@
+name: Android update compatibility and signing readiness (no distribution)
+on:
+  push:
+    branches: [ai-security-android-compatible-updates]
+    paths:
+      - ".github/workflows/ai-security-android-upgrade.yml"
+permissions:
+  contents: read
+concurrency:
+  group: ai-security-android-compatible-updates
+  cancel-in-progress: false
+env:
+  SOURCE_ARCHIVE: ai-security/development/AI-Security-by-Paker-development-source.zip
+  SOURCE_SHA256: ff29b502fd379c71996a8855c7cb43435833eb1343a4bc12f7bb87363987e53a
+  RC_PATCH: ai-security/development/Ochrona-AI-beta1-release-candidate-v5.diff
+  RC_SHA256: 5c0d618076809b46de58cd1e7c7b833b75e9590130d5026522e808bf4e1e4781
+  PILOT_PATCH: ai-security/development/Ochrona-AI-beta1-auto-setup-v7.diff
+  PILOT_SHA256: 4780d19f22bfef2b82dc2ad39ff2b21634a6e4fe62b911c75584464b9a6e4f74
+  UI_PATCH: ai-security/development/Ochrona-AI-beta1-android-ui-v8.diff
+  UI_SHA256: 755ac32644e5e0cdf480929a830a5cc3c0569f3f5102b5a9d8875b1da4d30554
+  CERT_PATCH: ai-security/development/Ochrona-AI-beta1-android-cert-v9.diff
+  CERT_SHA256: a2384de964b79cdae5909595128fc095adefd87011d3ef715b68d12c331c47a8
+  UPGRADE_PATCH: ai-security/development/Ochrona-AI-beta1-android-upgrade-v10.diff
+  UPGRADE_SHA256: 998c21e36e5aa42c5a8b2eaca8a63a6f84e6bcb4c8bfd5ddfe22cf0e27692875
+jobs:
+  android-preview:
+    name: Verify actual in-place pilot update with isolated CI fixture
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a
+        with:
+          gradle-version: "8.9"
+          cache-disabled: true
+      - name: Validate source archive and extract
+        run: |
+          set -euo pipefail
+          echo "$SOURCE_SHA256  $SOURCE_ARCHIVE" | sha256sum --check
+          echo "$RC_SHA256  $RC_PATCH" | sha256sum --check
+          echo "$PILOT_SHA256  $PILOT_PATCH" | sha256sum --check
+          echo "$UI_SHA256  $UI_PATCH" | sha256sum --check
+          echo "$CERT_SHA256  $CERT_PATCH" | sha256sum --check
+          python3 -m zipfile -e "$SOURCE_ARCHIVE" build-input
+          git -C build-input/AI-Security-by-Paker init -q
+          git -C build-input/AI-Security-by-Paker apply --check "$GITHUB_WORKSPACE/$RC_PATCH"
+          git -C build-input/AI-Security-by-Paker apply "$GITHUB_WORKSPACE/$RC_PATCH"
+          git -C build-input/AI-Security-by-Paker apply --check "$GITHUB_WORKSPACE/$PILOT_PATCH"
+          git -C build-input/AI-Security-by-Paker apply "$GITHUB_WORKSPACE/$PILOT_PATCH"
+          git -C build-input/AI-Security-by-Paker apply --check "$GITHUB_WORKSPACE/$UI_PATCH"
+          git -C build-input/AI-Security-by-Paker apply "$GITHUB_WORKSPACE/$UI_PATCH"
+          git -C build-input/AI-Security-by-Paker apply --check "$GITHUB_WORKSPACE/$CERT_PATCH"
+          git -C build-input/AI-Security-by-Paker apply "$GITHUB_WORKSPACE/$CERT_PATCH"
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          root=Path('build-input/AI-Security-by-Paker')
+          files=sorted(p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file() and '.git' not in p.relative_to(root).parts)
+          digest=hashlib.sha256(b''.join(('AI-Security-by-Paker/'+f).encode()+b'\0'+hashlib.sha256((root/f).read_bytes()).digest() for f in files)).hexdigest()
+          assert len(files)==255 and digest=='bd2f2254e5052d9699d374bb0a39f4ea3e49435502736a782031dd2de4f4bf17',(len(files),digest)
+          print('Verified exact candidate tree',digest)
+          PY
+      - name: Preserve validated baseline and apply update
+        run: |
+          set -euo pipefail
+          echo "$UPGRADE_SHA256  $UPGRADE_PATCH" | sha256sum --check
+          cp -a build-input/AI-Security-by-Paker baseline
+          git -C build-input/AI-Security-by-Paker apply --check "$GITHUB_WORKSPACE/$UPGRADE_PATCH"
+          git -C build-input/AI-Security-by-Paker apply "$GITHUB_WORKSPACE/$UPGRADE_PATCH"
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          root=Path('build-input/AI-Security-by-Paker')
+          files=sorted(p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file() and '.git' not in p.relative_to(root).parts)
+          digest=hashlib.sha256(b''.join(('AI-Security-by-Paker/'+f).encode()+b'\0'+hashlib.sha256((root/f).read_bytes()).digest() for f in files)).hexdigest()
+          assert len(files)==257 and digest=='743d9733890aade91bb8a3a160e5f7432d891cf0057a27a0159dd5531756d980',(len(files),digest)
+          print('Verified exact upgrade tree',digest)
+          PY
+      - name: Unit tests and build previous pilot with disposable CI-only identity
+        run: |
+          set -euo pipefail
+          (cd build-input/AI-Security-by-Paker; python3 -m unittest discover -s tests -p 'test_android*py' -v)
+          (cd baseline/android; gradle --no-daemon :app:assemblePilot)
+      - name: Build unsigned update and verify no accidental signature
+        working-directory: build-input/AI-Security-by-Paker/android
+        run: |
+          set -euo pipefail
+          gradle --no-daemon :app:assemblePilot :app:lintPilot :app:assembleRelease
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          pilot=app/build/outputs/apk/pilot/app-pilot-unsigned.apk
+          test -s "$pilot"
+          for file in "$pilot" app/build/outputs/apk/release/app-release-unsigned.apk; do
+            test -s "$file"
+            if "$tools/apksigner" verify "$file" >/dev/null 2>&1; then
+              echo "::error::Distributable variant must remain unsigned"; exit 1
+            fi
+          done
+      - name: Sign both regression APKs with one CI-only fixture, check negative mismatch
+        run: |
+          set -euo pipefail
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          prior=baseline/android/app/build/outputs/apk/pilot/app-pilot.apk
+          next=build-input/AI-Security-by-Paker/android/app/build/outputs/apk/pilot/app-pilot-unsigned.apk
+          test -f "$HOME/.android/debug.keystore"
+          mkdir -p "$RUNNER_TEMP/paker-ci-fixtures"
+          dst="$RUNNER_TEMP/paker-ci-fixtures"
+          # The old build's debug signer is a disposable regression fixture, never a distribution key.
+          "$tools/apksigner" verify --print-certs "$prior" | tee "$dst/prior-certificate.txt"
+          pin=$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' "$dst/prior-certificate.txt")
+          "$tools/zipalign" -f -p 4 "$next" "$dst/aligned.apk"
+          "$tools/apksigner" sign --ks "$HOME/.android/debug.keystore" --ks-key-alias androiddebugkey --ks-pass pass:android --key-pass pass:android --out "$dst/update.apk" "$dst/aligned.apk"
+          verify=build-input/AI-Security-by-Paker/dev/verify_android_upgrade.py
+          python3 "$verify" --tools "$tools" --channel pilot --certificate-sha256 "$pin" "$prior" "$dst/update.apk"
+          keytool -genkeypair -keystore "$dst/mismatch.p12" -storetype PKCS12 -storepass changeit -keypass changeit -alias fixture -keyalg RSA -keysize 2048 -validity 365 -dname "CN=CI mismatch fixture" >/dev/null 2>&1
+          "$tools/apksigner" sign --ks "$dst/mismatch.p12" --ks-key-alias fixture --ks-pass pass:changeit --out "$dst/mismatch.apk" "$dst/aligned.apk"
+          if python3 "$verify" --tools "$tools" --channel pilot --certificate-sha256 "$pin" "$prior" "$dst/mismatch.apk"; then
+            echo "::error::Mismatched certificate accepted"; exit 1
+          fi
+      - name: Exercise same-ID update and persisted settings on Android 35
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdk="$ANDROID_HOME/cmdline-tools/latest/bin"
+          "$sdk/sdkmanager" --install "emulator" "platform-tools" "system-images;android-35;google_apis;x86_64"
+          export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          test -x "$ANDROID_HOME/platform-tools/adb"
+          adb version
+          # AVD creation and emulator must use exactly the same configuration directory.
+          export ANDROID_USER_HOME="$HOME/.android"
+          export ANDROID_EMULATOR_HOME="$ANDROID_USER_HOME"
+          export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+          unset ANDROID_SDK_HOME
+          mkdir -p "$ANDROID_AVD_HOME"
+          printf 'no\n' | "$sdk/avdmanager" create avd --force --name paker-security --path "$ANDROID_AVD_HOME/paker-security.avd" --package "system-images;android-35;google_apis;x86_64"
+          "$sdk/avdmanager" list avd
+          "$ANDROID_HOME/emulator/emulator" -list-avds | tee /tmp/paker-avds.txt
+          grep -Fx paker-security /tmp/paker-avds.txt
+          test -f "$ANDROID_AVD_HOME/paker-security.ini"
+          test -f "$ANDROID_AVD_HOME/paker-security.avd/config.ini"
+          test -e /dev/kvm
+          sudo chown "$(id -u):$(id -g)" /dev/kvm
+          "$ANDROID_HOME/emulator/emulator" -avd paker-security -no-window -no-snapshot -no-audio -no-boot-anim -gpu swiftshader_indirect -no-metrics -accel on > /tmp/paker-emulator.log 2>&1 &
+          emu_pid=$!
+          trap 'adb emu kill || true; tail -80 /tmp/paker-emulator.log' EXIT
+          for i in $(seq 1 60); do
+            kill -0 "$emu_pid" || { echo "::error::Emulator process stopped before boot"; exit 1; }
+            if adb devices | grep -Eq '^emulator-[0-9]+[[:space:]]+device$'; then break; fi
+            sleep 5
+          done
+          adb devices
+          adb devices | grep -Eq '^emulator-[0-9]+[[:space:]]+device$'
+          timeout 300 bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 3; done'
+          adb shell input keyevent 82
+          pkg=io.github.jkusa87art.security.pilot
+          dst="$RUNNER_TEMP/paker-ci-fixtures"
+          adb install baseline/android/app/build/outputs/apk/pilot/app-pilot.apk
+          adb shell am start -W -n "$pkg/io.github.jkusa87art.security.MainActivity" | grep -F 'Status: ok'
+          sleep 3
+          adb shell uiautomator dump /sdcard/paker-upgrade.xml
+          adb pull /sdcard/paker-upgrade.xml /tmp/paker-upgrade.xml
+          grep -F 'Enable CERT Polska warning list' /tmp/paker-upgrade.xml
+          adb shell input keyevent 4
+          sleep 2
+          adb shell am force-stop "$pkg"
+          adb shell run-as "$pkg" cat shared_prefs/paker-cert-consent-v1.xml | tee /tmp/paker-before.xml
+          grep -F 'name="offered" value="true"' /tmp/paker-before.xml
+          # Actual installer rejects the other signer; don't uninstall or clear data.
+          if adb install -r "$dst/mismatch.apk" > /tmp/paker-mismatch.txt 2>&1; then
+            cat /tmp/paker-mismatch.txt; exit 1
+          fi
+          cat /tmp/paker-mismatch.txt
+          grep -F 'INSTALL_FAILED_UPDATE_INCOMPATIBLE' /tmp/paker-mismatch.txt
+          adb install -r "$dst/update.apk"
+          adb shell dumpsys package "$pkg" | grep -F 'versionCode=22'
+          adb shell run-as "$pkg" cat shared_prefs/paker-cert-consent-v1.xml > /tmp/paker-after.xml
+          cmp /tmp/paker-before.xml /tmp/paker-after.xml
+          adb shell am start -W -n "$pkg/io.github.jkusa87art.security.MainActivity" | grep -F 'Status: ok'
+          sleep 3
+          adb shell uiautomator dump /sdcard/paker-upgrade.xml
+          adb pull /sdcard/paker-upgrade.xml /tmp/paker-upgrade.xml
+          grep -F 'AI Security by Paker' /tmp/paker-upgrade.xml
+          if grep -F 'Enable CERT Polska warning list' /tmp/paker-upgrade.xml; then exit 1; fi
+          echo 'PAKER_UPGRADE_PASS: same signature, increasing version, settings retained, wrong signer rejected'
+          adb uninstall "$pkg"
+      - name: Remove disposable fixtures
+        if: always()
+        run: rm -rf -- "$RUNNER_TEMP/paker-ci-fixtures"
+  signing-readiness:
+    name: Check protected persistent signing configuration without disclosing keys
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify configured identity availability
+        env:
+          PILOT_KEY: ${{ secrets.AI_SECURITY_PILOT_KEYSTORE_BASE64 }}
+          PILOT_PASSWORD: ${{ secrets.AI_SECURITY_PILOT_KEYSTORE_PASSWORD }}
+          PILOT_PIN: ${{ vars.AI_SECURITY_PILOT_CERT_SHA256 }}
+          PRODUCTION_KEY: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          PRODUCTION_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          missing=0
+          if [[ -z "$PILOT_KEY" || -z "$PILOT_PASSWORD" || ! "$PILOT_PIN" =~ ^[0-9a-f]{64}$ ]]; then
+            echo "::warning::Persistent pilot identity not configured; no downloadable pilot may be issued."
+            missing=1
+          else
+            umask 077
+            dir=$(mktemp -d "$RUNNER_TEMP/paker-pilot-verify.XXXXXXXX")
+            trap 'rm -rf -- "$dir"' EXIT
+            printf '%s' "$PILOT_KEY" | base64 -d > "$dir/pilot.ks"
+            keytool -exportcert -alias pilot -keystore "$dir/pilot.ks" -storepass:env PILOT_PASSWORD -file "$dir/pilot.der" >/dev/null 2>&1
+            test "$(sha256sum "$dir/pilot.der" | cut -d' ' -f1)" = "$PILOT_PIN"
+            echo 'Pilot certificate matches configured independent pin.'
+          fi
+          if [[ -z "$PRODUCTION_KEY" || -z "$PRODUCTION_PASSWORD" ]]; then
+            echo "::warning::Production signing identity not configured in this repository."
+            missing=1
+          fi
+          if [[ "$missing" != 0 ]]; then
+            echo "::error::Distribution blocked; do not generate or substitute debug keys."
+            exit 1
+          fi
+          echo 'Configuration presence only; production certificate and full release must still be verified.'
