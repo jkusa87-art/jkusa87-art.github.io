@@ -1,0 +1,51 @@
+name: PakerSoft web interface tests
+on:
+  push:
+    branches: [test/site-complete-1221]
+    paths: ['.github/workflows/promo-check.yml']
+permissions:
+  contents: read
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: python scripts/generate_catalog.py --check && node --check gry/app.js
+      - run: npm install --ignore-scripts --no-save sharp@0.34.5 playwright-core@1.55.0
+      - run: |
+          python -m http.server 8175 --bind 127.0.0.1 >/dev/null 2>&1 &
+          node <<'JS'
+          const sharp=require('sharp'),assert=require('node:assert/strict');
+          const apps=require('./apps.json').apps,banners=require('./banners.json').banners;
+          (async()=>{
+            for(const a of apps.filter(a=>a.game)){
+              const meta=await sharp('.'+new URL(a.anim).pathname,{animated:true}).metadata();
+              assert(meta.pages>1,a.id);
+            }
+            console.log('Animations OK',apps.filter(a=>a.game).length);
+            const browser=await require('playwright-core').chromium.launch({channel:'chrome'});
+            for(const width of [390,1366]){
+              const p=await browser.newPage({viewport:{width,height:844},reducedMotion:'reduce'});
+              p.setDefaultTimeout(4500);
+              p.on('pageerror',e=>console.log(e.message));
+              await p.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:8175/')?r.continue():r.abort());
+              for(const b of banners){
+                const u=new URL(b.url),a=apps.find(x=>x.id===b.id),section=a.section==='biuro'?'biurowe':a.section;
+                console.log('Testing',width,b.id,section);
+                await p.goto('http://127.0.0.1:8175/'+u.search+u.hash);
+                const card=p.locator('.promoted[data-app="'+a.id+'"]');
+                await card.waitFor();
+                await p.waitForFunction(()=>document.activeElement.matches('.promoted'));
+                assert.equal(await p.locator('.tabs [aria-current=true]').getAttribute('href'),'#'+section);
+                assert(await card.evaluate(e=>e.getBoundingClientRect().top>=0&&e.getBoundingClientRect().top<innerHeight));
+                assert(!(await card.locator('img').first().getAttribute('src')).includes('-anim'));
+                await p.locator('.tabs a').first().click();
+                assert.equal(await p.locator('.promoted').count(),0);
+              }
+            }
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
