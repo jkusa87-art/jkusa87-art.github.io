@@ -73,6 +73,19 @@ class LocalizedCatalogTests(unittest.TestCase):
         data["apps"][0]["web"] = "https://jkusa87-art.github.io/gry/#szachy"
         self.assertIn('href="https://pakersoft.com/gry/#szachy"', render(data))
 
+    def test_pinned_legacy_android_release(self):
+        data = sample()
+        app = data["apps"][0]
+        app.update(category="tools", repo="jkusa87-art/termo-s0-40",
+                   android={"package":"io.github.jkusa87art.termos040"}, legacyAndroidTag="v0.5")
+        self.assertIn('href="https://github.com/jkusa87-art/termo-s0-40/releases/tag/v0.5"', render(data))
+        for value in ("../latest", "v0.5?redirect=x", "https://evil.example", None):
+            if value is None:
+                continue
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "legacy Android release"):
+                app["legacyAndroidTag"] = value
+                render(data)
+
     def test_owner_supplied_png_animations(self):
         import json
         import struct
