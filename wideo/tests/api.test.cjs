@@ -1,0 +1,14 @@
+'use strict';
+const assert=require('node:assert/strict');
+const A=require('../api-policy.js');
+const I=require('../i18n.js');
+assert.equal(A.errorCode(403,{error:{errors:[{reason:'forbidden'}],details:[{reason:'ACCESS_DENIED'}]}}),'permission');
+assert.equal(A.errorCode(403,{error:{errors:[{reason:'quotaExceeded'}]}}),'quota');
+assert.equal(A.errorCode(429,{}),'quota');
+assert.equal(A.errorCode(401,{}),'expired');
+assert.equal(A.errorCode(503,{}),'service');
+assert.equal(A.errorCode(400,{}),'api');
+const u=new URL(A.officialSearch('pezet & <test> /'));
+assert.equal(u.origin,'https://www.youtube.com');assert.equal(u.pathname,'/results');assert.equal(u.searchParams.get('search_query'),'pezet & <test> /');
+for(const lang of I.CODES)for(const key of ["YouTube odrzucił dostęp do API. Wymagana jest konfiguracja dostępu przez administratora.","Szukaj bezpośrednio w YouTube","Usługa YouTube jest chwilowo niedostępna. Spróbuj ponownie.","Spróbuj ponownie"])assert.notEqual(I.translator(lang)(key),key);
+console.log('YouTube API status, official search URL and all 14 languages verified');
