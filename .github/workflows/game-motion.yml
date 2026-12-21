@@ -1,0 +1,66 @@
+name: Prepare Paker game icon motion
+on:
+  push:
+    branches: [build/game-art-1221]
+    paths: ['.github/workflows/game-motion.yml']
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: npm install --ignore-scripts --no-save sharp@0.34.5
+      - run: |
+          node <<'JS'
+          const sharp=require('sharp'),fs=require('fs');
+          (async()=>{
+            fs.mkdirSync('result');
+            for(const a of require('./apps.json').apps.filter(a=>a.game&&!a.anim)){
+              if(!/^[a-z0-9-]+$/.test(a.id)||a.id!==a.game)throw Error(a.id);
+              const w=160,frames=[];
+              const src=await sharp('gry/img/'+a.id+'.png').resize(w,w,{fit:'contain',background:'#00000000'}).ensureAlpha().raw().toBuffer();
+              const hue=a.category==='rozrywka'?[255,227,151]:[255,236,190];
+              for(let n=0;n<17;n++){
+                const frame=Buffer.from(src), t=n/16;
+                for(let y=0;y<w;y++)for(let x=0;x<w;x++){
+                  const i=(y*w+x)*4;
+                  if(src[i+3]<8)continue;
+                  const d=(x+0.38*y)/w-(1.76*t-.19);
+                  const light=Math.sin(t*Math.PI)*(.28*Math.exp(-d*d/.008)+.17*Math.exp(-d*d/.00035));
+                  for(let j=0;j<3;j++)frame[i+j]=Math.round(src[i+j]+Math.max(0,hue[j]-src[i+j])*light);
+                }
+                frames.push(frame);
+              }
+              const path='result/'+a.id+'-anim.webp';
+              await sharp(Buffer.concat(frames),{raw:{width:w,height:w*frames.length,channels:4,pageHeight:w}}).webp({quality:92,alphaQuality:100,effort:4,loop:1,delay:frames.map((_,i)=>i===16?300:65)}).toFile(path);
+              const md=await sharp(path,{animated:true}).metadata();
+              if(!md.hasAlpha||md.pages<8||md.width!==w||md.pageHeight!==w)throw Error(path);
+              console.log(a.id,md.pages,fs.statSync(path).size);
+            }
+          })()
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: motion
+          path: result
+  publish-test-branch:
+    needs: render
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v4
+        with:
+          name: motion
+          path: gry/img
+      - run: |
+          git config user.name "jkusa87-art"
+          git config user.email "282698470+jkusa87-art@users.noreply.github.com"
+          git add -- 'gry/img/*-anim.webp'
+          test "$(git diff --cached --name-only | wc -l)" = 36
+          git commit -m 'Dodaj jednorazową animację światła dla 36 ikon gier'
+          git push origin HEAD:refs/heads/build/game-art-1221
