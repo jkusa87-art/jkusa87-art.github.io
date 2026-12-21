@@ -258,7 +258,11 @@ $('packOpen').onclick=()=>{
 };
 $('packGroup').onchange=renderPack;
 $('packCancel').onclick=()=>packDialog.close();
-packDialog.onclose=()=>{packIds.clear();recommendedIds.clear();$('packList').replaceChildren();};
+packDialog.onclose=()=>{
+ // The close event is queued. A new review may already have populated its own list.
+ if(packDialog.open)return;
+ packIds.clear();recommendedIds.clear();$('packList').replaceChildren();
+};
 $('packSave').onclick=async()=>{
  if(busy||!packDialog.open||!packIds.size)return;
  const selected=[...packIds];

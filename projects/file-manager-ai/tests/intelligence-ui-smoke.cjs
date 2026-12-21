@@ -49,6 +49,11 @@ try {
   await page.evaluate(()=>window.pakerBack());
   assert.equal(await page.locator('#packDialog').isVisible(),false);
   await page.locator('#packOpen').click();
+  // Back and immediate reopen can run before the previous dialog's close event.
+  await page.evaluate(()=>{window.pakerBack();document.querySelector('#packOpen').click()});
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  assert.equal(await page.locator('#packDialog').isVisible(),true);
+  assert.equal(await page.locator('#packList input[value="office"]').count(),1);
   await page.locator('#packList input[value="pdf-reader"]').check();
   await page.locator('#packList input[value="office"]').check();
   await page.locator('#packSave').click();await page.locator('#approve').click();

@@ -16,12 +16,13 @@ import java.util.concurrent.atomic.AtomicReference;
 // Debug instrumentation only. Uses the actual WebView, bridge and system document picker.
 public final class PackSmoke extends Instrumentation {
  private WebView web;
+ private boolean initialLoad=true;
  @Override public void onCreate(Bundle args) {super.onCreate(args); start();}
  private String js(String expression) throws Exception {
   CountDownLatch done=new CountDownLatch(1);
   AtomicReference<String> result=new AtomicReference<>();
   runOnMainSync(()->web.evaluateJavascript(expression,value->{result.set(value);done.countDown();}));
-  if(!done.await(8,TimeUnit.SECONDS))throw new AssertionError("WebView timeout");
+  if(!done.await(initialLoad?35:8,TimeUnit.SECONDS))throw new AssertionError("WebView timeout: "+expression);
   return result.get();
  }
  private void expect(String expression) throws Exception {
@@ -55,6 +56,7 @@ public final class PackSmoke extends Instrumentation {
    Activity activity=startActivitySync(start);
    runOnMainSync(()->web=(WebView)((ViewGroup)activity.findViewById(android.R.id.content)).getChildAt(0));
    expect("document.readyState==='complete' && typeof window.pakerBack==='function' && !!document.getElementById('packOpen').textContent");
+   initialLoad=false;
    expect("document.getElementById('taskLearning').getAttribute('aria-pressed')==='false'");
    click("ai");click("packOpen");
    expect("document.getElementById('packDialog').open && document.getElementById('packSave').disabled");
