@@ -1,0 +1,250 @@
+diff --git a/THIRD-PARTY-NOTICES.txt b/THIRD-PARTY-NOTICES.txt
+index db0e759..88b0707 100644
+--- a/THIRD-PARTY-NOTICES.txt
++++ b/THIRD-PARTY-NOTICES.txt
+@@ -1,4 +1,4 @@
+-No third-party executable, SDK, signature database, malware sample,
++No third-party executable, SDK, bulk signature database, malware sample,
+ API key, or proprietary artwork is bundled in this source archive.
+ Python and Tcl/Tk are separately installed runtime components.
+ ClamAV is a separately installed optional engine:
+@@ -32,3 +32,10 @@ Inno Setup (https://jrsoftware.org/). Preview packaging records installed
+ versions and copies available upstream notices; redistribution audit
+ remains required before stable public installers are published. Python,
+ Tcl/Tk, cryptography and yara-python may be included in Windows CI artifacts.
++
++Android bundled historical SHA-256 indicators (two fingerprints, no binaries):
++UK National Cyber Security Centre, Hexed Noodle, 26 July 2021, metadata table.
++© Crown copyright 2021. Contains public sector information licensed under the Open Government Licence v3.0.
++https://www.ncsc.gov.uk/static-assets/documents/malware-analysis-reports/hexed-noodle/NCSC-MAR-Hexed-Noodle.pdf
++https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
++No NCSC affiliation or endorsement. These indicators are historical, not a maintained feed.
+diff --git a/android/app/build.gradle b/android/app/build.gradle
+index 05cf39e..030bbc7 100644
+--- a/android/app/build.gradle
++++ b/android/app/build.gradle
+@@ -7,7 +7,7 @@ android {
+         applicationId 'io.github.jkusa87art.security'
+         minSdk 26
+         targetSdk 35
+-        versionCode 22
++        versionCode 23
+         versionName '0.20.0-beta.1'
+         testInstrumentationRunner 'io.github.jkusa87art.security.RegressionInstrumentation'
+     }
+@@ -17,7 +17,7 @@ android {
+         pilot {
+             initWith debug
+             applicationIdSuffix '.pilot'
+-            versionNameSuffix '-pilot.2'
++            versionNameSuffix '-pilot.3'
+             signingConfig null
+             matchingFallbacks = ['debug']
+         }
+diff --git a/android/app/src/androidTest/java/io/github/jkusa87art/security/RegressionInstrumentation.java b/android/app/src/androidTest/java/io/github/jkusa87art/security/RegressionInstrumentation.java
+index 9c30dde..cea756f 100644
+--- a/android/app/src/androidTest/java/io/github/jkusa87art/security/RegressionInstrumentation.java
++++ b/android/app/src/androidTest/java/io/github/jkusa87art/security/RegressionInstrumentation.java
+@@ -101,6 +101,9 @@ public class RegressionInstrumentation extends Instrumentation {
+                 button(a,R.string.mobile_bases).performClick();
+                 check(button(a,R.string.mobile_bases).isSelected()&&button(a,R.string.cert_enable).isShown(),"bases_cert_visible");
+                 check(button(a,R.string.hashes).isShown(),"hash_import_visible");
++                check(contains(a,a.getString(R.string.hash_db_count,2,0)),"historical_hash_count");
++                check(contains(a,a.getString(R.string.hash_db_historical)),"historical_hash_caveat");
++                check(button(a,R.string.hash_db_source).isShown(),"hash_provenance_visible");
+                 check(!button(a,R.string.files).isShown(),"scan_hidden_in_bases");
+                 button(a,R.string.mobile_tools).performClick();
+                 check(button(a,R.string.mobile_tools).isSelected()&&button(a,R.string.password_generate).isShown(),"tools_visible");
+diff --git a/android/app/src/main/java/io/github/jkusa87art/security/HashScanner.java b/android/app/src/main/java/io/github/jkusa87art/security/HashScanner.java
+index de6de9a..e26ddb3 100644
+--- a/android/app/src/main/java/io/github/jkusa87art/security/HashScanner.java
++++ b/android/app/src/main/java/io/github/jkusa87art/security/HashScanner.java
+@@ -6,6 +6,7 @@ import java.io.InputStream;
+ import java.io.IOException;
+ import java.nio.charset.StandardCharsets;
+ import java.security.MessageDigest;
++import java.util.Collections;
+ import java.util.HashMap;
+ import java.util.Locale;
+ import java.util.Map;
+@@ -16,6 +17,22 @@ public final class HashScanner {
+     private static final int LIST_LIMIT = 16 * 1024 * 1024;
+     static final String EICAR = "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f";
+ 
++    // A deliberately tiny, historical offline seed, NOT a maintained threat feed.
++    // NCSC, Hexed Noodle, 26 July 2021, metadata table; see docs/ANDROID_HASH_INDICATORS.md.
++    private static final Map<String,String> BUNDLED_INDICATORS;
++    static {
++        Map<String,String> seed=new HashMap<>();
++        seed.put("2365a48f7d6cf6dcc83195f06ea11b93c955c3a491c60b50ba42788917ba22e2","NCSC: Hexed Noodle (2021)");
++        seed.put("98909e68fe603a86de5488b8f8860a33dafdace03eebf56f9d680a84c2b66521","NCSC: Hexed Noodle (2021)");
++        BUNDLED_INDICATORS=Collections.unmodifiableMap(seed);
++    }
++    public static int bundledCount() {return BUNDLED_INDICATORS.size();}
++    // Manual imports cannot hide or relabel the built-in entries.
++    static String indicatorLabel(String digest,Map<String,String> imported) {
++        String official=BUNDLED_INDICATORS.get(digest);
++        return official!=null?official:imported.get(digest);
++    }
++
+     public static final class Result {
+         public final String sha256;
+         public final long size;
+@@ -60,7 +77,8 @@ public final class HashScanner {
+         String digest=out.toString();
+         ProfileModel.Analysis analysis=aiLab?ProfileModel.evaluate(histogram,size):null;
+         if(EICAR.equals(digest)) return new Result(digest,size,"test","eicar",analysis);
+-        if(hashes.containsKey(digest)) return new Result(digest,size,"review",hashes.get(digest),analysis);
++        String indicator=indicatorLabel(digest,hashes);
++        if(indicator!=null) return new Result(digest,size,"review",indicator,analysis);
+         return new Result(digest,size,"unknown","no_hash_match",analysis);
+     }
+ 
+diff --git a/android/app/src/main/java/io/github/jkusa87art/security/MainActivity.java b/android/app/src/main/java/io/github/jkusa87art/security/MainActivity.java
+index 619b475..6a4258c 100644
+--- a/android/app/src/main/java/io/github/jkusa87art/security/MainActivity.java
++++ b/android/app/src/main/java/io/github/jkusa87art/security/MainActivity.java
+@@ -77,7 +77,9 @@ public final class MainActivity extends PakerActivity {
+ 
+         LinearLayout engines=card(pages[1]);label(engines,R.string.module_threats,19,true);
+         database=label(engines,0,14,false);
++        label(engines,R.string.hash_db_historical,14,false);
+         list=action(engines,R.string.hashes,false,v->choose(CHOOSE_HASHES));
++        action(engines,R.string.hash_db_source,false,v->showHashSource());
+         LinearLayout warnings=card(pages[1]);label(warnings,R.string.module_url,18,true);
+         cert=new CertSessionView(this,warnings);
+         LinearLayout laboratory=card(pages[1]);
+@@ -147,6 +149,13 @@ public final class MainActivity extends PakerActivity {
+                 } finally {field.setText("");}
+             }).setOnDismissListener(d->field.setText("")).show();
+     }
++    private void showHashSource() {
++        AlertDialog dialog=new AlertDialog.Builder(this).setTitle(R.string.hash_db_source)
++            .setMessage(R.string.hash_db_attribution).setPositiveButton(android.R.string.ok,null).show();
++        TextView message=dialog.findViewById(android.R.id.message);
++        // Fixed provenance URLs, copyable; no network request unless the user opens a URL.
++        if(message!=null) message.setTextIsSelectable(true);
++    }
+     private void updateButtons() {
+         aiLab.setEnabled(!busy);
+         scan.setEnabled(!busy); list.setEnabled(!busy); cancel.setEnabled(busy);
+@@ -159,7 +168,7 @@ public final class MainActivity extends PakerActivity {
+         resultCaveat.setVisibility(unknown?View.VISIBLE:View.GONE);
+         status.setTextColor(unknown||busy||status.getText().toString().equals(getString(R.string.incomplete))||status.getText().toString().equals(getString(R.string.review))?warningText():primaryText());
+         progress.setVisibility(busy?View.VISIBLE:View.GONE);
+-        database.setText(getString(R.string.engine_off)+"\nSHA-256: "+hashes.size()+" + EICAR");
++        database.setText(getString(R.string.engine_off)+"\n"+getString(R.string.hash_db_count,HashScanner.bundledCount(),hashes.size()));
+     }
+     private void choose(int request) {
+         if(busy) return;
+diff --git a/android/app/src/main/res/values-pl/hash_indicators.xml b/android/app/src/main/res/values-pl/hash_indicators.xml
+new file mode 100644
+index 0000000..7dd8dbf
+--- /dev/null
++++ b/android/app/src/main/res/values-pl/hash_indicators.xml
+@@ -0,0 +1,7 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <string name="hash_db_count">SHA-256: %1$d wbudowane · %2$d importowane + EICAR (test)</string>
++    <string name="hash_db_historical">Wbudowane wskaźniki są historyczne (2021), a nie aktualną bazą zagrożeń. Importowane listy działają tylko w bieżącej sesji. Brak trafienia nie oznacza bezpieczeństwa.</string>
++    <string name="hash_db_source">Źródła i licencja wskaźników</string>
++    <string name="hash_db_attribution">Brytyjskie National Cyber Security Centre (NCSC), raport Hexed Noodle, 26 lipca 2021. Tylko dwa historyczne skróty SHA-256 dla Androida. Brak powiązania z NCSC i rekomendacji NCSC.\n\nContains public sector information licensed under the Open Government Licence v3.0.\n\nRaport: https://www.ncsc.gov.uk/static-assets/documents/malware-analysis-reports/hexed-noodle/NCSC-MAR-Hexed-Noodle.pdf\n\nLicencja: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/</string>
++</resources>
+diff --git a/android/app/src/main/res/values/hash_indicators.xml b/android/app/src/main/res/values/hash_indicators.xml
+new file mode 100644
+index 0000000..25207d7
+--- /dev/null
++++ b/android/app/src/main/res/values/hash_indicators.xml
+@@ -0,0 +1,7 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <string name="hash_db_count">SHA-256: %1$d built-in · %2$d imported + EICAR (test)</string>
++    <string name="hash_db_historical">Built-in indicators are historical (2021), not a current threat database. Imported lists are session-only. No match is not proof of safety.</string>
++    <string name="hash_db_source">Indicator sources and licence</string>
++    <string name="hash_db_attribution">UK National Cyber Security Centre (NCSC), Hexed Noodle, 26 July 2021. Two historical Android SHA-256 indicators only. No affiliation or endorsement.\n\nContains public sector information licensed under the Open Government Licence v3.0.\n\nReport: https://www.ncsc.gov.uk/static-assets/documents/malware-analysis-reports/hexed-noodle/NCSC-MAR-Hexed-Noodle.pdf\n\nLicence: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/</string>
++</resources>
+diff --git a/docs/ANDROID_HASH_INDICATORS.md b/docs/ANDROID_HASH_INDICATORS.md
+new file mode 100644
+index 0000000..e724f24
+--- /dev/null
++++ b/docs/ANDROID_HASH_INDICATORS.md
+@@ -0,0 +1,19 @@
++# Android — wbudowane historyczne wskaźniki SHA-256
++
++Kandydat versionCode 23 dodaje dwa stałe skróty z oficjalnego raportu
++[Hexed Noodle, NCSC, 26 lipca 2021, tabela Metadata](https://www.ncsc.gov.uk/static-assets/documents/malware-analysis-reports/hexed-noodle/NCSC-MAR-Hexed-Noodle.pdf).
++Źródło: © Crown copyright 2021. Contains public sector information licensed under the Open Government Licence v3.0.
++[Licencja](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
++[Warunki NCSC](https://www.ncsc.gov.uk/section/about-this-website/terms-and-conditions).
++Brak powiązania z NCSC ani jego rekomendacji.
++
++- Dwa dokładne skróty SHA-256 znajdują się w HashScanner.java i są dostępne bez sieci po instalacji.
++- To **nie jest bieżąca baza zagrożeń**. Nie wdrożono automatycznych aktualizacji skrótów.
++- Nie zawiera plików malware ani adresów infrastruktury przestępczej.
++- Trafienie daje wynik Do sprawdzenia, nigdy automatyczne usunięcie.
++- Brak trafienia nadal oznacza Nieznany. EICAR jest osobno oznaczony jako test.
++- Import własnej listy jest wyłącznie sesyjny; nie może przesłonić wbudowanego źródła.
++- Lista CERT Polska jest odrębnym, aktualizowanym źródłem domen i nie jest bazą plików.
++- Rozbudowa bazy wymaga zweryfikowanego prawa do dystrybucji, osobno autoryzowanego
++  źródła, podpisanego manifestu, weryfikacji integralności, ograniczeń rozmiaru,
++  kontroli wieku i wycofywania wskaźników. Nie oznaczać tej funkcji jako gotowej.
+diff --git a/tests/java/HashScannerTest.java b/tests/java/HashScannerTest.java
+index 7f9a86f..dc764ad 100644
+--- a/tests/java/HashScannerTest.java
++++ b/tests/java/HashScannerTest.java
+@@ -26,6 +26,16 @@ public class HashScannerTest {
+         catch(java.io.IOException expected) { n++; }
+         try { HashScanner.readList(input(clean.sha256+"\t1\n"+clean.sha256+"\t2"),stop); throw new AssertionError("conflict"); }
+         catch(java.io.IOException expected) { n++; }
++        // Match published fingerprints without downloading or running malware.
++        String first="2365a48f7d6cf6dcc83195f06ea11b93c955c3a491c60b50ba42788917ba22e2";
++        String second="98909e68fe603a86de5488b8f8860a33dafdace03eebf56f9d680a84c2b66521";
++        check(HashScanner.bundledCount()==2);
++        check(first.matches("[0-9a-f]{64}")&&second.matches("[0-9a-f]{64}")&&!first.equals(second));
++        check(HashScanner.indicatorLabel(first,Collections.emptyMap()).equals("NCSC: Hexed Noodle (2021)"));
++        check(HashScanner.indicatorLabel(second,Collections.emptyMap()).equals("NCSC: Hexed Noodle (2021)"));
++        check(HashScanner.indicatorLabel(first,Collections.singletonMap(first,"untrusted label")).equals("NCSC: Hexed Noodle (2021)"));
++        check(HashScanner.indicatorLabel(clean.sha256,list).equals("Fixture"));
++        check(HashScanner.indicatorLabel(clean.sha256,Collections.emptyMap())==null);
+         // Golden values computed by the Python portable inference from the
+         // same pinned model. Compare platform-neutral Android Java results.
+         byte[] binary=new byte[2048];
+diff --git a/tests/test_android_mobile_ui.py b/tests/test_android_mobile_ui.py
+index fa69971..12af84c 100644
+--- a/tests/test_android_mobile_ui.py
++++ b/tests/test_android_mobile_ui.py
+@@ -25,6 +25,19 @@ class MobileUIContract(unittest.TestCase):
+         self.assertIn('aiLab.setChecked(false)',src)
+         self.assertIn('Intent.FLAG_GRANT_READ_URI_PERMISSION',src)
+         self.assertNotIn('FLAG_GRANT_WRITE_URI_PERMISSION',src)
++    def test_historical_hash_sources_explain_limits_in_pl_en(self):
++        for locale in ('values','values-pl'):
++            entries={e.get('name'):e.text for e in ET.parse(RES/locale/'hash_indicators.xml').getroot()}
++            self.assertEqual(set(entries),{'hash_db_count','hash_db_historical','hash_db_source','hash_db_attribution'})
++            self.assertIn('%1$d',entries['hash_db_count'])
++            self.assertIn('%2$d',entries['hash_db_count'])
++            self.assertIn('2021',entries['hash_db_historical'])
++            self.assertIn('Open Government Licence v3.0',entries['hash_db_attribution'])
++            self.assertIn('nationalarchives.gov.uk',entries['hash_db_attribution'])
++        src=(JAVA/'MainActivity.java').read_text()
++        self.assertIn('getString(R.string.hash_db_count,HashScanner.bundledCount(),hashes.size())',src)
++        self.assertIn('R.string.hash_db_historical',src)
++        self.assertIn('R.string.hash_db_attribution',src)
+     def test_family_theme_and_touch_targets(self):
+         src=(JAVA/'PakerActivity.java').read_text()
+         for color in ('0xFF0B1120','0xFF111827','0xFFF97316','0xFFF8FAFC','0xFF0F172A'):
+diff --git a/tests/test_android_pilot_contract.py b/tests/test_android_pilot_contract.py
+index 016fcd5..ca52e98 100644
+--- a/tests/test_android_pilot_contract.py
++++ b/tests/test_android_pilot_contract.py
+@@ -12,8 +12,8 @@ class PilotContract(unittest.TestCase):
+         gradle=(APP/"build.gradle").read_text()
+         self.assertIn("applicationId 'io.github.jkusa87art.security'",gradle)
+         self.assertIn("applicationIdSuffix '.pilot'",gradle)
+-        self.assertIn("versionNameSuffix '-pilot.2'",gradle)
+-        self.assertIn("versionCode 22",gradle)
++        self.assertIn("versionNameSuffix '-pilot.3'",gradle)
++        self.assertIn("versionCode 23",gradle)
+         self.assertIn("testInstrumentationRunner 'io.github.jkusa87art.security.RegressionInstrumentation'",gradle)
+         self.assertIn("signingConfig null",gradle)
+         self.assertNotIn("signingConfig signingConfigs.debug",gradle)
