@@ -1,0 +1,1494 @@
+diff --git a/desktop/app.py b/desktop/app.py
+index 397b245..05366d2 100644
+--- a/desktop/app.py
++++ b/desktop/app.py
+@@ -12,6 +12,7 @@ import sys
+ import webbrowser
+ from shared.brand import SITE,CATALOG,feedback_url,resolve_language
+ import tkinter as tk
++from tkinter import font as tkfont
+ from tkinter import ttk, filedialog, messagebox, simpledialog
+ from shared.worker_launch import frozen,vault_command,child_environment
+ from shared.ai import demo_model
+@@ -31,7 +32,10 @@ from .scam_dialog import ScamInputDialog, ScamResultDialog
+ from .safe_text import safe_text
+ from .evidence_text import evidence_text
+ from .scan_status import scan_status_text
+-from .appearance import palette,scan_metrics,metric_text
++from .appearance import (palette, dashboard_metrics, dashboard_status, metric_text,
++                         SidebarPages, draw_icon, blend, RoundedCard, ControlArt,
++                         primary_work_area, fitted_window)
++from .ui_copy import UI_STRINGS
+ from shared.clam_database import database_status
+ from shared.clam_worker import managed_database
+ from shared.clam_update import update_database, UpdateResult, MANUAL_INTERVAL, AUTO_INTERVAL, FAILURE_INTERVAL
+@@ -76,13 +80,13 @@ class App:
+         if self.theme not in ("system", "light", "dark"):
+             self.theme = "system"
+         self.root.title(f"AI Security by Paker · {VERSION}")
+-        width=max(850,min(1120,self.root.winfo_screenwidth()-64))
+-        height=max(700,min(790,self.root.winfo_screenheight()-68))
+-        self.root.geometry(f"{width}x{height}")
+-        self.root.minsize(850,700)
++        width,height,x,y,min_width,min_height=fitted_window(primary_work_area(self.root))
++        self.root.minsize(min_width,min_height)
++        self.root.geometry(f"{width}x{height}+{x}+{y}")
+         self.root.protocol("WM_DELETE_WINDOW", self.close)
+         self.style = ttk.Style(root)
+         self.style.theme_use("clam")
++        self.art=ControlArt(root,self.style)
+         self.hashes = {}
+         self.clam = None
+         self.clam_update_stop = None
+@@ -115,6 +119,15 @@ class App:
+         self.widgets = {}
+         self.copy_labels = {}
+         self.scroll_canvases = []
++        self.responsive_cards = []
++        self.status_dots = {}
++        self._dot_states = {}
++        self._last_scan_width = None
++        self._dashboard_layout = None
++        self._results_visible = None
++        self._execution_visible = None
++        self._progress_visible = None
++        self._shield_state = None
+         self._last_dark = None
+         self._last_status_tick = 0.0
+         self.build()
+@@ -126,7 +139,7 @@ class App:
+ 
+     def tr(self, key):
+         lang = resolve_language(self.lang,system_language())
+-        return STRINGS.get(lang, STRINGS["en"]).get(key, STRINGS["en"].get(key, key))
++        return STRINGS.get(lang, STRINGS["en"]).get(key, UI_STRINGS[lang].get(key, STRINGS["en"].get(key, key)))
+ 
+     def store(self):
+         try:
+@@ -154,7 +167,7 @@ class App:
+         self.copy_label(parent,caption,style="Sub.TLabel",wraplength=700).pack(anchor="w",pady=(0,12))
+ 
+     def card_grid(self, parent):
+-        # Keep every tool reachable at small window sizes and with longer translations.
++        # Cards stack on narrower windows; scrollbar and wheel remain available.
+         viewport=ttk.Frame(parent)
+         viewport.pack(fill="both",expand=True)
+         canvas=tk.Canvas(viewport,highlightthickness=0,bd=0)
+@@ -164,162 +177,296 @@ class App:
+         canvas.configure(yscrollcommand=scrollbar.set)
+         grid=ttk.Frame(canvas)
+         window=canvas.create_window(0,0,anchor="nw",window=grid)
+-        canvas.bind("<Configure>",lambda e: canvas.itemconfigure(window,width=e.width))
++        cards=[]
++        self.responsive_cards.append((grid,cards))
++        last_width=None
++        def resize(event):
++            nonlocal last_width
++            if event.width==last_width:return
++            last_width=event.width
++            canvas.itemconfigure(window,width=event.width)
++            columns=2 if event.width>=660 else 1
++            for c in range(2):
++                grid.columnconfigure(c,weight=int(c<columns),uniform="cards" if c<columns else "")
++            for i,card in enumerate(cards):
++                card.grid_configure(row=i//columns,column=i%columns,padx=(0,8) if columns==2 and i%2==0 else (8,0) if columns==2 else 0)
++                wrap=max(200,(event.width-16*(columns-1))//columns-36)
++                for widget in card.winfo_children():
++                    if isinstance(widget,ttk.Label) and int(widget.cget("wraplength") or 0) not in (0,wrap):
++                        widget.configure(wraplength=wrap)
++        canvas.bind("<Configure>",resize)
+         grid.bind("<Configure>",lambda e: canvas.configure(scrollregion=canvas.bbox("all")))
+-        for c in range(2):grid.columnconfigure(c,weight=1,uniform="cards")
++        def wheel(event):
++            canvas.yview_scroll(-1 if event.num==4 or event.delta>0 else 1,"units")
++            return "break"
++        # Bind only within each scrollable panel, not globally in other windows.
++        grid._scroll_wheel=wheel
+         self.scroll_canvases.append(canvas)
+         return grid
+ 
+     def card(self, grid, row, column, title):
+-        card=ttk.Frame(grid,style="Card.TFrame",padding=14)
+-        card.grid(row=row,column=column,sticky="nsew",padx=(0,8) if column==0 else (8,0),pady=(0,12))
++        card=RoundedCard(grid,padding=(16,14))
++        card.grid(row=row,column=column,sticky="nsew",padx=(0,8) if column==0 else (8,0),pady=(0,16))
++        next(cards for parent,cards in self.responsive_cards if parent is grid).append(card)
+         if title:
+-            self.copy_label(card,title,style="CardTitle.TLabel",wraplength=330).pack(anchor="w",pady=(0,9))
++            self.copy_label(card,title,style="CardTitle.TLabel",wraplength=330).pack(anchor="w",pady=(0,10))
+         return card
+ 
+-    def card_button(self, parent, key, command, style="TButton"):
+-        self.button(parent,key,command,style).pack(fill="x",pady=(0,6))
++    def card_button(self, parent, key, command, style="CardButton.TButton"):
++        self.button(parent,key,command,style).pack(anchor="w",pady=(0,6))
++
++    def action_pair(self,parent,first,second):
++        row=ttk.Frame(parent,style="Surface.TFrame")
++        row.pack(fill="x",pady=(0,6))
++        a=self.button(row,*first)
++        b=self.button(row,*second)
++        a.grid(row=0,column=0,sticky="ew",pady=(0,4))
++        b.grid(row=1,column=0,sticky="ew")
++        row.columnconfigure(0,weight=1)
++        layout=None
++        def fit(event=None):
++            nonlocal layout
++            width=event.width if event else row.winfo_width()
++            wide=width>=a.winfo_reqwidth()+b.winfo_reqwidth()+6
++            if wide==layout:return
++            layout=wide
++            row.columnconfigure(1,weight=int(wide))
++            a.grid_configure(padx=(0,3) if wide else 0,pady=0 if wide else (0,4))
++            b.grid_configure(row=0 if wide else 1,column=1 if wide else 0,padx=(3,0) if wide else 0)
++        row.bind("<Configure>",fit)
++        return row
++
++    def status_line(self,parent,key):
++        row=ttk.Frame(parent,style="Surface.TFrame")
++        row.pack(fill="x",pady=(0,8))
++        dot=tk.Canvas(row,width=12,height=12,highlightthickness=0,bd=0)
++        dot.pack(side="left",anchor="n",padx=(0,7),pady=4)
++        label=ttk.Label(row,style="CardMuted.TLabel",wraplength=275)
++        label.pack(side="left",anchor="w",fill="x",expand=True)
++        self.status_dots[key]=dot
++        def adjust(event):
++            width=max(120,event.width-22)
++            if int(label.cget("wraplength") or 0)!=width:label.configure(wraplength=width)
++        row.bind("<Configure>",adjust)
++        return label
++
++    def paint_dot(self,key,active,warning=False):
++        p=palette(self.dark())
++        state=(p,active,warning)
++        if self._dot_states.get(key)==state:return
++        self._dot_states[key]=state
++        dot=self.status_dots[key]
++        dot.configure(bg=p.card)
++        dot.delete("all")
++        dot.create_oval(2,2,10,10,fill=p.review if warning else p.success if active else p.edge,outline="")
+ 
+     def build(self):
+-        frame=ttk.Frame(self.root,padding=(22,14,22,10))
++        frame=ttk.Frame(self.root,padding=6)
+         frame.pack(fill="both",expand=True)
+-        head=ttk.Frame(frame)
+-        head.pack(fill="x")
+-        # Supplied Paker artwork; no replacement logo.
++        sidebar=ttk.Frame(frame,style="Sidebar.TFrame",width=236,padding=(12,16))
++        sidebar.pack(side="left",fill="y")
++        sidebar.pack_propagate(False)
++        identity=ttk.Frame(sidebar,style="Surface.TFrame")
++        identity.pack(fill="x",pady=(0,20))
+         self._brand_image=tk.PhotoImage(file=str(Path(__file__).resolve().parents[1]/"shared/assets/security-48.png"))
+         self.root.iconphoto(True,self._brand_image)
+-        ttk.Label(head,image=self._brand_image).pack(side="left",padx=(0,12))
+-        self.toolbar_settings=ttk.Button(head,text="⚙",style="Header.TButton",command=self.show_settings,width=3)
+-        self.toolbar_settings.pack(side="right",padx=(8,0))
+-        self.toolbar_theme=ttk.Button(head,text="◐",style="Header.TButton",command=self.cycle_theme,width=3)
++        ttk.Label(identity,image=self._brand_image,style="CardTitle.TLabel").pack(side="left",padx=(0,8))
++        self.brand_title=ttk.Label(identity,style="Brand.TLabel",wraplength=142)
++        self.brand_title.pack(side="left",anchor="w",fill="x",expand=True)
++        ttk.Separator(sidebar).pack(fill="x",pady=(0,12))
++        navigation=ttk.Frame(sidebar,style="Surface.TFrame")
++        # Footer takes precedence over spare vertical navigation space.
++        footer=ttk.Frame(sidebar,style="Surface.TFrame")
++        self.sidebar_footer=footer
++        footer.pack(side="bottom",fill="x")
++        navigation.pack(fill="x")
++        ttk.Separator(footer).pack(fill="x",pady=(0,12))
++        ttk.Label(footer,text=f"v{VERSION}",style="SideMuted.TLabel").pack(anchor="w")
++        ttk.Button(footer,text="PakerSoft.com",style="Link.TButton",command=lambda:webbrowser.open(CATALOG)).pack(anchor="w",pady=4)
++        ttk.Label(footer,text="GPL-3.0",style="SideMuted.TLabel").pack(anchor="w")
++
++        main=ttk.Frame(frame,padding=(20,12,16,12))
++        main.pack(side="left",fill="both",expand=True)
++        head=ttk.Frame(main)
++        head.pack(fill="x",pady=(0,10))
++        self.toolbar_theme=ttk.Button(head,text="◐",style="Header.TButton",command=self.cycle_theme)
+         self.toolbar_theme.pack(side="right",padx=(8,0))
+-        self.toolbar_lang=ttk.Button(head,text="EN",style="Header.TButton",command=self.language_popup,width=4)
++        self.toolbar_lang=ttk.Button(head,text="EN ▾",style="Header.TButton",command=self.language_popup,width=6)
+         self.toolbar_lang.pack(side="right")
+-        identity=ttk.Frame(head)
+-        identity.pack(side="left",fill="x",expand=True)
+-        self.brand_title=ttk.Label(identity,style="Title.TLabel",wraplength=620)
+-        self.brand_title.pack(anchor="w")
+-        self.subtitle=ttk.Label(identity,style="Sub.TLabel")
+-        self.subtitle.pack(anchor="w",pady=(1,0))
+-        self.warning=ttk.Label(frame,style="Notice.TLabel",wraplength=950,justify="left")
+-        self.warning.pack(fill="x",pady=(10,10))
++        self.subtitle=ttk.Label(head,style="Sub.TLabel")
++        self.subtitle.pack(side="left",fill="x",expand=True)
++        def resize_head(e):
++            width=max(100,e.width-190)
++            if int(self.subtitle.cget("wraplength") or 0)!=width:self.subtitle.configure(wraplength=width)
++        head.bind("<Configure>",resize_head)
++        self.warning=ttk.Label(main,style="Notice.TLabel",wraplength=800,justify="left")
++        self.warning.pack(fill="x",pady=(0,12))
+         def resize_notice(event):
+-            width=max(200,event.width-76)
+-            if int(self.warning.cget("wraplength"))!=width:
++            # Measure the label itself, not the padded parent. Leave room for
++            # both horizontal insets and the native border at high DPI.
++            width=max(100,event.width-32)
++            if int(self.warning.cget("wraplength") or 0)!=width:
+                 self.warning.configure(wraplength=width)
+-        frame.bind("<Configure>",resize_notice)
+-        self.tabs=ttk.Notebook(frame,height=1)
+-        self.tabs.pack(fill="both",expand=True,pady=(0,6))
+-        self.scan_tab=ttk.Frame(self.tabs,padding=(0,10,0,0))
+-        self.engines_tab=ttk.Frame(self.tabs,padding=(0,14,0,0))
+-        self.protection_tab=ttk.Frame(self.tabs,padding=(0,14,0,0))
+-        self.settings_tab=ttk.Frame(self.tabs,padding=(0,14,0,0))
++        self.warning.bind("<Configure>",resize_notice)
++        self.tabs=SidebarPages(main,navigation,self.art)
++        self.tabs.pack(fill="both",expand=True)
++        self.scan_tab=ttk.Frame(self.tabs)
++        self.engines_tab=ttk.Frame(self.tabs)
++        self.protection_tab=ttk.Frame(self.tabs)
++        self.settings_tab=ttk.Frame(self.tabs)
+         for tab in (self.scan_tab,self.engines_tab,self.protection_tab,self.settings_tab):
+             self.tabs.add(tab)
+-        self.tabs.enable_traversal()
+-
+-        # Scan dashboard: real execution status, no simulated live protection.
+-        hero=ttk.Frame(self.scan_tab,style="Card.TFrame",padding=(14,9))
+-        hero.pack(fill="x",pady=(0,8))
+-        self.copy_label(hero,"dash_title",style="CardSection.TLabel").pack(anchor="w")
+-        self.copy_label(hero,"dash_caption",style="CardMuted.TLabel",wraplength=700).pack(anchor="w",pady=(2,7))
+-        tools=ttk.Frame(hero,style="Surface.TFrame")
+-        tools.pack(fill="x")
+-        self.button(tools,"files",self.files,"Accent.TButton").grid(row=0,column=0,sticky="ew",padx=(0,6))
+-        self.button(tools,"folder",self.folder,"CardButton.TButton").grid(row=0,column=1,sticky="ew",padx=6)
+-        self.button(tools,"url_check",self.check_url,"CardButton.TButton").grid(row=0,column=2,sticky="ew",padx=6)
+-        self.button(tools,"cancel",self.cancel,"CardButton.TButton").grid(row=0,column=3,sticky="ew",padx=(6,0))
+-        for c in range(4):tools.columnconfigure(c,weight=1)
+-
+-        metrics=ttk.Frame(self.scan_tab)
+-        metrics.pack(fill="x",pady=(0,8))
++
++        # Keep the dashboard's natural height when a compact/high-DPI
++        # viewport cannot fit the result table. Its own scrollbar is separate
++        # from the table and details scrollbars.
++        self.scan_view=tk.Canvas(self.scan_tab,highlightthickness=0,bd=0)
++        self.scan_scroll=ttk.Scrollbar(self.scan_tab,orient="vertical",command=self.scan_view.yview)
++        self.scan_tab.columnconfigure(0,weight=1)
++        self.scan_tab.rowconfigure(0,weight=1)
++        self.scan_view.grid(row=0,column=0,sticky="nsew")
++        self.scan_scroll.grid(row=0,column=1,sticky="ns")
++        self.scan_tab.columnconfigure(1,minsize=self.scan_scroll.winfo_reqwidth())
++        self.scan_scroll.grid_remove()
++        self.scan_view.configure(yscrollcommand=self.scan_scroll.set)
++        self.scan_content=ttk.Frame(self.scan_view)
++        self.scan_window=self.scan_view.create_window(0,0,anchor="nw",window=self.scan_content)
++        self._scan_scroll_job=None
++        self.scroll_canvases.append(self.scan_view)
++        self.scan_view.bind("<Configure>",lambda e:self.schedule_scan_fit())
++        self.scan_content.bind("<Configure>",self.resize_scan_status)
++
++        self.hero=RoundedCard(self.scan_content,padding=(16,14))
++        self.hero.pack(fill="x",pady=(0,16))
++        identity=ttk.Frame(self.hero,style="Surface.TFrame")
++        self.hero_identity=identity
++        self.hero_shield=tk.Canvas(identity,width=64,height=64,bd=0,highlightthickness=0)
++        self.hero_shield.pack(side="left",padx=(0,12),anchor="n")
++        hero_text=ttk.Frame(identity,style="Surface.TFrame")
++        hero_text.pack(side="left",fill="both",expand=True)
++        self.hero_title=ttk.Label(hero_text,style="CardSection.TLabel",wraplength=280,justify="left")
++        self.hero_title.pack(anchor="w",fill="x")
++        self.hero_caption=self.copy_label(hero_text,"ui_local",style="CardMuted.TLabel",wraplength=280,justify="left")
++        self.hero_caption.pack(anchor="w",fill="x",pady=(4,0))
++        self.hero_actions=tools=ttk.Frame(self.hero,style="Surface.TFrame")
++        self.button(tools,"files",self.files,"Accent.TButton").grid(row=0,column=0,columnspan=2,sticky="ew",pady=(0,8))
++        self.button(tools,"folder",self.folder,"CardButton.TButton").grid(row=1,column=0,sticky="ew",padx=(0,4))
++        self.button(tools,"url_check",self.check_url,"CardButton.TButton").grid(row=1,column=1,sticky="ew",padx=(4,0))
++        self.button(tools,"cancel",self.cancel,"CardButton.TButton").grid(row=2,column=0,columnspan=2,sticky="ew",pady=(8,0))
++        self.widgets["cancel"].grid_remove()
++        for c in range(2):tools.columnconfigure(c,weight=1)
++        self.hero.columnconfigure(0,weight=1)
++        self.hero_identity.grid(row=0,column=0,sticky="ew")
++        self.hero_actions.grid(row=1,column=0,sticky="ew",pady=(12,0))
++
++        metrics=ttk.Frame(self.scan_content)
++        self.metrics=metrics
++        metrics.pack(fill="x",pady=(0,16))
+         self.metric_values=[]
+-        for i,(key,tone) in enumerate(zip(("dash_results","dash_detected","dash_review","dash_limited"),("Metric","Detection","Review","Metric"))):
++        self.metric_labels=[]
++        for i,(key,tone) in enumerate(zip(("ui_scanned","dash_detected","dash_review","dash_limited"),("Metric","Detection","Review","Metric"))):
+             metrics.columnconfigure(i,weight=1,uniform="metrics")
+-            tile=ttk.Frame(metrics,style="Card.TFrame",padding=(10,5))
+-            tile.grid(row=0,column=i,sticky="nsew",padx=(0,6) if i==0 else (6,0) if i==3 else (6,6))
+-            self.copy_label(tile,key,style="CardMuted.TLabel",wraplength=175).pack(anchor="w")
+-            value=ttk.Label(tile,text="—",style=tone+".TLabel")
+-            value.pack(anchor="w",pady=(2,0))
++            tile=RoundedCard(metrics,padding=(12,10))
++            tile.grid(row=0,column=i,sticky="nsew",padx=(0,8) if i==0 else (8,0) if i==3 else (8,8))
++            label=self.copy_label(tile,key,style="CardMuted.TLabel",wraplength=130)
++            label.pack(anchor="w",fill="x")
++            self.metric_labels.append(label)
++            value=ttk.Label(tile,text="0",style=tone+".TLabel")
++            value.pack(side="bottom",anchor="w",pady=(5,0))
+             self.metric_values.append(value)
+ 
+-        self.status=ttk.Label(self.scan_tab,style="Status.TLabel",wraplength=850,justify="left")
+-        self.status.pack(anchor="w",fill="x",pady=(0,5))
+-        self.scan_tab.bind("<Configure>",self.resize_scan_status)
+-        self.progress=ttk.Progressbar(self.scan_tab,mode="determinate",value=0)
+-        self.progress.pack(fill="x",pady=(0,8))
+-
+-        table_header=ttk.Frame(self.scan_tab)
+-        table_header.pack(fill="x",pady=(0,6))
+-        self.copy_label(table_header,"dash_results",style="SectionSmall.TLabel").pack(side="left")
+-        self.button(table_header,"export",self.export).pack(side="right")
+-        details_frame=ttk.Frame(self.scan_tab,style="Card.TFrame",padding=(12,8))
+-        details_frame.pack(side="right",fill="y",padx=(10,0))
++        self.status=ttk.Label(self.scan_content,style="Status.TLabel",wraplength=850,justify="left")
++        self.progress=ttk.Progressbar(self.scan_content,mode="determinate",value=0)
++
++        self.results_card=RoundedCard(self.scan_content,padding=(14,12))
++        self.results_card.pack(fill="x",pady=(0,4))
++        table_header=ttk.Frame(self.results_card,style="Surface.TFrame")
++        table_header.pack(fill="x",pady=(0,8))
++        self.results_icon=tk.Canvas(table_header,width=24,height=24,highlightthickness=0,bd=0)
++        self.results_icon.pack(side="left",padx=(0,6))
++        self.copy_label(table_header,"dash_results",style="CardTitle.TLabel").pack(side="left")
++        self.button(table_header,"export",self.export,"CardButton.TButton").pack(side="right")
++        self.empty_label=self.copy_label(self.results_card,"dash_empty",style="CardMuted.TLabel",wraplength=500,justify="left")
++        self.empty_label.pack(anchor="w",fill="x")
++        self.results_body=ttk.Frame(self.results_card,style="Surface.TFrame")
++        details_frame=ttk.Frame(self.results_body,style="Surface.TFrame",padding=(10,0,0,0))
++        details_frame.pack(side="right",fill="y")
+         self.detail_label=ttk.Label(details_frame,style="CardTitle.TLabel")
+-        self.detail_label.pack(anchor="w",pady=(0,3))
++        self.detail_label.pack(anchor="w",pady=(0,4))
+         detail_body=ttk.Frame(details_frame,style="Surface.TFrame")
+         detail_body.pack(fill="both",expand=True)
+-        self.details=tk.Text(detail_body,height=3,width=25,wrap="word",relief="flat",padx=6,pady=4,font=("Segoe UI",10))
++        self.details=tk.Text(detail_body,height=3,width=20,wrap="word",relief="flat",padx=6,pady=4,font=("Segoe UI",10))
+         detail_scroll=ttk.Scrollbar(detail_body,orient="vertical",command=self.details.yview)
+         self.details.configure(state="disabled",yscrollcommand=detail_scroll.set)
+         detail_scroll.pack(side="right",fill="y")
+         self.details.pack(side="left",fill="both",expand=True)
+-        tframe=ttk.Frame(self.scan_tab,style="Card.TFrame")
++        tframe=ttk.Frame(self.results_body,style="Surface.TFrame")
+         tframe.pack(side="left",fill="both",expand=True)
+-        self.tree=ttk.Treeview(tframe,columns=("state","path","size"),show="headings",selectmode="browse",height=5)
+-        self.tree.column("state",width=190,minwidth=132,stretch=False)
+-        self.tree.column("path",width=350,minwidth=120)
+-        self.tree.column("size",width=90,minwidth=80,anchor="e",stretch=False)
++        self.tree=ttk.Treeview(tframe,columns=("state","path","size"),show="headings",selectmode="browse",height=3)
++        self.tree.column("state",width=150,minwidth=108,stretch=False)
++        self.tree.column("path",width=250,minwidth=120)
++        self.tree.column("size",width=82,minwidth=76,anchor="e",stretch=False)
+         v=ttk.Scrollbar(tframe,orient="vertical",command=self.tree.yview)
+-        self.tree.configure(yscrollcommand=v.set)
++        h=ttk.Scrollbar(tframe,orient="horizontal",command=self.tree.xview)
++        self.tree.configure(yscrollcommand=v.set,xscrollcommand=h.set)
++        h.pack(side="bottom",fill="x")
+         v.pack(side="right",fill="y")
+         self.tree.pack(fill="both",expand=True)
+-        self.empty_label=self.copy_label(tframe,"dash_empty",style="CardMuted.TLabel",wraplength=500,justify="center")
+         self.tree.bind("<<TreeviewSelect>>",self.show_detail)
+         self.tree.bind("<Configure>",self.resize_tree_columns)
++        # Wheel over dashboard cards, but do not steal the native scrolling
++        # in the result table, details text or their scrollbars.
++        def dashboard_wheel(event):
++            if self.scan_view.yview()==(0.0,1.0):return
++            self.scan_view.yview_scroll(-1 if event.num==4 or event.delta>0 else 1,"units")
++            return "break"
++        def bind_dashboard(widget):
++            if isinstance(widget,(ttk.Treeview,tk.Text,ttk.Scrollbar)):return
++            for sequence in ("<MouseWheel>","<Button-4>","<Button-5>"):
++                widget.bind(sequence,dashboard_wheel,add="+")
++            if isinstance(widget,ttk.Button):
++                widget.bind("<FocusIn>",self.reveal_scan_focus,add="+")
++            for child in widget.winfo_children():bind_dashboard(child)
++        bind_dashboard(self.scan_content)
++        for sequence in ("<MouseWheel>","<Button-4>","<Button-5>"):
++            self.scan_view.bind(sequence,dashboard_wheel,add="+")
+ 
+         # Engines: grouped cards instead of one long toolbar.
+         self.section_header(self.engines_tab,"dash_engines","dash_engines_caption")
+         engines=self.card_grid(self.engines_tab)
+         clam=self.card(engines,0,0,None)
+         ttk.Label(clam,text="ClamAV",style="CardTitle.TLabel").pack(anchor="w",pady=(0,8))
+-        self.engine_label=ttk.Label(clam,style="CardMuted.TLabel",wraplength=360)
+-        self.engine_label.pack(anchor="w",pady=(0,4))
++        self.engine_label=self.status_line(clam,"clam")
+         self.clam_label=ttk.Label(clam,style="CardMuted.TLabel",wraplength=360)
+         self.clam_label.pack(anchor="w",pady=(0,6))
+-        connection=ttk.Frame(clam,style="Surface.TFrame")
+-        connection.pack(fill="x",pady=(0,6))
+-        self.button(connection,"engine",self.connect_clam,"Accent.TButton").pack(side="left",fill="x",expand=True,padx=(0,5))
+-        self.button(connection,"clam_disconnect",self.disconnect_clam,"CardButton.TButton").pack(side="left",fill="x",expand=True)
++        self.clam_connect_row=self.action_pair(clam,("engine",self.connect_clam,"Accent.TButton"),
++                                                ("clam_disconnect",self.disconnect_clam,"CardButton.TButton"))
+         self.card_button(clam,"clam_recheck",self.recheck_clam,"CardButton.TButton")
+-        updates=ttk.Frame(clam,style="Surface.TFrame")
+-        updates.pack(fill="x",pady=(0,6))
+-        self.button(updates,"clam_update",self.request_clam_update,"CardButton.TButton").pack(side="left",fill="x",expand=True,padx=(0,5))
+-        self.button(updates,"clam_update_cancel",self.cancel_clam_update,"CardButton.TButton").pack(side="left",fill="x",expand=True)
+-        self.clam_auto_toggle=ttk.Checkbutton(clam,variable=self.clam_auto,command=self.toggle_clam_auto,style="Card.TCheckbutton")
++        self.action_pair(clam,("clam_update",self.request_clam_update,"CardButton.TButton"),
++                              ("clam_update_cancel",self.cancel_clam_update,"CardButton.TButton"))
++        self.clam_auto_toggle=ttk.Checkbutton(clam,variable=self.clam_auto,command=self.toggle_clam_auto,style="Card.TCheckbutton",image=self.art.toggle_spec(),compound="left")
+         self.clam_auto_toggle.pack(anchor="w",pady=(0,4))
+         self.clam_update_label=ttk.Label(clam,style="CardMuted.TLabel",wraplength=360)
+         self.clam_update_label.pack(anchor="w")
+         hashes=self.card(engines,0,1,"dash_hashes")
++        self.yara_label=self.status_line(hashes,"yara")
+         self.card_button(hashes,"hashes",self.import_hashes,"CardButton.TButton")
+         self.card_button(hashes,"yara_load",self.load_yara,"CardButton.TButton")
+         self.card_button(hashes,"yara_off",self.unload_yara,"CardButton.TButton")
+-        self.yara_label=ttk.Label(hashes,style="CardMuted.TLabel",wraplength=360)
+-        self.yara_label.pack(anchor="w",pady=(2,8))
+-        self.ai_toggle=ttk.Checkbutton(hashes,variable=self.ai_enabled,command=self.update_status,style="Card.TCheckbutton")
++        self.ai_toggle=ttk.Checkbutton(hashes,variable=self.ai_enabled,command=self.update_status,style="Card.TCheckbutton",image=self.art.toggle_spec(),compound="left")
+         self.ai_toggle.pack(anchor="w")
+         self.ai_note=ttk.Label(hashes,style="CardMuted.TLabel",wraplength=350)
+         self.ai_note.pack(anchor="w",pady=(4,0))
+         feed=self.card(engines,1,0,"dash_feed")
+-        self.feed_label=ttk.Label(feed,style="CardMuted.TLabel",wraplength=360)
+-        self.feed_label.pack(anchor="w",pady=(0,6))
++        self.feed_label=self.status_line(feed,"feed")
+         self.card_button(feed,"feed_import",self.load_feed,"CardButton.TButton")
+         self.card_button(feed,"feed_update",self.update_remote_feed,"CardButton.TButton")
+         self.card_button(feed,"feed_cancel",self.cancel_feed_update,"CardButton.TButton")
+         cert=self.card(engines,1,1,"dash_local_url")
+-        self.cert_label=ttk.Label(cert,style="CardMuted.TLabel",wraplength=360)
+-        self.cert_label.pack(anchor="w",pady=(0,8))
+-        self.card_button(cert,"cert_toggle",self.toggle_cert,"Accent.TButton")
++        self.cert_label=self.status_line(cert,"cert")
++        self.cert_toggle_var=tk.BooleanVar(value=self.cert.enabled)
++        self.widgets["cert_toggle"]=ttk.Checkbutton(cert,variable=self.cert_toggle_var,command=self.toggle_cert,style="Card.TCheckbutton",image=self.art.toggle_spec(),compound="left")
++        self.widgets["cert_toggle"].pack(anchor="w",pady=(4,0))
+ 
+         # Protection tools remain explicit, consent-driven local operations.
+         self.section_header(self.protection_tab,"dash_tools","dash_tools_caption")
+@@ -340,8 +487,8 @@ class App:
+         self.card_button(isolation,"isolation_recover",self.recover_isolation,"CardButton.TButton")
+ 
+         self.section_header(self.settings_tab,"settings","dash_settings_caption")
+-        settings_grid=ttk.Frame(self.settings_tab,style="Card.TFrame",padding=16)
+-        settings_grid.pack(fill="x")
++        settings_grid=RoundedCard(self.settings_tab,padding=(20,18))
++        settings_grid.pack(anchor="n",fill="x",padx=16,pady=8)
+         self.language_caption=ttk.Label(settings_grid,style="CardTitle.TLabel")
+         self.language_caption.grid(row=0,column=0,sticky="w",padx=(0,16),pady=8)
+         self.language_var=tk.StringVar()
+@@ -358,28 +505,136 @@ class App:
+         self.button(settings_grid,"settings_site",lambda:webbrowser.open(SITE),"CardButton.TButton").grid(row=2,column=1,sticky="ew",pady=8)
+         settings_grid.columnconfigure(1,weight=1)
+ 
+-        footer=ttk.Frame(frame)
+-        footer.pack(before=self.tabs,side="bottom",fill="x",pady=(10,0))
+-        ttk.Label(footer,text=f"v{VERSION} · PakerSoft.com · GPL-3.0",style="Footer.TLabel").pack(side="left")
+-        self.button(footer,"feedback",self.open_feedback,"Small.TButton").pack(side="right",padx=(6,0))
+-        self.button(footer,"family_apps",lambda:webbrowser.open(CATALOG),"Small.TButton").pack(side="right")
++        self.button(settings_grid,"family_apps",lambda:webbrowser.open(CATALOG),"CardButton.TButton").grid(row=3,column=0,sticky="ew",padx=(0,10),pady=8)
++        self.button(settings_grid,"feedback",self.open_feedback,"CardButton.TButton").grid(row=3,column=1,sticky="ew",pady=8)
++        settings_grid.columnconfigure(0,weight=1)
++        for parent,cards in self.responsive_cards:
++            for card in cards:
++                def bind_wheel(widget):
++                    widget.bind("<MouseWheel>",parent._scroll_wheel,add="+")
++                    widget.bind("<Button-4>",parent._scroll_wheel,add="+")
++                    widget.bind("<Button-5>",parent._scroll_wheel,add="+")
++                    for child in widget.winfo_children():bind_wheel(child)
++                bind_wheel(card)
+ 
+     def resize_tree_columns(self,event):
+-        # Keep the size column readable instead of silently clipping it.
+         width=max(0,event.width-5)
+-        state=max(132,min(200,int(width*.29)))
+-        size=max(80,min(105,int(width*.15)))
++        state=max(108,min(180,int(width*.29)))
++        size=max(76,min(102,int(width*.15)))
+         path=max(120,width-state-size)
+         for key,value in (("state",state),("size",size),("path",path)):
+             if self.tree.column(key,"width")!=value:self.tree.column(key,width=value)
+-        empty_width=max(130,min(500,width-28))
+-        if int(self.empty_label.cget("wraplength"))!=empty_width:
+-            self.empty_label.configure(wraplength=empty_width)
+ 
+-    def resize_scan_status(self,event):
+-        width=max(180,event.width-28)
+-        if int(self.status.cget("wraplength"))!=width:
+-            self.status.configure(wraplength=width)
++    def schedule_scan_fit(self):
++        if self._scan_scroll_job is None:
++            self._scan_scroll_job=self.root.after_idle(self.fit_scan_view)
++
++    def fit_scan_view(self):
++        self._scan_scroll_job=None
++        width,height=self.scan_view.winfo_width(),self.scan_view.winfo_height()
++        if width<100 or height<50:return
++        natural=self.scan_content.winfo_reqheight()
++        target=max(height,natural)
++        current=(int(float(self.scan_view.itemcget(self.scan_window,"width"))),
++                 int(float(self.scan_view.itemcget(self.scan_window,"height"))))
++        if current!=(width,target):
++            self.scan_view.itemconfigure(self.scan_window,width=width,height=target)
++        self.scan_view.configure(scrollregion=(0,0,width,target))
++        if natural>height:
++            self.scan_scroll.grid()
++        else:
++            self.scan_scroll.grid_remove()
++            self.scan_view.yview_moveto(0)
++
++    def reveal_scan_focus(self,event):
++        if self.scan_view.yview()==(0.0,1.0):return
++        widget=event.widget
++        top=widget.winfo_rooty()-self.scan_content.winfo_rooty()
++        bottom=top+widget.winfo_height()
++        viewport_top=self.scan_view.canvasy(0)
++        viewport_height=self.scan_view.winfo_height()
++        total=self.scan_content.winfo_height()
++        if total<=viewport_height:return
++        if top<viewport_top:
++            self.scan_view.yview_moveto(max(0,top/total))
++        elif bottom>viewport_top+viewport_height:
++            self.scan_view.yview_moveto(max(0,(bottom-viewport_height)/total))
++
++    def resize_scan_status(self,event=None):
++        self.schedule_scan_fit()
++        width=event.width if event is not None else self.scan_content.winfo_width()
++        if width<100:return
++        if event is not None and width==self._last_scan_width:return
++        self._last_scan_width=width
++        def wrap_at(label,value):
++            if int(label.cget("wraplength") or 0)!=value:label.configure(wraplength=value)
++        wrap_at(self.status,max(180,width-12))
++        wrap_at(self.empty_label,max(180,width-48))
++        for label in self.metric_labels:
++            wrap_at(label,max(74,(width-48)//4-26))
++        # Allocate space using the actual localized button requests.
++        action_width=self.hero_actions.winfo_reqwidth()
++        wide=width>=max(646,action_width+294)
++        if self._dashboard_layout!=wide:
++            self._dashboard_layout=wide
++            if wide:
++                self.hero.columnconfigure(0,weight=1)
++                self.hero.columnconfigure(1,weight=0)
++                self.hero_actions.grid_configure(row=0,column=1,padx=(16,0),pady=0)
++            else:
++                self.hero.columnconfigure(1,weight=0)
++                self.hero_actions.grid_configure(row=1,column=0,padx=0,pady=(12,0))
++        wrap=max(155,width-action_width-146 if wide else width-122)
++        wrap_at(self.hero_title,wrap)
++        wrap_at(self.hero_caption,wrap)
++
++    def update_dashboard(self):
++        for label,value in zip(self.metric_values,dashboard_metrics(len(self.results),self.scan_summary,self.running)):
++            if label.cget("text")!=metric_text(value):label.configure(text=metric_text(value))
++        key,tone=dashboard_status(self.phase,self.running,self.results,self.scan_summary)
++        if self.hero_title.cget("text")!=self.tr(key):self.hero_title.configure(text=self.tr(key))
++        p=palette(self.dark())
++        shield_state=(tone,p)
++        if shield_state!=self._shield_state:
++            self._shield_state=shield_state
++            color=getattr(p,tone)
++            self.hero_shield.configure(bg=p.card)
++            draw_icon(self.hero_shield,"shield",color,p.card)
++            self.hero_shield.scale("all",0,0,1.35,1.35)
++            self.hero_shield.move("all",10,10)
++            background=self.hero_shield.create_oval(1,1,63,63,fill=blend(p.card,color,.14),outline=blend(p.card,color,.30))
++            self.hero_shield.tag_lower(background)
++        visible=bool(self.results) or self.running or self.phase!="ready"
++        if visible!=self._execution_visible:
++            self._execution_visible=visible
++            if visible:self.status.pack(before=self.results_card,fill="x",pady=(0,5))
++            else:self.status.pack_forget()
++        has_results=bool(self.results) or self.running
++        if has_results!=self._results_visible:
++            self._results_visible=has_results
++            if has_results:
++                self.hero.pack_configure(pady=(0,8))
++                self.metrics.pack_configure(pady=(0,8))
++                self.empty_label.pack_forget()
++                self.results_card.pack_configure(fill="both",expand=True)
++                self.results_body.pack(fill="both",expand=True)
++                self.widgets["export"].pack(side="right")
++            else:
++                self.hero.pack_configure(pady=(0,16))
++                self.metrics.pack_configure(pady=(0,16))
++                self.results_body.pack_forget()
++                self.results_card.pack_configure(fill="x",expand=False)
++                self.widgets["export"].pack_forget()
++                if not self.empty_label.winfo_manager():self.empty_label.pack(anchor="w",fill="x")
++        if self.running!=self._progress_visible:
++            self._progress_visible=self.running
++            if self.running:
++                self.progress.pack(before=self.results_card,fill="x",pady=(0,8))
++                self.widgets["cancel"].grid()
++            else:
++                self.progress.pack_forget()
++                self.widgets["cancel"].grid_remove()
++        self.schedule_scan_fit()
+ 
+     def show_settings(self):
+         self.tabs.select(self.settings_tab)
+@@ -441,6 +696,7 @@ class App:
+         self._last_dark=d
+         p=palette(d)
+         self.root.configure(bg=p.bg)
++        self.art.apply(p)
+         font=("Segoe UI",10)
+         for tag in ("TFrame","TLabel"):
+             self.style.configure(tag,background=p.bg,foreground=p.ink,font=font)
+@@ -450,30 +706,35 @@ class App:
+         self.style.configure("Sub.TLabel",font=("Segoe UI",10),foreground=p.muted)
+         self.style.configure("Status.TLabel",font=("Segoe UI",10),foreground=p.muted)
+         self.style.configure("Footer.TLabel",font=("Segoe UI",9),foreground=p.muted)
+-        self.style.configure("Notice.TLabel",background=p.warm,foreground=p.notice,padding=(12,8),font=font)
++        self.style.configure("Notice.TLabel",background=p.warm,foreground=p.notice,padding=(10,4),font=("Segoe UI",9))
+         self.style.configure("Card.TFrame",background=p.card,bordercolor=p.line,
+                              lightcolor=p.line,darkcolor=p.line,borderwidth=1,relief="solid")
+         self.style.configure("Surface.TFrame",background=p.card,borderwidth=0)
++        self.style.configure("Sidebar.TFrame",background=p.card,bordercolor=p.line,lightcolor=p.line,darkcolor=p.line,borderwidth=1,relief="solid")
++        self.style.configure("RoundCard.TFrame",background=p.bg,borderwidth=0)
++        self.style.configure("Brand.TLabel",background=p.card,foreground=p.ink,font=("Segoe UI",13,"bold"))
++        self.style.configure("SideMuted.TLabel",background=p.card,foreground=p.muted,font=("Segoe UI",9))
++        self.style.configure("Link.TButton",background=p.card,foreground=p.ink,font=("Segoe UI",9),padding=3,borderwidth=0)
++        self.style.map("Link.TButton",foreground=[("active",p.notice)],background=[("active",p.warm)])
++        self.style.configure("TSeparator",background=p.line)
+         self.style.configure("CardTitle.TLabel",background=p.card,foreground=p.ink,font=("Segoe UI",12,"bold"))
+         self.style.configure("CardSection.TLabel",background=p.card,foreground=p.ink,font=("Segoe UI",17,"bold"))
+         self.style.configure("CardMuted.TLabel",background=p.card,foreground=p.muted,font=font)
+-        for name,fg in (("Metric",p.ink),("Detection",p.danger),("Review",p.review)):
++        for name,fg in (("Metric",p.ink),("Detection",p.danger_text),("Review",p.review_text)):
+             self.style.configure(name+".TLabel",background=p.card,foreground=fg,font=("Segoe UI",19,"bold"))
+-        self.style.configure("TNotebook",background=p.bg,bordercolor=p.bg,lightcolor=p.bg,darkcolor=p.bg,
+-                             borderwidth=0,tabmargins=(0,0,0,0))
+-        self.style.configure("TNotebook.Tab",font=("Segoe UI",10,"bold"),padding=(15,9),
+-                             background=p.card,foreground=p.ink,bordercolor=p.line,
+-                             lightcolor=p.line,darkcolor=p.line,focuscolor=p.brand)
+-        self.style.map("TNotebook.Tab",background=[("selected",p.brand),("active",p.warm)],
+-                       foreground=[("selected",p.on_brand),("active",p.notice)],
+-                       bordercolor=[("selected",p.brand)],lightcolor=[("selected",p.brand)],darkcolor=[("selected",p.brand)])
+-        for style,pad in (("TButton",(12,8)),("CardButton.TButton",(12,8)),("Header.TButton",(5,6)),("Small.TButton",(9,5))):
++        for style,pad in (("TButton",(12,8)),("CardButton.TButton",(10,7)),("Header.TButton",(5,6)),("Small.TButton",(9,5)),("Nav.TButton",(12,11)),("NavActive.TButton",(12,11))):
+             self.style.configure(style,font=font,padding=pad,background=p.card,foreground=p.ink,
+                                  bordercolor=p.line,lightcolor=p.line,darkcolor=p.line,
+                                  focuscolor=p.brand,focusthickness=2,relief="solid",borderwidth=1)
+             self.style.map(style,background=[("disabled",p.bg),("active",p.warm)],
+                            foreground=[("disabled",p.muted),("active",p.notice)],
+                            bordercolor=[("focus",p.brand),("active",p.edge)])
++        nav_size=10
++        while nav_size>8 and max(tkfont.Font(root=self.root,family="Segoe UI",size=nav_size,weight="bold").measure(b.cget("text")) for b in self.tabs.buttons.values())>156:
++            nav_size-=1
++        for style,fg in (("Nav.TButton",p.ink),("NavActive.TButton",p.on_brand)):
++            self.style.configure(style,anchor="w",foreground=fg,background=p.brand if style=="NavActive.TButton" else p.card,bordercolor=p.brand if style=="NavActive.TButton" else p.card,lightcolor=p.brand if style=="NavActive.TButton" else p.card,darkcolor=p.brand if style=="NavActive.TButton" else p.card,font=("Segoe UI",nav_size,"bold"),padding=(10,11))
++            self.style.map(style,foreground=[("active",fg),("!disabled",fg)],background=[("active",p.hover if style=="NavActive.TButton" else p.bg),("!disabled",p.brand if style=="NavActive.TButton" else p.card)])
+         self.style.configure("Accent.TButton",font=("Segoe UI",10,"bold"),padding=(12,8),background=p.brand,
+                              foreground=p.on_brand,bordercolor=p.brand,lightcolor=p.brand,darkcolor=p.brand,
+                              focuscolor=p.ink,relief="flat",borderwidth=1)
+@@ -493,8 +754,8 @@ class App:
+         self.style.configure("Treeview.Heading",background=p.bg,foreground=p.muted,padding=7,
+                              bordercolor=p.line,lightcolor=p.line,darkcolor=p.line,font=("Segoe UI",10,"bold"))
+         self.style.map("Treeview",background=[("selected",p.warm)],foreground=[("selected",p.ink)])
+-        self.tree.tag_configure("detected",foreground=p.danger)
+-        self.tree.tag_configure("review",foreground=p.review)
++        self.tree.tag_configure("detected",foreground=p.danger_text)
++        self.tree.tag_configure("review",foreground=p.review_text)
+         self.style.configure("TCombobox",fieldbackground=p.card,foreground=p.ink,background=p.card,
+                              bordercolor=p.edge,lightcolor=p.line,darkcolor=p.line,padding=5,arrowcolor=p.muted,font=font)
+         self.style.map("TCombobox",fieldbackground=[("readonly",p.card)],foreground=[("readonly",p.ink)])
+@@ -507,6 +768,18 @@ class App:
+         for canvas in self.scroll_canvases:
+             canvas.configure(bg=p.bg)
+         self.details.configure(bg=p.card,fg=p.ink,insertbackground=p.ink,selectbackground=p.warm,selectforeground=p.ink)
++        self.toolbar_theme.configure(text=("☾" if d else "☀")+" "+self.tr(self.theme))
++        draw_icon(self.results_icon,"shield",p.muted,p.card)
++        self.results_icon.scale("all",0,0,.72,.72)
++        def paint_cards(widget):
++            if isinstance(widget,RoundedCard):widget.apply(p)
++            for child in widget.winfo_children():paint_cards(child)
++        paint_cards(self.root)
++        self.update_dashboard()
++        self.paint_dot("clam",self.clam is not None,self.clam_connecting or self.clam_update_stop is not None)
++        self.paint_dot("yara",self.yara is not None,self.yara_busy)
++        self.paint_dot("feed",self.feed is not None and self.feed.info is not None,self.feed_busy)
++        self.paint_dot("cert",self.cert.status()=="active",self.cert.enabled and self.cert.status()!="active")
+ 
+     def refresh(self):
+         self.root.title(self.tr("app_name")+f" · {VERSION}")
+@@ -518,7 +791,7 @@ class App:
+         self.language_caption.configure(text=self.tr("language_label"))
+         self.theme_caption.configure(text=self.tr("theme_label"))
+         self.language.configure(values=[self.tr("system_language")]+list(LANGUAGES.values()))
+-        self.toolbar_lang.configure(text=resolve_language(self.lang,system_language()).upper())
++        self.toolbar_lang.configure(text=resolve_language(self.lang,system_language()).upper()+" ▾")
+         self.subtitle.configure(text=self.tr("subtitle"))
+         self.warning.configure(text=self.tr("warning"))
+         self.detail_label.configure(text=self.tr("detail"))
+@@ -526,7 +799,7 @@ class App:
+         self.clam_auto_toggle.configure(text=self.tr("clam_auto"))
+         self.ai_note.configure(text=self.tr("ai_warning"))
+         for key,b in self.widgets.items():
+-            b.configure(text=self.tr(key))
++            b.configure(text=self.tr({"files":"ui_files","folder":"ui_folder"}.get(key,key)))
+         self.language.current((["auto"]+list(LANGUAGES)).index(self.lang))
+         self.theme_select.configure(values=[self.tr("system"),self.tr("light"),self.tr("dark")])
+         self.theme_select.current(("system","light","dark").index(self.theme))
+@@ -536,6 +809,7 @@ class App:
+             self.tree.item(str(idx),values=self.row(r),tags=(r.state,))
+         self.update_status()
+         self.apply_theme()
++        self.root.after_idle(self.resize_scan_status)
+ 
+     def row(self,r):
+         return (self.tr(r.state),safe_text(r.path),f"{r.size:,}" if r.size is not None else "—")
+@@ -543,12 +817,7 @@ class App:
+     def update_status(self):
+         self.status.configure(text=scan_status_text(self.tr,self.phase,len(self.results),self.scan_summary,
+                                                    file_limit=self.scan_file_limit_reached))
+-        for label,value in zip(self.metric_values,scan_metrics(len(self.results),self.scan_summary)):
+-            label.configure(text=metric_text(value))
+-        if not self.results and not self.running:
+-            self.empty_label.place(relx=.5,rely=.55,anchor="center")
+-        else:
+-            self.empty_label.place_forget()
++        self.update_dashboard()
+         engine = f"ClamAV: {safe_text(self.clam.executable.name)}" if self.clam else self.tr("engine_off")
+         self.engine_label.configure(text=f"{engine}  ·  SHA-256: {len(self.hashes)} + EICAR")
+         if self.clam:
+@@ -557,8 +826,10 @@ class App:
+             if db.daily:
+                 summary+=" · v"+str(db.daily.version)+" · "+datetime.fromtimestamp(db.daily.timestamp,timezone.utc).strftime("%Y-%m-%d UTC")
+             self.clam_label.configure(text=summary)
++            if not self.clam_label.winfo_manager():self.clam_label.pack(before=self.clam_connect_row,anchor="w",pady=(0,6))
+         else:
+             self.clam_label.configure(text="")
++            self.clam_label.pack_forget()
+         busy = self.closing or self.running or self.monitor_window is not None or self.isolation_busy or self.yara_busy or self.feed_busy or self.clam_update_stop is not None or self.clam_connecting
+         for key in ("files","folder","hashes","engine","yara_load","feed_import"):
+             self.widgets[key].configure(state="disabled" if busy else "normal")
+@@ -589,6 +860,9 @@ class App:
+         self.language.configure(state="disabled" if self.monitor_window is not None or self.isolation_busy or self.yara_busy or self.feed_busy or self.clam_update_stop is not None or self.clam_connecting else "readonly")
+         self.widgets["cancel"].configure(state="normal" if self.running else "disabled")
+         self.widgets["export"].configure(state="normal" if self.results and not self.running else "disabled")
++        self.paint_dot("clam",self.clam is not None, self.clam_connecting or self.clam_update_stop is not None)
++        self.paint_dot("yara",self.yara is not None,self.yara_busy)
++        self.paint_dot("feed",self.feed is not None and self.feed.info is not None,self.feed_busy)
+ 
+     def apk_dialog(self):
+         path=filedialog.askopenfilename(parent=self.root,filetypes=[("Android APK","*.apk"),(self.tr("all_files"),"*.*")])
+@@ -707,6 +981,7 @@ class App:
+         self.set_details("")
+         self.stop.clear()
+         self.tabs.select(self.scan_tab)
++        self.scan_view.yview_moveto(0)
+         self.progress.configure(mode="indeterminate",value=0)
+         self.progress.start(12)
+         self.update_status()
+@@ -875,6 +1150,8 @@ class App:
+         if self.cert.enabled and self.cert.failed:
+             label+=" · "+self.tr("cert_refresh_failed")
+         self.cert_label.configure(text=label)
++        self.cert_toggle_var.set(self.cert.enabled)
++        self.paint_dot("cert",status=="active",self.cert.enabled and status!="active")
+ 
+     def toggle_cert(self):
+         if self.closing:return
+diff --git a/desktop/appearance.py b/desktop/appearance.py
+index 7aef28a..4f54008 100644
+--- a/desktop/appearance.py
++++ b/desktop/appearance.py
+@@ -1,5 +1,8 @@
+ """Desktop appearance aligned with the PakerSoft website design tokens."""
+ from dataclasses import dataclass
++import math
++import tkinter as tk
++from tkinter import ttk
+ 
+ 
+ @dataclass(frozen=True)
+@@ -15,14 +18,77 @@ class Palette:
+     brand: str = "#f97316"
+     hover: str = "#ea580c"
+     on_brand: str = "#110b04"
+-    danger: str = "#b91c1c"
+-    review: str = "#9a3412"
++    danger: str = "#ef4444"
++    review: str = "#f59e0b"
++    success: str = "#10b981"
++    danger_text: str = "#b91c1c"
++    review_text: str = "#92400e"
+ 
+ 
+ LIGHT = Palette("#f8fafc", "#ffffff", "#e2e8f0", "#0f172a", "#475569",
+                 "#fff7ed", "#9a3412", "#8491a4")
+-DARK = Palette("#020617", "#0f172a", "#1e293b", "#f8fafc", "#cbd5e1",
+-               "#251b19", "#fdba74", "#64748b", danger="#fca5a5", review="#fdba74")
++DARK = Palette("#0b1120", "#111827", "#1f2937", "#f8fafc", "#94a3b8",
++               "#251b19", "#fdba74", "#64748b", danger_text="#fca5a5", review_text="#fcd34d")
++
++
++def normalize_work_area(screen_width, screen_height, monitor, work):
++    """Express a primary monitor's work area in the same units as Tk."""
++    ml, mt, mr, mb = monitor
++    wl, wt, wr, wb = work
++    if not (ml <= wl < wr <= mr and mt <= wt < wb <= mb):
++        raise ValueError("Invalid monitor work area")
++    sx = screen_width / (mr - ml)
++    sy = screen_height / (mb - mt)
++    return (math.ceil((wl - ml) * sx), math.ceil((wt - mt) * sy),
++            math.floor((wr - ml) * sx), math.floor((wb - mt) * sy))
++
++
++def primary_work_area(root):
++    """Query the taskbar-aware Windows work area without changing DPI settings."""
++    sw, sh = root.winfo_screenwidth(), root.winfo_screenheight()
++    if root.tk.call("tk", "windowingsystem") == "win32":
++        try:
++            import ctypes
++            from ctypes import wintypes
++
++            class MonitorInfo(ctypes.Structure):
++                _fields_ = [("cbSize", wintypes.DWORD),
++                            ("rcMonitor", wintypes.RECT),
++                            ("rcWork", wintypes.RECT),
++                            ("dwFlags", wintypes.DWORD)]
++
++            user32 = ctypes.WinDLL("user32", use_last_error=True)
++            monitor_from_point = user32.MonitorFromPoint
++            monitor_from_point.argtypes = [wintypes.POINT, wintypes.DWORD]
++            monitor_from_point.restype = wintypes.HANDLE
++            get_monitor_info = user32.GetMonitorInfoW
++            get_monitor_info.argtypes = [wintypes.HANDLE, ctypes.POINTER(MonitorInfo)]
++            get_monitor_info.restype = wintypes.BOOL
++            info = MonitorInfo()
++            info.cbSize = ctypes.sizeof(info)
++            primary = monitor_from_point(wintypes.POINT(0, 0), 1)
++            if primary and get_monitor_info(primary, ctypes.byref(info)) and info.dwFlags & 1:
++                def rect(r):
++                    return r.left, r.top, r.right, r.bottom
++                return normalize_work_area(sw, sh, rect(info.rcMonitor), rect(info.rcWork))
++        except (OSError, AttributeError, ValueError, ZeroDivisionError):
++            pass
++    # Reserve space for desktop panels even when a native query is unavailable.
++    return (0, 0, sw, sh - min(48, sh // 8))
++
++
++def fitted_window(area):
++    """Client size, upper-left position and flexible minimum for a work area."""
++    left, top, right, bottom = area
++    available_w, available_h = right - left, bottom - top
++    if min(available_w, available_h) <= 0:
++        raise ValueError("Empty window work area")
++    # Leave room for title bar, frame and a little breathing space.
++    width = max(1, min(1120, available_w - 32))
++    height = max(1, min(790, available_h - 52))
++    x = left + max(0, (available_w - width - 12) // 2)
++    y = top + min(8, max(0, available_h - height - 38))
++    return width, height, x, y, min(850, width), min(560, height)
+ 
+ 
+ def palette(dark):
+@@ -41,3 +107,204 @@ def scan_metrics(result_count, summary):
+ 
+ def metric_text(value):
+     return "—" if value is None else f"{value:,}".replace(",", " ")
++
++
++def dashboard_metrics(result_count, summary, running):
++    """Idle zero means no observations; pending coverage is never a clean verdict."""
++    if not result_count and not running and summary is None:
++        return (0, 0, 0, 0)
++    _, detected, review, limited = scan_metrics(result_count, summary)
++    hashed = summary["hashed_files"] if summary and summary["result_count"] == result_count else None
++    return (hashed, detected, review, limited)
++
++
++def dashboard_status(phase, running, results, summary):
++    """Presentation only. Green means ready, never system-wide protection."""
++    if any(r.state == "detected" for r in results):
++        return "detected", "danger"
++    if running:
++        return "scanning", "review"
++    if phase == "ready" and not results:
++        return "ui_ready", "success"
++    if phase in ("cancelled", "incomplete"):
++        return phase, "review"
++    if summary and (summary["state_counts"]["unknown"] or summary["state_counts"]["review"]
++                    or summary["limited_results"]):
++        return phase, "review"
++    if summary and phase=="finished" and summary["state_counts"]["no_detections"]:
++        return phase, "success"
++    return phase, "muted"
++
++
++def blend(a, b, ratio):
++    return "#" + "".join(f"{round(int(a[i:i+2],16)*(1-ratio)+int(b[i:i+2],16)*ratio):02x}"
++                         for i in (1,3,5))
++
++
++class RoundedCard(ttk.Frame):
++    """Rounded panel drawn behind ordinary native controls (no image theme)."""
++    def __init__(self,parent,**kwargs):
++        super().__init__(parent,style="RoundCard.TFrame",**kwargs)
++        self.colors=LIGHT
++        self.back=tk.Canvas(self,bd=0,highlightthickness=0,takefocus=False)
++        self.back.place(x=0,y=0,relwidth=1,relheight=1,bordermode="outside")
++        self.back.tk.call("lower",self.back._w)
++        self.back.bind("<Configure>",self.render)
++        self.last_render=None
++
++    def apply(self,p):
++        self.colors=p
++        self.render()
++
++    def render(self,_event=None):
++        p=self.colors
++        w,h=self.back.winfo_width(),self.back.winfo_height()
++        if (w,h,p)==self.last_render:return
++        self.last_render=(w,h,p)
++        self.back.configure(bg=p.bg)
++        self.back.delete("all")
++        if min(w,h)<4:return
++        r=min(12,w//2,h//2)
++        points=(r,1,w-r,1,w-1,1,w-1,r,w-1,h-r,w-1,h-1,w-r,h-1,r,h-1,1,h-1,1,h-r,1,r,1,1)
++        self.back.create_polygon(points,smooth=True,splinesteps=20,fill=p.card,outline=p.line,width=1)
++
++
++def _paint_raster(image,w,h,pixel):
++    image.configure(width=w,height=h)
++    image.blank()
++    for y in range(h):
++        run=[]
++        start=0
++        for x in range(w+1):
++            color=pixel(x,y) if x<w else None
++            if color:
++                if not run:start=x
++                run.append(color)
++            elif run:
++                image.put("{"+" ".join(run)+"}",(start,y))
++                run=[]
++
++
++def _distance(px,py,x1,y1,x2,y2):
++    dx,dy=x2-x1,y2-y1
++    t=max(0,min(1,((px-x1)*dx+(py-y1)*dy)/(dx*dx+dy*dy or 1)))
++    return math.hypot(px-x1-t*dx,py-y1-t*dy)
++
++
++class ControlArt:
++    """Small raster images on native ttk controls, independent of panel geometry."""
++    PATHS=(
++        (((4,5),(10,2),(16,5),(15,12),(10,17),(5,12),(4,5)),),
++        (((2,6),(10,2),(18,6),(10,10),(2,6)),((2,10),(10,14),(18,10)),((2,14),(10,18),(18,14))),
++        (((3,17),(5,19),(13,11),(17,11),(19,7),(15,9),(12,6),(14,2),(10,4),(9,9),(3,17)),),
++        (((10,1),(12,4),(15,3),(16,6),(19,8),(17,11),(18,14),(14,15),(12,19),(9,17),(6,18),(5,15),(2,12),(4,9),(2,6),(6,5),(7,2),(10,1)),),
++    )
++
++    def __init__(self,root,style):
++        self.root,self.style=root,style
++        self.images={}
++        self.current=None
++        self.built=False
++
++    def image(self,name):
++        if name not in self.images:self.images[name]=tk.PhotoImage(master=self.root)
++        return self.images[name]
++
++    def nav(self,index,active):
++        return self.image("navIcon"+str(index)+("on" if active else "off"))
++
++    def toggle_spec(self):
++        return (str(self.image("toggleOff")),"disabled selected",str(self.image("toggleOnDisabled")),
++                "disabled",str(self.image("toggleOffDisabled")),"selected",str(self.image("toggleOn")))
++
++    def apply(self,p):
++        if p==self.current:return
++        self.current=p
++        for i,paths in enumerate(self.PATHS):
++            for active in (False,True):
++                ink=p.on_brand if active else p.muted
++                lines=[(a,b) for path in paths for a,b in zip(path,path[1:])]
++                def pixel(x,y):
++                    if any(_distance(x,y,*a,*b)<.9 for a,b in lines):return ink
++                    if i==3 and abs(math.hypot(x-10,y-10)-3)<.8:return ink
++                    return None
++                _paint_raster(self.nav(i,active),20,20,pixel)
++        for key,selected,disabled in (("toggleOff",False,False),("toggleOn",True,False),
++                                     ("toggleOffDisabled",False,True),("toggleOnDisabled",True,True)):
++            track=p.success if selected else p.edge
++            if disabled:track=blend(track,p.card,.6)
++            def pixel(x,y):
++                if math.hypot(x-(24 if selected else 9),y-9.5)<=6.8:return p.card if selected else p.ink
++                if math.hypot(max(9-x,x-24,0),y-9.5)<=9.5:return track
++                return None
++            _paint_raster(self.image(key),34,20,pixel)
++        # Native checkbutton label accepts the state-dependent image and retains focus.
++        if not self.built:
++            self.style.layout("Card.TCheckbutton",[("Checkbutton.padding",{"sticky":"nsew","children":[
++                ("Checkbutton.focus",{"sticky":"w","children":[("Checkbutton.label",{"sticky":"w"})]})
++            ]})])
++            self.built=True
++
++
++class SidebarPages(ttk.Frame):
++    """Four persistent pages with a Notebook-compatible navigation surface."""
++    def __init__(self,parent,sidebar,art):
++        super().__init__(parent)
++        self.sidebar=sidebar
++        self.art=art
++        self.pages=[]
++        self.buttons={}
++        self.selected=None
++        self.rowconfigure(0,weight=1)
++        self.columnconfigure(0,weight=1)
++
++    def add(self,page):
++        self.pages.append(page)
++        button=ttk.Button(self.sidebar,style="Nav.TButton",command=lambda:self.select(page),compound="left",image=self.art.nav(len(self.pages)-1,False))
++        button.pack(fill="x",pady=3)
++        self.buttons[str(page)]=button
++        button.bind("<Down>",lambda e:self.move(1))
++        button.bind("<Up>",lambda e:self.move(-1))
++        if self.selected is None:self.select(page)
++
++    def tab(self,page,**options):
++        self.buttons[str(page)].configure(**options)
++
++    def tabs(self):
++        return tuple(str(p) for p in self.pages)
++
++    def select(self,page=None):
++        if page is None:return str(self.selected)
++        page=next(p for p in self.pages if str(p)==str(page))
++        if self.selected is not None:self.selected.grid_remove()
++        self.selected=page
++        page.grid(row=0,column=0,sticky="nsew")
++        for i,p in enumerate(self.pages):
++            self.buttons[str(p)].configure(style="NavActive.TButton" if p==page else "Nav.TButton",image=self.art.nav(i,p==page))
++        self.event_generate("<<PageChanged>>")
++
++    def move(self,step):
++        self.select(self.pages[(self.pages.index(self.selected)+step)%len(self.pages)])
++        self.buttons[str(self.selected)].focus_set()
++        return "break"
++
++
++def draw_icon(canvas,name,color,bg):
++    """Small vector strokes on Tk canvas, not external assets."""
++    canvas.delete("all")
++    canvas.configure(bg=bg)
++    if name=="shield":
++        canvas.create_polygon(16,3,27,8,26,18,23,24,16,29,9,24,6,18,5,8,
++                              outline=color,fill="",width=2,joinstyle="round")
++    elif name=="layers":
++        for y in (8,15,22):
++            canvas.create_line(5,y,16,y-5,27,y,16,y+5,5,y,fill=color,width=2,joinstyle="round")
++    elif name=="tools":
++        canvas.create_line(7,26,21,12,fill=color,width=3,capstyle="round")
++        canvas.create_arc(15,3,29,17,start=40,extent=280,style="arc",outline=color,width=2)
++    elif name=="gear":
++        canvas.create_oval(8,8,24,24,outline=color,width=2)
++        canvas.create_oval(13,13,19,19,outline=color,width=2)
++        for a in range(0,360,45):
++            t=math.radians(a)
++            canvas.create_line(16+10*math.cos(t),16+10*math.sin(t),16+13*math.cos(t),16+13*math.sin(t),fill=color,width=2)
+diff --git a/desktop/ui_copy.py b/desktop/ui_copy.py
+new file mode 100644
+index 0000000..3d52578
+--- /dev/null
++++ b/desktop/ui_copy.py
+@@ -0,0 +1,19 @@
++"""New sidebar/dashboard copy only; the existing translation catalogue is unchanged."""
++_KEYS = ("ui_ready", "ui_local", "ui_files", "ui_folder", "ui_scanned")
++_COPY = {
++    "pl": ("Jesteś gotowy do skanowania", "Lokalna analiza • Bez wysyłania plików", "Skanuj pliki", "Skanuj folder", "Przeskanowane"),
++    "en": ("Ready to scan", "Local analysis • No file uploads", "Scan files", "Scan folder", "Scanned"),
++    "de": ("Bereit zum Scannen", "Lokale Analyse • Kein Datei-Upload", "Dateien scannen", "Ordner scannen", "Geprüft"),
++    "fr": ("Prêt pour l’analyse", "Analyse locale • Sans envoi de fichiers", "Analyser les fichiers", "Analyser le dossier", "Analysés"),
++    "es": ("Listo para analizar", "Análisis local • Sin subir archivos", "Analizar archivos", "Analizar carpeta", "Analizados"),
++    "it": ("Pronto per la scansione", "Analisi locale • Nessun invio di file", "Scansiona file", "Scansiona cartella", "Scansionati"),
++    "pt": ("Pronto para analisar", "Análise local • Sem envio de arquivos", "Analisar arquivos", "Analisar pasta", "Analisados"),
++    "nl": ("Gereed om te scannen", "Lokale analyse • Geen uploads", "Scan bestanden", "Scan map", "Gescand"),
++    "cs": ("Připraveno ke kontrole", "Místní analýza • Bez odesílání souborů", "Zkontrolovat soubory", "Zkontrolovat složku", "Zkontrolováno"),
++    "sk": ("Pripravené na kontrolu", "Lokálna analýza • Bez odosielania súborov", "Skontrolovať súbory", "Skontrolovať priečinok", "Skontrolované"),
++    "uk": ("Готово до сканування", "Локальний аналіз • Без надсилання файлів", "Сканувати файли", "Сканувати папку", "Проскановано"),
++    "ru": ("Готово к сканированию", "Локальный анализ • Без отправки файлов", "Сканировать файлы", "Сканировать папку", "Просканировано"),
++    "tr": ("Taramaya hazır", "Yerel analiz • Dosya yüklenmez", "Dosyaları tara", "Klasörü tara", "Taranan"),
++    "zh": ("已准备好扫描", "本地分析 • 不上传文件", "扫描文件", "扫描文件夹", "已扫描"),
++}
++UI_STRINGS = {lang: dict(zip(_KEYS, values)) for lang, values in _COPY.items()}
+diff --git a/dev/frozen_app.py b/dev/frozen_app.py
+index acbd2bf..514e316 100644
+--- a/dev/frozen_app.py
++++ b/dev/frozen_app.py
+@@ -9,6 +9,8 @@ def smoke_test():
+     from shared.yara_adapter import YaraEngine
+     from shared.worker_launch import worker_command,child_environment
+     import subprocess
++    import tempfile
++    import time
+     from pathlib import Path
+     import tkinter as tk
+     from desktop.app import App
+@@ -31,6 +33,17 @@ def smoke_test():
+     if p.returncode!=2 or p.stdout or p.stderr:
+         return 7
+     root=tk.Tk()
++    errors=[]
++    root.report_callback_exception=lambda t,v,tb:errors.append(str(v))
++    def settle():
++        root.after(100,root.quit)
++        root.mainloop()
++    def wait_visible(predicate):
++        deadline=time.monotonic()+5
++        while time.monotonic()<deadline:
++            settle()
++            if predicate():return True
++        return False
+     try:
+         root.withdraw()
+         app=App(root)
+@@ -49,6 +62,25 @@ def smoke_test():
+         print("14 localized window titles and 3 themes smoke tested")
+         if app.cert.enabled or app.clam is not None or app.clam_auto.get() or app.clam_update_stop is not None:
+             return 8
++        app.lang="pl"
++        app.theme="dark"
++        app.refresh()
++        root.geometry("960x700+0+0")
++        settle()
++        root.deiconify()
++        if not wait_visible(lambda: app.empty_label.winfo_ismapped()) or app.tree.winfo_ismapped():return 16
++        if int(app.warning.cget("wraplength"))>app.warning.winfo_width()-20:return 17
++        with tempfile.TemporaryDirectory() as test_dir:
++            sample=Path(test_dir)/"harmless.txt"
++            sample.write_text("Paker harmless package smoke test",encoding="utf-8")
++            if not app.start([sample]):return 18
++            deadline=time.monotonic()+15
++            while app.running and time.monotonic()<deadline:settle()
++            if app.running or len(app.results)!=1 or app.results[0].state!="unknown":return 19
++            if not wait_visible(lambda: app.tree.winfo_ismapped() and app.details.winfo_ismapped()):return 20
++            if app.tr("scan_unknown_notice") not in app.status.cget("text"):return 21
++        if errors:return 22
++        print("Visible packaged dashboard, local scan and explicit unknown-result caveat passed")
+     finally:
+         root.destroy()
+     return 0
+diff --git a/dev/python315_smoke.py b/dev/python315_smoke.py
+index 93a9e99..e575d33 100644
+--- a/dev/python315_smoke.py
++++ b/dev/python315_smoke.py
+@@ -20,33 +20,50 @@ def main():
+         sample = base / "normal.txt"
+         sample.write_text("Paker harmless test", encoding="utf-8")
+         root = tk.Tk()
++        def settle():
++            root.after(100,root.quit)
++            root.mainloop()
++        def wait_visible(predicate):
++            deadline = time.monotonic() + 5
++            while time.monotonic() < deadline:
++                settle()
++                if predicate():
++                    return True
++            return False
+         try:
+             root.withdraw()
+             app = App(root)
+-            root.update_idletasks()
++            settle()
+             assert app.cert.enabled is False
+             assert app.clam is None and not app.clam_auto.get()
+             assert root.title().startswith(app.tr("app_name"))
+             assert scan_file(sample).state == "unknown"
+             app.lang = "pl"
+             app.refresh()
++            root.geometry("960x700+0+0")
++            settle()
+             root.deiconify()
+-            root.update_idletasks()
+-            assert app.tree.master.master is app.scan_tab
+-            assert app.status.master is app.scan_tab
+-            assert app.tree.winfo_ismapped() and app.details.winfo_ismapped()
+-            assert app.tree.winfo_height() > 2 * int(app.style.lookup("Treeview", "rowheight"))
++            assert wait_visible(lambda: app.empty_label.winfo_ismapped()), (
++                root.state(), root.winfo_geometry(), app.scan_tab.winfo_geometry(),
++                app.results_card.winfo_geometry())
++            assert app.status.master is app.scan_content
++            assert app.empty_label.winfo_ismapped()
++            assert not app.tree.winfo_ismapped() and not app.details.winfo_ismapped()
++            assert not app.widgets["cancel"].winfo_ismapped()
+             app.tabs.select(app.engines_tab)
+-            root.update_idletasks()
++            settle()
+             assert not app.tree.winfo_ismapped()
+             assert app.start([sample])
+             deadline = time.monotonic() + 15
+             while app.running and time.monotonic() < deadline:
+-                root.update()
++                settle()
+                 time.sleep(0.02)
+             assert not app.running and len(app.results) == 1
+             assert app.tabs.select() == str(app.scan_tab)
+             assert app.results[0].state == "unknown"
++            assert wait_visible(lambda: app.tree.winfo_ismapped() and app.details.winfo_ismapped())
++            assert not app.empty_label.winfo_ismapped()
++            assert not app.widgets["cancel"].winfo_ismapped()
+             assert app.tr("scan_unknown_notice") in app.status.cget("text")
+             assert str(app.progress.cget("mode")) == "determinate"
+             assert float(app.progress.cget("value")) == 0
+diff --git a/dev/ui_visual_review.py b/dev/ui_visual_review.py
+index 4733a68..86789ca 100644
+--- a/dev/ui_visual_review.py
++++ b/dev/ui_visual_review.py
+@@ -12,9 +12,11 @@ import tempfile
+ import time
+ import tkinter as tk
+ import zlib
++from unittest.mock import patch
+ 
+ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+ from desktop.app import App
++from desktop.appearance import primary_work_area
+ 
+ 
+ def png_chunk(kind,data):
+@@ -102,42 +104,90 @@ def main():
+         os.environ["APPDATA"]=temp;os.environ["LOCALAPPDATA"]=temp
+         root=tk.Tk(); errors=[]
+         root.report_callback_exception=lambda t,v,tb:errors.append(str(v))
++        def settle():
++            root.after(80,root.quit)
++            root.mainloop()
+         try:
+             app=App(root);app.lang="pl";app.theme="dark";app.refresh()
+-            width=max(850,min(1120,root.winfo_screenwidth()-64))
+-            height=max(700,min(790,root.winfo_screenheight()-68))
+-            root.geometry(f"{width}x{height}+0+0");root.update();time.sleep(.2);root.update()
++            print("App constructed",flush=True)
++            settle();settle()
++            left,top,right,bottom=primary_work_area(root)
++            assert root.winfo_rootx() >= left and root.winfo_rooty() >= top
++            assert root.winfo_rootx()+root.winfo_width() <= right
++            assert root.winfo_rooty()+root.winfo_height() <= bottom
++            for child in app.sidebar_footer.winfo_children():
++                assert child.winfo_ismapped() and child.winfo_height()>1
++                assert child.winfo_rooty()+child.winfo_height() <= root.winfo_rooty()+root.winfo_height()
++            print("Startup geometry fits the Windows work area:",root.winfo_geometry(),(left,top,right,bottom),flush=True)
+             assert app.tabs.select()==str(app.scan_tab)
+-            assert app.tree.winfo_ismapped() and app.details.winfo_ismapped()
++            assert int(app.warning.cget("wraplength"))<=app.warning.winfo_width()-20
++            assert app.warning.winfo_reqwidth()<=app.warning.winfo_width()
++            assert not app.tree.winfo_ismapped() and not app.details.winfo_ismapped()
+             print("Layout dimensions:",root.winfo_width(),root.winfo_height(),
+                   "tab",app.scan_tab.winfo_width(),app.scan_tab.winfo_height(),
+                   "tree",app.tree.winfo_width(),app.tree.winfo_height(),
+                   "row",app.style.lookup("Treeview","rowheight"))
+-            capture(root,out/"Paker-Ochrona-AI-ciemny.png","#020617")
+-            assert app.tree.winfo_height()>2*int(app.style.lookup("Treeview","rowheight"))
+-            assert len(app.metric_values)==4 and app.metric_values[1].cget("text")=="—"
+-            assert app.empty_label.winfo_ismapped() and app.widgets["cancel"].instate(("disabled",))
+-            app.theme="light";app.apply_theme();root.update();capture(root,out/"Paker-Ochrona-AI-jasny.png","#f8fafc")
++            capture(root,out/"Paker-Ochrona-AI-ciemny.png","#0b1120")
++            assert [v.cget("text") for v in app.metric_values]==["0"]*4
++            assert app.empty_label.winfo_ismapped() and not app.widgets["cancel"].winfo_ismapped()
++            assert not app.widgets["export"].winfo_ismapped()
++            assert app.hero_title.cget("text")==app.tr("ui_ready")
++            app.theme="light";app.apply_theme();settle();capture(root,out/"Paker-Ochrona-AI-jasny.png","#f8fafc")
+             app.theme="dark";app.apply_theme()
+-            app.tabs.select(app.engines_tab);root.update();capture(root,out/"Paker-Ochrona-AI-silniki.png","#020617")
+-            app.tabs.select(app.protection_tab);root.update();capture(root,out/"Paker-Ochrona-AI-narzedzia.png","#020617")
++            for expected in ("system","light","dark"):
++                app.cycle_theme();settle();assert app.theme==expected
++            app.tabs.select(app.engines_tab);settle();capture(root,out/"Paker-Ochrona-AI-silniki.png","#0b1120")
++            with patch("desktop.app.messagebox.askyesno",return_value=False):
++                app.widgets["cert_toggle"].invoke()
++            assert not app.cert.enabled and not app.cert_toggle_var.get()
++            app.tabs.select(app.protection_tab);settle();capture(root,out/"Paker-Ochrona-AI-narzedzia.png","#0b1120")
++            app.tabs.select(app.settings_tab);settle();capture(root,out/"Paker-Ochrona-AI-ustawienia.png","#0b1120")
+             assert not app.tree.winfo_ismapped()
+             sample=Path(temp)/"synthetic.txt";sample.write_text("Harmless Paker test",encoding="utf-8")
+-            assert app.start([sample]);deadline=time.monotonic()+15
++            assert app.start([sample]);settle()
++            assert app.widgets["cancel"].winfo_ismapped()
++            deadline=time.monotonic()+15
+             while app.running and time.monotonic()<deadline:
+-                root.update();time.sleep(.02)
++                settle();time.sleep(.02)
+             assert not app.running and len(app.results)==1
+             assert app.results[0].state=="unknown" and app.metric_values[0].cget("text")=="1"
+             assert app.metric_values[1].cget("text")=="0" and not app.empty_label.winfo_ismapped()
+             assert app.tr("scan_unknown_notice") in app.status.cget("text")
++            settle()
++            assert app.tree.winfo_ismapped() and app.details.winfo_ismapped()
++            assert app.tree.winfo_height()>int(app.style.lookup("Treeview","rowheight"))
++            assert app.widgets["export"].winfo_ismapped() and not app.widgets["cancel"].winfo_ismapped()
++            capture(root,out/"Paker-Ochrona-AI-wynik.png","#0b1120")
++            # Reproduce the short usable viewport of a 150% scaling setup.
++            root.geometry("850x560+0+0");settle();settle()
++            app.scan_view.yview_moveto(1);settle()
++            if app.scan_view.yview()!=(0.0,1.0):assert app.scan_scroll.winfo_ismapped()
++            assert app.tree.winfo_ismapped() and app.details.winfo_ismapped()
++            assert app.tree.winfo_height()>int(app.style.lookup("Treeview","rowheight"))
++            assert app.tree.winfo_rooty()>=app.scan_view.winfo_rooty()
++            assert app.tree.winfo_rooty()+app.tree.winfo_height()<=app.scan_view.winfo_rooty()+app.scan_view.winfo_height()
++            assert app.details.winfo_rooty()+app.details.winfo_height()<=app.scan_view.winfo_rooty()+app.scan_view.winfo_height()
++            for child in app.sidebar_footer.winfo_children():
++                assert child.winfo_ismapped() and child.winfo_height()>1
++                assert child.winfo_rooty()+child.winfo_height()<=root.winfo_rooty()+root.winfo_height()
++            capture(root,out/"Paker-Ochrona-AI-kompakt-wynik.png","#0b1120")
++            app.scan_view.yview_moveto(0)
+             # Exercise all locales and all themes, including small-width navigation.
+             root.geometry("850x700+20+20")
+             for lang in ("pl","en","de","fr","es","it","pt","nl","cs","sk","uk","ru","tr","zh"):
+                 app.lang=lang
+                 for theme in ("light","dark","system"):
+-                    app.theme=theme;app.refresh();root.update()
++                    app.theme=theme;app.refresh();settle()
+                     assert root.title().startswith(app.tr("app_name"))
+                     assert len(app.tabs.tabs())==4
++                    assert int(app.warning.cget("wraplength"))<=app.warning.winfo_width()-20
++                    assert app.warning.winfo_reqwidth()<=app.warning.winfo_width()
++                    for button in app.tabs.buttons.values():
++                        assert button.winfo_ismapped()
++                    assert app.results[0].state=="unknown"
++                    assert not app.cert.enabled
++                    for tab in (app.engines_tab,app.protection_tab,app.settings_tab,app.scan_tab):
++                        app.tabs.select(tab);settle()
+             if errors:raise RuntimeError("Tk callbacks failed: "+repr(errors))
+         finally:
+             root.destroy()
+diff --git a/docs/RELEASE_CANDIDATE_HANDOFF.md b/docs/RELEASE_CANDIDATE_HANDOFF.md
+new file mode 100644
+index 0000000..ce7d555
+--- /dev/null
++++ b/docs/RELEASE_CANDIDATE_HANDOFF.md
+@@ -0,0 +1,42 @@
++# Ochrona AI by Paker – kandydat do kontrolowanego pilota 0.20.0-beta.1
++
++Nie jest to stabilny antywirus ani zamiennik ochrony systemowej. Numer wersji
++pozostaje bez zmian podczas wewnętrznych poprawek. Kandydat ma odświeżony
++interfejs desktopowy i nie zmienia logiki detekcji ani uprawnień Androida.
++
++## Tekst roboczy karty produktu
++
++**PL – Ochrona AI by Paker (beta)**
++Lokalny skaner bezpieczeństwa i narzędzia pomocnicze. Sprawdzaj wybrane pliki,
++foldery, adresy URL i podejrzane wiadomości. Korzystaj z opcjonalnych silników
++lokalnych, listy ostrzeżeń CERT Polska (po wyraźnej zgodzie), generatora haseł
++i eksperymentalnego sejfu. Funkcje AI są eksperymentalne i nie stanowią
++gwarancji bezpieczeństwa. Aplikacja nie zastępuje zainstalowanego antywirusa,
++nie zapewnia ochrony całego urządzenia w czasie rzeczywistym i nie przechwytuje
++automatycznie wiadomości ani rozmów telefonicznych.
++
++**EN – AI Security by Paker (beta)**
++Local security scanner and supporting tools. Review selected files, folders,
++URLs and suspicious messages. Optional local engines, opt-in Polish CERT
++warning list, password generator and experimental vault. AI features are
++experimental and do not guarantee safety. This app does not replace an
++installed antivirus, provide device-wide real-time protection, or
++automatically intercept messages or telephone calls.
++
++## Bramka dystrybucji
++
++- Źródła i artefakty: dokładny SHA-256, jawne rozróżnienie testu i produkcji.
++- Windows: rzeczywisty build x64, źródła na Python 3.15, skan w spakowanej
++  aplikacji, instalacja, ponowna instalacja i bezpieczna dezinstalacja.
++  MSIX z tożsamością rozwojową nie jest zgłoszeniem do Store.
++- Microsoft Store: użyć tylko rzeczywistej tożsamości i Publisher
++  przypisanych temu produktowi w Partner Center. Nie wymuszać zaufania
++  ani nie podpisywać wydań testowym certyfikatem.
++- Android: zachować package ID i historię podpisu produkcyjnego; sprawdzić
++  instalację/aktualizację na fizycznym urządzeniu oraz Play Protect.
++- Testy fizyczne Windows 10/11 i Android, sprawdzenie baz i niezależna ocena
++  skuteczności, prywatności, bezpieczeństwa i licencji; wyniki syntetyczne
++  nie dowodzą skuteczności antywirusowej.
++- Publiczny katalog Menedżera Paker pozostaje bez automatycznych pobrań,
++  dopóki dla danej platformy nie istnieje zweryfikowany artefakt i zapis
++  decyzji o dopuszczeniu. Nie zmieniamy konfiguracji ochrony systemu.
+diff --git a/tests/test_appearance.py b/tests/test_appearance.py
+index 3cb2861..f7b24cf 100644
+--- a/tests/test_appearance.py
++++ b/tests/test_appearance.py
+@@ -1,10 +1,40 @@
+ import unittest
+-from desktop.appearance import LIGHT,DARK,metric_text,scan_metrics
+-from desktop.i18n import STRINGS
++from desktop.appearance import LIGHT,DARK,metric_text,scan_metrics,dashboard_metrics,dashboard_status,normalize_work_area,fitted_window
++from desktop.i18n import STRINGS,LANGUAGES
++from desktop.ui_copy import UI_STRINGS
+ from shared.scanner import Result,summarize
+ 
+ 
+ class AppearanceTests(unittest.TestCase):
++    def test_window_fits_fullhd_at_150_percent(self):
++        area=normalize_work_area(1280,720,(0,0,1920,1080),(0,0,1920,1008))
++        self.assertEqual(area,(0,0,1280,672))
++        w,h,x,y,mw,mh=fitted_window(area)
++        self.assertEqual((w,h,mw,mh),(1120,620,850,560))
++        self.assertLessEqual(x+w+12,area[2])
++        self.assertLessEqual(y+h+38,area[3])
++
++    def test_work_area_accounts_for_top_and_side_taskbars(self):
++        area=normalize_work_area(1280,720,(0,0,1920,1080),(96,60,1920,1080))
++        self.assertEqual(area,(64,40,1280,720))
++        w,h,x,y,mw,mh=fitted_window(area)
++        self.assertGreaterEqual(x,area[0])
++        self.assertGreaterEqual(y,area[1])
++        self.assertLessEqual(x+w+12,area[2])
++        self.assertLessEqual(y+h+38,area[3])
++
++    def test_minimum_does_not_exceed_available_space(self):
++        for area in [(0,0,800,480),(0,0,1280,672),(0,0,1920,1040)]:
++            w,h,x,y,mw,mh=fitted_window(area)
++            self.assertLessEqual(mw,w)
++            self.assertLessEqual(mh,h)
++            self.assertLessEqual(w+32,area[2])
++            self.assertLessEqual(h+52,area[3])
++
++    def test_invalid_work_area(self):
++        with self.assertRaises(ValueError):
++            normalize_work_area(1280,720,(0,0,1920,1080),(0,0,2000,1080))
++
+     def test_idle_metrics_do_not_claim_success(self):
+         self.assertEqual(scan_metrics(0,None),(0,None,None,None))
+         self.assertEqual(scan_metrics(20,None),(20,None,None,None))
+@@ -21,8 +51,36 @@ class AppearanceTests(unittest.TestCase):
+         self.assertEqual(LIGHT.brand,DARK.brand)
+         self.assertEqual(LIGHT.brand,"#f97316")
+         self.assertEqual(LIGHT.bg,"#f8fafc")
+-        self.assertEqual(DARK.bg,"#020617")
++        self.assertEqual(DARK.bg,"#0b1120")
++        self.assertEqual(DARK.card,"#111827")
++        self.assertEqual(DARK.line,"#1f2937")
++        self.assertEqual(DARK.muted,"#94a3b8")
++        self.assertEqual(LIGHT.card,"#ffffff")
++        self.assertEqual(DARK.success,"#10b981")
++        self.assertEqual(LIGHT.review,"#f59e0b")
++        self.assertEqual(DARK.danger,"#ef4444")
+         self.assertNotEqual(STRINGS["pl"]["dash_title"],STRINGS["en"]["dash_title"])
+         for labels in STRINGS.values():
+             self.assertTrue(labels["dash_empty"])
+             self.assertTrue(labels["dash_limited"])
++
++    def test_idle_running_and_incomplete_dashboard(self):
++        self.assertEqual(dashboard_metrics(0,None,False),(0,0,0,0))
++        self.assertEqual(dashboard_metrics(0,None,True),(None,None,None,None))
++        self.assertEqual(dashboard_metrics(1,None,True),(None,None,None,None))
++        rows=[Result("a","unknown"),Result("b","skipped"),Result("c","detected")]
++        summary=summarize(rows)
++        self.assertEqual(dashboard_metrics(3,summary,False),(0,1,0,1))
++        self.assertEqual(dashboard_status("ready",False,[],None),("ui_ready","success"))
++        self.assertEqual(dashboard_status("scanning",True,[],None),("scanning","review"))
++        self.assertEqual(dashboard_status("scanning",True,rows,None),("detected","danger"))
++        self.assertEqual(dashboard_status("incomplete",False,rows,summary),("detected","danger"))
++        unknown=[Result("a","unknown")]
++        self.assertEqual(dashboard_status("finished",False,unknown,summarize(unknown)),("finished","review"))
++        self.assertEqual(dashboard_status("cancelled",False,[],None),("cancelled","review"))
++
++    def test_new_copy_does_not_override_translations(self):
++        self.assertEqual(set(UI_STRINGS),set(LANGUAGES))
++        for lang,labels in UI_STRINGS.items():
++            self.assertTrue(all(labels.values()))
++            self.assertFalse(set(labels)&set(STRINGS[lang]))
