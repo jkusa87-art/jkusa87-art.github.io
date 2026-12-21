@@ -1,0 +1,44 @@
+name: Paker SDK pack interoperability
+on:
+  pull_request:
+    paths: ['paker-sdk/smart-pack.js', 'tests/smart-pack.test.cjs', '.github/workflows/smart-pack-contract.yml']
+  push:
+    branches: [main]
+    paths: ['paker-sdk/smart-pack.js', 'tests/smart-pack.test.cjs', '.github/workflows/smart-pack-contract.yml']
+permissions:
+  contents: read
+jobs:
+  sdk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 84e3e0a161371854a407575c1a8c8706a07247d0
+          sparse-checkout: projects/file-manager-ai
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: node --test tests/smart-pack.test.cjs
+      - name: Compare bytes with File Manager and verify all packs against the published .NET SDK
+        run: |
+          set -euo pipefail
+          node candidate/projects/file-manager-ai/tests/export-contract.cjs > "$RUNNER_TEMP/contract.json"
+          node - <<'JS'
+          const sdk=require('./paker-sdk/smart-pack.js');
+          const data=require(process.env.RUNNER_TEMP+'/contract.json');
+          const assert=require('node:assert/strict');
+          assert.ok(data.packs.length>0);
+          for(const pack of data.packs)assert.equal(sdk.encodePack(pack.apps,data.apps),JSON.stringify(pack));
+          console.log('PASS: JS SDK and File Manager agree on '+data.packs.length+' packs');
+          JS
+          cd candidate/projects/file-manager-ai
+          bash tests/sdk/check.sh
