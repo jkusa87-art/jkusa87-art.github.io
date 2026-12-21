@@ -1,0 +1,81 @@
+name: Paker visual and technical inventory
+on:
+  push:
+    branches: [audit/paker-standard-1221]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: npm install --ignore-scripts --no-save sharp@0.34.5
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node <<'JS'
+          const fs=require('fs'),cp=require('child_process'),path=require('path'),sharp=require('sharp');
+          const apps=require('./apps.json').apps;
+          const languages='pl en de fr es it pt nl cs sk uk ru tr zh'.split(' ');
+          const complete=d=>languages.every(k=>typeof d?.[k]==='string'&&d[k].trim());
+          const repos=apps.filter(a=>!a.game).map(a=>a.repo?.split('/')[1]||a.id).concat('Paker-Menedzer','paker-safe');
+          const run=(cmd,args,cwd='.')=>cp.execFileSync(cmd,args,{cwd,encoding:'utf8',timeout:120000,maxBuffer:16000000,stdio:['ignore','pipe','pipe']});
+          async function check(a){
+           const get=url=>decodeURIComponent(new URL(url).pathname.slice(1));
+           const out={id:a.id};
+           for(const k of ['names','tagline','description','about','platforms'])if(k in a||k==='names')out[k]=complete(a[k]);
+           try{
+           const icon=get(a.icon);
+           const m=await sharp(icon).metadata();
+           out.icon=[m.width,m.height,m.hasAlpha];
+           if(a.anim){
+           const anim=get(a.anim),meta=await sharp(anim,{animated:true}).metadata();
+           out.frames=meta.pages||1;
+           const rgb=src=>sharp(src).resize(48,48,{fit:'contain',background:'#ffffff'}).flatten({background:'#ffffff'}).removeAlpha().raw().toBuffer();
+           const x=await rgb(icon),y=await rgb(anim);
+           out.diff=Math.round(x.reduce((s,n,i)=>s+Math.abs(n-y[i]),0)/x.length*10)/10;
+           }
+           }catch(e){out.error=e.message.slice(0,100)}
+           if(a.web){let p=get(a.web);out.web=fs.existsSync(p)&&(!fs.statSync(p).isDirectory()||fs.existsSync(path.join(p,'index.html')))}
+           console.log('VIS '+JSON.stringify(out));
+          }
+          function inspect(repo){
+           const cwd='/tmp/paker-audit-'+repo;
+           const r={repo};
+           try{
+           if(!/^[a-z0-9._-]+$/i.test(repo))throw Error('repo');
+           run('git',['clone','--quiet','--depth=1','--no-checkout','https://github.com/jkusa87-art/'+repo+'.git',cwd]);
+           r.sha=run('git',['rev-parse','--short','HEAD'],cwd).trim();
+           const files=run('git',['ls-tree','-r','--name-only','HEAD'],cwd).split('\n').filter(f=>!/(node_modules|vendor|third.party|\/dist\/|\/bin\/|\/obj\/|test[s]?\/|gry\/)/i.test(f));
+           const code=files.filter(f=>/\.(cs|cpp|kt|java|js|ts|tsx|jsx|html|xaml|xml|css|py|dart|qml|rs|vue|inc|nsi|nsh|csproj|yml)$/i.test(f)&&!/(min\.js|bundle\.js|pdf\.js|\.g\.cs|\.Designer\.cs)/i.test(f));
+           let all='',ns='',bad=0;for(const f of code){
+           let s;try{s=run('git',['show','HEAD:'+f],cwd)}catch{continue}
+           if(/\.ns[hi]$/i.test(f)){if(s.charCodeAt(0)!==65279)bad++;ns+=s+'\n'}
+           else all+=s+'\n';
+           }
+           r.src=code.length;r.theme=/prefers-color-scheme|SystemDark|AppsUseLightTheme|IsDark|ThemeMode|PakerTheme|paker-theme|UiMode|DarkMode|nativeTheme|theme.source/i.test(all);
+           r.lang=/lang(uage)?(code|name|setting)|i18n|L\.S\(|PakerBar|langAuto|CurrentUICulture|navigator.language/i.test(all);
+           r.banner=/banners\.json|PakerAds|paker-banner|PakerBanner/i.test(all);
+           r.back=/onbackpressed|onbackinvoked|BackHandler|OnBackPressedCallback|KEYCODE_BACK|PopScope/i.test(all);
+           r.android=files.some(f=>/AndroidManifest\.xml|android.*csproj|build.gradle/i.test(f));
+           r.ns=!!ns;r.bom=bad;r.mui=new Set([...ns.matchAll(/!insertmacro\s+MUI_LANGUAGE\s+"?(\w+)/gi)].map(m=>m[1])).size;
+           r.langpage=files.some(f=>/langpage.nsh/i.test(f));r.welcome=files.some(f=>/welcome-?1\.bmp/i.test(f));
+           r.workflow=files.some(f=>/^\.github\/workflows\//.test(f));
+           const app=apps.find(a=>a.repo==='jkusa87-art/'+repo);
+           if(app?.android)r.pkg=all.includes(app.android.package);
+           if(app?.uninstallKey)r.uninstall=(all+ns).includes(app.uninstallKey);
+           try{
+           const rel=JSON.parse(run('gh',['api','repos/jkusa87-art/'+repo+'/releases/latest']));
+           r.tag=rel.tag_name;
+           const needed=[app?.asset,app?.android?.asset,...Object.values(app?.downloads||{})].filter(Boolean).map(x=>x.replace('{version}',rel.tag_name.replace(/^v/i,'')));
+           if(repo==='Paker-Menedzer')needed.push('Paker-Menedzer-Windows.exe','Paker-Menedzer-Android.apk');
+           r.assets=needed.length;r.missing=needed.filter(n=>!rel.assets.some(x=>x.name===n&&x.size>0&&x.state==='uploaded'&&/^sha256:[a-f0-9]{64}$/i.test(x.digest)&&x.browser_download_url==='https://github.com/jkusa87-art/'+repo+'/releases/download/'+rel.tag_name+'/'+n));
+           }catch{r.release=false}
+           }catch(e){r.error=e.message.slice(0,100)}
+           console.log('AUD '+JSON.stringify(r));
+          }
+          (async()=>{for(const a of apps)await check(a);for(const repo of repos)inspect(repo)})();
+          JS
