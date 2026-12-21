@@ -65,5 +65,8 @@
   },
   "smartCapabilities": [
     "files"
-  ]
+  ],
+  "plannedExe": "File Manager AI by Paker.exe",
+  "plannedUninstallKey": "67e49190-766e-54e2-a92e-2521a48dd86b",
+  "plannedSilentArgs": "/S"
 }

@@ -161,7 +161,7 @@ public class MainActivity extends Activity {
   try{
    byte[] verified=validatePack(args);
    Intent create=new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
-     .setType("application/json").putExtra(Intent.EXTRA_TITLE,"Paker.pakerpack.json");
+     .setType("application/json").putExtra(Intent.EXTRA_LOCAL_ONLY,true).putExtra(Intent.EXTRA_TITLE,"Paker.pakerpack.json");
    pendingPack=verified;packRequest=id;
    startActivityForResult(create,2);
   }catch(Exception e){packRequest=null;pendingPack=null;reply(id,false,null);}
@@ -173,7 +173,8 @@ public class MainActivity extends Activity {
   final Uri dest=data==null?null:data.getData();
   if(result!=RESULT_OK||dest==null||!"content".equals(dest.getScheme())){reply(id,false,null);return;}
   worker.submit(()->{try{
-   if(!displayName(dest).toLowerCase(Locale.ROOT).endsWith(".pakerpack.json"))throw new IOException();
+   // DocumentsUI may add a numeric suffix before .json for a duplicate.
+   if(!displayName(dest).toLowerCase(Locale.ROOT).matches(".+\\.pakerpack(?: ?\\([0-9]+\\))?\\.json"))throw new IOException();
    try(OutputStream os=getContentResolver().openOutputStream(dest,"w")){
     if(os==null)throw new IOException();
     os.write(bytes);

@@ -1,5 +1,5 @@
 # Menedżer plików AI by Paker / File Manager AI by Paker
-Wersja źródłowa 0.8.0-alpha.1. **Nie jest wydaniem instalacyjnym.**
+Kandydat 0.9.0-rc.2. **Nie jest wydaniem instalacyjnym.**
 
 Wspólny lokalny interfejs HTML/CSS/JS oraz adaptery Electron (Windows) i Android (Storage Access Framework). Wybrano JS zamiast Fluttera, aby współdzielić kod z Office/QR i nie wymagać pełnego dostępu do plików Androida.
 
@@ -9,7 +9,7 @@ Wspólny lokalny interfejs HTML/CSS/JS oraz adaptery Electron (Windows) i Androi
 - Lokalny asystent regułowy PL/EN: `znajdź raport` / `find report`. Ograniczony do bieżącej listy; nie jest modelem generatywnym.
 - Bez dostępu do sieci w podstawowej aplikacji, konta, mikrofonu, uprawnienia do całej pamięci, instalacji APK przez aplikację ani dowolnych poleceń powłoki.
 
-## Budowanie (do weryfikacji)
+## Budowanie
 Windows: Node i npm, `npm install`, `npm start`, `npm run dist` (Electron/NSIS prototyp; wymagany standardowy instalator Paker).
 Android: Java 17, Android SDK 35, Gradle zgodny z AGP 8.7.3; `cd android && gradle assembleDebug`. Debug wyłącznie do lokalnych testów; nie publikować. Wydanie produkcyjne wymaga bezpiecznego podpisu i testów na urządzeniu.
 Testy: `npm test` (Node 24; testy bez zewnętrznych bibliotek).
@@ -17,7 +17,7 @@ Testy: `npm test` (Node 24; testy bez zewnętrznych bibliotek).
 [STANDARD.md](https://github.com/jkusa87-art/jkusa87-art.github.io/blob/main/STANDARD.md), [AI_ASSISTANT_STANDARD.md](https://github.com/jkusa87-art/jkusa87-art.github.io/blob/main/AI_ASSISTANT_STANDARD.md).
 Nie dodawać wpisu do produkcyjnego katalogu przed gotowymi instalatorami. Identyfikator proponowany: io.github.jkusa87art.filemanager. Nazwy plików: File-Manager-AI-Windows.exe, File-Manager-AI-Android.apk.
 ## Braki i dalsze kroki
-- Brak natywnej weryfikacji Windows i Androida, instalatora zgodnego z pełnym standardem, ikony/animacji/paska banerowego, pełnych lokalizacji dialogów i nazw skrótów Windows, testów systemowego Wstecz i motywu.
+- Test aktualizacji Windows i test pakietów na emulatorze Androida opisano w tests/RESULTS.md. Pozostają testy na fizycznych urządzeniach, podpisy, pełny instalator PakerSoft z animacją, ikona i pasek banerowy oraz weryfikacja skrótów Windows i motywu.
 - Prototyp desktop: przenoszenie/zmiana nazwy pojedynczego pliku na tym samym woluminie przez ekskluzywne utworzenie twardego dowiązania i usunięcie starej nazwy. Wymaga wsparcia systemu plików; blokuje istniejące twarde dowiązania, konflikty i przestarzałe uchwyty. Cofnięcie tylko ostatniego przeniesienia lub zmiany nazwy w bieżącej sesji, bez nadpisania i tylko przy niezmienionym pliku. Zatwierdzanie przez dialog UI. Testy Node/Linux, nie Windows. Android: funkcje zmiany nazwy/przenoszenia/cofania celowo wyłączone do czasu walidacji SAF.
 - Usuwanie, otwieranie pliku, archiwa, Paker Connect, przenoszenie między woluminami nie są gotowe.
 - Nie wykonywać pracy nad plikami w katalogach aktywnie zmienianych przez inne procesy; walidacja ścieżek nie jest atomowa. Android SAF zależy od dostawcy dokumentów i może obejmować dostawców synchronizujących dane poza urządzenie; program sam nie przesyła danych. W razie przerwania operacji lub błędu weryfikacji możliwe jest pozostawienie niepełnej kopii lub dwóch nazw tego samego pliku. Nie wykonujemy automatycznej destrukcyjnej naprawy. Nie ma dziennika odzyskiwania po awarii. Nie używać prototypu na istotnych danych.

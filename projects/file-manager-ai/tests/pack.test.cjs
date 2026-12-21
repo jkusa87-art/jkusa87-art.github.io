@@ -62,3 +62,14 @@ test('Android native allowlist matches SDK platform IDs and export has no new pe
  assert.match(src,/Intent.ACTION_CREATE_DOCUMENT/);
  assert.doesNotMatch(await fs.readFile(path.join(root,'AndroidManifest.xml'),'utf8'),/uses-permission/);
 });
+test('Android pack export requests local storage, handles duplicate names and preserves the picker on rotation',async()=>{
+ const root=path.join(__dirname,'../android/app/src/main');
+ const src=await fs.readFile(path.join(root,'java/io/github/jkusa87art/filemanager/MainActivity.java'),'utf8');
+ assert.match(src,/Intent.EXTRA_LOCAL_ONLY,true/);
+ const rule=src.split('displayName(dest).toLowerCase(Locale.ROOT).matches(')[1].split('))throw')[0];
+ const re=new RegExp('^'+JSON.parse(rule)+'$');
+ for(const name of ['paker.pakerpack.json','paker.pakerpack(1).json','paker.pakerpack (12).json'])assert.ok(re.test(name));
+ for(const name of ['paker.json','paker.pakerpack.json.exe','paker.pakerpack(x).json'])assert.ok(!re.test(name));
+ const manifest=await fs.readFile(path.join(root,'AndroidManifest.xml'),'utf8');
+ assert.match(manifest,/configChanges="[^"]*orientation\|screenSize/);
+});
