@@ -1,0 +1,1040 @@
+diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
+index f9e4355..62f8007 100644
+--- a/.github/workflows/check.yml
++++ b/.github/workflows/check.yml
+@@ -33,7 +33,7 @@ jobs:
+       - uses: gradle/actions/setup-gradle@v4
+         with:
+           gradle-version: '8.9'
+-      - run: mkdir -p /tmp/paker-test && javac -d /tmp/paker-test android/app/src/main/java/io/github/jkusa87art/security/{HashScanner,HashListStore,ProfileModel,GeneratedProfile,UrlInspector,GeneratedUrl,ScamInspector,GeneratedScamRules,PasswordGenerator,CertWarningList,CertHttpsDownload}.java tests/java/{HashScannerTest,HashListStoreTest,UrlInspectorTest,ScamPasswordTest,CertWarningListTest}.java && java -cp /tmp/paker-test io.github.jkusa87art.security.HashScannerTest && java -cp /tmp/paker-test io.github.jkusa87art.security.HashListStoreTest && java -cp /tmp/paker-test io.github.jkusa87art.security.UrlInspectorTest && java -cp /tmp/paker-test io.github.jkusa87art.security.ScamPasswordTest && java -cp /tmp/paker-test io.github.jkusa87art.security.CertWarningListTest
++      - run: mkdir -p /tmp/paker-test && javac -d /tmp/paker-test android/app/src/main/java/io/github/jkusa87art/security/{HashScanner,HashListStore,SignedHashFeed,SignedFeedPolicy,SignedFeedDownload,ProfileModel,GeneratedProfile,UrlInspector,GeneratedUrl,ScamInspector,GeneratedScamRules,PasswordGenerator,CertWarningList,CertHttpsDownload}.java tests/java/{HashScannerTest,HashListStoreTest,SignedHashFeedTest,SignedFeedDownloadTest,UrlInspectorTest,ScamPasswordTest,CertWarningListTest}.java && java -cp /tmp/paker-test io.github.jkusa87art.security.HashScannerTest && java -cp /tmp/paker-test io.github.jkusa87art.security.HashListStoreTest && java -cp /tmp/paker-test io.github.jkusa87art.security.SignedHashFeedTest && java -cp /tmp/paker-test io.github.jkusa87art.security.SignedFeedDownloadTest && java -cp /tmp/paker-test io.github.jkusa87art.security.UrlInspectorTest && java -cp /tmp/paker-test io.github.jkusa87art.security.ScamPasswordTest && java -cp /tmp/paker-test io.github.jkusa87art.security.CertWarningListTest
+       - run: python3 dev/export_android_indicators.py --check
+       - run: gradle :app:assembleDebug :app:lintDebug
+         working-directory: android
+diff --git a/PRIVACY.md b/PRIVACY.md
+index 53a76a6..d1384f2 100644
+--- a/PRIVACY.md
++++ b/PRIVACY.md
+@@ -122,13 +122,25 @@ DNS, dostawca sieci oraz procesy z dostępem do pamięci mogą mieć własną
+ widoczność. Tylko Windows/Linux; Android i demo WWW bez tych funkcji.
+ 
+ 
+-0.13: Android — od kandydata 0.20.0-beta.1, użytkownik może świadomie raz włączyć Listę Ostrzeżeń przy pierwszym uruchomieniu albo w Bazach lub na ekranie wiadomości. Zapisujemy jedynie dwie wartości logiczne: pokazanie propozycji i zgodę. Uprawnienie INTERNET służy wyłącznie
++0.13: Android — od kandydata 0.20.0-beta.1, użytkownik może świadomie raz włączyć Listę Ostrzeżeń przy pierwszym uruchomieniu albo w Bazach lub na ekranie wiadomości. Zapisujemy jedynie dwie wartości logiczne: pokazanie propozycji i zgodę. Uprawnienie INTERNET dla modułu CERT służy
+ do jawnego pobrania zbiorczej listy przez HTTPS z podanego wyżej źródła.
+ Dostawca widzi zwykłe metadane połączenia, nie sprawdzane dane. Systemowe
+ kotwice zaufania TLS, brak przesyłania plików i treści wiadomości,
+ brak dostępu do SMS, mikrofonu, powiadomień i innych aplikacji.
+ Wyjście z ostatniego obsługiwanego ekranu zatrzymuje aktualizację i anuluje pracę; zakończenie połączenia może wymagać timeoutu. Świeża publiczna lista może pozostać w RAM i być ponownie użyta. Cofnięcie zgody usuwa listę i zatrzymuje pracę. Tylko po uprzedniej zgodzie następuje automatyczne pobranie przy otwarciu widocznego obsługiwanego ekranu; brak usługi w tle i zapisu domen na dysku.
+-Ani WWW, ani Android nie wykonuje aktualizacji podpisanych baz skrótów.
++WWW nie aktualizuje podpisanych baz skrótów. Kandydat Android versionCode 25
++ma odrębny, domyślnie nieaktywny mechanizm PHF1. Dopóki niezależny klucz
++wydawcy nie jest przypięty w kodzie, nie wykonuje żadnego połączenia dla tego
++modułu. Po skonfigurowaniu klucza i osobnej zgodzie publiczna koperta jest
++pobierana wyłącznie metodą GET z jednego stałego adresu HTTPS GitHub Pages,
++bez parametrów, przekierowań, plików, skrótów użytkownika i wiadomości.
++Zapisuje publiczną podpisaną kopertę w prywatnym katalogu no-backup, zgodę
++i czas ostatniej próby. Koperta jest ponownie weryfikowana przed użyciem i
++zachowana po cofnięciu zgody wyłącznie w celu zachowania dolnej granicy
++wersji; cofnięcie zgody wyłącza pobrania i użycie koperty. Odświeżanie tylko
++na widocznym głównym ekranie, bez usługi w tle, co najmniej 6 godzin między
++próbami, normalnie 24 godziny. Serwer widzi adres IP połączenia. Nie
++skonfigurowano produkcyjnego klucza ani źródłowej aktualnej bazy.
+ 
+ 
+ 0.16: lokalna kontrola nagłówków main/daily ClamAV odczytuje maksymalnie
+diff --git a/android/README.md b/android/README.md
+index 08d4afe..95fefb5 100644
+--- a/android/README.md
++++ b/android/README.md
+@@ -4,7 +4,7 @@ Wstępny package ID: io.github.jkusa87art.security. Nie jest jeszcze zatwierdzon
+ identyfikatorem dystrybucyjnym. Budowa: w tym folderze `gradle :app:assembleDebug`.
+ Nie dystrybuować debugowego APK jako stabilnej aplikacji.
+ Skanuje wyłącznie strumień pliku wybranego w systemowym selektorze.
+-Od versionCode 24 ręczna lista skrótów jest zapisana lokalnie w prywatnym katalogu no-backup. Import zastępuje poprzednią listę po udanym zapisie; usunięcie wymaga potwierdzenia. Jest to lista niezweryfikowana. INTERNET od 0.13 służy wyłącznie opcjonalnej Liście Ostrzeżeń CERT Polska.
++Od versionCode 24 ręczna lista skrótów jest zapisana lokalnie w prywatnym katalogu no-backup. Import zastępuje poprzednią listę po udanym zapisie; usunięcie wymaga potwierdzenia. Jest to lista niezweryfikowana. INTERNET od 0.13 służy opcjonalnej Liście Ostrzeżeń CERT Polska. Od versionCode 25 przygotowano osobny moduł podpisanej bazy PHF1, wyłączony do czasu przypięcia dedykowanego klucza i zgody użytkownika.
+ Brak skanowania zainstalowanych aplikacji oraz pełnego silnika sygnaturowego.
+ Dostawca dokumentów może udostępniać pliki z chmury niezależnie od aplikacji.
+ 14 wersji zasobów językowych, wybór wg ustawień systemu, brak ręcznego przełącznika.
+diff --git a/android/app/build.gradle b/android/app/build.gradle
+index 0649fe4..f3da26e 100644
+--- a/android/app/build.gradle
++++ b/android/app/build.gradle
+@@ -7,7 +7,7 @@ android {
+         applicationId 'io.github.jkusa87art.security'
+         minSdk 26
+         targetSdk 35
+-        versionCode 24
++        versionCode 25
+         versionName '0.20.0-beta.1'
+         testInstrumentationRunner 'io.github.jkusa87art.security.RegressionInstrumentation'
+     }
+@@ -17,7 +17,7 @@ android {
+         pilot {
+             initWith debug
+             applicationIdSuffix '.pilot'
+-            versionNameSuffix '-pilot.4'
++            versionNameSuffix '-pilot.5'
+             signingConfig null
+             matchingFallbacks = ['debug']
+         }
+diff --git a/android/app/src/androidTest/java/io/github/jkusa87art/security/RegressionInstrumentation.java b/android/app/src/androidTest/java/io/github/jkusa87art/security/RegressionInstrumentation.java
+index b5ab081..3e6e679 100644
+--- a/android/app/src/androidTest/java/io/github/jkusa87art/security/RegressionInstrumentation.java
++++ b/android/app/src/androidTest/java/io/github/jkusa87art/security/RegressionInstrumentation.java
+@@ -105,6 +105,9 @@ public class RegressionInstrumentation extends Instrumentation {
+                 check(contains(a,a.getString(R.string.hash_db_count,51,0)),"historical_hash_count");
+                 check(contains(a,a.getString(R.string.hash_db_historical)),"historical_hash_caveat");
+                 check(button(a,R.string.hash_db_source).isShown(),"hash_provenance_visible");
++                check(contains(a,a.getString(R.string.signed_feed_unconfigured)),"signed_policy_closed");
++                check(!button(a,R.string.signed_feed_enable).isEnabled(),"signed_enable_closed");
++                check(!button(a,R.string.signed_feed_refresh).isEnabled(),"signed_refresh_closed");
+                 check(!button(a,R.string.files).isShown(),"scan_hidden_in_bases");
+                 button(a,R.string.mobile_tools).performClick();
+                 check(button(a,R.string.mobile_tools).isSelected()&&button(a,R.string.password_generate).isShown(),"tools_visible");
+@@ -284,6 +287,45 @@ public class RegressionInstrumentation extends Instrumentation {
+             ui(()->{for(CertSessionView item:v)if(item!=null)item.close();session.setConsent(false);});session.worker.shutdownNow();prefs.edit().clear().commit();finishActivity(a);
+         }
+     }
++    private void signedFeed() throws Exception {
++        java.security.KeyPairGenerator gen=java.security.KeyPairGenerator.getInstance("EC");
++        gen.initialize(new java.security.spec.ECGenParameterSpec("secp256r1"));
++        java.security.KeyPair pair=gen.generateKeyPair();
++        java.nio.file.Path dir=Files.createTempDirectory(getTargetContext().getCacheDir().toPath(),"signed-fixture-");
++        try {
++            byte[] harmless="Paker signed-feed fixture".getBytes(StandardCharsets.UTF_8);
++            StringBuilder hash=new StringBuilder();
++            for(byte b:MessageDigest.getInstance("SHA-256").digest(harmless))hash.append(String.format(Locale.ROOT,"%02x",b&255));
++            byte[] payload=(hash+"\tVerified fixture\n").getBytes(StandardCharsets.UTF_8);
++            long now=System.currentTimeMillis()/1000;
++            java.io.ByteArrayOutputStream body=new java.io.ByteArrayOutputStream();
++            java.io.DataOutputStream out=new java.io.DataOutputStream(body);
++            out.writeInt(SignedHashFeed.MAGIC);out.writeLong(7);out.writeLong(now-10);out.writeLong(now+3600);
++            out.writeInt(payload.length);out.write(payload);
++            java.security.Signature signer=java.security.Signature.getInstance("SHA256withECDSA");
++            signer.initSign(pair.getPrivate());signer.update(body.toByteArray());
++            byte[] sig=signer.sign();out.writeShort(sig.length);out.write(sig);
++            byte[] raw=body.toByteArray();
++            SignedHashFeed store=new SignedHashFeed(dir.toFile(),pair.getPublic().getEncoded(),1);
++            check(store.load()==null,"signed_initial_absent");
++            check(store.install(raw,now,new AtomicBoolean()).sequence==7,"signed_install");
++            SignedHashFeed.Snapshot snapshot=store.load();
++            check(snapshot.active(now)&&snapshot.hashes.size()==1,"signed_reloaded");
++            HashScanner.Result result=HashScanner.scan(new ByteArrayInputStream(harmless),java.util.Collections.singletonMap(hash.toString(),"Manual fixture"),snapshot.hashes,new AtomicBoolean(),false);
++            check(result.state.equals("review")&&result.detail.equals("Verified fixture"),"signed_precedence");
++            check(!snapshot.active(now+3600),"signed_expiry");
++            byte[] damaged=raw.clone();damaged[SignedHashFeed.HEADER+2]^=1;
++            boolean rejected=false;
++            try{store.install(damaged,now,new AtomicBoolean());}catch(Exception ex){rejected=true;}
++            check(rejected,"signed_tamper");
++            check(java.util.Arrays.equals(raw,Files.readAllBytes(store.file)),"signed_preserved");
++        }finally{
++            try(java.util.stream.Stream<java.nio.file.Path> paths=Files.walk(dir)){
++                for(java.nio.file.Path p:paths.sorted(java.util.Comparator.reverseOrder()).toArray(java.nio.file.Path[]::new))Files.deleteIfExists(p);
++            }
++        }
++    }
++
+     @Override public void onStart(){
+         Bundle result=new Bundle();
+         try{
+@@ -291,7 +333,7 @@ public class RegressionInstrumentation extends Instrumentation {
+             // Disposable CI only, force Polish + dark UI and test English startup afterward.
+             c.getSharedPreferences("paker-presentation",Context.MODE_PRIVATE).edit().putString("language","pl").putString("theme","dark").commit();
+             c.getSharedPreferences(CertSessionView.PREFERENCES,Context.MODE_PRIVATE).edit().clear().putBoolean(CertSessionView.OFFERED,true).commit();
+-            mainScan();storedHashes();scam();senior();password();certConsent();
++            mainScan();storedHashes();signedFeed();scam();senior();password();certConsent();
+             c.getSharedPreferences("paker-presentation",Context.MODE_PRIVATE).edit().putString("language","en").putString("theme","light").commit();
+             mainScan();
+             result.putString("stream","PAKER_ANDROID_UI_PASS: "+checks+" checks\n");
+diff --git a/android/app/src/main/AndroidManifest.xml b/android/app/src/main/AndroidManifest.xml
+index 5b91ccf..c192c68 100644
+--- a/android/app/src/main/AndroidManifest.xml
++++ b/android/app/src/main/AndroidManifest.xml
+@@ -1,5 +1,5 @@
+ <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+-    <!-- Fixed public warning-list download only after visible session opt-in. -->
++    <!-- Public CERT and configured signed-indicator downloads only after visible consent. -->
+     <uses-permission android:name="android.permission.INTERNET"/>
+     <application android:allowBackup="false" android:usesCleartextTraffic="false" android:networkSecurityConfig="@xml/network_security_config" android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher"
+         android:theme="@style/AppTheme" android:supportsRtl="true">
+diff --git a/android/app/src/main/java/io/github/jkusa87art/security/HashScanner.java b/android/app/src/main/java/io/github/jkusa87art/security/HashScanner.java
+index 9abef66..83f5822 100644
+--- a/android/app/src/main/java/io/github/jkusa87art/security/HashScanner.java
++++ b/android/app/src/main/java/io/github/jkusa87art/security/HashScanner.java
+@@ -110,6 +110,10 @@ public final class HashScanner {
+     }
+ 
+     public static Result scan(InputStream file, Map<String,String> hashes, AtomicBoolean stop, boolean aiLab) throws Exception {
++        return scan(file,hashes,Collections.emptyMap(),stop,aiLab);
++    }
++
++    static Result scan(InputStream file, Map<String,String> hashes, Map<String,String> signed, AtomicBoolean stop, boolean aiLab) throws Exception {
+         check(stop);
+         long[] histogram=aiLab?new long[256]:null;
+         MessageDigest sha = MessageDigest.getInstance("SHA-256");
+@@ -131,7 +135,9 @@ public final class HashScanner {
+         String digest=out.toString();
+         ProfileModel.Analysis analysis=aiLab?ProfileModel.evaluate(histogram,size):null;
+         if(EICAR.equals(digest)) return new Result(digest,size,"test","eicar",analysis);
+-        String indicator=indicatorLabel(digest,hashes);
++        String indicator=BUNDLED_INDICATORS.get(digest);
++        if(indicator==null)indicator=signed.get(digest);
++        if(indicator==null)indicator=hashes.get(digest);
+         if(indicator!=null) return new Result(digest,size,"review",indicator,analysis);
+         return new Result(digest,size,"unknown","no_hash_match",analysis);
+     }
+diff --git a/android/app/src/main/java/io/github/jkusa87art/security/MainActivity.java b/android/app/src/main/java/io/github/jkusa87art/security/MainActivity.java
+index 3d5884b..39871e2 100644
+--- a/android/app/src/main/java/io/github/jkusa87art/security/MainActivity.java
++++ b/android/app/src/main/java/io/github/jkusa87art/security/MainActivity.java
+@@ -33,6 +33,7 @@ public final class MainActivity extends PakerActivity {
+     private Button scan, list, cancel, clearList;
+     private CheckBox aiLab;
+     private CertSessionView cert;
++    private SignedFeedView signedFeed;
+     private ProgressBar progress;
+     private Map<String,String> hashes=Collections.emptyMap();
+     private HashListStore hashStore;
+@@ -84,6 +85,8 @@ public final class MainActivity extends PakerActivity {
+         list=action(engines,R.string.hashes,false,v->choose(CHOOSE_HASHES));
+         clearList=action(engines,R.string.hash_db_clear,false,v->confirmClearList());
+         action(engines,R.string.hash_db_source,false,v->showHashSource());
++        LinearLayout signed=card(pages[1]);label(signed,R.string.signed_feed_title,18,true);
++        signedFeed=new SignedFeedView(this,signed);
+         LinearLayout warnings=card(pages[1]);label(warnings,R.string.module_url,18,true);
+         cert=new CertSessionView(this,warnings);
+         LinearLayout laboratory=card(pages[1]);
+@@ -240,6 +243,8 @@ public final class MainActivity extends PakerActivity {
+         stop=new AtomicBoolean();
+         final AtomicBoolean token=stop;
+         final boolean useAI=aiLab.isChecked();
++        final Map<String,String> signedHashes=signedFeed.activeHashes();
++        final String signedSummary=getString(R.string.signed_feed_scan_count,signedHashes.size());
+         status.setText(R.string.scanning); details.setText(""); updateButtons();
+         new Thread(()->{
+             HashScanner.Result output=null;
+@@ -254,7 +259,7 @@ public final class MainActivity extends PakerActivity {
+                     if(parsed.isEmpty())throw new java.io.IOException("empty_list");
+                     hashStore.replace(parsed,token);
+                     imported=Collections.unmodifiableMap(parsed);
+-                } else output=HashScanner.scan(input,hashes,token,useAI);
++                } else output=HashScanner.scan(input,hashes,signedHashes,token,useAI);
+             } catch(Exception e) {
+                 error=e.getClass().getSimpleName();
+             } finally { activeStream=null; }
+@@ -276,7 +281,7 @@ public final class MainActivity extends PakerActivity {
+                     status.setText(id==0?R.string.incomplete:id);
+                     details.setText("SHA-256: "+(finalOutput.sha256.isEmpty()?"—":finalOutput.sha256)
+                         +"\n"+getString(R.string.size)+": "+finalOutput.size
+-                        +"\n"+finalOutput.detail);
++                        +"\n"+finalOutput.detail+"\n"+signedSummary);
+                     if(finalOutput.analysis!=null) {
+                         ProfileModel.Analysis a=finalOutput.analysis;
+                         details.append("\n\n"+getString(R.string.ai_warning)+"\n");
+@@ -293,10 +298,10 @@ public final class MainActivity extends PakerActivity {
+         final InputStream stream=activeStream;
+         if(stream!=null) new Thread(()->{try{stream.close();}catch(Exception ignored){}}).start();
+     }
+-    @Override protected void onStart(){super.onStart();cert.start();cert.offerOnce();}
+-    @Override protected void onStop(){cert.hide();super.onStop();}
++    @Override protected void onStart(){super.onStart();cert.start();cert.offerOnce();signedFeed.start();}
++    @Override protected void onStop(){cert.hide();signedFeed.hide();super.onStop();}
+     @Override protected void onDestroy() {
+-        cert.close();
++        signedFeed.close();cert.close();
+         destroyed=true; cancelScan(); super.onDestroy();
+     }
+ }
+diff --git a/android/app/src/main/java/io/github/jkusa87art/security/SignedFeedDownload.java b/android/app/src/main/java/io/github/jkusa87art/security/SignedFeedDownload.java
+new file mode 100644
+index 0000000..c4acfbb
+--- /dev/null
++++ b/android/app/src/main/java/io/github/jkusa87art/security/SignedFeedDownload.java
+@@ -0,0 +1,67 @@
++// GPL-3.0-only. Fixed public HTTPS GET; never includes inspected hashes or files.
++package io.github.jkusa87art.security;
++import javax.net.ssl.HttpsURLConnection;
++import java.io.*;
++import java.net.*;
++import java.util.*;
++import java.util.concurrent.atomic.AtomicBoolean;
++import java.util.function.LongSupplier;
++
++final class SignedFeedDownload {
++    interface Factory {HttpsURLConnection connect()throws IOException;}
++    private final AtomicBoolean stop=new AtomicBoolean();
++    private volatile HttpsURLConnection active;
++    void cancel(){
++        stop.set(true);
++        HttpsURLConnection c=active;
++        if(c!=null)new Thread(c::disconnect,"paker-signed-feed-cancel").start();
++    }
++    AtomicBoolean token(){return stop;}
++    byte[] fetch(LongSupplier clock)throws Exception {
++        if(!SignedFeedPolicy.configured())throw new IOException("feed_unconfigured");
++        return fetch(clock,()->(HttpsURLConnection)new URL(SignedFeedPolicy.SOURCE).openConnection(Proxy.NO_PROXY));
++    }
++    // Package-private seam for synthetic transport tests; production has no dynamic endpoint.
++    byte[] fetch(LongSupplier clock,Factory factory)throws Exception {
++        if(stop.get())throw new InterruptedException();
++        long started=clock.getAsLong();
++        HttpsURLConnection c=factory.connect();active=c;
++        try {
++            if(stop.get())throw new InterruptedException();
++            c.setInstanceFollowRedirects(false);c.setConnectTimeout(6000);c.setReadTimeout(6000);
++            c.setUseCaches(false);c.setRequestMethod("GET");
++            c.setRequestProperty("Accept-Encoding","identity");
++            c.setRequestProperty("Accept","application/octet-stream");
++            if(c.getResponseCode()!=200)throw new IOException("feed_http");
++            List<String> enc=header(c,"Content-Encoding");
++            if(enc.size()>1||!enc.isEmpty()&&!"identity".equalsIgnoreCase(enc.get(0)))throw new IOException("feed_encoding");
++            List<String> lengths=header(c,"Content-Length"),transfers=header(c,"Transfer-Encoding");
++            if(lengths.size()>1||transfers.size()>1||lengths.isEmpty()&&transfers.isEmpty()||
++                !lengths.isEmpty()&&!transfers.isEmpty()||!transfers.isEmpty()&&!"chunked".equalsIgnoreCase(transfers.get(0)))
++                throw new IOException("feed_framing");
++            long declared=-1;
++            if(!lengths.isEmpty()){
++                if(!lengths.get(0).matches("[0-9]{1,9}"))throw new IOException("feed_length");
++                declared=Long.parseLong(lengths.get(0));
++                if(declared<1||declared>SignedHashFeed.MAX_BYTES)throw new IOException("feed_length");
++            }
++            try(InputStream in=new FilterInputStream(c.getInputStream()){
++                private void deadline()throws IOException {
++                    if(stop.get()||clock.getAsLong()-started>=30_000)throw new IOException("feed_cancel_or_timeout");
++                }
++                @Override public int read(byte[] b,int off,int len)throws IOException{deadline();int n=super.read(b,off,len);deadline();return n;}
++                @Override public int read()throws IOException{deadline();int n=super.read();deadline();return n;}
++            }){
++                byte[] result=SignedHashFeed.readBounded(in,stop);
++                if(declared>=0&&result.length!=declared)throw new IOException("feed_length");
++                return result;
++            }
++        }finally{active=null;c.disconnect();}
++    }
++    private static List<String> header(HttpsURLConnection c,String name){
++        List<String> out=new ArrayList<>();
++        for(Map.Entry<String,List<String>> h:c.getHeaderFields().entrySet())
++            if(name.equalsIgnoreCase(h.getKey()))out.addAll(h.getValue());
++        return out;
++    }
++}
+diff --git a/android/app/src/main/java/io/github/jkusa87art/security/SignedFeedPolicy.java b/android/app/src/main/java/io/github/jkusa87art/security/SignedFeedPolicy.java
+new file mode 100644
+index 0000000..3281719
+--- /dev/null
++++ b/android/app/src/main/java/io/github/jkusa87art/security/SignedFeedPolicy.java
+@@ -0,0 +1,16 @@
++// GPL-3.0-only. Production policy is intentionally closed until an independently
++// managed feed-only signing key and reviewed publication channel are provisioned.
++package io.github.jkusa87art.security;
++import java.io.File;
++import java.util.Base64;
++
++final class SignedFeedPolicy {
++    static final String PUBLIC_SPKI_BASE64="";
++    static final long MIN_SEQUENCE=1;
++    static final String SOURCE="https://jkusa87-art.github.io/ai-security/indicators/android-v1.phf";
++    static boolean configured(){return !PUBLIC_SPKI_BASE64.isEmpty();}
++    static SignedHashFeed open(File directory)throws Exception {
++        if(!configured())throw new IllegalStateException("feed_unconfigured");
++        return new SignedHashFeed(directory,Base64.getDecoder().decode(PUBLIC_SPKI_BASE64),MIN_SEQUENCE);
++    }
++}
+diff --git a/android/app/src/main/java/io/github/jkusa87art/security/SignedFeedView.java b/android/app/src/main/java/io/github/jkusa87art/security/SignedFeedView.java
+new file mode 100644
+index 0000000..e063997
+--- /dev/null
++++ b/android/app/src/main/java/io/github/jkusa87art/security/SignedFeedView.java
+@@ -0,0 +1,144 @@
++// GPL-3.0-only. Separate opt-in for public signed file indicators; no background service.
++package io.github.jkusa87art.security;
++
++import android.app.AlertDialog;
++import android.content.Context;
++import android.content.SharedPreferences;
++import android.os.Handler;
++import android.os.Looper;
++import android.os.SystemClock;
++import android.widget.Button;
++import android.widget.LinearLayout;
++import android.widget.TextView;
++import java.util.Collections;
++import java.util.Map;
++
++final class SignedFeedView {
++    private static final long RETRY=6*3600L, REFRESH=24*3600L;
++    private static final String PREFERENCES="paker-signed-feed-v1";
++    private final PakerActivity activity;
++    private final TextView state;
++    private final Button toggle;
++    private final Button refresh;
++    private final SharedPreferences preferences;
++    private final Handler ui=new Handler(Looper.getMainLooper());
++    private final Runnable tick=this::ensure;
++    private boolean visible=false,closed=false,loading=false,error=false,enabled=false,storageError=false;
++    private long generation=0, nextElapsed=0;
++    private SignedHashFeed store;
++    private SignedHashFeed.Snapshot snapshot;
++    private SignedFeedDownload job;
++    private AlertDialog consent;
++    SignedFeedView(PakerActivity activity,LinearLayout layout){
++        this.activity=activity;
++        preferences=activity.getSharedPreferences(PREFERENCES,Context.MODE_PRIVATE);
++        toggle=activity.action(layout,R.string.signed_feed_enable,false,v->toggle());
++        refresh=activity.action(layout,R.string.signed_feed_refresh,false,v->ensure());
++        state=activity.label(layout,R.string.signed_feed_unconfigured,14,false);
++        try {
++            if(SignedFeedPolicy.configured()){
++                store=SignedFeedPolicy.open(activity.getNoBackupFilesDir());
++                enabled=preferences.getBoolean("enabled",false);
++            }
++        }catch(Exception e){storageError=true;store=null;}
++        render();
++    }
++    private static long now(){return System.currentTimeMillis()/1000L;}
++    private long lastAttempt(){
++        try{return preferences.getLong("last_attempt",0);}catch(ClassCastException e){return Long.MAX_VALUE;}
++    }
++    private boolean due(){
++        long wall=now(),last=lastAttempt();
++        // Fail closed on a backward wall-clock jump, and use monotonic cooldown while running.
++        return wall>=last&&wall-last>=(error||snapshot==null||!snapshot.active(wall)?RETRY:REFRESH)
++            &&SystemClock.elapsedRealtime()>=nextElapsed;
++    }
++    void start(){
++        if(closed||visible)return;visible=true;
++        if(store==null){render();return;}
++        loading=true;final long token=++generation;render();
++        new Thread(()->{
++            SignedHashFeed.Snapshot loaded=null;boolean failed=false;
++            try{loaded=store.load();}catch(Exception e){failed=true;}
++            final SignedHashFeed.Snapshot result=loaded;final boolean bad=failed;
++            ui.post(()->{
++                if(closed||!visible||token!=generation)return;
++                snapshot=result;storageError=bad;loading=false;ensure();
++            });
++        },"paker-signed-feed-load").start();
++    }
++    void hide(){
++        if(!visible)return;
++        visible=false;invalidate();
++        if(consent!=null)consent.dismiss();
++    }
++    void close(){hide();closed=true;}
++    private void invalidate(){
++        generation++;ui.removeCallbacks(tick);loading=false;
++        if(job!=null){job.cancel();job=null;}
++    }
++    private void toggle(){
++        if(!visible||closed||store==null||loading||storageError)return;
++        if(enabled){
++            enabled=false;invalidate();
++            if(!preferences.edit().putBoolean("enabled",false).commit())notice();
++            render();return;
++        }
++        if(consent!=null)return;
++        consent=new AlertDialog.Builder(activity).setTitle(R.string.signed_feed_enable)
++            .setMessage(R.string.signed_feed_consent).setNegativeButton(R.string.cancel,null)
++            .setPositiveButton(R.string.signed_feed_enable,(d,w)->{
++                if(!visible||closed)return;
++                enabled=preferences.edit().putBoolean("enabled",true).commit();
++                if(!enabled)notice();
++                ensure();
++            }).create();
++        consent.setOnDismissListener(d->consent=null);consent.show();
++    }
++    private void notice(){
++        new AlertDialog.Builder(activity).setMessage(R.string.cert_save_failed).setPositiveButton(android.R.string.ok,null).show();
++    }
++    private void ensure(){
++        ui.removeCallbacks(tick);
++        if(!visible||closed||!enabled||store==null||storageError||loading||job!=null){render();return;}
++        if(!due()){render();ui.postDelayed(tick,60_000);return;}
++        if(!preferences.edit().putLong("last_attempt",now()).commit()){
++            error=true;nextElapsed=SystemClock.elapsedRealtime()+RETRY*1000;render();ui.postDelayed(tick,60_000);return;
++        }
++        nextElapsed=SystemClock.elapsedRealtime()+RETRY*1000;
++        SignedFeedDownload request=new SignedFeedDownload();job=request;
++        long token=++generation;render();
++        new Thread(()->{
++            SignedHashFeed.Snapshot result=null;
++            try{
++                byte[] raw=request.fetch(SystemClock::elapsedRealtime);
++                result=store.install(raw,now(),request.token());
++            }catch(Exception e){/* No analyzed input or endpoint error details in logs. */}
++            final SignedHashFeed.Snapshot received=result;
++            ui.post(()->{
++                if(closed||!visible||!enabled||token!=generation||job!=request)return;
++                job=null;error=received==null;
++                if(received!=null)snapshot=received;
++                render();ui.postDelayed(tick,60_000);
++            });
++        },"paker-signed-feed-download").start();
++    }
++    // Read only on the UI thread, freeze a current snapshot for a single scan.
++    // Opt-out also disables use of the retained signed data. Retention protects its sequence floor.
++    Map<String,String> activeHashes(){
++        return enabled&&!storageError&&snapshot!=null&&snapshot.active(now())?snapshot.hashes:Collections.emptyMap();
++    }
++    private void render(){
++        toggle.setText(enabled?R.string.signed_feed_disable:R.string.signed_feed_enable);
++        toggle.setEnabled(store!=null&&!storageError&&!loading);
++        refresh.setEnabled(store!=null&&!storageError&&enabled&&!loading&&job==null&&due());
++        if(storageError)state.setText(R.string.signed_feed_storage_error);
++        else if(store==null)state.setText(R.string.signed_feed_unconfigured);
++        else if(!enabled)state.setText(R.string.signed_feed_off);
++        else if(loading)state.setText(R.string.signed_feed_loading);
++        else if(snapshot!=null&&snapshot.active(now())){
++            state.setText(activity.getString(R.string.signed_feed_active,snapshot.sequence,snapshot.hashes.size())
++                +(job!=null?"\n"+activity.getString(R.string.signed_feed_loading):error?"\n"+activity.getString(R.string.signed_feed_failed):""));
++        }else state.setText(job!=null?R.string.signed_feed_loading:snapshot!=null?R.string.signed_feed_expired:R.string.signed_feed_unavailable);
++    }
++}
+diff --git a/android/app/src/main/java/io/github/jkusa87art/security/SignedHashFeed.java b/android/app/src/main/java/io/github/jkusa87art/security/SignedHashFeed.java
+new file mode 100644
+index 0000000..5d43ba7
+--- /dev/null
++++ b/android/app/src/main/java/io/github/jkusa87art/security/SignedHashFeed.java
+@@ -0,0 +1,112 @@
++// GPL-3.0-only. Authenticated data-only Android indicator envelope (PHF1).
++package io.github.jkusa87art.security;
++
++import java.io.*;
++import java.nio.file.*;
++import java.security.*;
++import java.security.interfaces.ECPublicKey;
++import java.security.spec.*;
++import java.util.*;
++import java.util.concurrent.atomic.AtomicBoolean;
++
++final class SignedHashFeed {
++    static final int MAGIC=0x50484631; // PHF1; signed domain separator + fixed format
++    static final int HEADER=32, MAX_SIGNATURE=80, MAX_PAYLOAD=4*1024*1024, MAX_BYTES=HEADER+MAX_PAYLOAD+2+MAX_SIGNATURE;
++    static final long MAX_LIFETIME=14*86400L;
++    static final long MAX_TIME=4102444800L; // 2100-01-01 UTC
++    private static final Object LOCK=new Object();
++    final PublicKey key;
++    final long floor;
++    final Path file;
++    SignedHashFeed(File privateDirectory,byte[] pinnedSPKI,long minimumSequence)throws Exception {
++        if(pinnedSPKI.length>256||minimumSequence<1||minimumSequence>9007199254740991L)
++            throw new GeneralSecurityException("feed_policy");
++        PublicKey candidate=KeyFactory.getInstance("EC").generatePublic(new X509EncodedKeySpec(pinnedSPKI));
++        if(!(candidate instanceof ECPublicKey))throw new GeneralSecurityException("feed_key");
++        AlgorithmParameters parameters=AlgorithmParameters.getInstance("EC");
++        parameters.init(new ECGenParameterSpec("secp256r1"));
++        ECParameterSpec expected=parameters.getParameterSpec(ECParameterSpec.class), actual=((ECPublicKey)candidate).getParams();
++        if(!expected.getCurve().equals(actual.getCurve())||!expected.getGenerator().equals(actual.getGenerator())||
++            !expected.getOrder().equals(actual.getOrder())||expected.getCofactor()!=actual.getCofactor())
++            throw new GeneralSecurityException("feed_curve");
++        key=candidate;floor=minimumSequence;file=privateDirectory.toPath().resolve("signed-hashes-phf1.bin");
++    }
++    static final class Snapshot {
++        final long sequence,issued,expires;
++        final Map<String,String> hashes;
++        Snapshot(long sequence,long issued,long expires,Map<String,String> hashes){
++            this.sequence=sequence;this.issued=issued;this.expires=expires;this.hashes=Collections.unmodifiableMap(hashes);
++        }
++        boolean active(long now){return issued<=now&&now<expires;}
++    }
++    private static void check(AtomicBoolean stop)throws InterruptedException {
++        if(stop.get()||Thread.currentThread().isInterrupted())throw new InterruptedException();
++    }
++    static byte[] readBounded(InputStream input,AtomicBoolean stop)throws Exception {
++        ByteArrayOutputStream data=new ByteArrayOutputStream();
++        byte[] chunk=new byte[16384];int n;
++        while((n=input.read(chunk))!=-1) {
++            check(stop);
++            if(n==0||data.size()+n>MAX_BYTES)throw new IOException("feed_limit");
++            data.write(chunk,0,n);
++        }
++        check(stop);return data.toByteArray();
++    }
++    Snapshot verify(byte[] envelope,AtomicBoolean stop)throws Exception {
++        check(stop);
++        if(envelope.length<HEADER+3||envelope.length>MAX_BYTES)throw new IOException("feed_size");
++        DataInputStream in=new DataInputStream(new ByteArrayInputStream(envelope));
++        if(in.readInt()!=MAGIC)throw new IOException("feed_format");
++        long sequence=in.readLong(),issued=in.readLong(),expires=in.readLong();
++        int size=in.readInt();
++        if(sequence<floor||sequence>9007199254740991L||issued<=0||expires>MAX_TIME||
++            expires<=issued||expires-issued>MAX_LIFETIME||size<1||size>MAX_PAYLOAD||
++            size>envelope.length-HEADER-3)throw new IOException("feed_header");
++        int signedLength=HEADER+size;
++        int sigLength=((envelope[signedLength]&255)<<8)|(envelope[signedLength+1]&255);
++        if(sigLength<8||sigLength>MAX_SIGNATURE||signedLength+2+sigLength!=envelope.length)
++            throw new IOException("feed_signature_size");
++        Signature verifier=Signature.getInstance("SHA256withECDSA");
++        verifier.initVerify(key);verifier.update(envelope,0,signedLength);
++        if(!verifier.verify(envelope,signedLength+2,sigLength))throw new SignatureException("feed_signature");
++        // Verify signature before decoding or constructing indicator strings.
++        check(stop);
++        Map<String,String> hashes=HashScanner.readList(new ByteArrayInputStream(envelope,HEADER,size),stop);
++        if(hashes.isEmpty())throw new IOException("feed_empty");
++        return new Snapshot(sequence,issued,expires,hashes);
++    }
++    Snapshot load()throws Exception {
++        synchronized(LOCK) {
++            try(InputStream input=Files.newInputStream(file)){
++                AtomicBoolean stop=new AtomicBoolean();
++                return verify(readBounded(input,stop),stop);
++            } catch(NoSuchFileException absent){return null;}
++        }
++    }
++    // A corrupted retained envelope is not treated as an empty sequence floor.
++    Snapshot install(byte[] envelope,long now,AtomicBoolean stop)throws Exception {
++        synchronized(LOCK){
++            Snapshot next=verify(envelope,stop);
++            if(!next.active(now))throw new IOException("feed_not_current");
++            Snapshot old=load();
++            if(old!=null){
++                if(next.sequence<old.sequence)throw new IOException("feed_rollback");
++                if(next.sequence==old.sequence){
++                    if(next.issued==old.issued&&next.expires==old.expires&&next.hashes.equals(old.hashes))return old;
++                    throw new IOException("feed_conflict");
++                }
++            }
++            check(stop);
++            Path temp=Files.createTempFile(file.getParent(),"signed-hashes-",".tmp");
++            boolean committed=false;
++            try {
++                try(FileOutputStream output=new FileOutputStream(temp.toFile())){
++                    output.write(envelope);output.getFD().sync();
++                }
++                check(stop);
++                Files.move(temp,file,StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING);
++                committed=true;return next;
++            }finally{if(!committed)Files.deleteIfExists(temp);}
++        }
++    }
++}
+diff --git a/android/app/src/main/res/values-pl/signed_feed.xml b/android/app/src/main/res/values-pl/signed_feed.xml
+new file mode 100644
+index 0000000..bc8c144
+--- /dev/null
++++ b/android/app/src/main/res/values-pl/signed_feed.xml
+@@ -0,0 +1,17 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <string name="signed_feed_title">Podpisana baza plików Paker</string>
++    <string name="signed_feed_enable">Włącz aktualizacje bazy</string>
++    <string name="signed_feed_disable">Wyłącz podpisaną bazę</string>
++    <string name="signed_feed_refresh">Sprawdź aktualizację (gdy dostępna)</string>
++    <string name="signed_feed_unconfigured">Nie skonfigurowano klucza wydawcy. Pobieranie i podpisana baza są wyłączone.</string>
++    <string name="signed_feed_off">Wyłączona. Wbudowane i ręczne wskaźniki działają niezależnie.</string>
++    <string name="signed_feed_loading">Sprawdzanie podpisanej bazy…</string>
++    <string name="signed_feed_active">Zweryfikowana podpisana baza: wydanie %1$d · %2$d wskaźników do sprawdzenia.</string>
++    <string name="signed_feed_expired">Baza poza okresem ważności. Nie jest używana w skanowaniu.</string>
++    <string name="signed_feed_unavailable">Brak aktualnej podpisanej bazy.</string>
++    <string name="signed_feed_failed">Nie udało się zaktualizować; zachowano poprzednią ważną bazę.</string>
++    <string name="signed_feed_storage_error">Nie można zweryfikować zapisanej bazy lub klucza. Aktualizacje wstrzymane.</string>
++    <string name="signed_feed_consent">Pobieranie wyłącznie publicznej, podpisanej listy PakerSoft z jkusa87-art.github.io po uruchomieniu aplikacji i maksymalnie co 6 godzin podczas używania. Nie wysyłamy plików, skrótów z Twoich plików ani wiadomości. Wyłączenie zatrzymuje pobieranie i użycie tej bazy. Serwer widzi adres IP połączenia.</string>
++    <string name="signed_feed_scan_count">Wskaźniki podpisanej bazy w tym skanie: %1$d</string>
++</resources>
+diff --git a/android/app/src/main/res/values/signed_feed.xml b/android/app/src/main/res/values/signed_feed.xml
+new file mode 100644
+index 0000000..b652409
+--- /dev/null
++++ b/android/app/src/main/res/values/signed_feed.xml
+@@ -0,0 +1,17 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <string name="signed_feed_title">Paker signed file indicators</string>
++    <string name="signed_feed_enable">Enable database updates</string>
++    <string name="signed_feed_disable">Disable signed database</string>
++    <string name="signed_feed_refresh">Check for update (when available)</string>
++    <string name="signed_feed_unconfigured">Publisher key is not configured. Download and signed database are disabled.</string>
++    <string name="signed_feed_off">Disabled. Built-in and manual indicators work independently.</string>
++    <string name="signed_feed_loading">Checking signed database…</string>
++    <string name="signed_feed_active">Verified signed database: revision %1$d · %2$d review indicators.</string>
++    <string name="signed_feed_expired">Database outside its validity period. Not used for scans.</string>
++    <string name="signed_feed_unavailable">No current signed database.</string>
++    <string name="signed_feed_failed">Update failed; the previous valid database was retained.</string>
++    <string name="signed_feed_storage_error">Saved database or key could not be verified. Updates suspended.</string>
++    <string name="signed_feed_consent">Downloads only the public PakerSoft signed list from jkusa87-art.github.io at app launch and at most every 6 hours while in use. No files, hashes of your files or messages are sent. Disabling stops downloads and use of this database. The server sees the connection IP address.</string>
++    <string name="signed_feed_scan_count">Signed database indicators in this scan: %1$d</string>
++</resources>
+diff --git a/dev/sign_android_feed.py b/dev/sign_android_feed.py
+new file mode 100644
+index 0000000..1c30326
+--- /dev/null
++++ b/dev/sign_android_feed.py
+@@ -0,0 +1,92 @@
++#!/usr/bin/env python3
++"""Offline PHF1 publisher. Does not fetch, generate keys, or publish anything."""
++from __future__ import annotations
++import argparse
++import getpass
++import hashlib
++from pathlib import Path
++import re
++import struct
++import time
++import unicodedata
++
++MAX_PAYLOAD = 4 * 1024 * 1024
++MAX_SEQUENCE = 9007199254740991
++MAX_TIME = 4102444800
++MAX_LIFETIME = 14 * 86400
++
++
++def validate_payload(payload: bytes) -> None:
++    if not 1 <= len(payload) <= MAX_PAYLOAD:
++        raise ValueError("payload size")
++    # Canonical publisher subset: unique lowercase hashes, UTF-8 TSV, LF only.
++    if not payload.endswith(b"\n"):
++        raise ValueError("missing final LF")
++    seen = set()
++    for line in payload.decode("utf-8").split("\n")[:-1]:
++        fields = line.split("\t")
++        if len(fields) != 2:
++            raise ValueError("TSV")
++        digest, label = fields
++        if not re.fullmatch(r"[a-f0-9]{64}", digest) or digest in seen:
++            raise ValueError("hash")
++        if not label or label.strip() != label or len(label.encode("utf-16-le")) // 2 > 160:
++            raise ValueError("label")
++        if any(unicodedata.category(c)[0] == "C" or unicodedata.category(c) in ("Zl", "Zp") for c in label):
++            raise ValueError("unsafe label")
++        seen.add(digest)
++        if len(seen) > 100_000:
++            raise ValueError("too many rows")
++    if not seen:
++        raise ValueError("empty")
++
++
++def envelope(payload: bytes, key, sequence: int, issued: int, expires: int) -> bytes:
++    from cryptography.hazmat.primitives import hashes
++    from cryptography.hazmat.primitives.asymmetric import ec
++    validate_payload(payload)
++    if not isinstance(key, ec.EllipticCurvePrivateKey) or not isinstance(key.curve, ec.SECP256R1):
++        raise ValueError("P-256 feed-only signing key required")
++    if not 1 <= sequence <= MAX_SEQUENCE or not 0 < issued < expires <= MAX_TIME or expires - issued > MAX_LIFETIME:
++        raise ValueError("sequence or validity")
++    body = struct.pack(">IqqqI", 0x50484631, sequence, issued, expires, len(payload)) + payload
++    signature = key.sign(body, ec.ECDSA(hashes.SHA256()))
++    if not 8 <= len(signature) <= 80:
++        raise ValueError("signature size")
++    key.public_key().verify(signature, body, ec.ECDSA(hashes.SHA256()))
++    return body + struct.pack(">H", len(signature)) + signature
++
++
++def main():
++    from cryptography.hazmat.primitives import serialization
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--reviewed-tsv", required=True, type=Path)
++    parser.add_argument("--encrypted-key", required=True, type=Path)
++    parser.add_argument("--expected-spki-sha256", required=True)
++    parser.add_argument("--sequence", required=True, type=int)
++    parser.add_argument("--expires-days", default=7, type=int)
++    parser.add_argument("--output", required=True, type=Path)
++    args = parser.parse_args()
++    if not 1 <= args.expires_days <= 14:
++        parser.error("expiry must be 1–14 days")
++    with args.reviewed_tsv.open("rb") as f:
++        payload = f.read(MAX_PAYLOAD + 1)
++    validate_payload(payload)
++    with args.encrypted_key.open("rb") as f:
++        pem = f.read(16 * 1024 + 1)
++    if len(pem) > 16 * 1024 or not pem.startswith(b"-----BEGIN ENCRYPTED PRIVATE KEY-----"):
++        parser.error("encrypted PKCS#8 PEM required")
++    key = serialization.load_pem_private_key(pem, getpass.getpass("Feed signing key password: ").encode("utf-8"))
++    spki = key.public_key().public_bytes(serialization.Encoding.DER, serialization.PublicFormat.SubjectPublicKeyInfo)
++    if hashlib.sha256(spki).hexdigest() != args.expected_spki_sha256.lower():
++        parser.error("unexpected key identity")
++    issued = int(time.time())
++    signed = envelope(payload, key, args.sequence, issued, issued + args.expires_days * 86400)
++    # Never overwrite an existing artifact. This is a local offline operation.
++    with args.output.open("xb") as f:
++        f.write(signed)
++    print("PHF1 sha256:", hashlib.sha256(signed).hexdigest())
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/docs/ANDROID_HASH_INDICATORS.md b/docs/ANDROID_HASH_INDICATORS.md
+index bb0d415..a94e066 100644
+--- a/docs/ANDROID_HASH_INDICATORS.md
++++ b/docs/ANDROID_HASH_INDICATORS.md
+@@ -25,7 +25,7 @@ Brak powiązania z NCSC ani jego rekomendacji.
+ - Limit 16 MiB, 100 000 unikatowych wpisów, 101 000 wierszy i 1 024 jednostki UTF-16 na wiersz; brak znaków sterujących i formatujących w etykietach. Import odbywa się w tle; skaner czeka na wczytanie listy.
+ - Dane są zapisywane z fsync i atomową zamianą w katalogu aplikacji bez mechanizmu nieatomowego zapisu awaryjnego; awaria zasilania lub uszkodzenie całego katalogu nie są objęte gwarancją. Anulowanie przed punktem zatwierdzenia nie nadpisuje listy. Po zatwierdzeniu operacja jest traktowana jako udana.
+ - Uszkodzony stan nie jest aktywowany, interfejs wyświetla problem. Dotychczasowe ustawienia CERT i AI Lab pozostają odrębne. Nie zapisujemy wyników skanowania.
+-- Jeszcze nie ma automatycznie pobieranej, podpisanej bazy dynamicznej. Lista ręczna nie może udawać aktualnej komercyjnej ochrony.
++- W versionCode 24 nie ma automatycznie pobieranej, podpisanej bazy dynamicznej. Lista ręczna nie może udawać aktualnej komercyjnej ochrony.
+ 
+ ## Zbiór badawczy ESET (versionCode 24)
+ 
+@@ -41,3 +41,49 @@ Po ręcznym przeglądzie nowego źródłowego zestawu i przypięciu nowego blobu
+ `python dev/export_android_indicators.py` odtwarza kod, a `--check` wykrywa
+ zmianę danych bez przeglądu albo niespójny kod. Nie pobiera próbek, nie
+ pobiera danych na telefon i nie podszywa się pod aktualizowaną bazę ESET.
++
++
++## PHF1 — podpisana baza Android (versionCode 25)
++
++Oddzielna koperta danych: big-endian magic PHF1 (4 bajty), sequence (8),
++issued UTC seconds (8), expires UTC seconds (8), rozmiar TSV (4), TSV UTF-8
++(do 4 MiB), długość podpisu (2), podpis DER ECDSA P-256/SHA-256 (do 80).
++Podpis obejmuje cały nagłówek i TSV, a nie sam skrót. Klucz publiczny SPKI
++przypięty w SignedFeedPolicy; minimum sequence jest niezależnie przypięte.
++SHA256withECDSA jest obsługiwany także poniżej Android API 33. To inny format
++niż desktopowy Ed25519; nie używa klucza APK. Brak wykonywalnych danych.
++Przed parsowaniem TSV sprawdzany jest podpis. Wymagana ważność <= 14 dni.
++Równa wersja z identycznymi polami i mapą jest bezoperacyjnym sukcesem;
++równa wersja z inną zawartością lub niższa wersja jest odrzucana. Wygasła
++koperta jest nadal weryfikowana w celu zachowania dolnej granicy wersji.
++Podpis i ważność sprawdzane przy wczytaniu, a ważność przed każdym skanem.
++Migawka wybrana na początku skanu nie zmienia się w trakcie.
++Wbudowana baza, podpisana i ręczna (w tej kolejności) dają wynik do
++sprawdzenia; brak trafienia pozostaje nieznany. Nie jest to pełny antywirus.
++
++Aktualizacja: jawna odrębna zgoda, publiczny HTTPS GET ze stałego adresu,
++bez redirectów, proxy aplikacyjnego, danych użytkownika i telemetrii.
++Limit transferu, limit 30 s plus operacyjny timeout odczytu/połączenia,
++brak ponowienia przed upływem 6 godzin (zwykle 24 godziny). Bez pracy w tle.
++Atomowy zapis z fsync; błędy pozostawiają poprzednią kopertę. Uszkodzenie
++koperty wstrzymuje aktualizację zamiast resetować licznik. Wyłączenie
++zatrzymuje użycie bazy, zachowuje publiczną kopertę wyłącznie jako floor.
++Nie chroni przed usunięciem danych aplikacji, modyfikacją przez uprzywilejowany
++proces, cofnięciem systemowego zegara, kompromitacją klucza albo awarią
++całego urządzenia. Rotacja kluczy wymaga niezależnie sprawdzonej wersji
++aplikacji i planu migracji stanu; nie przyjmujemy klucza z pobieranej koperty.
++
++**Stan produkcyjny: zablokowany.** Pusty publiczny SPKI w SignedFeedPolicy
++uniemożliwia zarówno pobieranie, jak i aktywację. Testy używają wyłącznie
++krótkotrwałych kluczy syntetycznych. Nie wstawiać klucza testowego do APK.
++Przed aktywacją: osobny klucz P-256 w zatwierdzonym magazynie podpisywania,
++potwierdzony niezależnie odcisk SHA-256 SPKI i początkowa sekwencja; przegląd
++licencji i aktualności każdego źródła; odizolowany podpis zatwierdzonego
++TSV; podpisany artefakt z kontrolą wersji i daty opublikowany pod stałym
++adresem; audyt oraz test rzeczywistej aktualizacji na urządzeniu.
++
++Offline publisher `dev/sign_android_feed.py` przyjmuje wyłącznie sprawdzony
++kanoniczny TSV i już istniejący zaszyfrowany klucz PKCS#8 P-256, weryfikuje
++oczekiwany odcisk SPKI i tworzy nową kopertę. Nie generuje kluczy, nie
++pobiera danych ani nie publikuje. Wpisywanie hasła przez getpass, nigdy w
++argumentach. Nie przechowywać prywatnego klucza w repozytorium lub artefakcie.
+diff --git a/tests/java/SignedFeedDownloadTest.java b/tests/java/SignedFeedDownloadTest.java
+new file mode 100644
+index 0000000..a2aef01
+--- /dev/null
++++ b/tests/java/SignedFeedDownloadTest.java
+@@ -0,0 +1,60 @@
++package io.github.jkusa87art.security;
++import java.io.*;
++import java.net.*;
++import java.security.cert.Certificate;
++import java.util.*;
++import javax.net.ssl.HttpsURLConnection;
++import java.util.function.LongSupplier;
++import java.util.concurrent.atomic.AtomicLong;
++
++public final class SignedFeedDownloadTest {
++    private static int checks=0;
++    private static void check(boolean yes){if(!yes)throw new AssertionError("download_"+checks);checks++;}
++    private interface Checked {void run()throws Exception;}
++    private static void reject(Checked action)throws Exception{
++        try{action.run();}catch(Exception e){checks++;return;}throw new AssertionError("download_reject_"+checks);
++    }
++    private static final class Fake extends HttpsURLConnection {
++        final int code;final byte[] data;final Map<String,List<String>> headers;boolean disconnected=false;
++        Fake(int code,byte[] data,Map<String,List<String>> headers)throws Exception {
++            super(new URL("https://example.invalid/fixture"));this.code=code;this.data=data;this.headers=headers;
++        }
++        @Override public int getResponseCode(){return code;}
++        @Override public InputStream getInputStream(){return new ByteArrayInputStream(data);}
++        @Override public Map<String,List<String>> getHeaderFields(){return headers;}
++        @Override public void disconnect(){disconnected=true;}
++        @Override public boolean usingProxy(){return false;}
++        @Override public void connect(){}
++        @Override public String getCipherSuite(){return "fixture";}
++        @Override public Certificate[] getLocalCertificates(){return null;}
++        @Override public Certificate[] getServerCertificates(){return null;}
++    }
++    private static Map<String,List<String>> length(String value){return Collections.singletonMap("Content-Length",Collections.singletonList(value));}
++    private static void failure(int code,byte[] bytes,Map<String,List<String>> headers)throws Exception {
++        Fake fake=new Fake(code,bytes,headers);reject(()->new SignedFeedDownload().fetch(()->0,()->fake));check(fake.disconnected);
++    }
++    public static void main(String[] args)throws Exception {
++        byte[] fixture={1,2,3};
++        Fake fake=new Fake(200,fixture,length("3"));
++        check(Arrays.equals(fixture,new SignedFeedDownload().fetch(()->0,()->fake)));
++        check(fake.disconnected&&!fake.getInstanceFollowRedirects()&&!fake.getDoOutput());
++        check(fake.getRequestMethod().equals("GET")&&fake.getRequestProperty("Accept-Encoding").equals("identity"));
++        failure(302,fixture,length("3"));failure(503,fixture,length("3"));failure(200,fixture,length("5"));
++        failure(200,fixture,length("2"));failure(200,fixture,length(Integer.toString(SignedHashFeed.MAX_BYTES+1)));
++        failure(200,fixture,Collections.emptyMap());
++        Map<String,List<String>> malformed=new HashMap<>(length("3"));malformed.put("Transfer-Encoding",Collections.singletonList("chunked"));
++        failure(200,fixture,malformed);
++        malformed.remove("Transfer-Encoding");malformed.put("Content-Encoding",Collections.singletonList("gzip"));
++        failure(200,fixture,malformed);
++        Fake chunked=new Fake(200,fixture,Collections.singletonMap("Transfer-Encoding",Collections.singletonList("chunked")));
++        check(Arrays.equals(fixture,new SignedFeedDownload().fetch(()->0,()->chunked)));
++        SignedFeedDownload cancelled=new SignedFeedDownload();cancelled.cancel();
++        reject(()->cancelled.fetch(()->0,()->{throw new AssertionError("never connect");}));
++        AtomicLong clock=new AtomicLong();
++        Fake slow=new Fake(200,fixture,length("3"));
++        reject(()->new SignedFeedDownload().fetch(()->clock.getAndAdd(31_000),()->slow));
++        check(slow.disconnected);
++        reject(()->new SignedFeedDownload().fetch(()->0)); // production key absent: no request
++        System.out.println("PAKER_SIGNED_DOWNLOAD_PASS: "+checks+" checks");
++    }
++}
+diff --git a/tests/java/SignedHashFeedTest.java b/tests/java/SignedHashFeedTest.java
+new file mode 100644
+index 0000000..0fe4e50
+--- /dev/null
++++ b/tests/java/SignedHashFeedTest.java
+@@ -0,0 +1,82 @@
++package io.github.jkusa87art.security;
++
++import java.io.*;
++import java.nio.file.*;
++import java.nio.charset.StandardCharsets;
++import java.security.*;
++import java.security.spec.ECGenParameterSpec;
++import java.util.*;
++import java.util.concurrent.atomic.AtomicBoolean;
++
++public final class SignedHashFeedTest {
++    private static final long NOW=1800000000L;
++    private static int checks=0;
++    private static byte[] payload(String label){return ("a".repeat(64)+"\t"+label+"\n").getBytes(StandardCharsets.UTF_8);}
++    private static AtomicBoolean token(){return new AtomicBoolean();}
++    private interface Checked{void run()throws Exception;}
++    private static void check(boolean yes)throws Exception{if(!yes)throw new AssertionError("signed_feed_"+checks);checks++;}
++    private static void reject(Checked action)throws Exception {
++        try{action.run();}catch(Exception e){checks++;return;}throw new AssertionError("expected rejection "+checks);
++    }
++    static byte[] signed(KeyPair pair,long sequence,long issued,long expires,byte[] payload)throws Exception{
++        ByteArrayOutputStream body=new ByteArrayOutputStream();DataOutputStream out=new DataOutputStream(body);
++        out.writeInt(SignedHashFeed.MAGIC);out.writeLong(sequence);out.writeLong(issued);out.writeLong(expires);out.writeInt(payload.length);out.write(payload);
++        Signature signature=Signature.getInstance("SHA256withECDSA");signature.initSign(pair.getPrivate());signature.update(body.toByteArray());
++        byte[] sig=signature.sign();out.writeShort(sig.length);out.write(sig);return body.toByteArray();
++    }
++    private static KeyPair key(String curve)throws Exception {
++        KeyPairGenerator gen=KeyPairGenerator.getInstance("EC");gen.initialize(new ECGenParameterSpec(curve));return gen.generateKeyPair();
++    }
++    public static void main(String[] args)throws Exception {
++        Path dir=Files.createTempDirectory("paker-signed-test");
++        try {
++            KeyPair pair=key("secp256r1"),wrong=key("secp256r1");
++            byte[] pk=pair.getPublic().getEncoded();
++            SignedHashFeed store=new SignedHashFeed(dir.toFile(),pk,2);
++            check(store.load()==null);
++            reject(()->new SignedHashFeed(dir.toFile(),key("secp384r1").getPublic().getEncoded(),1));
++            reject(()->new SignedHashFeed(dir.toFile(),pk,0));
++            byte[] first=signed(pair,2,NOW-5,NOW+3600,payload("first"));
++            check(store.install(first,NOW,token()).sequence==2);
++            check(store.load().hashes.get("a".repeat(64)).equals("first"));
++            byte[] original=Files.readAllBytes(store.file);
++            check(store.install(first,NOW,token()).sequence==2);
++            check(Arrays.equals(original,Files.readAllBytes(store.file)));
++            reject(()->store.install(signed(pair,2,NOW-5,NOW+3600,payload("conflict")),NOW,token()));
++            reject(()->store.install(signed(pair,1,NOW-5,NOW+3600,payload("old")),NOW,token()));
++            reject(()->store.install(signed(wrong,3,NOW-5,NOW+3600,payload("wrong signer")),NOW,token()));
++            reject(()->store.install(signed(pair,3,NOW-10,NOW,payload("expired")),NOW,token()));
++            reject(()->store.install(signed(pair,3,NOW+1,NOW+3600,payload("future")),NOW,token()));
++            reject(()->store.install(signed(pair,3,NOW,NOW+SignedHashFeed.MAX_LIFETIME+1,payload("long")),NOW,token()));
++            reject(()->store.install(signed(pair,3,NOW-5,NOW+3600,new byte[0]),NOW,token()));
++            reject(()->store.install(signed(pair,3,NOW-5,NOW+3600,"not-a-hash\tbad\n".getBytes()),NOW,token()));
++            byte[] tampered=first.clone();tampered[SignedHashFeed.HEADER+2]^=1;
++            reject(()->store.install(tampered,NOW,token()));
++            reject(()->store.install(Arrays.copyOf(first,first.length+1),NOW,token()));
++            reject(()->store.install(Arrays.copyOf(first,first.length-1),NOW,token()));
++            check(Arrays.equals(original,Files.readAllBytes(store.file)));
++            byte[] next=signed(pair,3,NOW-5,NOW+3600,payload("replacement"));
++            reject(()->store.install(next,NOW,new AtomicBoolean(true)));
++            check(Arrays.equals(original,Files.readAllBytes(store.file)));
++            check(store.install(next,NOW,token()).sequence==3);
++            check(!store.load().active(NOW+3600));
++            reject(()->store.install(first,NOW,token()));
++            Files.write(store.file,tampered);
++            reject(()->store.load());
++            reject(()->store.install(next,NOW,token()));
++            check(Arrays.equals(tampered,Files.readAllBytes(store.file)));
++            reject(()->SignedHashFeed.readBounded(new ByteArrayInputStream(new byte[SignedHashFeed.MAX_BYTES+1]),token()));
++            check(!SignedFeedPolicy.configured());
++            reject(()->SignedFeedPolicy.open(dir.toFile()));
++            if(args.length==2){
++                SignedHashFeed interoperable=new SignedHashFeed(dir.toFile(),Files.readAllBytes(Path.of(args[0])),1);
++                check(interoperable.verify(Files.readAllBytes(Path.of(args[1])),token()).sequence==7);
++            }
++            System.out.println("PAKER_SIGNED_FEED_PASS: "+checks+" checks");
++        }finally{
++            try(java.util.stream.Stream<Path> paths=Files.walk(dir)){
++                for(Path p:paths.sorted(Comparator.reverseOrder()).toArray(Path[]::new))Files.deleteIfExists(p);
++            }
++        }
++    }
++}
+diff --git a/tests/test_android_pilot_contract.py b/tests/test_android_pilot_contract.py
+index 9c46fba..2c6332c 100644
+--- a/tests/test_android_pilot_contract.py
++++ b/tests/test_android_pilot_contract.py
+@@ -12,8 +12,8 @@ class PilotContract(unittest.TestCase):
+         gradle=(APP/"build.gradle").read_text()
+         self.assertIn("applicationId 'io.github.jkusa87art.security'",gradle)
+         self.assertIn("applicationIdSuffix '.pilot'",gradle)
+-        self.assertIn("versionNameSuffix '-pilot.4'",gradle)
+-        self.assertIn("versionCode 24",gradle)
++        self.assertIn("versionNameSuffix '-pilot.5'",gradle)
++        self.assertIn("versionCode 25",gradle)
+         self.assertIn("testInstrumentationRunner 'io.github.jkusa87art.security.RegressionInstrumentation'",gradle)
+         self.assertIn("signingConfig null",gradle)
+         self.assertNotIn("signingConfig signingConfigs.debug",gradle)
+diff --git a/tests/test_android_signed_feed.py b/tests/test_android_signed_feed.py
+new file mode 100644
+index 0000000..56830d8
+--- /dev/null
++++ b/tests/test_android_signed_feed.py
+@@ -0,0 +1,47 @@
++"""Publisher format and production-policy contracts; Java tests verify actual signatures."""
++import struct
++import unittest
++from pathlib import Path
++from xml.etree import ElementTree as ET
++from dev.sign_android_feed import envelope, validate_payload, MAX_PAYLOAD
++try:
++    from cryptography.hazmat.primitives import hashes
++    from cryptography.hazmat.primitives.asymmetric import ec
++except ImportError:
++    ec = None
++ROOT=Path(__file__).resolve().parents[1]
++APP=ROOT/"android/app/src/main"
++JAVA=APP/"java/io/github/jkusa87art/security"
++VALID=b"a"*64+b"\tFixture review\n"
++
++class SignedFeedContract(unittest.TestCase):
++    def test_strict_payload(self):
++        validate_payload(VALID)
++        for raw in (b"", VALID+VALID, VALID[:-1], VALID.replace(b"a",b"A"), VALID.replace(b"review",b"\x00"), b"x"*(MAX_PAYLOAD+1), VALID.replace(b"review","\u202e".encode())):
++            with self.subTest(length=len(raw)),self.assertRaises(ValueError):validate_payload(raw)
++    @unittest.skipIf(ec is None,"cryptography unavailable")
++    def test_real_publisher_signature(self):
++        key=ec.generate_private_key(ec.SECP256R1())
++        raw=envelope(VALID,key,7,1800000000,1800003600)
++        self.assertEqual(struct.unpack(">IqqqI",raw[:32]),(0x50484631,7,1800000000,1800003600,len(VALID)))
++        end=32+len(VALID)
++        self.assertEqual(struct.unpack(">H",raw[end:end+2])[0],len(raw)-end-2)
++        key.public_key().verify(raw[end+2:],raw[:end],ec.ECDSA(hashes.SHA256()))
++        for seq,issued,expires in ((0,1,2),(1,3,2),(1,1,14*86400+2)):
++            with self.assertRaises(ValueError):envelope(VALID,key,seq,issued,expires)
++    def test_gate_and_transport(self):
++        policy=(JAVA/"SignedFeedPolicy.java").read_text()
++        self.assertIn('PUBLIC_SPKI_BASE64=""',policy)
++        download=(JAVA/"SignedFeedDownload.java").read_text()
++        for item in ('!SignedFeedPolicy.configured()','setInstanceFollowRedirects(false)','Proxy.NO_PROXY','setRequestMethod("GET")','SignedHashFeed.readBounded','30_000'):
++            self.assertIn(item,download)
++        self.assertNotIn('setDoOutput',download)
++    def test_localization_and_wiring(self):
++        def keys(locale):return {e.get("name") for e in ET.parse(APP/"res"/locale/"signed_feed.xml").getroot()}
++        self.assertEqual(keys("values"),keys("values-pl"))
++        src=(JAVA/"MainActivity.java").read_text()
++        for item in ("signedFeed=new SignedFeedView","signedFeed.activeHashes()","signedFeed.start()","signedFeed.hide()","signedFeed.close()"):
++            self.assertIn(item,src)
++        view=(JAVA/"SignedFeedView.java").read_text()
++        self.assertIn('enabled=preferences.edit().putBoolean("enabled",true).commit()',view)
++        self.assertIn('snapshot.active(now())?snapshot.hashes:Collections.emptyMap()',view)
