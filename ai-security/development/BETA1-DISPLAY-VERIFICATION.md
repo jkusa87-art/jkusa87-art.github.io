@@ -7,3 +7,10 @@
 - [Windows x64 test-only setup artifact](https://github.com/jkusa87-art/jkusa87-art.github.io/actions/runs/50774556167/artifacts/17426610922); ZIP hash `5b0cf65de1f05f4986664f9593f1f1ace148fc66b7600877796e55e3cfa4696b`. Still unsigned, not a production release.
 - The compact work-area calculations were verified for a 1280x720 logical full-HD/150% simulation. Actual DPI behavior on the user's display remains to be confirmed after installing this exact candidate. Very small work areas may still require further UI adaptations.
 - Version remains 0.20.0-beta.1. No changes to scan logic, other engines, Android, existing i18n or public catalog. No production signature, stable release or Store submission.
+
+## Physical device follow-up
+
+- A follow-up screenshot of beta.1 shows the complete application window, including sidebar footer and results table, above the Windows taskbar.
+- Folder scan reached a final partial status: 369 result entries, 366 files with SHA-256, 366 unknown, 3 incomplete/skipped, 0 detections, 0 flagged for review. The visible coverage warning correctly states that unknown is not a safety verdict.
+- This confirms practical folder scanning and presentation on a physical Windows machine. The exact executable hash, enabled engines, signature database freshness and the reason for the three partial entries were not independently verified. Evidence is aggregate only; no file paths, screenshots, hashes of user files or personal contents were uploaded.
+- Next gate: inspect the Engines and databases view; verify an actual active engine with current signatures and use non-sensitive local test fixtures. Keep existing protection enabled. No stable release or detection-efficacy claim.
