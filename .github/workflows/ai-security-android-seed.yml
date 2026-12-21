@@ -1,0 +1,161 @@
+name: Android historical hash candidate verification (no distribution)
+on:
+  push:
+    branches: [ai-security-android-seed-indicators]
+    paths:
+      - ".github/workflows/ai-security-android-seed.yml"
+permissions:
+  contents: read
+concurrency:
+  group: ai-security-android-seed-indicators
+  cancel-in-progress: false
+env:
+  SOURCE_ARCHIVE: ai-security/development/AI-Security-by-Paker-development-source.zip
+  SOURCE_SHA256: ff29b502fd379c71996a8855c7cb43435833eb1343a4bc12f7bb87363987e53a
+  RC_PATCH: ai-security/development/Ochrona-AI-beta1-release-candidate-v5.diff
+  RC_SHA256: 5c0d618076809b46de58cd1e7c7b833b75e9590130d5026522e808bf4e1e4781
+  PILOT_PATCH: ai-security/development/Ochrona-AI-beta1-auto-setup-v7.diff
+  PILOT_SHA256: 4780d19f22bfef2b82dc2ad39ff2b21634a6e4fe62b911c75584464b9a6e4f74
+  UI_PATCH: ai-security/development/Ochrona-AI-beta1-android-ui-v8.diff
+  UI_SHA256: 755ac32644e5e0cdf480929a830a5cc3c0569f3f5102b5a9d8875b1da4d30554
+  CERT_PATCH: ai-security/development/Ochrona-AI-beta1-android-cert-v9.diff
+  CERT_SHA256: a2384de964b79cdae5909595128fc095adefd87011d3ef715b68d12c331c47a8
+  UPGRADE_PATCH: ai-security/development/Ochrona-AI-beta1-android-upgrade-v10.diff
+  UPGRADE_SHA256: 998c21e36e5aa42c5a8b2eaca8a63a6f84e6bcb4c8bfd5ddfe22cf0e27692875
+jobs:
+  android-preview:
+    name: Compile and test historical hash candidate (no publication)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a
+        with:
+          gradle-version: "8.9"
+          cache-disabled: true
+      - name: Validate source archive and extract
+        run: |
+          set -euo pipefail
+          echo "$SOURCE_SHA256  $SOURCE_ARCHIVE" | sha256sum --check
+          echo "$RC_SHA256  $RC_PATCH" | sha256sum --check
+          echo "$PILOT_SHA256  $PILOT_PATCH" | sha256sum --check
+          echo "$UI_SHA256  $UI_PATCH" | sha256sum --check
+          echo "$CERT_SHA256  $CERT_PATCH" | sha256sum --check
+          python3 -m zipfile -e "$SOURCE_ARCHIVE" build-input
+          git -C build-input/AI-Security-by-Paker init -q
+          git -C build-input/AI-Security-by-Paker apply --check "$GITHUB_WORKSPACE/$RC_PATCH"
+          git -C build-input/AI-Security-by-Paker apply "$GITHUB_WORKSPACE/$RC_PATCH"
+          git -C build-input/AI-Security-by-Paker apply --check "$GITHUB_WORKSPACE/$PILOT_PATCH"
+          git -C build-input/AI-Security-by-Paker apply "$GITHUB_WORKSPACE/$PILOT_PATCH"
+          git -C build-input/AI-Security-by-Paker apply --check "$GITHUB_WORKSPACE/$UI_PATCH"
+          git -C build-input/AI-Security-by-Paker apply "$GITHUB_WORKSPACE/$UI_PATCH"
+          git -C build-input/AI-Security-by-Paker apply --check "$GITHUB_WORKSPACE/$CERT_PATCH"
+          git -C build-input/AI-Security-by-Paker apply "$GITHUB_WORKSPACE/$CERT_PATCH"
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          root=Path('build-input/AI-Security-by-Paker')
+          files=sorted(p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file() and '.git' not in p.relative_to(root).parts)
+          digest=hashlib.sha256(b''.join(('AI-Security-by-Paker/'+f).encode()+b'\0'+hashlib.sha256((root/f).read_bytes()).digest() for f in files)).hexdigest()
+          assert len(files)==255 and digest=='bd2f2254e5052d9699d374bb0a39f4ea3e49435502736a782031dd2de4f4bf17',(len(files),digest)
+          print('Verified exact candidate tree',digest)
+          PY
+      - name: Preserve validated baseline and apply update
+        run: |
+          set -euo pipefail
+          echo "$UPGRADE_SHA256  $UPGRADE_PATCH" | sha256sum --check
+          git -C build-input/AI-Security-by-Paker apply --check "$GITHUB_WORKSPACE/$UPGRADE_PATCH"
+          git -C build-input/AI-Security-by-Paker apply "$GITHUB_WORKSPACE/$UPGRADE_PATCH"
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          root=Path('build-input/AI-Security-by-Paker')
+          files=sorted(p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file() and '.git' not in p.relative_to(root).parts)
+          digest=hashlib.sha256(b''.join(('AI-Security-by-Paker/'+f).encode()+b'\0'+hashlib.sha256((root/f).read_bytes()).digest() for f in files)).hexdigest()
+          assert len(files)==257 and digest=='743d9733890aade91bb8a3a160e5f7432d891cf0057a27a0159dd5531756d980',(len(files),digest)
+          print('Verified exact upgrade tree',digest)
+          PY
+      - name: Verify and apply historical indicator patch
+        run: |
+          set -euo pipefail
+          patch="ai-security/development/Ochrona-AI-beta1-android-seed-v11.diff"
+          echo "f57136b48d6a97f5e564d45cfe01fe8dc10762ecfc7b05defd1676cc10381bf1  $patch" | sha256sum --check
+          git -C build-input/AI-Security-by-Paker apply --check "$GITHUB_WORKSPACE/$patch"
+          git -C build-input/AI-Security-by-Paker apply "$GITHUB_WORKSPACE/$patch"
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          root=Path('build-input/AI-Security-by-Paker')
+          files=sorted(p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file() and '.git' not in p.relative_to(root).parts)
+          digest=hashlib.sha256(b''.join(('AI-Security-by-Paker/'+f).encode()+b'\0'+hashlib.sha256((root/f).read_bytes()).digest() for f in files)).hexdigest()
+          assert len(files)==260 and digest=='7c1979d1286de95ce03129eb2e8e75698b67f378a0fb89d582056e20c105f8b1',(len(files),digest)
+          print('Verified exact historical indicator candidate',digest)
+          PY
+      - name: Android core and contract tests
+        working-directory: build-input/AI-Security-by-Paker
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s tests -p 'test_android*py' -v
+          mkdir -p /tmp/paker-test
+          javac -d /tmp/paker-test android/app/src/main/java/io/github/jkusa87art/security/{HashScanner,ProfileModel,GeneratedProfile,UrlInspector,GeneratedUrl,ScamInspector,GeneratedScamRules,PasswordGenerator,CertWarningList,CertHttpsDownload}.java tests/java/{HashScannerTest,UrlInspectorTest,ScamPasswordTest,CertWarningListTest}.java
+          for test in HashScannerTest UrlInspectorTest ScamPasswordTest CertWarningListTest; do
+            java -cp /tmp/paker-test "io.github.jkusa87art.security.$test"
+          done
+      - name: Build debug and unsigned release; lint
+        working-directory: build-input/AI-Security-by-Paker/android
+        run: |
+          set -euo pipefail
+          gradle --no-daemon :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug :app:assembleRelease
+          file=app/build/outputs/apk/release/app-release-unsigned.apk
+          test -s "$file"
+          if "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$file" >/dev/null 2>&1; then
+            echo "::error::Release variant must remain unsigned"; exit 1
+          fi
+      - name: Run full UI regression on Android 35
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdk="$ANDROID_HOME/cmdline-tools/latest/bin"
+          "$sdk/sdkmanager" --install "emulator" "platform-tools" "system-images;android-35;google_apis;x86_64"
+          export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          test -x "$ANDROID_HOME/platform-tools/adb"
+          adb version
+          # AVD creation and emulator must use exactly the same configuration directory.
+          export ANDROID_USER_HOME="$HOME/.android"
+          export ANDROID_EMULATOR_HOME="$ANDROID_USER_HOME"
+          export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+          unset ANDROID_SDK_HOME
+          mkdir -p "$ANDROID_AVD_HOME"
+          printf 'no\n' | "$sdk/avdmanager" create avd --force --name paker-security --path "$ANDROID_AVD_HOME/paker-security.avd" --package "system-images;android-35;google_apis;x86_64"
+          "$sdk/avdmanager" list avd
+          "$ANDROID_HOME/emulator/emulator" -list-avds | tee /tmp/paker-avds.txt
+          grep -Fx paker-security /tmp/paker-avds.txt
+          test -f "$ANDROID_AVD_HOME/paker-security.ini"
+          test -f "$ANDROID_AVD_HOME/paker-security.avd/config.ini"
+          test -e /dev/kvm
+          sudo chown "$(id -u):$(id -g)" /dev/kvm
+          "$ANDROID_HOME/emulator/emulator" -avd paker-security -no-window -no-snapshot -no-audio -no-boot-anim -gpu swiftshader_indirect -no-metrics -accel on > /tmp/paker-emulator.log 2>&1 &
+          emu_pid=$!
+          trap 'adb emu kill || true; tail -80 /tmp/paker-emulator.log' EXIT
+          for i in $(seq 1 60); do
+            kill -0 "$emu_pid" || { echo "::error::Emulator process stopped before boot"; exit 1; }
+            if adb devices | grep -Eq '^emulator-[0-9]+[[:space:]]+device$'; then break; fi
+            sleep 5
+          done
+          adb devices
+          adb devices | grep -Eq '^emulator-[0-9]+[[:space:]]+device$'
+          timeout 300 bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 3; done'
+          adb shell input keyevent 82
+          pkg=io.github.jkusa87art.security
+          root=build-input/AI-Security-by-Paker/android/app/build/outputs/apk
+          adb install "$root/debug/app-debug.apk"
+          adb install "$root/androidTest/debug/app-debug-androidTest.apk"
+          adb shell am instrument -w "$pkg.test/$pkg.RegressionInstrumentation" | tee /tmp/paker-regression.txt
+          grep -F 'PAKER_ANDROID_UI_PASS: 62 checks' /tmp/paker-regression.txt
+          adb uninstall "$pkg"
