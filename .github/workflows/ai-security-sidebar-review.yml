@@ -31,9 +31,11 @@ jobs:
           python -m zipfile -e $env:SOURCE_ARCHIVE build-input
           Set-Location build-input/AI-Security-by-Paker
           git init -q
-          git apply --check $patch
+          python -c "from pathlib import Path; import sys; p=Path(sys.argv[1]); p.write_bytes(p.read_bytes().replace(bytes([13,10]), bytes([10])))" $patch
+          if ((Get-FileHash $patch -Algorithm SHA256).Hash.ToLowerInvariant() -ne "4b5186049a322b5be38d1188e66b709a8cb4637773f0ec067175fa1bd6401f51") { throw "Patch digest mismatch" }
+          git -c core.autocrlf=false apply --check $patch
           if ($LASTEXITCODE -ne 0) { throw "Patch check failed" }
-          git apply $patch
+          git -c core.autocrlf=false apply $patch
           if ($LASTEXITCODE -ne 0) { throw "Patch failed" }
       - name: Exercise local scan, UI states, all locales and actual Windows visuals
         working-directory: build-input/AI-Security-by-Paker
