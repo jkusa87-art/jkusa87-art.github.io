@@ -1,0 +1,209 @@
+name: Windows candidate and offline publisher regression (no publication)
+on:
+  push:
+    branches: [ai-security-feed-publication-preflight]
+    paths:
+      - ".github/workflows/ai-security-feed-publication-preflight.yml"
+permissions:
+  contents: read
+concurrency:
+  group: ai-security-feed-publication-preflight
+  cancel-in-progress: false
+env:
+  PYTHONUTF8: "1"
+  SOURCE_ARCHIVE: ai-security/development/AI-Security-by-Paker-development-source.zip
+  SOURCE_SHA256: ff29b502fd379c71996a8855c7cb43435833eb1343a4bc12f7bb87363987e53a
+  RC_PATCH: ai-security/development/Ochrona-AI-beta1-release-candidate-v5.diff
+  RC_SHA256: 5c0d618076809b46de58cd1e7c7b833b75e9590130d5026522e808bf4e1e4781
+  PILOT_PATCH: ai-security/development/Ochrona-AI-beta1-auto-setup-v7.diff
+  PILOT_SHA256: 4780d19f22bfef2b82dc2ad39ff2b21634a6e4fe62b911c75584464b9a6e4f74
+  UI_PATCH: ai-security/development/Ochrona-AI-beta1-android-ui-v8.diff
+  UI_SHA256: 755ac32644e5e0cdf480929a830a5cc3c0569f3f5102b5a9d8875b1da4d30554
+  CERT_PATCH: ai-security/development/Ochrona-AI-beta1-android-cert-v9.diff
+  CERT_SHA256: a2384de964b79cdae5909595128fc095adefd87011d3ef715b68d12c331c47a8
+  UPGRADE_PATCH: ai-security/development/Ochrona-AI-beta1-android-upgrade-v10.diff
+  UPGRADE_SHA256: 998c21e36e5aa42c5a8b2eaca8a63a6f84e6bcb4c8bfd5ddfe22cf0e27692875
+jobs:
+  windows-preview:
+    name: Verify exact sources, publication guards and Windows installer
+    runs-on: windows-2022
+    timeout-minutes: 40
+    steps:
+      - name: Preserve exact checkout bytes
+        shell: bash
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+          architecture: x64
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+      - name: Validate source archive and extract
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "$SOURCE_SHA256  $SOURCE_ARCHIVE" | sha256sum --check
+          echo "$RC_SHA256  $RC_PATCH" | sha256sum --check
+          echo "$PILOT_SHA256  $PILOT_PATCH" | sha256sum --check
+          echo "$UI_SHA256  $UI_PATCH" | sha256sum --check
+          echo "$CERT_SHA256  $CERT_PATCH" | sha256sum --check
+          python -m zipfile -e "$SOURCE_ARCHIVE" build-input
+          git -C build-input/AI-Security-by-Paker init -q
+          git -C build-input/AI-Security-by-Paker apply --check "$GITHUB_WORKSPACE/$RC_PATCH"
+          git -C build-input/AI-Security-by-Paker apply "$GITHUB_WORKSPACE/$RC_PATCH"
+          git -C build-input/AI-Security-by-Paker apply --check "$GITHUB_WORKSPACE/$PILOT_PATCH"
+          git -C build-input/AI-Security-by-Paker apply "$GITHUB_WORKSPACE/$PILOT_PATCH"
+          git -C build-input/AI-Security-by-Paker apply --check "$GITHUB_WORKSPACE/$UI_PATCH"
+          git -C build-input/AI-Security-by-Paker apply "$GITHUB_WORKSPACE/$UI_PATCH"
+          git -C build-input/AI-Security-by-Paker apply --check "$GITHUB_WORKSPACE/$CERT_PATCH"
+          git -C build-input/AI-Security-by-Paker apply "$GITHUB_WORKSPACE/$CERT_PATCH"
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib
+          root=Path('build-input/AI-Security-by-Paker')
+          files=sorted(p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file() and '.git' not in p.relative_to(root).parts)
+          digest=hashlib.sha256(b''.join(('AI-Security-by-Paker/'+f).encode()+b'\0'+hashlib.sha256((root/f).read_bytes()).digest() for f in files)).hexdigest()
+          assert len(files)==255 and digest=='bd2f2254e5052d9699d374bb0a39f4ea3e49435502736a782031dd2de4f4bf17',(len(files),digest)
+          print('Verified exact candidate tree',digest)
+          PY
+      - name: Preserve validated baseline and apply update
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "$UPGRADE_SHA256  $UPGRADE_PATCH" | sha256sum --check
+          git -C build-input/AI-Security-by-Paker apply --check "$GITHUB_WORKSPACE/$UPGRADE_PATCH"
+          git -C build-input/AI-Security-by-Paker apply "$GITHUB_WORKSPACE/$UPGRADE_PATCH"
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib
+          root=Path('build-input/AI-Security-by-Paker')
+          files=sorted(p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file() and '.git' not in p.relative_to(root).parts)
+          digest=hashlib.sha256(b''.join(('AI-Security-by-Paker/'+f).encode()+b'\0'+hashlib.sha256((root/f).read_bytes()).digest() for f in files)).hexdigest()
+          assert len(files)==257 and digest=='743d9733890aade91bb8a3a160e5f7432d891cf0057a27a0159dd5531756d980',(len(files),digest)
+          print('Verified exact upgrade tree',digest)
+          PY
+      - name: Verify and apply historical indicator patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          patch="ai-security/development/Ochrona-AI-beta1-android-seed-v11.diff"
+          echo "f57136b48d6a97f5e564d45cfe01fe8dc10762ecfc7b05defd1676cc10381bf1  $patch" | sha256sum --check
+          git -C build-input/AI-Security-by-Paker apply --check "$GITHUB_WORKSPACE/$patch"
+          git -C build-input/AI-Security-by-Paker apply "$GITHUB_WORKSPACE/$patch"
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib
+          root=Path('build-input/AI-Security-by-Paker')
+          files=sorted(p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file() and '.git' not in p.relative_to(root).parts)
+          digest=hashlib.sha256(b''.join(('AI-Security-by-Paker/'+f).encode()+b'\0'+hashlib.sha256((root/f).read_bytes()).digest() for f in files)).hexdigest()
+          assert len(files)==260 and digest=='7c1979d1286de95ce03129eb2e8e75698b67f378a0fb89d582056e20c105f8b1',(len(files),digest)
+          print('Verified exact historical indicator candidate',digest)
+          PY
+      - name: Verify and apply private hash storage patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          patch="ai-security/development/Ochrona-AI-beta1-android-hash-store-v12.diff"
+          echo "3c47c37055cccfe8db8e3712d11c9eea436128b1b9ad652f0a4bc9c1062b6bbb  $patch" | sha256sum --check
+          git -C build-input/AI-Security-by-Paker apply --check "$GITHUB_WORKSPACE/$patch"
+          git -C build-input/AI-Security-by-Paker apply "$GITHUB_WORKSPACE/$patch"
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib
+          root=Path('build-input/AI-Security-by-Paker')
+          files=sorted(p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file() and '.git' not in p.relative_to(root).parts)
+          digest=hashlib.sha256(b''.join(('AI-Security-by-Paker/'+f).encode()+b'\0'+hashlib.sha256((root/f).read_bytes()).digest() for f in files)).hexdigest()
+          assert len(files)==271 and digest=='6231faaeb03a819719fdf45cbb371898a851e01c0dfb52eadc700f86a4ec2651',(len(files),digest)
+          print('Verified exact persistent hash candidate',digest)
+          PY
+      - name: Verify and apply authenticated feed patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          patch="ai-security/development/Ochrona-AI-beta1-android-signed-feed-v13.diff"
+          echo "0abb1e77b45088255be641247b9e5fe648be5d53d2e6514f3d6230fdd4ed3f15  $patch" | sha256sum --check
+          git -C build-input/AI-Security-by-Paker apply --check "$GITHUB_WORKSPACE/$patch"
+          git -C build-input/AI-Security-by-Paker apply "$GITHUB_WORKSPACE/$patch"
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib
+          root=Path('build-input/AI-Security-by-Paker')
+          files=sorted(p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file() and '.git' not in p.relative_to(root).parts)
+          digest=hashlib.sha256(b''.join(('AI-Security-by-Paker/'+f).encode()+b'\0'+hashlib.sha256((root/f).read_bytes()).digest() for f in files)).hexdigest()
+          assert len(files)==281 and digest=='b6ae1f74627b82447da1198bda4e2d2be659e7d548ef949c354da48fcee3c555',(len(files),digest)
+          print('Verified exact signed feed candidate',digest)
+          PY
+      - name: Verify the offline publisher preflight patch and archive exact sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          patch="ai-security/development/Ochrona-AI-beta1-feed-publication-v14.diff"
+          echo "661c8d83dc38be8b0790fb9e3e5ed5af00c7fb3ef90b12c3c2764bd8e221c57a  $patch" | sha256sum --check
+          git -C build-input/AI-Security-by-Paker apply --check "$GITHUB_WORKSPACE/$patch"
+          git -C build-input/AI-Security-by-Paker apply "$GITHUB_WORKSPACE/$patch"
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib, zipfile
+          root=Path('build-input/AI-Security-by-Paker')
+          files=sorted(p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file() and '.git' not in p.relative_to(root).parts)
+          digest=hashlib.sha256(b''.join(('AI-Security-by-Paker/'+f).encode()+b'\0'+hashlib.sha256((root/f).read_bytes()).digest() for f in files)).hexdigest()
+          assert len(files)==282 and digest=='0095bbcd3e6ca8d9679292f0d3b8178e04d18ebcc9125998df892d724db38026',(len(files),digest)
+          print('Verified exact publisher preflight candidate',digest)
+          with zipfile.ZipFile('build-input/AI-Security-by-Paker-candidate-source.zip','x',zipfile.ZIP_DEFLATED) as z:
+              for f in files:
+                  z.write(root/f,'AI-Security-by-Paker/'+f)
+          PY
+      - name: Install build dependencies
+        working-directory: build-input/AI-Security-by-Paker
+        run: "python -m pip install --only-binary=:all: -r requirements-build.txt"
+      - name: Verify source against Windows runtime
+        working-directory: build-input/AI-Security-by-Paker
+        run: |
+          python -m unittest discover -s tests -q
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tests/web_ui_test.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -c "import yara; print(yara.__version__)"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python dev/beta_quality.py
+      - name: Install NSIS if missing
+        shell: pwsh
+        run: |
+          $nsis = Join-Path ${env:ProgramFiles(x86)} "NSIS/makensis.exe"
+          if (!(Test-Path $nsis)) {
+            choco install nsis -y --no-progress
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+      - name: Fetch official pinned ClamAV 1.5.5 for synthetic integration test only
+        shell: pwsh
+        run: |
+          $zip = Join-Path $env:RUNNER_TEMP "clamav-1.5.5.win.x64.zip"
+          $dir = Join-Path $env:RUNNER_TEMP "paker-clamav-fixture"
+          curl.exe --fail --location --retry 2 --max-time 300 --output $zip "https://github.com/Cisco-Talos/clamav/releases/download/clamav-1.5.5/clamav-1.5.5.win.x64.zip"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $actual = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($actual -ne "90169f5e551010bfbd0208b50d9b2fa8988ef396cccbd46b0cc8cae03e22a4a4") { throw "ClamAV archive digest mismatch" }
+          Expand-Archive -LiteralPath $zip -DestinationPath $dir
+          $engines = @(Get-ChildItem -LiteralPath $dir -Filter clamscan.exe -Recurse -File)
+          if ($engines.Count -ne 1) { throw "Unexpected engine archive layout" }
+          "PAKER_CI_CLAMSCAN=$($engines[0].FullName)" >> $env:GITHUB_ENV
+      - name: Build unsigned test setup; run packaged and installed smoke tests
+        working-directory: build-input/AI-Security-by-Paker
+        run: python dev/build_windows.py "../AI-Security-by-Paker-candidate-source.zip"
+      - name: Verify test-only unsigned installer and report
+        shell: pwsh
+        run: |
+          $dir = "build-input/AI-Security-by-Paker/release-preview"
+          $setups = @(Get-ChildItem -LiteralPath $dir -Filter "*UNSIGNED-test-setup.exe")
+          if ($setups.Count -ne 1) { throw "Expected a single test installer" }
+          $sig = Get-AuthenticodeSignature -LiteralPath $setups[0].FullName
+          if ($sig.Status -ne "NotSigned") { throw "Unexpected signature status: $($sig.Status)" }
+          Get-Content "$dir/SHA256SUMS.txt"
+          Write-Host "No distribution, no signing, no stable catalogue modification."
+      - name: Build and verify unsigned MSIX pilot
+        working-directory: build-input/AI-Security-by-Paker
+        run: python dev/build_msix_preview.py
