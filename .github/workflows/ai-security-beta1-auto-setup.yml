@@ -3,7 +3,7 @@ on:
   push:
     branches: [ai-security-beta1-auto-setup]
     paths:
-      - "ai-security/development/Ochrona-AI-beta1-auto-setup-v5.diff"
+      - "ai-security/development/Ochrona-AI-beta1-auto-setup-v6.diff"
       - ".github/workflows/ai-security-beta1-auto-setup.yml"
 permissions:
   contents: read
@@ -40,9 +40,9 @@ jobs:
           $actual = (Get-FileHash $env:SOURCE_ARCHIVE -Algorithm SHA256).Hash.ToLowerInvariant()
           if ($actual -ne $env:SOURCE_SHA256) { throw "Base archive digest mismatch" }
           $patch = (Resolve-Path "ai-security/development/Ochrona-AI-beta1-release-candidate-v5.diff").Path
-          $auto = (Resolve-Path "ai-security/development/Ochrona-AI-beta1-auto-setup-v5.diff").Path
+          $auto = (Resolve-Path "ai-security/development/Ochrona-AI-beta1-auto-setup-v6.diff").Path
           python -c "from pathlib import Path; import sys; p=Path(sys.argv[1]); p.write_bytes(p.read_bytes().replace(bytes([13,10]), bytes([10])))" $auto
-          if ((Get-FileHash $auto -Algorithm SHA256).Hash.ToLowerInvariant() -ne "9ddc320e557e0ceb34bfb79984f4d4d98b65286fa47ad7ef18f2f93c1d0bd568") { throw "Auto setup patch digest mismatch" }
+          if ((Get-FileHash $auto -Algorithm SHA256).Hash.ToLowerInvariant() -ne "de5532fd158463e43981c5343185b7657020a2cf3cb71cc2d1b01c7bd55b7a77") { throw "Auto setup patch digest mismatch" }
           python -c "from pathlib import Path; import sys; p=Path(sys.argv[1]); p.write_bytes(p.read_bytes().replace(bytes([13,10]), bytes([10])))" $patch
           if ((Get-FileHash $patch -Algorithm SHA256).Hash.ToLowerInvariant() -ne "5c0d618076809b46de58cd1e7c7b833b75e9590130d5026522e808bf4e1e4781") { throw "Patch digest mismatch" }
           python -m zipfile -e $env:SOURCE_ARCHIVE build-input
@@ -65,7 +65,7 @@ jobs:
           pairs = sorted((f.relative_to(root).as_posix(), f) for f in root.rglob("*") if f.is_file() and ".git" not in f.relative_to(root).parts)
           items = [("AI-Security-by-Paker/" + name, f.read_bytes()) for name, f in pairs]
           digest = hashlib.sha256(b"".join(n.encode("utf-8") + bytes([0]) + hashlib.sha256(data).digest() for n,data in items)).hexdigest()
-          assert len(items) == 234 and digest == "ae2c1e2257407c24c1a6a454d7c72fac147d95b12b6ade51ba89dac840e5da69", (len(items), digest)
+          assert len(items) == 235 and digest == "94dc0c8709281cbcec6dceacd79a39c953526f37fd1cdf6d578a3bb5a813039e", (len(items), digest)
           with zipfile.ZipFile("AI-Security-by-Paker-0.20.0-beta.1-candidate-source.zip", "w", compression=zipfile.ZIP_STORED) as z:
               for n,data in items:
                   z.writestr(zipfile.ZipInfo(n), data)
@@ -119,7 +119,7 @@ jobs:
       - name: Upload unsigned test-only setup, not a public release
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: AI-Security-beta1-InstallerFix-Windows-x64-UNSIGNED-TEST-ONLY
+          name: AI-Security-beta1-GracefulClose-Windows-x64-UNSIGNED-TEST-ONLY
           path: build-input/AI-Security-by-Paker/release-preview/
           if-no-files-found: error
           retention-days: 7
@@ -164,9 +164,9 @@ jobs:
           $actual = (Get-FileHash $env:SOURCE_ARCHIVE -Algorithm SHA256).Hash.ToLowerInvariant()
           if ($actual -ne $env:SOURCE_SHA256) { throw "Base archive digest mismatch" }
           $patch = (Resolve-Path "ai-security/development/Ochrona-AI-beta1-release-candidate-v5.diff").Path
-          $auto = (Resolve-Path "ai-security/development/Ochrona-AI-beta1-auto-setup-v5.diff").Path
+          $auto = (Resolve-Path "ai-security/development/Ochrona-AI-beta1-auto-setup-v6.diff").Path
           python -c "from pathlib import Path; import sys; p=Path(sys.argv[1]); p.write_bytes(p.read_bytes().replace(bytes([13,10]), bytes([10])))" $auto
-          if ((Get-FileHash $auto -Algorithm SHA256).Hash.ToLowerInvariant() -ne "9ddc320e557e0ceb34bfb79984f4d4d98b65286fa47ad7ef18f2f93c1d0bd568") { throw "Auto setup patch digest mismatch" }
+          if ((Get-FileHash $auto -Algorithm SHA256).Hash.ToLowerInvariant() -ne "de5532fd158463e43981c5343185b7657020a2cf3cb71cc2d1b01c7bd55b7a77") { throw "Auto setup patch digest mismatch" }
           python -c "from pathlib import Path; import sys; p=Path(sys.argv[1]); p.write_bytes(p.read_bytes().replace(bytes([13,10]), bytes([10])))" $patch
           if ((Get-FileHash $patch -Algorithm SHA256).Hash.ToLowerInvariant() -ne "5c0d618076809b46de58cd1e7c7b833b75e9590130d5026522e808bf4e1e4781") { throw "Patch digest mismatch" }
           python -m zipfile -e $env:SOURCE_ARCHIVE py315-input
@@ -189,7 +189,7 @@ jobs:
           pairs = sorted((f.relative_to(root).as_posix(), f) for f in root.rglob("*") if f.is_file() and ".git" not in f.relative_to(root).parts)
           items = [("AI-Security-by-Paker/" + name, f.read_bytes()) for name, f in pairs]
           digest = hashlib.sha256(b"".join(n.encode("utf-8") + bytes([0]) + hashlib.sha256(data).digest() for n,data in items)).hexdigest()
-          assert len(items) == 234 and digest == "ae2c1e2257407c24c1a6a454d7c72fac147d95b12b6ade51ba89dac840e5da69", (len(items), digest)
+          assert len(items) == 235 and digest == "94dc0c8709281cbcec6dceacd79a39c953526f37fd1cdf6d578a3bb5a813039e", (len(items), digest)
           with zipfile.ZipFile("AI-Security-by-Paker-0.20.0-beta.1-candidate-source.zip", "w", compression=zipfile.ZIP_STORED) as z:
               for n,data in items:
                   z.writestr(zipfile.ZipInfo(n), data)
