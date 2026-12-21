@@ -57,6 +57,18 @@ def safe_url(url):
     return None
 
 
+def legacy_android_url(app):
+    tag = app.get("legacyAndroidTag")
+    if tag is None:
+        return None
+    repo = app.get("repo")
+    if (not app.get("android") or not isinstance(repo, str)
+            or not re.fullmatch(r"jkusa87-art/[a-zA-Z0-9_.-]+", repo, flags=re.I)
+            or not isinstance(tag, str) or not re.fullmatch(r"v[0-9]+\.[0-9]+(?:\.[0-9]+){0,2}", tag)):
+        raise ValueError(f"Invalid legacy Android release identity: {app['id']}")
+    return f"https://github.com/{repo}/releases/tag/{tag}"
+
+
 def render(data):
     validate_localization(data)
     cats = data["categories"]
@@ -87,6 +99,9 @@ def render(data):
             repo = app.get("repo")
             if isinstance(repo, str) and re.fullmatch(r"jkusa87-art/[a-zA-Z0-9_.-]+", repo, flags=re.I):
                 links.append(f'<a href="https://github.com/{repo}/releases/latest">Wydania</a>')
+            legacy = legacy_android_url(app)
+            if legacy:
+                links.append(f'<a href="{html.escape(legacy, quote=True)}">Starsza wersja Android {html.escape(app["legacyAndroidTag"])}</a>')
             web = safe_url(app.get("web"))
             if web:
                 links.append(f'<a href="{html.escape(web, quote=True)}">Otwórz wersję web</a>')
