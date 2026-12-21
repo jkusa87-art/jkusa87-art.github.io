@@ -1,0 +1,53 @@
+name: AI Security sidebar UI review (no release)
+on:
+  push:
+    branches: [ai-security-ui-sidebar-review]
+    paths:
+      - "ai-security/development/Ochrona-AI-sidebar-redesign.diff"
+      - ".github/workflows/ai-security-sidebar-review.yml"
+permissions:
+  contents: read
+env:
+  PYTHONUTF8: "1"
+  SOURCE_ARCHIVE: ai-security/development/AI-Security-by-Paker-development-source.zip
+  SOURCE_SHA256: ff29b502fd379c71996a8855c7cb43435833eb1343a4bc12f7bb87363987e53a
+jobs:
+  visual:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+          architecture: x64
+      - name: Verify unchanged source and apply UI-only patch
+        shell: pwsh
+        run: |
+          if ((Get-FileHash $env:SOURCE_ARCHIVE -Algorithm SHA256).Hash.ToLowerInvariant() -ne $env:SOURCE_SHA256) { throw "Source digest mismatch" }
+          $patch = (Resolve-Path "ai-security/development/Ochrona-AI-sidebar-redesign.diff").Path
+          python -m zipfile -e $env:SOURCE_ARCHIVE build-input
+          Set-Location build-input/AI-Security-by-Paker
+          git init -q
+          git apply --check $patch
+          if ($LASTEXITCODE -ne 0) { throw "Patch check failed" }
+          git apply $patch
+          if ($LASTEXITCODE -ne 0) { throw "Patch failed" }
+      - name: Exercise local scan, UI states, all locales and actual Windows visuals
+        working-directory: build-input/AI-Security-by-Paker
+        run: |
+          python -m unittest discover -s tests -p test_appearance.py -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python dev/python315_smoke.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python dev/ui_visual_review.py visual-output
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Paker-Ochrona-AI-sidebar-review
+          path: build-input/AI-Security-by-Paker/visual-output/*.png
+          if-no-files-found: warn
+          retention-days: 7
