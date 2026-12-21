@@ -1,0 +1,187 @@
+name: AI Security mobile UI redesign (pilot only)
+on:
+  push:
+    branches: [ai-security-beta1-auto-setup]
+    paths:
+      - ".github/workflows/ai-security-beta1-mobile-ui.yml"
+permissions:
+  contents: read
+concurrency:
+  group: ai-security-beta1-mobile-ui
+  cancel-in-progress: false
+env:
+  SOURCE_ARCHIVE: ai-security/development/AI-Security-by-Paker-development-source.zip
+  SOURCE_SHA256: ff29b502fd379c71996a8855c7cb43435833eb1343a4bc12f7bb87363987e53a
+  RC_PATCH: ai-security/development/Ochrona-AI-beta1-release-candidate-v5.diff
+  RC_SHA256: 5c0d618076809b46de58cd1e7c7b833b75e9590130d5026522e808bf4e1e4781
+  PILOT_PATCH: ai-security/development/Ochrona-AI-beta1-auto-setup-v7.diff
+  PILOT_SHA256: 4780d19f22bfef2b82dc2ad39ff2b21634a6e4fe62b911c75584464b9a6e4f74
+  UI_PATCH: ai-security/development/Ochrona-AI-beta1-android-ui-v8.diff
+  UI_SHA256: 755ac32644e5e0cdf480929a830a5cc3c0569f3f5102b5a9d8875b1da4d30554
+jobs:
+  android-preview:
+    name: Android compile, lint, upgrade and isolated pilot (test only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a
+        with:
+          gradle-version: "8.9"
+          cache-disabled: true
+      - name: Validate source archive and extract
+        run: |
+          set -euo pipefail
+          echo "$SOURCE_SHA256  $SOURCE_ARCHIVE" | sha256sum --check
+          echo "$RC_SHA256  $RC_PATCH" | sha256sum --check
+          echo "$PILOT_SHA256  $PILOT_PATCH" | sha256sum --check
+          echo "$UI_SHA256  $UI_PATCH" | sha256sum --check
+          python3 -m zipfile -e "$SOURCE_ARCHIVE" build-input
+          git -C build-input/AI-Security-by-Paker init -q
+          git -C build-input/AI-Security-by-Paker apply --check "$GITHUB_WORKSPACE/$RC_PATCH"
+          git -C build-input/AI-Security-by-Paker apply "$GITHUB_WORKSPACE/$RC_PATCH"
+          git -C build-input/AI-Security-by-Paker apply --check "$GITHUB_WORKSPACE/$PILOT_PATCH"
+          git -C build-input/AI-Security-by-Paker apply "$GITHUB_WORKSPACE/$PILOT_PATCH"
+          git -C build-input/AI-Security-by-Paker apply --check "$GITHUB_WORKSPACE/$UI_PATCH"
+          git -C build-input/AI-Security-by-Paker apply "$GITHUB_WORKSPACE/$UI_PATCH"
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          root=Path('build-input/AI-Security-by-Paker')
+          files=sorted(p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file() and '.git' not in p.relative_to(root).parts)
+          digest=hashlib.sha256(b''.join(('AI-Security-by-Paker/'+f).encode()+b'\0'+hashlib.sha256((root/f).read_bytes()).digest() for f in files)).hexdigest()
+          assert len(files)==255 and digest=='61d0286cfae12a7b3b0229aaa5fd9abdf6507a5e8c9cefccc1e42c91638eef18',(len(files),digest)
+          print('Verified exact candidate tree',digest)
+          PY
+      - name: Java portable core tests
+        working-directory: build-input/AI-Security-by-Paker
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/paker-test
+          javac -encoding UTF-8 -d /tmp/paker-test android/app/src/main/java/io/github/jkusa87art/security/{HashScanner,ProfileModel,GeneratedProfile,UrlInspector,GeneratedUrl,ScamInspector,GeneratedScamRules,PasswordGenerator,CertWarningList,CertHttpsDownload}.java tests/java/{HashScannerTest,UrlInspectorTest,ScamPasswordTest,CertWarningListTest}.java
+          for cls in HashScannerTest UrlInspectorTest ScamPasswordTest CertWarningListTest; do
+            java -cp /tmp/paker-test io.github.jkusa87art.security.$cls
+          done
+      - name: Compile SDK 35 debug and unsigned release, run lint
+        working-directory: build-input/AI-Security-by-Paker/android
+        run: gradle --no-daemon :app:assembleDebug :app:lintDebug :app:assembleRelease :app:assemblePilot :app:lintPilot :app:assembleDebugAndroidTest
+      - name: Verify debug and separate pilot certificates, permissions and package metadata
+        working-directory: build-input/AI-Security-by-Paker/android
+        run: |
+          set -euo pipefail
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          apk=app/build/outputs/apk/debug/app-debug.apk
+          "$tools/apksigner" verify --verbose --print-certs "$apk"
+          "$tools/aapt" dump badging "$apk" > /tmp/security-badging.txt
+          grep -F "package: name='io.github.jkusa87art.security' versionCode='21' versionName='0.20.0-beta.1'" /tmp/security-badging.txt
+          mkdir -p preview-artifact
+          pilot=app/build/outputs/apk/pilot/app-pilot.apk
+          "$tools/apksigner" verify --verbose --print-certs "$pilot"
+          "$tools/aapt" dump badging "$pilot" > /tmp/security-pilot-badging.txt
+          grep -F "package: name='io.github.jkusa87art.security.pilot' versionCode='21' versionName='0.20.0-beta.1-pilot'" /tmp/security-pilot-badging.txt
+          for file in "$apk" "$pilot"; do
+            "$tools/aapt" dump permissions "$file" | tee /tmp/security-permissions.txt
+            python3 -c 'from pathlib import Path; import re; data=Path("/tmp/security-permissions.txt").read_text(); p=set(re.findall(r"uses-permission: name=\x27([^\x27]+)\x27",data)); assert p=={"android.permission.INTERNET"},p'
+          done
+          test -s app/build/outputs/apk/release/app-release-unsigned.apk
+          if "$tools/apksigner" verify app/build/outputs/apk/release/app-release-unsigned.apk >/dev/null 2>&1; then
+            echo "::error::Release must not be signed by a disposable key"; exit 1
+          fi
+          cp "$pilot" preview-artifact/AI-Security-by-Paker-0.20.0-beta.1-PILOT-TEST-ONLY.apk
+          cp /tmp/security-pilot-badging.txt preview-artifact/
+          cp /tmp/security-badging.txt preview-artifact/
+          cp app/build/reports/lint-results-debug.html preview-artifact/ || true
+          cd preview-artifact
+          sha256sum *.apk > SHA256SUMS.txt
+          echo "PILOT TEST ONLY. Disposable signing certificate and separate .pilot package. No migration to stable. Do not bypass Play Protect." > TEST-ONLY.txt
+      - name: Build previous debug baseline using the same disposable debug key
+        run: |
+          set -euo pipefail
+          echo "d006d4f0ee3e0cf7399ed58c76285fbb098fb04147da32e4230b18333385ce38  ai-security/AI-Security-by-Paker-0.19.0-alpha-source.zip" | sha256sum --check
+          python3 -m zipfile -e ai-security/AI-Security-by-Paker-0.19.0-alpha-source.zip old-input
+          cd old-input/AI-Security-by-Paker/android
+          gradle --no-daemon :app:assembleDebug
+      - name: Install, update and launch on a disposable Android 35 emulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdk="$ANDROID_HOME/cmdline-tools/latest/bin"
+          "$sdk/sdkmanager" --install "emulator" "platform-tools" "system-images;android-35;google_apis;x86_64"
+          export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          test -x "$ANDROID_HOME/platform-tools/adb"
+          adb version
+          # AVD creation and emulator must use exactly the same configuration directory.
+          export ANDROID_USER_HOME="$HOME/.android"
+          export ANDROID_EMULATOR_HOME="$ANDROID_USER_HOME"
+          export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+          unset ANDROID_SDK_HOME
+          mkdir -p "$ANDROID_AVD_HOME"
+          printf 'no\n' | "$sdk/avdmanager" create avd --force --name paker-security --path "$ANDROID_AVD_HOME/paker-security.avd" --package "system-images;android-35;google_apis;x86_64"
+          "$sdk/avdmanager" list avd
+          "$ANDROID_HOME/emulator/emulator" -list-avds | tee /tmp/paker-avds.txt
+          grep -Fx paker-security /tmp/paker-avds.txt
+          test -f "$ANDROID_AVD_HOME/paker-security.ini"
+          test -f "$ANDROID_AVD_HOME/paker-security.avd/config.ini"
+          test -e /dev/kvm
+          sudo chown "$(id -u):$(id -g)" /dev/kvm
+          "$ANDROID_HOME/emulator/emulator" -avd paker-security -no-window -no-snapshot -no-audio -no-boot-anim -gpu swiftshader_indirect -no-metrics -accel on > /tmp/paker-emulator.log 2>&1 &
+          emu_pid=$!
+          trap 'adb emu kill || true; tail -80 /tmp/paker-emulator.log' EXIT
+          for i in $(seq 1 60); do
+            kill -0 "$emu_pid" || { echo "::error::Emulator process stopped before boot"; exit 1; }
+            if adb devices | grep -Eq '^emulator-[0-9]+[[:space:]]+device$'; then break; fi
+            sleep 5
+          done
+          adb devices
+          adb devices | grep -Eq '^emulator-[0-9]+[[:space:]]+device$'
+          timeout 300 bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 3; done'
+          adb shell input keyevent 82
+          adb install old-input/AI-Security-by-Paker/android/app/build/outputs/apk/debug/app-debug.apk
+          adb install -r build-input/AI-Security-by-Paker/android/app/build/outputs/apk/debug/app-debug.apk
+          adb shell dumpsys package io.github.jkusa87art.security | grep -F 'versionName=0.20.0-beta.1'
+          adb shell am start -W -n io.github.jkusa87art.security/.MainActivity | tee /tmp/paker-launch.txt
+          grep -F 'Status: ok' /tmp/paker-launch.txt
+          sleep 3
+          adb shell pidof io.github.jkusa87art.security
+          adb shell uiautomator dump /sdcard/paker-smoke.xml
+          adb pull /sdcard/paker-smoke.xml /tmp/paker-ui.xml
+          grep -F 'AI Security by Paker' /tmp/paker-ui.xml
+          adb shell am force-stop io.github.jkusa87art.security
+          adb install build-input/AI-Security-by-Paker/android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+          timeout 150 adb shell am instrument -w io.github.jkusa87art.security.test/io.github.jkusa87art.security.RegressionInstrumentation | tee /tmp/paker-instrumentation.txt
+          grep -F 'PAKER_ANDROID_UI_PASS:' /tmp/paker-instrumentation.txt
+          if grep -F 'PAKER_ANDROID_UI_FAIL:' /tmp/paker-instrumentation.txt; then exit 1; fi
+          adb install build-input/AI-Security-by-Paker/android/preview-artifact/AI-Security-by-Paker-0.20.0-beta.1-PILOT-TEST-ONLY.apk
+          adb shell pm path io.github.jkusa87art.security
+          adb shell pm path io.github.jkusa87art.security.pilot
+          adb shell am start -W -n io.github.jkusa87art.security.pilot/io.github.jkusa87art.security.MainActivity | tee /tmp/paker-pilot-start.txt
+          grep -F 'Status: ok' /tmp/paker-pilot-start.txt
+          sleep 3
+          adb shell pidof io.github.jkusa87art.security.pilot
+          adb shell uiautomator dump /sdcard/paker-pilot.xml
+          adb pull /sdcard/paker-pilot.xml /tmp/paker-pilot-ui.xml
+          grep -F 'AI Security by Paker' /tmp/paker-pilot-ui.xml
+          cp /tmp/paker-instrumentation.txt build-input/AI-Security-by-Paker/android/preview-artifact/
+          for mode in no yes; do
+            adb shell cmd uimode night "$mode"
+            adb shell am force-stop io.github.jkusa87art.security.pilot
+            adb shell am start -W -n io.github.jkusa87art.security.pilot/io.github.jkusa87art.security.MainActivity | grep -F "Status: ok"
+            sleep 3
+            adb exec-out screencap -p > "build-input/AI-Security-by-Paker/android/preview-artifact/screen-night-$mode.png"
+          done
+          adb uninstall io.github.jkusa87art.security.test
+          adb uninstall io.github.jkusa87art.security.pilot
+          adb uninstall io.github.jkusa87art.security
+      - name: Upload isolated physical pilot APK and build evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: AI-Security-0.20.0-beta.1-Android-UI-PILOT-TEST-ONLY
+          path: build-input/AI-Security-by-Paker/android/preview-artifact/
+          if-no-files-found: error
+          retention-days: 7
