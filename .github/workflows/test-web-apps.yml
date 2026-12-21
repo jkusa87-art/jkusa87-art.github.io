@@ -1,0 +1,51 @@
+name: PakerSoft web interface tests
+on:
+  push:
+    branches: [audit/paker-standard-1221]
+    paths: ['.github/workflows/test-web-apps.yml']
+permissions:
+  contents: read
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: npm install --ignore-scripts --no-save playwright-core@1.55.0 axe-core@4.10.3
+      - run: |
+          node <<'JS'
+          const apps=require('./apps.json').apps;
+          (async()=>{
+            const browser=await require('playwright-core').chromium.launch({channel:'chrome'});
+            const work=apps.filter(a=>a.web).flatMap(a=>a.game?[[a,390]]:[[a,390],[a,1366]]);
+            async function run(){
+              while(work.length){
+                const [app,width]=work.shift();
+                const page=await browser.newPage({viewport:{width,height:850},locale:'pl-PL',colorScheme:width===390?'dark':'light',acceptDownloads:false});
+                const out={id:app.id,width,err:0};
+                page.on('pageerror',()=>out.err++);
+                try{
+                  const u=new URL(app.web);
+                  const resp=await page.goto('https://pakersoft.com'+u.pathname+u.hash,{waitUntil:'domcontentloaded',timeout:15000});
+                  out.status=resp.status();
+                  await page.waitForTimeout(1400);
+                  Object.assign(out,await page.evaluate(()=>({
+                    title:document.title.slice(0,55),overflow:document.documentElement.scrollWidth-innerWidth,
+                    chars:document.body.innerText.trim().length,draw:document.querySelectorAll('canvas,iframe,svg').length,
+                    broken:[...document.images].filter(el=>el.offsetWidth&&el.complete&&!el.naturalWidth).length
+                  })));
+                  if(!app.game){
+                    await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
+                    out.low=await page.evaluate(async()=> (await axe.run({runOnly:['color-contrast']})).violations.flatMap(v=>v.nodes).length);
+                  }
+                }catch(e){out.issue=e.message.slice(0,50)}
+                console.log('WEBUI '+JSON.stringify(out));
+                await page.close();
+              }
+            }
+            await Promise.all([run(),run(),run()]);
+            await browser.close();
+          })()
+          JS
