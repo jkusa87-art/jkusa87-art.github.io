@@ -1,0 +1,96 @@
+name: AI Security Paker Manager compatibility (draft only)
+on:
+  push:
+    branches: [ai-security-beta1-auto-setup]
+    paths:
+      - ".github/workflows/ai-security-manager-contract.yml"
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Fetch and verify exact reviewed Manager validator and catalogue
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/manager-contract
+          curl --fail --silent --show-error --location --max-time 60 "https://raw.githubusercontent.com/jkusa87-art/Paker-Menedzer/main/Shared/ReleaseIntegrity.cs" -o /tmp/manager-contract/ReleaseIntegrity.cs
+          test "$(git hash-object /tmp/manager-contract/ReleaseIntegrity.cs)" = "4496428b48a2aaffd57d5084ebef0a1523c2bb9b"
+          curl --fail --silent --show-error --location --max-time 60 "https://raw.githubusercontent.com/jkusa87-art/jkusa87-art.github.io/main/apps.json" -o /tmp/live-catalog.json
+          test "$(git hash-object /tmp/live-catalog.json)" = "088b4bb1d97979d29157616a706415f2bd7405c8"
+          cp ai-security/development/paker-manager-release-plan.json /tmp/draft.json
+          cd /tmp/manager-contract
+          cat > Contract.csproj <<'EOF'
+          <Project Sdk="Microsoft.NET.Sdk">
+            <PropertyGroup>
+              <OutputType>Exe</OutputType>
+              <TargetFramework>net8.0</TargetFramework>
+              <ImplicitUsings>enable</ImplicitUsings>
+              <Nullable>enable</Nullable>
+            </PropertyGroup>
+          </Project>
+          EOF
+          cat > Program.cs <<'EOF'
+          using Paker.Security;
+          using System.Text.Json;
+          using System.Text.Json.Nodes;
+
+          static void Assert(bool condition, string label)
+          {
+              if (!condition) throw new Exception(label);
+              Console.WriteLine("PASS: " + label);
+          }
+          static void Reject(Action action, string label)
+          {
+              try { action(); }
+              catch (InvalidDataException) { Console.WriteLine("PASS: " + label); return; }
+              throw new Exception("Was not rejected: " + label);
+          }
+          var liveText = File.ReadAllText("/tmp/live-catalog.json");
+          var draft = JsonNode.Parse(File.ReadAllText("/tmp/draft.json"))!.AsObject();
+          var entry = draft["proposed_catalog_entry"]!.AsObject();
+          var live = JsonNode.Parse(liveText)!.AsObject();
+          var apps = live["apps"]!.AsArray();
+          var id = (string)entry["id"]!;
+          var repo = (string)entry["repo"]!;
+          var win = (string)entry["asset"]!;
+          var apk = (string)entry["android"]!["asset"]!;
+          Assert(ReleaseIntegrity.ValidCatalog(liveText), "current Manager catalogue valid");
+          Assert((string)draft["publication"]! == "blocked" && !(bool)draft["publish_to_apps_json"]!, "publication disabled");
+          Assert(draft["required_gates"]!.AsObject().All(kv => !(bool)kv.Value!), "production gates not satisfied");
+          Assert(apps.All(x => (string?)x?["id"] != id && (string?)x?["android"]?["package"] != (string?)entry["android"]?["package"]), "no product ID or Android package collision");
+          Assert(live["sections"]!.AsArray().Any(s => (string?)s?["id"] == (string?)entry["section"]), "existing Security section");
+          Assert(entry["names"]!.AsObject().Count == 14, "14 catalogue names");
+          apps.Add(entry.DeepClone());
+          Assert(ReleaseIntegrity.ValidCatalog(live.ToJsonString()), "hypothetical entry valid in isolated catalogue");
+          Assert(ReleaseIntegrity.IsRepo(repo) && ReleaseIntegrity.IsAssetName(win, ".exe") && ReleaseIntegrity.IsAssetName(apk, ".apk") && ReleaseIntegrity.IsExeName((string)entry["exe"]!), "proposed identifiers and asset names valid");
+          Assert(!ReleaseIntegrity.IsTag("v0.20.0-beta.1"), "beta tag not valid for stable channel");
+          // Synthetic release metadata only: no downloads or production release.
+          const string tag = "v99.99.99";
+          var fixture = new JsonObject {
+              ["tag_name"] = tag, ["draft"] = false, ["prerelease"] = false,
+              ["assets"] = new JsonArray(new JsonObject {
+                  ["name"] = win, ["size"] = 1, ["state"] = "uploaded",
+                  ["browser_download_url"] = ReleaseIntegrity.AssetUri(repo, tag, win, ".exe").AbsoluteUri,
+                  ["digest"] = "sha256:" + new string('1', 64)
+              })
+          };
+          Assert(ReleaseIntegrity.ReadAsset(fixture.ToJsonString(), repo, tag, win, ".exe") != null, "exact synthetic asset metadata accepted");
+          fixture["prerelease"] = true;
+          Reject(() => ReleaseIntegrity.ReadAsset(fixture.ToJsonString(), repo, tag, win, ".exe"), "prerelease rejected");
+          fixture["prerelease"] = false;
+          fixture["draft"] = true;
+          Reject(() => ReleaseIntegrity.ReadAsset(fixture.ToJsonString(), repo, tag, win, ".exe"), "draft rejected");
+          fixture["draft"] = false;
+          fixture["assets"]![0]!["digest"] = null;
+          Reject(() => ReleaseIntegrity.ReadAsset(fixture.ToJsonString(), repo, tag, win, ".exe"), "missing SHA-256 rejected");
+          fixture["assets"]![0]!["digest"] = "sha256:" + new string('1', 64);
+          fixture["assets"]![0]!["browser_download_url"] = "https://example.invalid/installer.exe";
+          Reject(() => ReleaseIntegrity.ReadAsset(fixture.ToJsonString(), repo, tag, win, ".exe"), "unexpected URL rejected");
+          Console.WriteLine("MANAGER_DRAFT_CONTRACT_PASS — synthetic only; no publication");
+          EOF
+          dotnet run --project Contract.csproj --configuration Release
