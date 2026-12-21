@@ -11,6 +11,26 @@
 - **CAD** przy 390 px zajmował o 300 px więcej niż ekran. Należy sprawdzić szerokość paska narzędzi i obszaru roboczego. W 12 z 14 aplikacji, w których uruchomił się axe, wykryto problemy kontrastu. W pozostałych 11 wykonano osobny pomiar stylów CSS. Łącznie 23 z 25 programów WWW wymagają weryfikacji kontrastu. W pierwszej kolejności sprawdzić HardCheck, Debloat Pro i Office.
 - **26 adresów WWW** zwróciło HTTP 200. Chrome otworzył 25 programów w dwóch rozmiarach i 45 adresów poszczególnych gier. Nie zaobserwowano nieobsłużonych wyjątków JavaScript ani uszkodzonych widocznych obrazów podczas startu.
 
+## Menedżer 1.2.25 po zmianach
+
+[Wydanie](https://github.com/jkusa87-art/Paker-Menedzer/releases/tag/v1.2.25) jest dostępne na obu platformach. Testy integralności i filtrowania zakończyły się wynikiem 369/369. Weryfikacja podpisu APK potwierdziła zgodność z sześcioma wcześniejszymi wydaniami. Synchronizacja wykazu Androida potwierdziła wersję 1.2.25.
+
+[Windows](https://github.com/jkusa87-art/Paker-Menedzer/actions/runs/50700896950) · test formularza z katalogiem bez instalowania pakietów. Sprawdzono okno 960 px oraz zasymulowano szerokości listy 1346 i 1900 px. Otrzymano 2, 3 i 4 kolumny oraz stałą wysokość 250 px. Wyszukiwanie, brak wyników i czyszczenie filtra przeszły test.
+
+![Okno testowe Windows](audyt-125/SCREEN64.jpg)
+
+[Android 14](https://github.com/jkusa87-art/Paker-Menedzer/actions/runs/50702498899) · emulator x86_64, 720 × 1520 px, 320 dpi. Zainstalowano opublikowany plik APK po sprawdzeniu SHA-256. Sprawdzono start, dwa motywy i wyniki dla PDF. Zrzuty przedstawiają angielski interfejs na czystym urządzeniu. Nie odtworzono stanu ośmiu oczekujących aktualizacji z telefonu.
+
+| Jasny | Ciemny |
+|---|---|
+| ![Android jasny](audyt-125/PHONEno.jpg) | ![Android ciemny](audyt-125/PHONEyes.jpg) |
+
+## Nazwy, banery i platformy
+
+- Wszystkie 17 wpisów w `banners.json` ma tytuły i teksty w 14 językach. W 16 przypadkach tytuł jest identyczny z katalogiem we wszystkich językach. W banerze IMEI we wszystkich 14 językach pominięto numer seryjny. Polska wersja brzmi „Sprawdź IMEI by Paker”, a w katalogu „Sprawdź IMEI i numer seryjny by Paker”.
+- Termo S0-40 nie ma końcówki „by Paker”. Przed zmianą trzeba potwierdzić zasady nazewnictwa dla tej dystrybucji. Techniczne identyfikatory powinny pozostać bez zmian.
+- 26 z 34 programów ma wpis Androida. Nie mają go narzędzia dysków i partycji, Skaner IP, Czyszczenie Pro, Naprawa systemu, Debloat Pro, Kalibracja pada i skaner dokumentów. Funkcje wymagające dostępu do systemu Windows należy oceniać oddzielnie. Kopia telefonu nie ma instalatora Windows w katalogu, a Debloat Pro udostępniono w przeglądarce.
+
 ## Programy i wydania
 
 Wersje i skróty commitów dotyczą chwili pobierania danych. Kontrola Menedżera objęła wersję 1.2.24 przed odświeżeniem interfejsu. 26 identyfikatorów pakietu i 31 kluczy deinstalacji porównano z tekstem źródeł. Nie wykryto rozbieżności dla wpisów zawierających te pola.
