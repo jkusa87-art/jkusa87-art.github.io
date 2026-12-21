@@ -1,0 +1,206 @@
+diff --git a/android/README.md b/android/README.md
+index 43e49f8..8bf56f1 100644
+--- a/android/README.md
++++ b/android/README.md
+@@ -32,3 +32,16 @@ opening the system dialer or SMS composer. No direct calls, automatic sending,
+ new permissions or background monitoring. APK/device verification pending.
+ 
+ 0.14: compile/lint/debug and unsigned release build in CI; debug certificate is disposable, not a production update signature. Partial locales intentionally fall back to English.
++
++## Zasada aktualizacji APK (od kandydata z versionCode 22)
++Pilota (.pilot) i produkcję podpisujemy odrębnymi, stałymi, chronionymi kluczami.
++`assemblePilot` i `assembleRelease` pozostają niepodpisane; debug jest wyłącznie
++do wewnętrznych testów. Nie wolno dystrybuować APK podpisanego losowym debugowym
++kluczem ani przechowywać prywatnego klucza w źródłach, artefaktach lub cache CI.
++Przed każdą dystrybucją sprawdzić rzeczywiście wydane poprzednie APK i kandydata:
++`python dev/verify_android_upgrade.py --tools /path/to/build-tools/35.0.0 --channel pilot --certificate-sha256 PIN previous.apk candidate.apk`.
++PIN to niezależnie zatwierdzony odcisk certyfikatu kanału; nie odczytujemy go
++automatycznie z kandydata. Potem instalacja `adb install -r` i kontrola zachowania
++danych, ustawień i uprawnień. Produkcja pozostaje zablokowana do weryfikacji
++podpisu produkcyjnego. Piloty 21 podpisane różnymi kluczami jednorazowymi nie
++są aktualizowalne przez nowy klucz; nie obchodzić zabezpieczeń Androida.
+diff --git a/android/app/build.gradle b/android/app/build.gradle
+index b34fdb8..05cf39e 100644
+--- a/android/app/build.gradle
++++ b/android/app/build.gradle
+@@ -7,18 +7,18 @@ android {
+         applicationId 'io.github.jkusa87art.security'
+         minSdk 26
+         targetSdk 35
+-        versionCode 21
++        versionCode 22
+         versionName '0.20.0-beta.1'
+         testInstrumentationRunner 'io.github.jkusa87art.security.RegressionInstrumentation'
+     }
+-    // A disposable physical test build never occupies the production package ID.
+-    // Debug remains unchanged for same-ID emulator upgrade regression.
++    // Pilot has a separate package ID and stays unsigned until the persistent
++    // pilot identity is verified by the distribution pipeline. Debug is CI-only.
+     buildTypes {
+         pilot {
+             initWith debug
+             applicationIdSuffix '.pilot'
+-            versionNameSuffix '-pilot'
+-            signingConfig signingConfigs.debug
++            versionNameSuffix '-pilot.2'
++            signingConfig null
+             matchingFallbacks = ['debug']
+         }
+     }
+diff --git a/dev/verify_android_upgrade.py b/dev/verify_android_upgrade.py
+new file mode 100644
+index 0000000..0b081a6
+--- /dev/null
++++ b/dev/verify_android_upgrade.py
+@@ -0,0 +1,74 @@
++"""Release gate: verify signatures, package, and strictly increasing versionCode.
++
++Inputs must be the actual previous distributed APK and the prospective update.
++Use a certificate fingerprint pinned independently of either of those files.
++Never extract, create, or handle private keys here.
++"""
++import argparse
++from dataclasses import dataclass
++from pathlib import Path
++import re
++import subprocess
++
++SHA256 = re.compile(r"[0-9a-f]{64}")
++PACKAGE = re.compile(r"package: name='([^']+)' versionCode='([0-9]+)'")
++CERT = re.compile(r"^Signer #[0-9]+ certificate SHA-256 digest: ([0-9a-fA-F]{64})$", re.M)
++CHANNELS = {
++    "pilot": "io.github.jkusa87art.security.pilot",
++    "production": "io.github.jkusa87art.security",
++}
++
++
++@dataclass(frozen=True)
++class Apk:
++    package: str
++    version_code: int
++    certificate: str
++
++
++def _run(*args):
++    return subprocess.run(args, check=True, capture_output=True, text=True,
++                          timeout=120).stdout
++
++
++def inspect(sdk_tools, path):
++    sig = _run(str(sdk_tools / "apksigner"), "verify", "--print-certs", str(path))
++    certs = CERT.findall(sig)
++    if len(certs) != 1:
++        raise ValueError("Expected exactly one verified signer")
++    metadata = _run(str(sdk_tools / "aapt"), "dump", "badging", str(path))
++    package = PACKAGE.match(metadata.splitlines()[0]) if metadata else None
++    if not package:
++        raise ValueError("Missing or unexpected APK metadata")
++    return Apk(package[1], int(package[2]), certs[0].lower())
++
++
++def validate(previous, candidate, channel, expected):
++    if not SHA256.fullmatch(expected):
++        raise ValueError("An independently pinned certificate SHA-256 is required")
++    if previous.package != CHANNELS[channel] or candidate.package != CHANNELS[channel]:
++        raise ValueError("Package identity changed or wrong distribution channel")
++    if previous.certificate != expected or candidate.certificate != expected:
++        raise ValueError("Certificate mismatch; never uninstall to make an update succeed")
++    if candidate.version_code <= previous.version_code:
++        raise ValueError("Update versionCode must strictly increase")
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--tools", type=Path, required=True)
++    parser.add_argument("--channel", choices=CHANNELS, required=True)
++    parser.add_argument("--certificate-sha256", required=True)
++    parser.add_argument("previous", type=Path)
++    parser.add_argument("candidate", type=Path)
++    a = parser.parse_args()
++    try:
++        previous, candidate = [inspect(a.tools, p) for p in (a.previous, a.candidate)]
++        validate(previous, candidate, a.channel, a.certificate_sha256.lower())
++    except (ValueError, OSError, subprocess.SubprocessError) as exc:
++        parser.exit(1, f"APK upgrade rejected: {exc}\n")
++    print(f"Verified {a.channel} update: {previous.version_code} -> {candidate.version_code}")
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/tests/test_android_pilot_contract.py b/tests/test_android_pilot_contract.py
+index b229e5d..016fcd5 100644
+--- a/tests/test_android_pilot_contract.py
++++ b/tests/test_android_pilot_contract.py
+@@ -12,9 +12,11 @@ class PilotContract(unittest.TestCase):
+         gradle=(APP/"build.gradle").read_text()
+         self.assertIn("applicationId 'io.github.jkusa87art.security'",gradle)
+         self.assertIn("applicationIdSuffix '.pilot'",gradle)
+-        self.assertIn("versionNameSuffix '-pilot'",gradle)
+-        self.assertIn("versionCode 21",gradle)
++        self.assertIn("versionNameSuffix '-pilot.2'",gradle)
++        self.assertIn("versionCode 22",gradle)
+         self.assertIn("testInstrumentationRunner 'io.github.jkusa87art.security.RegressionInstrumentation'",gradle)
++        self.assertIn("signingConfig null",gradle)
++        self.assertNotIn("signingConfig signingConfigs.debug",gradle)
+         manifest=ET.parse(APP/"src/pilot/AndroidManifest.xml").getroot()
+         self.assertEqual(list(manifest.find("application")),[])
+         self.assertEqual(manifest.find("application").get(NS+"label"),"@string/pilot_app_name")
+diff --git a/tests/test_android_upgrade_gate.py b/tests/test_android_upgrade_gate.py
+new file mode 100644
+index 0000000..c5577e2
+--- /dev/null
++++ b/tests/test_android_upgrade_gate.py
+@@ -0,0 +1,53 @@
++import unittest
++from pathlib import Path
++from unittest.mock import patch
++from dev.verify_android_upgrade import Apk, CHANNELS, inspect, validate
++
++PIN = "a" * 64
++OTHER = "b" * 64
++PILOT = CHANNELS["pilot"]
++OLD = Apk(PILOT, 21, PIN)
++NEW = Apk(PILOT, 22, PIN)
++
++class UpgradeGate(unittest.TestCase):
++    def test_correct_upgrade(self):
++        validate(OLD, NEW, "pilot", PIN)
++
++    def test_wrong_cert(self):
++        for old, new in [(OLD, Apk(PILOT,22,OTHER)), (Apk(PILOT,21,OTHER), NEW)]:
++            with self.assertRaises(ValueError):
++                validate(old, new, "pilot", PIN)
++
++    def test_wrong_pin(self):
++        for pin in ("", "not a fingerprint", OTHER):
++            with self.assertRaises(ValueError):
++                validate(OLD, NEW, "pilot", pin)
++
++    def test_versions(self):
++        for code in (20, 21):
++            with self.assertRaises(ValueError):
++                validate(OLD, Apk(PILOT, code, PIN), "pilot", PIN)
++
++    def test_wrong_package(self):
++        with self.assertRaises(ValueError):
++            validate(OLD, NEW, "production", PIN)
++        with self.assertRaises(ValueError):
++            validate(OLD, Apk(CHANNELS["production"],22,PIN), "pilot", PIN)
++
++    def test_verified_metadata(self):
++        with patch("dev.verify_android_upgrade._run", side_effect=[
++                f"Signer #1 certificate SHA-256 digest: {PIN}\n",
++                f"package: name='{PILOT}' versionCode='22' versionName='test'\n"]):
++            self.assertEqual(inspect(Path("/sdk"),Path("candidate.apk")),NEW)
++
++    def test_multiple_signers_rejected(self):
++        with patch("dev.verify_android_upgrade._run", return_value=
++                   f"Signer #1 certificate SHA-256 digest: {PIN}\nSigner #2 certificate SHA-256 digest: {OTHER}\n"):
++            with self.assertRaises(ValueError):
++                inspect(Path("/sdk"), Path("candidate.apk"))
++
++    def test_signature_failure_propagates(self):
++        import subprocess
++        with patch("dev.verify_android_upgrade._run", side_effect=subprocess.CalledProcessError(1,"apksigner")):
++            with self.assertRaises(subprocess.CalledProcessError):
++                inspect(Path("/sdk"),Path("candidate.apk"))
