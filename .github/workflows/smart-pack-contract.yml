@@ -17,7 +17,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: 84e3e0a161371854a407575c1a8c8706a07247d0
+          ref: d42d63334016d381cd350744c13b9fe64b54c5bb
           sparse-checkout: projects/file-manager-ai
           path: candidate
           persist-credentials: false
