@@ -71,6 +71,7 @@ input{width:190px;border:0;padding:10px 0}
 input::placeholder{color:var(--muted)}
 .apps{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:22px}
 .app{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.app.promoted{outline:3px solid var(--brand);outline-offset:2px}
 .app:hover,.app:focus-within{border-color:var(--edge);box-shadow:0 6px 18px #0f172a0d}
 .app img,.app svg{width:44px;height:44px;object-fit:contain}
 h2{font-size:18px;line-height:1.3;letter-spacing:-.025em;margin:15px 0 8px}
@@ -585,7 +586,9 @@ footer strong{margin-right:auto}
       var panel=el('div','apps'); panel.id=id; host.appendChild(panel); panels.push(panel);
       if(includePreview) panel.appendChild(preview);
       apps.forEach(function(a){
-        panel.appendChild(card(a,os));
+        var item=card(a,os);
+        item.dataset.app=a.id;
+        panel.appendChild(item);
       });
     });
     if(showPreview&&!preview.parentNode) host.appendChild(preview);
@@ -603,15 +606,36 @@ footer strong{margin-right:auto}
       cards.forEach((card,i)=>card.hidden=!!query&&!terms[i].includes(query));
       byId('empty').hidden=!query||cards.some(card=>!card.hidden);
     }
-    search.oninput=show;
+    function clearPromotion(){
+      const url=new URL(location.href);
+      if(!url.searchParams.has('app')) return;
+      url.searchParams.delete('app');
+      history.replaceState(null,'',url);
+      cards.forEach(c=>c.classList.remove('promoted'));
+    }
+    search.oninput=function(){ clearPromotion(); show(); };
     links.forEach(a=>a.onclick=function(e){
       e.preventDefault();
       search.value='';
+      clearPromotion();
       history.replaceState(null,'',a.hash);
       show();
     });
-    window.onhashchange=show;
+    window.onhashchange=function(){ clearPromotion(); show(); };
+    const advertised=new URLSearchParams(location.search).get('app');
+    const target=advertised && cards.find(c=>c.dataset.app===advertised);
+    if(target){
+      search.value='';
+      history.replaceState(null,'','#'+target.parentElement.id);
+      target.classList.add('promoted');
+      target.tabIndex=-1;
+    }
     show();
+    if(target) requestAnimationFrame(function(){
+      if(!target.isConnected || !target.classList.contains('promoted')) return;
+      target.focus({preventScroll:true});
+      target.scrollIntoView({block:'center',behavior:'instant'});
+    });
   }
 
   /* Animacja ikon po najechaniu na kartę (i po dotknięciu na telefonie) */
