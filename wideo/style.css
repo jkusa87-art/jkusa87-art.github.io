@@ -189,3 +189,48 @@ header{position:relative}
 :root[data-theme="light"] { --acc:#a83c05; --acc2:#9a3412; }
 .btn.pri, .seg button.on, .chips button.on { color:#110b04; }
 :root[data-theme="light"] :is(.btn.pri,.seg button.on,.chips button.on) { color:#fff; }
+
+.video-brand{display:flex;align-items:center;gap:12px;flex:none;min-width:0}
+/* Quick service selector. The hub remains YouTube; other services launch separately. */
+#serviceSwitch{flex:none}
+#serviceTrigger{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:7px 10px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--txt);font-weight:600;white-space:nowrap;cursor:pointer}
+#serviceTrigger>svg{flex:none;width:20px;height:20px}
+#serviceTrigger>.service-chevron{width:15px;height:15px}
+#serviceTrigger[aria-expanded=true],#serviceTrigger:hover{border-color:var(--acc)}
+#serviceTrigger[aria-expanded=true]>.service-chevron{transform:rotate(180deg)}
+#servicePanel{position:fixed;z-index:2050;background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 10px 28px var(--shade);display:flex;flex-direction:column;max-height:calc(100vh - var(--service-panel-top,56px) - var(--paker-ad-h,0px) - 8px);max-height:calc(100dvh - var(--service-panel-top,56px) - var(--paker-ad-h,0px) - 8px)}
+#serviceMenu{min-height:0;overflow:auto;overscroll-behavior:contain}
+#serviceMenu>button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:7px 10px;border:0;border-radius:8px;background:transparent;color:var(--txt);text-align:left;cursor:pointer}
+#serviceMenu>button:hover,#serviceMenu>button:focus-visible,#serviceMenu>button[aria-current=true]{background:var(--panel2)}
+#serviceMenu>button[aria-current=true]{font-weight:700}
+#serviceTrigger:focus-visible,#serviceMenu>button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+#serviceMenu .service-icon{color:var(--acc);width:25px;height:25px;display:grid;place-items:center;flex:none}
+#serviceMenu .service-icon>svg{width:22px;height:22px}
+#serviceMenu .service-name{flex:1;min-width:0;white-space:normal;overflow-wrap:anywhere}
+#serviceMenu button>svg{flex:none;width:16px;height:16px;color:var(--mut)}
+#serviceMenu button[aria-current=true]>svg{color:var(--acc)}
+#serviceMenu .service-drm{display:inline;font-size:10px;color:var(--mut);margin:0}
+#servicePanel>p{margin:4px 5px 0;padding-top:5px;border-top:1px solid var(--line);font-size:12px;color:var(--mut)}
+/* The shared SDK tools occupy the top-right of the title row. Use a separate,
+   full-width grid row for controls rather than putting the search under them. */
+@media(max-width:1020px){
+  :root.paker-bar #app>header,#app>header{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"brand brand brand brand" "services search settings account";gap:6px 8px;padding:7px 10px!important}
+  header>.video-brand{grid-area:brand;padding-right:calc(var(--paker-bar-w,88px) + 10px);gap:8px}
+  header>.video-brand .ttl{flex:1;min-width:0}
+  header>.video-brand .ttl h1{overflow:hidden;text-overflow:ellipsis}
+  header>.video-brand .ttl small{display:none}
+  #serviceSwitch{grid-area:services;justify-self:start}
+  #serviceTrigger{padding:7px 8px}
+  header>.sf{grid-area:search;order:0;min-width:0;width:100%;max-width:none;margin:0}
+  header>.sf input{padding:8px 10px}
+  header>.sf .ib{padding:0 10px}
+  header>.gw{grid-area:settings}
+  header>.acct{grid-area:account;min-width:0}
+  header>.acct .who span,header>.acct #signin span{display:none}
+  header>.acct .who{padding:3px}
+  header>.acct #signin{padding:7px 9px}
+}
+@media(max-width:480px){
+  :root.paker-bar #app>header,#app>header{grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"brand brand brand brand" "services services settings account" "search search search search"}
+  header>.acct,header>.gw{justify-self:end}
+}
