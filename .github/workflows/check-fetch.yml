@@ -1,0 +1,31 @@
+name: PakerSoft web interface tests
+on:
+  push:
+    branches: [test/site-complete-1221]
+    paths: ['.github/workflows/check-fetch.yml']
+permissions:
+  contents: read
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: npm install --ignore-scripts --no-save playwright-core@1.55.0 axe-core@4.10.3
+      - run: |
+          node <<'JS'
+          (async()=>{
+            const b=await require('playwright-core').chromium.launch({channel:'chrome'});
+            const p=await b.newPage();
+            p.on('console',m=>{if(/banners|CORS/.test(m.text()))console.log('WARN',m.text().slice(0,320))});
+            p.on('response',r=>{if(/banners|paker-ads|\.css/.test(r.url()))console.log('RESP',r.url(),r.status())});
+            for(const url of ['pdf-reader/','Office-by-Paker/','CAD-by-Paker/']){
+              await p.goto('https://pakersoft.com/'+url);
+              await p.waitForTimeout(3300);
+              console.log('STATE',await p.evaluate(()=>[document.querySelector('[src*="paker-ads"]')?.outerHTML,document.querySelector('#paker-ad')?.href,localStorage.getItem('paker-banners')?.length,getComputedStyle(document.documentElement).getPropertyValue('--muted')]));
+            }
+            await b.close();
+          })()
+          JS
