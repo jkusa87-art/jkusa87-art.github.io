@@ -1,0 +1,28 @@
+name: PakerSoft web interface tests
+on:
+  push:
+    branches: [verify/standard-refresh-20261221]
+    paths: ['.github/workflows/banner-paths.yml']
+permissions:
+  contents: read
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          node <<'JS'
+          const run=(...a)=>require('child_process').execFileSync('git',a,{encoding:'utf8',timeout:60000,maxBuffer:16000000,stdio:['ignore','pipe','pipe']});
+          for(const a of [...require('./apps.json').apps.filter(a=>a.repo&&!a.game),{id:'manager',repo:'jkusa87-art/Paker-Menedzer'}]){
+            const dst='/tmp/'+a.id;
+            try{
+              run('clone','-q','--depth=1','--no-checkout','https://github.com/'+a.repo+'.git',dst);
+              const grep=(regex,...files)=>{try{return run('-C',dst,'grep','-IilE',regex,'HEAD','--',...files).replaceAll('HEAD:','').trim().split('\n').filter(Boolean)}catch{return []}};
+              const files=grep('banners[.]json|banery[.]json|PakerBanner','*.js','*.html','*.cs','*.kt','*.java','*.ts','*.py','*.cpp','*.tsx','*.ps1');
+              console.log('CLIENT '+a.id+' '+files.filter(x=>!x.includes('node_modules')).slice(0,15).join(' '));
+            }catch(e){console.log('FAIL '+a.id)}
+          }
+          JS
