@@ -1,10 +1,10 @@
 name: Paker SDK pack interoperability
 on:
   pull_request:
-    paths: ['paker-sdk/smart-pack.js', 'tests/smart-pack.test.cjs', '.github/workflows/smart-pack-contract.yml']
+    paths: ['apps.json', 'tests/catalog-smart/**', 'paker-sdk/smart-pack.js', 'tests/smart-pack.test.cjs', '.github/workflows/smart-pack-contract.yml']
   push:
     branches: [main]
-    paths: ['paker-sdk/smart-pack.js', 'tests/smart-pack.test.cjs', '.github/workflows/smart-pack-contract.yml']
+    paths: ['apps.json', 'tests/catalog-smart/**', 'paker-sdk/smart-pack.js', 'tests/smart-pack.test.cjs', '.github/workflows/smart-pack-contract.yml']
 permissions:
   contents: read
 jobs:
@@ -17,8 +17,8 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: d42d63334016d381cd350744c13b9fe64b54c5bb
-          sparse-checkout: projects/file-manager-ai
+          repository: jkusa87-art/File-Manager-AI-by-Paker
+          ref: 5a341bfa9721e213c511e651aec76e393d5cd1b4
           path: candidate
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -31,7 +31,7 @@ jobs:
       - name: Compare bytes with File Manager and verify all packs against the published .NET SDK
         run: |
           set -euo pipefail
-          node candidate/projects/file-manager-ai/tests/export-contract.cjs > "$RUNNER_TEMP/contract.json"
+          node candidate/tests/export-contract.cjs > "$RUNNER_TEMP/contract.json"
           node - <<'JS'
           const sdk=require('./paker-sdk/smart-pack.js');
           const data=require(process.env.RUNNER_TEMP+'/contract.json');
@@ -40,5 +40,21 @@ jobs:
           for(const pack of data.packs)assert.equal(sdk.encodePack(pack.apps,data.apps),JSON.stringify(pack));
           console.log('PASS: JS SDK and File Manager agree on '+data.packs.length+' packs');
           JS
-          cd candidate/projects/file-manager-ai
+          cd candidate
           bash tests/sdk/check.sh
+      - name: Validate live catalog hints and platform packs with the published SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          mkdir "$tmp/feed"
+          pkg=PakerSoft.Intelligence.0.1.0-preview.1.nupkg
+          curl --proto '=https' --proto-redir '=https' --max-redirs 5 --connect-timeout 15 --max-time 90 --retry 2 -fsSL "https://github.com/jkusa87-art/Paker-Menedzer/releases/download/v1.3.12-preview.1/$pkg" -o "$tmp/feed/$pkg"
+          printf '%s  %s\n' 60ca9032290996a49068d1d7673a30ac0c421046ac98dc0393c27d0bd6905f93 "$tmp/feed/$pkg" | sha256sum --check -
+          cp candidate/tests/sdk/SdkInterop.csproj tests/catalog-smart/Program.cs apps.json "$tmp/"
+          cd "$tmp"
+          export DOTNET_CLI_TELEMETRY_OPTOUT=1 NUGET_PACKAGES="$tmp/packages"
+          printf '%s\n' '{"sdk":{"version":"8.0.100","rollForward":"latestFeature"}}' > global.json
+          dotnet restore SdkInterop.csproj --source "$tmp/feed"
+          dotnet run --project SdkInterop.csproj -c Release --no-restore
