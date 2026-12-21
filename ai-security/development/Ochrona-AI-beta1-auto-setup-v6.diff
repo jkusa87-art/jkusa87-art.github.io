@@ -1,0 +1,1818 @@
+diff --git a/PRIVACY.md b/PRIVACY.md
+index 0d280c7..52683f4 100644
+--- a/PRIVACY.md
++++ b/PRIVACY.md
+@@ -212,3 +212,21 @@ the review and checklist on page exit; locale changes retain only sanitized
+ local result IDs. Desktop reviews multiline input and returns only analysis
+ results without raw input history. The size limit is not silent truncation.
+ Process history retains creation time in RAM for deduplication, not paths.
++
++### Kandydat 0.20.0-beta.1 — automatyczna konfiguracja Windows
++
++Powyższe opisy poprzednich wersji są historyczne. W nowej konfiguracji
++jednorazowa zgoda na automatyczne pobieranie oraz lokalne preferencje
++włączenia silników zapisywane są w preferences.json jako wartości logiczne
++(bez treści plików, adresów analizowanych stron i danych osobowych).
++Dostawcy GitHub/ClamAV i CERT Polska widzą IP oraz techniczne metadane żądań,
++ale nie otrzymują plików, skrótów badanych plików ani wiadomości.
++Paczka oficjalnego ClamAV i rozpakowane pliki przechowywane są lokalnie w
++%LOCALAPPDATA%/Security-by-Paker/clamav-engine-1.5.5. Przed podłączeniem
++sprawdzamy przypięty SHA-256 archiwum oraz kompletność i integralność plików.
++Weryfikacja nie jest izolacją przed innym procesem działającym z tymi samymi
++uprawnieniami. Dane sygnatur pobiera wyłącznie oficjalny FreshClam do
++oddzielnego cache aplikacji; dozwolone pliki, test baz i ograniczenia prób
++pozostają bez zmian. Lista CERT jest w pamięci, zgoda na pobrania jest trwała
++i odwołalna. Pozostałe moduły nadal mają osobne zgody i nie uruchamiają się
++automatycznie jako monitorowanie. Wyłączenie pobrań nie usuwa lokalnych baz.
+diff --git a/README.en.md b/README.en.md
+index 4bb09ba..d4b17e8 100644
+--- a/README.en.md
++++ b/README.en.md
+@@ -261,3 +261,24 @@ twenty manual-review, UI and process-monitor corrections. See the
+ [development checklist](docs/DEVELOPMENT_BATCH_50.md). No public release,
+ automated message access, call recording, process blocking or new Android
+ permissions. Contextual rules and header hints are not fraud/malware verdicts.
++
++## 0.20.0-beta.1 candidate — automatic protection setup (Windows)
++
++The initial bundled YARA review-only rules and experimental local AI lab are
++enabled by default when their components are available. SHA-256 and EICAR
++remain local. With one revocable consent, the app downloads the pinned
++official Windows x64 ClamAV 1.5.5 ZIP, checks SHA-256, validates all extracted
++files, extracts the vendor layout without debug symbols, and uses FreshClam to provision its separate managed signature cache.
++The first download may take several minutes; no admin or manual engine
++installation is required. Cached package contents are rechecked before
++attachment on future launches. A new engine version requires a verified app
++update. Signature updates respect publisher restrictions and durable backoff;
++the CERT Polska bulk warning list refreshes while the app is open. Decline
++or disable automatic downloads in Engines and databases. Offline, stale,
++failed and invalid cache states are not presented as full protection.
++There is no production signed custom indicator provider; pinned-key manual
++import remains optional. No private-data scans, background services, monitoring
++or blocking are automatically started. Keep your existing antivirus enabled.
++
++The interactive setup defaults to launching the app at Finish; the user can
++uncheck it. Silent installations do not launch the GUI.
+diff --git a/README.md b/README.md
+index 56446f7..86e6062 100644
+--- a/README.md
++++ b/README.md
+@@ -408,3 +408,29 @@ wielowierszowe pole Windows, limity długości, osobne wskazówki i czyszczenie
+ danych w aplikacji Android i demo WWW. Pełny zakres: [50 zmian](docs/DEVELOPMENT_BATCH_50.md).
+ Są to reguły i wskazówki do sprawdzenia, nie potwierdzone wykrycia zagrożenia.
+ Kolejna wersja nie jest wydawana w tym pakiecie.
++
++## Kandydat 0.20.0-beta.1 — automatyczne przygotowanie ochrony (Windows)
++
++Przy pierwszym uruchomieniu lokalne reguły startowe YARA oraz eksperymentalne
++Laboratorium AI są domyślnie włączane, jeśli ich komponenty są dostępne.
++Reguły startowe dają tylko sygnały do sprawdzenia, nie potwierdzają złośliwości.
++SHA-256 i test EICAR zawsze działają lokalnie. Po jednorazowej, odwołalnej
++zgodzie program sam pobierze przypiętą oficjalną paczkę Windows x64 ClamAV
++1.5.5 z GitHub, sprawdzi SHA-256, nazwy plików i zawartość całej paczki,
++rozpakuje pakiet z zachowaniem układu dostawcy (bez symboli debugowania),
++a następnie użyje FreshClam do przygotowania osobnego lokalnego katalogu baz.
++Pobranie może trwać kilka minut; nie potrzeba administratora ani ręcznej
++instalacji ClamAV. Przypięty silnik weryfikowany jest ponownie przed podłączeniem
++w kolejnych sesjach. Nową wersję silnika dostarcza kolejna zweryfikowana
++aktualizacja aplikacji. Bazy aktualizowane są przez FreshClam zgodnie z limitami
++dostawcy i trwałym okresem oczekiwania po nieudanej próbie. Lista Ostrzeżeń CERT
++Polska jest pobierana zbiorczo i odświeżana podczas otwartej aplikacji.
++Odmowę lub wyłączenie automatycznego pobierania program zapamiętuje;
++można zmienić decyzję w „Silniki i bazy”. Brak internetu, nieaktualne bazy,
++błąd instalacji i odrzucenie cache nie są przedstawiane jako pełna ochrona.
++Nie ma produkcyjnego podpisanego kanału własnych skrótów; pozostaje świadomy
++import z przypiętym kluczem. Nie włączamy automatycznego skanowania prywatnych
++danych, usług, monitorowania ani blokowania. Pozostaw obecny antywirus aktywny.
++
++Interaktywny instalator domyślnie zaznacza uruchomienie aplikacji po
++zakończeniu instalacji. Można je odznaczyć; instalacja cicha nie uruchamia okna.
+diff --git a/desktop/app.py b/desktop/app.py
+index 4799af6..dc8026d 100644
+--- a/desktop/app.py
++++ b/desktop/app.py
+@@ -19,6 +19,8 @@ from shared.ai import demo_model
+ from shared.cert_feed import inspect_with_cert, inspect_message_with_cert, SOURCE as CERT_SOURCE
+ from shared.feed_update import update_feed, base_url
+ from .cert_session import CertSession
++from .auto_setup import SetupOptions, provision_clam
++from shared.starter_rules import RULES as STARTER_RULES
+ from shared.apk import inspect_apk
+ from shared.scanner import SkipFile, StopScan
+ from shared.process_monitor import scan_observed_image
+@@ -70,9 +72,12 @@ def system_language():
+ 
+ 
+ class App:
+-    def __init__(self, root):
++    def __init__(self, root, *, automatic_setup=True):
+         self.root = root
+         self.pref = preferences()
++        self.auto_options = SetupOptions.from_preferences(self.pref)
++        self.automatic_setup = automatic_setup
++        self.starter_yara_failed = False
+         self.lang = self.pref.get("language", "auto")
+         self.theme = self.pref.get("theme", "system")
+         if self.lang not in (*LANGUAGES, "auto"):
+@@ -136,6 +141,7 @@ class App:
+         self.root.after(1500, self.theme_poll)
+         self.root.after(1000, self.cert_tick)
+         self.root.after(30000,self.clam_update_tick)
++        if self.automatic_setup:self.root.after_idle(self.initial_protection)
+ 
+     def tr(self, key):
+         lang = resolve_language(self.lang,system_language())
+@@ -146,10 +152,11 @@ class App:
+             p = settings_path()
+             p.parent.mkdir(parents=True, exist_ok=True)
+             tmp = p.with_suffix(".tmp")
+-            tmp.write_text(json.dumps({"language": self.lang, "theme": self.theme}), encoding="utf-8")
++            tmp.write_text(json.dumps({"language": self.lang, "theme": self.theme,
++                                           "auto_protection_v1": self.auto_options.as_preferences()}), encoding="utf-8")
+             tmp.replace(p)
+         except OSError:
+-            # Preferences are optional; no security settings silently persisted.
++            # A failed preference write must not fabricate a saved choice.
+             pass
+ 
+     def button(self, parent, key, command, style="TButton"):
+@@ -414,12 +421,15 @@ class App:
+         self.clam_auto_toggle.pack(anchor="w",pady=(0,4))
+         self.clam_update_label=ttk.Label(clam,style="CardMuted.TLabel",wraplength=360)
+         self.clam_update_label.pack(anchor="w")
++        self.card_button(clam,"auto_enable",self.toggle_auto_setup,"Accent.TButton")
++        self.card_button(clam,"auto_retry",self.retry_auto_setup,"CardButton.TButton")
+         hashes=self.card(engines,0,1,"dash_hashes")
+         self.yara_label=self.status_line(hashes,"yara")
+         self.card_button(hashes,"hashes",self.import_hashes,"CardButton.TButton")
+         self.card_button(hashes,"yara_load",self.load_yara,"CardButton.TButton")
++        self.card_button(hashes,"yara_starter_enable",self.enable_starter_yara,"CardButton.TButton")
+         self.card_button(hashes,"yara_off",self.unload_yara,"CardButton.TButton")
+-        self.ai_toggle=ttk.Checkbutton(hashes,variable=self.ai_enabled,command=self.update_status,style="Card.TCheckbutton",image=self.art.toggle_spec(),compound="left")
++        self.ai_toggle=ttk.Checkbutton(hashes,variable=self.ai_enabled,command=self.toggle_ai,style="Card.TCheckbutton",image=self.art.toggle_spec(),compound="left")
+         self.ai_toggle.pack(anchor="w")
+         self.ai_note=ttk.Label(hashes,style="CardMuted.TLabel",wraplength=350)
+         self.ai_note.pack(anchor="w",pady=(4,0))
+@@ -522,6 +532,10 @@ class App:
+         for label,value in zip(self.metric_values,dashboard_metrics(len(self.results),self.scan_summary,self.running)):
+             if label.cget("text")!=metric_text(value):label.configure(text=metric_text(value))
+         key,tone=dashboard_status(self.phase,self.running,self.results,self.scan_summary)
++        if self.closing:
++            key,tone="ui_closing","review"
++        elif self.clam_update_stop is not None and self.clam_update_state=="engine_setup" and not self.running:
++            key,tone="clam_update_engine_setup","review"
+         if self.hero_title.cget("text")!=self.tr(key):self.hero_title.configure(text=self.tr(key))
+         p=palette(self.dark())
+         shield_state=(tone,p)
+@@ -711,7 +725,7 @@ class App:
+         self.paint_dot("cert",self.cert.status()=="active",self.cert.enabled and self.cert.status()!="active")
+ 
+     def refresh(self):
+-        self.root.title(self.tr("app_name")+f" · {VERSION}")
++        self.root.title(self.tr("app_name")+f" · {VERSION}"+(" · "+self.tr("ui_closing") if self.closing else ""))
+         self.brand_title.configure(text=self.tr("app_name"))
+         for key,labels in self.copy_labels.items():
+             for label in labels:label.configure(text=self.tr(key))
+@@ -774,13 +788,24 @@ class App:
+         if self.clam_update_diagnostic is not None:
+             update_text+=" · "+self.tr("clam_update_diagnostic").format(detail=self.clam_update_diagnostic)
+         self.clam_update_label.configure(text=update_text)
++        self.widgets["auto_enable"].configure(
++            text=self.tr("auto_disable" if self.auto_options.network is True else "auto_enable"),
++            state="normal" if os.name=="nt" and not busy else "disabled")
++        self.widgets["auto_retry"].configure(state="normal" if os.name=="nt" and not busy and
++                                             self.auto_options.network is True and self.clam is None else "disabled")
+         self.feed_label.configure(text=status_text(self.tr,self.feed))
+         self.widgets["feed_update"].configure(state="normal" if not busy and self.feed is not None and self.feed.info is not None else "disabled")
+         self.widgets["feed_cancel"].configure(state="normal" if self.feed_network_stop is not None and not self.feed_network_stop.is_set() else "disabled")
+         self.cert_status()
+         self.ai_toggle.configure(state="disabled" if busy else "normal")
+         self.widgets["yara_off"].configure(state="normal" if not busy and self.yara is not None else "disabled")
+-        self.yara_label.configure(text=self.tr("yara_active").format(digest=self.yara.sha256[:12]) if self.yara else self.tr("yara_inactive"))
++        self.widgets["yara_starter_enable"].configure(state="normal" if not busy and self.yara is None else "disabled")
++        yara_text=self.tr("yara_active").format(digest=self.yara.sha256[:12]) if self.yara else self.tr("yara_inactive")
++        if self.yara and self.yara.source==STARTER_RULES:
++            yara_text=self.tr("yara_starter")+" · "+self.yara.sha256[:12]
++        elif self.starter_yara_failed and not self.yara:
++            yara_text=self.tr("yara_starter_failed")
++        self.yara_label.configure(text=yara_text)
+         self.widgets["monitor_title"].configure(state="disabled" if self.closing or self.running or self.isolation_busy or self.yara_busy or self.feed_busy or self.clam_update_stop is not None or self.clam_connecting else "normal")
+         self.widgets["process_title"].configure(state="normal" if os.name=="nt" and not self.closing else "disabled")
+         self.widgets["isolation_create"].configure(state="normal" if not busy and eligible(self.selected_result()) else "disabled")
+@@ -789,7 +814,8 @@ class App:
+         self.language.configure(state="disabled" if self.monitor_window is not None or self.isolation_busy or self.yara_busy or self.feed_busy or self.clam_update_stop is not None or self.clam_connecting else "readonly")
+         self.widgets["cancel"].configure(state="normal" if self.running else "disabled")
+         self.widgets["export"].configure(state="normal" if self.results and not self.running else "disabled")
+-        self.paint_dot("clam",self.clam is not None, self.clam_connecting or self.clam_update_stop is not None)
++        self.paint_dot("clam",self.clam is not None and self.clam.last_database_status.state=="recent_header",
++                       self.clam_connecting or self.clam_update_stop is not None or self.clam is not None and self.clam.last_database_status.state!="recent_header")
+         self.paint_dot("yara",self.yara is not None,self.yara_busy)
+         self.paint_dot("feed",self.feed is not None and self.feed.info is not None,self.feed_busy)
+ 
+@@ -805,6 +831,7 @@ class App:
+             messagebox.showwarning(self.tr("module_apk"),self.tr("apk_error"),parent=self.root)
+ 
+     def launch_vault(self):
++        if self.closing:return
+         language=system_language() if self.lang=="auto" else self.lang
+         # The child receives only the locale, never a secret or scan result.
+         try:
+@@ -874,7 +901,7 @@ class App:
+         self.process_window=ProcessWindow(self)
+ 
+     def open_monitor(self):
+-        if self.running or self.isolation_busy or self.yara_busy or self.feed_busy or self.clam_update_stop is not None or self.clam_connecting: return
++        if self.closing or self.running or self.isolation_busy or self.yara_busy or self.feed_busy or self.clam_update_stop is not None or self.clam_connecting: return
+         if self.monitor_window is not None:
+             self.monitor_window.window.lift()
+             return
+@@ -946,17 +973,29 @@ class App:
+                 self.tree.insert("","end",iid=str(idx),values=self.row(value),tags=(value.state,))
+             elif kind == "error":
+                 self.phase = "incomplete"
+-                messagebox.showerror(self.tr("app_name"),safe_text(value),parent=self.root)
++                if not self.closing:messagebox.showerror(self.tr("app_name"),safe_text(value),parent=self.root)
++            elif kind == "starter_yara":
++                self.yara_busy=False
++                self.yara=value
++                self.starter_yara_failed=value is None
++                if not self.closing:self.begin_auto_setup()
++            elif kind == "managed_clam":
++                engine,value=value
++                if not self.closing and self.clam_update_stop is not None and not self.clam_update_stop.is_set():
++                    self.clam=engine
++                self.clam_auto.set(self.clam is not None and self.auto_options.network is True and self.auto_options.clam_refresh)
++                # Reuse the normal updater result/cooldown path.
++                self.pending.put(("clam_updated",value))
+             elif kind == "yara_ready":
+                 self.yara_busy=False
+                 self.yara=value
+-                messagebox.showinfo("YARA",self.tr("yara_loaded")+"\nSHA-256: "+value.sha256,parent=self.root)
++                if not self.closing:messagebox.showinfo("YARA",self.tr("yara_loaded")+"\nSHA-256: "+value.sha256,parent=self.root)
+             elif kind == "yara_error":
+                 self.yara_busy=False
+                 key="yara_error_"+value
+                 label=self.tr(key)
+                 if label==key:label=self.tr("yara_generic_error")
+-                messagebox.showwarning("YARA",label+"\n"+self.tr("yara_previous"),parent=self.root)
++                if not self.closing:messagebox.showwarning("YARA",label+"\n"+self.tr("yara_previous"),parent=self.root)
+             elif kind == "clam_updated":
+                 if self.clam_update_stop is not None and self.clam_update_stop.is_set():
+                     value=UpdateResult("cancelled")
+@@ -972,9 +1011,9 @@ class App:
+                 if self.clam is not None:
+                     self.clam.last_database_status=database_status(self.clam.database)
+                 now=time.monotonic()
+-                delay=MANUAL_INTERVAL if self.clam_update_state in ("updated","current") else FAILURE_INTERVAL
++                delay=0 if self.clam_update_state=="off" else MANUAL_INTERVAL if self.clam_update_state in ("updated","current") else FAILURE_INTERVAL
+                 self.clam_manual_after=now+delay
+-                self.clam_auto_after=now+max(AUTO_INTERVAL,delay)
++                self.clam_auto_after=now+(max(AUTO_INTERVAL,delay) if delay else 0)
+             elif kind == "feed_updated":
+                 self.feed_busy=False
+                 self.feed_network_stop=None
+@@ -990,14 +1029,14 @@ class App:
+             elif kind == "feed_ready":
+                 self.feed_busy=False
+                 self.feed=value
+-                messagebox.showinfo(self.tr("feed_title"),status_text(self.tr,value),parent=self.root)
++                if not self.closing:messagebox.showinfo(self.tr("feed_title"),status_text(self.tr,value),parent=self.root)
+             elif kind == "feed_error":
+                 self.feed_busy=False
+                 self.feed=self.feed_store.load()
+                 key="feed_error_"+value
+                 label=self.tr(key)
+                 if label==key:label=self.tr("feed_error_generic")
+-                messagebox.showwarning(self.tr("feed_title"),label+"\n"+status_text(self.tr,self.feed),parent=self.root)
++                if not self.closing:messagebox.showwarning(self.tr("feed_title"),label+"\n"+status_text(self.tr,self.feed),parent=self.root)
+             elif kind == "done":
+                 self.running = False
+                 self.scan_summary=summarize(self.results)
+@@ -1027,7 +1066,7 @@ class App:
+         except (ValueError,IndexError):return None
+ 
+     def create_isolation(self):
+-        if self.running or self.monitor_window is not None or self.isolation_busy or self.yara_busy or self.feed_busy or self.clam_update_stop is not None or self.clam_connecting:return
++        if self.closing or self.running or self.monitor_window is not None or self.isolation_busy or self.yara_busy or self.feed_busy or self.clam_update_stop is not None or self.clam_connecting:return
+         result=self.selected_result()
+         if not eligible(result):return
+         self.isolation_busy=True
+@@ -1038,7 +1077,7 @@ class App:
+             self.update_status()
+ 
+     def verify_isolation(self):
+-        if self.running or self.monitor_window is not None or self.isolation_busy or self.yara_busy or self.feed_busy or self.clam_update_stop is not None or self.clam_connecting:return
++        if self.closing or self.running or self.monitor_window is not None or self.isolation_busy or self.yara_busy or self.feed_busy or self.clam_update_stop is not None or self.clam_connecting:return
+         self.isolation_busy=True
+         self.update_status()
+         try:verify_dialog(self.root,self.tr)
+@@ -1047,7 +1086,7 @@ class App:
+             self.update_status()
+ 
+     def recover_isolation(self):
+-        if self.running or self.monitor_window is not None or self.isolation_busy or self.yara_busy or self.feed_busy or self.clam_update_stop is not None or self.clam_connecting:return
++        if self.closing or self.running or self.monitor_window is not None or self.isolation_busy or self.yara_busy or self.feed_busy or self.clam_update_stop is not None or self.clam_connecting:return
+         self.isolation_busy=True
+         self.update_status()
+         try:recover_dialog(self.root,self.tr)
+@@ -1085,8 +1124,10 @@ class App:
+         if self.closing:return
+         if self.cert.enabled:
+             self.cert.disable()
++            if self.auto_options.network is True:self.auto_options.cert=False;self.store()
+         elif messagebox.askyesno(self.tr("module_url"),self.tr("cert_consent")+"\n\n"+CERT_SOURCE,parent=self.root):
+             self.cert.enable()
++            if self.auto_options.network is True:self.auto_options.cert=True;self.store()
+         self.cert_status()
+ 
+     def cert_tick(self):
+@@ -1132,7 +1173,7 @@ class App:
+             self.update_status()
+ 
+     def load_feed(self):
+-        if self.running or self.monitor_window is not None or self.isolation_busy or self.yara_busy or self.feed_busy or self.clam_update_stop is not None or self.clam_connecting:return
++        if self.closing or self.running or self.monitor_window is not None or self.isolation_busy or self.yara_busy or self.feed_busy or self.clam_update_stop is not None or self.clam_connecting:return
+         # Reserve the UI before opening modal dialogs.
+         self.feed_busy=True
+         self.update_status()
+@@ -1153,10 +1194,10 @@ class App:
+         threading.Thread(target=worker,daemon=True).start()
+ 
+     def load_yara(self):
+-        if self.running or self.monitor_window is not None or self.isolation_busy or self.yara_busy or self.feed_busy or self.clam_update_stop is not None or self.clam_connecting:return
++        if self.closing or self.running or self.monitor_window is not None or self.isolation_busy or self.yara_busy or self.feed_busy or self.clam_update_stop is not None or self.clam_connecting:return
+         path=filedialog.askopenfilename(parent=self.root,filetypes=[("YARA","*.yar *.yara")])
+-        if not path:return
+-        if not messagebox.askyesno("YARA",self.tr("yara_confirm")+"\n\n"+safe_text(path),parent=self.root):return
++        if not path or self.closing:return
++        if not messagebox.askyesno("YARA",self.tr("yara_confirm")+"\n\n"+safe_text(path),parent=self.root) or self.closing:return
+         self.yara_busy=True
+         self.update_status()
+         # Compile in a child thread as well as a child process.
+@@ -1167,8 +1208,11 @@ class App:
+         threading.Thread(target=worker,daemon=True).start()
+ 
+     def unload_yara(self):
+-        if self.running or self.monitor_window is not None or self.isolation_busy or self.yara_busy or self.feed_busy or self.clam_update_stop is not None or self.clam_connecting:return
++        if self.closing or self.running or self.monitor_window is not None or self.isolation_busy or self.yara_busy or self.feed_busy or self.clam_update_stop is not None or self.clam_connecting:return
+         self.yara=None
++        self.auto_options.yara=False
++        self.starter_yara_failed=False
++        self.store()
+         self.update_status()
+ 
+     def import_hashes(self):
+@@ -1178,6 +1222,87 @@ class App:
+             except (OSError,ValueError) as exc: messagebox.showerror(self.tr("app_name"),safe_text(exc),parent=self.root)
+         self.update_status()
+ 
++    def toggle_ai(self):
++        self.auto_options.ai=bool(self.ai_enabled.get())
++        self.store()
++        self.update_status()
++
++    def ask_auto_setup(self):
++        self.auto_options.network=bool(messagebox.askyesno(
++            self.tr("auto_title"),self.tr("auto_consent"),parent=self.root))
++        self.store()
++
++    def initial_protection(self):
++        if self.closing:return
++        if os.name=="nt" and self.auto_options.network is None:
++            self.ask_auto_setup()
++        if self.closing:return
++        if self.auto_options.ai:
++            try:demo_model()
++            except (OSError,ValueError):pass
++            else:self.ai_enabled.set(True)
++        if self.auto_options.network is True and self.auto_options.cert:
++            self.cert.enable()
++        if self.auto_options.yara:self.enable_starter_yara()
++        else:self.begin_auto_setup()
++        self.update_status()
++
++    def enable_starter_yara(self):
++        if not self.clam_idle() or self.yara is not None:return
++        self.auto_options.yara=True
++        self.store()
++        self.yara_busy=True
++        self.update_status()
++        def worker():
++            try:engine=YaraEngine(STARTER_RULES)
++            except Exception:engine=None
++            self.pending.put(("starter_yara",engine))
++        threading.Thread(target=worker,daemon=True).start()
++
++    def begin_auto_setup(self):
++        if os.name!="nt" or not self.auto_options.managed_clam or not self.clam_idle() or self.clam:
++            return
++        stop=threading.Event()
++        self.clam_update_stop=stop
++        self.clam_update_state="engine_setup"
++        self.clam_update_exit=None
++        self.clam_update_diagnostic=None
++        # Snapshot consent on the UI thread; never read GUI state in a worker.
++        network=self.auto_options.network is True
++        refresh=self.auto_options.clam_refresh
++        self.update_status()
++        def worker():
++            self.pending.put(("managed_clam",provision_clam(network,refresh,stop)))
++        threading.Thread(target=worker,daemon=False).start()
++
++    def toggle_auto_setup(self):
++        if not self.clam_idle() or os.name!="nt":return
++        if self.auto_options.network is True:
++            self.auto_options.network=False
++            self.clam_auto.set(False)
++            self.cert.disable()
++            self.store()
++        else:
++            self.ask_auto_setup()
++            if self.auto_options.network is True:
++                self.auto_options.cert=True
++                self.auto_options.clam_refresh=True
++                self.store()
++                self.cert.enable()
++                if self.clam:
++                    # Do not silently update a manually selected installation.
++                    if self.auto_options.managed_clam:self.clam_auto.set(True)
++                else:self.retry_auto_setup()
++        self.update_status()
++
++    def retry_auto_setup(self):
++        if not self.clam_idle() or self.clam or self.auto_options.network is not True:
++            return
++        self.auto_options.managed_clam=True
++        self.auto_options.clam_refresh=True
++        self.store()
++        self.begin_auto_setup()
++
+     def clam_idle(self):
+         return not (self.closing or self.running or self.monitor_window is not None or
+                     self.isolation_busy or self.yara_busy or self.feed_busy or
+@@ -1210,6 +1335,8 @@ class App:
+                     database=filedialog.askdirectory(parent=self.root,title="Wybierz katalog bazy sygnatur ClamAV" if pl else "Select ClamAV signature database directory",mustexist=True)
+                     if not database:return
+                 self.clam=ClamAV(Path(path),database=database)
++                self.auto_options.managed_clam=False
++                self.store()
+                 self.clam_auto.set(False)
+                 self.clam_update_state="off"
+                 self.clam_update_exit=None
+@@ -1231,6 +1358,8 @@ class App:
+         if not self.clam_idle():
+             return
+         self.clam=None
++        self.auto_options.managed_clam=False
++        self.store()
+         self.clam_auto.set(False)
+         self.clam_update_state="off"
+         self.clam_update_exit=None
+@@ -1251,6 +1380,9 @@ class App:
+ 
+     def toggle_clam_auto(self):
+         if not self.clam_auto.get():
++            if self.auto_options.network is True:
++                self.auto_options.clam_refresh=False
++                self.store()
+             return
+         if not self.clam_idle() or not self.clam or os.name!="nt":
+             self.clam_auto.set(False)
+@@ -1262,11 +1394,18 @@ class App:
+         finally:
+             self.clam_connecting=False
+         if not consent:self.clam_auto.set(False)
++        elif self.auto_options.network is True:
++            self.auto_options.clam_refresh=True
++            self.store()
+         self.update_status()
+ 
+     def clam_update_tick(self):
+-        if self.clam_auto.get() and time.monotonic()>=self.clam_auto_after and not self.root.grab_current():
+-            self.begin_clam_update()
++        if time.monotonic()>=self.clam_auto_after and not self.root.grab_current():
++            if self.clam_auto.get():
++                self.begin_clam_update()
++            elif (self.automatic_setup and self.auto_options.network is True and
++                  self.auto_options.managed_clam and self.auto_options.clam_refresh and self.clam is None):
++                self.begin_auto_setup()
+         self.root.after(30000,self.clam_update_tick)
+ 
+     def begin_clam_update(self):
+@@ -1304,32 +1443,31 @@ class App:
+             "https://pakersoft.com/ai-security/\n\n"+self.tr("warning"),parent=self.root)
+ 
+     def close(self):
+-        if self.isolation_busy or self.yara_busy or self.clam_connecting or (self.feed_busy and self.feed_network_stop is None):return
+-        if not self.closing:
+-            self.closing=True
+-            self.cert.disable()
++        # A click during initial YARA compilation/local import must not be lost.
++        # Keep the window visible until all owned workers finish; never kill
++        # an independent vault process (it may contain unsaved entries).
++        if self.closing:return
++        self.closing=True
++        self.root.title(self.tr("app_name")+f" · {VERSION} · "+self.tr("ui_closing"))
++        self.cert.disable()
++        self._finish_close()
++
++    def _finish_close(self):
++        if self.feed_network_stop is not None:self.feed_network_stop.set()
++        if self.clam_update_stop is not None:self.clam_update_stop.set()
++        if self.running:self.cancel()
++        # Do not destroy a modal dialog during a local write or user decision.
++        modal=self.root.grab_current() is not None
++        if not modal:
++            for window in (self.process_window,self.monitor_window):
++                if window is not None and not window.closing:window.close()
++        if (modal or self.isolation_busy or self.yara_busy or self.clam_connecting or
++                self.feed_busy or self.cert.busy or self.clam_update_stop is not None or
++                self.running or self.process_window is not None or self.monitor_window is not None):
+             self.update_status()
+-        if self.feed_network_stop is not None:
+-            self.feed_network_stop.set()
+-        if self.clam_update_stop is not None:
+-            self.clam_update_stop.set()
+-        if self.feed_busy or self.cert.busy or self.clam_update_stop is not None:
+-            self.root.after(200,self.close)
+-            return
+-        if self.process_window is not None:
+-            if not self.process_window.closing:
+-                self.process_window.close()
+-            self.root.after(200,self.close)
++            self.root.after(200,self._finish_close)
+             return
+-        if self.monitor_window is not None:
+-            if not self.monitor_window.closing:
+-                self.monitor_window.close()
+-            self.root.after(200,self.close)
+-        elif self.running:
+-            self.cancel()
+-            self.root.after(200,self.close)
+-        else:
+-            self.root.destroy()
++        self.root.destroy()
+ 
+ def main():
+     root=tk.Tk()
+diff --git a/desktop/auto_setup.py b/desktop/auto_setup.py
+new file mode 100644
+index 0000000..9399edb
+--- /dev/null
++++ b/desktop/auto_setup.py
+@@ -0,0 +1,54 @@
++"""Automatic local engine provisioning; network access requires explicit consent."""
++from __future__ import annotations
++
++from dataclasses import dataclass
++from shared.clam_update import update_database, UpdateResult
++from shared.clam_worker import managed_database
++from shared.managed_engine import prepare
++from shared.scanner import ClamAV
++
++
++@dataclass
++class SetupOptions:
++    network: bool | None = None
++    managed_clam: bool = True
++    clam_refresh: bool = True
++    cert: bool = True
++    yara: bool = True
++    ai: bool = True
++
++    @classmethod
++    def from_preferences(cls, data):
++        values = data.get("auto_protection_v1", {})
++        result = cls()
++        if isinstance(values, dict):
++            for key, value in values.items():
++                if key in vars(result) and type(value) is bool:
++                    setattr(result, key, value)
++        return result
++
++    def as_preferences(self):
++        return vars(self).copy()
++
++
++def provision_clam(network, refresh, stop):
++    """Attach a verified local engine, updating its managed DB only when allowed."""
++    try:
++        executable = prepare(network and refresh, stop)
++        if executable is None:
++            return None, UpdateResult("off")
++        if stop.is_set():
++            return None, UpdateResult("cancelled")
++        database = managed_database(create=True)
++        if update_database(executable, stop, probe=True, timeout=30).state != "probe_ok":
++            return None, UpdateResult("engine_setup_failed")
++        result = update_database(executable, stop) if network and refresh else UpdateResult("off")
++        if stop.is_set():
++            return None, UpdateResult("cancelled")
++        engine = ClamAV(executable, database=database)
++        return engine, result
++    except InterruptedError:
++        return None, UpdateResult("cancelled")
++    except Exception:
++        # Fixed token only: never disclose local paths or download redirect tokens.
++        return None, UpdateResult("engine_setup_failed")
+diff --git a/desktop/ui_copy.py b/desktop/ui_copy.py
+index 3d52578..ead27a0 100644
+--- a/desktop/ui_copy.py
++++ b/desktop/ui_copy.py
+@@ -17,3 +17,40 @@ _COPY = {
+     "zh": ("已准备好扫描", "本地分析 • 不上传文件", "扫描文件", "扫描文件夹", "已扫描"),
+ }
+ UI_STRINGS = {lang: dict(zip(_KEYS, values)) for lang, values in _COPY.items()}
++
++# New first-run consent/setup copy; keep the existing translations intact.
++_SETUP_KEYS = ("auto_title", "auto_enable", "auto_disable", "auto_retry", "auto_consent",
++               "clam_update_engine_setup", "clam_update_engine_setup_failed", "yara_starter", "yara_starter_failed")
++_SETUP = {
++    "pl": (
++        "Automatyczne przygotowanie ochrony", "Włącz automatyczną konfigurację",
++        "Wyłącz automatyczne pobieranie", "Ponów przygotowanie ClamAV",
++        "Czy automatycznie pobierać oficjalny silnik ClamAV i jego bazy sygnatur oraz Listę Ostrzeżeń CERT Polska? "
++        "Pierwsze pobranie może potrwać kilka minut i zużyć kilkaset MB. Przy kolejnych uruchomieniach program będzie sprawdzał aktualizacje w czasie pracy. "
++        "Dostawcy otrzymają adres IP i metadane żądań, ale nie Twoje pliki, skróty, wiadomości ani sprawdzane adresy. "
++        "Możesz wyłączyć pobieranie w Silnikach i bazach. Nie uruchamiamy monitorowania w tle i nie zastępujemy obecnego antywirusa.",
++        "Przygotowywanie oficjalnego ClamAV i bazy…",
++        "Nie udało się przygotować ClamAV. Sprawdź połączenie lub wybierz zaufany silnik ręcznie.",
++        "Wbudowane reguły YARA · sygnały do sprawdzenia",
++        "Wbudowane reguły YARA niedostępne — sprawdź instalację.",
++    ),
++    "en": (
++        "Automatic protection setup", "Enable automatic setup", "Disable automatic downloads", "Retry ClamAV setup",
++        "Automatically download the official ClamAV engine and signatures plus the CERT Polska warning list? "
++        "The first download may take several minutes and hundreds of MB. The app will check for updates during future sessions while open. "
++        "Providers receive your IP and request metadata, not your files, hashes, messages or checked addresses. "
++        "You can disable downloads in Engines and databases. No background monitoring is started; keep your existing antivirus enabled.",
++        "Preparing official ClamAV and signatures…",
++        "ClamAV setup failed. Check connectivity or select a trusted engine manually.",
++        "Bundled YARA rules · review signals",
++        "Bundled YARA rules unavailable — check installation.",
++    ),
++}
++for _lang, _strings in UI_STRINGS.items():
++    _strings.update(zip(_SETUP_KEYS, _SETUP.get(_lang, _SETUP["en"])))
++
++for _lang, _strings in UI_STRINGS.items():
++    _strings["yara_starter_enable"] = "Włącz wbudowane reguły YARA" if _lang == "pl" else "Enable bundled YARA rules"
++
++for _lang, _strings in UI_STRINGS.items():
++    _strings["ui_closing"] = "Zamykanie programu — proszę czekać…" if _lang == "pl" else "Closing application — please wait…"
+diff --git a/dev/build_windows.py b/dev/build_windows.py
+index e00bb78..055a4cc 100644
+--- a/dev/build_windows.py
++++ b/dev/build_windows.py
+@@ -89,7 +89,7 @@ def nsis_payload(target):
+     files=sorted(p for p in target.rglob("*") if p.is_file())
+     if not files or any(p.is_symlink() for p in target.rglob("*")):
+         raise ValueError("invalid preview payload")
+-    install=[];uninstall=[];directories=set();last=None
++    install=[];preflight=[];uninstall=[];directories=set();last=None
+     sep=chr(92)
+     def win_path(path):
+         return nsis(Path(path).as_posix().replace("/",sep))
+@@ -98,16 +98,95 @@ def nsis_payload(target):
+         parent=str(rel.parent)
+         dest="$INSTDIR" if parent=="." else "$INSTDIR"+sep+win_path(parent)
+         if dest!=last:
+-            install.append(f'SetOutPath "{dest}"');last=dest
+-        install.append(f'File "{nsis(str(p.resolve()))}"')
+-        uninstall.append(f'Delete "$INSTDIR{sep}{win_path(rel)}"')
++            install.extend([f'StrCpy $0 "{dest}"','ClearErrors',f'SetOutPath "{dest}"','IfErrors write_failed']);last=dest
++        destination=f"$INSTDIR{sep}{win_path(rel)}"
++        preflight.extend([f'StrCpy $0 "{destination}"','Call CheckWritable'])
++        install.extend([f'StrCpy $0 "{destination}"','ClearErrors',f'File "{nsis(str(p.resolve()))}"','IfErrors write_failed'])
++        uninstall.append(f'Delete "{destination}"')
+         directories.update(str(d) for d in rel.parents if str(d)!=".")
+     for d in sorted(directories,key=lambda d:(len(Path(d).parts),d),reverse=True):
+         uninstall.append(f'RMDir "$INSTDIR{sep}{win_path(d)}"')
+-    for name,rows in (("payload-install.nsh",install),("payload-uninstall.nsh",uninstall)):
++    for name,rows in (("payload-preflight.nsh",preflight),("payload-install.nsh",install),("payload-uninstall.nsh",uninstall)):
+         (ROOT/"installer"/name).write_text("\n".join(rows)+"\n",encoding="utf-8-sig")
+     return len(files)
+ 
++def locked_install_smoke(setup, directory):
++    """Simulate the customer's locked _bz2.pyd; no modification is allowed
++    before rejecting an upgrade. Only runs inside the disposable CI install."""
++    import ctypes
++    from ctypes import wintypes
++    kernel=ctypes.WinDLL("kernel32",use_last_error=True)
++    create=kernel.CreateFileW
++    create.argtypes=[wintypes.LPCWSTR,wintypes.DWORD,wintypes.DWORD,
++                     wintypes.LPVOID,wintypes.DWORD,wintypes.DWORD,wintypes.HANDLE]
++    create.restype=wintypes.HANDLE
++    close=kernel.CloseHandle
++    close.argtypes=[wintypes.HANDLE]
++    close.restype=wintypes.BOOL
++    target=directory/"_internal"/"_bz2.pyd"
++    assert target.is_file(), "Expected the actual bundled _bz2.pyd"
++    # Change an earlier-extracted known file in the CI fixture. Overwriting it
++    # would expose a preflight that ran only after the installation started.
++    earlier=directory/"README.md"
++    original=earlier.read_bytes()
++    earlier.write_bytes(original+b"\nCI BEFORE LOCKED UPDATE\n")
++    def snapshot():
++        return {p.relative_to(directory).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
++                for p in directory.rglob("*") if p.is_file()}
++    before=snapshot()
++    # Read sharing only denies write access, just as a busy runtime can do.
++    handle=create(str(target),0x80000000,1,None,3,0x80,None)
++    if handle==ctypes.c_void_p(-1).value:
++        raise ctypes.WinError(ctypes.get_last_error())
++    try:
++        proc=subprocess.run([str(setup),"/S","/LANG=1045",f"/D={directory}"],
++                            cwd=ROOT,timeout=180)
++        assert proc.returncode==3, f"Locked install returned {proc.returncode}, expected 3"
++    finally:
++        close(handle)
++    assert snapshot()==before, "Locked upgrade modified its installation directory"
++    print("Locked _bz2.pyd upgrade rejected before modifying any installed file")
++    # Also map the exact PE image as Windows does for loaded extensions,
++    # without invoking its initialization or executing any code from it.
++    load=kernel.LoadLibraryExW
++    load.argtypes=[wintypes.LPCWSTR,wintypes.HANDLE,wintypes.DWORD]
++    load.restype=wintypes.HMODULE
++    free=kernel.FreeLibrary
++    free.argtypes=[wintypes.HMODULE]
++    free.restype=wintypes.BOOL
++    module=load(str(target),None,1)  # DONT_RESOLVE_DLL_REFERENCES
++    if not module:
++        raise ctypes.WinError(ctypes.get_last_error())
++    try:
++        proc=subprocess.run([str(setup),"/S","/LANG=1033",f"/D={directory}"],
++                            cwd=ROOT,timeout=180)
++        assert proc.returncode==3, f"Mapped extension update returned {proc.returncode}, expected 3"
++    finally:
++        if not free(module):
++            raise ctypes.WinError(ctypes.get_last_error())
++    assert snapshot()==before, "Mapped extension upgrade modified the installation"
++    print("Mapped _bz2.pyd upgrade rejected before modifying any installed file")
++    # Keep a read-sharing lock during the beginning of a new install, then
++    # release it: setup should wait for the transient lock without user input.
++    import time
++    handle=create(str(target),0x80000000,1,None,3,0x80,None)
++    if handle==ctypes.c_void_p(-1).value:
++        raise ctypes.WinError(ctypes.get_last_error())
++    try:
++        proc=subprocess.Popen([str(setup),"/S","/LANG=1033",f"/D={directory}"],cwd=ROOT)
++        time.sleep(1.0)
++    finally:
++        close(handle)
++    with proc:
++        try:code=proc.wait(timeout=180)
++        except subprocess.TimeoutExpired:
++            proc.kill();proc.wait();raise
++        assert code==0, f"Transient lock update returned {code}"
++    assert earlier.read_bytes()==original
++    print("Upgrade succeeded with a transient _bz2.pyd lock released during setup")
++    return original
++
++
+ def main():
+     if os.name!="nt" or sys.maxsize<2**32 or len(sys.argv)!=2:
+         raise SystemExit("Windows x64 and a source ZIP path are required")
+@@ -152,7 +231,10 @@ def main():
+             # Same-channel overwrite (same candidate) and preservation of an
+             # unknown file across uninstall, not a production upgrade claim.
+             sentinel=directory/"user-note.txt";sentinel.write_text("harmless")
++            original_readme=locked_install_smoke(setup,directory)
+             run(setup,"/S","/LANG=1033",f"/D={directory}",timeout=180)
++            assert (directory/"README.md").read_bytes()==original_readme
++            print("Upgrade succeeded after releasing the locked library")
+             run(directory/"AI-Security-by-Paker.exe","--smoke-test",timeout=75,env=env)
+             run(directory/"Uninstall.exe","/S",timeout=150)
+             import time
+diff --git a/dev/export_installer.py b/dev/export_installer.py
+index 4bf2d90..87e1638 100644
+--- a/dev/export_installer.py
++++ b/dev/export_installer.py
+@@ -22,12 +22,19 @@ ERRORS={
+ "ru":("Требуется 64-разрядная Windows.","Выберите новую или пустую тестовую папку."),
+ "tr":("64 bit Windows gereklidir.","Yeni veya boş bir test klasörü seçin."),
+ "zh":("需要 64 位 Windows。","请选择新的或空的测试目录。")}
++# New conflict messages are localized in PL/EN; other languages use English.
++LOCKED={
++    "en":("A file cannot be updated. Close AI Security by Paker and wait for any active scan to finish, then choose Retry. If the problem persists, cancel and check file permissions.",
++          "A file could not be written. Setup stopped. Close the app and retry the installation; do not use an incomplete installation."),
++    "pl":("Nie można zaktualizować pliku. Zamknij Ochronę AI by Paker, poczekaj na zakończenie skanowania i wybierz Ponów próbę. Jeśli problem nie ustąpi, przerwij i sprawdź uprawnienia do pliku.",
++          "Nie udało się zapisać pliku. Instalacja została przerwana. Zamknij program i ponów instalację; nie używaj niekompletnej instalacji.")
++}
+ def esc(s):
+     if any(c in s for c in "\r\n\0"):raise ValueError("invalid NSIS string")
+     return s.replace("$","$$").replace('"','$\\"')
+ lines=["; Generated family name and preview messages. Do not edit by hand."]
+ for lang,nsis in NSIS.items():
+-    for key,value in (("T_APP",NAMES[lang]),("T_WARNING",STRINGS[lang]["warning"]),("T_X64",ERRORS[lang][0]),("T_DIRECTORY",ERRORS[lang][1])):
++    for key,value in (("T_APP",NAMES[lang]),("T_WARNING",STRINGS[lang]["warning"]),("T_X64",ERRORS[lang][0]),("T_DIRECTORY",ERRORS[lang][1]),("T_LOCKED",LOCKED.get(lang,LOCKED["en"])[0]),("T_WRITE_FAILED",LOCKED.get(lang,LOCKED["en"])[1])):
+         lines.append(f'LangString {key} ${{LANG_{nsis}}} "{esc(value)}"')
+ lines.append("!macro ClearPreviewShortcuts")
+ for name in sorted(set(NAMES.values())):
+diff --git a/dev/frozen_app.py b/dev/frozen_app.py
+index 514e316..46eed41 100644
+--- a/dev/frozen_app.py
++++ b/dev/frozen_app.py
+@@ -46,7 +46,7 @@ def smoke_test():
+         return False
+     try:
+         root.withdraw()
+-        app=App(root)
++        app=App(root,automatic_setup=False)
+         if (app._brand_image.width(),app._brand_image.height())!=(48,48):return 15
+         from desktop.i18n import LANGUAGES,STRINGS
+         for lang in LANGUAGES:
+@@ -79,10 +79,35 @@ def smoke_test():
+             if app.running or len(app.results)!=1 or app.results[0].state!="unknown":return 19
+             if not wait_visible(lambda: app.tree.winfo_ismapped() and app.details.winfo_ismapped()):return 20
+             if app.tr("scan_unknown_notice") not in app.status.cget("text"):return 21
++        # Exercise the default local engine startup in the actual packaged app;
++        # record a deliberate network opt-out, not a bypass of the consent check.
++        app.auto_options.network=False
++        app.auto_options.managed_clam=False
++        app.initial_protection()
++        deadline=time.monotonic()+15
++        while app.yara_busy and time.monotonic()<deadline:settle()
++        if app.yara_busy or app.yara is None or not app.ai_enabled.get():return 23
++        if app.cert.enabled or app.clam is not None or app.clam_update_stop is not None:return 24
++        if app.yara.scan(b"ordinary smoke fixture").state!="unknown":return 25
+         if errors:return 22
+-        print("Visible packaged dashboard, local scan and explicit unknown-result caveat passed")
++        print("Visible packaged dashboard, local scan, bundled YARA/AI startup with network opt-out passed")
++        # A real packaged YARA child is still starting when the X is clicked.
++        # The close request must survive and terminate the GUI without a
++        # modal completion popup or a new automatic provisioning task.
++        app.yara=None
++        app.enable_starter_yara()
++        if not app.yara_busy:return 26
++        destroyed=[]
++        root.bind("<Destroy>",lambda event:destroyed.append(True) if event.widget is root else None)
++        app.close()
++        if not app.closing:return 27
++        root.after(20000,root.quit)
++        root.mainloop()
++        if not destroyed or errors:return 28
++        print("Packaged app closed gracefully while real YARA worker was starting")
+     finally:
+-        root.destroy()
++        try:root.destroy()
++        except tk.TclError:pass
+     return 0
+ 
+ def main():
+diff --git a/dev/python315_smoke.py b/dev/python315_smoke.py
+index 87b9efa..6d4cad0 100644
+--- a/dev/python315_smoke.py
++++ b/dev/python315_smoke.py
+@@ -32,7 +32,7 @@ def main():
+             return False
+         try:
+             root.withdraw()
+-            app = App(root)
++            app = App(root,automatic_setup=False)
+             settle()
+             assert app.cert.enabled is False
+             assert app.clam is None and not app.clam_auto.get()
+diff --git a/dev/ui_visual_review.py b/dev/ui_visual_review.py
+index a25d354..46cb9b0 100644
+--- a/dev/ui_visual_review.py
++++ b/dev/ui_visual_review.py
+@@ -108,7 +108,7 @@ def main():
+             root.after(80,root.quit)
+             root.mainloop()
+         try:
+-            app=App(root);app.lang="pl";app.theme="dark";app.refresh()
++            app=App(root,automatic_setup=False);app.lang="pl";app.theme="dark";app.refresh()
+             print("App constructed",flush=True)
+             settle();settle()
+             left,top,right,bottom=primary_work_area(root)
+diff --git a/installer/brand.nsh b/installer/brand.nsh
+index 649d8f7..10f21f4 100644
+--- a/installer/brand.nsh
++++ b/installer/brand.nsh
+@@ -1,60 +1,88 @@
+ ﻿; Generated family name and preview messages. Do not edit by hand.
+ LangString T_APP ${LANG_ENGLISH} "AI Security by Paker"
+-LangString T_WARNING ${LANG_ENGLISH} "Early alpha · keep existing antivirus enabled. Local analysis; optional data downloads, no file uploads."
++LangString T_WARNING ${LANG_ENGLISH} "Beta test version · keep existing antivirus enabled. Local analysis; optional data downloads, no file uploads."
+ LangString T_X64 ${LANG_ENGLISH} "64-bit Windows required."
+ LangString T_DIRECTORY ${LANG_ENGLISH} "Choose a new or empty preview directory."
++LangString T_LOCKED ${LANG_ENGLISH} "A file cannot be updated. Close AI Security by Paker, including the separate password vault, and wait until the application exits completely. Then choose Retry. If the problem persists, cancel and check the Windows error code below."
++LangString T_WRITE_FAILED ${LANG_ENGLISH} "A file could not be written. Setup stopped. Close the app and retry the installation; do not use an incomplete installation."
+ LangString T_APP ${LANG_POLISH} "Ochrona AI by Paker"
+-LangString T_WARNING ${LANG_POLISH} "Wczesna alfa · pozostaw obecny antywirus włączony. Lokalna analiza, opcjonalne pobieranie baz; bez wysyłania plików."
++LangString T_WARNING ${LANG_POLISH} "Wersja testowa beta · pozostaw obecny antywirus włączony. Lokalna analiza; opcjonalne pobieranie baz, bez wysyłania plików."
+ LangString T_X64 ${LANG_POLISH} "Wymagany 64-bitowy Windows."
+ LangString T_DIRECTORY ${LANG_POLISH} "Wybierz nowy lub pusty folder wersji testowej."
++LangString T_LOCKED ${LANG_POLISH} "Nie można zaktualizować pliku. Zamknij Ochronę AI by Paker oraz osobne okno sejfu haseł. Poczekaj na całkowite zamknięcie programu i wybierz Ponów próbę. Jeśli problem nie ustąpi, przerwij i sprawdź kod błędu Windows poniżej."
++LangString T_WRITE_FAILED ${LANG_POLISH} "Nie udało się zapisać pliku. Instalacja została przerwana. Zamknij program i ponów instalację; nie używaj niekompletnej instalacji."
+ LangString T_APP ${LANG_GERMAN} "KI-Sicherheit by Paker"
+-LangString T_WARNING ${LANG_GERMAN} "Early alpha · keep existing antivirus enabled. Local analysis; optional data downloads, no file uploads."
++LangString T_WARNING ${LANG_GERMAN} "Beta test version · keep existing antivirus enabled. Local analysis; optional data downloads, no file uploads."
+ LangString T_X64 ${LANG_GERMAN} "64-Bit-Windows erforderlich."
+ LangString T_DIRECTORY ${LANG_GERMAN} "Wählen Sie einen neuen oder leeren Testordner."
++LangString T_LOCKED ${LANG_GERMAN} "A file cannot be updated. Close AI Security by Paker, including the separate password vault, and wait until the application exits completely. Then choose Retry. If the problem persists, cancel and check the Windows error code below."
++LangString T_WRITE_FAILED ${LANG_GERMAN} "A file could not be written. Setup stopped. Close the app and retry the installation; do not use an incomplete installation."
+ LangString T_APP ${LANG_FRENCH} "Sécurité IA by Paker"
+-LangString T_WARNING ${LANG_FRENCH} "Early alpha · keep existing antivirus enabled. Local analysis; optional data downloads, no file uploads."
++LangString T_WARNING ${LANG_FRENCH} "Beta test version · keep existing antivirus enabled. Local analysis; optional data downloads, no file uploads."
+ LangString T_X64 ${LANG_FRENCH} "Windows 64 bits requis."
+ LangString T_DIRECTORY ${LANG_FRENCH} "Choisissez un dossier de test nouveau ou vide."
++LangString T_LOCKED ${LANG_FRENCH} "A file cannot be updated. Close AI Security by Paker, including the separate password vault, and wait until the application exits completely. Then choose Retry. If the problem persists, cancel and check the Windows error code below."
++LangString T_WRITE_FAILED ${LANG_FRENCH} "A file could not be written. Setup stopped. Close the app and retry the installation; do not use an incomplete installation."
+ LangString T_APP ${LANG_SPANISH} "Seguridad IA by Paker"
+-LangString T_WARNING ${LANG_SPANISH} "Early alpha · keep existing antivirus enabled. Local analysis; optional data downloads, no file uploads."
++LangString T_WARNING ${LANG_SPANISH} "Beta test version · keep existing antivirus enabled. Local analysis; optional data downloads, no file uploads."
+ LangString T_X64 ${LANG_SPANISH} "Se requiere Windows de 64 bits."
+ LangString T_DIRECTORY ${LANG_SPANISH} "Elige una carpeta de prueba nueva o vacía."
++LangString T_LOCKED ${LANG_SPANISH} "A file cannot be updated. Close AI Security by Paker, including the separate password vault, and wait until the application exits completely. Then choose Retry. If the problem persists, cancel and check the Windows error code below."
++LangString T_WRITE_FAILED ${LANG_SPANISH} "A file could not be written. Setup stopped. Close the app and retry the installation; do not use an incomplete installation."
+ LangString T_APP ${LANG_ITALIAN} "Sicurezza IA by Paker"
+-LangString T_WARNING ${LANG_ITALIAN} "Early alpha · keep existing antivirus enabled. Local analysis; optional data downloads, no file uploads."
++LangString T_WARNING ${LANG_ITALIAN} "Beta test version · keep existing antivirus enabled. Local analysis; optional data downloads, no file uploads."
+ LangString T_X64 ${LANG_ITALIAN} "È richiesto Windows a 64 bit."
+ LangString T_DIRECTORY ${LANG_ITALIAN} "Scegli una cartella di prova nuova o vuota."
++LangString T_LOCKED ${LANG_ITALIAN} "A file cannot be updated. Close AI Security by Paker, including the separate password vault, and wait until the application exits completely. Then choose Retry. If the problem persists, cancel and check the Windows error code below."
++LangString T_WRITE_FAILED ${LANG_ITALIAN} "A file could not be written. Setup stopped. Close the app and retry the installation; do not use an incomplete installation."
+ LangString T_APP ${LANG_PORTUGUESEBR} "Segurança IA by Paker"
+-LangString T_WARNING ${LANG_PORTUGUESEBR} "Early alpha · keep existing antivirus enabled. Local analysis; optional data downloads, no file uploads."
++LangString T_WARNING ${LANG_PORTUGUESEBR} "Beta test version · keep existing antivirus enabled. Local analysis; optional data downloads, no file uploads."
+ LangString T_X64 ${LANG_PORTUGUESEBR} "É necessário Windows de 64 bits."
+ LangString T_DIRECTORY ${LANG_PORTUGUESEBR} "Escolha uma pasta de teste nova ou vazia."
++LangString T_LOCKED ${LANG_PORTUGUESEBR} "A file cannot be updated. Close AI Security by Paker, including the separate password vault, and wait until the application exits completely. Then choose Retry. If the problem persists, cancel and check the Windows error code below."
++LangString T_WRITE_FAILED ${LANG_PORTUGUESEBR} "A file could not be written. Setup stopped. Close the app and retry the installation; do not use an incomplete installation."
+ LangString T_APP ${LANG_DUTCH} "AI-beveiliging by Paker"
+-LangString T_WARNING ${LANG_DUTCH} "Early alpha · keep existing antivirus enabled. Local analysis; optional data downloads, no file uploads."
++LangString T_WARNING ${LANG_DUTCH} "Beta test version · keep existing antivirus enabled. Local analysis; optional data downloads, no file uploads."
+ LangString T_X64 ${LANG_DUTCH} "64-bits Windows vereist."
+ LangString T_DIRECTORY ${LANG_DUTCH} "Kies een nieuwe of lege testmap."
++LangString T_LOCKED ${LANG_DUTCH} "A file cannot be updated. Close AI Security by Paker, including the separate password vault, and wait until the application exits completely. Then choose Retry. If the problem persists, cancel and check the Windows error code below."
++LangString T_WRITE_FAILED ${LANG_DUTCH} "A file could not be written. Setup stopped. Close the app and retry the installation; do not use an incomplete installation."
+ LangString T_APP ${LANG_CZECH} "Zabezpečení AI by Paker"
+-LangString T_WARNING ${LANG_CZECH} "Early alpha · keep existing antivirus enabled. Local analysis; optional data downloads, no file uploads."
++LangString T_WARNING ${LANG_CZECH} "Beta test version · keep existing antivirus enabled. Local analysis; optional data downloads, no file uploads."
+ LangString T_X64 ${LANG_CZECH} "Je vyžadován 64bitový Windows."
+ LangString T_DIRECTORY ${LANG_CZECH} "Vyberte novou nebo prázdnou testovací složku."
++LangString T_LOCKED ${LANG_CZECH} "A file cannot be updated. Close AI Security by Paker, including the separate password vault, and wait until the application exits completely. Then choose Retry. If the problem persists, cancel and check the Windows error code below."
++LangString T_WRITE_FAILED ${LANG_CZECH} "A file could not be written. Setup stopped. Close the app and retry the installation; do not use an incomplete installation."
+ LangString T_APP ${LANG_SLOVAK} "Ochrana AI by Paker"
+-LangString T_WARNING ${LANG_SLOVAK} "Early alpha · keep existing antivirus enabled. Local analysis; optional data downloads, no file uploads."
++LangString T_WARNING ${LANG_SLOVAK} "Beta test version · keep existing antivirus enabled. Local analysis; optional data downloads, no file uploads."
+ LangString T_X64 ${LANG_SLOVAK} "Vyžaduje sa 64-bitový Windows."
+ LangString T_DIRECTORY ${LANG_SLOVAK} "Vyberte nový alebo prázdny testovací priečinok."
++LangString T_LOCKED ${LANG_SLOVAK} "A file cannot be updated. Close AI Security by Paker, including the separate password vault, and wait until the application exits completely. Then choose Retry. If the problem persists, cancel and check the Windows error code below."
++LangString T_WRITE_FAILED ${LANG_SLOVAK} "A file could not be written. Setup stopped. Close the app and retry the installation; do not use an incomplete installation."
+ LangString T_APP ${LANG_UKRAINIAN} "Захист ШІ by Paker"
+-LangString T_WARNING ${LANG_UKRAINIAN} "Early alpha · keep existing antivirus enabled. Local analysis; optional data downloads, no file uploads."
++LangString T_WARNING ${LANG_UKRAINIAN} "Beta test version · keep existing antivirus enabled. Local analysis; optional data downloads, no file uploads."
+ LangString T_X64 ${LANG_UKRAINIAN} "Потрібна 64-розрядна Windows."
+ LangString T_DIRECTORY ${LANG_UKRAINIAN} "Виберіть нову або порожню тестову папку."
++LangString T_LOCKED ${LANG_UKRAINIAN} "A file cannot be updated. Close AI Security by Paker, including the separate password vault, and wait until the application exits completely. Then choose Retry. If the problem persists, cancel and check the Windows error code below."
++LangString T_WRITE_FAILED ${LANG_UKRAINIAN} "A file could not be written. Setup stopped. Close the app and retry the installation; do not use an incomplete installation."
+ LangString T_APP ${LANG_RUSSIAN} "Защита ИИ by Paker"
+-LangString T_WARNING ${LANG_RUSSIAN} "Early alpha · keep existing antivirus enabled. Local analysis; optional data downloads, no file uploads."
++LangString T_WARNING ${LANG_RUSSIAN} "Beta test version · keep existing antivirus enabled. Local analysis; optional data downloads, no file uploads."
+ LangString T_X64 ${LANG_RUSSIAN} "Требуется 64-разрядная Windows."
+ LangString T_DIRECTORY ${LANG_RUSSIAN} "Выберите новую или пустую тестовую папку."
++LangString T_LOCKED ${LANG_RUSSIAN} "A file cannot be updated. Close AI Security by Paker, including the separate password vault, and wait until the application exits completely. Then choose Retry. If the problem persists, cancel and check the Windows error code below."
++LangString T_WRITE_FAILED ${LANG_RUSSIAN} "A file could not be written. Setup stopped. Close the app and retry the installation; do not use an incomplete installation."
+ LangString T_APP ${LANG_TURKISH} "YZ Güvenliği by Paker"
+-LangString T_WARNING ${LANG_TURKISH} "Early alpha · keep existing antivirus enabled. Local analysis; optional data downloads, no file uploads."
++LangString T_WARNING ${LANG_TURKISH} "Beta test version · keep existing antivirus enabled. Local analysis; optional data downloads, no file uploads."
+ LangString T_X64 ${LANG_TURKISH} "64 bit Windows gereklidir."
+ LangString T_DIRECTORY ${LANG_TURKISH} "Yeni veya boş bir test klasörü seçin."
++LangString T_LOCKED ${LANG_TURKISH} "A file cannot be updated. Close AI Security by Paker, including the separate password vault, and wait until the application exits completely. Then choose Retry. If the problem persists, cancel and check the Windows error code below."
++LangString T_WRITE_FAILED ${LANG_TURKISH} "A file could not be written. Setup stopped. Close the app and retry the installation; do not use an incomplete installation."
+ LangString T_APP ${LANG_SIMPCHINESE} "AI 安全防护 by Paker"
+-LangString T_WARNING ${LANG_SIMPCHINESE} "Early alpha · keep existing antivirus enabled. Local analysis; optional data downloads, no file uploads."
++LangString T_WARNING ${LANG_SIMPCHINESE} "Beta test version · keep existing antivirus enabled. Local analysis; optional data downloads, no file uploads."
+ LangString T_X64 ${LANG_SIMPCHINESE} "需要 64 位 Windows。"
+ LangString T_DIRECTORY ${LANG_SIMPCHINESE} "请选择新的或空的测试目录。"
++LangString T_LOCKED ${LANG_SIMPCHINESE} "A file cannot be updated. Close AI Security by Paker, including the separate password vault, and wait until the application exits completely. Then choose Retry. If the problem persists, cancel and check the Windows error code below."
++LangString T_WRITE_FAILED ${LANG_SIMPCHINESE} "A file could not be written. Setup stopped. Close the app and retry the installation; do not use an incomplete installation."
+ !macro ClearPreviewShortcuts
+   Delete "${GROUP}\AI Security by Paker.lnk"
+   Delete "${GROUP}\AI 安全防护 by Paker.lnk"
+diff --git a/installer/preview.nsi b/installer/preview.nsi
+index a2c4b91..52483de 100644
+--- a/installer/preview.nsi
++++ b/installer/preview.nsi
+@@ -34,7 +34,7 @@ Page custom LangPageShow LangPageLeave
+ !insertmacro MUI_PAGE_DIRECTORY
+ !insertmacro MUI_PAGE_INSTFILES
+ !define MUI_FINISHPAGE_RUN "$INSTDIR\AI-Security-by-Paker.exe"
+-!define MUI_FINISHPAGE_RUN_NOTCHECKED
++; Interactive finish page defaults to launching the app; user can uncheck.
+ !insertmacro MUI_PAGE_FINISH
+ !insertmacro MUI_UNPAGE_CONFIRM
+ !insertmacro MUI_UNPAGE_INSTFILES
+@@ -67,6 +67,41 @@ Function .onInit
+   Call LangParse
+ FunctionEnd
+ 
++; OPEN_EXISTING + exclusive write access, but no truncation or modification.
++; A loaded DLL/PYD, read-only file or other inaccessible payload stops the
++; upgrade before the first extraction. Do not terminate any user's processes.
++Function CheckWritable
++  retry_write_check:
++    StrCpy $3 12
++  try_write_check:
++    IfFileExists "$0" 0 writable_done
++    System::Call 'kernel32::CreateFileW(w r0, i 0x40000000, i 0, p 0, i 3, i 0x80, p 0) p .r1 ?e'
++    Pop $4
++    IntCmp $1 -1 blocked_write_check
++    System::Call 'kernel32::CloseHandle(p r1)'
++    Goto writable_done
++  blocked_write_check:
++    ; A process may still be shutting down, or a scanner may be briefly
++    ; reading a file. Bounded automatic retries; never force termination.
++    StrCmp $4 5 wait_write_check
++    StrCmp $4 32 wait_write_check
++    StrCmp $4 33 wait_write_check
++    StrCmp $4 1224 wait_write_check show_blocked
++  wait_write_check:
++    IntCmp $3 0 show_blocked
++    IntOp $3 $3 - 1
++    Sleep 250
++    Goto try_write_check
++  show_blocked:
++    DetailPrint "$0 (Win32: $4)"
++    IfSilent blocked_abort
++    MessageBox MB_ICONEXCLAMATION|MB_RETRYCANCEL "$(T_LOCKED)$\r$\n$\r$\n$0$\r$\nWin32: $4" IDRETRY retry_write_check
++  blocked_abort:
++    SetErrorLevel 3
++    Abort
++  writable_done:
++FunctionEnd
++
+ Section "Preview"
+   SetShellVarContext current
+   ; An existing nonempty directory is not an update target unless it contains
+@@ -85,13 +120,38 @@ Section "Preview"
+     SetErrorLevel 2
+     Abort
+   install:
++    ; Check every existing file that we will overwrite, including installer
++    ; metadata. The generated list is exact, not a recursive scan of user data.
++    !include "payload-preflight.nsh"
++    StrCpy $0 "$INSTDIR\paker-security-preview.id"
++    Call CheckWritable
++    StrCpy $0 "$INSTDIR\Uninstall.exe"
++    Call CheckWritable
++    ; A file may become locked after the preflight. NSIS try-mode sets an
++    ; error flag on skipped writes; each operation immediately checks it.
++    ; Never offer an Ignore option or register an incomplete install as OK.
++    SetOverwrite try
++    StrCpy $0 "$INSTDIR"
++    ClearErrors
+     SetOutPath "$INSTDIR"
++    IfErrors write_failed
+     !include "payload-install.nsh"
++    StrCpy $0 "$INSTDIR"
++    ClearErrors
+     SetOutPath "$INSTDIR"
+-    FileOpen $0 "$INSTDIR\paker-security-preview.id" w
+-    FileWrite $0 "PAKER-SECURITY-NSIS-PREVIEW-1"
+-    FileClose $0
+-    WriteUninstaller "$INSTDIR\Uninstall.exe"
++    IfErrors write_failed
++    StrCpy $0 "$INSTDIR\paker-security-preview.id"
++    ClearErrors
++    FileOpen $2 "$0" w
++    IfErrors write_failed
++    FileWrite $2 "PAKER-SECURITY-NSIS-PREVIEW-1"
++    IfErrors marker_write_failed
++    FileClose $2
++    IfErrors write_failed
++    StrCpy $0 "$INSTDIR\Uninstall.exe"
++    ClearErrors
++    WriteUninstaller "$0"
++    IfErrors write_failed
+     CreateDirectory "${GROUP}"
+     !insertmacro ClearPreviewShortcuts
+     CreateShortCut "${GROUP}\$(T_APP).lnk" "$INSTDIR\AI-Security-by-Paker.exe"
+@@ -103,6 +163,16 @@ Section "Preview"
+     WriteRegStr HKCU "${KEY}" "UninstallString" '"$INSTDIR\Uninstall.exe"'
+     WriteRegDWORD HKCU "${KEY}" "NoModify" 1
+     WriteRegDWORD HKCU "${KEY}" "NoRepair" 1
++    Goto install_done
++  marker_write_failed:
++    FileClose $2
++  write_failed:
++    IfSilent write_abort
++    MessageBox MB_ICONSTOP "$(T_WRITE_FAILED)$\r$\n$\r$\n$0"
++  write_abort:
++    SetErrorLevel 4
++    Abort
++  install_done:
+ SectionEnd
+ 
+ Section "Uninstall"
+diff --git a/shared/managed_engine.py b/shared/managed_engine.py
+new file mode 100644
+index 0000000..646015e
+--- /dev/null
++++ b/shared/managed_engine.py
+@@ -0,0 +1,248 @@
++"""Install the pinned official portable ClamAV package in a private local cache.
++
++No administrator, shell, service or upload. Fail closed on an unexpected cache,
++archive layout or digest. Only the application's exact upstream ZIP is trusted.
++GPL-3.0-only.
++"""
++from __future__ import annotations
++
++import hashlib
++import os
++from pathlib import Path, PurePosixPath
++import shutil
++import stat
++import tempfile
++import time
++from urllib.parse import urlsplit
++from urllib.request import build_opener, HTTPRedirectHandler, ProxyHandler, Request
++import zipfile
++
++from .windows_paths import windows_part_is_reserved
++
++VERSION = "1.5.5"
++URL = f"https://github.com/Cisco-Talos/clamav/releases/download/clamav-{VERSION}/clamav-{VERSION}.win.x64.zip"
++SHA256 = "90169f5e551010bfbd0208b50d9b2fa8988ef396cccbd46b0cc8cae03e22a4a4"
++HOSTS = {"github.com", "release-assets.githubusercontent.com", "objects.githubusercontent.com", "github-releases.githubusercontent.com"}
++MAX_ARCHIVE = 300 * 1024**2
++MAX_EXPANDED = 4 * 1024**3
++MAX_RUNTIME = 2 * 1024**3
++MAX_ITEMS = 4096
++CHUNK = 1024**2
++
++
++def stopped(stop):
++    if stop is not None and stop.is_set():
++        raise InterruptedError("cancelled")
++
++
++def plain(path, directory=False):
++    s = path.lstat()
++    if getattr(s, "st_file_attributes", 0) & 0x400 or not (
++        stat.S_ISDIR(s.st_mode) if directory else stat.S_ISREG(s.st_mode) and s.st_nlink == 1
++    ):
++        raise ValueError("unsafe_engine_cache")
++    return s
++
++
++def safe_url(url):
++    p = urlsplit(url)
++    return p.scheme == "https" and p.hostname in HOSTS and p.netloc == p.hostname and not p.fragment
++
++
++class OfficialRedirect(HTTPRedirectHandler):
++    def redirect_request(self, req, fp, code, msg, headers, newurl):
++        if not safe_url(newurl):
++            raise ValueError("unexpected_download_redirect")
++        return super().redirect_request(req, fp, code, msg, headers, newurl)
++
++
++def download(target, stop):
++    opener = build_opener(ProxyHandler({}), OfficialRedirect())
++    h = hashlib.sha256()
++    total = 0
++    deadline = time.monotonic() + 300
++    stopped(stop)
++    with opener.open(Request(URL, headers={"User-Agent": "PakerSecurity/ClamAV-bootstrap"}), timeout=20) as response:
++        if not safe_url(response.geturl()):
++            raise ValueError("unexpected_download_host")
++        length = response.headers.get("Content-Length")
++        if length is not None and not 0 < int(length) <= MAX_ARCHIVE:
++            raise ValueError("archive_size")
++        with target.open("xb") as file:
++            while True:
++                stopped(stop)
++                if time.monotonic() > deadline:
++                    raise TimeoutError("download_timeout")
++                block = response.read(CHUNK)
++                if not block:
++                    break
++                total += len(block)
++                if total > MAX_ARCHIVE:
++                    raise ValueError("archive_size")
++                h.update(block)
++                file.write(block)
++    if not total or h.hexdigest() != SHA256:
++        raise ValueError("archive_digest")
++
++
++def digest_stream(file, stop):
++    h = hashlib.sha256()
++    while True:
++        stopped(stop)
++        block = file.read(CHUNK)
++        if not block:
++            return h.hexdigest()
++        h.update(block)
++
++
++def manifest(z):
++    """Validate all archive names before writing anything, including Windows aliases."""
++    dirs = set()
++    explicit = set()
++    files = {}
++    casing = {}
++    size = 0
++    if not 0 < len(z.infolist()) <= MAX_ITEMS:
++        raise ValueError("archive_items")
++    for item in z.infolist():
++        name = item.orig_filename
++        # zipfile can normalize backslashes on Windows and truncate at NUL.
++        # Validate the original name, not just its normalized representation.
++        if name != item.filename:
++            raise ValueError("archive_path")
++        raw = name[:-1] if item.is_dir() else name
++        parts = raw.split("/")
++        if (not raw or "\\" in name or any(
++            not part or part in (".", "..") or windows_part_is_reserved(part)
++            or any(ord(c) < 32 or c in '<>:"|?*' for c in part) for part in parts
++        ) or len(raw)>240 or item.flag_bits & 1):
++            raise ValueError("archive_path")
++        mode = stat.S_IFMT(item.external_attr >> 16)
++        if mode not in (0, stat.S_IFDIR if item.is_dir() else stat.S_IFREG):
++            raise ValueError("archive_type")
++        path = PurePosixPath(raw)
++        for part in (path, *path.parents):
++            if part == PurePosixPath("."):
++                continue
++            key = str(part).casefold()
++            if key in casing and casing[key] != part:
++                raise ValueError("archive_alias")
++            casing[key] = part
++        if path in explicit:
++            raise ValueError("archive_duplicate")
++        explicit.add(path)
++        dirs.update(p for p in path.parents if p != PurePosixPath("."))
++        if item.is_dir():
++            dirs.add(path)
++        else:
++            size += item.file_size
++            if size > MAX_EXPANDED:
++                raise ValueError("archive_expanded_size")
++            files[path] = item
++    if dirs.intersection(files):
++        raise ValueError("archive_collision")
++    engines = [p for p in files if p.name.lower() == "clamscan.exe"]
++    if len(engines) != 1 or engines[0].with_name("freshclam.exe") not in files:
++        raise ValueError("archive_layout")
++    # Preserve the vendor's complete directory layout, including certificate
++    # stores, configuration, libraries and notices. Only omit Windows debug
++    # symbol files; they are not needed to execute the engine or FreshClam.
++    # The original verified ZIP still retains all of them.
++    engine = engines[0]
++    runtime = {p: item for p, item in files.items() if p.suffix.lower() != ".pdb"}
++    if sum(item.file_size for item in runtime.values()) > MAX_RUNTIME:
++        raise ValueError("archive_runtime_size")
++    runtime_dirs = {parent for p in runtime for parent in p.parents if parent != PurePosixPath(".")}
++    return runtime_dirs, runtime, engine
++
++
++def verify_package(root, stop=None, *, extract=False):
++    plain(root, True)
++    archive, payload = root / "clamav.zip", root / "payload"
++    if not 0 < plain(archive).st_size <= MAX_ARCHIVE:
++        raise ValueError("archive_size")
++    if set(p.name for p in root.iterdir()) != ({"clamav.zip"} if extract else {"clamav.zip", "payload"}):
++        raise ValueError("unexpected_engine_entry")
++    # Verify and parse the same open archive.
++    with archive.open("rb") as f:
++        if digest_stream(f, stop) != SHA256:
++            raise ValueError("archive_digest")
++        f.seek(0)
++        with zipfile.ZipFile(f) as z:
++            dirs, files, engine = manifest(z)
++            if extract:
++                if shutil.disk_usage(root).free < sum(item.file_size for item in files.values()) + 64 * CHUNK:
++                    raise OSError("insufficient_engine_disk_space")
++                payload.mkdir()
++                for path in sorted(dirs, key=lambda p: len(p.parts)):
++                    stopped(stop)
++                    (payload / path).mkdir()
++                for path, item in files.items():
++                    stopped(stop)
++                    with z.open(item) as source, (payload / path).open("xb") as dest:
++                        while block := source.read(CHUNK):
++                            stopped(stop)
++                            dest.write(block)
++            plain(payload, True)
++            # Refuse extra DLLs/configuration files as well as replaced binaries.
++            expected = dirs | set(files)
++            seen = set()
++            def walk(directory, relative):
++                for entry in directory.iterdir():
++                    stopped(stop)
++                    path = relative / entry.name
++                    if path not in expected or path in seen:
++                        raise ValueError("unexpected_engine_entry")
++                    seen.add(path)
++                    plain(entry, path in dirs)
++                    if path in dirs:
++                        walk(entry, path)
++                    else:
++                        item = files[path]
++                        if entry.stat().st_size != item.file_size:
++                            raise ValueError("engine_file_size")
++                        with entry.open("rb") as actual, z.open(item) as original:
++                            if digest_stream(actual, stop) != digest_stream(original, stop):
++                                raise ValueError("engine_file_digest")
++            walk(payload, PurePosixPath("."))
++            if seen != expected:
++                raise ValueError("missing_engine_entry")
++            return payload / engine
++
++
++def provision(root, allow_download=False, stop=None):
++    """Root is an already validated local directory. Never replace an existing cache."""
++    plain(root, True)
++    target = root / ("clamav-engine-" + VERSION)
++    stopped(stop)
++    if os.path.lexists(target):
++        return verify_package(target, stop)
++    if not allow_download:
++        return None
++    stage = Path(tempfile.mkdtemp(prefix="clamav-stage-", dir=root))
++    try:
++        download(stage / "clamav.zip", stop)
++        verify_package(stage, stop, extract=True)
++        stopped(stop)
++        # On Windows rename cannot replace an existing directory.
++        try:
++            stage.rename(target)
++        except FileExistsError:
++            pass
++        return verify_package(target, stop)
++    finally:
++        if stage.exists():
++            shutil.rmtree(stage)
++
++
++def prepare(allow_download, stop=None):
++    if os.name != "nt":
++        return None
++    from .clam_worker import local_path
++    root = local_path(os.environ["LOCALAPPDATA"], directory=True) / "Security-by-Paker"
++    root.mkdir(exist_ok=True)
++    local_path(str(root), directory=True)
++    executable = provision(root, allow_download, stop)
++    if executable is not None:
++        local_path(str(executable))
++    return executable
+diff --git a/shared/starter_rules.py b/shared/starter_rules.py
+new file mode 100644
+index 0000000..b806836
+--- /dev/null
++++ b/shared/starter_rules.py
+@@ -0,0 +1,23 @@
++"""Paker-authored, review-only starter rules; not a malware signature database."""
++RULES = br'''
++rule Paker_Suspicious_Combined_PowerShell_Options {
++    meta:
++        description = "Review combination of encoded command and hidden window"
++    strings:
++        $shell = "powershell" ascii wide nocase
++        $encoded = "-encodedcommand" ascii wide nocase
++        $hidden = "-windowstyle hidden" ascii wide nocase
++    condition:
++        all of them
++}
++rule Paker_Suspicious_Script_Download_Execution {
++    meta:
++        description = "Review script containing a download and dynamic execution"
++    strings:
++        $download = "DownloadString(" ascii wide nocase
++        $expression = "Invoke-Expression" ascii wide nocase
++        $network = "http" ascii wide nocase
++    condition:
++        all of them
++}
++'''
+diff --git a/tests/test_auto_setup.py b/tests/test_auto_setup.py
+new file mode 100644
+index 0000000..61f552f
+--- /dev/null
++++ b/tests/test_auto_setup.py
+@@ -0,0 +1,103 @@
++import os
++import queue
++import threading
++import unittest
++from unittest.mock import Mock, patch
++
++from desktop.app import App
++from desktop.auto_setup import SetupOptions, provision_clam
++from shared.clam_update import UpdateResult
++from shared.starter_rules import RULES
++from shared.yara_adapter import YaraEngine
++import importlib.util
++
++
++class AutomaticSetupTests(unittest.TestCase):
++    def fake(self, options=None):
++        app=App.__new__(App)
++        app.auto_options=options or SetupOptions()
++        app.root=Mock();app.store=Mock();app.update_status=Mock()
++        app.tr=lambda s:s
++        app.cert=Mock(enabled=False)
++        app.pending=queue.Queue()
++        app.ai_enabled=Mock()
++        app.running=app.closing=app.isolation_busy=app.yara_busy=app.feed_busy=app.clam_connecting=False
++        app.monitor_window=app.clam=app.clam_update_stop=app.yara=None
++        app.clam_auto=Mock()
++        return app
++
++    def test_strict_preferences(self):
++        self.assertIsNone(SetupOptions.from_preferences({"auto_protection_v1":{"network":"yes"}}).network)
++        opts=SetupOptions.from_preferences({"auto_protection_v1":{"network":True,"yara":False,"cert":False}})
++        self.assertTrue(opts.network)
++        self.assertFalse(opts.yara);self.assertFalse(opts.cert)
++        self.assertEqual(SetupOptions.from_preferences({"auto_protection_v1":opts.as_preferences()}),opts)
++
++    @patch("desktop.app.demo_model")
++    @patch("desktop.app.messagebox.askyesno",return_value=False)
++    @patch("desktop.app.threading.Thread")
++    def test_decline_starts_only_local_rules(self,thread,ask,model):
++        app=self.fake()
++        app.begin_auto_setup=Mock()
++        with patch("desktop.app.os.name","nt"):
++            app.initial_protection()
++        self.assertIs(app.auto_options.network,False)
++        app.cert.enable.assert_not_called()
++        app.ai_enabled.set.assert_called_once_with(True)
++        self.assertTrue(app.yara_busy)
++        thread.assert_called_once()
++
++    @patch("desktop.app.demo_model")
++    @patch("desktop.app.threading.Thread")
++    @patch("desktop.app.messagebox.askyesno")
++    def test_saved_opt_in_reused_and_individual_opt_out_respected(self,ask,thread,model):
++        app=self.fake(SetupOptions(network=True,cert=False,yara=False,ai=False))
++        app.begin_auto_setup=Mock()
++        with patch("desktop.app.os.name","nt"):app.initial_protection()
++        ask.assert_not_called();thread.assert_not_called();app.cert.enable.assert_not_called()
++        model.assert_not_called();app.begin_auto_setup.assert_called_once()
++
++    def test_revoke_stops_network_and_persists(self):
++        app=self.fake(SetupOptions(network=True))
++        with patch("desktop.app.os.name","nt"):app.toggle_auto_setup()
++        app.clam_auto.set.assert_called_once_with(False)
++        app.cert.disable.assert_called_once()
++        self.assertFalse(app.auto_options.network)
++        app.store.assert_called_once()
++
++    @patch("desktop.auto_setup.prepare",return_value="fixture/clamscan.exe")
++    @patch("desktop.auto_setup.managed_database",return_value="fixture/db")
++    @patch("desktop.auto_setup.update_database",return_value=UpdateResult("probe_ok"))
++    @patch("desktop.auto_setup.ClamAV")
++    def test_cached_install_without_network_only_probes(self,clam,updater,db,prepare):
++        stop=threading.Event()
++        engine,result=provision_clam(False,True,stop)
++        self.assertIs(engine,clam.return_value)
++        self.assertEqual(result.state,"off")
++        prepare.assert_called_once_with(False,stop)
++        updater.assert_called_once_with("fixture/clamscan.exe",stop,probe=True,timeout=30)
++
++    @patch("desktop.auto_setup.prepare",return_value="fixture/clamscan.exe")
++    @patch("desktop.auto_setup.managed_database",return_value="fixture/db")
++    @patch("desktop.auto_setup.update_database",side_effect=[UpdateResult("probe_ok"),UpdateResult("current","fixture/db")])
++    @patch("desktop.auto_setup.ClamAV")
++    def test_opt_in_updates_managed_db(self,clam,updater,db,prepare):
++        stop=threading.Event()
++        engine,result=provision_clam(True,True,stop)
++        self.assertIs(engine,clam.return_value)
++        self.assertEqual(result.state,"current")
++        prepare.assert_called_once_with(True,stop)
++        self.assertEqual(updater.call_count,2)
++
++    @patch("desktop.auto_setup.prepare",side_effect=ValueError("private path"))
++    def test_error_does_not_activate_engine_or_expose_path(self,prepare):
++        engine,result=provision_clam(True,True,threading.Event())
++        self.assertIsNone(engine)
++        self.assertEqual(result.state,"engine_setup_failed")
++
++    @unittest.skipUnless(importlib.util.find_spec("yara"),"real YARA dependency missing")
++    def test_real_bundled_rules_review_not_detection(self):
++        engine=YaraEngine(RULES)
++        self.assertEqual(engine.scan(b"ordinary document").state,"unknown")
++        # Inert text fixture, never executed.
++        self.assertEqual(engine.scan(b"powershell -encodedcommand -windowstyle hidden").state,"review")
+diff --git a/tests/test_feeds.py b/tests/test_feeds.py
+index 7f38367..e89ead5 100644
+--- a/tests/test_feeds.py
++++ b/tests/test_feeds.py
+@@ -195,7 +195,7 @@ class FeedUIStateTests(unittest.TestCase):
+         w=App.__new__(App)
+         w.clam_update_stop=None;w.clam_connecting=False
+         w.root=Mock()
+-        w.running=w.yara_busy=w.isolation_busy=w.feed_busy=False
++        w.closing=w.running=w.yara_busy=w.isolation_busy=w.feed_busy=False
+         w.monitor_window=None
+         w.feed_store=Mock()
+         w.feed=None
+diff --git a/tests/test_managed_engine.py b/tests/test_managed_engine.py
+new file mode 100644
+index 0000000..2da3663
+--- /dev/null
++++ b/tests/test_managed_engine.py
+@@ -0,0 +1,123 @@
++"""Offline regression tests for default engine provisioning."""
++import hashlib
++import io
++import os
++from pathlib import Path
++import tempfile
++import threading
++import unittest
++from unittest.mock import patch
++import zipfile
++
++from shared import managed_engine as me
++
++
++class PackageTests(unittest.TestCase):
++    def archive(self, files=None):
++        output=io.BytesIO()
++        with zipfile.ZipFile(output,"w") as z:
++            for filename,content in (files if files is not None else {
++                    "clamav/clamscan.exe":b"synthetic executable fixture",
++                    "clamav/freshclam.exe":b"synthetic updater fixture",
++                    "clamav/engine.dll":b"synthetic library fixture"}).items():
++                z.writestr(filename,content)
++        return output.getvalue()
++
++    def install(self, root, data):
++        def fake_download(path,stop):
++            path.write_bytes(data)
++        with patch.object(me,"SHA256",hashlib.sha256(data).hexdigest()),patch.object(me,"download",side_effect=fake_download):
++            path=me.provision(root,True)
++            self.assertEqual(me.provision(root,False),path)
++            return path
++
++    def test_no_consent_no_download(self):
++        with tempfile.TemporaryDirectory() as tmp,patch.object(me,"download") as download:
++            self.assertIsNone(me.provision(Path(tmp),False))
++            download.assert_not_called()
++
++    def test_correct_pinned_archive_can_be_reused_offline(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            p=self.install(Path(tmp),self.archive())
++            self.assertEqual(p.name,"clamscan.exe")
++            self.assertTrue(p.is_file())
++
++    def test_extract_only_verified_runtime(self):
++        data=self.archive({"clamav/clamscan.exe":b"x","clamav/freshclam.exe":b"x",
++                           "clamav/engine.dll":b"x","clamav/debug.pdb":b"debug",
++                           "docs/readme.txt":b"documentation"})
++        with tempfile.TemporaryDirectory() as tmp:
++            p=self.install(Path(tmp),data)
++            self.assertTrue(p.with_name("engine.dll").is_file())
++            self.assertFalse(p.with_name("debug.pdb").exists())
++            self.assertTrue((p.parent.parent/"docs"/"readme.txt").is_file())
++
++    def test_wrong_digest_no_cache_published(self):
++        with tempfile.TemporaryDirectory() as tmp, patch.object(me,"download",side_effect=lambda p,s:p.write_bytes(self.archive())):
++            with self.assertRaisesRegex(ValueError,"archive_digest"):
++                me.provision(Path(tmp),True)
++            self.assertEqual(list(Path(tmp).iterdir()),[])
++
++    def test_tampering_and_unexpected_dll_refused_without_replacement(self):
++        data=self.archive()
++        for change in ("modified","extra","missing"):
++            with self.subTest(change=change),tempfile.TemporaryDirectory() as tmp:
++                root=Path(tmp);p=self.install(root,data)
++                if change=="modified":p.write_bytes(b"tampered")
++                elif change=="extra":(p.parent/"unexpected.dll").write_bytes(b"not trusted")
++                else:(p.parent/"engine.dll").unlink()
++                with patch.object(me,"SHA256",hashlib.sha256(data).hexdigest()),patch.object(me,"download") as download:
++                    with self.assertRaises(ValueError):
++                        me.provision(root,True)
++                    download.assert_not_called()
++
++    def test_windows_unsafe_layout(self):
++        for name in ("../escape","/absolute","x:stream","nested/CON.txt","foo./a","case/DLL.dll"):
++            files={"clamscan.exe":b"x","freshclam.exe":b"x","case/dll.dll":b"x",name:b"x"}
++            with self.subTest(name=name),zipfile.ZipFile(io.BytesIO(self.archive(files))) as z:
++                with self.assertRaises(ValueError):me.manifest(z)
++
++    def test_raw_backslash_and_nul_not_hidden_by_zipfile_normalization(self):
++        clean=self.archive({"clamscan.exe":b"x","freshclam.exe":b"x","a/b":b"x"})
++        for raw in (b"a\\b",b"a\0b"):
++            # Patch the name bytes in local and central headers, avoiding the
++            # platform-specific ZipInfo writer normalization.
++            with self.subTest(raw=raw),zipfile.ZipFile(io.BytesIO(clean.replace(b"a/b",raw))) as z:
++                with self.assertRaises(ValueError):me.manifest(z)
++
++    def test_cancel_no_download(self):
++        event=threading.Event();event.set()
++        with tempfile.TemporaryDirectory() as tmp,patch.object(me,"download") as download:
++            with self.assertRaises(InterruptedError):me.provision(Path(tmp),True,event)
++            download.assert_not_called()
++
++    def test_redirect_is_restricted(self):
++        self.assertTrue(me.safe_url(me.URL))
++        self.assertTrue(me.safe_url("https://release-assets.githubusercontent.com/asset?token=temporary"))
++        for url in ("http://github.com/x","https://github.com.evil.example/a","https://evil@github.com/x",
++                    "https://github.com:443/x","https://example.org/a","file:///tmp/a"):
++            self.assertFalse(me.safe_url(url))
++
++    def test_actual_official_archive_if_ci_fixture_available(self):
++        fixture=os.environ.get("PAKER_CI_CLAM_ARCHIVE")
++        if not fixture:self.skipTest("official Windows ZIP is tested in Windows CI")
++        import shutil
++        with tempfile.TemporaryDirectory() as tmp:
++            root=Path(tmp)
++            with patch.object(me,"download",side_effect=lambda p,s:shutil.copyfile(fixture,p)):
++                path=me.provision(root,True)
++                self.assertEqual(me.provision(root,False),path)
++                self.assertTrue(path.with_name("freshclam.exe").is_file())
++                if os.name=="nt":
++                    from shared.clam_update import update_database
++                    from shared.scanner import ClamAV
++                    self.assertEqual(update_database(path,probe=True,timeout=30).state,"probe_ok")
++                    database=root/"synthetic-db";database.mkdir()
++                    marker=b"PAKER-HARMLESS-INTEGRATION-MARKER-932753"
++                    (database/"synthetic.ndb").write_text("Paker.CI.Harmless:0:*:"+marker.hex()+"\n",encoding="ascii")
++                    sample=root/"marker.txt";sample.write_bytes(marker)
++                    evidence=ClamAV(path,database=database,timeout=60).scan(sample)
++                    if evidence.state!="detected" and os.environ.get("PAKER_CI_CLAMSCAN"):
++                        original=ClamAV(Path(os.environ["PAKER_CI_CLAMSCAN"]),database=database,timeout=60).scan(sample)
++                        self.fail(f"Provisioned: {evidence!r}; unmodified fixture: {original!r}")
++                    self.assertEqual(evidence.state,"detected",repr(evidence))
+diff --git a/tests/test_network_feeds.py b/tests/test_network_feeds.py
+index 1fcd196..44fd0cf 100644
+--- a/tests/test_network_feeds.py
++++ b/tests/test_network_feeds.py
+@@ -300,6 +300,7 @@ class SessionTests(unittest.TestCase):
+ class NetworkUIStateTests(unittest.TestCase):
+     def fake(self):
+         from desktop.app import App
++        from desktop.auto_setup import SetupOptions
+         app=App.__new__(App)
+         app.clam_update_stop=None;app.clam_connecting=False
+         app.root=Mock()
+@@ -312,6 +313,7 @@ class NetworkUIStateTests(unittest.TestCase):
+         app.pending=queue.Queue()
+         app.tr=lambda k: STRINGS["pl"].get(k,k)
+         app.update_status=Mock();app.cert_status=Mock()
++        app.auto_options=SetupOptions();app.store=Mock()
+         return app
+     def test_explicit_warning_list_consent(self):
+         app=self.fake()
+diff --git a/tests/test_paker_standard.py b/tests/test_paker_standard.py
+index 552b83e..d472d4e 100644
+--- a/tests/test_paker_standard.py
++++ b/tests/test_paker_standard.py
+@@ -99,5 +99,15 @@ class PakerStandardTests(unittest.TestCase):
+             (payload/'nested'/'note.txt').write_text('test')
+             with patch.object(build_windows,'ROOT',root):
+                 self.assertEqual(build_windows.nsis_payload(payload),2)
++            preflight=(root/'installer/payload-preflight.nsh').read_text(encoding='utf-8-sig').splitlines()
++            self.assertEqual(preflight, ['StrCpy $0 "$INSTDIR\\app.exe"','Call CheckWritable',
++                                         'StrCpy $0 "$INSTDIR\\nested\\note.txt"','Call CheckWritable'])
++            self.assertLess(script.index('!include "payload-preflight.nsh"'),script.index('!include "payload-install.nsh"'))
++            self.assertIn('SetOverwrite try',script)
++            install=(root/'installer/payload-install.nsh').read_text(encoding='utf-8-sig').splitlines()
++            for i,line in enumerate(install):
++                if line.startswith(('File ','SetOutPath ')):
++                    self.assertEqual(install[i-1],'ClearErrors')
++                    self.assertEqual(install[i+1],'IfErrors write_failed')
+             lines=(root/'installer/payload-uninstall.nsh').read_text(encoding='utf-8-sig').splitlines()
+             self.assertEqual(set(lines),{'Delete "$INSTDIR\\app.exe"','Delete "$INSTDIR\\nested\\note.txt"','RMDir "$INSTDIR\\nested"'})
+diff --git a/tests/test_shutdown.py b/tests/test_shutdown.py
+new file mode 100644
+index 0000000..f118d93
+--- /dev/null
++++ b/tests/test_shutdown.py
+@@ -0,0 +1,100 @@
++"""Closing the UI must wait for active work rather than ignore the X."""
++import queue
++import threading
++import unittest
++from unittest.mock import Mock, patch
++
++from desktop.app import App
++
++
++class ShutdownTests(unittest.TestCase):
++    def app(self):
++        app=App.__new__(App)
++        app.root=Mock()
++        app.root.grab_current.return_value=None
++        app.tr=lambda s:s
++        app.update_status=Mock()
++        app.pending=queue.Queue()
++        app.cert=Mock(busy=False)
++        app.stop=threading.Event()
++        app.closing=app.running=app.yara_busy=app.feed_busy=app.clam_connecting=app.isolation_busy=False
++        app.monitor_window=app.process_window=app.feed_network_stop=app.clam_update_stop=None
++        return app
++
++    def test_idle_closes_immediately(self):
++        app=self.app()
++        app.close()
++        self.assertTrue(app.closing)
++        app.cert.disable.assert_called_once()
++        app.root.destroy.assert_called_once()
++        app.root.after.assert_not_called()
++
++    def test_startup_close_waits_and_prevents_next_setup(self):
++        app=self.app()
++        app.begin_auto_setup=Mock()
++        app.yara_busy=True
++        app.close()
++        app.root.destroy.assert_not_called()
++        app.root.after.assert_called_once_with(200,app._finish_close)
++        app.close() # repeated X doesn't schedule a second close
++        app.root.after.assert_called_once()
++        app.pending.put(("starter_yara",None))
++        app.poll()
++        app.begin_auto_setup.assert_not_called()
++        self.assertFalse(app.yara_busy)
++        app._finish_close()
++        app.root.destroy.assert_called_once()
++
++    @patch("desktop.app.messagebox")
++    def test_no_yara_popup_during_close(self, box):
++        app=self.app()
++        app.yara_busy=True
++        app.close()
++        app.pending.put(("yara_ready",Mock(sha256="0"*64)))
++        app.poll()
++        box.showinfo.assert_not_called()
++        app._finish_close()
++        app.root.destroy.assert_called_once()
++
++    def test_scan_and_network_are_cancelled_before_waiting(self):
++        app=self.app()
++        app.running=app.feed_busy=True
++        app.feed_network_stop=threading.Event()
++        app.clam_update_stop=threading.Event()
++        app.cert.busy=True
++        app.close()
++        for stop in (app.stop,app.feed_network_stop,app.clam_update_stop):
++            self.assertTrue(stop.is_set())
++        app.root.destroy.assert_not_called()
++        app.running=app.feed_busy=app.cert.busy=False
++        app.clam_update_stop=None
++        app._finish_close()
++        app.root.destroy.assert_called_once()
++
++    def test_local_import_and_modal_are_not_interrupted(self):
++        app=self.app()
++        app.feed_busy=True
++        app.root.grab_current.return_value=object()
++        app.close()
++        app.root.destroy.assert_not_called()
++        app.feed_busy=False
++        app._finish_close()
++        app.root.destroy.assert_not_called()
++        app.root.grab_current.return_value=None
++        app._finish_close()
++        app.root.destroy.assert_called_once()
++
++    def test_monitor_windows_get_graceful_close(self):
++        app=self.app()
++        app.monitor_window=Mock(closing=False)
++        app.process_window=Mock(closing=False)
++        app.close()
++        app.monitor_window.close.assert_called_once()
++        app.process_window.close.assert_called_once()
++        app.root.destroy.assert_not_called()
++        app.monitor_window=app.process_window=None
++        app._finish_close()
++        app.root.destroy.assert_called_once()
++
++if __name__=="__main__":
++    unittest.main()
+diff --git a/tests/test_yara_ui.py b/tests/test_yara_ui.py
+index adcb050..9af124e 100644
+--- a/tests/test_yara_ui.py
++++ b/tests/test_yara_ui.py
+@@ -6,6 +6,7 @@ import sys
+ import unittest
+ from unittest.mock import Mock,patch
+ from desktop.app import App
++from desktop.auto_setup import SetupOptions
+ from desktop.evidence_text import evidence_text
+ from desktop.i18n import STRINGS,DETECTION_PL,DETECTION_EN
+ from shared.scanner import Evidence
+@@ -14,13 +15,14 @@ from shared.yara_adapter import YaraError
+ def fake():
+     w=App.__new__(App)
+     w.clam_update_stop=None;w.clam_connecting=False
+-    w.running=w.isolation_busy=w.yara_busy=w.feed_busy=False
++    w.closing=w.running=w.isolation_busy=w.yara_busy=w.feed_busy=False
+     w.monitor_window=None
+     w.yara=Mock(sha256="0"*64)
+     w.root=Mock()
+     w.tr=lambda key:STRINGS["pl"].get(key,key)
+     w.pending=queue.Queue(maxsize=128)
+     w.update_status=Mock()
++    w.auto_options=SetupOptions();w.store=Mock();w.starter_yara_failed=False
+     return w
+ 
+ class YaraStateTests(unittest.TestCase):
