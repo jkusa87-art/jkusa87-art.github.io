@@ -1,6 +1,6 @@
 # PakerSoft — strona i katalog
 
-Strona wydawcy jkusa87-art – darmowe programy z rodziny Paker: https://pakersoft.com/
+Strona PakerSoft – darmowe programy z rodziny Paker: https://pakersoft.com/
 
 Dotychczasowy adres `https://jkusa87-art.github.io/` przekierowuje do nowej domeny; istniejące adresy aktualizacji pozostają obsługiwane.
 

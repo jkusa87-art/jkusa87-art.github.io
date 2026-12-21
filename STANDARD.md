@@ -6,7 +6,7 @@ Każdy program z rodziny Paker wygląda, instaluje się i zachowuje tak samo. Te
 
 1. **Jedno źródło prawdy.** Nazwa, opis, ikona, animacja, platformy i linki programu są zapisane raz, w `apps.json` na tej stronie. Strona, Menedżer Paker na Windows i Menedżer na Androida czytają ten sam plik. Zmiana w jednym miejscu zmienia wszystko.
 2. **Nazwa.** Zawsze „<Nazwa> by Paker”, przetłumaczona na 14 języków w polu `names`. Wyjątek stały: po polsku „QR Skaner i Generator by Paker”.
-3. **Autor i wydawca.** Aplikacje własne wydaje Paker na koncie `jkusa87-art`. Publiczne opisy, metadane wydawcy, README i informacje o wydaniach koncentrują się na produkcie i marce by Paker, bez zbędnych nazw narzędzi użytych podczas prac. Nie składamy nieprawdziwych deklaracji autorstwa ani nie zmieniamy autentycznych metadanych historii Git. Zachowujemy istniejące informacje o współautorach, pochodzeniu kodu, bibliotekach, licencjach i wymaganych atrybucjach; nie zmieniamy historycznego autorstwa.
+3. **Autor i wydawca.** Aplikacje własne wydaje PakerSoft; podpisem w programach, instalatorach i dokumentach jest **pakersoft.com**. Nie używamy w nich nazwy konta GitHub ani imienia i nazwiska. Nazwa konta zostaje tylko w adresach repozytoriów i stałych identyfikatorach technicznych (pakiet Android, MSIX, klucze). Publiczne opisy, metadane wydawcy, README i informacje o wydaniach koncentrują się na produkcie i marce by Paker, bez zbędnych nazw narzędzi użytych podczas prac. Nie składamy nieprawdziwych deklaracji autorstwa ani nie zmieniamy autentycznych metadanych historii Git. Zachowujemy istniejące informacje o współautorach, pochodzeniu kodu, bibliotekach, licencjach i wymaganych atrybucjach; nie zmieniamy historycznego autorstwa.
 4. **E-mail w commitach.** Wyłącznie adres noreply GitHuba: `282698470+jkusa87-art@users.noreply.github.com`. Nigdy adres prywatny.
 5. **Platformy.** Każdy program powstaje na Windows i Androida; macOS tam, gdzie się da; Linux (AppImage) i wersja w przeglądarce jako dodatek, jeśli technologia na to pozwala.
 6. **Bez konta i bez opłat.** Programy są darmowe, działają bez logowania, a dane zostają na urządzeniu użytkownika.
@@ -41,7 +41,7 @@ Wymagania techniczne:
 - Wszystkie 14 języków w `MUI_LANGUAGE` i wszystkie teksty instalatora (`LangString`) w 14 językach.
 - Wszystkie pliki `.nsi` i `.nsh` w UTF-8 **z** BOM. Bez BOM NSIS czyta polskie litery w złej stronie kodowej.
 - `langpage.nsh` w jednej wersji, identycznej we wszystkich repozytoriach.
-- Metadane pliku: `CompanyName` = Paker, `LegalCopyright` = „Copyright © 2026 jkusa87-art – licencja …”, `FileDescription` = „Instalator <Nazwa>”.
+- Metadane pliku: `CompanyName` = PakerSoft, `Publisher` = pakersoft.com, `LegalCopyright` = „Copyright © 2026 PakerSoft (pakersoft.com) – licencja …”, `FileDescription` = „Instalator <Nazwa>”.
 - Cichy tryb `/S` (używa go Menedżer) i klucz deinstalacji zgodny z `uninstallKey` w `apps.json`.
 - Nazwa pliku wydania: `<Nazwa>-Windows.exe`, bez numeru wersji, zgodnie z polem `asset` w `apps.json`.
 - Deinstalator: ta sama ikona, te same 14 języków, usuwa skróty i wpis w „Aplikacjach”.
@@ -135,7 +135,7 @@ Wpis w `apps.json` ma pola: `id`, `name`, `nameEn`, `names`, `tagline`, `descrip
 - Licencja jest dobierana i weryfikowana osobno dla każdego programu oraz wydania; nie cofamy dotychczas przyznanych praw. Szczegóły: [standard migracji PakerSoft](PAKERSOFT_STANDARD.md).
 - Pliki wydania o stałych nazwach: `<Nazwa>-Windows.exe`, `<Nazwa>-Android.apk`, `<Nazwa>-Linux.AppImage`, `<Nazwa>-macOS-AppleSilicon.dmg`.
 - Ta sama wersja w programie, instalatorze, APK i wydaniu.
-- „O programie”: nazwa, wersja, autor jkusa87-art, licencja, link do strony i repozytorium.
+- „O programie”: nazwa, wersja, podpis pakersoft.com, licencja, link do strony i repozytorium.
 - Commity: adres noreply GitHuba, opisy po polsku; prawdziwe informacje o autorstwie i współautorstwie pozostają zachowane.
 
 ## 8. Lista kontrolna przed wydaniem
@@ -148,7 +148,7 @@ Wpis w `apps.json` ma pola: `id`, `name`, `nameEn`, `names`, `tagline`, `descrip
 - [ ] „Ostatnio otwierane” i podobne listy: 3 pozycje, reszta pod „Pokaż więcej”
 - [ ] Pasek banerowy na dole
 - [ ] Windows, Android (macOS, Linux tam, gdzie się da)
-- [ ] Wydawca jkusa87-art, adres noreply; zachowane licencje i atrybucje
+- [ ] Wydawca pakersoft.com, adres noreply; zachowane licencje i atrybucje
 
 
 ## 9. Asystent AI by Paker – standard docelowy
