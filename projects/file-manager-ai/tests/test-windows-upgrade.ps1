@@ -34,34 +34,7 @@ function Launch-Test([string]$Exe) {
 if (@(Entries).Count -ne 0) { throw 'Refusing existing installation on test host' }
 $previous = Join-Path $PreviousDirectory 'File-Manager-AI-Windows-TEST.exe'
 $checksum = (Get-Content -LiteralPath (Join-Path $PreviousDirectory 'SHA256SUMS.txt') -Raw).Trim()
-$expected = [regex]::Match($checksum,'^([0-9a-fA-F]{64})\s+File-Manager-AI-Windows-TEST\.exe { throw 'Previous installer checksum mismatch' }
-Write-Host 'PASS: previous build artifact checksum matches'
-Install-Test $previous
-$old = Read-Entry '0.9.0-alpha.1'
-Launch-Test $old.Exe
-$paths = @((Join-Path $env:APPDATA 'File Manager AI by Paker'),(Join-Path $env:APPDATA 'file-manager-ai-by-paker')) | Where-Object { Test-Path -LiteralPath $_ -PathType Container }
-if (@($paths).Count -eq 0) { throw 'No known app user-data directory after startup' }
-$markers = @($paths | ForEach-Object { Join-Path $_ 'paker-ci-synthetic-data.txt' })
-foreach ($marker in $markers) { Set-Content -LiteralPath $marker -Value 'paker-ci-sentinel' -Encoding ascii }
-Install-Test $Candidate
-$new = Read-Entry '0.9.0-alpha.2'
-if ($old.Key -ne $new.Key -or $old.Exe -ne $new.Exe) { throw 'Upgrade changed registry identity or application location' }
-Launch-Test $new.Exe
-foreach ($marker in $markers) {
-    if (!(Test-Path -LiteralPath $marker) -or (Get-Content -LiteralPath $marker -Raw).Trim() -ne 'paker-ci-sentinel') { throw 'Upgrade lost synthetic app data' }
-}
-Write-Host 'PASS: old-to-new upgrade preserved HKCU registry identity, install location and synthetic app data'
-$uninstallMatch = [regex]::Match([string]$new.Uninstall,'^"([^"]+)"\s+/currentuser$')
-if (!$uninstallMatch.Success) { throw 'Unexpected current-user uninstaller arguments' }
-$uninstaller = $uninstallMatch.Groups[1].Value
-if ((Split-Path -Parent $uninstaller) -ne (Split-Path -Parent $new.Exe) -or !(Test-Path -LiteralPath $uninstaller -PathType Leaf)) { throw 'Unexpected uninstaller location' }
-$p = Start-Process -FilePath $uninstaller -ArgumentList '/currentuser','/S' -Wait -PassThru
-if ($p.ExitCode -ne 0 -or @(Entries).Count -ne 0 -or (Test-Path -LiteralPath $new.Exe)) { throw 'Uninstall failed' }
-foreach ($marker in $markers) {
-    if (!(Test-Path -LiteralPath $marker) -or (Get-Content -LiteralPath $marker -Raw).Trim() -ne 'paker-ci-sentinel') { throw 'Default uninstall lost synthetic app data' }
-}
-Write-Host 'PASS: default uninstall removes registration and executable while preserving synthetic app data'
-)
+$expected = [regex]::Match($checksum,'^([0-9a-fA-F]{64})\s+File-Manager-AI-Windows-TEST\.exe$')
 if (!$expected.Success) { throw 'Invalid previous checksum manifest' }
 if ((Get-FileHash -LiteralPath $previous -Algorithm SHA256).Hash -ne $expected.Groups[1].Value) { throw 'Previous installer checksum mismatch' }
 Write-Host 'PASS: previous build artifact checksum matches'
