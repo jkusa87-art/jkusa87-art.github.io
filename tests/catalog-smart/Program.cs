@@ -45,5 +45,12 @@ foreach (var (id, capability, profile) in new[] {
         IntelligenceEngine.Recommend(ready, profiles, new[]{ capability }).Length != 0 ||
         SmartWorkspace.ResolvePack(pack, new[]{ app with { Ready=true, Installed=true } }).Length != 0)
         throw new InvalidDataException("Recommendation or existing-coverage check failed for " + id);
+    var existing = new[] { capability };
+    var hidden = SmartFeedback.Filter(ready, new[] { id });
+    if (IntelligenceEngine.PakerAlternatives(ready, profiles, existing).Single().Id != id ||
+        IntelligenceEngine.PakerAlternatives(hidden, profiles, existing).Length != 0 ||
+        SmartWorkspace.ResolvePack(pack, hidden).Length != 0 ||
+        SmartWorkspace.PersonalCatalog(hidden, profiles).Length != 0)
+        throw new InvalidDataException("Excluded app resurfaced or alternative lost for " + id);
     Console.WriteLine($"PASS: {profile} / {capability} / {id}, Windows and Android metadata");
 }
