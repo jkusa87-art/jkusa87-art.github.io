@@ -202,7 +202,7 @@ footer strong{margin-right:auto}
       <li><strong>HardCheck by Paker</strong> <span class="description">Test sprzętu przed zakupem: pełna specyfikacja, zdrowie dysków i SMART, bateria, porty USB i monitory, test RAM i procesora.</span> · <a href="https://github.com/jkusa87-art/HardCheck-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/hardcheck/">Otwórz wersję web</a></li>
       <li><strong>Debloat Pro na Androida by Paker</strong> <span class="description">Narzędzie w przeglądarce: skanuje telefon przez debugowanie USB i usuwa zbędne aplikacje, reklamy i śledzenie.</span> · <a href="https://pakersoft.com/debloat-pro/">Otwórz wersję web</a></li>
       <li><strong>Kalibracja pada by Paker</strong> <span class="description">Narzędzie w przeglądarce: test i kalibracja padów Xbox, PS3, PS4, PS5 i Switch – drift, martwa strefa, zakres drążków, triggery, wibracje.</span> · <a href="https://github.com/jkusa87-art/Gamepad-Calibration-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/Gamepad-Calibration-by-Paker/">Otwórz wersję web</a></li>
-      <li><strong>Termo S0-40</strong> <span class="description">Obsługa kamery termowizyjnej USB InfiRay S0-40 (QianLi Super Cam X): obraz na żywo, pomiary temperatury i zapis zdjęć. Wersja Windows jest przenośnym archiwum ZIP.</span> · <a href="https://github.com/jkusa87-art/termo-s0-40/releases/latest">Wydania</a></li>
+      <li><strong>Termo S0-40 by Paker</strong> <span class="description">Obsługa kamery termowizyjnej USB InfiRay S0-40 (QianLi Super Cam X): obraz na żywo, pomiary temperatury i zapis zdjęć. Wersja Windows jest przenośnym archiwum ZIP.</span> · <a href="https://github.com/jkusa87-art/termo-s0-40/releases/latest">Wydania</a></li>
       <li><strong>Backup by Paker</strong> <span class="description">Kopie zapasowe plików i folderów: przyrostowe kopiowanie tylko zmian, weryfikacja sum kontrolnych, przywracanie i dziennik. Na Androidzie i w przeglądarce: archiwum ZIP wybranych plików.</span> · <a href="https://github.com/jkusa87-art/Backup-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/Backup-by-Paker/">Otwórz wersję web</a></li>
       <li><strong>Speedtest by Paker</strong> <span class="description">Test prędkości internetu: pobieranie, wysyłanie, opóźnienie i drgania (jitter), do tego ping do wybranych serwerów, sprawdzanie DNS i adresu IP oraz historia wyników. Na komputerze także trasa (traceroute).</span> · <a href="https://github.com/jkusa87-art/Speedtest-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/Speedtest-by-Paker/">Otwórz wersję web</a></li>
       <li><strong>Monitor by Paker</strong> <span class="description">Monitor temperatur, obciążenia, zegarów, wentylatorów, napięć i baterii: lista czujników, wykres na żywo, alarmy przegrzania, historia z eksportem do CSV i widżet na pulpicie. Windows korzysta z LibreHardwareMonitor, Linux z /sys, Android pokazuje to, co udostępnia system.</span> · <a href="https://github.com/jkusa87-art/Monitor-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/Monitor-by-Paker/">Otwórz wersję web</a></li>
@@ -618,11 +618,17 @@ footer strong{margin-right:auto}
   function animate(){
     document.querySelectorAll('img[data-anim]').forEach(function(img){
       var still=img.getAttribute('src'), anim=img.getAttribute('data-anim'), host=img.closest('.app,.mgr')||img;
-      function on(){ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches) img.src=anim+'?t='+Date.now(); }   // ?t= restartuje animację od pierwszej klatki
-      function off(){ img.src=still; }
+      function on(){
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && img.getAttribute('src')===still)
+          img.src=anim+'?t='+Date.now();
+      }
+      function off(){ if(img.getAttribute('src')!==still) img.src=still; }
+      img.addEventListener('error',off);
       host.addEventListener('mouseenter',on); host.addEventListener('mouseleave',off);
       host.addEventListener('focusin',on); host.addEventListener('focusout',off);
       host.addEventListener('touchstart',on,{passive:true});
+      host.addEventListener('touchend',off,{passive:true});
+      host.addEventListener('touchcancel',off,{passive:true});
       img.removeAttribute('data-anim');
     });
   }

@@ -3188,7 +3188,8 @@
         "tr": "Kart oyunları",
         "zh": "纸牌游戏"
       },
-      "section": "rozrywka"
+      "section": "rozrywka",
+      "anim": "https://jkusa87-art.github.io/gry/img/oko-anim.webp"
     },
     {
       "id": "wojna",
@@ -3262,7 +3263,8 @@
         "tr": "Kart oyunları",
         "zh": "纸牌游戏"
       },
-      "section": "rozrywka"
+      "section": "rozrywka",
+      "anim": "https://jkusa87-art.github.io/gry/img/wojna-anim.webp"
     },
     {
       "id": "kolko",
@@ -3336,7 +3338,8 @@
         "tr": "Masa oyunları",
         "zh": "棋类游戏"
       },
-      "section": "rozrywka"
+      "section": "rozrywka",
+      "anim": "https://jkusa87-art.github.io/gry/img/kolko-anim.webp"
     },
     {
       "id": "czworki",
@@ -3410,7 +3413,8 @@
         "tr": "Masa oyunları",
         "zh": "棋类游戏"
       },
-      "section": "rozrywka"
+      "section": "rozrywka",
+      "anim": "https://jkusa87-art.github.io/gry/img/czworki-anim.webp"
     },
     {
       "id": "statki",
@@ -3484,7 +3488,8 @@
         "tr": "Masa oyunları",
         "zh": "棋类游戏"
       },
-      "section": "rozrywka"
+      "section": "rozrywka",
+      "anim": "https://jkusa87-art.github.io/gry/img/statki-anim.webp"
     },
     {
       "id": "warcaby",
@@ -3558,7 +3563,8 @@
         "tr": "Masa oyunları",
         "zh": "棋类游戏"
       },
-      "section": "rozrywka"
+      "section": "rozrywka",
+      "anim": "https://jkusa87-art.github.io/gry/img/warcaby-anim.webp"
     },
     {
       "id": "szachy",
@@ -3632,7 +3638,8 @@
         "tr": "Masa oyunları",
         "zh": "棋类游戏"
       },
-      "section": "rozrywka"
+      "section": "rozrywka",
+      "anim": "https://jkusa87-art.github.io/gry/img/szachy-anim.webp"
     },
     {
       "id": "saper",
@@ -3931,7 +3938,8 @@
         "tr": "Mantık ve bulmaca",
         "zh": "益智解谜"
       },
-      "section": "rozrywka"
+      "section": "rozrywka",
+      "anim": "https://jkusa87-art.github.io/gry/img/2048-anim.webp"
     },
     {
       "id": "hanoi",
@@ -4005,7 +4013,8 @@
         "tr": "Mantık ve bulmaca",
         "zh": "益智解谜"
       },
-      "section": "rozrywka"
+      "section": "rozrywka",
+      "anim": "https://jkusa87-art.github.io/gry/img/hanoi-anim.webp"
     },
     {
       "id": "lights",
@@ -4079,7 +4088,8 @@
         "tr": "Mantık ve bulmaca",
         "zh": "益智解谜"
       },
-      "section": "rozrywka"
+      "section": "rozrywka",
+      "anim": "https://jkusa87-art.github.io/gry/img/lights-anim.webp"
     },
     {
       "id": "nonogram",
@@ -4153,7 +4163,8 @@
         "tr": "Mantık ve bulmaca",
         "zh": "益智解谜"
       },
-      "section": "rozrywka"
+      "section": "rozrywka",
+      "anim": "https://jkusa87-art.github.io/gry/img/nonogram-anim.webp"
     },
     {
       "id": "kakuro",
@@ -4227,7 +4238,8 @@
         "tr": "Mantık ve bulmaca",
         "zh": "益智解谜"
       },
-      "section": "rozrywka"
+      "section": "rozrywka",
+      "anim": "https://jkusa87-art.github.io/gry/img/kakuro-anim.webp"
     },
     {
       "id": "memory",
@@ -4301,7 +4313,8 @@
         "tr": "Mantık ve bulmaca",
         "zh": "益智解谜"
       },
-      "section": "rozrywka"
+      "section": "rozrywka",
+      "anim": "https://jkusa87-art.github.io/gry/img/memory-anim.webp"
     },
     {
       "id": "flow",
@@ -4375,7 +4388,8 @@
         "tr": "Mantık ve bulmaca",
         "zh": "益智解谜"
       },
-      "section": "rozrywka"
+      "section": "rozrywka",
+      "anim": "https://jkusa87-art.github.io/gry/img/flow-anim.webp"
     },
     {
       "id": "mastermind",
@@ -4449,7 +4463,8 @@
         "tr": "Mantık ve bulmaca",
         "zh": "益智解谜"
       },
-      "section": "rozrywka"
+      "section": "rozrywka",
+      "anim": "https://jkusa87-art.github.io/gry/img/mastermind-anim.webp"
     },
     {
       "id": "wisielec",
@@ -4523,7 +4538,8 @@
         "tr": "Kelime oyunları",
         "zh": "文字游戏"
       },
-      "section": "rozrywka"
+      "section": "rozrywka",
+      "anim": "https://jkusa87-art.github.io/gry/img/wisielec-anim.webp"
     },
     {
       "id": "wordle",
@@ -4597,7 +4613,8 @@
         "tr": "Kelime oyunları",
         "zh": "文字游戏"
       },
-      "section": "rozrywka"
+      "section": "rozrywka",
+      "anim": "https://jkusa87-art.github.io/gry/img/wordle-anim.webp"
     },
     {
       "id": "krzyzowka",
@@ -4671,7 +4688,8 @@
         "tr": "Kelime oyunları",
         "zh": "文字游戏"
       },
-      "section": "rozrywka"
+      "section": "rozrywka",
+      "anim": "https://jkusa87-art.github.io/gry/img/krzyzowka-anim.webp"
     },
     {
       "id": "wyszukiwanie",
@@ -4745,7 +4763,8 @@
         "tr": "Kelime oyunları",
         "zh": "文字游戏"
       },
-      "section": "rozrywka"
+      "section": "rozrywka",
+      "anim": "https://jkusa87-art.github.io/gry/img/wyszukiwanie-anim.webp"
     },
     {
       "id": "waz",
@@ -4819,7 +4838,8 @@
         "tr": "Arcade",
         "zh": "街机游戏"
       },
-      "section": "rozrywka"
+      "section": "rozrywka",
+      "anim": "https://jkusa87-art.github.io/gry/img/waz-anim.webp"
     },
     {
       "id": "tetris",
@@ -4893,7 +4913,8 @@
         "tr": "Arcade",
         "zh": "街机游戏"
       },
-      "section": "rozrywka"
+      "section": "rozrywka",
+      "anim": "https://jkusa87-art.github.io/gry/img/tetris-anim.webp"
     },
     {
       "id": "breakout",
@@ -4967,7 +4988,8 @@
         "tr": "Arcade",
         "zh": "街机游戏"
       },
-      "section": "rozrywka"
+      "section": "rozrywka",
+      "anim": "https://jkusa87-art.github.io/gry/img/breakout-anim.webp"
     },
     {
       "id": "pong",
@@ -5041,7 +5063,8 @@
         "tr": "Arcade",
         "zh": "街机游戏"
       },
-      "section": "rozrywka"
+      "section": "rozrywka",
+      "anim": "https://jkusa87-art.github.io/gry/img/pong-anim.webp"
     },
     {
       "id": "invaders",
@@ -5115,7 +5138,8 @@
         "tr": "Arcade",
         "zh": "街机游戏"
       },
-      "section": "rozrywka"
+      "section": "rozrywka",
+      "anim": "https://jkusa87-art.github.io/gry/img/invaders-anim.webp"
     },
     {
       "id": "flappy",
@@ -5189,7 +5213,8 @@
         "tr": "Arcade",
         "zh": "街机游戏"
       },
-      "section": "rozrywka"
+      "section": "rozrywka",
+      "anim": "https://jkusa87-art.github.io/gry/img/flappy-anim.webp"
     },
     {
       "id": "doodle",
@@ -5263,7 +5288,8 @@
         "tr": "Arcade",
         "zh": "街机游戏"
       },
-      "section": "rozrywka"
+      "section": "rozrywka",
+      "anim": "https://jkusa87-art.github.io/gry/img/doodle-anim.webp"
     },
     {
       "id": "tanki",
@@ -5337,7 +5363,8 @@
         "tr": "Arcade",
         "zh": "街机游戏"
       },
-      "section": "rozrywka"
+      "section": "rozrywka",
+      "anim": "https://jkusa87-art.github.io/gry/img/tanki-anim.webp"
     },
     {
       "id": "labirynt",
@@ -5411,7 +5438,8 @@
         "tr": "Arcade",
         "zh": "街机游戏"
       },
-      "section": "rozrywka"
+      "section": "rozrywka",
+      "anim": "https://jkusa87-art.github.io/gry/img/labirynt-anim.webp"
     },
     {
       "id": "przygoda",
@@ -5485,7 +5513,8 @@
         "tr": "Arcade",
         "zh": "街机游戏"
       },
-      "section": "rozrywka"
+      "section": "rozrywka",
+      "anim": "https://jkusa87-art.github.io/gry/img/przygoda-anim.webp"
     },
     {
       "id": "galaktyka",
@@ -5559,7 +5588,8 @@
         "tr": "Arcade",
         "zh": "街机游戏"
       },
-      "section": "rozrywka"
+      "section": "rozrywka",
+      "anim": "https://jkusa87-art.github.io/gry/img/galaktyka-anim.webp"
     },
     {
       "id": "wyscig",
@@ -5633,7 +5663,8 @@
         "tr": "Arcade",
         "zh": "街机游戏"
       },
-      "section": "rozrywka"
+      "section": "rozrywka",
+      "anim": "https://jkusa87-art.github.io/gry/img/wyscig-anim.webp"
     },
     {
       "id": "komando",
@@ -5707,7 +5738,8 @@
         "tr": "Arcade",
         "zh": "街机游戏"
       },
-      "section": "rozrywka"
+      "section": "rozrywka",
+      "anim": "https://jkusa87-art.github.io/gry/img/komando-anim.webp"
     },
     {
       "id": "lochy",
@@ -5781,7 +5813,8 @@
         "tr": "Arcade",
         "zh": "街机游戏"
       },
-      "section": "rozrywka"
+      "section": "rozrywka",
+      "anim": "https://jkusa87-art.github.io/gry/img/lochy-anim.webp"
     },
     {
       "id": "bomby",
@@ -5855,7 +5888,8 @@
         "tr": "Arcade",
         "zh": "街机游戏"
       },
-      "section": "rozrywka"
+      "section": "rozrywka",
+      "anim": "https://jkusa87-art.github.io/gry/img/bomby-anim.webp"
     },
     {
       "id": "wieze",
@@ -5929,7 +5963,8 @@
         "tr": "Arcade",
         "zh": "街机游戏"
       },
-      "section": "rozrywka"
+      "section": "rozrywka",
+      "anim": "https://jkusa87-art.github.io/gry/img/wieze-anim.webp"
     },
     {
       "id": "miotla",
@@ -6003,7 +6038,8 @@
         "tr": "Arcade",
         "zh": "街机游戏"
       },
-      "section": "rozrywka"
+      "section": "rozrywka",
+      "anim": "https://jkusa87-art.github.io/gry/img/miotla-anim.webp"
     },
     {
       "id": "imei",
@@ -6110,23 +6146,23 @@
     },
     {
       "id": "termo-s0-40",
-      "name": "Termo S0-40",
-      "nameEn": "Termo S0-40",
+      "name": "Termo S0-40 by Paker",
+      "nameEn": "Termo S0-40 by Paker",
       "names": {
-        "pl": "Termo S0-40",
-        "en": "Termo S0-40",
-        "de": "Termo S0-40",
-        "fr": "Termo S0-40",
-        "es": "Termo S0-40",
-        "it": "Termo S0-40",
-        "pt": "Termo S0-40",
-        "nl": "Termo S0-40",
-        "cs": "Termo S0-40",
-        "sk": "Termo S0-40",
-        "uk": "Termo S0-40",
-        "ru": "Termo S0-40",
-        "tr": "Termo S0-40",
-        "zh": "Termo S0-40"
+        "pl": "Termo S0-40 by Paker",
+        "en": "Termo S0-40 by Paker",
+        "de": "Termo S0-40 by Paker",
+        "fr": "Termo S0-40 by Paker",
+        "es": "Termo S0-40 by Paker",
+        "it": "Termo S0-40 by Paker",
+        "pt": "Termo S0-40 by Paker",
+        "nl": "Termo S0-40 by Paker",
+        "cs": "Termo S0-40 by Paker",
+        "sk": "Termo S0-40 by Paker",
+        "uk": "Termo S0-40 by Paker",
+        "ru": "Termo S0-40 by Paker",
+        "tr": "Termo S0-40 by Paker",
+        "zh": "Termo S0-40 by Paker"
       },
       "tagline": {
         "pl": "Kamera termowizyjna USB",

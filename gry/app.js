@@ -33,7 +33,16 @@ function route() {
     if (g.cat !== curCat) { curCat = g.cat; menu.append(el('h2', 'catt', tr(CATS[curCat].pl, CATS[curCat].en))); }
     const t = el('button', 'tile');
     const im = el('img', 'ic'); im.src = 'img/' + g.id + '.png'; im.alt = ''; im.width = im.height = 96; im.loading = 'lazy';
-    if (g.anim) { im.onmouseenter = () => im.src = 'img/' + g.id + '-anim.webp?t=' + Date.now(); im.onmouseleave = () => im.src = 'img/' + g.id + '.png'; }
+    if (g.anim) {
+      const still = im.src;
+      const stop = () => { if (im.src !== still) im.src = still; };
+      const start = () => {
+        if (im.src === still && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+          im.src = 'img/' + g.id + '-anim.webp?t=' + Date.now();
+      };
+      t.onmouseenter = t.onfocus = start;
+      t.onmouseleave = t.onblur = im.onerror = stop;
+    }
     t.title = g.sub; t.append(im, el('b', null, g.name), el('span', 'play', tr('Graj', 'Play')));
     t.onclick = () => location.hash = g.id;
     menu.append(t);
