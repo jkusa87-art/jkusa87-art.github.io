@@ -1,0 +1,464 @@
+diff --git a/PRIVACY.md b/PRIVACY.md
+index 52683f4..4eb870e 100644
+--- a/PRIVACY.md
++++ b/PRIVACY.md
+@@ -122,15 +122,12 @@ DNS, dostawca sieci oraz procesy z dostępem do pamięci mogą mieć własną
+ widoczność. Tylko Windows/Linux; Android i demo WWW bez tych funkcji.
+ 
+ 
+-0.13: Android — użytkownik osobno włącza Listę Ostrzeżeń na ekranie
+-sprawdzania adresu lub wiadomości. Uprawnienie INTERNET służy wyłącznie
++0.13: Android — od kandydata 0.20.0-beta.1, użytkownik może świadomie raz włączyć Listę Ostrzeżeń przy pierwszym uruchomieniu albo w Bazach lub na ekranie wiadomości. Zapisujemy jedynie dwie wartości logiczne: pokazanie propozycji i zgodę. Uprawnienie INTERNET służy wyłącznie
+ do jawnego pobrania zbiorczej listy przez HTTPS z podanego wyżej źródła.
+ Dostawca widzi zwykłe metadane połączenia, nie sprawdzane dane. Systemowe
+ kotwice zaufania TLS, brak przesyłania plików i treści wiadomości,
+ brak dostępu do SMS, mikrofonu, powiadomień i innych aplikacji.
+-Wyjście z ekranu lub wyłączenie usuwa aktywną kopię z pamięci aplikacji
+-i anuluje pracę; zakończenie trwającego połączenia może wymagać timeoutu.
+-Brak automatycznego pobierania po powrocie, brak zapisanej zgody.
++Wyjście z ostatniego obsługiwanego ekranu zatrzymuje aktualizację i anuluje pracę; zakończenie połączenia może wymagać timeoutu. Świeża publiczna lista może pozostać w RAM i być ponownie użyta. Cofnięcie zgody usuwa listę i zatrzymuje pracę. Tylko po uprzedniej zgodzie następuje automatyczne pobranie przy otwarciu widocznego obsługiwanego ekranu; brak usługi w tle i zapisu domen na dysku.
+ Ani WWW, ani Android nie wykonuje aktualizacji podpisanych baz skrótów.
+ 
+ 
+diff --git a/README.en.md b/README.en.md
+index d4b17e8..9fe4c7a 100644
+--- a/README.en.md
++++ b/README.en.md
+@@ -144,7 +144,7 @@ download and actual Windows/Android builds were not verified.
+ 
+ 
+ ## 0.13 — Android warning list
+-Explicit opt-in on each visible link or message screen enables the public CERT Polska warning-list download every five minutes. Local in-memory domain and subdomain lookup never sends checked URLs or messages. Limits: 16 MiB / 250,000 rows, 20 explicit links per message. Unavailable, stale and unsupported checks are disclosed. No site blocking or monitoring other apps. Portable Java and simulated HTTPS tests only; actual endpoint and Android device testing are pending. Source release, not an installer. See [Android warning list](docs/ANDROID_WARNING_LIST.md).
++From candidate 0.20.0-beta.1, a revocable explicit opt-in is remembered locally; the public CERT Polska warning list refreshes every five minutes only while a supported Activity is visible. Fresh public data is shared in RAM across link and message screens. Local in-memory domain and subdomain lookup never sends checked URLs or messages. Limits: 16 MiB / 250,000 rows, 20 explicit links per message. Unavailable, stale and unsupported checks are disclosed. No site blocking or monitoring other apps. Portable Java and simulated HTTPS tests only; actual endpoint and Android device testing are pending. Source release, not an installer. See [Android warning list](docs/ANDROID_WARNING_LIST.md).
+ 
+ 
+ ## 0.14 — Preview package build
+diff --git a/README.md b/README.md
+index 86e6062..326c776 100644
+--- a/README.md
++++ b/README.md
+@@ -258,7 +258,7 @@ produkcyjne nie było testowane (ograniczenia sieci środowiska).
+ 
+ ## 0.13 — Lista Ostrzeżeń na Androidzie
+ - W ekranie sprawdzania adresu i wiadomości można włączyć publiczną Listę Ostrzeżeń CERT Polska.
+-- Jawna zgoda osobno dla każdego widocznego ekranu; pobieranie zbiorcze co 5 minut.
++- Od kandydata 0.20.0-beta.1 jednorazowa, odwoływalna zgoda zapamiętywana lokalnie; pobieranie zbiorcze co 5 minut tylko na widocznych obsługiwanych ekranach. Świeża publiczna lista jest współdzielona w RAM.
+ - Dopasowanie domen i subdomen odbywa się w pamięci, bez wysyłania treści i adresów użytkownika. Nie ma blokowania stron ani monitorowania innych aplikacji.
+ - Limit 16 MiB / 250 000 wierszy i do 20 linków w wiadomości. Wygaśnięcie, brak danych oraz nieobsługiwane adresy są jawnie sygnalizowane.
+ - Testy czystego kodu Java, w tym symulowane odpowiedzi HTTPS. Brak testu rzeczywistej usługi i urządzenia Android w tym środowisku; wydanie źródłowe, nie instalator.
+diff --git a/android/app/src/androidTest/java/io/github/jkusa87art/security/RegressionInstrumentation.java b/android/app/src/androidTest/java/io/github/jkusa87art/security/RegressionInstrumentation.java
+index bbc22f5..9c30dde 100644
+--- a/android/app/src/androidTest/java/io/github/jkusa87art/security/RegressionInstrumentation.java
++++ b/android/app/src/androidTest/java/io/github/jkusa87art/security/RegressionInstrumentation.java
+@@ -4,6 +4,12 @@ import android.app.Activity;
+ import android.app.Instrumentation;
+ import android.content.Context;
+ import android.content.Intent;
++import android.content.SharedPreferences;
++import android.widget.LinearLayout;
++import java.io.ByteArrayInputStream;
++import java.util.concurrent.CountDownLatch;
++import java.util.concurrent.TimeUnit;
++import java.util.concurrent.atomic.AtomicInteger;
+ import android.net.Uri;
+ import android.os.Bundle;
+ import android.os.SystemClock;
+@@ -158,13 +164,80 @@ public class RegressionInstrumentation extends Instrumentation {
+             });
+         }finally{finishActivity(a);}
+     }
++    private void certConsent() throws Exception {
++        Activity a=launch(MainActivity.class);
++        SharedPreferences prefs=getTargetContext().getSharedPreferences("cert-instrumentation-only",Context.MODE_PRIVATE);
++        prefs.edit().clear().commit();
++        AtomicInteger downloads=new AtomicInteger(), cancelled=new AtomicInteger();
++        CertSessionView.Session session=new CertSessionView.Session(prefs,()->new CertSessionView.Download(){
++            public CertWarningList.Snapshot fetch()throws java.io.IOException{
++                downloads.incrementAndGet();
++                byte[] fixture="warning.example\n".getBytes(StandardCharsets.US_ASCII);
++                return CertWarningList.parse(new ByteArrayInputStream(fixture),SystemClock.elapsedRealtime(),()->false,fixture.length);
++            }
++            public void cancel(){cancelled.incrementAndGet();}
++        });
++        CertSessionView[] v=new CertSessionView[3];
++        try{
++            ui(()->{
++                check(!session.enabled&&!session.offered(),"cert_default_off");
++                v[0]=new CertSessionView(a,new LinearLayout(a),session);v[0].start();
++                check(downloads.get()==0&&session.task==null,"cert_no_request_without_consent");
++                // Offer first-run dialog and dismiss without accepting; no request.
++                v[0].offerOnce();check(session.offered()&&!session.enabled,"cert_offer_not_consent");
++                v[0].hide();check(!session.enabled&&downloads.get()==0,"cert_dismiss_no_request");
++                v[0].start();v[0].offerOnce();check(session.task==null,"cert_no_repeated_offer");
++                check(session.setConsent(true)&&prefs.getBoolean(CertSessionView.ENABLED,false),"cert_consent_saved");
++            });
++            long deadline=SystemClock.elapsedRealtime()+5000;
++            AtomicBoolean loaded=new AtomicBoolean();
++            while(SystemClock.elapsedRealtime()<deadline&&!loaded.get()){
++                ui(()->loaded.set(session.fresh()));if(!loaded.get())SystemClock.sleep(50);
++            }
++            check(loaded.get(),"cert_fixture_loaded");
++            ui(()->{
++                check(v[0].check("https://warning.example/").equals("match"),"cert_local_match");
++                v[1]=new CertSessionView(a,new LinearLayout(a),session);v[1].start();v[0].hide();
++                check(v[1].check("https://warning.example/").equals("match")&&downloads.get()==1,"cert_shared_across_screens");
++                v[1].hide();check(session.views.isEmpty()&&session.task==null&&!session.ui.hasCallbacks(session.refresh),"cert_no_background_refresh");
++                CertSessionView.Session reopened=new CertSessionView.Session(prefs,()->{throw new AssertionError("network_without_view");});
++                check(reopened.enabled&&reopened.task==null,"cert_consent_reloaded_without_download");reopened.worker.shutdownNow();
++                v[2]=new CertSessionView(a,new LinearLayout(a),session);v[2].start();
++                check(v[2].check("https://warning.example/").equals("match")&&downloads.get()==1,"cert_fresh_reused_on_return");
++                check(session.setConsent(false)&&!prefs.getBoolean(CertSessionView.ENABLED,true),"cert_revocation_saved");
++                check(session.snapshot==null&&session.task==null&&v[2].check("https://warning.example/").equals("off"),"cert_revocation_clears_data");
++            });
++            // Deliberately late mocked response after hiding must not activate protection.
++            CountDownLatch started=new CountDownLatch(1),release=new CountDownLatch(1),done=new CountDownLatch(1);
++            CertSessionView.Session late=new CertSessionView.Session(prefs,()->new CertSessionView.Download(){
++                public CertWarningList.Snapshot fetch()throws java.io.IOException{
++                    started.countDown();try{release.await(5,TimeUnit.SECONDS);}catch(InterruptedException ignored){}
++                    byte[] fixture="late.example\n".getBytes(StandardCharsets.US_ASCII);
++                    try{return CertWarningList.parse(new ByteArrayInputStream(fixture),SystemClock.elapsedRealtime(),()->false,fixture.length);}finally{done.countDown();}
++                }
++                public void cancel(){cancelled.incrementAndGet();}
++            });
++            CertSessionView[] pending=new CertSessionView[1];
++            try{
++                ui(()->{pending[0]=new CertSessionView(a,new LinearLayout(a),late);pending[0].start();late.setConsent(true);});
++                check(started.await(5,TimeUnit.SECONDS),"cert_mock_request_started");
++                ui(()->{pending[0].hide();check(late.task==null&&late.views.isEmpty()&&cancelled.get()==1,"cert_cancelled_on_last_screen_exit");});
++                release.countDown();check(done.await(5,TimeUnit.SECONDS),"cert_late_response_completed");
++                late.worker.shutdown();check(late.worker.awaitTermination(5,TimeUnit.SECONDS),"cert_worker_done");waitForIdleSync();
++                ui(()->check(late.snapshot==null,"cert_late_response_rejected"));
++            }finally{release.countDown();ui(()->{if(pending[0]!=null)pending[0].close();late.setConsent(false);});late.worker.shutdownNow();}
++        }finally{
++            ui(()->{for(CertSessionView item:v)if(item!=null)item.close();session.setConsent(false);});session.worker.shutdownNow();prefs.edit().clear().commit();finishActivity(a);
++        }
++    }
+     @Override public void onStart(){
+         Bundle result=new Bundle();
+         try{
+             Context c=getTargetContext();
+             // Disposable CI only, force Polish + dark UI and test English startup afterward.
+             c.getSharedPreferences("paker-presentation",Context.MODE_PRIVATE).edit().putString("language","pl").putString("theme","dark").commit();
+-            mainScan();scam();senior();password();
++            c.getSharedPreferences(CertSessionView.PREFERENCES,Context.MODE_PRIVATE).edit().clear().putBoolean(CertSessionView.OFFERED,true).commit();
++            mainScan();scam();senior();password();certConsent();
+             c.getSharedPreferences("paker-presentation",Context.MODE_PRIVATE).edit().putString("language","en").putString("theme","light").commit();
+             mainScan();
+             result.putString("stream","PAKER_ANDROID_UI_PASS: "+checks+" checks\n");
+diff --git a/android/app/src/main/java/io/github/jkusa87art/security/CertSessionView.java b/android/app/src/main/java/io/github/jkusa87art/security/CertSessionView.java
+index 187d8e2..fbd4a05 100644
+--- a/android/app/src/main/java/io/github/jkusa87art/security/CertSessionView.java
++++ b/android/app/src/main/java/io/github/jkusa87art/security/CertSessionView.java
+@@ -1,76 +1,157 @@
+-// GPL-3.0-only. Visible, explicit, non-persistent opt-in; no background service.
++// GPL-3.0-only. Explicit revocable consent; shared foreground-only warning list.
+ package io.github.jkusa87art.security;
+ import android.app.Activity;
+ import android.app.AlertDialog;
++import android.content.Context;
++import android.content.SharedPreferences;
+ import android.os.Handler;
+ import android.os.Looper;
+ import android.os.SystemClock;
+ import android.widget.*;
++import java.io.IOException;
++import java.util.HashSet;
++import java.util.Set;
+ import java.util.concurrent.*;
++import java.util.function.Supplier;
+ 
+ final class CertSessionView {
++    static final String PREFERENCES="paker-cert-consent-v1", ENABLED="enabled", OFFERED="offered";
++    private static Session shared;
+     private final Activity activity;
+     private final TextView status;
+     private final Button toggle;
+-    private final Handler ui=new Handler(Looper.getMainLooper());
+-    private final ExecutorService worker=Executors.newSingleThreadExecutor();
+-    private final Runnable refresh=this::download;
+-    private boolean enabled=false, closed=false,visible=false;
+-    private long generation=0;
+-    private CertHttpsDownload task;
+-    private CertWarningList.Snapshot snapshot;
+-    CertSessionView(Activity activity,LinearLayout layout){
+-        this.activity=activity;
+-        toggle=new Button(activity);
+-        status=new TextView(activity);
++    private final Session session;
++    private boolean closed=false,visible=false;
++    private AlertDialog consentDialog;
++    private static Session shared(Context context){
++        if(shared==null)shared=new Session(context.getApplicationContext().getSharedPreferences(PREFERENCES,Context.MODE_PRIVATE),()->{
++            CertHttpsDownload request=new CertHttpsDownload();
++            return new Download(){
++                public CertWarningList.Snapshot fetch()throws IOException{return request.fetch(SystemClock::elapsedRealtime);}
++                public void cancel(){request.cancel();}
++            };
++        });
++        return shared;
++    }
++    CertSessionView(Activity activity,LinearLayout layout){this(activity,layout,shared(activity));}
++    CertSessionView(Activity activity,LinearLayout layout,Session session){
++        this.activity=activity;this.session=session;
++        toggle=new Button(activity);status=new TextView(activity);
+         if(activity instanceof PakerActivity){
+             PakerActivity p=(PakerActivity)activity;p.styleButton(toggle,false);status.setTextColor(p.secondaryText());
+         }
+         layout.addView(toggle);status.setPadding(0,8,0,0);layout.addView(status);
+         toggle.setOnClickListener(v->{
+-            if(enabled){stop();return;}
+-            new AlertDialog.Builder(activity).setTitle(R.string.cert_enable)
+-                .setMessage(R.string.cert_consent).setNegativeButton(R.string.cancel,null)
+-                .setPositiveButton(R.string.cert_enable,(d,w)->{
+-                    if(!visible||closed||enabled)return;
+-                    enabled=true;generation++;toggle.setText(R.string.cert_disable);download();
+-                }).show();
++            if(!visible||closed)return;
++            if(session.enabled){
++                if(!session.setConsent(false))notice();
++            }else askConsent();
+         });
+-        stop();
++        render();
+     }
+-    void start(){visible=true;}
+-    void stop(){
+-        enabled=false;generation++;snapshot=null;ui.removeCallbacks(refresh);
+-        if(task!=null){task.cancel();task=null;}
+-        toggle.setText(R.string.cert_enable);status.setText(R.string.cert_off);
++    private void notice(){new AlertDialog.Builder(activity).setMessage(R.string.cert_save_failed).setPositiveButton(android.R.string.ok,null).show();}
++    private void askConsent(){
++        if(!visible||closed||session.enabled||consentDialog!=null)return;
++        consentDialog=new AlertDialog.Builder(activity).setTitle(R.string.cert_enable)
++            .setMessage(R.string.cert_consent).setNegativeButton(R.string.cancel,null)
++            .setPositiveButton(R.string.cert_enable,(d,w)->{
++                if(visible&&!closed&&!session.enabled&&!session.setConsent(true))notice();
++            }).create();
++        consentDialog.setOnDismissListener(d->consentDialog=null);
++        consentDialog.show();
+     }
+-    void hide(){visible=false;stop();}
+-    void close(){closed=true;hide();worker.shutdownNow();}
+-    private void download(){
+-        if(!enabled||closed||!visible)return;
+-        final long current=generation;
+-        snapshot=null;status.setText(R.string.cert_loading);
+-        final CertHttpsDownload request=new CertHttpsDownload();task=request;
+-        worker.execute(()->{
+-            CertWarningList.Snapshot result=null;
+-            try{result=request.fetch(SystemClock::elapsedRealtime);}catch(Exception ignored){/* no input or network error logging */}
+-            final CertWarningList.Snapshot received=result;
+-            ui.post(()->{
+-                if(!enabled||closed||!visible||current!=generation||task!=request)return;
+-                task=null;snapshot=received;
+-                status.setText(received==null?R.string.cert_unavailable:
+-                    received.fresh(SystemClock.elapsedRealtime())?R.string.cert_active:R.string.cert_stale);
+-                long delay=received==null?CertWarningList.FRESH_MS:Math.max(1,CertWarningList.FRESH_MS-(SystemClock.elapsedRealtime()-received.received));
+-                ui.postDelayed(refresh,delay);
+-            });
+-        });
++    // First launch of the main screen. Refusal leaves local analysis alone.
++    void offerOnce(){
++        if(visible&&!closed&&!session.enabled&&!session.offered()){
++            session.markOffered();askConsent();
++        }
++    }
++    void start(){if(closed||visible)return;visible=true;session.attach(this);}
++    void hide(){
++        if(!visible)return;
++        visible=false;if(consentDialog!=null)consentDialog.dismiss();session.detach(this);
+     }
+-    String check(String url){
+-        return !enabled?"off":snapshot==null?"unavailable":snapshot.check(url,SystemClock.elapsedRealtime());
++    void close(){hide();closed=true;}
++    void render(){
++        toggle.setText(session.enabled?R.string.cert_disable:R.string.cert_enable);
++        if(session.fresh())status.setText(activity.getString(R.string.cert_active_count,session.snapshot.size()));
++        else status.setText(!session.enabled?R.string.cert_off:session.task!=null?R.string.cert_loading:
++            session.snapshot!=null?R.string.cert_stale:R.string.cert_unavailable);
+     }
+-    CertWarningList.Counts message(String raw){return CertWarningList.message(raw,snapshot,enabled,SystemClock.elapsedRealtime());}
++    String check(String url){return !visible||!session.enabled?"off":session.snapshot==null?"unavailable":session.snapshot.check(url,SystemClock.elapsedRealtime());}
++    CertWarningList.Counts message(String raw){return CertWarningList.message(raw,visible?session.snapshot:null,visible&&session.enabled,SystemClock.elapsedRealtime());}
+     String label(String state){
+         int id=activity.getResources().getIdentifier("cert_"+state,"string",activity.getPackageName());
+         return activity.getString(id==0?R.string.cert_unavailable:id);
+     }
++    interface Download {CertWarningList.Snapshot fetch()throws IOException;void cancel();}
++    // All state changes on Android's main thread. A public snapshot is shared
++    // only in RAM; no checked URL, message, contact or file enters this object.
++    static final class Session {
++        final SharedPreferences preferences;
++        final Supplier<Download> factory;
++        final Handler ui=new Handler(Looper.getMainLooper());
++        final ExecutorService worker=Executors.newSingleThreadExecutor();
++        final Set<CertSessionView> views=new HashSet<>();
++        final Runnable refresh=this::ensure;
++        boolean enabled=false;
++        long generation=0,nextAttempt=0;
++        Download task;
++        CertWarningList.Snapshot snapshot;
++        Session(SharedPreferences preferences,Supplier<Download> factory){
++            this.preferences=preferences;this.factory=factory;
++            try{enabled=preferences.getBoolean(ENABLED,false);}catch(ClassCastException ignored){}
++        }
++        boolean offered(){try{return preferences.getBoolean(OFFERED,false);}catch(ClassCastException e){return false;}}
++        void markOffered(){preferences.edit().putBoolean(OFFERED,true).commit();}
++        boolean setConsent(boolean value){
++            // Cancel before persisting revocation. A failed write is reported,
++            // and the live process remains off; enabling requires a successful write.
++            if(!value){enabled=false;invalidate(true);}
++            boolean saved=preferences.edit().putBoolean(ENABLED,value).putBoolean(OFFERED,true).commit();
++            enabled=value&&saved;
++            if(!enabled)invalidate(true);
++            else {nextAttempt=0;ensure();}
++            notifyViews();return saved;
++        }
++        boolean fresh(){return enabled&&snapshot!=null&&snapshot.fresh(SystemClock.elapsedRealtime());}
++        void attach(CertSessionView view){views.add(view);ensure();view.render();}
++        void detach(CertSessionView view){views.remove(view);if(views.isEmpty())invalidate(false);}
++        void invalidate(boolean clear){
++            generation++;ui.removeCallbacks(refresh);
++            if(task!=null){task.cancel();task=null;nextAttempt=SystemClock.elapsedRealtime()+10_000;}
++            if(clear){snapshot=null;nextAttempt=0;}
++        }
++        void notifyViews(){for(CertSessionView view:views)view.render();}
++        void ensure(){
++            ui.removeCallbacks(refresh);
++            if(!enabled||views.isEmpty())return;
++            if(task!=null)return;
++            long now=SystemClock.elapsedRealtime();
++            if(fresh()){
++                ui.postDelayed(refresh,Math.max(1,CertWarningList.FRESH_MS-(now-snapshot.received)));notifyViews();return;
++            }
++            if(now<nextAttempt){ui.postDelayed(refresh,nextAttempt-now);notifyViews();return;}
++            download();
++        }
++        private void download(){
++            if(!enabled||views.isEmpty()||task!=null)return;
++            final long current=generation;
++            final Download request=factory.get();task=request;snapshot=null;notifyViews();
++            worker.execute(()->{
++                CertWarningList.Snapshot result=null;
++                try{result=request.fetch();}catch(Exception ignored){/* no input or network error logging */}
++                final CertWarningList.Snapshot received=result;
++                ui.post(()->{
++                    if(!enabled||views.isEmpty()||current!=generation||task!=request)return;
++                    task=null;snapshot=received;
++                    long now=SystemClock.elapsedRealtime();
++                    nextAttempt=received==null?now+CertWarningList.FRESH_MS:now;
++                    // A very delayed snapshot is not reported as current.
++                    if(received!=null&&!received.fresh(now))nextAttempt=now+CertWarningList.FRESH_MS;
++                    ensure();notifyViews();
++                });
++            });
++        }
++    }
+ }
+diff --git a/android/app/src/main/java/io/github/jkusa87art/security/MainActivity.java b/android/app/src/main/java/io/github/jkusa87art/security/MainActivity.java
+index cbf4e1c..619b475 100644
+--- a/android/app/src/main/java/io/github/jkusa87art/security/MainActivity.java
++++ b/android/app/src/main/java/io/github/jkusa87art/security/MainActivity.java
+@@ -226,7 +226,7 @@ public final class MainActivity extends PakerActivity {
+         final InputStream stream=activeStream;
+         if(stream!=null) new Thread(()->{try{stream.close();}catch(Exception ignored){}}).start();
+     }
+-    @Override protected void onStart(){super.onStart();cert.start();}
++    @Override protected void onStart(){super.onStart();cert.start();cert.offerOnce();}
+     @Override protected void onStop(){cert.hide();super.onStop();}
+     @Override protected void onDestroy() {
+         cert.close();
+diff --git a/android/app/src/main/res/values-pl/cert_strings.xml b/android/app/src/main/res/values-pl/cert_strings.xml
+index 97bafb8..424e889 100644
+--- a/android/app/src/main/res/values-pl/cert_strings.xml
++++ b/android/app/src/main/res/values-pl/cert_strings.xml
+@@ -2,7 +2,7 @@
+ <resources>
+   <string name="cert_enable">Włącz Listę Ostrzeżeń CERT Polska</string>
+   <string name="cert_disable">Wyłącz Listę Ostrzeżeń</string>
+-  <string name="cert_consent">Pobrać publiczną listę domen z hole.cert.pl? Serwis otrzyma zwykłe metadane połączenia, np. adres IP. Treść wiadomości i sprawdzane adresy nie opuszczą aplikacji. Lista jest tylko w pamięci, odświeżana co 5 minut i wyłączana po opuszczeniu tego ekranu. Brak partnerstwa z CERT Polska. Brak wpisu nie oznacza bezpieczeństwa.</string>
++  <string name="cert_consent">Automatycznie pobierać publiczną Listę Ostrzeżeń z hole.cert.pl podczas korzystania z aplikacji? Twój wybór zostanie zapamiętany do wyłączenia listy w Bazach lub podczas analizy wiadomości. Dostawca otrzymuje zwykłe metadane połączenia, np. adres IP. Linki i wiadomości pozostają w aplikacji. Lista jest tylko w pamięci, odświeżana co 5 minut podczas widocznego obsługiwanego ekranu. Bez usługi w tle i partnerstwa z CERT Polska. Brak trafienia nie potwierdza bezpieczeństwa.</string>
+   <string name="cert_off">Lista Ostrzeżeń: wyłączona (analiza lokalna)</string>
+   <string name="cert_loading">Lista Ostrzeżeń: pobieranie…</string>
+   <string name="cert_active">Lista Ostrzeżeń: aktualna kopia w pamięci</string>
+@@ -13,4 +13,6 @@
+   <string name="cert_no_match">Brak domeny na liście; to nie potwierdza bezpieczeństwa.</string>
+   <string name="cert_counts">Sprawdzone linki: %1$d · trafienia: %2$d · nieobsługiwane: %3$d</string>
+   <string name="cert_truncated">Sprawdzono maksymalnie 20 linków; pozostałe pominięto.</string>
++  <string name="cert_active_count">Lista Ostrzeżeń: aktualna · %1$d domen</string>
++  <string name="cert_save_failed">Nie udało się zapisać wyboru. Lista jest wyłączona w tej sesji; sprawdź ustawienia po ponownym uruchomieniu.</string>
+ </resources>
+\ No newline at end of file
+diff --git a/android/app/src/main/res/values/cert_strings.xml b/android/app/src/main/res/values/cert_strings.xml
+index 26943fe..0e04e76 100644
+--- a/android/app/src/main/res/values/cert_strings.xml
++++ b/android/app/src/main/res/values/cert_strings.xml
+@@ -2,7 +2,7 @@
+ <resources>
+   <string name="cert_enable">Enable CERT Polska warning list</string>
+   <string name="cert_disable">Disable warning list</string>
+-  <string name="cert_consent">Download the public domain list from hole.cert.pl? The service receives normal connection metadata, such as your IP address. Message text and checked addresses stay in the app. The list is held in memory, refreshed every 5 minutes and disabled when you leave this screen. No affiliation with CERT Polska. No match does not establish safety.</string>
++  <string name="cert_consent">Automatically download the public warning list from hole.cert.pl while using the app? Your choice is saved until you disable it in Databases or message review. The provider receives normal connection metadata, such as your IP address. URLs and messages stay in the app. The list is held in memory and refreshed every 5 minutes while a supported screen is visible. No background service or affiliation with CERT Polska. No match does not establish safety.</string>
+   <string name="cert_off">Warning list: off (local analysis)</string>
+   <string name="cert_loading">Warning list: downloading…</string>
+   <string name="cert_active">Warning list: current in-memory copy</string>
+@@ -13,4 +13,6 @@
+   <string name="cert_no_match">Domain not listed; this does not establish safety.</string>
+   <string name="cert_counts">Links checked: %1$d · matches: %2$d · unsupported: %3$d</string>
+   <string name="cert_truncated">Checked at most 20 links; remaining links omitted.</string>
++  <string name="cert_active_count">Warning list: current · %1$d domains</string>
++  <string name="cert_save_failed">Could not save your choice. The list is off for this session; check settings again after restarting.</string>
+ </resources>
+\ No newline at end of file
+diff --git a/docs/ANDROID_WARNING_LIST.md b/docs/ANDROID_WARNING_LIST.md
+index 7ef0eaa..224eb3c 100644
+--- a/docs/ANDROID_WARNING_LIST.md
++++ b/docs/ANDROID_WARNING_LIST.md
+@@ -4,11 +4,15 @@ Public data source: https://hole.cert.pl/domains/v2/domains.txt
+ Reference: https://wiedza.cert.pl/systemy-cert-polska/uslugi/lista-ostrzezen/
+ Independent use, no CERT Polska or NASK affiliation, certification or guarantee.
+ 
+-The default is off. Each link-check or message-check Activity offers explicit
+-consent and a disable button. Downloads are scoped to that visible Activity;
+-leaving it discards the active snapshot, invalidates late worker results,
+-and cancels pending HTTP work. No durable consent or data storage, no background
+-service. Network timeouts are 6s connect/read and a 30s elapsed-time check while
++The default is off. From the 0.20.0-beta.1 Android candidate, the first main-screen
++launch offers a one-time explicit choice; refusing or dismissing it never starts a
++request. The opt-in is remembered locally (two boolean preferences: offer seen and
++enabled) until revoked via Databases or message review. A single shared in-memory
++public snapshot is reused while fresh between link/message screens. Refresh work
++runs only while at least one supported Activity is visible. Leaving the last screen
++cancels the timer and pending HTTP work and invalidates late results; a fresh public
++snapshot can be reused on return. Disabling clears the snapshot and cancels work.
++No domain list is stored on disk, no background service. Network timeouts are 6s connect/read and a 30s elapsed-time check while
+ parsing; DNS, TLS and system scheduling may exceed the latter. Cancellation
+ is best-effort at transport level; the inactive UI can never adopt a late result.
+ 
+@@ -31,6 +35,5 @@ the result. This is a warning, not a blocking VPN, text monitor or guarantee.
+ 
+ Tests: 63 portable Java checks including synthetic domain and mocked HTTPS
+ responses, invalid rows, length limits, redirects, stale data and cancellation
+-before network. Android lifecycle and real HTTPS interoperability not tested
+-on a device; Android SDK/build toolchain unavailable in the release environment.
++before network. The candidate includes Android emulator instrumentation for consent, lifecycle, sharing, and late responses using synthetic transport fixtures. Physical-device regression of the new consent flow is required.
+ No production signed Android package, no claim of certification.
+diff --git a/tests/test_android_warning_list_contract.py b/tests/test_android_warning_list_contract.py
+index d1a1b64..4e6a066 100644
+--- a/tests/test_android_warning_list_contract.py
++++ b/tests/test_android_warning_list_contract.py
+@@ -24,7 +24,13 @@ class AndroidWarningListContract(unittest.TestCase):
+         self.assertIn("current!=generation",view)
+         self.assertIn("snapshot=null",view)
+         self.assertIn("task.cancel()",view)
+-        self.assertNotIn("SharedPreferences",view)
++        self.assertIn('preferences.getBoolean(ENABLED,false)',view)
++        self.assertIn('preferences.edit().putBoolean(ENABLED,value)',view)
++        self.assertIn('enabled=value&&saved',view)
++        self.assertIn('views.isEmpty())invalidate(false)',view)
++        self.assertIn('if(!enabled||views.isEmpty())return;',view)
++        self.assertIn('session.markOffered();askConsent()',view)
++        self.assertNotIn('getFilesDir()',view)
+         for screen in ("MainActivity.java","ScamActivity.java"):
+             source=(JAVA/screen).read_text(encoding="utf-8")
+             self.assertIn("onStop(){cert.hide();",source)
