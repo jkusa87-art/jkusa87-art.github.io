@@ -1,0 +1,219 @@
+name: AI Security beta automatic setup tests (no release)
+on:
+  push:
+    branches: [ai-security-beta1-auto-setup]
+    paths:
+      - "ai-security/development/Ochrona-AI-beta1-auto-setup.diff"
+      - ".github/workflows/ai-security-beta1-auto-setup.yml"
+permissions:
+  contents: read
+concurrency:
+  group: ai-security-beta1-auto-setup
+  cancel-in-progress: false
+env:
+  PYTHONUTF8: "1"
+  SOURCE_ARCHIVE: ai-security/development/AI-Security-by-Paker-development-source.zip
+  SOURCE_SHA256: ff29b502fd379c71996a8855c7cb43435833eb1343a4bc12f7bb87363987e53a
+jobs:
+  windows-preview:
+    name: Windows x64 test build and setup smoke
+    runs-on: windows-2022
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+          architecture: x64
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+      - name: Verify base archive, exact patch and candidate file tree
+        shell: pwsh
+        run: |
+          $actual = (Get-FileHash $env:SOURCE_ARCHIVE -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($actual -ne $env:SOURCE_SHA256) { throw "Base archive digest mismatch" }
+          $patch = (Resolve-Path "ai-security/development/Ochrona-AI-beta1-release-candidate-v5.diff").Path
+          $auto = (Resolve-Path "ai-security/development/Ochrona-AI-beta1-auto-setup.diff").Path
+          python -c "from pathlib import Path; import sys; p=Path(sys.argv[1]); p.write_bytes(p.read_bytes().replace(bytes([13,10]), bytes([10])))" $auto
+          if ((Get-FileHash $auto -Algorithm SHA256).Hash.ToLowerInvariant() -ne "3bfbd6b4ee9e06f32794d18e49a165e139c3d9fa04c3b5540e4b9a0f9cfca31e") { throw "Auto setup patch digest mismatch" }
+          python -c "from pathlib import Path; import sys; p=Path(sys.argv[1]); p.write_bytes(p.read_bytes().replace(bytes([13,10]), bytes([10])))" $patch
+          if ((Get-FileHash $patch -Algorithm SHA256).Hash.ToLowerInvariant() -ne "5c0d618076809b46de58cd1e7c7b833b75e9590130d5026522e808bf4e1e4781") { throw "Patch digest mismatch" }
+          python -m zipfile -e $env:SOURCE_ARCHIVE build-input
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Push-Location build-input/AI-Security-by-Paker
+          git init -q
+          git -c core.autocrlf=false apply --check $patch
+          if ($LASTEXITCODE -ne 0) { throw "Patch check failed" }
+          git -c core.autocrlf=false apply $patch
+          if ($LASTEXITCODE -ne 0) { throw "Patch failed" }
+          git -c core.autocrlf=false apply --check $auto
+          if ($LASTEXITCODE -ne 0) { throw "Auto setup patch check failed" }
+          git -c core.autocrlf=false apply $auto
+          if ($LASTEXITCODE -ne 0) { throw "Auto setup patch failed" }
+          Pop-Location
+          @'
+          from pathlib import Path
+          import zipfile, hashlib, sys
+          root = Path(sys.argv[1])
+          pairs = sorted((f.relative_to(root).as_posix(), f) for f in root.rglob("*") if f.is_file() and ".git" not in f.relative_to(root).parts)
+          items = [("AI-Security-by-Paker/" + name, f.read_bytes()) for name, f in pairs]
+          digest = hashlib.sha256(b"".join(n.encode("utf-8") + bytes([0]) + hashlib.sha256(data).digest() for n,data in items)).hexdigest()
+          assert len(items) == 234 and digest == "8397db81547347c216cea9be088d4da4b2845f385771a4a46abe5aa7163d4542", (len(items), digest)
+          with zipfile.ZipFile("AI-Security-by-Paker-0.20.0-beta.1-candidate-source.zip", "w", compression=zipfile.ZIP_STORED) as z:
+              for n,data in items:
+                  z.writestr(zipfile.ZipInfo(n), data)
+          print("Candidate source contents verified:", digest, len(items))
+          '@ | python - "build-input/AI-Security-by-Paker"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Install build dependencies
+        working-directory: build-input/AI-Security-by-Paker
+        run: "python -m pip install --only-binary=:all: -r requirements-build.txt"
+      - name: Verify source against Windows runtime
+        working-directory: build-input/AI-Security-by-Paker
+        run: |
+          python -m unittest discover -s tests -q
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tests/web_ui_test.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -c "import yara; print(yara.__version__)"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python dev/beta_quality.py
+      - name: Install NSIS if missing
+        shell: pwsh
+        run: |
+          $nsis = Join-Path ${env:ProgramFiles(x86)} "NSIS/makensis.exe"
+          if (!(Test-Path $nsis)) {
+            choco install nsis -y --no-progress
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+      - name: Fetch official pinned ClamAV 1.5.5 for synthetic integration test only
+        shell: pwsh
+        run: |
+          $zip = Join-Path $env:RUNNER_TEMP "clamav-1.5.5.win.x64.zip"
+          $dir = Join-Path $env:RUNNER_TEMP "paker-clamav-fixture"
+          Push-Location build-input/AI-Security-by-Paker
+          python -c "import sys; from pathlib import Path; from shared.managed_engine import download; download(Path(sys.argv[1]), None)" $zip
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Pop-Location
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $actual = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($actual -ne "90169f5e551010bfbd0208b50d9b2fa8988ef396cccbd46b0cc8cae03e22a4a4") { throw "ClamAV archive digest mismatch" }
+          Expand-Archive -LiteralPath $zip -DestinationPath $dir
+          $engines = @(Get-ChildItem -LiteralPath $dir -Filter clamscan.exe -Recurse -File)
+          if ($engines.Count -ne 1) { throw "Unexpected engine archive layout" }
+          "PAKER_CI_CLAMSCAN=$($engines[0].FullName)" >> $env:GITHUB_ENV
+          "PAKER_CI_CLAM_ARCHIVE=$zip" >> $env:GITHUB_ENV
+      - name: Verify actual official archive provisioning and offline cache reuse
+        working-directory: build-input/AI-Security-by-Paker
+        run: python -m unittest discover -s tests -p test_managed_engine.py -v
+      - name: Build unsigned test setup; run packaged and installed smoke tests
+        working-directory: build-input/AI-Security-by-Paker
+        run: python dev/build_windows.py "../../AI-Security-by-Paker-0.20.0-beta.1-candidate-source.zip"
+      - name: Upload unsigned test-only setup, not a public release
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: AI-Security-beta1-AutoSetup-Windows-x64-UNSIGNED-TEST-ONLY
+          path: build-input/AI-Security-by-Paker/release-preview/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Build and verify separate unsigned MSIX pilot using the same tested payload
+        working-directory: build-input/AI-Security-by-Paker
+        run: python dev/build_msix_preview.py
+      - name: Upload unsigned MSIX test-only package (no Store submission)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: AI-Security-beta1-AutoSetup-Windows-x64-UNSIGNED-MSIX-TEST-ONLY
+          path: build-input/AI-Security-by-Paker/release-msix-preview/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Record previous live attempt and avoid immediate CDN retry
+        run: echo 'FreshClam official live attempt not repeated. Previous candidate run 50680074399 reported failed; local fixture and offline vendor probe required.'
+
+      - name: Upload exact candidate source for controlled pilot
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: AI-Security-beta1-AutoSetup-source
+          path: AI-Security-by-Paker-0.20.0-beta.1-candidate-source.zip
+          if-no-files-found: error
+          retention-days: 7
+
+  windows-python315:
+    name: Windows source startup on Python 3.15 (physical-test regression)
+    runs-on: windows-2022
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.15"
+          architecture: x64
+      - name: Verify base archive, exact patch and candidate file tree
+        shell: pwsh
+        run: |
+          $actual = (Get-FileHash $env:SOURCE_ARCHIVE -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($actual -ne $env:SOURCE_SHA256) { throw "Base archive digest mismatch" }
+          $patch = (Resolve-Path "ai-security/development/Ochrona-AI-beta1-release-candidate-v5.diff").Path
+          $auto = (Resolve-Path "ai-security/development/Ochrona-AI-beta1-auto-setup.diff").Path
+          python -c "from pathlib import Path; import sys; p=Path(sys.argv[1]); p.write_bytes(p.read_bytes().replace(bytes([13,10]), bytes([10])))" $auto
+          if ((Get-FileHash $auto -Algorithm SHA256).Hash.ToLowerInvariant() -ne "3bfbd6b4ee9e06f32794d18e49a165e139c3d9fa04c3b5540e4b9a0f9cfca31e") { throw "Auto setup patch digest mismatch" }
+          python -c "from pathlib import Path; import sys; p=Path(sys.argv[1]); p.write_bytes(p.read_bytes().replace(bytes([13,10]), bytes([10])))" $patch
+          if ((Get-FileHash $patch -Algorithm SHA256).Hash.ToLowerInvariant() -ne "5c0d618076809b46de58cd1e7c7b833b75e9590130d5026522e808bf4e1e4781") { throw "Patch digest mismatch" }
+          python -m zipfile -e $env:SOURCE_ARCHIVE py315-input
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Push-Location py315-input/AI-Security-by-Paker
+          git init -q
+          git -c core.autocrlf=false apply --check $patch
+          if ($LASTEXITCODE -ne 0) { throw "Patch check failed" }
+          git -c core.autocrlf=false apply $patch
+          if ($LASTEXITCODE -ne 0) { throw "Patch failed" }
+          git -c core.autocrlf=false apply --check $auto
+          if ($LASTEXITCODE -ne 0) { throw "Auto setup patch check failed" }
+          git -c core.autocrlf=false apply $auto
+          if ($LASTEXITCODE -ne 0) { throw "Auto setup patch failed" }
+          Pop-Location
+          @'
+          from pathlib import Path
+          import zipfile, hashlib, sys
+          root = Path(sys.argv[1])
+          pairs = sorted((f.relative_to(root).as_posix(), f) for f in root.rglob("*") if f.is_file() and ".git" not in f.relative_to(root).parts)
+          items = [("AI-Security-by-Paker/" + name, f.read_bytes()) for name, f in pairs]
+          digest = hashlib.sha256(b"".join(n.encode("utf-8") + bytes([0]) + hashlib.sha256(data).digest() for n,data in items)).hexdigest()
+          assert len(items) == 234 and digest == "8397db81547347c216cea9be088d4da4b2845f385771a4a46abe5aa7163d4542", (len(items), digest)
+          with zipfile.ZipFile("AI-Security-by-Paker-0.20.0-beta.1-candidate-source.zip", "w", compression=zipfile.ZIP_STORED) as z:
+              for n,data in items:
+                  z.writestr(zipfile.ZipInfo(n), data)
+          print("Candidate source contents verified:", digest, len(items))
+          '@ | python - "py315-input/AI-Security-by-Paker"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify Windows path guards and real startup using Tk
+        working-directory: py315-input/AI-Security-by-Paker
+        shell: pwsh
+        run: |
+          python --version
+          python -m unittest discover -s tests -p test_windows_paths.py -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -u -c "import faulthandler,runpy; faulthandler.dump_traceback_later(40,exit=True); runpy.run_path('dev/python315_smoke.py',run_name='__main__')"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Render all redesigned views in Python 3.15 Tk, including warning at narrow width
+        working-directory: py315-input/AI-Security-by-Paker
+        timeout-minutes: 3
+        run: python -u -c "import faulthandler,runpy,sys; faulthandler.dump_traceback_later(90,exit=True); sys.argv=['dev/ui_visual_review.py','visual-output']; runpy.run_path('dev/ui_visual_review.py',run_name='__main__')"
+      - name: Upload Windows Python 3.15 screenshots
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: AI-Security-beta1-AutoSetup-Python315-visual-review
+          path: py315-input/AI-Security-by-Paker/visual-output/*.png
+          retention-days: 7
+          if-no-files-found: error
