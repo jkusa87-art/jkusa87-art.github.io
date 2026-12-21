@@ -2041,6 +2041,9 @@
     },
     {
       "id": "iptv",
+      "smartCapabilities": [
+        "video-stream"
+      ],
       "name": "IPTV by Paker",
       "nameEn": "IPTV by Paker",
       "names": {
@@ -6454,6 +6457,9 @@
     },
     {
       "id": "speedtest",
+      "smartCapabilities": [
+        "network"
+      ],
       "name": "Speedtest by Paker",
       "nameEn": "Speedtest by Paker",
       "repo": "jkusa87-art/Speedtest-by-Paker",
@@ -6674,6 +6680,9 @@
     },
     {
       "id": "monitor",
+      "smartCapabilities": [
+        "hardware"
+      ],
       "name": "Monitor by Paker",
       "nameEn": "Monitor by Paker",
       "repo": "jkusa87-art/Monitor-by-Paker",
