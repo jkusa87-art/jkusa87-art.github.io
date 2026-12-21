@@ -1,0 +1,40 @@
+name: HardCheck animation
+on:
+  push:
+    branches: [test/hardcheck-motion-1221]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: npm install --no-save sharp@0.34.5
+      - run: |
+          node <<'JS'
+          const sharp=require('sharp');
+          (async()=>{
+            const size=160,frames=[];
+            const original=await sharp('img/hardcheck.png').resize(size,size).ensureAlpha().raw().toBuffer();
+            for(let i=0;i<17;i++){
+              const pixels=Buffer.from(original);
+              const y0=38+65*i/16;
+              for(let y=44;y<99;y++)for(let x=32;x<128;x++){
+                const k=4*(y*size+x);
+                const edge=Math.min(1,(x-32)/5,(128-x)/5);
+                const d=y-y0;
+                const band=(i===0||i===16)?0:edge*(.66*Math.exp(-d*d/1.6)+.25*Math.exp(-d*d/62));
+                const check=(x>63&&x<99&&y>56&&y<91&&pixels[k+1]>152)?Math.sin(i*Math.PI/16)*.45:0;
+                [142,255,243].forEach((v,j)=>pixels[k+j]=Math.round(pixels[k+j]+(v-pixels[k+j])*(band+check*(1-band))));
+              }
+              frames.push(pixels);
+            }
+            const out=await sharp(Buffer.concat(frames),{raw:{width:size,height:size*frames.length,channels:4,pageHeight:size}}).webp({quality:89,effort:5,loop:0,delay:frames.map((_,i)=>i===16?640:70)}).toBuffer();
+            const md=await sharp(out,{animated:true}).metadata();
+            console.log('CHECK',md.pages,md.pageHeight,out.length);
+            if(md.pages!==17||md.pageHeight!==size)throw Error('wrong geometry');
+            for(const line of out.toString('base64').match(/.{1,3000}/g))console.log('FRAME64:'+line);
+          })()
+          JS
