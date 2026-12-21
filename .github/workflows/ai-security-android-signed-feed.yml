@@ -194,5 +194,5 @@ jobs:
           adb install "$root/debug/app-debug.apk"
           adb install "$root/androidTest/debug/app-debug-androidTest.apk"
           adb shell am instrument -w "$pkg.test/$pkg.RegressionInstrumentation" | tee /tmp/paker-regression.txt
-          grep -F 'PAKER_ANDROID_UI_PASS: 88 checks' /tmp/paker-regression.txt
+          grep -F 'PAKER_ANDROID_UI_PASS: 91 checks' /tmp/paker-regression.txt
           adb uninstall "$pkg"
