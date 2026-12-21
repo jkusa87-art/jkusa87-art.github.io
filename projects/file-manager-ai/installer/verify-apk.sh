@@ -5,13 +5,13 @@ expected_version="$2"
 expected_code="$3"
 expected_fingerprint="$4"
 tools="$5"
-[[ "$expected_fingerprint" =~ ^[0-9a-fA-F]{64}$ ]]
-[[ "$expected_code" =~ ^[1-9][0-9]*$ ]]
-[[ -s "$apk" ]]
+[[ "$expected_fingerprint" =~ ^[0-9a-fA-F]{64}$ ]] || { echo "Invalid expected SHA-256 fingerprint" >&2; exit 1; }
+[[ "$expected_code" =~ ^[1-9][0-9]*$ ]] || { echo "Invalid expected versionCode" >&2; exit 1; }
+[[ -s "$apk" ]] || { echo "Missing APK" >&2; exit 1; }
 # aapt returns actual manifest metadata; no filename-derived identities.
 badging="$("$tools/aapt" dump badging "$apk")"
-first="$(printf '%s\n' "$badging" | head -n 1)"
-[[ "$first" == "package: name='io.github.jkusa87art.filemanager' versionCode='$expected_code' versionName='$expected_version'"* ]]
+first="$(printf '%s\n' "$badging" | grep '^package: ')"
+[[ "$first" == "package: name='io.github.jkusa87art.filemanager' versionCode='$expected_code' versionName='$expected_version'"* ]] || { echo "Unexpected package or version: $first" >&2; exit 1; }
 permissions="$("$tools/aapt" dump permissions "$apk")"
 # No requested permissions; skip aapt's package and optional declared-permission lines.
 if printf '%s\n' "$permissions" | grep -Eq '^[[:space:]]*uses-permission'; then
@@ -20,8 +20,8 @@ if printf '%s\n' "$permissions" | grep -Eq '^[[:space:]]*uses-permission'; then
 fi
 certs="$("$tools/apksigner" verify --verbose --print-certs "$apk")"
 mapfile -t hashes < <(printf '%s\n' "$certs" | sed -n 's/^Signer #[0-9]* certificate SHA-256 digest: //p')
-[[ "${#hashes[@]}" -eq 1 ]]
-[[ "${hashes[0],,}" == "${expected_fingerprint,,}" ]]
+[[ "${#hashes[@]}" -eq 1 ]] || { echo "Expected exactly one SHA-256 certificate fingerprint" >&2; printf "%s\n" "$certs" >&2; exit 1; }
+[[ "${hashes[0],,}" == "${expected_fingerprint,,}" ]] || { echo "Certificate SHA-256 mismatch" >&2; exit 1; }
 if printf '%s\n' "$certs" | grep -qi 'Android Debug'; then
   printf '%s\n' 'Debug certificate refused' >&2
   exit 1

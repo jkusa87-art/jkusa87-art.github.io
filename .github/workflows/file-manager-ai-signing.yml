@@ -94,7 +94,10 @@ jobs:
           keytool -genkeypair -keystore "$tmp/fixture.jks" -alias fixture -storepass fixture123 -keypass fixture123 -dname "CN=Paker CI fixture, O=Test only" -keyalg RSA -keysize 2048 -validity 2
           "$tools/zipalign" -f -p 4 android/app/build/outputs/apk/release/app-release-unsigned.apk "$tmp/aligned.apk"
           "$tools/apksigner" sign --ks "$tmp/fixture.jks" --ks-pass pass:fixture123 --key-pass pass:fixture123 --ks-key-alias fixture --out "$tmp/fixture.apk" "$tmp/aligned.apk"
-          pin="$("$tools/apksigner" verify --print-certs "$tmp/fixture.apk" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')"
+          "$tools/aapt" dump badging "$tmp/fixture.apk"
+          "$tools/apksigner" verify --verbose --print-certs "$tmp/fixture.apk" > "$tmp/cert-report.txt"
+          cat "$tmp/cert-report.txt"
+          pin="$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' "$tmp/cert-report.txt")"
           bash installer/verify-apk.sh "$tmp/fixture.apk" 0.9.0-rc.1 12 "$pin" "$tools"
           if bash installer/verify-apk.sh "$tmp/fixture.apk" 0.9.0-rc.1 12 "$(printf '%064d' 0)" "$tools"; then exit 1; fi
           if bash installer/verify-apk.sh "$tmp/fixture.apk" 0.0.0 12 "$pin" "$tools"; then exit 1; fi
