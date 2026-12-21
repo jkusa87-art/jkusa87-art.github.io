@@ -1,7 +1,7 @@
 # Paker Intelligence — kontrakt integracji / integration contract
 
-Status: stable-base integration candidate (Manager PR #30); not a stable distribution or standalone SDK package. Windows preview 1.3.11 is gated on separate upgrade tests.
-Source reviewed in [Paker-Menedzer, pinned commit 2179953](https://github.com/jkusa87-art/Paker-Menedzer/blob/2179953debf9ceb801b1b13ef994ebed4c09b6e8/Shared/IntelligenceEngine.cs). It reuses the platform-neutral `Paker.Intelligence` rules and the catalogue ID validator in `Shared/ReleaseIntegrity.cs`. Keep both dependencies pinned and run the [contract regression suite](https://github.com/jkusa87-art/Paker-Menedzer/tree/2179953debf9ceb801b1b13ef994ebed4c09b6e8/tests/ReleaseIntegrity) before redistributing. Existing contract version 1 gains additive helpers; no wire-format changes.
+Status: SDK 0.1.0-preview.1 integration candidate (Manager PR #31). Both Manager projects consume the same platform-neutral .NET 8 library; CI has built the local NuGet preview package. This is not a stable distribution or a public NuGet feed. Windows 1.3.12 publication is separately gated on upgrade checks.
+Source reviewed in [Paker-Menedzer, pinned commit 7ee4d69](https://github.com/jkusa87-art/Paker-Menedzer/blob/7ee4d695039a86e0e2db26d6a6326e6fc2fb318b/Shared/IntelligenceEngine.cs). It reuses the platform-neutral `Paker.Intelligence` rules and the catalogue ID validator in `Shared/ReleaseIntegrity.cs`. Keep both dependencies pinned and run the [contract regression suite](https://github.com/jkusa87-art/Paker-Menedzer/tree/7ee4d695039a86e0e2db26d6a6326e6fc2fb318b/tests/ReleaseIntegrity) before redistributing. Existing contract version 1 gains additive helpers; no wire-format changes.
 
 ## Dane wejściowe / inputs
 
@@ -39,7 +39,7 @@ File Manager integration should pass only an approved capability/profile signal 
 
 ## Smart Usage v1 — Windows / lokalne preferencje
 
-The reviewed [SmartUsage.cs](https://github.com/jkusa87-art/Paker-Menedzer/blob/2179953debf9ceb801b1b13ef994ebed4c09b6e8/Shared/SmartUsage.cs) and [Windows consent UI](https://github.com/jkusa87-art/Paker-Menedzer/blob/2179953debf9ceb801b1b13ef994ebed4c09b6e8/PakerMenedzer/SmartUsageUi.cs) add optional, approximate capability totals. This is not a history of application launches or a general application tracker. No raw executables, window names, file names, content, identifiers of external apps or exact event times are stored.
+The reviewed [SmartUsage.cs](https://github.com/jkusa87-art/Paker-Menedzer/blob/7ee4d695039a86e0e2db26d6a6326e6fc2fb318b/Shared/SmartUsage.cs) and [Windows consent UI](https://github.com/jkusa87-art/Paker-Menedzer/blob/7ee4d695039a86e0e2db26d6a6326e6fc2fb318b/PakerMenedzer/SmartUsageUi.cs) add optional, approximate capability totals. This is not a history of application launches or a general application tracker. No raw executables, window names, file names, content, identifiers of external apps or exact event times are stored.
 
 - Default off; deliberate, session-scoped consent, prominently visible active indicator, Stop and Delete. Never restart on launch. Stop on close. Only a recognized foreground capability while the current session is active, with recent input; do not infer occupation or identity.
 - DateOnly UTC day + allowlisted capability ID + approximate seconds + sample count. Local file only; 90-day normalization window and 256 KiB cap. Read/use the aggregates in recommendations only after separate permission. Reports display 7/30/90-day estimated duration and active days, not exact use.
@@ -48,8 +48,16 @@ The reviewed [SmartUsage.cs](https://github.com/jkusa87-art/Paker-Menedzer/blob/
 
 ```csharp
 // Optional aggregate use: make this call only after separate consent.
-var proposedProfiles = SmartUsage.SuggestProfiles(localValidatedDailyRows, DateOnly.FromDateTime(DateTime.UtcNow));
+var evidence = SmartUsage.Preferences(localValidatedDailyRows, DateOnly.FromDateTime(DateTime.UtcNow));
+var proposedProfiles = evidence.Select(e => e.ProfileId);
 // Display editable suggestions; do not install automatically.
 ```
 
-Tests: [Manager integration CI](https://github.com/jkusa87-art/Paker-Menedzer/actions/runs/50755751652) completed successfully, including 493 integrity checks, 423 assistant checks, Windows repair path tests and Android debug compile. This verifies the referenced source, not a production APK or physical Play Protect acceptance.
+Tests: [Manager integration CI](https://github.com/jkusa87-art/Paker-Menedzer/actions/runs/50757009285) completed successfully, including 501 integrity checks, 423 assistant checks, Windows repair path tests and Android debug compile. This verifies the referenced source, not a production APK or physical Play Protect acceptance.
+
+
+## SDK preview package / pakiet programistyczny
+
+Source: [Paker.Sdk.csproj](https://github.com/jkusa87-art/Paker-Menedzer/blob/7ee4d695039a86e0e2db26d6a6326e6fc2fb318b/sdk/Paker.Sdk/Paker.Sdk.csproj). Build using `dotnet pack sdk/Paker.Sdk/Paker.Sdk.csproj -c Release`. Use a project reference or a verified local copy of `PakerSoft.Intelligence.0.1.0-preview.1.nupkg`, not an unverified remote feed. No background collection or automatic installation comes with this reference.
+
+`SmartUsage.Preferences` ranks local evidence by distinct days and recent time; it requires repeated activity (two distinct days, at least 60 seconds total and recent activity) or 300 seconds in the most recent seven days. It returns evidence rather than occupation, identity or a probability. The host displays reasons and asks for agreement before preselecting editable profiles. Invalid daily sums over 24 hours and impossible per-sample durations are discarded. No change to the on-disk format.
