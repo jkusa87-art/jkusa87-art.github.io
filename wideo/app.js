@@ -301,12 +301,38 @@
     { id: 'disney', n: 'Disney+', u: 'https://www.disneyplus.com/', c: '#113ccf', drm: 1 },
     { id: 'prime', n: 'Prime Video', u: 'https://www.primevideo.com/', c: '#1a98ff', drm: 1 },
   ];
+  // Local pictograms: no network request until a user chooses an official service.
+  // External services open separately, so YouTube remains the active search context.
+  const SERVICE_ICONS = Object.freeze({
+    youtube: ic('<rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/>'),
+    twitch: ic('<path d="M3 4h18v13h-5l-4 4v-4H3z"/><path d="M9 8v5m6-5v5"/>'),
+    vimeo: ic('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M6 5v14m12-14v14M3 9h3m12 0h3M3 15h3m12 0h3"/>'),
+    dailymotion: ic('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10v4l4-2z" fill="currentColor"/><path d="M14 9h4m-4 6h4"/>'),
+    peertube: ic('<circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8 11l7-5m-7 7 7 5"/>'),
+    archive: ic('<path d="M3 8l9-5 9 5H3zm2 12h14M7 9v8m5-8v8m5-8v8M3 18h18"/>'),
+    tvp: ic('<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M8 2l4 4 4-4M7 10h10m-5 0v5"/>'),
+    cda: ic('<rect x="3" y="5" width="18" height="13" rx="2"/><path d="M9 21h6m-3-3v3M10 8v7l5-3.5z" fill="currentColor"/>'),
+    player: ic('<path d="M4 20V4h10a4 4 0 0 1 0 8H8"/><path d="M11 16h9m-4-4 4 4-4 4"/>'),
+    netflix: ic('<path d="M5 19V5l14 14V5M2 21h20"/>'),
+    hbomax: ic('<path d="M3 7l2 12h14l2-12H3zm3 0L4 3m7 4 2-4m4 4 3-4"/><path d="M10 11v4l4-2z" fill="currentColor"/>'),
+    disney: ic('<path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/><path d="M19 3v4m-2-2h4"/>'),
+    prime: ic('<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M9 7v7l6-3.5z" fill="currentColor"/><path d="M5 20q7 4 14 0m-4-1 4 1-1 3"/>'),
+  });
+  const serviceRows = () => '<button type="button" role="menuitem" tabindex="-1" data-service="youtube" aria-current="true">' +
+    '<span class="service-icon">' + SERVICE_ICONS.youtube + '</span><span class="service-name">YouTube</span>' + ICO.check + '</button>' +
+    SITES.map((x) => '<button type="button" role="menuitem" tabindex="-1" data-service="' + x.id + '">' +
+      '<span class="service-icon">' + SERVICE_ICONS[x.id] + '</span><span class="service-name">' + esc(x.n) + '</span>' +
+      (x.drm ? '<small class="service-drm">DRM</small>' : '') + ICO.ext + '</button>').join('');
   const NAV = [['home', 'home', 'Na czasie'], ['subs', 'subs', 'Subskrypcje'], ['playlists', 'pl', 'Playlisty'], ['liked', 'like', 'Polubione'], ['later', 'later', 'Do obejrzenia'], ['queue', 'queue', 'Kolejka'], ['history', 'hist', 'Historia'], ['sites', 'ext', 'Serwisy']];
   $('#app').innerHTML = `
   <header>
-    <img class="logo" id="logo" src="icon.png" alt="">
-    <div class="ttl"><h1>${esc(NAME)}</h1><small>${T('YouTube w oknie Paker')}</small></div>
-    <form id="sf" class="sf" role="search"><input id="q" type="search" autocomplete="off" list="qh" placeholder="${T('Szukaj albo wklej link do filmu')}" aria-label="${T('Szukaj')}"><button class="ib" title="${T('Szukaj')}" aria-label="${T('Szukaj')}">${ICO.search}</button><datalist id="qh"></datalist></form>
+    <div class="video-brand"><img class="logo" id="logo" src="icon.png" alt="">
+    <div class="ttl"><h1>${esc(NAME)}</h1><small>${T('YouTube w oknie Paker')}</small></div></div>
+    <div id="serviceSwitch">
+      <button id="serviceTrigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="serviceMenu" aria-label="${esc(T('Wybierz serwis'))}: YouTube" title="${esc(T('Wybierz serwis'))}">${SERVICE_ICONS.youtube}<span>YouTube</span><svg class="service-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div id="servicePanel" hidden><div id="serviceMenu" role="menu" aria-labelledby="serviceTrigger">${serviceRows()}</div><p>${esc(T('Pozostałe serwisy otwierają się osobno.'))}</p></div>
+    </div>
+    <form id="sf" class="sf" role="search"><input id="q" type="search" autocomplete="off" list="qh" placeholder="${esc(T('Szukaj w YouTube lub wklej link do filmu'))}" aria-label="${esc(T('Szukaj w YouTube'))}"><button class="ib" title="${T('Szukaj')}" aria-label="${T('Szukaj')}">${ICO.search}</button><datalist id="qh"></datalist></form>
     <span class="gw"><button class="ib gear" id="gear" title="${T('Ustawienia')}" aria-label="${T('Ustawienia')}">${ICO.gear}</button></span>
     <div id="acct" class="acct"></div>
     <select id="lang" hidden aria-label="${T('Język')}">${Object.keys(I.NAMES).map((c) => `<option value="${c}"${c === LANG ? ' selected' : ''}>${I.NAMES[c]}</option>`).join('')}</select>
@@ -489,6 +515,7 @@
   const main = $('#main');
 
   function go(name, arg, replace) {
+    closeServices(false);
     listGeneration++; loading = false;
     if (name !== 'watch' && android && window.PakerAndroid.setWatching) window.PakerAndroid.setWatching(false);
     if (player && name !== 'watch') { savePos(); clearInterval(posTimer); try { player.destroy(); } catch (e) { /* nic */ } player = null; }
@@ -508,6 +535,76 @@
     else if (desktop || android) openExt(x.u);
     else window.open(x.u, '_blank', 'noopener');
   }
+  const serviceSwitch = $('#serviceSwitch'), serviceTrigger = $('#serviceTrigger'), servicePanel = $('#servicePanel');
+  const serviceItems = Array.from(servicePanel.querySelectorAll('[role=menuitem]'));
+  function positionServices() {
+    if (servicePanel.hidden) return;
+    const anchor = serviceTrigger.getBoundingClientRect();
+    const header = serviceSwitch.closest('header').getBoundingClientRect();
+    const width = Math.min(290, document.documentElement.clientWidth - 16);
+    const top = Math.ceil(header.bottom + 5);
+    servicePanel.style.width = width + 'px';
+    servicePanel.style.left = Math.max(8, Math.min(anchor.left, document.documentElement.clientWidth - width - 8)) + 'px';
+    servicePanel.style.top = top + 'px';
+    servicePanel.style.setProperty('--service-panel-top', top + 'px');
+  }
+  function closeServices(refocus) {
+    if (servicePanel.hidden) return;
+    servicePanel.hidden = true;
+    serviceTrigger.setAttribute('aria-expanded', 'false');
+    if (refocus) serviceTrigger.focus();
+  }
+  function openServices(focusIndex = 0) {
+    servicePanel.hidden = false;
+    serviceTrigger.setAttribute('aria-expanded', 'true');
+    positionServices();
+    serviceItems[focusIndex].focus();
+  }
+  serviceTrigger.addEventListener('click', () => servicePanel.hidden ? openServices() : closeServices(true));
+  serviceTrigger.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      openServices(event.key === 'ArrowUp' ? serviceItems.length - 1 : 0);
+    }
+    else if (event.key === 'Escape') closeServices(true);
+  });
+  servicePanel.addEventListener('keydown', (event) => {
+    const index = serviceItems.indexOf(document.activeElement);
+    const key = event.key;
+    if (key === 'Escape') { event.preventDefault(); closeServices(true); }
+    else if (key === 'Tab') {
+      // Restore focus to the trigger before native Tab navigation resumes.
+      closeServices(true);
+    }
+    else if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(key)) {
+      event.preventDefault();
+      const next = key === 'Home' ? 0 : key === 'End' ? serviceItems.length - 1 :
+        (index + (key === 'ArrowDown' ? 1 : -1) + serviceItems.length) % serviceItems.length;
+      serviceItems[next].focus();
+    }
+  });
+  serviceItems.forEach((button) => {
+    button.addEventListener('click', () => {
+      const id = button.dataset.service;
+      closeServices(true);
+      if (id === 'youtube') {
+        // Do not discard an active search, video or queue when already in the hub.
+        if (view.name === 'sites') go('home');
+        else $('#q').focus();
+        return;
+      }
+      const site = SITES.find((x) => x.id === id);
+      if (site) openSite(site); // fixed HTTPS registry only, identical to the existing Serwisy page
+    });
+  });
+  document.addEventListener('pointerdown', (event) => {
+    if (!serviceSwitch.contains(event.target)) closeServices(false);
+  });
+  serviceSwitch.addEventListener('focusout', (event) => {
+    if (event.relatedTarget && !serviceSwitch.contains(event.relatedTarget)) closeServices(false);
+  });
+  window.addEventListener('resize', positionServices);
+  if (typeof ResizeObserver === 'function') new ResizeObserver(positionServices).observe(serviceSwitch.closest('header'));
   function renderSites() {
     main.innerHTML = `<div class="lh"><h2>${T('Serwisy')}</h2></div>
       <div class="sites">${SITES.map((x, i) => `<div class="site" data-i="${i}" style="--sc:${x.c}"><button class="sgo" data-i="${i}"><b>${esc(x.n.slice(0, 1))}<img alt="" referrerpolicy="no-referrer" src="${esc(new URL('/favicon.ico', x.u).href)}"></b><span>${esc(x.n)}</span>${x.drm ? '<em>DRM</em>' : ''}</button><button class="sext" data-i="${i}" title="${T('Otwórz w przeglądarce')}">${ICO.ext}</button></div>`).join('')}</div>
@@ -837,7 +934,7 @@
 
   /* ====================== skróty klawiszowe ====================== */
   document.addEventListener('keydown', (e) => {
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || serviceSwitch.contains(e.target)) return;
     const t = e.target, typing = t && /^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName);
     if (e.key === '/' && !typing) { e.preventDefault(); $('#q').focus(); return; }
     if (typing || view.name !== 'watch' || !player || !player.getPlayerState) return;
