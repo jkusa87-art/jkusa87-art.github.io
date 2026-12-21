@@ -3,7 +3,7 @@ on:
   push:
     branches: [ai-security-beta1-candidate]
     paths:
-      - "ai-security/development/Ochrona-AI-beta1-release-candidate-v3.diff"
+      - "ai-security/development/Ochrona-AI-beta1-release-candidate-v4.diff"
       - ".github/workflows/ai-security-beta1-candidate.yml"
 permissions:
   contents: read
@@ -39,9 +39,9 @@ jobs:
         run: |
           $actual = (Get-FileHash $env:SOURCE_ARCHIVE -Algorithm SHA256).Hash.ToLowerInvariant()
           if ($actual -ne $env:SOURCE_SHA256) { throw "Base archive digest mismatch" }
-          $patch = (Resolve-Path "ai-security/development/Ochrona-AI-beta1-release-candidate-v3.diff").Path
+          $patch = (Resolve-Path "ai-security/development/Ochrona-AI-beta1-release-candidate-v4.diff").Path
           python -c "from pathlib import Path; import sys; p=Path(sys.argv[1]); p.write_bytes(p.read_bytes().replace(bytes([13,10]), bytes([10])))" $patch
-          if ((Get-FileHash $patch -Algorithm SHA256).Hash.ToLowerInvariant() -ne "f4a7c1761ce172319d112f8d93ff8c961bab4e1ea9208820acaa5e718d8a9876") { throw "Patch digest mismatch" }
+          if ((Get-FileHash $patch -Algorithm SHA256).Hash.ToLowerInvariant() -ne "bdcc56d50acf8f30cb6cd1d9611a108830ce9dcaab4c49a378334732ed739edc") { throw "Patch digest mismatch" }
           python -m zipfile -e $env:SOURCE_ARCHIVE build-input
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Push-Location build-input/AI-Security-by-Paker
@@ -58,7 +58,7 @@ jobs:
           pairs = sorted((f.relative_to(root).as_posix(), f) for f in root.rglob("*") if f.is_file() and ".git" not in f.relative_to(root).parts)
           items = [("AI-Security-by-Paker/" + name, f.read_bytes()) for name, f in pairs]
           digest = hashlib.sha256(b"".join(n.encode("utf-8") + bytes([0]) + hashlib.sha256(data).digest() for n,data in items)).hexdigest()
-          assert len(items) == 229 and digest == "c8bbbccf332b11fa63438cb2184bb1c4387b73ad2930c5096c7d372915595670", (len(items), digest)
+          assert len(items) == 229 and digest == "61087680cc476067738b028c202388db0f4e62deeb9e7c832f3a986b5daffa20", (len(items), digest)
           with zipfile.ZipFile("AI-Security-by-Paker-0.20.0-beta.1-candidate-source.zip", "w", compression=zipfile.ZIP_STORED) as z:
               for n,data in items:
                   z.writestr(zipfile.ZipInfo(n), data)
@@ -149,9 +149,9 @@ jobs:
         run: |
           $actual = (Get-FileHash $env:SOURCE_ARCHIVE -Algorithm SHA256).Hash.ToLowerInvariant()
           if ($actual -ne $env:SOURCE_SHA256) { throw "Base archive digest mismatch" }
-          $patch = (Resolve-Path "ai-security/development/Ochrona-AI-beta1-release-candidate-v3.diff").Path
+          $patch = (Resolve-Path "ai-security/development/Ochrona-AI-beta1-release-candidate-v4.diff").Path
           python -c "from pathlib import Path; import sys; p=Path(sys.argv[1]); p.write_bytes(p.read_bytes().replace(bytes([13,10]), bytes([10])))" $patch
-          if ((Get-FileHash $patch -Algorithm SHA256).Hash.ToLowerInvariant() -ne "f4a7c1761ce172319d112f8d93ff8c961bab4e1ea9208820acaa5e718d8a9876") { throw "Patch digest mismatch" }
+          if ((Get-FileHash $patch -Algorithm SHA256).Hash.ToLowerInvariant() -ne "bdcc56d50acf8f30cb6cd1d9611a108830ce9dcaab4c49a378334732ed739edc") { throw "Patch digest mismatch" }
           python -m zipfile -e $env:SOURCE_ARCHIVE py315-input
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Push-Location py315-input/AI-Security-by-Paker
@@ -168,7 +168,7 @@ jobs:
           pairs = sorted((f.relative_to(root).as_posix(), f) for f in root.rglob("*") if f.is_file() and ".git" not in f.relative_to(root).parts)
           items = [("AI-Security-by-Paker/" + name, f.read_bytes()) for name, f in pairs]
           digest = hashlib.sha256(b"".join(n.encode("utf-8") + bytes([0]) + hashlib.sha256(data).digest() for n,data in items)).hexdigest()
-          assert len(items) == 229 and digest == "c8bbbccf332b11fa63438cb2184bb1c4387b73ad2930c5096c7d372915595670", (len(items), digest)
+          assert len(items) == 229 and digest == "61087680cc476067738b028c202388db0f4e62deeb9e7c832f3a986b5daffa20", (len(items), digest)
           with zipfile.ZipFile("AI-Security-by-Paker-0.20.0-beta.1-candidate-source.zip", "w", compression=zipfile.ZIP_STORED) as z:
               for n,data in items:
                   z.writestr(zipfile.ZipInfo(n), data)
