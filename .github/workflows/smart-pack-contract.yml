@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: jkusa87-art/File-Manager-AI-by-Paker
-          ref: 5a341bfa9721e213c511e651aec76e393d5cd1b4
+          ref: 3765e275fa9610c6a4f0298b415b62b6e5c45828
           path: candidate
           persist-credentials: false
       - uses: actions/setup-node@v4
