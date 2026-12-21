@@ -2346,7 +2346,7 @@
       "asset": "Video-Windows.exe",
       "silentArgs": "/S",
       "uninstallKey": "PakerVideo",
-      "exe": "Video by Paker.exe",
+      "exe": "PakerPlayer.exe",
       "page": "https://jkusa87-art.github.io/wideo/",
       "android": {
         "package": "io.github.jkusa87art.video",
