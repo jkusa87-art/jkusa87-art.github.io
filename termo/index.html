@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Termo S0-40 by Paker</title>
+<meta name="description" content="Termo S0-40 by Paker w przeglądarce: otwórz pomiar zapisany z kamery termowizyjnej, sprawdź temperaturę w punkcie i w obszarze. Pliki nie opuszczają Twojego urządzenia.">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<script src="paker-theme.js"></script>
+</head>
+<body>
+<header><img src="icon.png" alt="" width="36" height="36"><div><h1>Termo S0-40 by Paker</h1><p data-t="web_title"></p></div></header>
+<main>
+  <div id="stage">
+    <canvas id="view" hidden></canvas>
+    <div id="empty">
+      <img src="motion.webp" alt="" width="96" height="96">
+      <b data-t="drop"></b>
+      <div class="row"><button id="open2" class="primary" type="button" data-t="open_file"></button><button id="demo" type="button" data-t="demo"></button></div>
+      <p data-t="where"></p>
+      <p data-t="live_note"></p>
+    </div>
+    <button id="exit" type="button" hidden>✕</button>
+  </div>
+  <div id="side">
+    <button id="open" class="primary wide" type="button" data-t="open_file"></button>
+    <select id="palette" data-need="any" aria-label="Palette"></select>
+    <button id="rotate" type="button" data-need="any"></button>
+    <button id="area" type="button" data-need="any" data-t="area"></button>
+    <button id="range" type="button" data-need="raw"></button>
+    <select id="emis" class="wide" data-need="raw" aria-label="Emissivity"></select>
+    <button id="snapshot" type="button" data-need="any" data-t="snapshot"></button>
+    <button id="fullscreen" type="button" data-need="any" data-t="fullscreen"></button>
+  </div>
+</main>
+<p id="status" role="status"></p>
+<input id="file" type="file" multiple hidden>
+<script src="core.js"></script><script src="data.js"></script><script src="app.js"></script>
+<script src="paker-ads.js" data-app="termo-s0-40" defer></script>
+</body>
+</html>
