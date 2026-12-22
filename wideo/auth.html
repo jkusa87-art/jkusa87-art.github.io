@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wideo by Paker</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>All Your Video by Paker</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <style>html,body{margin:0;height:100%;font:15px/1.5 "Segoe UI",system-ui,Roboto,sans-serif;background:#0f1420;color:#e7ecf6;display:flex;align-items:center;justify-content:center;text-align:center}
 @media(prefers-color-scheme:light){html,body{background:#f4f6fb;color:#1a2233}}
 img{width:96px;height:96px}a{display:inline-block;margin-top:14px;padding:10px 18px;border-radius:10px;background:#ff7a1a;color:#fff;text-decoration:none;font-weight:600}</style></head>
@@ -10,20 +10,20 @@ img{width:96px;height:96px}a{display:inline-block;margin-top:14px;padding:10px 1
    web: przekazanie do okna aplikacji; desktop/android: przekazanie do programu przez adres paker-video:// */
 (function () {
   var M = {
-    pl: ['Zalogowano. Możesz wrócić do programu.', 'Wróć do Wideo by Paker', 'Logowanie przerwane.'],
-    en: ['Signed in. You can go back to the app.', 'Back to Video by Paker', 'Sign-in was cancelled.'],
-    de: ['Angemeldet. Sie können zum Programm zurückkehren.', 'Zurück zu Video by Paker', 'Anmeldung abgebrochen.'],
-    fr: ['Connecté. Vous pouvez revenir au programme.', 'Retour à Vidéo by Paker', 'Connexion annulée.'],
-    es: ['Sesión iniciada. Puedes volver al programa.', 'Volver a Vídeo by Paker', 'Inicio de sesión cancelado.'],
-    it: ['Accesso eseguito. Puoi tornare al programma.', 'Torna a Video by Paker', 'Accesso annullato.'],
-    pt: ['Sessão iniciada. Pode voltar ao programa.', 'Voltar ao Vídeo by Paker', 'Início de sessão cancelado.'],
-    nl: ['Aangemeld. Je kunt terug naar het programma.', 'Terug naar Video by Paker', 'Aanmelden geannuleerd.'],
-    cs: ['Přihlášeno. Můžete se vrátit do programu.', 'Zpět do Video by Paker', 'Přihlášení zrušeno.'],
-    sk: ['Prihlásené. Môžete sa vrátiť do programu.', 'Späť do Video by Paker', 'Prihlásenie zrušené.'],
-    uk: ['Вхід виконано. Можна повернутися до програми.', 'Назад до Відео by Paker', 'Вхід скасовано.'],
-    ru: ['Вход выполнен. Можно вернуться в программу.', 'Назад в Видео by Paker', 'Вход отменён.'],
-    tr: ['Giriş yapıldı. Programa dönebilirsiniz.', 'Video by Paker’a dön', 'Giriş iptal edildi.'],
-    zh: ['已登录，可以返回程序。', '返回 Video by Paker', '登录已取消。']
+    pl: ['Zalogowano. Możesz wrócić do programu.', 'Wróć do Całe Twoje Wideo by Paker', 'Logowanie przerwane.'],
+    en: ['Signed in. You can go back to the app.', 'Back to All Your Video by Paker', 'Sign-in was cancelled.'],
+    de: ['Angemeldet. Sie können zum Programm zurückkehren.', 'Zurück zu Alle Ihre Videos by Paker', 'Anmeldung abgebrochen.'],
+    fr: ['Connecté. Vous pouvez revenir au programme.', 'Retour à Toutes vos vidéos by Paker', 'Connexion annulée.'],
+    es: ['Sesión iniciada. Puedes volver al programa.', 'Volver a Todos tus vídeos by Paker', 'Inicio de sesión cancelado.'],
+    it: ['Accesso eseguito. Puoi tornare al programma.', 'Torna a Tutti i tuoi video by Paker', 'Accesso annullato.'],
+    pt: ['Sessão iniciada. Pode voltar ao programa.', 'Voltar ao Todos os seus vídeos by Paker', 'Início de sessão cancelado.'],
+    nl: ['Aangemeld. Je kunt terug naar het programma.', 'Terug naar Al uw video’s by Paker', 'Aanmelden geannuleerd.'],
+    cs: ['Přihlášeno. Můžete se vrátit do programu.', 'Zpět do Všechna vaše videa by Paker', 'Přihlášení zrušeno.'],
+    sk: ['Prihlásené. Môžete sa vrátiť do programu.', 'Späť do Všetky vaše videá by Paker', 'Prihlásenie zrušené.'],
+    uk: ['Вхід виконано. Можна повернутися до програми.', 'Назад до Усі ваші відео by Paker', 'Вхід скасовано.'],
+    ru: ['Вход выполнен. Можно вернуться в программу.', 'Назад в Все ваши видео by Paker', 'Вход отменён.'],
+    tr: ['Giriş yapıldı. Programa dönebilirsiniz.', 'Tüm Videolarınız by Paker’a dön', 'Giriş iptal edildi.'],
+    zh: ['已登录，可以返回程序。', '返回 您的全部视频 by Paker', '登录已取消。']
   };
   var l = '';
   try { l = localStorage.getItem('paker-lang') || ''; } catch (e) { /* brak pamięci */ }

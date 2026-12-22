@@ -1,4 +1,4 @@
-/* Wideo by Paker – wygląd. Okno mieści się bez przewijania: listy są dzielone na strony. */
+/* Całe Twoje Wideo by Paker – wygląd. Okno mieści się bez przewijania: listy są dzielone na strony. */
 :root{--bg:#0f1420;--panel:#171e2e;--panel2:#1d2639;--line:#2a3550;--txt:#e7ecf6;--mut:#8b97b3;--acc:#ff7a1a;--acc2:#ffb35c;--bad:#f0586b;--shade:rgba(0,0,0,.45)}
 :root[data-theme="light"]{--bg:#f4f6fb;--panel:#ffffff;--panel2:#eef1f7;--line:#d8deea;--txt:#1a2233;--mut:#5f6b85;--acc:#e8660a;--acc2:#ff8a2a;--bad:#d3344a;--shade:rgba(20,30,50,.18)}
 *{box-sizing:border-box}
@@ -402,3 +402,5 @@ html.paker-ad-on body.land{padding-bottom:0}
 .pip #paker-bar{visibility:hidden}
 .feed:not(.m) .nav .nme{display:none}
 .m.searching #sBack{display:grid}
+/* telefon: pełna nazwa programu w dwóch wierszach zamiast uciętej */
+.m .ttl h1{font-size:clamp(13px,3.7vw,16px);letter-spacing:-.02em;line-height:1.15;white-space:normal;overflow-wrap:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.m .ttl h1 span{display:none}

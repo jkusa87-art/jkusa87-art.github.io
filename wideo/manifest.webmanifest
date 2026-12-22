@@ -1,7 +1,7 @@
 {
-  "name": "Wideo by Paker",
+  "name": "Całe Twoje Wideo by Paker",
   "short_name": "Wideo",
-  "description": "YouTube w oknie Paker",
+  "description": "YouTube i inne serwisy w jednym miejscu",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

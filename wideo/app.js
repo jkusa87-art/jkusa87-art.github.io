@@ -1,4 +1,4 @@
-/* Wideo by Paker – YouTube w oknie Paker. GPL-3.0, (C) 2026 PakerSoft (pakersoft.com)
+/* Całe Twoje Wideo by Paker – YouTube i inne serwisy. GPL-3.0, (C) 2026 PakerSoft (pakersoft.com)
    Filmy odtwarza oficjalny odtwarzacz YouTube (IFrame Player API), listy pochodzą z YouTube Data API v3.
    Logowanie: konto Google (OAuth, tylko odczyt: subskrypcje, playlisty, polubione).
    Ten sam kod działa w przeglądarce, w programie na Windows (Electron) i na Androidzie (WebView). */
@@ -8,6 +8,7 @@
   const API = window.PakerVideoApi;
   const desktop = !!window.paker, android = !!window.PakerAndroid;
   const localPlayer = desktop && typeof window.paker.openLocal === 'function';
+  const deviceVideos = android && typeof window.PakerAndroid.openLocal === 'function'; // filmy z pamięci telefonu, od wersji 2.1.0
   let tv = false; try { tv = android && !!window.PakerAndroid.isTv && window.PakerAndroid.isTv(); } catch (e) { /* stary most */ }
   const ROOT = document.documentElement;
   ROOT.classList.add(tv ? 'tv' : 'feed');
@@ -351,7 +352,7 @@
   $('#app').innerHTML = `
   <header>
     <div class="video-brand"><button class="ham" id="ham" title="${T('Menu')}" aria-label="${T('Menu')}">${ICO.menu}</button><img class="logo" id="logo" src="icon.png" alt="">
-    <div class="ttl"><h1>${esc(NAME)}</h1><small>${T('YouTube w oknie Paker')}</small></div></div>
+    <div class="ttl"><h1>${esc(NAME.replace(/ by Paker$/, ''))}<span> by Paker</span></h1><small>${T('YouTube i inne serwisy w jednym miejscu')}</small></div></div>
     <div id="serviceSwitch">
       <button id="serviceTrigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="serviceMenu" aria-label="${esc(T('Wybierz serwis'))}: YouTube" title="${esc(T('Wybierz serwis'))}">${SERVICE_ICONS.youtube}<span>YouTube</span><svg class="service-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       <div id="servicePanel" hidden><div id="serviceMenu" role="menu" aria-labelledby="serviceTrigger">${serviceRows()}</div><p>${esc(T('Pozostałe serwisy otwierają się osobno.'))}</p></div>
@@ -363,7 +364,7 @@
     <select id="lang" hidden aria-label="${T('Język')}">${Object.keys(I.NAMES).map((c) => `<option value="${c}"${c === LANG ? ' selected' : ''}>${I.NAMES[c]}</option>`).join('')}</select>
   </header>
   <div class="body">
-    <nav id="nav" class="nav">${NAV.map(([id, ico, lbl]) => `${id === 'playlists' || id === 'sites' ? '<hr>' : ''}<button data-v="${id}" title="${T(lbl)}">${ICO[ico]}<span>${T(!tv && id === 'home' ? 'Główna' : lbl)}</span></button>`).join('')}${tv ? '' : `<button data-v="me" class="nme" title="${T('Ty')}"><i id="meIco">${ICO.user}</i><span>${T('Ty')}</span></button>`}${localPlayer ? `<hr><button id="openLocal" title="${esc(T('Filmy i muzyka z dysku'))}">${ICO.folder}<span>${T('Filmy i muzyka z dysku')}</span></button>` : ''}</nav>
+    <nav id="nav" class="nav">${NAV.map(([id, ico, lbl]) => `${id === 'playlists' || id === 'sites' ? '<hr>' : ''}<button data-v="${id}" title="${T(lbl)}">${ICO[ico]}<span>${T(!tv && id === 'home' ? 'Główna' : lbl)}</span></button>`).join('')}${tv ? '' : `<button data-v="me" class="nme" title="${T('Ty')}"><i id="meIco">${ICO.user}</i><span>${T('Ty')}</span></button>`}${localPlayer ? `<hr><button id="openLocal" title="${esc(T('Filmy i muzyka z dysku'))}">${ICO.folder}<span>${T('Filmy i muzyka z dysku')}</span></button>` : ''}${deviceVideos ? `<hr><button data-local title="${esc(T('Filmy z urządzenia'))}">${ICO.folder}<span>${T('Filmy z urządzenia')}</span></button>` : ''}</nav>
     <main id="main"></main>
   </div>
   <div class="foot">${T('Filmy odtwarza oficjalny odtwarzacz YouTube.')} <a href="https://jkusa87-art.github.io/" target="_blank" rel="noopener">${T('Program z rodziny Paker')}</a> · ${T('YouTube jest znakiem towarowym Google LLC.')} <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">${T('Warunki YouTube')}</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">${T('Prywatność Google')}</a></div>`;
@@ -375,6 +376,7 @@
     else if (android) window.PakerAndroid.openUrl(u);
     else window.open(u, '_blank', 'noopener');
   }
+  document.addEventListener('click', (e) => { if (deviceVideos && e.target.closest('[data-local]')) nativeCall('openLocal'); });
   document.addEventListener('click', (e) => {
     const a = e.target.closest && e.target.closest('a[target=_blank]');
     if (a && (desktop || android)) { e.preventDefault(); openExt(a.href); }
@@ -686,7 +688,7 @@
   window.addEventListener('resize', positionServices);
   if (typeof ResizeObserver === 'function') new ResizeObserver(positionServices).observe(serviceSwitch.closest('header'));
   function renderSites() {
-    main.innerHTML = `<div class="lh"><h2>${T('Serwisy')}</h2></div>
+    main.innerHTML = `<div class="lh"><h2>${T('Serwisy')}</h2>${deviceVideos ? `<button class="btn" data-local>${ICO.folder}<span>${T('Filmy z urządzenia')}</span></button>` : ''}</div>
       <div class="sites">${SITES.map((x, i) => `<div class="site" data-i="${i}" style="--sc:${x.c}"><button class="sgo" data-i="${i}"><b>${esc(x.n.slice(0, 1))}<img alt="" referrerpolicy="no-referrer" src="${esc(new URL('/favicon.ico', x.u).href)}"></b><span>${esc(x.n)}</span>${x.drm ? '<em>DRM</em>' : ''}</button><button class="sext" data-i="${i}" title="${T('Otwórz w przeglądarce')}">${ICO.ext}</button></div>`).join('')}</div>
       <p class="snote">${T('Serwisy otwierają się w osobnym oknie programu z własnym logowaniem. Serwisy z DRM mogą się nie odtwarzać w oknie programu – wtedy użyj przycisku ↗ albo oficjalnej aplikacji.')}</p>`;
     main.querySelectorAll('.sgo b img').forEach((im) => { im.onload = () => { if (im.naturalWidth < 16) im.remove(); else im.parentNode.classList.add('hasimg'); }; im.onerror = () => im.remove(); });
@@ -707,7 +709,7 @@
         <div><b>${esc(on ? (profile ? profile.name : T('Konto Google')) : T('Konto Google'))}</b>${on ? '' : `<small>${T('Zaloguj się na konto Google, aby zobaczyć swoje subskrypcje, playlisty i polubione filmy.')}</small>`}</div></div>
       <div class="mebtn">${on ? `<button class="btn" id="mYt2">${ICO.ext}<span>${T('Moje konto na YouTube')}</span></button><button class="btn" id="mOut2">${T('Wyloguj się')}</button>` : `<button class="btn pri" id="mIn2">${ICO.user}<span>${T('Zaloguj się')}</span></button>`}</div>
       ${h.length ? `<h3>${T('Historia')}</h3><div class="hstrip" id="hstrip">${h.map((x, i) => card(x, i)).join('')}</div>` : ''}
-      ${row('history', ICO.hist, T('Historia'))}${row('later', ICO.later, T('Do obejrzenia'), store.get('later', []).length)}${row('queue', ICO.queue, T('Kolejka'), queueLen())}${row('playlists', ICO.pl, T('Playlisty'))}${row('liked', ICO.like, T('Polubione'))}${row('sites', ICO.grid, T('Serwisy'))}
+      ${deviceVideos ? `<button class="merow" data-local>${ICO.folder}<span>${T('Filmy z urządzenia')}</span></button>` : ''}${row('history', ICO.hist, T('Historia'))}${row('later', ICO.later, T('Do obejrzenia'), store.get('later', []).length)}${row('queue', ICO.queue, T('Kolejka'), queueLen())}${row('playlists', ICO.pl, T('Playlisty'))}${row('liked', ICO.like, T('Polubione'))}${row('sites', ICO.grid, T('Serwisy'))}
       <button class="merow" id="meSet">${ICO.gear}<span>${T('Ustawienia')}</span></button></div>`;
     main.querySelectorAll('.merow[data-v]').forEach((b) => { b.onclick = () => go(b.dataset.v); });
     $('#meSet').onclick = openSettings;
@@ -1245,7 +1247,7 @@
   function firstRun() {
     if (!(desktop || android) || store.get('welcomed', false)) return;
     const ov = document.createElement('div'); ov.className = 'first';
-    ov.innerHTML = `<div class="fbox"><img src="anim.webp" alt="" class="fanim"><h2>${esc(NAME)}</h2><small>${T('YouTube w oknie Paker')}</small>
+    ov.innerHTML = `<div class="fbox"><img src="anim.webp" alt="" class="fanim"><h2>${esc(NAME)}</h2><small>${T('YouTube i inne serwisy w jednym miejscu')}</small>
       <div class="flang" hidden>${Object.keys(I.NAMES).map((c) => `<button data-l="${c}" class="${c === LANG ? 'on' : ''}">${I.NAMES[c]}</button>`).join('')}</div>
       <button class="btn pri" id="fGo" hidden>${T('Dalej')}</button></div>`;
     document.body.appendChild(ov);
