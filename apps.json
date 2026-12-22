@@ -7623,25 +7623,29 @@
         "zh": "笔记本电脑原理图、数据手册和点位图查看器（PDF, BRD, BDV, BVR, CAD, ASC, CST, FZ, TVW）。在原理图中点击元件，程序会在电路板上显示它，反之亦然。"
       },
       "platforms": {
-        "pl": "Windows · Linux · przeglądarka",
-        "en": "Windows · Linux · web",
-        "de": "Windows · Linux · Web",
-        "fr": "Windows · Linux · web",
-        "es": "Windows · Linux · web",
-        "it": "Windows · Linux · web",
-        "pt": "Windows · Linux · web",
-        "nl": "Windows · Linux · web",
-        "cs": "Windows · Linux · prohlížeč",
-        "sk": "Windows · Linux · prehliadač",
-        "uk": "Windows · Linux · браузер",
-        "ru": "Windows · Linux · браузер",
-        "tr": "Windows · Linux · tarayıcı",
-        "zh": "Windows · Linux · 网页版"
+        "pl": "Windows · Android · Linux · przeglądarka",
+        "en": "Windows · Android · Linux · web",
+        "de": "Windows · Android · Linux · Web",
+        "fr": "Windows · Android · Linux · web",
+        "es": "Windows · Android · Linux · web",
+        "it": "Windows · Android · Linux · web",
+        "pt": "Windows · Android · Linux · web",
+        "nl": "Windows · Android · Linux · web",
+        "cs": "Windows · Android · Linux · prohlížeč",
+        "sk": "Windows · Android · Linux · prehliadač",
+        "uk": "Windows · Android · Linux · браузер",
+        "ru": "Windows · Android · Linux · браузер",
+        "tr": "Windows · Android · Linux · tarayıcı",
+        "zh": "Windows · Android · Linux · 网页版"
       },
       "downloads": {
         "linux": "Schematics-Linux.AppImage"
       },
       "category": "narzedzia",
+      "android": {
+        "package": "io.github.jkusa87art.schematics",
+        "asset": "Schematics-Android.apk"
+      },
       "names": {
         "pl": "Schematy by Paker",
         "en": "Schematics by Paker",
@@ -7690,7 +7694,7 @@
         "tr": "Dizüstü bilgisayar şemaları, veri sayfaları ve boardview dosyaları için görüntüleyici (PDF, BRD, BDV, BVR, CAD, ASC, CST, FZ, TVW). Şemada bir parçaya tıklayın, program onu kartta gösterir – ve tersi.",
         "zh": "笔记本电脑原理图、数据手册和点位图查看器（PDF, BRD, BDV, BVR, CAD, ASC, CST, FZ, TVW）。在原理图中点击元件，程序会在电路板上显示它，反之亦然。"
       },
-      "section": "narzedzia",
+      "section": "testowe",
       "anim": "https://pakersoft.com/img/schematics-anim.webp"
     }
   ]
