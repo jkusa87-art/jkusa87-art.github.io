@@ -78,6 +78,8 @@
     menu: ic('<path d="M4 6h16M4 12h16M4 18h16"/>'),
     dots: ic('<circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/>', 1),
     back: ic('<path d="M20 12H5M11 5l-7 7 7 7"/>'),
+    close: ic('<path d="M6 6l12 12M18 6L6 18"/>'),
+    sleep: ic('<path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/>'),
     down: ic('<path d="M5 9l7 7 7-7"/>'),
     share: ic('<path d="M14 5l7 6-7 6v-4c-5 0-8 1.5-11 5 .8-5 4-9 11-9.500z"/>'),
     chat: ic('<path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-5 4v-4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M7 9h10M7 12.500h6"/>'),
@@ -90,7 +92,10 @@
   const REDIRECT = 'https://jkusa87-art.github.io/wideo/auth.html';
   let auth = store.get('auth', null);
   if (auth && auth.exp < Date.now() + 60e3) { auth = null; store.del('auth'); }
-  const signedIn = () => !!(auth && auth.exp > Date.now());
+  const fresh = () => !!(auth && auth.exp > Date.now() + 5e3);
+  const signedIn = () => fresh() || !!(store.get('tvr', '') && CFG.TV_CLIENT_ID); // z tokenem odświeżania sesja trwa, nawet gdy krótki token wygasł
+  let expTimer = 0;
+  function watchExpiry() { clearTimeout(expTimer); if (auth && !store.get('tvr', '')) expTimer = setTimeout(() => { if (!fresh()) { auth = null; store.del('auth'); renderAccount(); } }, Math.max(0, auth.exp - Date.now()) + 1000); }
   const AUTH = window.PakerVideoAuthPolicy;
   const AUTH_MODE = desktop ? 'desktop' : android ? 'android' : 'web';
   let popup = null, authGeneration = 0;
@@ -100,7 +105,7 @@
     const accepted = AUTH.verify(q, pending, AUTH_MODE, Date.now());
     if (!accepted) return;
     store.del('authAttempt'); store.del('nonce'); authGeneration++;
-    auth = accepted; store.set('auth', auth);
+    auth = accepted; store.set('auth', auth); watchExpiry();
     profile = null; loadProfile().then(() => { renderAccount(); go(view.name === 'home' ? 'subs' : view.name, view.arg, true); });
   }
   window.PakerVideoAuth = takeAuth;
@@ -122,6 +127,7 @@
         window.PakerAndroid.postForm(id, url, body);
       });
     }
+    if (desktop && window.paker.postForm) return window.paker.postForm(url, body).then((r) => { let j = {}; try { j = JSON.parse(r.text); } catch (e) { /* pusta odpowiedź */ } return { status: r.status, json: j }; });
     return fetch(url, { method: 'POST', redirect: 'error', credentials: 'omit', signal: typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(30000) : undefined, headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body }).then(async (r) => ({ status: r.status, json: await r.json().catch(() => ({})) }));
   }
   function takeTv(j) {
@@ -129,11 +135,14 @@
     store.set('auth', auth); if (j.refresh_token) store.set('tvr', j.refresh_token);
     profile = null; return loadProfile().then(() => { renderAccount(); go(view.name === 'home' ? 'subs' : view.name, view.arg, true); });
   }
-  async function refreshTv() {
-    const gen = authGeneration; const rt = store.get('tvr', ''); if (!rt || !CFG.TV_CLIENT_ID || signedIn()) return;
+  let refreshing = null;
+  const refreshTv = () => refreshing || (refreshing = refreshNow().finally(() => { refreshing = null; }));
+  async function refreshNow() {
+    const gen = authGeneration; const rt = store.get('tvr', ''); if (!rt || !CFG.TV_CLIENT_ID || fresh()) return;
     const r = await postForm('https://oauth2.googleapis.com/token', { client_id: CFG.TV_CLIENT_ID, client_secret: CFG.TV_CLIENT_SECRET, refresh_token: rt, grant_type: 'refresh_token' }).catch(() => null);
     if (gen !== authGeneration) return;
-    if (r && r.json.access_token) takeTv(r.json); else if (r && r.json.error === 'invalid_grant') store.del('tvr');
+    if (r && r.json.access_token) { auth = { token: r.json.access_token, exp: Date.now() + (parseInt(r.json.expires_in, 10) || 3600) * 1000 }; store.set('auth', auth); if (r.json.refresh_token) store.set('tvr', r.json.refresh_token); if (!profile) loadProfile().then(renderAccount); }
+    else if (r && r.json.error === 'invalid_grant') { store.del('tvr'); auth = null; store.del('auth'); renderAccount(); }
   }
   async function signInDevice() {
     const gen = ++authGeneration; store.del('authAttempt');
@@ -146,6 +155,9 @@
     const d = r.json;
     $('#dMsg').innerHTML = T('Na telefonie lub komputerze otwórz {url} i wpisz kod:', { url: '<b>' + esc(String(d.verification_url || 'google.com/device').replace(/^https?:\/\//, '')) + '</b>' });
     $('#dCode').textContent = d.user_code;
+    if (!tv) { // strona Google z wpisanym już kodem; wystarczy potwierdzić
+      const link = 'https://www.google.com/device?user_code=' + encodeURIComponent(d.user_code), b = document.createElement('button'); b.className = 'btn pri'; b.innerHTML = `${ICO.ext}<span>${T('Otwórz w przeglądarce')}</span>`; b.onclick = () => openExt(link); $('#dCode').after(b); openExt(link);
+    }
     let wait = Math.max(3, d.interval || 5); const end = Date.now() + (d.expires_in || 1800) * 1000;
     while (!stop && gen === authGeneration && Date.now() < end) {
       await new Promise((ok) => setTimeout(ok, wait * 1000)); if (stop || gen !== authGeneration) return;
@@ -159,9 +171,11 @@
     }
     fail(T('Kod wygasł. Spróbuj ponownie.'));
   }
-  setTimeout(refreshTv, 0);
+  setTimeout(() => { refreshTv(); watchExpiry(); }, 0);
+  /* Zwykłe logowanie Google w przeglądarce wygasa po godzinie. Logowanie kodem daje token odświeżania, więc w programie loguje się raz. */
+  const devicePost = !!((desktop && window.paker.postForm) || (android && window.PakerAndroid.postForm));
   function signIn() {
-    if (tv && CFG.TV_CLIENT_ID) { signInDevice(); return; }
+    if (CFG.TV_CLIENT_ID && (tv || devicePost)) { signInDevice(); return; }
     if (!CFG.CLIENT_ID) { toast(T('Logowanie nie jest jeszcze włączone w tej wersji.')); return; }
     authGeneration++;
     const attempt = AUTH.start(AUTH_MODE, Date.now(), crypto);
@@ -178,7 +192,7 @@
   function signOut() {
     authGeneration++; store.del('authAttempt'); store.del('nonce');
     if (popup) { try { popup.close(); } catch {} popup = null; }
-    const token = store.get('tvr', '') || (auth && auth.token);
+    clearTimeout(expTimer); const token = store.get('tvr', '') || (auth && auth.token);
     if (token) fetch('https://oauth2.googleapis.com/revoke', { method: 'POST', redirect: 'error', credentials: 'omit', body: new URLSearchParams({ token }) }).catch(() => {});
     auth = null; profile = null; store.del('auth'); store.del('tvr'); renderAccount(); go('home');
   }
@@ -188,13 +202,14 @@
   async function api(path, params) {
     const q = new URLSearchParams(params);
     const h = {};
-    if (signedIn()) h.Authorization = 'Bearer ' + auth.token; else if (CFG.API_KEY) q.set('key', CFG.API_KEY);
+    if (!fresh() && store.get('tvr', '')) await refreshTv();
+    if (fresh()) h.Authorization = 'Bearer ' + auth.token; else if (CFG.API_KEY) q.set('key', CFG.API_KEY);
     else throw new Error('nokey');
     let r;
     try { r = await fetch('https://www.googleapis.com/youtube/v3/' + path + '?' + q, { headers: h, redirect: 'error', credentials: 'omit', signal: typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(20000) : undefined }); }
     catch { throw new Error('network'); }
     const j = await r.json().catch(() => ({}));
-    if (r.status === 401 && signedIn()) { auth = null; store.del('auth'); renderAccount(); throw new Error('expired'); }
+    if (r.status === 401 && auth) { auth = null; store.del('auth'); if (store.get('tvr', '') && !params.__again) { await refreshTv(); if (fresh()) { const again = Object.assign({}, params); Object.defineProperty(again, '__again', { value: true }); return api(path, again); } } renderAccount(); throw new Error('expired'); }
     if (!r.ok) throw new Error(API.errorCode(r.status, j));
     return j;
   }
@@ -524,8 +539,8 @@
   }
 
   /* ====================== ustawienia ====================== */
-  function openSettings() {
-    if ($('.setm')) { $('.setm').remove(); return; }
+  function openSettings(into, shut) {
+    if (!(into && into.nodeType) && $('.setm')) { $('.setm').remove(); return; }
     const m = document.createElement('div'); m.className = 'menu setm';
     m.innerHTML = `<label class="srow">${T('Język')}<select id="sLang">${Object.keys(I.NAMES).map((c) => `<option value="${c}"${c === LANG ? ' selected' : ''}>${I.NAMES[c]}</option>`).join('')}</select></label>
       <label class="srow">${T('Język wyników wyszukiwania')}<select id="sSl"><option value="">${T('Jak język programu')}</option>${Object.keys(I.NAMES).map((c) => `<option value="${c}"${store.get('slang', '') === c ? ' selected' : ''}>${I.NAMES[c]}</option>`).join('')}</select></label>
@@ -535,7 +550,8 @@
       <label class="srow chk"><input type="checkbox" id="sSh"><span>${T('Ukrywaj Shorts (filmy do 1 min)')}</span></label>
       ${desktop && window.paker.getAdblock ? `<label class="srow chk"><input type="checkbox" id="sAd"><span>${T('Blokada reklam')}</span></label><small id="sAdN" hidden>${T('Zmiana zadziała po ponownym uruchomieniu programu.')}</small>` : ''}
       <hr><button id="sBk">${ICO.link} ${T('Kopia zapasowa list')}</button><button id="sHist">${ICO.trash} ${T('Wyczyść historię')}</button><button id="sLater">${ICO.trash} ${T('Wyczyść „Do obejrzenia”')}</button><button id="sPos">${ICO.trash} ${T('Zapomnij miejsca oglądania')}</button>`;
-    if (mob) { openSheet('').appendChild(m); m.remove = () => closeLayer(); } else $('.gw').appendChild(m);
+    if (into && into.nodeType) { m.className = 'setm own'; into.appendChild(m); m.remove = shut; m.querySelector('#sLang').closest('label').hidden = true; }
+    else if (mob) { openSheet('').appendChild(m); m.remove = () => closeLayer(); } else $('.gw').appendChild(m);
     $('#sLang').onchange = (e) => { try { localStorage.setItem('paker-lang', e.target.value); } catch (er) { /* brak */ } location.reload(); };
     $('#sAp').checked = store.get('ap', true); $('#sAp').onchange = (e) => store.set('ap', e.target.checked);
     [['sCc', 'cc'], ['sSeen', 'hideSeen'], ['sSh', 'hideShorts']].forEach(([el, k]) => { $('#' + el).checked = store.get(k, false); $('#' + el).onchange = (e) => store.set(k, e.target.checked); });
@@ -546,10 +562,10 @@
     $('#sHist').onclick = () => { store.set('sh', []); fillSearchHist(); done('history', []); };
     $('#sLater').onclick = () => done('later', []);
     $('#sPos').onclick = () => done('pos', {});
-    if (!mob) setTimeout(() => document.addEventListener('click', function off(e) { if (!m.contains(e.target) && !e.target.closest('#gear')) { m.remove(); document.removeEventListener('click', off); } }), 0);
+    if (!mob && !(into && into.nodeType)) setTimeout(() => document.addEventListener('click', function off(e) { if (!m.contains(e.target) && !e.target.closest('#gear')) { m.remove(); document.removeEventListener('click', off); } }), 0);
   }
-  $('#gear').onclick = openSettings;
-  window.PakerMoreSettings = () => setTimeout(openSettings, 0); /* w programie jest jedna zębatka: standardowa */
+  $('#gear').onclick = () => openSettings();
+  window.PakerProgramSettings = { mount: (el, shut) => { openSettings(el, shut); } }; /* w programie jest jedna zębatka: standardowa, z drugą zakładką */
 
   /* ====================== widoki ====================== */
   let listGeneration = 0;
@@ -592,8 +608,19 @@
     const url = 'https://youtu.be/' + x.id;
     if (nativeCall('share', url, x.title || '')) return;
     if (mob && navigator.share) { navigator.share({ title: x.title, url }).catch(() => {}); return; }
-    copy(url);
+    /* komputer: okienko z ikonami; zamyka je X, Esc i kliknięcie obok */
+    const u = encodeURIComponent(url), t = encodeURIComponent(x.title || ''), list = [
+      ['WhatsApp', 'https://web.whatsapp.com/', 'https://wa.me/?text=' + t + '%20' + u], ['Messenger', 'https://www.messenger.com/', 'https://www.messenger.com/new'], ['Facebook', 'https://www.facebook.com/', 'https://www.facebook.com/sharer/sharer.php?u=' + u],
+      ['X', 'https://x.com/', 'https://x.com/intent/tweet?text=' + t + '&url=' + u], ['Telegram', 'https://web.telegram.org/', 'https://t.me/share/url?url=' + u + '&text=' + t], ['Reddit', 'https://www.reddit.com/', 'https://www.reddit.com/submit?url=' + u + '&title=' + t],
+      ['Gmail', 'https://mail.google.com/', 'https://mail.google.com/mail/?view=cm&su=' + t + '&body=' + u]];
+    const ov = modal(`<div class="shh"><h3>${T('Udostępnij')}</h3><button class="ib shx" type="button" id="shX" title="${T('Zamknij')}" aria-label="${T('Zamknij')}">${ICO.close}</button></div>
+      <div class="shg"><button type="button" class="shb" id="shC"><i class="shi">${ICO.link}</i><span>${T('Kopiuj link')}</span></button>${list.map((s, i) => `<button type="button" class="shb" data-i="${i}" title="${s[0]}"><i class="shi">${s[0][0]}</i><span>${s[0]}</span></button>`).join('')}</div>`);
+    const shut = () => { ov.remove(); document.removeEventListener('keydown', esc1, true); }, esc1 = (e) => { if (e.key === 'Escape') { e.stopPropagation(); shut(); } };
+    document.addEventListener('keydown', esc1, true); ov.onclick = (e) => { if (e.target === ov) shut(); };
+    $('#shX').onclick = shut; $('#shC').onclick = () => { copy(url); shut(); }; $('#shC').focus();
+    ov.querySelectorAll('[data-i]').forEach((b) => { const s = list[+b.dataset.i]; realIcon(b.querySelector('.shi'), s[1]); b.onclick = () => { if (s[0] === 'Messenger') copy(url); openExt(s[2]); shut(); }; });
   }
+  function wrapIcon(b) { const s = b.querySelector('svg'), i = document.createElement('i'); i.className = 'bic'; s.replaceWith(i); i.appendChild(s); return i; }
   function saveSnap() { // powrót do listy: to samo miejsce, bez ponownego pobierania
     const g = $('#main > #grid'); if (tv || !g || !src || src.local || !items.length || !curKey) return;
     snaps.set(curKey, { items, nextTok, chInfo, top: g.scrollTop });
@@ -725,7 +752,7 @@
       ${deviceVideos ? `<button class="merow" data-local>${ICO.folder}<span>${T('Filmy z urządzenia')}</span></button>` : ''}${row('history', ICO.hist, T('Historia'))}${row('later', ICO.later, T('Do obejrzenia'), store.get('later', []).length)}${row('queue', ICO.queue, T('Kolejka'), queueLen())}${row('playlists', ICO.pl, T('Playlisty'))}${row('liked', ICO.like, T('Polubione'))}${row('sites', ICO.grid, T('Serwisy'))}
       <button class="merow" id="meSet">${ICO.gear}<span>${T('Ustawienia')}</span></button></div>`;
     main.querySelectorAll('.merow[data-v]').forEach((b) => { b.onclick = () => go(b.dataset.v); });
-    $('#meSet').onclick = openSettings;
+    $('#meSet').onclick = () => openSettings();
     if ($('#mIn2')) $('#mIn2').onclick = signIn;
     if ($('#mOut2')) $('#mOut2').onclick = signOut;
     if ($('#mYt2')) $('#mYt2').onclick = () => openExt('https://www.youtube.com/account');
@@ -1057,7 +1084,7 @@
           <button class="btn sm" id="wLater">${inLater(a.id) ? ICO.check : ICO.later}<span>${T('Do obejrzenia')}</span></button>
           <button class="btn sm" id="wCopy">${ICO.link}<span>${T('Kopiuj link')}</span></button>
           <select class="rate" id="wRate" title="${T('Prędkość')}" aria-label="${T('Prędkość')}">${[0.5, 0.75, 1, 1.25, 1.5, 1.75, 2].map((r) => `<option value="${r}"${store.get('rate', 1) === r ? ' selected' : ''}>${r}×</option>`).join('')}</select>
-          <button class="btn sm" id="wSleep">${ICO.later}<span>${T('Timer snu')}${sleepEnd ? ' · ' + T('{n} min', { n: Math.max(1, Math.ceil((sleepEnd - Date.now()) / 6e4)) }) : ''}</span></button>
+          <button class="btn sm" id="wSleep">${ICO.sleep}<span>${T('Timer snu')}${sleepEnd ? ' · ' + T('{n} min', { n: Math.max(1, Math.ceil((sleepEnd - Date.now()) / 6e4)) }) : ''}</span></button>
           ${android && window.PakerAndroid.enterPip ? `<button class="btn sm" id="wPip">${ICO.pip}<span>${T('Obraz w obrazie')}</span></button>` : ''}
           <button class="btn sm" id="wCast">${ICO.cast}<span>${T('Prześlij na telewizor')}</span></button>
           <button class="btn sm" id="wYt">${ICO.ext}<span>${T('Otwórz na YouTube')}</span></button>
@@ -1067,8 +1094,7 @@
     else main.innerHTML = `<div id="watch" class="watch">
       <div class="wl"><div class="pcol"><div class="rail"><button class="hib" id="rBack" title="${T('Wróć')}">${ICO.down}</button></div><div id="pbox" class="pbox"><div id="player"></div></div>
         <div class="rail">${[['rNext', 'next', 'Następny film'], ['rLater', 'later', 'Do obejrzenia'], ['rQ', 'queue', 'Do kolejki'], ['rShare', 'share', 'Udostępnij'], ['rCast', 'cast', 'Prześlij na telewizor']].map(([id, i, l]) => `<button class="hib" id="${id}" title="${T(l)}" aria-label="${T(l)}">${ICO[i]}</button>`).join('')}</div></div>
-      <div class="info"><h2 id="vt">${esc(a.title || '')}</h2><div class="vm"><span id="vs"></span></div>
-        <div class="chrow"><span id="vav">${avatar(a.chId, a.ch)}</span><div><a class="chl" id="vch">${esc(a.ch || '')}</a><small id="vsub"></small></div></div>
+      <div class="info">
         <div class="row">
           ${android ? '' : `<button class="btn sm" id="wFull" title="${T('Pełny ekran')} (F)">${ICO.full}<span>${T('Pełny ekran')}</span></button><span class="volbox"><button type="button" class="volb" id="wMute"></button><input type="range" id="wVol" min="0" max="100" step="1" aria-label="${T('Głośność')}" title="${T('Głośność')}"></span>`}
           ${`<button class="btn sm" id="wNext">${ICO.next}<span>${T('Następny film')}</span></button>`}
@@ -1077,15 +1103,18 @@
           <button class="btn sm" id="wCopy">${ICO.share}<span>${T('Udostępnij')}</span></button>
           <button class="btn sm" id="wCom">${ICO.chat}<span>${T('Komentarze')}</span></button>
           <select class="rate" id="wRate" title="${T('Prędkość')}" aria-label="${T('Prędkość')}">${[0.5, 0.75, 1, 1.25, 1.5, 1.75, 2].map((r) => `<option value="${r}"${store.get('rate', 1) === r ? ' selected' : ''}>${r}×</option>`).join('')}</select>
-          <button class="btn sm" id="wSleep">${ICO.later}<span>${T('Timer snu')}${sleepEnd ? ' · ' + T('{n} min', { n: Math.max(1, Math.ceil((sleepEnd - Date.now()) / 6e4)) }) : ''}</span></button>
+          <button class="btn sm" id="wSleep">${ICO.sleep}<span>${T('Timer snu')}${sleepEnd ? ' · ' + T('{n} min', { n: Math.max(1, Math.ceil((sleepEnd - Date.now()) / 6e4)) }) : ''}</span></button>
           ${android && window.PakerAndroid.enterPip ? `<button class="btn sm" id="wPip">${ICO.pip}<span>${T('Obraz w obrazie')}</span></button>` : ''}
           <button class="btn sm" id="wCast">${ICO.cast}<span>${T('Prześlij na telewizor')}</span></button>
           <button class="btn sm" id="wYt">${ICO.ext}<span>${T('Otwórz na YouTube')}</span></button>
           ${(desktop || android) ? `<button class="btn sm" id="wBr">${ICO.ext}<span>${T('Otwórz w Brave')}</span></button>` : ''}
         </div>
-        <div class="desc" id="vd"></div><div class="coms" id="coms" hidden></div></div></div>
+        <h2 id="vt">${esc(a.title || '')}</h2><div class="vm"><span id="vs"></span></div>
+        <div class="chrow"><span id="vav">${avatar(a.chId, a.ch)}</span><div><a class="chl" id="vch">${esc(a.ch || '')}</a><small id="vsub"></small></div></div>
+        <div class="desc" id="vd"></div><button type="button" class="dmore" id="vdm" hidden></button><div class="coms" id="coms" hidden></div></div></div>
       <div class="side"><h3>${T('Więcej filmów')}</h3><div id="next" class="nx"></div></div></div>`;
     layoutWatch(); if (cinema) setCinema(false); bindSound();
+    if (!tv) { main.querySelectorAll('.info .row .btn').forEach((b) => { if (!b.title) b.title = b.textContent.trim(); b.setAttribute('aria-label', b.title); }); if (!android) { realIcon($('#wYt').querySelector('svg') && wrapIcon($('#wYt')), 'https://www.youtube.com/'); if ($('#wBr')) realIcon(wrapIcon($('#wBr')), 'https://brave.com/'); } }
     if (tv && $('#tvc')) $('#tvc').focus();
     $('#vch').onclick = () => { if (curVideo.chId) go('channel', curVideo.chId); };
     $('#wLater').onclick = () => { toggleLater(curVideo); $('#wLater').innerHTML = (inLater(curVideo.id) ? ICO.check : ICO.later) + `<span>${T('Do obejrzenia')}</span>`; };
@@ -1100,7 +1129,7 @@
       $('#rBack').onclick = goBack; $('#rNext').onclick = playNext; $('#rQ').onclick = () => addQueue(curVideo); $('#rShare').onclick = () => share(curVideo); $('#rCast').onclick = openCast;
       $('#rLater').onclick = () => $('#wLater').click();
       $('#vav').onclick = () => $('#vch').click();
-      $('#vd').onclick = (e) => { if (!e.target.closest('a')) $('#vd').classList.toggle('open'); };
+      $('#vd').onclick = (e) => { if (!e.target.closest('a')) toggleDesc(); }; $('#vdm').onclick = toggleDesc;
       $('#wCom').onclick = () => { const c = $('#coms'); c.hidden = !c.hidden; if (!c.hidden && !c.dataset.id) loadComments(''); };
       renderNext();
     }
@@ -1193,7 +1222,7 @@
     const id = curVideo.id, knownCh = curVideo.chId;
     $('#vt').textContent = curVideo.title || '';
     $('#vch').textContent = curVideo.ch || '';
-    $('#vs').textContent = ''; $('#vd').textContent = '';
+    $('#vs').textContent = ''; $('#vd').textContent = ''; $('#vd').classList.remove('open'); paintDesc();
     if (!canApi()) return;
     try {
       const j = await api('videos', { part: 'snippet,statistics,contentDetails', id, hl: LANG });
@@ -1203,10 +1232,16 @@
       $('#vt').textContent = curVideo.title; $('#vch').textContent = s.channelTitle;
       if (!tv) { channelInfo(); if (!knownCh || !$('#next').children.length) renderNext(); }
       $('#vs').textContent = (tv ? ' · ' : '') + [v.statistics.viewCount ? T('{n} wyświetleń', { n: NUM.format(v.statistics.viewCount) }) : '', v.statistics.likeCount ? T('{n} polubień', { n: NUM.format(v.statistics.likeCount) }) : '', DATE.format(new Date(s.publishedAt))].filter(Boolean).join(' · ');
-      $('#vd').innerHTML = linkify((s.localized && s.localized.description) || s.description || '');
+      $('#vd').innerHTML = linkify((s.localized && s.localized.description) || s.description || ''); paintDesc();
       addHistory(curVideo);
     } catch (e) { /* opis jest dodatkiem */ }
   }
+  function paintDesc() {
+    const d = $('#vd'), b = $('#vdm'); if (!d || !b) return; const open = d.classList.contains('open');
+    b.hidden = !d.textContent || (!open && d.scrollHeight <= d.clientHeight + 2); d.classList.toggle('cut', !b.hidden && !open);
+    b.innerHTML = ICO.down + `<span>${T(open ? 'Zwiń opis' : 'Rozwiń opis')}</span>`; b.classList.toggle('up', open); b.setAttribute('aria-expanded', String(open));
+  }
+  function toggleDesc() { $('#vd').classList.toggle('open'); paintDesc(); }
   function linkify(t) {
     return esc(t).replace(/https?:\/\/[^\s<]+/g, (u) => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`).replace(/\n/g, '<br>');
   }

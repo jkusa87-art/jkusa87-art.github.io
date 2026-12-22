@@ -415,3 +415,21 @@ body.cinema #pbox{position:fixed;inset:0;z-index:2147482000;width:100vw!importan
 .m .volbox{display:none}
 .feed .watch,.watch{overflow-x:hidden}
 html.paker-app .gw .gear{display:none}html.paker-app .setm{position:fixed;top:56px;right:10px}
+
+/* komputer: małe, równe przyciski z podpowiedzią zamiast dużych z napisami */
+:root.feed:not(.m) .info .row{gap:6px;align-items:center;flex-wrap:wrap}
+:root.feed:not(.m) .info .row .btn.sm{width:34px;height:34px;min-height:0;padding:0;justify-content:center;border-radius:50%}
+:root.feed:not(.m) .info .row .btn.sm>span{display:none}:root.feed:not(.m) .info .row .btn.sm svg{width:18px;height:18px}
+:root.feed:not(.m) .info .row .rate{height:34px;padding:0 8px}:root.feed:not(.m) .volbox{min-height:34px;height:34px;padding:0 12px 0 0}
+.bic{display:grid;place-items:center}.bic>img{width:18px;height:18px;object-fit:contain;border-radius:4px}
+.m .info{display:flex;flex-direction:column}.m .info>.row{order:3}.m .info>.desc,.m .info>.dmore,.m .info>.coms{order:4}.m .info>.chrow{order:2}
+/* opis: widać, że jest dalszy ciąg, i czym go rozwinąć */
+.feed .desc.cut{-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.dmore{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-top:-4px;padding:6px 12px;border:0;border-radius:16px;background:var(--panel2);color:var(--txt);font:inherit;font-size:13px;font-weight:600;cursor:pointer}.dmore[hidden]{display:none}.dmore svg{width:16px;height:16px;transition:transform .15s}.dmore.up svg{transform:rotate(180deg)}
+/* udostępnianie */
+.shh{display:flex;align-items:center;justify-content:space-between}.shx{display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:50%;background:var(--panel2);color:var(--txt);cursor:pointer}.shx svg{width:18px;height:18px}
+.shg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.shb{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border:0;border-radius:12px;background:none;color:var(--txt);font:inherit;font-size:12px;cursor:pointer}.shb:hover,.shb:focus-visible{background:var(--panel2)}
+.shi{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--panel2);font-style:normal;font-weight:700;font-size:18px}.shi svg{width:22px;height:22px}.shi>img{width:30px;height:30px;object-fit:contain;border-radius:6px}
+/* własne ustawienia w zakładce okna standardowego */
+.setm.own,html.paker-app .setm.own{position:static;min-width:0;max-height:none;padding:4px 0;display:flex;flex-direction:column;gap:2px}.setm.own label[hidden]{display:none}
+.setm.own button{display:flex;align-items:center;gap:10px;padding:9px 10px;border:0;border-radius:8px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.setm.own button:hover{background:rgba(127,127,127,.15)}.setm.own svg{width:18px;height:18px}

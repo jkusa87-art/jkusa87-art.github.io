@@ -100,7 +100,9 @@ Wszystkie programy, aplikacje i strony mają ten sam pasek okrągłych przycisk�
 
 - **Programy (Android, Windows, Linux, macOS):** w prawym górnym rogu jest **tylko ikona ustawień** (koło zębate). Trybu i języka nie ma obok, wybiera się je w oknie ustawień: tryb (jak w systemie / jasny / ciemny), język (14 języków z flagami i „Język systemu”), link do strony programu.
 - **Położenie:** ikona jest na stałe w górnym pasku, na prawo od nazwy programu i w jednym poziomie z nią. Nie przesuwa się przy przewijaniu i nie zasłania treści. Na telefonie w pionie nazwa i ikona są w pierwszym wierszu, a wyszukiwarka i zakładki pod nimi, na całą szerokość.
-- **Jedne ustawienia.** Program z własnymi ustawieniami nie ma drugiej zębatki: ustawia `window.PakerMoreSettings = funkcja`, a w oknie pojawia się wtedy „Ustawienia programu”. Android natywnie: `PakerSettings.kt` albo `PakerSettings.cs` z `wspolne/`.
+- **Jedne ustawienia, dwie zakładki.** Program z własnymi ustawieniami nie ma drugiej zębatki. Okno ma zakładki „Ustawienia” (tryb i język) oraz „Ustawienia programu”, a kliknięcie zmienia całą treść okna. W programach HTML: `window.PakerProgramSettings = { mount(pole, zamknij) { …; return sprzątanie } }`. WinForms: `SettingsForm.cs`, `PakerButton.cs` i `FlagButtons.cs` z programu Drukuj do PDF. Android natywnie: `PakerSettings.kt` albo `PakerSettings.cs` z `wspolne/`.
+- **Ciemny motyw obejmuje wszystko:** także menu, okno ustawień i dolny pasek z innymi programami Paker. Kolory napisów na pasku wynikają z jego tła, nigdy nie są wpisane na stałe.
+- **Okienka** (udostępnianie, wybór, edycja) zamyka znak X w prawym górnym rogu, klawisz Esc i kliknięcie poza okienkiem.
 - **Bez zbędnego menu „⋮”:** gdy wszystkie czynności są już przyciskami na ekranie, menu się nie pokazuje.
 - **Dół ekranu:** treść kończy się nad paskiem banerowym, nic nie jest ucięte.
 - **Ikony serwisów:** lista innych serwisów (np. w Wideo i Muzyce) pokazuje ich oryginalne ikony pobrane ze stron tych serwisów, a rysunek zastępczy tylko bez internetu.
