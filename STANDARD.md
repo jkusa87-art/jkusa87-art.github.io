@@ -7,7 +7,7 @@ Każdy program z rodziny Paker wygląda, instaluje się i zachowuje tak samo. Te
 1. **Jedno źródło prawdy.** Nazwa, opis, ikona, animacja, platformy i linki programu są zapisane raz, w `apps.json` na tej stronie. Strona, Menedżer Paker na Windows i Menedżer na Androida czytają ten sam plik. Zmiana w jednym miejscu zmienia wszystko.
 2. **Nazwa.** Zawsze „<Nazwa> by Paker”, przetłumaczona na 14 języków w polu `names`. Wyjątek stały: po polsku „QR Skaner i Generator by Paker”.
 3. **Autor i wydawca.** Aplikacje własne wydaje PakerSoft; podpisem w programach, instalatorach i dokumentach jest **pakersoft.com**. Nie używamy w nich nazwy konta GitHub ani imienia i nazwiska. Nazwa konta zostaje tylko w adresach repozytoriów i stałych identyfikatorach technicznych (pakiet Android, MSIX, klucze). Publiczne opisy, metadane wydawcy, README i informacje o wydaniach koncentrują się na produkcie i marce by Paker, bez zbędnych nazw narzędzi użytych podczas prac. Nie składamy nieprawdziwych deklaracji autorstwa ani nie zmieniamy autentycznych metadanych historii Git. Zachowujemy istniejące informacje o współautorach, pochodzeniu kodu, bibliotekach, licencjach i wymaganych atrybucjach; nie zmieniamy historycznego autorstwa.
-4. **E-mail w commitach.** Wyłącznie adres noreply GitHuba: `282698470+jkusa87-art@users.noreply.github.com`. Nigdy adres prywatny.
+4. **Autor commitów.** We wszystkich repozytoriach: `PakerSoft.com <PakerSoft@gmail.com>`. Nigdy adres prywatny, także w kodzie, dokumentach i linkach programu.
 5. **Platformy.** Każdy program powstaje na Windows i Androida; macOS tam, gdzie się da; Linux (AppImage) i wersja w przeglądarce jako dodatek, jeśli technologia na to pozwala.
 6. **Bez konta i bez opłat.** Programy są darmowe, działają bez logowania, a dane zostają na urządzeniu użytkownika.
 7. **Ten sam wygląd.** Ta sama ikona, ta sama animacja, ten sam pasek banerowy na dole, ten sam przełącznik motywu i języka w każdym programie.
@@ -113,6 +113,26 @@ Dotyczy listy „Ostatnio otwierane” i każdej podobnej listy plików lub pozy
 - Napisy przycisku są w 14 językach, tak jak reszta programu.
 - Przycisk ma ten sam wygląd w każdym programie: tekst w kolorze akcentu, wyśrodkowany pod listą.
 
+## Uwagi od użytkowników („Prześlij uwagi”)
+
+Każda uwaga, opinia i zgłoszenie błędu trafia na monitorowaną skrzynkę **pakersoft@gmail.com**. Dotyczy wszystkich programów, wersji na Androida, stron i gier.
+
+- Każdy program ma widoczny przycisk **Prześlij uwagi**. Jego miejsce to prawa strona dolnego paska (`paker-ads.js`): ikona koperty z napisem, a do 640 px szerokości sama ikona z podpowiedzią. Program bez dolnego paska ma ten przycisk w nagłówku, menu albo ustawieniach.
+- Przycisk otwiera Centrum zgłoszeń: `https://pakersoft.com/feedback/index.html#app=<id>&version=<wersja>&platform=<platforma>&lang=<pl|en>`. Program przekazuje tylko te cztery wartości, bez danych użytkownika. Centrum otwiera gotowy e-mail, a wysyła go sam użytkownik.
+- Dozwolony jest też bezpośredni e-mail na `pakersoft@gmail.com` (np. raport z programu).
+- Nie kierujemy uwag do publicznych zgłoszeń GitHub (`/issues`) ani na adres prywatny. Nic nie wysyła się automatycznie.
+- Napisy w 14 językach. Link otwiera przeglądarka systemowa, nie okno programu.
+
+## Okno dopasowane do ekranu
+
+- Program i wersja w przeglądarce skalują się do okna: całość mieści się bez przewijania strony w pionie. Przewijać się mogą tylko listy, dokumenty i inne długie treści, we własnym obszarze.
+- Dolny pasek i pasek w prawym górnym rogu nie zasłaniają treści. Sprawdzamy 1100×720 i 390×780, jasny i ciemny motyw oraz najdłuższe tłumaczenia.
+
+## Gry
+
+- Sterowanie dotykowe we wszystkich grach: krzyżak po lewej, dwa przyciski akcji po prawej (gra dwoma kciukami). Przyciski, których gra nie używa, są wyszarzone.
+- Postacie: **Wróżka** i **Paker**, z szybkim przełączaniem w każdej grze, która ma postać.
+
 ## 6. Pasek banerowy i katalog
 
 Na dole każdego programu, Menedżera i strony jest ten sam pasek banerowy z innymi programami Paker. Lista i grafiki pochodzą wyłącznie ze strony.
@@ -141,7 +161,7 @@ Wpis w `apps.json` ma pola: `id`, `name`, `nameEn`, `names`, `tagline`, `descrip
 - Pliki wydania o stałych nazwach: `<Nazwa>-Windows.exe`, `<Nazwa>-Android.apk`, `<Nazwa>-Linux.AppImage`, `<Nazwa>-macOS-AppleSilicon.dmg`.
 - Ta sama wersja w programie, instalatorze, APK i wydaniu.
 - „O programie”: nazwa, wersja, podpis pakersoft.com, licencja, link do strony i repozytorium.
-- Commity: adres noreply GitHuba, opisy po polsku; prawdziwe informacje o autorstwie i współautorstwie pozostają zachowane.
+- Commity: autor `PakerSoft.com <PakerSoft@gmail.com>`, opisy po polsku; prawdziwe informacje o autorstwie i współautorstwie pozostają zachowane.
 
 ## 8. Lista kontrolna przed wydaniem
 
@@ -155,7 +175,9 @@ Wpis w `apps.json` ma pola: `id`, `name`, `nameEn`, `names`, `tagline`, `descrip
 - [ ] „Ostatnio otwierane” i podobne listy: 3 pozycje, reszta pod „Pokaż więcej”
 - [ ] Pasek banerowy na dole
 - [ ] Windows, Android (macOS, Linux tam, gdzie się da)
-- [ ] Wydawca pakersoft.com, adres noreply; zachowane licencje i atrybucje
+- [ ] Przycisk „Prześlij uwagi” otwiera Centrum zgłoszeń, a w kodzie nie ma linków do publicznych zgłoszeń ani prywatnego adresu
+- [ ] Okno mieści się bez przewijania całej strony (1100×720, 390×780)
+- [ ] Wydawca pakersoft.com, commity jako PakerSoft.com; zachowane licencje i atrybucje
 
 
 ## 9. Asystent AI by Paker – standard docelowy
@@ -187,6 +209,8 @@ Wszystkie aplikacje rodziny Paker mają docelowo oferować wspólnego asystenta.
 
 - Ten plik pozostaje centralnym źródłem wymagań dla wszystkich repozytoriów i narzędzi programistycznych.
 - Zmiany standardu najpierw dokumentujemy, następnie wdrażamy we wspólnych komponentach i aplikacjach. Nie zastępujemy istniejących zasad bez uzgodnienia.
+- Wzorcowe pliki wspólne są w folderze [`wspolne/`](wspolne/): `paker-ads.js` (i `paker-ads.css` dla stron ze ścisłym CSP), `paker-theme.js`, `langpage.nsh`, `skroty.nsh`. Poprawiamy je tam, a potem przenosimy bez zmian do programów.
+- Zgodność wszystkich programów sprawdza `python3 scripts/audit_apps.py <folder z repozytoriami>`. Wypisuje brakujące elementy i kopie plików inne niż wzorcowe.
 - Docelowo każde repozytorium odsyła do tego dokumentu i ma testy zgodności adekwatne do platformy. Odstępstwa i brakujące funkcje zapisujemy jawnie.
 - Wdrożenie asystenta nie oznacza automatycznego wydania wszystkich aplikacji; każda przechodzi własne testy regresji i aktualizacji.
 
