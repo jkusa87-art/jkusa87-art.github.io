@@ -785,6 +785,47 @@
         "windows",
         "linux"
       ]
+    },
+    {
+      "id": "drivers",
+      "title": "Drivers by Paker",
+      "titles": {
+        "pl": "Sterowniki by Paker",
+        "en": "Drivers by Paker",
+        "de": "Treiber by Paker",
+        "fr": "Pilotes by Paker",
+        "es": "Controladores by Paker",
+        "it": "Driver by Paker",
+        "pt": "Drivers by Paker",
+        "nl": "Stuurprogramma's by Paker",
+        "cs": "Ovladače by Paker",
+        "sk": "Ovládače by Paker",
+        "uk": "Драйвери by Paker",
+        "ru": "Драйверы by Paker",
+        "tr": "Sürücüler by Paker",
+        "zh": "驱动程序 by Paker"
+      },
+      "text": {
+        "pl": "znajdzie każdy sterownik",
+        "en": "finds every driver",
+        "de": "findet jeden Treiber",
+        "fr": "trouve chaque pilote",
+        "es": "encuentra cada controlador",
+        "it": "trova ogni driver",
+        "pt": "encontra cada driver",
+        "nl": "vindt elk stuurprogramma",
+        "cs": "najde každý ovladač",
+        "sk": "nájde každý ovládač",
+        "uk": "знайде кожен драйвер",
+        "ru": "найдёт каждый драйвер",
+        "tr": "her sürücüyü bulur",
+        "zh": "找到每一个驱动"
+      },
+      "icon": "banner/drivers.png",
+      "url": "https://jkusa87-art.github.io/?app=drivers#narzedzia",
+      "platforms": [
+        "windows"
+      ]
     }
   ]
 }
