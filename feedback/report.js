@@ -113,11 +113,43 @@
     params.set('lang', lang === 'pl' ? 'pl' : 'en');
     return 'feedback/index.html#' + params.toString();
   }
-  // Only a fixed recipient and an allowlisted category go into the mailto URL.
-  // Never include report text, device information or other user data in this URL.
-  function emailLink(kind) {
-    if (!kinds.includes(kind)) throw new Error('Invalid report kind');
-    return 'mailto:pakersoft@gmail.com?subject=' + encodeURIComponent('[PakerSoft] ' + kind.toUpperCase());
+  const mailWords = {
+    en: {bug:'Bug',idea:'Feature request',opinion:'Opinion',help:'Help',app:'Application',version:'Version',platform:'Platform',kind:'Type',steps:'Steps to reproduce',diagnostics:'Release diagnostics',
+      more:'[The report is longer. Its full text was copied - paste it here (Ctrl+V).]'},
+    pl: {bug:'Błąd',idea:'Propozycja funkcji',opinion:'Opinia',help:'Pomoc',app:'Aplikacja',version:'Wersja',platform:'Platforma',kind:'Rodzaj',steps:'Kroki odtworzenia',diagnostics:'Diagnostyka wydań',
+      more:'[Zgłoszenie jest dłuższe. Cały tekst jest w schowku - wklej go tutaj (Ctrl+V).]'}
+  };
+  // Windows mail clients cut mailto links at about 2000 characters.
+  const mailLimits = {mailto:1900, gmail:7000};
+  // Readable text of the validated report: the same fields as in the preview.
+  function emailText(input, lang) {
+    const d = report(input), w = mailWords[lang === 'pl' ? 'pl' : 'en'];
+    const lines = [w.app + ': ' + d.app];
+    if (d.version) lines.push(w.version + ': ' + d.version);
+    lines.push(w.platform + ': ' + d.platform, w.kind + ': ' + w[d.kind], '', d.description);
+    if (d.steps) lines.push('', w.steps + ':', d.steps);
+    if (d.releaseDiagnostics) lines.push('', w.diagnostics + ':', JSON.stringify(d.releaseDiagnostics));
+    return lines.join('\n');
   }
-  return Object.freeze({ report, format, prefill, link, emailLink, diagnostics, fieldIssue, safetyHints, kinds, platforms });
+  // Fixed recipient; all report text is percent-encoded, so it cannot add recipients or headers.
+  // Opening the link only prepares a draft: the user still sends the message.
+  function emailDraft(input, lang, service) {
+    if (!Object.hasOwn(mailLimits, service)) throw new Error('Invalid mail service');
+    const d = report(input), w = mailWords[lang === 'pl' ? 'pl' : 'en'], text = emailText(input, lang);
+    const encode = v => encodeURIComponent(v.replace(/\p{Surrogate}/gu, '\uFFFD').replace(/\n/g, '\r\n'));
+    const subject = '[PakerSoft] ' + d.app + (d.version ? ' ' + d.version : '') + ' - ' + w[d.kind];
+    const start = service === 'gmail'
+      ? 'https://mail.google.com/mail/?view=cm&fs=1&to=pakersoft@gmail.com&su=' + encode(subject) + '&body='
+      : 'mailto:pakersoft@gmail.com?subject=' + encode(subject) + '&body=';
+    const full = start + encode(text);
+    if (full.length <= mailLimits[service]) return {href:full, text, complete:true};
+    const points = Array.from(text), link = n => start + encode(points.slice(0, n).join('').trimEnd() + '…\n\n' + w.more);
+    let low = 0, high = points.length;
+    while (low < high) {
+      const mid = Math.ceil((low + high) / 2);
+      if (link(mid).length <= mailLimits[service]) low = mid; else high = mid - 1;
+    }
+    return {href:link(low), text, complete:false};
+  }
+  return Object.freeze({ report, format, prefill, link, emailText, emailDraft, diagnostics, fieldIssue, safetyHints, kinds, platforms });
 });

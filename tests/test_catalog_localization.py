@@ -119,23 +119,20 @@ class LocalizedCatalogTests(unittest.TestCase):
             for field in ("icon", "anim"):
                 self.assertNotIn("-premium", app.get(field) or "", app["id"])
 
-    def test_feedback_mailto_uses_only_fixed_address_and_category(self):
+    def test_feedback_email_drafts_use_only_fixed_address(self):
         import subprocess
         from pathlib import Path
         root = Path(__file__).resolve().parents[1]
         subprocess.run(["node", "-e", """
 const assert = require('node:assert/strict');
 const api = require('./feedback/report.js');
-for (const kind of api.kinds) {
-    const link = api.emailLink(kind);
-    assert.equal(link, 'mailto:pakersoft@gmail.com?subject=' + encodeURIComponent('[PakerSoft] ' + kind.toUpperCase()));
-    assert.ok(!link.includes('&'));
+for (const kind of api.kinds) for (const service of ['mailto', 'gmail']) {
+    const link = new URL(api.emailDraft({kind,app:'sample',platform:'Windows',description:'x\\r\\nBcc: other@example.com&to=other@example.com'}, 'en', service).href);
+    assert.equal(service === 'gmail' ? link.searchParams.get('to') : link.pathname, 'pakersoft@gmail.com');
+    assert.equal(link.searchParams.getAll('to').length, service === 'gmail' ? 1 : 0);
+    assert.ok(!link.searchParams.has('bcc'));
 }
-assert.throws(() => api.emailLink('bug\\r\\nBcc: other@example.com'));
-assert.throws(() => api.emailLink('unknown'));
-const report = api.format({kind:'bug',app:'sample',platform:'Windows',description:'private example'});
-assert.ok(report.includes('private example'));
-assert.ok(!api.emailLink('bug').includes('private'));
+assert.throws(() => api.emailDraft({kind:'unknown',app:'sample',platform:'Windows',description:'x'}, 'en', 'mailto'));
 """], cwd=root, check=True)
         page = (root / "feedback" / "index.html").read_text(encoding="utf-8")
         self.assertIn("connect-src 'none'", page)

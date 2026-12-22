@@ -3,7 +3,7 @@
   const strings = {
     en: {
       language:'Language',heading:'Feedback Center',intro:'Prepare a bug report, idea or feedback. Review the content before sharing it.',
-      privacy:'This page prepares a report locally; it does not send anything, collect device information, save drafts or request access to your files. Do not enter passwords, keys, private files or unnecessary personal data. If you send an email, your email provider and the PakerSoft mailbox will process the message and your email address.',
+      privacy:'This page prepares a report locally; it does not send anything, collect device information, save drafts or request access to your files. Do not enter passwords, keys, private files or unnecessary personal data. If you open an email here, the report text is passed to the email app or Gmail you choose. If you send it, your email provider and the PakerSoft mailbox will process the message and your email address.',
       privacyLink:'Feedback privacy notice',
       directContact:'Direct contact:',copyAddress:'Copy address',addressCopied:'Email address copied.',addressCopyError:'Select and copy the visible email address.',securityContact:'Report possible security vulnerabilities privately by email. Do not post technical details publicly.',
       clearDiagnostics:'Remove diagnostics',diagnosticsRemoved:'Diagnostics removed locally.',clearReport:'Clear report',clearConfirm:'Clear all report fields and the preview?',cleared:'Report cleared locally.',editReport:'Edit report',
@@ -12,12 +12,12 @@
       fieldRequired:'Complete this field:',fieldInvalid:'Check the content or length of this field:',
       app:'Application *',version:'Version (optional)',type:'Report type *',bug:'Bug',idea:'Feature request',opinion:'Opinion',help:'Help',platform:'Platform *',choosePlatform:'Select platform',other:'Other',description:'Description *',steps:'Steps to reproduce (optional)',preview:'Prepare preview',review:'Review the exact report',copy:'Copy report',download:'Save report (.json)',
       diagnosticsTitle:'Optional release diagnostics',diagnosticsHelp:'Paste only the JSON from the Paker release status panel. Other reports and raw logs are not accepted. The preview includes only approved public metadata fields.',diagnosticsLink:'Open release status',diagnosticsLabel:'Release report JSON (optional)',diagnosticsInvalid:'The release diagnostic JSON is invalid or exceeds the limit.',
-      emailInstructions:'Copy the reviewed report, then open a new email and paste it into the message. You decide whether to send it. Contact: pakersoft@gmail.com.',email:'Open email to PakerSoft',
+      emailInstructions:'The message opens with this report already filled in. Check it and press Send; nothing is sent without you.',email:'Open in email app',gmail:'Open in Gmail',emailOpened:'Message prepared with the report text. Press Send in your email.',emailLong:'The report is too long for a link. Its full text was copied: paste it into the message.',emailLongNoCopy:'The report is too long for a link. Use Copy report and paste it into the message.',
       ready:'Preview ready. Nothing has been sent.',copied:'Copied locally. Nothing has been sent.',copyError:'Select the report and copy it manually.',saved:'Download requested. Nothing has been sent.',invalid:'Check required fields and remove invalid control characters.'
     },
     pl: {
       language:'Język',heading:'Centrum zgłoszeń',intro:'Przygotuj zgłoszenie błędu, propozycję lub opinię. Sprawdź treść przed udostępnieniem.',
-      privacy:'Ta strona przygotowuje zgłoszenie lokalnie: niczego nie wysyła, nie zbiera danych urządzenia, nie zapisuje szkiców i nie prosi o dostęp do plików. Nie wpisuj haseł, kluczy, prywatnych plików ani zbędnych danych osobowych. Jeżeli wyślesz e-mail, dostawca poczty i skrzynka PakerSoft będą przetwarzać wiadomość oraz Twój adres e-mail.',
+      privacy:'Ta strona przygotowuje zgłoszenie lokalnie: niczego nie wysyła, nie zbiera danych urządzenia, nie zapisuje szkiców i nie prosi o dostęp do plików. Nie wpisuj haseł, kluczy, prywatnych plików ani zbędnych danych osobowych. Gdy otworzysz stąd wiadomość, treść zgłoszenia trafi do wybranego programu pocztowego lub Gmaila. Jeżeli ją wyślesz, dostawca poczty i skrzynka PakerSoft będą przetwarzać wiadomość oraz Twój adres e-mail.',
       privacyLink:'Informacja o prywatności zgłoszeń',
       directContact:'Kontakt bezpośredni:',copyAddress:'Kopiuj adres',addressCopied:'Skopiowano adres e-mail.',addressCopyError:'Zaznacz i skopiuj widoczny adres e-mail.',securityContact:'Możliwe luki bezpieczeństwa zgłaszaj prywatnie pocztą. Nie publikuj szczegółów technicznych.',
       clearDiagnostics:'Usuń diagnostykę',diagnosticsRemoved:'Usunięto diagnostykę lokalnie.',clearReport:'Wyczyść zgłoszenie',clearConfirm:'Wyczyścić wszystkie pola zgłoszenia i podgląd?',cleared:'Wyczyszczono zgłoszenie lokalnie.',editReport:'Edytuj zgłoszenie',
@@ -26,7 +26,7 @@
       fieldRequired:'Uzupełnij pole:',fieldInvalid:'Sprawdź treść lub długość pola:',
       app:'Aplikacja *',version:'Wersja (opcjonalnie)',type:'Rodzaj zgłoszenia *',bug:'Błąd',idea:'Propozycja funkcji',opinion:'Opinia',help:'Pomoc',platform:'Platforma *',choosePlatform:'Wybierz platformę',other:'Inna',description:'Opis *',steps:'Kroki odtworzenia (opcjonalnie)',preview:'Przygotuj podgląd',review:'Sprawdź dokładną treść zgłoszenia',copy:'Kopiuj zgłoszenie',download:'Zapisz zgłoszenie (.json)',
       diagnosticsTitle:'Opcjonalna diagnostyka wydań',diagnosticsHelp:'Wklej wyłącznie JSON z panelu kontroli wydań Paker. Inne raporty i surowe logi nie są obsługiwane. Podgląd obejmie tylko dozwolone pola publicznych metadanych.',diagnosticsLink:'Otwórz kontrolę wydań',diagnosticsLabel:'Raport wydań JSON (opcjonalnie)',diagnosticsInvalid:'Raport diagnostyczny JSON jest niepoprawny lub przekracza limit.',
-      emailInstructions:'Skopiuj sprawdzone zgłoszenie, otwórz nową wiadomość e-mail i wklej jej treść. Ty decydujesz o wysłaniu. Kontakt: pakersoft@gmail.com.',email:'Otwórz wiadomość do PakerSoft',
+      emailInstructions:'Wiadomość otworzy się z wpisaną treścią zgłoszenia. Sprawdź ją i naciśnij Wyślij. Bez tego nic nie zostanie wysłane.',email:'Otwórz w programie pocztowym',gmail:'Otwórz w Gmailu',emailOpened:'Wiadomość jest przygotowana z treścią zgłoszenia. Naciśnij Wyślij w poczcie.',emailLong:'Zgłoszenie jest za długie na link. Cały tekst skopiowano do schowka: wklej go do wiadomości.',emailLongNoCopy:'Zgłoszenie jest za długie na link. Użyj „Kopiuj zgłoszenie” i wklej je do wiadomości.',
       ready:'Podgląd gotowy. Niczego nie wysłano.',copied:'Skopiowano lokalnie. Niczego nie wysłano.',copyError:'Zaznacz i skopiuj zgłoszenie ręcznie.',saved:'Zlecono zapis pliku. Niczego nie wysłano.',invalid:'Sprawdź wymagane pola i usuń niedozwolone znaki sterujące.'
     }
   };
@@ -38,7 +38,7 @@
   const t = key => strings[lang][key];
   const fields = ['app','version','kind','platform','description','steps','diagnostics'];
   const labels = {app:'app',version:'version',kind:'type',platform:'platform',description:'description',steps:'steps',diagnostics:'diagnosticsLabel'};
-  let status = '', statusField = '', output = '', hints = [];
+  let status = '', statusField = '', output = '', hints = [], reviewedInput = null, drafts = {};
   function show(key, field = '') {
     status = key; statusField = field;
     id('status').textContent = key ? t(key) + (field ? ' ' + t(labels[field]) : '') : '';
@@ -51,6 +51,13 @@
       return item;
     }));
   }
+  function prepareEmail() {
+    drafts = {};
+    for (const [name, service] of [['email','mailto'],['gmail','gmail']]) {
+      if (reviewedInput) drafts[name] = PakerFeedback.emailDraft(reviewedInput, lang, service);
+      id(name).href = reviewedInput ? drafts[name].href : 'mailto:pakersoft@gmail.com';
+    }
+  }
   function translate() {
     document.documentElement.lang = lang;
     document.title = 'PakerSoft — ' + t('heading');
@@ -58,6 +65,7 @@
     document.querySelectorAll('[data-text]').forEach(n => { n.textContent = t(n.dataset.text); });
     show(status, statusField);
     showHints();
+    prepareEmail();
   }
   function count() {
     for (const field of ['description','steps','diagnostics']) {
@@ -69,7 +77,8 @@
     for (const field of fields) id(field).removeAttribute('aria-invalid');
   }
   function resetPreview() {
-    output = ''; hints = [];
+    output = ''; hints = []; reviewedInput = null;
+    prepareEmail();
     id('output').value = '';
     id('reviewed').checked = false;
     id('share-actions').hidden = true;
@@ -128,7 +137,7 @@
     try {
       output = PakerFeedback.format(data);
       hints = PakerFeedback.safetyHints(data);
-      id('email').href = PakerFeedback.emailLink(data.kind);
+      reviewedInput = data; prepareEmail();
       id('output').value = output;
       showHints(); id('result').hidden = false; show('reviewNeeded'); id('output').focus();
     } catch (_) { resetPreview(); show('invalid'); }
@@ -155,5 +164,11 @@
     link.href = url; link.download = 'paker-feedback.json'; document.body.appendChild(link); link.click(); link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000); show('saved');
   });
-  id('email').addEventListener('click', event => { if (!permitted()) event.preventDefault(); });
+  for (const name of ['email','gmail']) id(name).addEventListener('click', event => {
+    if (!permitted()) { event.preventDefault(); return; }
+    const draft = drafts[name];
+    if (draft.complete) { show('emailOpened'); return; }
+    try { navigator.clipboard.writeText(draft.text).then(() => show('emailLong'), () => show('emailLongNoCopy')); }
+    catch (_) { show('emailLongNoCopy'); }
+  });
 })();

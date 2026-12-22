@@ -19,7 +19,6 @@ assert.deepEqual(api.safetyHints(sample),[]);
 const suspicious = {...sample,description:'example@example.invalid password=fake C:\\Users\\Example\\file \u202e'};
 assert.deepEqual(api.safetyHints(suspicious),['safetyEmail','safetySecret','safetyPath','safetyDirection']);
 assert.equal(api.report(suspicious).description,suspicious.description);
-assert.ok(!api.emailLink('bug').includes('example'));
 
 class Element {
   constructor(name = '') {
@@ -77,16 +76,18 @@ vm.runInNewContext(ui,context);
   assert.equal(nodes.result.hidden,false); assert.equal(nodes['share-actions'].hidden,true);
   assert.equal(nodes['safety-notice'].hidden,false); assert.equal(nodes['safety-list'].children.length,4);
   assert.equal(JSON.parse(nodes.output.value).description,suspicious.description);
-  assert.equal((await nodes.email.emit('click')).prevented,true);
+  assert.equal((await nodes.email.emit('click')).prevented,true); assert.equal((await nodes.gmail.emit('click')).prevented,true);
   await nodes.copy.emit('click'); await nodes.download.emit('click');
   assert.deepEqual(written,[]); assert.deepEqual(downloads,[]);
   nodes.reviewed.checked = true; await nodes.reviewed.emit('change');
   assert.equal(nodes['share-actions'].hidden,false);
-  assert.equal((await nodes.email.emit('click')).prevented,false);
+  assert.equal((await nodes.email.emit('click')).prevented,false); assert.equal((await nodes.gmail.emit('click')).prevented,false);
+  assert.match(decodeURIComponent(nodes.email.href),/^mailto:pakersoft@gmail\.com\?/); assert.match(decodeURIComponent(nodes.gmail.href),/password=fake/);
   await nodes.copy.emit('click'); await nodes.download.emit('click');
   assert.deepEqual(written,[nodes.output.value]); assert.deepEqual(downloads,['paker-feedback.json']);
   nodes.description.value = 'Revised synthetic report'; await nodes.form.emit('input');
   assert.equal(nodes.reviewed.checked,false); assert.equal(nodes.result.hidden,true); assert.equal(nodes.output.value,'');
+  assert.equal(nodes.gmail.href,'mailto:pakersoft@gmail.com');
   nodes.diagnostics.value = '{}'; await nodes.form.emit('input'); await nodes.form.emit('submit');
   assert.equal(details.open,true); assert.equal(focused,'diagnostics');
   await nodes['clear-diagnostics'].emit('click'); assert.equal(nodes.diagnostics.value,'');

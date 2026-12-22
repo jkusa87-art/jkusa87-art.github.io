@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { report, format, prefill, link, diagnostics, emailLink } = require('../feedback/report.js');
+const { report, format, prefill, link, diagnostics, emailText, emailDraft } = require('../feedback/report.js');
 const sample = {kind:'bug',app:'Menedżer Paker',version:'1.2.15',platform:'Android',description:'Problem z aktualizacją',steps:'Krok 1\r\nKrok 2'};
 test('only explicit allowlisted fields', () => {
   const value = report({...sample,password:'secret',deviceId:'123',file:'/private/file'});
@@ -67,12 +67,11 @@ test('rejects invalid counts, oversized content, unknown schema and unsafe diagn
   for(const value of bad)assert.throws(()=>diagnostics(JSON.stringify(value)));
   for(const text of ['raw crash log','x'.repeat(100001),'null'])assert.throws(()=>diagnostics(text));
 });
-test('complete live catalogue report round-trips; no matching user data in mail link',()=>{
+test('complete live catalogue report round-trips',()=>{
   const catalogue=require('../apps.json');
   const original=sdk.makeReport(sdk.catalogRows(catalogue),new Map());
   const output=report({...sample,diagnostics:JSON.stringify(original)});
   assert.equal(output.releaseDiagnostics.targets.length,original.targets.length);
-  assert.equal(emailLink('bug'),'mailto:pakersoft@gmail.com?subject=%5BPakerSoft%5D%20BUG');
 });
 
 test('feedback browser preview supports valid diagnostics and rejects malformed JSON',()=>{
@@ -107,4 +106,25 @@ test('feedback browser preview supports valid diagnostics and rejects malformed 
   assert.equal(element('reviewed').checked,false);
   element('lang').value='en';element('lang').events.change();
   assert.ok(translations.every(n=>typeof n.textContent==='string'&&n.textContent.length));
+});
+
+test('email drafts contain the whole short report and only the fixed recipient',()=>{
+  const evil={...sample,description:'łóżko & 100%\r\nBcc: other@example.com?&to=other@example.com'};
+  for(const lang of ['pl','en'])for(const service of ['mailto','gmail']){
+    const draft=emailDraft(evil,lang,service),u=new URL(draft.href);
+    assert.equal(draft.complete,true);
+    assert.equal(service==='gmail'?u.searchParams.get('to'):u.pathname,'pakersoft@gmail.com');
+    assert.deepEqual([...u.searchParams.keys()],service==='gmail'?['view','fs','to','su','body']:['subject','body']);
+    assert.equal(u.searchParams.get('body').replace(/\r\n/g,'\n'),emailText(evil,lang));
+    assert.ok(emailText(evil,lang).includes('Bcc: other@example.com'));
+  }
+  assert.throws(()=>emailDraft(sample,'pl','other'));
+  assert.throws(()=>emailDraft({...sample,kind:'unknown'},'pl','mailto'));
+});
+test('long email drafts stay within limits and tell the user to paste the full text',()=>{
+  for(const text of ['ż'.repeat(4000),'😀'.repeat(2000),'\ud800'.repeat(4000),'a\n'.repeat(2000)])for(const [service,max] of [['mailto',1900],['gmail',7000]]){
+    const draft=emailDraft({...sample,description:text},'pl',service);
+    assert.equal(draft.complete,false); assert.ok(draft.href.length<=max,service+draft.href.length);
+    assert.match(decodeURIComponent(draft.href),/schowku/);
+  }
 });

@@ -8,9 +8,9 @@
   <title>PakerSoft — Feedback Center</title>
   <link rel="canonical" href="https://pakersoft.com/feedback/">
   <link rel="icon" href="../img/paker.png">
-  <link rel="stylesheet" href="style.css?v=ea05dd0">
-  <script defer src="report.js?v=ea05dd0"></script>
-  <script defer src="ui.js?v=ea05dd0"></script>
+  <link rel="stylesheet" href="style.css?v=e9d0185">
+  <script defer src="report.js?v=e9d0185"></script>
+  <script defer src="ui.js?v=e9d0185"></script>
 </head>
 <body>
   <main>
@@ -20,7 +20,7 @@
     </header>
     <h1 data-text="heading">Feedback Center</h1>
     <p data-text="intro">Prepare a bug report, idea or feedback. Review the content before sharing it.</p>
-    <div class="notice" data-text="privacy">This page prepares a report locally; it does not send anything, collect device information, save drafts or request access to your files. Do not enter passwords, keys, private files or unnecessary personal data. If you send an email, your email provider and the PakerSoft mailbox will process the message and your email address.</div>
+    <div class="notice" data-text="privacy">This page prepares a report locally; it does not send anything, collect device information, save drafts or request access to your files. Do not enter passwords, keys, private files or unnecessary personal data. If you open an email here, the report text is passed to the email app or Gmail you choose. If you send it, your email provider and the PakerSoft mailbox will process the message and your email address.</div>
     <p><a href="privacy.html" data-text="privacyLink">Feedback privacy notice / Informacja o prywatności zgłoszeń</a></p>
     <p class="contact"><span data-text="directContact">Direct contact:</span> <a href="mailto:pakersoft@gmail.com">pakersoft@gmail.com</a> <button id="copy-address" type="button" data-text="copyAddress" hidden>Copy address</button></p>
     <p data-text="securityContact">Report possible security vulnerabilities privately by email. Do not post technical details publicly.</p>
@@ -55,12 +55,15 @@
       </div>
       <label class="review-check"><input id="reviewed" type="checkbox" aria-controls="share-actions"><span data-text="reviewed">I checked this exact report and removed unnecessary sensitive information.</span></label>
       <div id="share-actions" hidden>
+      <p data-text="emailInstructions">The message opens with this report already filled in. Check it and press Send; nothing is sent without you.</p>
+      <div class="actions">
+        <a id="gmail" class="button primary" href="mailto:pakersoft@gmail.com" target="_blank" rel="noopener noreferrer" data-text="gmail">Open in Gmail</a>
+        <a id="email" class="button" href="mailto:pakersoft@gmail.com" data-text="email">Open in email app</a>
+      </div>
       <div class="actions">
         <button id="copy" type="button" data-text="copy">Copy report</button>
         <button id="download" type="button" data-text="download">Save report (.json)</button>
       </div>
-      <p data-text="emailInstructions">Copy the reviewed report, then open a new email and paste it into the message. You decide whether to send it. Contact: pakersoft@gmail.com.</p>
-      <a id="email" href="mailto:pakersoft@gmail.com" data-text="email">Open email to PakerSoft</a>
       </div>
     </section>
     <p id="status" role="status" aria-live="polite"></p>
