@@ -864,7 +864,18 @@ export function initEdit(api) {
 
   // ── obsługa wskaźnika ──
   const pt = e => { const r = layer.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-  layer.addEventListener("pointerdown", async e => {
+  // Palec w trybie „Wskaźnik”: przesunięcie przewija kartkę, a zaznacza lub otwiera tekst dopiero krótkie dotknięcie.
+  let tap = null;
+  layer.addEventListener("pointerdown", e => {
+    if (e.pointerType === "touch" && mode === "select" && !editing && !e.target.closest(".rh, .rot, .ov.sel")) { tap = { pid: e.pointerId, x: e.clientX, y: e.clientY }; return; }
+    down(e, false);
+  });
+  layer.addEventListener("pointercancel", () => { tap = null; });
+  layer.addEventListener("pointerup", e => {
+    const a = tap; tap = null;
+    if (a && a.pid === e.pointerId && Math.hypot(e.clientX - a.x, e.clientY - a.y) < 10) down(e, true);
+  });
+  const down = async (e, tapped) => {
     if (!P || !C || e.button > 0) return;
     if (editing && !e.target.closest(".editing")) finishEdit();
     else if (editing) return; // klik w edytowanym tekście
@@ -887,7 +898,7 @@ export function initEdit(api) {
       const o = find(id);
       if ((mode === "text" || mode === "form") && o?.t === "text" && !o.fieldValues) { select(id); startEdit(o); return; }
       select(id);
-      beginDrag(e, "move", id, px, py);
+      if (!tapped) beginDrag(e, "move", id, px, py);
       return;
     }
     // tekst z pliku (w trybie „Tekst”, a we „Wskaźniku” – po kliknięciu w napis)
@@ -1040,7 +1051,7 @@ export function initEdit(api) {
     }
     // puste miejsce
     if (selId) select(null);
-  });
+  };
 
   function sample(bb) {
     const out = { bg: "#ffffff", fg: last.color };

@@ -10,7 +10,7 @@ Każdy program z rodziny Paker wygląda, instaluje się i zachowuje tak samo. Te
 4. **Autor commitów.** We wszystkich repozytoriach: `PakerSoft.com <PakerSoft@gmail.com>`. Nigdy adres prywatny, także w kodzie, dokumentach i linkach programu.
 5. **Platformy.** Każdy program powstaje na Windows i Androida; macOS tam, gdzie się da; Linux (AppImage) i wersja w przeglądarce jako dodatek, jeśli technologia na to pozwala.
 6. **Bez konta i bez opłat.** Programy są darmowe, działają bez logowania, a dane zostają na urządzeniu użytkownika.
-7. **Ten sam wygląd.** Ta sama ikona, ta sama animacja, ten sam pasek banerowy na dole, ten sam przełącznik motywu i języka w każdym programie.
+7. **Ten sam wygląd.** Ta sama ikona, ta sama animacja, ten sam pasek banerowy na dole, ta sama ikona ustawień z trybem i językiem w każdym programie.
 
 ## 2. Ikona i animacja
 
@@ -98,10 +98,15 @@ Trzy ustawienia: **Jak w systemie**, **Jasny**, **Ciemny**. Domyślnie, dopóki 
 
 Wszystkie programy, aplikacje i strony mają ten sam pasek okrągłych przycisków 36 px, 8 px od góry i 12 px od prawej krawędzi. Wspólny kod: `paker-theme.js` (+ `paker-theme.css` dla stron z restrykcyjnym CSP), w programach WinForms `FlagButtons.cs`.
 
-- **Programy (Windows, Android, Electron):** od prawej **ustawienia** (koło zębate), **tryb** (jak w systemie / jasny / ciemny), **język** (flaga kraju). Zębatka otwiera okno z motywem, językiem i linkiem do strony programu.
+- **Programy (Android, Windows, Linux, macOS):** w prawym górnym rogu jest **tylko ikona ustawień** (koło zębate). Trybu i języka nie ma obok, wybiera się je w oknie ustawień: tryb (jak w systemie / jasny / ciemny), język (14 języków z flagami i „Język systemu”), link do strony programu.
+- **Położenie:** ikona jest na stałe w górnym pasku, na prawo od nazwy programu i w jednym poziomie z nią. Nie przesuwa się przy przewijaniu i nie zasłania treści. Na telefonie w pionie nazwa i ikona są w pierwszym wierszu, a wyszukiwarka i zakładki pod nimi, na całą szerokość.
+- **Jedne ustawienia.** Program z własnymi ustawieniami nie ma drugiej zębatki: ustawia `window.PakerMoreSettings = funkcja`, a w oknie pojawia się wtedy „Ustawienia programu”. Android natywnie: `PakerSettings.kt` albo `PakerSettings.cs` z `wspolne/`.
+- **Bez zbędnego menu „⋮”:** gdy wszystkie czynności są już przyciskami na ekranie, menu się nie pokazuje.
+- **Dół ekranu:** treść kończy się nad paskiem banerowym, nic nie jest ucięte.
+- **Ikony serwisów:** lista innych serwisów (np. w Wideo i Muzyce) pokazuje ich oryginalne ikony pobrane ze stron tych serwisów, a rysunek zastępczy tylko bez internetu.
 - **Strony i aplikacje webowe:** od prawej **tryb**, **język**, **dodaj do ulubionych** (gwiazdka; pokazuje skrót Ctrl+D / ⌘+D, bo przeglądarka nie pozwala dodać zakładki jednym kliknięciem).
 - Język: lista 14 języków z flagami i pozycją „Język systemu”; tryb domyślnie „jak w systemie”.
-- W nagłówku zostaje wolne miejsce na pasek, w wąskich oknach (do 560 px) treść schodzi pod pasek.
+- W nagłówku zostaje wolne miejsce na pasek, także na telefonie. Własny pas pod ikony (do 560 px) mają tylko strony bez nagłówka.
 - Nowy program dołącza `paker-theme.js` i nie rysuje własnych przełączników motywu ani języka.
 
 ## Listy na ekranie startowym

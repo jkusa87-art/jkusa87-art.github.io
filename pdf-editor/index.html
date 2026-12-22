@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>PDF Editor by Paker</title>
+<link rel="icon" href="img/logo.svg">
 <meta name="description" content="Darmowy edytor PDF w przeglądarce – obracaj, usuwaj i przestawiaj strony, łącz i dziel pliki, zamieniaj zdjęcia na PDF, dodawaj numery stron, znak wodny i hasło. Pliki nie opuszczają Twojego urządzenia.">
 <meta name="theme-color" content="#FA0F00">
 <link rel="manifest" href="manifest.webmanifest?v=1">
@@ -89,6 +90,7 @@
   <div class="group">
     <button id="btnMore" class="icon" data-t="more"><svg><use href="#i-more"/></svg></button>
   </div>
+  <div id="paker-bar"></div>
 </header>
 
 <!-- narzędzia stron (na telefonie pasek na dole) -->
@@ -185,6 +187,7 @@
 <div id="moreMenu" class="menu" hidden>
   <button data-act="saveAs" class="needs-doc"><svg><use href="#i-save"/></svg><span data-l="saveAs"></span></button>
   <button data-act="add" class="needs-doc"><svg><use href="#i-add"/></svg><span data-l="addMenu"></span></button>
+  <button data-act="share" class="needs-doc only-android"><svg><use href="#i-share"/></svg><span data-l="share"></span></button>
   <button data-act="props" class="needs-doc"><svg><use href="#i-info"/></svg><span data-l="properties"></span></button>
   <button data-act="reader" class="needs-doc only-reader"><svg><use href="#i-reader"/></svg><span data-l="openInReader"></span></button>
   <button data-act="close" class="needs-doc"><svg><use href="#i-close"/></svg><span data-l="closeDoc"></span></button>

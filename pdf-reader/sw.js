@@ -1,7 +1,7 @@
 // PDF Reader by Paker – wersja w przeglądarce. Działa offline po pierwszym otwarciu.
 // Pliki z pamięci podawane są od razu, a w tle pobierana jest ich nowa wersja (widoczna przy następnym otwarciu),
 // więc nowe wydania docierają do użytkowników bez ręcznej zmiany numeru pamięci.
-const CACHE = 'pdf-reader-web-0.11.7-ui1222';
+const CACHE = 'pdf-reader-web-0.11.15';
 const CORE = ['paker-ads.js', 
   './', 'index.html', 'app.css', 'app.js', 'recovery.js', 'bridge.js', 'i18n.js', 'i18n-more.js', 'paker-theme.js', 'signature.js', 'markups.js', 'pdfjs/pdf-lib.esm.min.js', 'pwa.js', 'manifest.webmanifest',
   'img/logo.svg', 'img/anim.webp', 'locale/locale.json', 'locale/pl.ftl',

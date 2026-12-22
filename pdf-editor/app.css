@@ -48,7 +48,7 @@ button, input, select { font: inherit; color: inherit; }
 .small { font-size: 12px; }
 a { color: var(--accent); }
 
-:where(#toolbar, #tools, .menu, #welcome, dialog, .pg .hov) svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+:where(#toolbar > .group, #tools, .menu, #welcome, dialog, .pg .hov) svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
 /* ── górny pasek ── */
 #toolbar {
@@ -543,3 +543,37 @@ body:not(.pageview) #zoomBar, body.no-doc #zoomBar { display: none; }
 
 /* PakerSoft: kontrast i czytelność sterowania */
 :root[data-theme="dark"] .primary { color:#110b04; }
+
+/* ── ikony języka, trybu i ustawień są częścią górnego paska (jak w PDF Reader) ── */
+html.paker-bar:root body { padding-top: 0 !important; }
+html.paker-bar body > #toolbar { padding-right: max(12px, env(safe-area-inset-right)) !important; }
+#toolbar #paker-bar { position: static; flex: none; margin: 0; }
+
+/* ── telefon: nic się nie ucina, kartka na całą szerokość okna ── */
+@media (max-width: 860px) {
+  :root { --foot: calc(var(--paker-ad-h, 0px) + env(safe-area-inset-bottom) + 57px); --strip: 76px; }
+  #toolbar .group { flex: none; }
+  #docTitle { font-size: 14px; }
+  #toolbar #btnUndo:disabled, #toolbar #btnRedo:disabled { display: none; } /* pojawiają się, gdy jest co cofnąć */
+  button.icon.big-nav { display: none; }
+  body.pageview #tools, #tools { height: 57px; box-sizing: border-box; padding: 4px; bottom: calc(var(--paker-ad-h, 0px) + env(safe-area-inset-bottom)); }
+  body.pageview #gridWrap { bottom: var(--foot); height: var(--strip); padding: 3px 6px; box-sizing: border-box; }
+  body.pageview .pg { padding: 5px 5px 2px; } body.pageview .pg .cap { display: none; }
+  body.pageview:not(.no-doc) #bigView { bottom: calc(var(--foot) + var(--strip)); padding: 46px 0 34px; }
+  #modeBar { top: 0; left: 0; right: 0; transform: none; max-width: none; justify-content: flex-start; border-width: 0 0 1px; border-radius: 0; box-shadow: none; height: 44px; box-sizing: border-box; }
+  #modeBar button.mode { flex: none; white-space: nowrap; }
+  #bigInfo { left: 12px; right: auto; bottom: 9px; }
+  #zoomBar { right: 6px; bottom: 1px; padding: 0; } #zoomBar button { height: 28px; }
+  #propBar { bottom: 34px; }
+  #selBar, body.pageview #selBar { bottom: calc(var(--foot) + var(--strip) + 8px); }
+  body:not(.pageview) #selBar { bottom: calc(var(--foot) + 8px); }
+}
+@media (max-width: 560px) {
+  #toolbar button.icon { flex: none; padding: 0; min-width: 34px; width: 34px; }
+  #toolbar #paker-bar { gap: 4px; }
+  #toolbar #btnAdd, #toolbar #btnShare { display: none !important; } /* są w menu ⋮ */
+}
+
+/* palec przewija kartkę (tryb „Wskaźnik”); zaznaczony obiekt nadal się przesuwa */
+body.touch #ovLayer.m-select { touch-action: pan-x pan-y; }
+body.touch #ovLayer.m-select .ov.sel, body.touch #ovLayer.m-select .rh, body.touch #ovLayer.m-select .rot { touch-action: none; }

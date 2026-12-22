@@ -24,6 +24,7 @@ sites = [
     ('disney','Disney+','https://www.disneyplus.com/'),
     ('prime','Prime Video','https://www.primevideo.com/'),
 ]
+ICONS = {'on': False, 'seen': []}
 def route(r):
     u = r.request.url
     if u.startswith(base):
@@ -44,6 +45,11 @@ def route(r):
             this.getDuration=()=>120;
             this.pauseVideo=()=>window.__paused=true;
         }}; window.onYouTubeIframeAPIReady();""")
+    if ICONS['on'] and (u.endswith('/favicon.ico') or 'google.com/s2/favicons' in u):
+        ICONS['seen'].append(u)
+        # Netflix nie oddaje ikony ze swojej strony, więc ma ją dać usługa zapasowa
+        if 'netflix.com/favicon.ico' in u: return r.abort()
+        return r.fulfill(content_type='image/png', body=(ROOT/'img/video.png').read_bytes())
     return r.abort()
 def open_page(browser,lang,theme,width,height,mode='web'):
     p=browser.new_page(viewport={'width':width,'height':height},has_touch=mode.startswith('android'))
@@ -181,6 +187,16 @@ with sync_playwright() as pw:
         expected=['site',sites[0][2],sites[0][0]] if mode in ['desktop','android'] else ['external',sites[0][2]] if mode.endswith('legacy') else ['web',sites[0][2],'_blank','noopener']
         assert p.evaluate('window.__launches.at(-1)')==expected
         p.close()
+    # Oryginalne ikony: nic nie jest pobierane przed otwarciem menu, potem każdy serwis ma obrazek, a zapas działa.
+    ICONS['on']=True
+    p=open_page(browser,'pl','dark',412,817)
+    assert not ICONS['seen']
+    p.locator('#serviceTrigger').click()
+    p.wait_for_function("document.querySelectorAll('#serviceMenu .service-icon img').length===13")
+    assert p.locator('#serviceTrigger .service-icon img').count()==1
+    assert any('google.com/s2/favicons' in u and 'netflix' in u for u in ICONS['seen'])
+    if os.environ.get('SHOT'): p.screenshot(path=os.environ['SHOT'])
+    p.close()
     browser.close()
 server.shutdown()
 print('Real Chromium: all 12 fixed external URLs, web and native bridge fixtures including legacy fallbacks, pointer/touch/keyboard, search and official player integration (isolated fixtures, NOT real playback).')

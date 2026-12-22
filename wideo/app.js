@@ -326,7 +326,7 @@
     { id: 'disney', n: 'Disney+', u: 'https://www.disneyplus.com/', c: '#113ccf', drm: 1 },
     { id: 'prime', n: 'Prime Video', u: 'https://www.primevideo.com/', c: '#1a98ff', drm: 1 },
   ];
-  // Local pictograms: no network request until a user chooses an official service.
+  // Drawn pictograms are only the fallback; the menu shows each service's own icon, loaded when the menu is first opened.
   // External services open separately, so YouTube remains the active search context.
   const SERVICE_ICONS = Object.freeze({
     youtube: ic('<rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/>'),
@@ -343,6 +343,15 @@
     disney: ic('<path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/><path d="M19 3v4m-2-2h4"/>'),
     prime: ic('<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M9 7v7l6-3.5z" fill="currentColor"/><path d="M5 20q7 4 14 0m-4-1 4 1-1 3"/>'),
   });
+  const serviceUrl = (id) => (id === 'youtube' ? 'https://www.youtube.com/' : SITES.find((x) => x.id === id).u);
+  const iconUrls = (u) => [new URL('/favicon.ico', u).href, 'https://www.google.com/s2/favicons?sz=64&domain=' + new URL(u).hostname];
+  /* oryginalna ikona serwisu: najpierw z jego strony, potem z usługi ikon Google; gdy się nie uda, zostaje rysunek */
+  function realIcon(box, u) {
+    if (!box || box.dataset.real) return; box.dataset.real = '1';
+    const urls = iconUrls(u), im = new Image(); im.alt = ''; im.referrerPolicy = 'no-referrer'; let n = 0;
+    const next = () => { if (n < urls.length) im.src = urls[n++]; };
+    im.onload = () => { if (im.naturalWidth < 16) next(); else { box.replaceChildren(im); box.classList.add('hasimg'); } }; im.onerror = next; next();
+  }
   const serviceRows = () => '<button type="button" role="menuitem" tabindex="-1" data-service="youtube" aria-current="true">' +
     '<span class="service-icon">' + SERVICE_ICONS.youtube + '</span><span class="service-name">YouTube</span>' + ICO.check + '</button>' +
     SITES.map((x) => '<button type="button" role="menuitem" tabindex="-1" data-service="' + x.id + '">' +
@@ -354,7 +363,7 @@
     <div class="video-brand"><button class="ham" id="ham" title="${T('Menu')}" aria-label="${T('Menu')}">${ICO.menu}</button><img class="logo" id="logo" src="icon.png" alt="">
     <div class="ttl"><h1>${esc(NAME.replace(/ by Paker$/, ''))}<span> by Paker</span></h1><small>${T('YouTube i inne serwisy w jednym miejscu')}</small></div></div>
     <div id="serviceSwitch">
-      <button id="serviceTrigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="serviceMenu" aria-label="${esc(T('Wybierz serwis'))}: YouTube" title="${esc(T('Wybierz serwis'))}">${SERVICE_ICONS.youtube}<span>YouTube</span><svg class="service-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <button id="serviceTrigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="serviceMenu" aria-label="${esc(T('Wybierz serwis'))}: YouTube" title="${esc(T('Wybierz serwis'))}"><i class="service-icon">${SERVICE_ICONS.youtube}</i><span>YouTube</span><svg class="service-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       <div id="servicePanel" hidden><div id="serviceMenu" role="menu" aria-labelledby="serviceTrigger">${serviceRows()}</div><p>${esc(T('Pozostałe serwisy otwierają się osobno.'))}</p></div>
     </div>
     <button class="hib" id="sOpen" title="${T('Szukaj')}" aria-label="${T('Szukaj')}">${ICO.search}</button>
@@ -637,7 +646,7 @@
     if (refocus) serviceTrigger.focus();
   }
   function openServices(focusIndex = 0) {
-    servicePanel.hidden = false;
+    servicePanel.hidden = false; serviceItems.forEach((b) => realIcon(b.querySelector('.service-icon'), serviceUrl(b.dataset.service))); realIcon(serviceTrigger.querySelector('.service-icon'), serviceUrl('youtube'));
     serviceTrigger.setAttribute('aria-expanded', 'true');
     positionServices();
     serviceItems[focusIndex].focus();
@@ -691,7 +700,7 @@
     main.innerHTML = `<div class="lh"><h2>${T('Serwisy')}</h2>${deviceVideos ? `<button class="btn" data-local>${ICO.folder}<span>${T('Filmy z urządzenia')}</span></button>` : ''}</div>
       <div class="sites">${SITES.map((x, i) => `<div class="site" data-i="${i}" style="--sc:${x.c}"><button class="sgo" data-i="${i}"><b>${esc(x.n.slice(0, 1))}<img alt="" referrerpolicy="no-referrer" src="${esc(new URL('/favicon.ico', x.u).href)}"></b><span>${esc(x.n)}</span>${x.drm ? '<em>DRM</em>' : ''}</button><button class="sext" data-i="${i}" title="${T('Otwórz w przeglądarce')}">${ICO.ext}</button></div>`).join('')}</div>
       <p class="snote">${T('Serwisy otwierają się w osobnym oknie programu z własnym logowaniem. Serwisy z DRM mogą się nie odtwarzać w oknie programu – wtedy użyj przycisku ↗ albo oficjalnej aplikacji.')}</p>`;
-    main.querySelectorAll('.sgo b img').forEach((im) => { im.onload = () => { if (im.naturalWidth < 16) im.remove(); else im.parentNode.classList.add('hasimg'); }; im.onerror = () => im.remove(); });
+    main.querySelectorAll('.sgo b img').forEach((im) => { im.onload = () => { if (im.naturalWidth < 16) im.remove(); else im.parentNode.classList.add('hasimg'); }; im.onerror = () => { const a = iconUrls(SITES[+im.closest('.site').dataset.i].u)[1]; if (im.src !== a) im.src = a; else im.remove(); }; });
     main.querySelectorAll('.sgo').forEach((b) => { b.onclick = () => openSite(SITES[+b.dataset.i]); });
     main.querySelectorAll('.sext').forEach((b) => { b.onclick = () => openExt(SITES[+b.dataset.i].u); });
   }

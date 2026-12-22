@@ -1510,6 +1510,7 @@ $("moreMenu").addEventListener("click", async e => {
   switch (act) {
     case "saveAs": save(true); break;
     case "add": openFileDialog(true); break;
+    case "share": $("btnShare").click(); break;
     case "props": showProperties(); break;
     case "reader": openInReader(); break;
     case "close": if (await confirmDiscard()) closeDocument(); break;

@@ -1,3 +1,6 @@
+/* Standard paska: w programach (Android, Windows, Linux) w prawym górnym rogu jest tylko ikona ustawień, a tryb i język są w ustawieniach.
+   W przeglądarce zostają: tryb, język i „dodaj do ulubionych”.
+   Program z własnymi ustawieniami ustawia window.PakerMoreSettings = funkcja; w oknie pojawia się wtedy „Ustawienia programu”. */
 /* Paker: przełącznik motywu (jak w systemie / jasny / ciemny). Domyślnie „jak w systemie”.
    Jedna ikona w prawym górnym rogu; kliknięcie przełącza po kolei: system -> jasny -> ciemny.
    Ustawia document.documentElement.dataset.theme = "light" | "dark" (wynik) oraz dataset.themePref = "system" | "light" | "dark".
@@ -59,7 +62,10 @@
   var bar;
   function place() {
     if (!bar) return;
-    bar.style.top = '8px';
+    var h = Array.prototype.filter.call(document.querySelectorAll('body>header,body>div>header,#app>header,main>header'), function (e) { return e.offsetHeight > 0; })[0], r = h && h.getBoundingClientRect();
+    /* Nagłówek: ikony na stałe na prawo od nazwy, w jednym poziomie z nią. Program bez nagłówka dostaje na telefonie własny pas. */
+    root.classList.toggle('paker-head', !!h);
+    bar.style.top = (r && r.top >= 0 && r.top < 24 && r.height <= 84 ? Math.max(4, Math.round(r.top + (r.height - 36) / 2)) : 8) + 'px';
     root.style.setProperty('--paker-bar-w', bar.offsetWidth + 'px');
   }
   function mount() {
@@ -75,7 +81,8 @@
     mountLang();
     mountFav();
     mountSettings();
-    place(); window.addEventListener('resize', place); setTimeout(place, 300); setTimeout(place, 1500);
+    if (typeof ResizeObserver === 'function') new ResizeObserver(place).observe(bar);
+    place(); window.addEventListener('resize', place); setTimeout(place, 0); setTimeout(place, 300); setTimeout(place, 1500);
   }
 
   /* ───── wybór języka: kółko z flagą obok ikony motywu, po kliknięciu lista języków ───── */
@@ -218,6 +225,7 @@
     sk: ['Nastavenia', 'Web programu', 'Zavrieť'], uk: ['Налаштування', 'Сайт програми', 'Закрити'], ru: ['Настройки', 'Сайт программы', 'Закрыть'],
     tr: ['Ayarlar', 'Program web sitesi', 'Kapat'], zh: ['设置', '程序网站', '关闭']
   };
+  var MORE = { en: 'Program settings', pl: 'Ustawienia programu', de: 'Programmeinstellungen', fr: 'Paramètres du programme', es: 'Ajustes del programa', it: 'Impostazioni del programma', pt: 'Definições do programa', nl: 'Programma-instellingen', cs: 'Nastavení programu', sk: 'Nastavenia programu', uk: 'Налаштування програми', ru: 'Настройки программы', tr: 'Program ayarları', zh: '程序设置' };
   var GEAR = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
   var sbtn, sdlg;
   function setText(i) { return (SET[resolved()] || SET.en)[i]; }
@@ -249,7 +257,11 @@
       g.appendChild(b);
     });
     box.appendChild(g);
-    var a = document.createElement('a'); a.className = 'ps-a'; a.href = 'https://jkusa87-art.github.io/'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = setText(1); box.appendChild(a);
+    if (typeof window.PakerMoreSettings === 'function') {
+      var mo = document.createElement('a'); mo.className = 'ps-a ps-more'; mo.href = '#'; mo.setAttribute('role', 'button'); mo.textContent = (MORE[c] || MORE.en); mo.style.marginRight = '20px';
+      mo.addEventListener('click', function (e) { e.preventDefault(); closeSettings(); window.PakerMoreSettings(); }); box.appendChild(mo);
+    }
+    var a = document.createElement('a'); a.className = 'ps-a'; a.href = 'https://pakersoft.com/'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = setText(1); box.appendChild(a);
     sdlg.appendChild(box); sdlg.addEventListener('mousedown', function (e) { if (e.target === sdlg) closeSettings(); });
     document.body.appendChild(sdlg); document.addEventListener('keydown', setKey, true);
   }
@@ -259,6 +271,8 @@
     var upd = function () { sbtn.title = sbtn.ariaLabel = setText(0); };
     upd(); sbtn.addEventListener('click', openSettings); bar.appendChild(sbtn);
     new MutationObserver(upd).observe(root, { attributes: true, attributeFilter: ['lang'] });
+    root.classList.add('paker-app');
+    [btn, lbtn].forEach(function (b) { if (b) { b.style.setProperty('display', 'none', 'important'); b.tabIndex = -1; } });
     place();
   }
   function mountLang() {
