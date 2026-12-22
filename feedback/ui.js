@@ -13,8 +13,7 @@
       app:'Application *',version:'Version (optional)',type:'Report type *',bug:'Bug',idea:'Feature request',opinion:'Opinion',help:'Help',platform:'Platform *',choosePlatform:'Select platform',other:'Other',description:'Description *',steps:'Steps to reproduce (optional)',preview:'Prepare preview',review:'Review the exact report',copy:'Copy report',download:'Save report (.json)',
       diagnosticsTitle:'Optional release diagnostics',diagnosticsHelp:'Paste only the JSON from the Paker release status panel. Other reports and raw logs are not accepted. The preview includes only approved public metadata fields.',diagnosticsLink:'Open release status',diagnosticsLabel:'Release report JSON (optional)',diagnosticsInvalid:'The release diagnostic JSON is invalid or exceeds the limit.',
       emailInstructions:'Copy the reviewed report, then open a new email and paste it into the message. You decide whether to send it. Contact: pakersoft@gmail.com.',email:'Open email to PakerSoft',
-      publicWarning:'For general, non-sensitive feedback only, you can separately open the public Paker Manager issue tracker and paste the reviewed report yourself. Never post personal information, secrets or security vulnerability details there.',
-      tracker:'Open public Paker Manager tracker',ready:'Preview ready. Nothing has been sent.',copied:'Copied locally. Nothing has been sent.',copyError:'Select the report and copy it manually.',saved:'Download requested. Nothing has been sent.',invalid:'Check required fields and remove invalid control characters.'
+      ready:'Preview ready. Nothing has been sent.',copied:'Copied locally. Nothing has been sent.',copyError:'Select the report and copy it manually.',saved:'Download requested. Nothing has been sent.',invalid:'Check required fields and remove invalid control characters.'
     },
     pl: {
       language:'Język',heading:'Centrum zgłoszeń',intro:'Przygotuj zgłoszenie błędu, propozycję lub opinię. Sprawdź treść przed udostępnieniem.',
@@ -28,8 +27,7 @@
       app:'Aplikacja *',version:'Wersja (opcjonalnie)',type:'Rodzaj zgłoszenia *',bug:'Błąd',idea:'Propozycja funkcji',opinion:'Opinia',help:'Pomoc',platform:'Platforma *',choosePlatform:'Wybierz platformę',other:'Inna',description:'Opis *',steps:'Kroki odtworzenia (opcjonalnie)',preview:'Przygotuj podgląd',review:'Sprawdź dokładną treść zgłoszenia',copy:'Kopiuj zgłoszenie',download:'Zapisz zgłoszenie (.json)',
       diagnosticsTitle:'Opcjonalna diagnostyka wydań',diagnosticsHelp:'Wklej wyłącznie JSON z panelu kontroli wydań Paker. Inne raporty i surowe logi nie są obsługiwane. Podgląd obejmie tylko dozwolone pola publicznych metadanych.',diagnosticsLink:'Otwórz kontrolę wydań',diagnosticsLabel:'Raport wydań JSON (opcjonalnie)',diagnosticsInvalid:'Raport diagnostyczny JSON jest niepoprawny lub przekracza limit.',
       emailInstructions:'Skopiuj sprawdzone zgłoszenie, otwórz nową wiadomość e-mail i wklej jej treść. Ty decydujesz o wysłaniu. Kontakt: pakersoft@gmail.com.',email:'Otwórz wiadomość do PakerSoft',
-      publicWarning:'Wyłącznie ogólne, niewrażliwe uwagi możesz samodzielnie wkleić po sprawdzeniu do publicznego systemu zgłoszeń Menedżera Paker. Nie publikuj tam danych osobowych, sekretów ani szczegółów luk bezpieczeństwa.',
-      tracker:'Otwórz publiczne zgłoszenia Menedżera Paker',ready:'Podgląd gotowy. Niczego nie wysłano.',copied:'Skopiowano lokalnie. Niczego nie wysłano.',copyError:'Zaznacz i skopiuj zgłoszenie ręcznie.',saved:'Zlecono zapis pliku. Niczego nie wysłano.',invalid:'Sprawdź wymagane pola i usuń niedozwolone znaki sterujące.'
+      ready:'Podgląd gotowy. Niczego nie wysłano.',copied:'Skopiowano lokalnie. Niczego nie wysłano.',copyError:'Zaznacz i skopiuj zgłoszenie ręcznie.',saved:'Zlecono zapis pliku. Niczego nie wysłano.',invalid:'Sprawdź wymagane pola i usuń niedozwolone znaki sterujące.'
     }
   };
   const id = name => document.getElementById(name);
