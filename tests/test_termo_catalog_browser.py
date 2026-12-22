@@ -10,7 +10,8 @@ html = (root / "index.html").read_text()
 manifest = json.loads((root / "apps.json").read_text())
 termo = next(a for a in manifest["apps"] if a["id"] == "termo-s0-40")
 assert termo["android"] == {"package":"io.github.jkusa87art.termos040", "asset":"TermoS040-Paker-{version}.apk"}
-assert termo["downloads"]["windows"] == "TermoS040-{version}-windows.zip"
+assert (termo["asset"], termo["uninstallKey"], termo["exe"]) == ("Termo-Windows.exe", "PakerTermo", "TermoS040.exe")
+assert "downloads" not in termo
 repo = "https://github.com/jkusa87-art/termo-s0-40/releases"
 legacy = repo + "/tag/v0.5"
 new = repo + "/download/v0.7/TermoS040-Paker-0.7.apk"
