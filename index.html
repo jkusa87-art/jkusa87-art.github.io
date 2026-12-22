@@ -221,6 +221,7 @@ footer strong{margin-right:auto}
     </ul>
     <h3>Bezpieczeństwo</h3>
     <ul>
+      <li><strong>Ochrona AI by Paker</strong> <span class="description">Wersja testowa – zapraszamy do testów! Szybki skan, kwarantanna i sprawdzanie podejrzanych wiadomości na Windows. Wiadomość sprawdzisz też w przeglądarce.</span> · <a href="https://pakersoft.com/ai-security/#windows">Otwórz wersję web</a></li>
       <li><strong>Kopia telefonu by Paker</strong> <span class="description">Kopia i przywracanie SMS-ów, historii połączeń, kontaktów i czatów WhatsApp (format zgodny z SMS Backup &amp; Restore). Kopię zapiszesz na telefonie, w wybranym folderze albo na koncie Google (Dysk) i wczytasz na innym telefonie. Aplikacja na Androida i narzędzie w przeglądarce przez USB.</span> · <a href="https://github.com/jkusa87-art/phone-backup/releases/latest">Wydania</a> · <a href="https://pakersoft.com/phone-backup/">Otwórz wersję web</a></li>
       <li><strong>Sprawdź IMEI i numer seryjny by Paker</strong> <span class="description">Sprawdza telefon po numerze IMEI: model, producent, zdjęcie, parametry, system i rynek, oraz komputer po numerze seryjnym: producent, kraj i data produkcji, odnośniki do gwarancji. Numer sam odczyta ze zdjęcia naklejki.</span> · <a href="https://github.com/jkusa87-art/IMEI-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/IMEI-by-Paker/">Otwórz wersję web</a></li>
     </ul>
@@ -522,7 +523,8 @@ footer strong{margin-right:auto}
       var listed=!web && NAMES[os] && (app.platforms||{}).en && app.platforms.en.indexOf(NAMES[os])>=0;
       if(!mine && any && (!os || listed)) button(links,GH+app.repo+'/releases/latest',t('download'),true);
       if(app.store && os==='windows') button(links,app.store,'Store').title='Microsoft Store';
-      if(web) button(links,local(web),mine?'Web':t('inBrowser'),!mine).title=t('inBrowser');
+      if(app.sitePage) button(links,local(web),os==='windows'?t('download'):t('securityOpen'),true);   // plik i opis na stronie programu
+      else if(web) button(links,local(web),mine?'Web':t('inBrowser'),!mine).title=t('inBrowser');
       if(!mine && any && os && !listed){   // program do instalacji, ale nie na ten system
         var where=files.windows&&files.android ? 'onWinAndroid' : files.windows ? 'onWindows' : files.android ? 'onAndroid' : 'onLinux';
         links.appendChild(el('span','note',t('installOnly',{where:t(where)})));
@@ -588,7 +590,7 @@ footer strong{margin-right:auto}
     var sections=Array.isArray(data.sections)?data.sections:[], ids=new Set(sections.map(function(c){return c&&c.id;}));
     var detailed=sections.length>0&&ids.size===sections.length&&sections.every(function(c){return c&&typeof c.id==='string'&&c.name&&c.name.en;})&&data.apps.every(function(a){return ids.has(a.section);});
     var previewSection=detailed?'bezpieczenstwo':(data.apps.find(function(a){return a.section==='bezpieczenstwo';})||{}).category;
-    var showPreview=preview&&!data.apps.some(function(a){return /^ai-security(-by-paker)?$/i.test(a.id);});
+    var showPreview=preview&&!data.apps.some(function(a){return /^(ai-)?security(-by-paker)?$/i.test(a.id);});
     (detailed?sections:data.categories).forEach(function(c){
       var apps=data.apps.filter(function(a){ return (detailed?a.section:a.category)===c.id; });
       var includePreview=showPreview&&c.id===previewSection;
