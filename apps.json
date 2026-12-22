@@ -2184,7 +2184,8 @@
         "ru": "Windows · браузер",
         "tr": "Windows · tarayıcı",
         "zh": "Windows · 网页版"
-      }
+      },
+      "anim": "https://pakersoft.com/img/security-anim.webp"
     },
     {
       "id": "phone-backup",

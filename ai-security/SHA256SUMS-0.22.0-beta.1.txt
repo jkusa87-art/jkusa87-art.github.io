@@ -1,0 +1,3 @@
+e72c78d1b936d32a3ca6a4ca976d9d62f145de19ad07bab0239c3dcc33f84254  AI-Security-by-Paker-0.22.0-beta.1-Windows-x64.exe
+cabb6eecb768ebdd0dbc4751dc6925f348086f0358061d2b8d3e7a4728e6a487  AI-Security-by-Paker-0.22.0-beta.1-Windows-x64.zip
+6e12e5fb12b2a90fef373da348614656d5be806484cd058dbd7e11d8d2633215  AI-Security-by-Paker-0.22.0-beta.1-source.zip
