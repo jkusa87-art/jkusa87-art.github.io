@@ -6683,20 +6683,20 @@
         "zh": "USB 热像仪"
       },
       "description": {
-        "pl": "Obsługa kamery termowizyjnej USB InfiRay S0-40 (QianLi Super Cam X): obraz na żywo, pomiary temperatury i zapis zdjęć. Wersja Windows jest przenośnym archiwum ZIP. Android od 0.7: nowa instalacja Paker, nie aktualizacja v0.5. Poprzednia aplikacja i jej ustawienia pozostają; ustawienia nie są automatycznie przenoszone.",
-        "en": "USB thermal camera support for InfiRay S0-40 (QianLi Super Cam X): live view, temperature measurements and image capture. The Windows version is a portable ZIP archive. Android from 0.7: a separate Paker installation, not an update to v0.5. The old app and its settings remain; settings are not automatically transferred.",
-        "de": "Unterstützung für die USB-Wärmebildkamera InfiRay S0-40 (QianLi Super Cam X): Livebild, Temperaturmessung und Bildaufnahme. Windows-Version als portables ZIP-Archiv. Android ab 0.7: separate Paker-Installation, kein Update auf v0.5. Die alte App und ihre Einstellungen bleiben erhalten; Einstellungen werden nicht automatisch übertragen.",
-        "fr": "Prise en charge de la caméra thermique USB InfiRay S0-40 (QianLi Super Cam X) : image en direct, mesure de température et capture. Version Windows au format ZIP portable. Android dès la 0.7 : installation Paker distincte, pas une mise à jour de la v0.5. L’ancienne application et ses réglages restent ; aucun transfert automatique des réglages.",
-        "es": "Compatibilidad con la cámara térmica USB InfiRay S0-40 (QianLi Super Cam X): vista en directo, medición de temperatura y captura de imágenes. Versión Windows en ZIP portátil. Android desde la 0.7: instalación Paker independiente, no una actualización de la v0.5. La aplicación anterior y sus ajustes se conservan; los ajustes no se transfieren automáticamente.",
-        "it": "Supporto per la termocamera USB InfiRay S0-40 (QianLi Super Cam X): vista dal vivo, misurazione della temperatura e acquisizione di immagini. Versione Windows in ZIP portatile. Android dalla 0.7: installazione Paker separata, non aggiornamento della v0.5. L’app precedente e le sue impostazioni restano; le impostazioni non vengono trasferite automaticamente.",
-        "pt": "Suporte para a câmara térmica USB InfiRay S0-40 (QianLi Super Cam X): imagem ao vivo, medição de temperatura e captura de imagens. Versão Windows em ZIP portátil. Android desde a 0.7: instalação Paker separada, não uma atualização da v0.5. A aplicação antiga e as suas definições ficam intactas; as definições não são transferidas automaticamente.",
-        "nl": "Ondersteuning voor InfiRay S0-40 (QianLi Super Cam X): livebeeld, temperatuurmeting en beeldopname. Windows-versie als draagbaar ZIP-archief. Android vanaf 0.7: afzonderlijke Paker-installatie, geen update van v0.5. De oude app en instellingen blijven behouden; instellingen worden niet automatisch overgezet.",
-        "cs": "Podpora USB termokamery InfiRay S0-40 (QianLi Super Cam X): živý obraz, měření teploty a snímky. Verze Windows je přenosný archiv ZIP. Android od 0.7: samostatná instalace Paker, nikoli aktualizace v0.5. Původní aplikace a její nastavení zůstávají; nastavení se automaticky nepřenáší.",
-        "sk": "Podpora USB termokamery InfiRay S0-40 (QianLi Super Cam X): živý obraz, meranie teploty a snímky. Verzia Windows je prenosný archív ZIP. Android od 0.7: samostatná inštalácia Paker, nie aktualizácia v0.5. Pôvodná aplikácia a jej nastavenia zostávajú; nastavenia sa automaticky neprenášajú.",
-        "uk": "Підтримка USB-тепловізора InfiRay S0-40 (QianLi Super Cam X): зображення наживо, вимірювання температури та знімки. Версія Windows — портативний архів ZIP. Android від 0.7: окреме встановлення Paker, а не оновлення v0.5. Попередня програма та її налаштування залишаються; налаштування автоматично не переносяться.",
-        "ru": "Поддержка USB-тепловизора InfiRay S0-40 (QianLi Super Cam X): изображение в реальном времени, измерение температуры и снимки. Версия Windows — портативный ZIP-архив. Android с 0.7: отдельная установка Paker, не обновление v0.5. Прежнее приложение и его настройки сохраняются; настройки не переносятся автоматически.",
-        "tr": "InfiRay S0-40 (QianLi Super Cam X) USB termal kamera desteği: canlı görüntü, sıcaklık ölçümü ve görüntü yakalama. Windows sürümü taşınabilir ZIP arşividir. Android 0.7 ve sonrası: ayrı Paker kurulumu, v0.5 güncellemesi değil. Eski uygulama ve ayarları korunur; ayarlar otomatik aktarılmaz.",
-        "zh": "支持 InfiRay S0-40（QianLi Super Cam X）USB 热像仪：实时画面、温度测量和图像保存。Windows 版为便携式 ZIP 压缩包。 Android 自 0.7 起为独立的 Paker 安装，并非 v0.5 更新。旧应用及其设置保持不变；不会自动迁移设置。"
+        "pl": "Obsługa kamery termowizyjnej USB InfiRay S0-40 (QianLi Super Cam X): obraz na żywo, pomiary temperatury i zapis zdjęć. Wersja Windows jest przenośnym archiwum ZIP. Android od 0.7: nowa instalacja Paker, nie aktualizacja v0.5. Poprzednia aplikacja i jej ustawienia pozostają; ustawienia nie są automatycznie przenoszone. W przeglądarce otworzysz zapisane pomiary, bez obrazu na żywo.",
+        "en": "USB thermal camera support for InfiRay S0-40 (QianLi Super Cam X): live view, temperature measurements and image capture. The Windows version is a portable ZIP archive. Android from 0.7: a separate Paker installation, not an update to v0.5. The old app and its settings remain; settings are not automatically transferred. The web version opens saved measurements, without live view.",
+        "de": "Unterstützung für die USB-Wärmebildkamera InfiRay S0-40 (QianLi Super Cam X): Livebild, Temperaturmessung und Bildaufnahme. Windows-Version als portables ZIP-Archiv. Android ab 0.7: separate Paker-Installation, kein Update auf v0.5. Die alte App und ihre Einstellungen bleiben erhalten; Einstellungen werden nicht automatisch übertragen. Die Webversion öffnet gespeicherte Messungen, ohne Livebild.",
+        "fr": "Prise en charge de la caméra thermique USB InfiRay S0-40 (QianLi Super Cam X) : image en direct, mesure de température et capture. Version Windows au format ZIP portable. Android dès la 0.7 : installation Paker distincte, pas une mise à jour de la v0.5. L’ancienne application et ses réglages restent ; aucun transfert automatique des réglages. La version web ouvre les mesures enregistrées, sans image en direct.",
+        "es": "Compatibilidad con la cámara térmica USB InfiRay S0-40 (QianLi Super Cam X): vista en directo, medición de temperatura y captura de imágenes. Versión Windows en ZIP portátil. Android desde la 0.7: instalación Paker independiente, no una actualización de la v0.5. La aplicación anterior y sus ajustes se conservan; los ajustes no se transfieren automáticamente. La versión web abre mediciones guardadas, sin imagen en directo.",
+        "it": "Supporto per la termocamera USB InfiRay S0-40 (QianLi Super Cam X): vista dal vivo, misurazione della temperatura e acquisizione di immagini. Versione Windows in ZIP portatile. Android dalla 0.7: installazione Paker separata, non aggiornamento della v0.5. L’app precedente e le sue impostazioni restano; le impostazioni non vengono trasferite automaticamente. La versione web apre le misurazioni salvate, senza vista dal vivo.",
+        "pt": "Suporte para a câmara térmica USB InfiRay S0-40 (QianLi Super Cam X): imagem ao vivo, medição de temperatura e captura de imagens. Versão Windows em ZIP portátil. Android desde a 0.7: instalação Paker separada, não uma atualização da v0.5. A aplicação antiga e as suas definições ficam intactas; as definições não são transferidas automaticamente. A versão web abre medições guardadas, sem imagem ao vivo.",
+        "nl": "Ondersteuning voor InfiRay S0-40 (QianLi Super Cam X): livebeeld, temperatuurmeting en beeldopname. Windows-versie als draagbaar ZIP-archief. Android vanaf 0.7: afzonderlijke Paker-installatie, geen update van v0.5. De oude app en instellingen blijven behouden; instellingen worden niet automatisch overgezet. De webversie opent opgeslagen metingen, zonder livebeeld.",
+        "cs": "Podpora USB termokamery InfiRay S0-40 (QianLi Super Cam X): živý obraz, měření teploty a snímky. Verze Windows je přenosný archiv ZIP. Android od 0.7: samostatná instalace Paker, nikoli aktualizace v0.5. Původní aplikace a její nastavení zůstávají; nastavení se automaticky nepřenáší. Webová verze otevírá uložená měření, bez živého obrazu.",
+        "sk": "Podpora USB termokamery InfiRay S0-40 (QianLi Super Cam X): živý obraz, meranie teploty a snímky. Verzia Windows je prenosný archív ZIP. Android od 0.7: samostatná inštalácia Paker, nie aktualizácia v0.5. Pôvodná aplikácia a jej nastavenia zostávajú; nastavenia sa automaticky neprenášajú. Webová verzia otvára uložené merania, bez živého obrazu.",
+        "uk": "Підтримка USB-тепловізора InfiRay S0-40 (QianLi Super Cam X): зображення наживо, вимірювання температури та знімки. Версія Windows — портативний архів ZIP. Android від 0.7: окреме встановлення Paker, а не оновлення v0.5. Попередня програма та її налаштування залишаються; налаштування автоматично не переносяться. Вебверсія відкриває збережені вимірювання, без зображення наживо.",
+        "ru": "Поддержка USB-тепловизора InfiRay S0-40 (QianLi Super Cam X): изображение в реальном времени, измерение температуры и снимки. Версия Windows — портативный ZIP-архив. Android с 0.7: отдельная установка Paker, не обновление v0.5. Прежнее приложение и его настройки сохраняются; настройки не переносятся автоматически. Веб-версия открывает сохранённые измерения, без изображения в реальном времени.",
+        "tr": "InfiRay S0-40 (QianLi Super Cam X) USB termal kamera desteği: canlı görüntü, sıcaklık ölçümü ve görüntü yakalama. Windows sürümü taşınabilir ZIP arşividir. Android 0.7 ve sonrası: ayrı Paker kurulumu, v0.5 güncellemesi değil. Eski uygulama ve ayarları korunur; ayarlar otomatik aktarılmaz. Web sürümü kayıtlı ölçümleri açar, canlı görüntü yoktur.",
+        "zh": "支持 InfiRay S0-40（QianLi Super Cam X）USB 热像仪：实时画面、温度测量和图像保存。Windows 版为便携式 ZIP 压缩包。 Android 自 0.7 起为独立的 Paker 安装，并非 v0.5 更新。旧应用及其设置保持不变；不会自动迁移设置。网页版可打开已保存的测量，不支持实时画面。"
       },
       "repo": "jkusa87-art/termo-s0-40",
       "category": "narzedzia",
@@ -6710,20 +6710,20 @@
         "windows": "TermoS040-{version}-windows.zip"
       },
       "platforms": {
-        "pl": "Windows (ZIP) · Android 12+ (ARM64)",
-        "en": "Windows (ZIP) · Android 12+ (ARM64)",
-        "de": "Windows (ZIP) · Android 12+ (ARM64)",
-        "fr": "Windows (ZIP) · Android 12+ (ARM64)",
-        "es": "Windows (ZIP) · Android 12+ (ARM64)",
-        "it": "Windows (ZIP) · Android 12+ (ARM64)",
-        "pt": "Windows (ZIP) · Android 12+ (ARM64)",
-        "nl": "Windows (ZIP) · Android 12+ (ARM64)",
-        "cs": "Windows (ZIP) · Android 12+ (ARM64)",
-        "sk": "Windows (ZIP) · Android 12+ (ARM64)",
-        "uk": "Windows (ZIP) · Android 12+ (ARM64)",
-        "ru": "Windows (ZIP) · Android 12+ (ARM64)",
-        "tr": "Windows (ZIP) · Android 12+ (ARM64)",
-        "zh": "Windows (ZIP) · Android 12+ (ARM64)"
+        "pl": "Windows (ZIP) · Android 12+ (ARM64) · przeglądarka (zapisane pomiary)",
+        "en": "Windows (ZIP) · Android 12+ (ARM64) · web (saved measurements)",
+        "de": "Windows (ZIP) · Android 12+ (ARM64) · Web (gespeicherte Messungen)",
+        "fr": "Windows (ZIP) · Android 12+ (ARM64) · web (mesures enregistrées)",
+        "es": "Windows (ZIP) · Android 12+ (ARM64) · web (mediciones guardadas)",
+        "it": "Windows (ZIP) · Android 12+ (ARM64) · web (misurazioni salvate)",
+        "pt": "Windows (ZIP) · Android 12+ (ARM64) · web (medições guardadas)",
+        "nl": "Windows (ZIP) · Android 12+ (ARM64) · web (opgeslagen metingen)",
+        "cs": "Windows (ZIP) · Android 12+ (ARM64) · prohlížeč (uložená měření)",
+        "sk": "Windows (ZIP) · Android 12+ (ARM64) · prehliadač (uložené merania)",
+        "uk": "Windows (ZIP) · Android 12+ (ARM64) · браузер (збережені вимірювання)",
+        "ru": "Windows (ZIP) · Android 12+ (ARM64) · браузер (сохранённые измерения)",
+        "tr": "Windows (ZIP) · Android 12+ (ARM64) · tarayıcı (kayıtlı ölçümler)",
+        "zh": "Windows (ZIP) · Android 12+ (ARM64) · 网页版（已保存的测量）"
       },
       "animFrames": [
         "https://pakersoft.com/img/termo-s0-40-original-f01.png",
@@ -6733,7 +6733,8 @@
         "https://pakersoft.com/img/termo-s0-40-original-f05.png"
       ],
       "icon": "https://pakersoft.com/img/termo-s0-40-original-f01.png",
-      "anim": "https://pakersoft.com/img/termo-s0-40-original-anim.webp"
+      "anim": "https://pakersoft.com/img/termo-s0-40-original-anim.webp",
+      "web": "https://jkusa87-art.github.io/termo/"
     },
     {
       "id": "notepad",
