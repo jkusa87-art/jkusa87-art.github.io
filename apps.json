@@ -211,6 +211,25 @@
         "tr": "Oyunlar",
         "zh": "游戏"
       }
+    },
+    {
+      "id": "testowe",
+      "name": {
+        "pl": "Wersje testowe",
+        "en": "Test versions",
+        "de": "Testversionen",
+        "fr": "Versions de test",
+        "es": "Versiones de prueba",
+        "it": "Versioni di prova",
+        "pt": "Versões de teste",
+        "nl": "Testversies",
+        "cs": "Testovací verze",
+        "sk": "Testovacie verzie",
+        "uk": "Тестові версії",
+        "ru": "Тестовые версии",
+        "tr": "Test sürümleri",
+        "zh": "测试版"
+      }
     }
   ],
   "apps": [
@@ -1398,7 +1417,7 @@
       "anim": "https://pakersoft.com/img/messengers-anim.webp",
       "page": "https://pakersoft.com/",
       "category": "narzedzia",
-      "section": "siec",
+      "section": "testowe",
       "about": {
         "pl": "Wersja testowa – zapraszamy do testów! WhatsApp, Messenger, Telegram, Discord, Gadu-Gadu, Instagram, Slack i Teams obok siebie. Kilka kont, liczniki, godziny ciszy i blokada PIN-em. Od 1 do 4 rozmów naraz, bez konta Paker i bez naszego serwera. Signal, Viber i Wiadomości Google otwierają się osobno.",
         "en": "Test version – you’re invited to try it out! WhatsApp, Messenger, Telegram, Discord, Gadu-Gadu, Instagram, Slack and Teams side by side. Several accounts, counters, quiet hours and a PIN lock. 1 to 4 chats at once, with no Paker account and no server of ours. Signal, Viber and Google Messages open separately.",
@@ -1497,7 +1516,7 @@
       "anim": "https://pakersoft.com/img/start-menu-anim.webp",
       "page": "https://pakersoft.com/",
       "category": "narzedzia",
-      "section": "narzedzia",
+      "section": "testowe",
       "about": {
         "pl": "Wersja testowa – zapraszamy do testów! Klasyczne menu Start dla Windows 11: dwie kolumny jak w Windows 7 albo rozwijane menu, wyszukiwarka bez internetu, przypinanie programów i ciemny motyw. 14 języków. Działa jako osobny program i nie zmienia plików systemu. Shift + klawisz Windows otwiera zwykłe menu, a po zamknięciu programu wraca ono od razu.",
         "en": "Test version – you’re invited to try it out! A classic Start menu for Windows 11: two columns as in Windows 7 or a cascading menu, offline search, pinned programs and a dark theme. 14 languages. It runs as a separate program and does not change system files. Shift + the Windows key opens the regular menu, which returns as soon as you exit.",
@@ -1799,7 +1818,7 @@
         "zh": "Windows"
       },
       "anim": "https://jkusa87-art.github.io/img/drivers-anim.webp",
-      "section": "narzedzia"
+      "section": "testowe"
     },
     {
       "id": "battery-info",
@@ -2133,7 +2152,7 @@
       "web": "https://jkusa87-art.github.io/ai-security/#windows",
       "icon": "https://pakersoft.com/img/security.png",
       "category": "narzedzia",
-      "section": "bezpieczenstwo",
+      "section": "testowe",
       "about": {
         "pl": "Wersja testowa – zapraszamy do testów! Szybki skan, kwarantanna i sprawdzanie podejrzanych wiadomości na Windows. Wiadomość sprawdzisz też w przeglądarce. Instalator dla Windows pobierzesz ze strony programu. Działa obok antywirusa i go nie zastępuje.",
         "en": "Test version – you’re invited to try it out! Quick scan, quarantine and suspicious message checks on Windows. You can also check a message in the browser. Get the Windows installer from the app page. It works next to your antivirus and does not replace it.",
@@ -7220,7 +7239,7 @@
       "anim": "https://pakersoft.com/img/invoices-anim.webp",
       "page": "https://pakersoft.com/",
       "category": "biuro",
-      "section": "biuro",
+      "section": "testowe",
       "platforms": {
         "pl": "Windows 10 / 11 · Linux",
         "en": "Windows 10 / 11 · Linux",
