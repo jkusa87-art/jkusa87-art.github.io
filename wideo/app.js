@@ -1165,16 +1165,35 @@
           }
         },
         onError: (e) => {
-          if (e.data === 101 || e.data === 150 || e.data === 152) {
+          if (e.data === 101 || e.data === 150 || e.data === 152 || e.data === 153) {
+            if (desktop && window.paker.showYouTube) { ytPage(curVideo.id); return; } // ten sam film na stronie YouTube, w miejscu odtwarzacza
+            const here = android && window.PakerAndroid.openYouTubePage;
             const ov = document.createElement('div'); ov.className = 'pover';
-            ov.innerHTML = `<p>${T('Autor nie pozwala odtwarzać tego filmu poza YouTube.')}</p><button class="btn pri">${ICO.ext}<span>${T('Otwórz na YouTube')}</span></button>`;
-            ov.querySelector('button').onclick = () => openExt('https://www.youtube.com/watch?v=' + curVideo.id);
+            ov.innerHTML = `<p>${T('Autor nie pozwala odtwarzać tego filmu poza YouTube.')}</p>${here ? `<button class="btn pri" data-here>${ICO.play || ''}<span>${T('Odtwórz w programie')}</span></button>` : `<button class="btn pri">${ICO.ext}<span>${T('Otwórz na YouTube')}</span></button>`}`;
+            ov.querySelector('button').onclick = () => (here ? window.PakerAndroid.openYouTubePage(curVideo.id) : openExt('https://www.youtube.com/watch?v=' + curVideo.id));
             $('#pbox').appendChild(ov);
           }
         },
       },
     });
     details();
+  }
+  /* Film, którego autor nie pozwala osadzać: program pokazuje w tym miejscu zwykłą stronę YouTube. To osobny widok nad stroną,
+     więc na bieżąco dostaje położenie kolumny z filmem i znika, gdy coś ją zasłania (ustawienia, menu) albo gdy zmieni się widok. */
+  function ytPage(id) {
+    const box = $('.wl'); if (!box) return;
+    try { player.destroy(); } catch (e) { /* odtwarzacz już zamknięty */ }
+    let last = '';
+    const place = () => {
+      if (!box.isConnected || view.name !== 'watch' || curVideo.id !== id) { clearInterval(t); window.paker.hideYouTube(); return; }
+      const r = box.getBoundingClientRect(), m = main.getBoundingClientRect();
+      const x = Math.max(r.left, m.left, 0), y = Math.max(r.top, m.top, 0), x2 = Math.min(r.right, m.right, innerWidth), y2 = Math.min(r.bottom, m.bottom, innerHeight);
+      const free = (px, py) => { const e = document.elementFromPoint(px, py); return !!e && box.contains(e) || e === box || e === box.parentElement || e === main; };
+      const on = x2 - x > 200 && y2 - y > 150 && free((x + x2) / 2, (y + y2) / 2) && free(x + 20, y + 20);
+      const b = on ? { x, y, width: x2 - x, height: y2 - y } : null, k = JSON.stringify(b);
+      if (k !== last) { last = k; window.paker.showYouTube(id, b); }
+    };
+    const t = setInterval(place, 150); place();
   }
   /* „Więcej filmów”: kolejka, reszta listy, z której otwarto film, potem nowe filmy tego kanału i popularne */
   let popular = null;

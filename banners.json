@@ -344,7 +344,7 @@
         "zh": "检查每一块电池"
       },
       "icon": "banner/battery-info.png",
-      "url": "https://jkusa87-art.github.io/?app=battery-info#narzedzia",
+      "url": "https://jkusa87-art.github.io/?app=battery-info#sprzet",
       "platforms": [
         "windows",
         "android",
@@ -387,7 +387,7 @@
         "zh": "购买前检查硬件"
       },
       "icon": "banner/hardcheck.png",
-      "url": "https://jkusa87-art.github.io/?app=hardcheck#narzedzia",
+      "url": "https://jkusa87-art.github.io/?app=hardcheck#sprzet",
       "platforms": [
         "windows",
         "android",
@@ -822,7 +822,7 @@
         "zh": "所有聊天尽在一个窗口"
       },
       "icon": "banner/messengers.png",
-      "url": "https://jkusa87-art.github.io/?app=messengers#testowe",
+      "url": "https://jkusa87-art.github.io/?app=messengers#siec",
       "platforms": [
         "windows",
         "linux"
@@ -864,7 +864,7 @@
         "zh": "找到每一个驱动"
       },
       "icon": "banner/drivers.png",
-      "url": "https://jkusa87-art.github.io/?app=drivers#testowe",
+      "url": "https://jkusa87-art.github.io/?app=drivers#sprzet",
       "platforms": [
         "windows"
       ]
