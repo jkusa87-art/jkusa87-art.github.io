@@ -1511,6 +1511,7 @@
       "asset": "MenuStart-Windows.exe",
       "silentArgs": "/S",
       "uninstallKey": "PakerMenuStart",
+      "desktopShortcut": false,
       "exe": "MenuStart.exe",
       "icon": "https://pakersoft.com/img/start-menu.png?v=2",
       "anim": "https://pakersoft.com/img/start-menu-anim.webp?v=2",

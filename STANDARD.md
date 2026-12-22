@@ -46,6 +46,7 @@ Wymagania techniczne:
 - Nazwa pliku wydania: `<Nazwa>-Windows.exe`, bez numeru wersji, zgodnie z polem `asset` w `apps.json`.
 - Deinstalator: ta sama ikona, te same 14 języków, usuwa wpis w „Aplikacjach” i **wszystkie skróty prowadzące do programu**: z pulpitu (użytkownika i wspólnego, także w OneDrive) i z menu Start, bez względu na to, czy utworzył je instalator, Menedżer Paker czy użytkownik. Skrótów do innych programów nie rusza.
 - Wspólny kod: `skroty.nsh` obok `langpage.nsh`, w jednej wersji, identycznej we wszystkich repozytoriach (wzorzec: Start-Menu-by-Paker). Wywołanie w sekcji `Uninstall` przed usunięciem plików: `!insertmacro PakerUsunSkroty "$INSTDIR\${EXE}" all` (`current` przy instalacji bez administratora). Test wydania tworzy skrót na pulpicie, odinstalowuje program i sprawdza, że skrót zniknął, a obcy został.
+- Menedżer Paker tworzy skrót na pulpicie po instalacji, chyba że wpis w `apps.json` ma `"desktopShortcut": false` (programy działające w tle, np. Menu Start).
 - Menedżer Paker przy uruchomieniu usuwa utworzone przez siebie skróty, których program już nie istnieje.
 - Program, który działa w tle i zastępuje część systemu (np. Menu Start), domyślnie uruchamia się z Windows; wyłącznik jest w ustawieniach i program szanuje wybór użytkownika.
 - Okno ustawień ma widoczny przycisk „OK”, który je zamyka (działa też Enter i Esc).
