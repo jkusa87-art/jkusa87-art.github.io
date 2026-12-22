@@ -60,15 +60,16 @@ def open_page(browser,lang,theme,width,height,mode='web'):
     p.locator('#paker-bar').wait_for()
     return p
 def geometry(p,lang,theme,w,h):
-    data=p.evaluate("""() => {
-      const sel=['.video-brand .logo','.video-brand .ttl h1','#serviceTrigger','#sf','#gear','#acct','#paker-bar'];
+    phone=w<=720
+    data=p.evaluate("""(phone) => {
+      const sel=phone?['.video-brand .logo','.video-brand .ttl h1','#serviceTrigger','#sOpen','#paker-bar']:['#ham','.video-brand .logo','.video-brand .ttl h1','#serviceTrigger','#sf','#gear','#acct','#paker-bar'];
       const box = s => { const r=document.querySelector(s).getBoundingClientRect();return [Math.round(r.left),Math.round(r.top),Math.round(r.right),Math.round(r.bottom)]};
       const r=sel.map(box);
       const overlaps=[];for(let i=0;i<r.length;i++)for(let j=i+1;j<r.length;j++){let a=r[i],b=r[j];if(Math.min(a[2],b[2])-Math.max(a[0],b[0])>1&&Math.min(a[3],b[3])-Math.max(a[1],b[1])>1)overlaps.push([sel[i],sel[j],a,b]);}
       const outside=r.filter(x=>x[0]<-1||x[2]>innerWidth+1||x[3]>innerHeight+1||x[2]<=x[0]||x[3]<=x[1]);
-      const hits=['#serviceTrigger','#q','#sf .ib','#gear','#acct button','#paker-theme'].map(s=>{const el=document.querySelector(s);const b=el.getBoundingClientRect();return [s,el.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)),b.width]});
+      const hits=(phone?['#serviceTrigger','#sOpen','#paker-theme','#nav [data-v=home]','#nav [data-v=sites]','#nav [data-v=subs]','#nav [data-v=later]','#nav [data-v=me]']:['#ham','#serviceTrigger','#q','#sf .ib','#gear','#acct button','#paker-theme']).map(s=>{const el=document.querySelector(s);const b=el.getBoundingClientRect();return [s,el.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)),b.width]});
       return {overlaps,outside,hits,theme:document.documentElement.dataset.theme,language:document.documentElement.lang};
-    }""")
+    }""",phone)
     assert not data['overlaps'] and not data['outside'],(lang,theme,w,h,data)
     assert all(x[1] and x[2]>=28 for x in data['hits']),(lang,theme,w,h,data)
     assert data['language']==lang and data['theme']==theme,data
@@ -82,7 +83,7 @@ def geometry(p,lang,theme,w,h):
     assert menu.locator('[aria-current=true]').inner_text()=='YouTube'
     assert menu.locator('.service-icon svg').count()==13
     bounds=p.evaluate("""() => {
-      let m=document.querySelector('#servicePanel').getBoundingClientRect(),s=document.querySelector('#sf').getBoundingClientRect(),
+      let m=document.querySelector('#servicePanel').getBoundingClientRect(),s=document.querySelector(getComputedStyle(document.querySelector('#sf')).display==='none'?'#sOpen':'#sf').getBoundingClientRect(),
       h=document.querySelector('header').getBoundingClientRect(),b=document.querySelector('#paker-ad');
       return {panel:[m.left,m.top,m.right,m.bottom],headerBottom:h.bottom,searchBottom:s.bottom,bannerTop:b&&b.getBoundingClientRect().height>0?b.getBoundingClientRect().top:innerHeight,w:innerWidth};
     }""")
@@ -98,6 +99,7 @@ def geometry(p,lang,theme,w,h):
     p.keyboard.press('Escape')
     assert trigger.get_attribute('aria-expanded')=='false'
     assert p.evaluate("document.activeElement.id")=='serviceTrigger'
+    if phone: p.locator('#sOpen').click()
     p.locator('#q').click()
     assert p.evaluate("document.activeElement.id")=='q'
 with sync_playwright() as pw:
@@ -133,6 +135,8 @@ with sync_playwright() as pw:
 
     for mode in ['web','desktop','desktop-legacy','android','android-legacy']:
         p=open_page(browser,'en','dark',390 if mode.startswith('android') else 1366,844 if mode.startswith('android') else 768,mode)
+        phone=mode.startswith('android')
+        if phone: p.locator('#sOpen').tap()
         p.locator('#q').fill('Pezet')
         p.locator('#q').press('Enter')
         p.get_by_text('Fixture Pezet',exact=True).first.wait_for()
@@ -148,7 +152,7 @@ with sync_playwright() as pw:
             assert p.locator('#q').input_value()=='Pezet'
         # Menu closes on outside click and after Tab; search is still usable.
         p.locator('#serviceTrigger').click()
-        p.locator('#q').click()
+        p.locator('#main .lh').click(position={'x':3,'y':3}) if phone else p.locator('#q').click()
         assert p.locator('#serviceTrigger').get_attribute('aria-expanded')=='false'
         p.locator('#serviceTrigger').focus()
         p.keyboard.press('ArrowDown')

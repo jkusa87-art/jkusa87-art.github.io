@@ -10,7 +10,7 @@ base=f'http://127.0.0.1:{server.server_port}/wideo/'
 with sync_playwright() as pw:
     browser=pw.chromium.launch(headless=True, **({"executable_path":os.environ["CHROMIUM_PATH"]} if os.environ.get("CHROMIUM_PATH") else {}))
     for width,height in [(1280,800),(390,844)]:
-        page=browser.new_page(viewport={'width':width,'height':height})
+        page=browser.new_page(viewport={'width':width,'height':height},is_mobile=width<=720,has_touch=width<=720)
         mode={'value':'success'}
         def route(r):
             u=r.request.url
@@ -35,6 +35,7 @@ with sync_playwright() as pw:
         page.goto(base,wait_until='domcontentloaded')
         page.locator('#grid .card').first.wait_for()
         def search(value):
+            if width<=720: page.locator('#sOpen').click()
             page.locator('#q').fill(value)
             page.locator('#q').press('Enter')
         search('Pezet')
@@ -54,6 +55,25 @@ with sync_playwright() as pw:
         mode['value']='success'
         page.locator('#eRetry').click()
         page.get_by_text('Fixture Pezet',exact=True).first.wait_for()
+        # Back closes the action sheet first, then a video returns to the list without another request.
+        page.locator('#grid .kb').first.click()
+        page.locator('.sht [data-a=share]').wait_for()
+        page.go_back()
+        page.locator('.shv').wait_for(state='detached')
+        assert page.locator('#grid .card').count()>=1
+        page.locator('#grid .card').first.click()
+        page.locator('#watch').wait_for()
+        mode['value']='network'
+        page.go_back()
+        page.get_by_text('Fixture Pezet',exact=True).first.wait_for()
+        if width<=720:
+            # Rotating the phone gives the whole height to the official player; controls stay beside it.
+            page.locator('#grid .card').first.click()
+            page.locator('#watch').wait_for()
+            page.set_viewport_size({'width':844,'height':390})
+            page.wait_for_timeout(400)
+            box=page.evaluate("(()=>{const r=s=>document.querySelector(s).getBoundingClientRect(),p=r('#pbox');return {land:matchMedia('(max-height:480px) and (pointer:coarse)').matches,h:p.height,l:p.left,r:p.right,b:r('#rBack').right,n:r('#rNext').left}})()")
+            if box['land']: assert box['h']>=385 and box['b']<=box['l']+1 and box['n']>=box['r']-1,box
         page.close()
     browser.close()
 server.shutdown()
