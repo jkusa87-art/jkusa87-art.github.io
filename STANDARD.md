@@ -119,6 +119,10 @@ Każda uwaga, opinia i zgłoszenie błędu trafia na monitorowaną skrzynkę **p
 
 - Każdy program ma widoczny przycisk **Prześlij uwagi**. Jego miejsce to prawa strona dolnego paska (`paker-ads.js`): ikona koperty z napisem, a do 640 px szerokości sama ikona z podpowiedzią. Program bez dolnego paska ma ten przycisk w nagłówku, menu albo ustawieniach.
 - Przycisk otwiera Centrum zgłoszeń: `https://pakersoft.com/feedback/index.html#app=<id>&version=<wersja>&platform=<platforma>&lang=<pl|en>`. Program przekazuje tylko te cztery wartości, bez danych użytkownika. Centrum otwiera gotowy e-mail, a wysyła go sam użytkownik.
+- Adres strony w kodzie to zawsze `https://pakersoft.com/`. Stary `jkusa87-art.github.io` tylko przekierowuje; zostaje wyłącznie tam, gdzie wymaga go zewnętrzna usługa (np. adres powrotu logowania).
+- Program z polityką treści (CSP) dopuszcza `https://pakersoft.com` w `img-src` i `connect-src`, inaczej lista banerów się nie pobierze. Okno programu przepuszcza linki do `https://pakersoft.com/` i otwiera je w przeglądarce systemowej, nie we własnym oknie.
+- Paska nie zasłania treść: wysokości liczone od `100vh` odejmują `var(--paker-ad-h, 0px)`.
+- Natywne paski (Android `PakerAds.kt`, Windows `PakerAds.cs`) mają ten sam przycisk ✉ „Prześlij uwagi” po prawej, także gdy pasek pokazuje własną grafikę.
 - Dozwolony jest też bezpośredni e-mail na `pakersoft@gmail.com` (np. raport z programu).
 - Nie kierujemy uwag do publicznych zgłoszeń GitHub (`/issues`) ani na adres prywatny. Nic nie wysyła się automatycznie.
 - Napisy w 14 językach. Link otwiera przeglądarka systemowa, nie okno programu.
@@ -168,6 +172,7 @@ Wpis w `apps.json` ma pola: `id`, `name`, `nameEn`, `names`, `tagline`, `descrip
 - [ ] Ikona i animacja na stronie, w `apps.json`, w instalatorze i na środku okna programu
 - [ ] Instalator: animacja, wybór języka, 14 języków, `English` pierwszy w `MUI_LANGUAGE`
 - [ ] Odinstalowanie usuwa skróty z pulpitu i menu Start (`skroty.nsh`), obce skróty zostają
+- [ ] Pasek i przycisk uwag otwierają pakersoft.com w przeglądarce; CSP dopuszcza pakersoft.com
 - [ ] Okno ustawień zamyka przycisk „OK”
 - [ ] Program startuje w języku systemu, a gdy go nie ma na liście, po angielsku
 - [ ] Nazwa aplikacji jest lokalizowana w interfejsie, katalogu, instalatorze, systemie i ofertach sklepów (jeżeli są dostępne); angielski jako fallback, stabilne identyfikatory instalacji
