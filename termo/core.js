@@ -23,6 +23,17 @@
     }
     return null;
   }
+  var MAGIC = '\nTERMO1\n';
+  /** Plik .termo z aplikacji na Androida: surowa klatka + znacznik + opis. Zwraca {raw, info} albo null. */
+  function unpack(buffer) {
+    for (var k in SIZES) {
+      var n = +k * (SIZES[k] + 4) * 2;
+      if (buffer.byteLength <= n + MAGIC.length || buffer.byteLength > n + 4096) continue;
+      var tail = new TextDecoder().decode(new Uint8Array(buffer, n));
+      if (tail.indexOf(MAGIC) === 0) return { raw: buffer.slice(0, n), info: parseInfo(tail.slice(MAGIC.length)) };
+    }
+    return null;
+  }
   function finish(w, h, t, extra) {
     var lo = Infinity, hi = -Infinity, iLo = 0, iHi = 0, sum = 0;
     for (var i = 0; i < t.length; i++) {
@@ -96,6 +107,6 @@
     }
     return finish(w, h, t, {});
   }
-  var api = { SIZES: SIZES, RANGE: RANGE, kind: kind, decode: decode, fromFloats: fromFloats, parseInfo: parseInfo, detectRange: detectRange, demo: demo };
+  var api = { SIZES: SIZES, unpack: unpack, RANGE: RANGE, kind: kind, decode: decode, fromFloats: fromFloats, parseInfo: parseInfo, detectRange: detectRange, demo: demo };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.TermoCore = api;
 })(this);

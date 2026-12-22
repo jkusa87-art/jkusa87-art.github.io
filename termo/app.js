@@ -131,14 +131,15 @@
     $('status').classList.remove('bad');
     Promise.all(files.slice(0, 12).map(function (f) {
       if (/\.txt$/i.test(f.name) && f.size < 20000) return f.text().then(function (x) { return { kind: 'txt', info: C.parseInfo(x), name: f.name }; });
-      var g = C.kind(f.size); if (!g) return null;
+      var g = C.kind(f.size);
+      if (!g) return f.size > 700000 ? null : f.arrayBuffer().then(function (b) { var u = C.unpack(b); return u && { kind: 'raw', data: u.raw, info: u.info, name: f.name }; });
       return f.arrayBuffer().then(function (b) { return { kind: g.kind, data: b, name: f.name }; });
     })).then(function (all) {
       var stem = function (n) { return n.replace(/(_C)?\.[^.]+$/, ''); };
       var main = all.find(function (x) { return x && x.kind === 'raw'; }) || all.find(function (x) { return x && x.kind === 'f32'; });
       if (!main) { fail('bad_file'); return; }
       var mate = function (k) { return all.find(function (x) { return x && x.kind === k && stem(x.name) === stem(main.name); }); };
-      var info = (mate('txt') || {}).info, f32 = mate('f32'), frame, range = null;
+      var info = main.info || (mate('txt') || {}).info, f32 = mate('f32'), frame, range = null;
       try {
         var floats = f32 ? C.fromFloats(f32.data) : null;
         if (main.kind === 'raw') { range = C.detectRange(main.data, info, floats); frame = C.decode(main.data, { range: range || C.RANGE.normal }); }
