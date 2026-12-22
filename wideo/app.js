@@ -62,6 +62,9 @@
     search: ic('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'),
     prev: ic('<path d="M15 5l-7 7 7 7"/>'),
     next: ic('<path d="M9 5l7 7-7 7"/>'),
+    vol: ic('<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/>'),
+    mute: ic('<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M16 9.5l5 5m0-5l-5 5"/>'),
+    full: ic('<path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/>'),
     ext: ic('<path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>'),
     link: ic('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'),
     plus: ic('<path d="M12 5v14M5 12h14"/>'),
@@ -546,6 +549,7 @@
     if (!mob) setTimeout(() => document.addEventListener('click', function off(e) { if (!m.contains(e.target) && !e.target.closest('#gear')) { m.remove(); document.removeEventListener('click', off); } }), 0);
   }
   $('#gear').onclick = openSettings;
+  window.PakerMoreSettings = () => setTimeout(openSettings, 0); /* w programie jest jedna zębatka: standardowa */
 
   /* ====================== widoki ====================== */
   let listGeneration = 0;
@@ -1000,6 +1004,7 @@
   }
   function layoutWatch() {
     const w = $('#watch'); if (!w) return;
+    if (cinema) { const b = $('#pbox'); b.style.width = b.style.height = ''; return; }
     if (!tv) {
       const b = $('#pbox'), pip = document.body.classList.contains('pip');
       const land = mob && !pip && innerWidth > innerHeight; // telefon bokiem: film na cały ekran, przyciski obok obrazu
@@ -1017,6 +1022,29 @@
     let pw = availW, ph = pw * 9 / 16;
     if (ph > availH) { ph = availH; pw = ph * 16 / 9; }
     box.style.width = Math.floor(pw) + 'px'; box.style.height = Math.floor(ph) + 'px';
+  }
+  /* Głośność i pełny ekran: własne przyciski, bo odtwarzacz YouTube na ekranach dotykowych nie pokazuje głośności. */
+  let cinema = false;
+  const vol = () => { const v = +store.get('vol', 100); return v >= 0 && v <= 100 ? v : 100; };
+  function paintVol() {
+    const r = $('#wVol'), b = $('#wMute'); if (!r) return; const off = store.get('muted', false) || !vol();
+    r.value = off ? 0 : vol(); r.style.setProperty('--v', r.value + '%'); b.innerHTML = off ? ICO.mute : ICO.vol; b.title = b.ariaLabel = T('Głośność') + ': ' + r.value + '%';
+  }
+  function applyVol() { try { player.setVolume(vol()); if (store.get('muted', false) || !vol()) player.mute(); else player.unMute(); } catch (e) { /* odtwarzacz niegotowy */ } paintVol(); }
+  function setVol(v) { store.set('vol', Math.max(0, Math.min(100, Math.round(v)))); store.set('muted', false); applyVol(); }
+  function toggleMute() { if (!vol()) store.set('vol', 50); else store.set('muted', !store.get('muted', false)); applyVol(); }
+  function bindSound() {
+    if (!$('#wVol')) return; paintVol();
+    $('#wVol').oninput = (e) => setVol(+e.target.value); $('#wMute').onclick = toggleMute; $('#wFull').onclick = toggleFull;
+    $('#wVol').parentNode.onwheel = (e) => { e.preventDefault(); setVol(vol() + (e.deltaY < 0 ? 5 : -5)); };
+  }
+  function setCinema(on) { cinema = on; document.body.classList.toggle('cinema', on); if (view.name === 'watch') setTimeout(layoutWatch, 0); }
+  function toggleFull() {
+    if (document.fullscreenElement) { document.exitFullscreen(); return; }
+    if (cinema) { setCinema(false); return; }
+    const f = $('#pbox'); if (!f) return;
+    // gdy system albo starsza wersja programu nie pozwoli na pełny ekran, film wypełnia całe okno
+    const p = f.requestFullscreen ? f.requestFullscreen() : Promise.reject(new Error('fullscreen')); if (p && p.catch) p.catch(() => setCinema(true));
   }
   async function openWatch(a) {
     curVideo = Object.assign({}, a);
@@ -1042,6 +1070,7 @@
       <div class="info"><h2 id="vt">${esc(a.title || '')}</h2><div class="vm"><span id="vs"></span></div>
         <div class="chrow"><span id="vav">${avatar(a.chId, a.ch)}</span><div><a class="chl" id="vch">${esc(a.ch || '')}</a><small id="vsub"></small></div></div>
         <div class="row">
+          ${android ? '' : `<button class="btn sm" id="wFull" title="${T('Pełny ekran')} (F)">${ICO.full}<span>${T('Pełny ekran')}</span></button><span class="volbox"><button type="button" class="volb" id="wMute"></button><input type="range" id="wVol" min="0" max="100" step="1" aria-label="${T('Głośność')}" title="${T('Głośność')}"></span>`}
           ${`<button class="btn sm" id="wNext">${ICO.next}<span>${T('Następny film')}</span></button>`}
           <button class="btn sm" id="wQ">${ICO.queue}<span>${T('Do kolejki')}</span></button>
           <button class="btn sm" id="wLater">${inLater(a.id) ? ICO.check : ICO.later}<span>${T('Do obejrzenia')}</span></button>
@@ -1056,7 +1085,7 @@
         </div>
         <div class="desc" id="vd"></div><div class="coms" id="coms" hidden></div></div></div>
       <div class="side"><h3>${T('Więcej filmów')}</h3><div id="next" class="nx"></div></div></div>`;
-    layoutWatch();
+    layoutWatch(); if (cinema) setCinema(false); bindSound();
     if (tv && $('#tvc')) $('#tvc').focus();
     $('#vch').onclick = () => { if (curVideo.chId) go('channel', curVideo.chId); };
     $('#wLater').onclick = () => { toggleLater(curVideo); $('#wLater').innerHTML = (inLater(curVideo.id) ? ICO.check : ICO.later) + `<span>${T('Do obejrzenia')}</span>`; };
@@ -1093,7 +1122,7 @@
     player = new YT.Player('player', {
       width: '100%', height: '100%', videoId: a.id, playerVars: pv,
       events: {
-        onReady: (e) => { try { e.target.setPlaybackRate(store.get('rate', 1)); } catch (er) { /* bez zmiany prędkości */ } },
+        onReady: (e) => { if (!android && !tv) applyVol(); try { e.target.setPlaybackRate(store.get('rate', 1)); } catch (er) { /* bez zmiany prędkości */ } },
         onStateChange: (e) => {
           if (android && window.PakerAndroid.setWatching) window.PakerAndroid.setWatching(e.data === 1);
           if (e.data === 2 || e.data === 0) savePos();
@@ -1210,8 +1239,10 @@
       if (k === ' ' || k === 'k') { e.preventDefault(); player.getPlayerState() === 1 ? player.pauseVideo() : player.playVideo(); }
       else if (k === 'arrowright' || k === 'l') { e.preventDefault(); player.seekTo(player.getCurrentTime() + 5, true); }
       else if (k === 'arrowleft' || k === 'j') { e.preventDefault(); player.seekTo(Math.max(0, player.getCurrentTime() - 5), true); }
-      else if (k === 'm') { player.isMuted() ? player.unMute() : player.mute(); }
-      else if (k === 'f') { const f = $('#pbox'); if (document.fullscreenElement) document.exitFullscreen(); else if (f.requestFullscreen) f.requestFullscreen(); }
+      else if (k === 'm') { if (android || tv) player.isMuted() ? player.unMute() : player.mute(); else toggleMute(); }
+      else if ((k === 'arrowup' || k === 'arrowdown') && !android && !tv) { e.preventDefault(); setVol(vol() + (k === 'arrowup' ? 5 : -5)); }
+      else if (k === 'escape' && cinema) setCinema(false);
+      else if (k === 'f') toggleFull();
       else if (k === 'n' && nextOf(curVideo.id)) playNext();
     } catch (er) { /* odtwarzacz niegotowy */ }
   });
