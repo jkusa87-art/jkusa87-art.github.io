@@ -570,6 +570,48 @@
       ]
     },
     {
+      "id": "music",
+      "title": "Muzyka by Paker",
+      "titles": {
+        "pl": "Muzyka by Paker",
+        "en": "Music by Paker",
+        "de": "Musik by Paker",
+        "fr": "Musique by Paker",
+        "es": "Música by Paker",
+        "it": "Musica by Paker",
+        "pt": "Música by Paker",
+        "nl": "Muziek by Paker",
+        "cs": "Hudba by Paker",
+        "sk": "Hudba by Paker",
+        "uk": "Музика by Paker",
+        "ru": "Музыка by Paker",
+        "tr": "Müzik by Paker",
+        "zh": "音乐 by Paker"
+      },
+      "text": {
+        "pl": "twoja muzyka w jednym miejscu",
+        "en": "your music in one place",
+        "de": "Ihre Musik an einem Ort",
+        "fr": "votre musique au même endroit",
+        "es": "tu música en un solo lugar",
+        "it": "la tua musica in un unico posto",
+        "pt": "a sua música num só lugar",
+        "nl": "uw muziek op één plek",
+        "cs": "vaše hudba na jednom místě",
+        "sk": "vaša hudba na jednom mieste",
+        "uk": "ваша музика в одному місці",
+        "ru": "ваша музыка в одном месте",
+        "tr": "müziğiniz tek bir yerde",
+        "zh": "您的音乐，尽在一处"
+      },
+      "icon": "banner/music.png",
+      "url": "https://jkusa87-art.github.io/?app=music#multimedia",
+      "platforms": [
+        "windows",
+        "linux"
+      ]
+    },
+    {
       "id": "imei",
       "title": "Sprawdź IMEI i numer seryjny by Paker",
       "titles": {
