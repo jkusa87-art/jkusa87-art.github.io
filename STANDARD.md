@@ -44,7 +44,11 @@ Wymagania techniczne:
 - Metadane pliku: `CompanyName` = PakerSoft, `Publisher` = pakersoft.com, `LegalCopyright` = „Copyright © 2026 PakerSoft (pakersoft.com) – licencja …”, `FileDescription` = „Instalator <Nazwa>”.
 - Cichy tryb `/S` (używa go Menedżer) i klucz deinstalacji zgodny z `uninstallKey` w `apps.json`.
 - Nazwa pliku wydania: `<Nazwa>-Windows.exe`, bez numeru wersji, zgodnie z polem `asset` w `apps.json`.
-- Deinstalator: ta sama ikona, te same 14 języków, usuwa skróty i wpis w „Aplikacjach”.
+- Deinstalator: ta sama ikona, te same 14 języków, usuwa wpis w „Aplikacjach” i **wszystkie skróty prowadzące do programu**: z pulpitu (użytkownika i wspólnego, także w OneDrive) i z menu Start, bez względu na to, czy utworzył je instalator, Menedżer Paker czy użytkownik. Skrótów do innych programów nie rusza.
+- Wspólny kod: `skroty.nsh` obok `langpage.nsh`, w jednej wersji, identycznej we wszystkich repozytoriach (wzorzec: Start-Menu-by-Paker). Wywołanie w sekcji `Uninstall` przed usunięciem plików: `!insertmacro PakerUsunSkroty "$INSTDIR\${EXE}" all` (`current` przy instalacji bez administratora). Test wydania tworzy skrót na pulpicie, odinstalowuje program i sprawdza, że skrót zniknął, a obcy został.
+- Menedżer Paker przy uruchomieniu usuwa utworzone przez siebie skróty, których program już nie istnieje.
+- Program, który działa w tle i zastępuje część systemu (np. Menu Start), domyślnie uruchamia się z Windows; wyłącznik jest w ustawieniach i program szanuje wybór użytkownika.
+- Okno ustawień ma widoczny przycisk „OK”, który je zamyka (działa też Enter i Esc).
 
 Android: pierwsze uruchomienie to ekran z animowaną ikoną, potem wybór języka (domyślnie język systemu). macOS: obraz `.dmg` z ikoną programu.
 
@@ -142,6 +146,8 @@ Wpis w `apps.json` ma pola: `id`, `name`, `nameEn`, `names`, `tagline`, `descrip
 
 - [ ] Ikona i animacja na stronie, w `apps.json`, w instalatorze i na środku okna programu
 - [ ] Instalator: animacja, wybór języka, 14 języków, `English` pierwszy w `MUI_LANGUAGE`
+- [ ] Odinstalowanie usuwa skróty z pulpitu i menu Start (`skroty.nsh`), obce skróty zostają
+- [ ] Okno ustawień zamyka przycisk „OK”
 - [ ] Program startuje w języku systemu, a gdy go nie ma na liście, po angielsku
 - [ ] Nazwa aplikacji jest lokalizowana w interfejsie, katalogu, instalatorze, systemie i ofertach sklepów (jeżeli są dostępne); angielski jako fallback, stabilne identyfikatory instalacji
 - [ ] Pasek w prawym górnym rogu: ustawienia (programy) / ulubione (web), tryb, język – okrągłe 36 px, to samo miejsce
