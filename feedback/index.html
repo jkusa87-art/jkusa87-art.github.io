@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <title>PakerSoft — Feedback Center</title>
   <link rel="canonical" href="https://pakersoft.com/feedback/">
   <link rel="icon" href="../img/paker.png">
-  <link rel="stylesheet" href="style.css?v=e9d0185">
-  <script defer src="report.js?v=e9d0185"></script>
-  <script defer src="ui.js?v=e9d0185"></script>
+  <link rel="stylesheet" href="style.css?v=a1f0301">
+  <script defer src="report.js?v=a1f0301"></script>
+  <script defer src="ui.js?v=a1f0301"></script>
+  <script defer src="voice.js?v=a1f0301"></script>
 </head>
 <body>
   <main>
@@ -20,6 +21,18 @@
     </header>
     <h1 data-text="heading">Feedback Center</h1>
     <p data-text="intro">Prepare a bug report, idea or feedback. Review the content before sharing it.</p>
+    <section id="voice" class="voice" hidden aria-labelledby="voice-title">
+      <h2 id="voice-title" data-voice="title"></h2>
+      <p data-voice="intro"></p>
+      <div class="actions"><button id="voice-record" type="button" class="primary"></button><span id="voice-time" class="voice-time"></span></div>
+      <div id="voice-done" hidden>
+        <audio id="voice-audio" controls preload="metadata"></audio>
+        <div class="actions"><button id="voice-share" type="button" data-voice="share"></button><button id="voice-gmail" type="button" data-voice="gmail"></button><button id="voice-save" type="button" data-voice="save"></button><button id="voice-remove" type="button" data-voice="remove"></button></div>
+      </div>
+      <p id="voice-status" class="voice-status" role="status" aria-live="polite"></p>
+      <p class="voice-small" data-voice="privacy"></p>
+      <p class="voice-small" data-voice="or"></p>
+    </section>
     <div class="notice" data-text="privacy">This page prepares a report locally; it does not send anything, collect device information, save drafts or request access to your files. Do not enter passwords, keys, private files or unnecessary personal data. If you open an email here, the report text is passed to the email app or Gmail you choose. If you send it, your email provider and the PakerSoft mailbox will process the message and your email address.</div>
     <p><a href="privacy.html" data-text="privacyLink">Feedback privacy notice / Informacja o prywatności zgłoszeń</a></p>
     <p class="contact"><span data-text="directContact">Direct contact:</span> <a href="mailto:pakersoft@gmail.com">pakersoft@gmail.com</a> <button id="copy-address" type="button" data-text="copyAddress" hidden>Copy address</button></p>
