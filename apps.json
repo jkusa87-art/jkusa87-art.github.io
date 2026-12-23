@@ -3156,7 +3156,7 @@
       "exe": "Screen Recorder by Paker.exe",
       "icon": "https://jkusa87-art.github.io/img/recorder.png",
       "anim": "https://jkusa87-art.github.io/img/recorder-anim.webp",
-      "page": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker",
+      "page": "https://pakersoft.com/Screen-Recorder-by-Paker/",
       "category": "multimedia",
       "android": {
         "package": "io.github.jkusa87art.recorder.pakersoft",
@@ -3179,20 +3179,20 @@
         "zh": "OBS、Bandicam 和 ShareX 的免费替代品：录制整个屏幕、窗口或区域，包含系统声音和麦克风，角落显示摄像头，可在屏幕上绘图、暂停、定时录制、剪辑，并保存为 MP4、WebM 和 GIF。无需账户、无水印、无时长限制，录制文件保存在您的设备上。 Android 1.0.1：需要与 1.0.0 并行进行一次独立安装，而非直接更新。请保留旧应用，并在卸载前确认录制文件的备份。"
       },
       "platforms": {
-        "pl": "Windows · macOS · Android · Linux",
-        "en": "Windows · macOS · Android · Linux",
-        "de": "Windows · macOS · Android · Linux",
-        "fr": "Windows · macOS · Android · Linux",
-        "es": "Windows · macOS · Android · Linux",
-        "it": "Windows · macOS · Android · Linux",
-        "pt": "Windows · macOS · Android · Linux",
-        "nl": "Windows · macOS · Android · Linux",
-        "cs": "Windows · macOS · Android · Linux",
-        "sk": "Windows · macOS · Android · Linux",
-        "uk": "Windows · macOS · Android · Linux",
-        "ru": "Windows · macOS · Android · Linux",
-        "tr": "Windows · macOS · Android · Linux",
-        "zh": "Windows · macOS · Android · Linux"
+        "pl": "Windows · macOS · Android · Linux · przeglądarka",
+        "en": "Windows · macOS · Android · Linux · web",
+        "de": "Windows · macOS · Android · Linux · Web",
+        "fr": "Windows · macOS · Android · Linux · web",
+        "es": "Windows · macOS · Android · Linux · web",
+        "it": "Windows · macOS · Android · Linux · web",
+        "pt": "Windows · macOS · Android · Linux · web",
+        "nl": "Windows · macOS · Android · Linux · web",
+        "cs": "Windows · macOS · Android · Linux · prohlížeč",
+        "sk": "Windows · macOS · Android · Linux · prehliadač",
+        "uk": "Windows · macOS · Android · Linux · браузер",
+        "ru": "Windows · macOS · Android · Linux · браузер",
+        "tr": "Windows · macOS · Android · Linux · tarayıcı",
+        "zh": "Windows · macOS · Android · Linux · 网页版"
       },
       "downloads": {
         "linux": "Recorder-Linux.AppImage",
@@ -3200,7 +3200,8 @@
         "mac-x86": "Recorder-macOS-Intel.dmg"
       },
       "privacy": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/blob/main/PRIVACY.md",
-      "section": "multimedia"
+      "section": "multimedia",
+      "web": "https://pakersoft.com/Screen-Recorder-by-Paker/"
     },
     {
       "id": "pasjans",
