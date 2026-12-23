@@ -2739,20 +2739,20 @@
         "zh": "YouTube Music, Spotify, TIDAL, Deezer, SoundCloud, Apple Music, Amazon Music, Qobuz, Bandcamp。音乐服务在独立窗口中打开，并可播放您自己的文件，支持专辑、艺人和均衡器。您在服务自己的页面上登录。程序不会读取密码。"
       },
       "platforms": {
-        "pl": "Windows · Linux · przeglądarka",
-        "en": "Windows · Linux · web",
-        "de": "Windows · Linux · Browser",
-        "fr": "Windows · Linux · navigateur",
-        "es": "Windows · Linux · navegador",
-        "it": "Windows · Linux · browser",
-        "pt": "Windows · Linux · navegador",
-        "nl": "Windows · Linux · browser",
-        "cs": "Windows · Linux · prohlížeč",
-        "sk": "Windows · Linux · prehliadač",
-        "uk": "Windows · Linux · браузер",
-        "ru": "Windows · Linux · браузер",
-        "tr": "Windows · Linux · tarayıcı",
-        "zh": "Windows · Linux · 浏览器"
+        "pl": "Windows · Android · Linux · przeglądarka",
+        "en": "Windows · Android · Linux · web",
+        "de": "Windows · Android · Linux · Browser",
+        "fr": "Windows · Android · Linux · navigateur",
+        "es": "Windows · Android · Linux · navegador",
+        "it": "Windows · Android · Linux · browser",
+        "pt": "Windows · Android · Linux · navegador",
+        "nl": "Windows · Android · Linux · browser",
+        "cs": "Windows · Android · Linux · prohlížeč",
+        "sk": "Windows · Android · Linux · prehliadač",
+        "uk": "Windows · Android · Linux · браузер",
+        "ru": "Windows · Android · Linux · браузер",
+        "tr": "Windows · Android · Linux · tarayıcı",
+        "zh": "Windows · Android · Linux · 浏览器"
       },
       "downloads": {
         "linux": "Music-Linux.AppImage"
@@ -2772,7 +2772,11 @@
         "Музыка by Paker",
         "音乐 by Paker"
       ],
-      "web": "https://pakersoft.com/muzyka/"
+      "web": "https://pakersoft.com/muzyka/",
+      "android": {
+        "package": "io.github.jkusa87art.music",
+        "asset": "Music-Android.apk"
+      }
     },
     {
       "id": "video",
