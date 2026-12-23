@@ -225,6 +225,7 @@ Wszystkie aplikacje rodziny Paker mają docelowo oferować wspólnego asystenta.
 
 - Ten plik pozostaje centralnym źródłem wymagań dla wszystkich repozytoriów i narzędzi programistycznych.
 - Zmiany standardu najpierw dokumentujemy, następnie wdrażamy we wspólnych komponentach i aplikacjach. Nie zastępujemy istniejących zasad bez uzgodnienia.
+- **Mały instalator (próba w Książkach):** `<Program>-Online.exe` (ok. 0,3 MB) pobiera najnowsze wydanie, sprawdza sumę SHA-256 i uruchamia pełny instalator. Kod: `wspolne/instalator/` (`program.h` z nazwą, repozytorium i plikiem, budowanie `buduj.sh`). Pełny instalator zostaje w wydaniu.
 - Wzorcowe pliki wspólne są w folderze [`wspolne/`](wspolne/): `paker-ads.js` (i `paker-ads.css` dla stron ze ścisłym CSP), `paker-theme.js`, `langpage.nsh`, `skroty.nsh`. Poprawiamy je tam, a potem przenosimy bez zmian do programów.
 - Zgodność wszystkich programów sprawdza `python3 scripts/audit_apps.py <folder z repozytoriami>`. Wypisuje brakujące elementy i kopie plików inne niż wzorcowe.
 - Docelowo każde repozytorium odsyła do tego dokumentu i ma testy zgodności adekwatne do platformy. Odstępstwa i brakujące funkcje zapisujemy jawnie.
