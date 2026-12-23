@@ -114,6 +114,13 @@ Wszystkie programy, aplikacje i strony mają ten sam pasek okrągłych przycisk�
 - W nagłówku zostaje wolne miejsce na pasek, także na telefonie. Własny pas pod ikony (do 560 px) mają tylko strony bez nagłówka.
 - Nowy program dołącza `paker-theme.js` i nie rysuje własnych przełączników motywu ani języka.
 
+## Folder zapisu
+
+- Na komputerze każdy program domyślnie zapisuje w `Pulpit\Paker\<nazwa programu>`, na telefonie w `Pobrane/Paker/<nazwa programu>` (telefon nie ma pulpitu na pliki). Folder powstaje przy pierwszym zapisie.
+- Użytkownik zmienia folder w oknie ustawień: wiersz „Folder zapisu” z przyciskami „Zmień” i „Domyślny”. Program, który ma już własny, widoczny wybór folderu (np. Skaner), nie pokazuje drugiego.
+- Dokument otwarty z dysku zapisuje się obok oryginału. Po zmianie domyślnego folderu wcześniejsze pliki zostają na miejscu.
+- Wspólny kod: `wspolne/zapis/` – `paker-folder.js` (Electron), `PakerFolder.cs`, `PakerFolder.kt`; wiersz w ustawieniach rysuje `paker-theme.js`.
+
 ## Listy na ekranie startowym
 
 Dotyczy listy „Ostatnio otwierane” i każdej podobnej listy plików lub pozycji w oknie programu.
