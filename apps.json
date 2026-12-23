@@ -1413,8 +1413,8 @@
       "silentArgs": "/S",
       "uninstallKey": "PakerKomunikatory",
       "exe": "Komunikatory by Paker.exe",
-      "icon": "https://pakersoft.com/img/messengers.png?v=4",
-      "anim": "https://pakersoft.com/img/messengers-anim.webp?v=4",
+      "icon": "https://pakersoft.com/img/messengers.png?v=5",
+      "anim": "https://pakersoft.com/img/messengers-anim.webp?v=5",
       "page": "https://pakersoft.com/",
       "category": "narzedzia",
       "section": "siec",
@@ -1513,8 +1513,8 @@
       "uninstallKey": "PakerMenuStart",
       "desktopShortcut": false,
       "exe": "MenuStart.exe",
-      "icon": "https://pakersoft.com/img/start-menu.png?v=4",
-      "anim": "https://pakersoft.com/img/start-menu-anim.webp?v=4",
+      "icon": "https://pakersoft.com/img/start-menu.png?v=5",
+      "anim": "https://pakersoft.com/img/start-menu-anim.webp?v=5",
       "page": "https://pakersoft.com/",
       "category": "narzedzia",
       "section": "narzedzia",
@@ -1783,7 +1783,7 @@
       "silentArgs": "/S",
       "uninstallKey": "PakerDrivers",
       "exe": "Drivers by Paker.exe",
-      "icon": "https://jkusa87-art.github.io/img/drivers.png?v=4",
+      "icon": "https://jkusa87-art.github.io/img/drivers.png?v=5",
       "page": "https://github.com/jkusa87-art/Drivers-by-Paker",
       "category": "narzedzia",
       "about": {
@@ -1818,7 +1818,7 @@
         "tr": "Windows",
         "zh": "Windows"
       },
-      "anim": "https://jkusa87-art.github.io/img/drivers-anim.webp?v=4",
+      "anim": "https://jkusa87-art.github.io/img/drivers-anim.webp?v=5",
       "section": "sprzet"
     },
     {
@@ -6992,6 +6992,104 @@
       "anim": "https://pakersoft.com/img/backup-original-anim.webp"
     },
     {
+      "id": "file-manager-ai",
+      "name": "Menedżer plików AI by Paker",
+      "nameEn": "File Manager AI by Paker",
+      "repo": "jkusa87-art/File-Manager-AI-by-Paker",
+      "asset": "FileManager-Windows.exe",
+      "silentArgs": "/S",
+      "uninstallKey": "PakerFileManager",
+      "exe": "File Manager AI by Paker.exe",
+      "icon": "https://pakersoft.com/img/file-manager-ai.png",
+      "page": "https://github.com/jkusa87-art/File-Manager-AI-by-Paker",
+      "about": {
+        "pl": "Przeglądaj i kopiuj pliki oraz wyszukuj duplikaty. Za Twoją zgodą aplikacja lokalnie podpowie narzędzia Paker na podstawie rozszerzenia wybranego pliku.",
+        "en": "Browse and copy files and find duplicates. With your permission, the app suggests Paker tools locally based on the selected file’s extension.",
+        "de": "Dateien durchsuchen, kopieren und Duplikate finden. Mit deiner Zustimmung schlägt die App lokal passende Paker-Werkzeuge anhand der Endung der ausgewählten Datei vor.",
+        "fr": "Parcourez et copiez vos fichiers, puis repérez les doublons. Avec votre accord, l’application suggère localement des outils Paker selon l’extension du fichier sélectionné.",
+        "es": "Explora y copia archivos y busca duplicados. Con tu permiso, la aplicación sugiere herramientas de Paker en el dispositivo según la extensión del archivo seleccionado.",
+        "it": "Sfoglia e copia i file e cerca i duplicati. Con il tuo consenso, l’app suggerisce sul dispositivo strumenti Paker in base all’estensione del file selezionato.",
+        "pt": "Explore e copie ficheiros e encontre duplicados. Com a sua autorização, a aplicação sugere localmente ferramentas Paker com base na extensão do ficheiro selecionado.",
+        "nl": "Blader door bestanden, kopieer ze en zoek duplicaten. Met je toestemming stelt de app op je apparaat Paker-tools voor op basis van de extensie van het geselecteerde bestand.",
+        "cs": "Procházejte a kopírujte soubory a vyhledávejte duplicity. S vaším souhlasem aplikace přímo v zařízení doporučí nástroje Paker podle přípony vybraného souboru.",
+        "sk": "Prezerajte a kopírujte súbory a vyhľadávajte duplikáty. S vaším súhlasom aplikácia priamo v zariadení odporučí nástroje Paker podľa prípony vybraného súboru.",
+        "uk": "Переглядайте й копіюйте файли та шукайте дублікати. За вашою згодою програма на пристрої запропонує інструменти Paker за розширенням вибраного файлу.",
+        "ru": "Просматривайте и копируйте файлы, находите дубликаты. С вашего согласия приложение на устройстве предложит инструменты Paker по расширению выбранного файла.",
+        "tr": "Dosyalara göz atın, dosyaları kopyalayın ve yinelenenleri bulun. İzin verirseniz uygulama, seçtiğiniz dosyanın uzantısına göre cihazınızda Paker araçları önerir.",
+        "zh": "浏览和复制文件，查找重复项。经你同意，应用会在本机根据所选文件的扩展名推荐合适的 Paker 工具。"
+      },
+      "platforms": {
+        "en": "Windows · Linux",
+        "pl": "Windows · Linux",
+        "de": "Windows · Linux",
+        "fr": "Windows · Linux",
+        "es": "Windows · Linux",
+        "it": "Windows · Linux",
+        "pt": "Windows · Linux",
+        "nl": "Windows · Linux",
+        "cs": "Windows · Linux",
+        "sk": "Windows · Linux",
+        "uk": "Windows · Linux",
+        "ru": "Windows · Linux",
+        "tr": "Windows · Linux",
+        "zh": "Windows · Linux"
+      },
+      "downloads": {
+        "linux": "FileManager-Linux.AppImage"
+      },
+      "category": "narzedzia",
+      "section": "pliki",
+      "names": {
+        "en": "File Manager AI by Paker",
+        "pl": "Menedżer plików AI by Paker",
+        "de": "Dateimanager AI by Paker",
+        "fr": "Gestionnaire de fichiers AI by Paker",
+        "es": "Gestor de archivos AI by Paker",
+        "it": "Gestore file AI by Paker",
+        "pt": "Gestor de ficheiros AI by Paker",
+        "nl": "Bestandsbeheer AI by Paker",
+        "cs": "Správce souborů AI by Paker",
+        "sk": "Správca súborov AI by Paker",
+        "uk": "Файловий менеджер AI by Paker",
+        "ru": "Файловый менеджер AI by Paker",
+        "tr": "Dosya Yöneticisi AI by Paker",
+        "zh": "AI 文件管理器 by Paker"
+      },
+      "tagline": {
+        "pl": "pliki i duplikaty w wybranym folderze (wersja testowa)",
+        "en": "files and duplicates in a folder you choose (test version)",
+        "de": "Dateien und Duplikate im ausgewählten Ordner (Testversion)",
+        "fr": "fichiers et doublons dans le dossier choisi (version de test)",
+        "es": "archivos y duplicados en la carpeta elegida (versión de prueba)",
+        "it": "file e duplicati nella cartella scelta (versione di prova)",
+        "pt": "ficheiros e duplicados na pasta escolhida (versão de teste)",
+        "nl": "bestanden en duplicaten in de gekozen map (testversie)",
+        "cs": "soubory a duplicity ve vybrané složce (testovací verze)",
+        "sk": "súbory a duplikáty vo vybranom priečinku (testovacia verzia)",
+        "uk": "файли й дублікати у вибраній папці (тестова версія)",
+        "ru": "файлы и дубликаты в выбранной папке (тестовая версия)",
+        "tr": "seçtiğiniz klasördeki dosyalar ve kopyaları (test sürümü)",
+        "zh": "查看所选文件夹中的文件和重复项（测试版）"
+      },
+      "description": {
+        "pl": "Przeglądaj i kopiuj pliki oraz wyszukuj duplikaty. Za Twoją zgodą aplikacja lokalnie podpowie narzędzia Paker na podstawie rozszerzenia wybranego pliku.",
+        "en": "Browse and copy files and find duplicates. With your permission, the app suggests Paker tools locally based on the selected file’s extension.",
+        "de": "Dateien durchsuchen, kopieren und Duplikate finden. Mit deiner Zustimmung schlägt die App lokal passende Paker-Werkzeuge anhand der Endung der ausgewählten Datei vor.",
+        "fr": "Parcourez et copiez vos fichiers, puis repérez les doublons. Avec votre accord, l’application suggère localement des outils Paker selon l’extension du fichier sélectionné.",
+        "es": "Explora y copia archivos y busca duplicados. Con tu permiso, la aplicación sugiere herramientas de Paker en el dispositivo según la extensión del archivo seleccionado.",
+        "it": "Sfoglia e copia i file e cerca i duplicati. Con il tuo consenso, l’app suggerisce sul dispositivo strumenti Paker in base all’estensione del file selezionato.",
+        "pt": "Explore e copie ficheiros e encontre duplicados. Com a sua autorização, a aplicação sugere localmente ferramentas Paker com base na extensão do ficheiro selecionado.",
+        "nl": "Blader door bestanden, kopieer ze en zoek duplicaten. Met je toestemming stelt de app op je apparaat Paker-tools voor op basis van de extensie van het geselecteerde bestand.",
+        "cs": "Procházejte a kopírujte soubory a vyhledávejte duplicity. S vaším souhlasem aplikace přímo v zařízení doporučí nástroje Paker podle přípony vybraného souboru.",
+        "sk": "Prezerajte a kopírujte súbory a vyhľadávajte duplikáty. S vaším súhlasom aplikácia priamo v zariadení odporučí nástroje Paker podľa prípony vybraného súboru.",
+        "uk": "Переглядайте й копіюйте файли та шукайте дублікати. За вашою згодою програма на пристрої запропонує інструменти Paker за розширенням вибраного файлу.",
+        "ru": "Просматривайте и копируйте файлы, находите дубликаты. С вашего согласия приложение на устройстве предложит инструменты Paker по расширению выбранного файла.",
+        "tr": "Dosyalara göz atın, dosyaları kopyalayın ve yinelenenleri bulun. İzin verirseniz uygulama, seçtiğiniz dosyanın uzantısına göre cihazınızda Paker araçları önerir.",
+        "zh": "浏览和复制文件，查找重复项。经你同意，应用会在本机根据所选文件的扩展名推荐合适的 Paker 工具。"
+      },
+      "anim": "https://pakersoft.com/img/file-manager-ai-anim.webp"
+    },
+    {
       "id": "speedtest",
       "smartCapabilities": [
         "network"
@@ -7271,8 +7369,8 @@
       "silentArgs": "/S",
       "uninstallKey": "PakerFaktury",
       "exe": "Faktury by Paker.exe",
-      "icon": "https://pakersoft.com/img/invoices.png?v=4",
-      "anim": "https://pakersoft.com/img/invoices-anim.webp?v=4",
+      "icon": "https://pakersoft.com/img/invoices.png?v=5",
+      "anim": "https://pakersoft.com/img/invoices-anim.webp?v=5",
       "page": "https://pakersoft.com/",
       "category": "biuro",
       "section": "biuro",
@@ -7638,7 +7736,7 @@
       "silentArgs": "/S",
       "uninstallKey": "PakerSchematics",
       "exe": "Schematics by Paker.exe",
-      "icon": "https://pakersoft.com/img/schematics.png?v=4",
+      "icon": "https://pakersoft.com/img/schematics.png?v=5",
       "page": "https://pakersoft.com/Schematics-by-Paker/",
       "web": "https://pakersoft.com/Schematics-by-Paker/",
       "about": {
@@ -7730,7 +7828,7 @@
         "zh": "笔记本电脑原理图、数据手册和点位图查看器（PDF, BRD, BDV, BVR, CAD, ASC, CST, FZ, TVW）。在原理图中点击元件，程序会在电路板上显示它，反之亦然。"
       },
       "section": "sprzet",
-      "anim": "https://pakersoft.com/img/schematics-anim.webp?v=4"
+      "anim": "https://pakersoft.com/img/schematics-anim.webp?v=5"
     }
   ]
 }

@@ -18,9 +18,6 @@ EXTRA = {
     "debloat-pro": dict(id="debloat-pro", names=dict(pl="Debloat Pro for Android by Paker", en="Debloat Pro for Android by Paker"), tagline=dict(pl="usunie reklamy i zbędne aplikacje z Androida", en="removes ads and bloatware from Android"),
         about=dict(pl="Podłącz telefon kablem USB i wybierz, co usunąć: reklamy, śledzenie i aplikacje wgrane przez producenta. Działa prosto w przeglądarce na komputerze, a każdą zmianę można cofnąć.",
                    en="Connect the phone with a USB cable and choose what to remove: ads, tracking and preinstalled apps. Runs right in the browser on a computer, and every change can be undone."), icon="img/debloat-pro.png", web="https://pakersoft.com/debloat-pro/"),
-    "File-Manager-AI-by-Paker": dict(id="file-manager-ai", names=dict(pl="Menedżer plików AI by Paker", en="File Manager AI by Paker"), tagline=dict(pl="porządek w plikach, wszystko lokalnie", en="tidy files, everything stays local"),
-        about=dict(pl="Menedżer plików z dwoma panelami, kopiowaniem ze sprawdzaniem poprawności i prostym asystentem, który działa bez internetu. Jest jeszcze w przygotowaniu.",
-                   en="A two-panel file manager with verified copying and a simple assistant that works offline. Still in preparation."), icon=None),
 }
 SYSTEMS = [("windows", r"\.(exe|msi)$|windows", "Windows 10 i 11", "Windows 10 and 11"), ("android", r"\.apk$", "Android", "Android"), ("linux", r"\.(appimage|deb|rpm)$|linux", "Linux", "Linux"), ("mac", r"\.dmg$", "macOS", "macOS")]
 SHOW = ["paker", "pdf-reader", "pdf-editor", "office", "print-to-pdf", "photo", "video", "music", "radio", "iptv", "wifi-scanner", "remote", "cleaner-pro", "hardcheck", "qr", "notepad"]
@@ -61,7 +58,7 @@ def block(repo, app, lang, down, folder, sums):
     name, tag = title(app), app["tagline"][lang]
     about = (app.get("about") or app.get("description"))[lang]
     page = f"{SITE}?app={app['id']}" if app["id"] != "menedzer" else SITE
-    if app["id"] in ("menedzer", "file-manager-ai", "debloat-pro"):
+    if app["id"] in ("menedzer", "debloat-pro"):
         page = app.get("web", SITE)
     rel = f"https://github.com/{OWNER}/{repo}/releases"
     systems = " | ".join(dict.fromkeys(d[1] if pl else d[2] for d in down)) or (app.get("platforms") or {}).get(lang, "").replace(" · ", " | ")
