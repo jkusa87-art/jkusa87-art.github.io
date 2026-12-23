@@ -21,20 +21,8 @@
         "zh": "Paker by Paker"
       },
       "text": {
-        "pl": "spakuje wszystko",
-        "en": "packs everything",
-        "de": "packt alles",
-        "fr": "compresse tout",
-        "es": "lo comprime todo",
-        "it": "comprime tutto",
-        "pt": "compacta tudo",
-        "nl": "pakt alles in",
-        "cs": "zabalí cokoli",
-        "sk": "zabalí čokoľvek",
-        "uk": "запакує все",
-        "ru": "упакует всё",
-        "tr": "her şeyi paketler",
-        "zh": "什么都能打包"
+        "pl": "",
+        "en": ""
       },
       "icon": "banner/paker.png",
       "url": "https://pakersoft.com/?app=paker#pliki",
@@ -65,20 +53,8 @@
         "zh": "PDF 阅读器 by Paker"
       },
       "text": {
-        "pl": "czyta każdy PDF",
-        "en": "reads any PDF",
-        "de": "liest jedes PDF",
-        "fr": "lit tous les PDF",
-        "es": "lee cualquier PDF",
-        "it": "legge ogni PDF",
-        "pt": "lê qualquer PDF",
-        "nl": "leest elke pdf",
-        "cs": "přečte každé PDF",
-        "sk": "prečíta každé PDF",
-        "uk": "відкриє будь-який PDF",
-        "ru": "откроет любой PDF",
-        "tr": "her PDF’i okur",
-        "zh": "打开任何 PDF"
+        "pl": "",
+        "en": ""
       },
       "icon": "banner/pdf-reader.png",
       "url": "https://pakersoft.com/?app=pdf-reader#biurowe",
@@ -109,20 +85,8 @@
         "zh": "Office by Paker"
       },
       "text": {
-        "pl": "napisze, policzy i pokaże",
-        "en": "writes, calculates and presents",
-        "de": "schreibt, rechnet und präsentiert",
-        "fr": "écrit, calcule et présente",
-        "es": "escribe, calcula y presenta",
-        "it": "scrive, calcola e presenta",
-        "pt": "escreve, calcula e apresenta",
-        "nl": "schrijft, rekent en presenteert",
-        "cs": "napíše, spočítá a odprezentuje",
-        "sk": "napíše, vypočíta a odprezentuje",
-        "uk": "напише, порахує й покаже",
-        "ru": "напишет, посчитает и покажет",
-        "tr": "yazar, hesaplar ve sunar",
-        "zh": "写作、计算、演示"
+        "pl": "",
+        "en": ""
       },
       "icon": "banner/office.png",
       "url": "https://pakersoft.com/?app=office#biurowe",
@@ -153,20 +117,8 @@
         "zh": "PDF 编辑器 by Paker"
       },
       "text": {
-        "pl": "przerobi każdy PDF",
-        "en": "reworks every PDF",
-        "de": "bearbeitet jedes PDF",
-        "fr": "retouche tous les PDF",
-        "es": "transforma cualquier PDF",
-        "it": "rielabora ogni PDF",
-        "pt": "refaz qualquer PDF",
-        "nl": "bewerkt elke pdf",
-        "cs": "předělá každé PDF",
-        "sk": "prerobí každé PDF",
-        "uk": "перероблює будь-який PDF",
-        "ru": "переделает любой PDF",
-        "tr": "her PDF’i yeniden düzenler",
-        "zh": "改造任何 PDF"
+        "pl": "",
+        "en": ""
       },
       "icon": "banner/pdf-editor.png",
       "url": "https://pakersoft.com/?app=pdf-editor#biurowe",
@@ -197,20 +149,8 @@
         "zh": "打印到 PDF by Paker"
       },
       "text": {
-        "pl": "drukuje i konwertuje do PDF",
-        "en": "prints and converts to PDF",
-        "de": "druckt und wandelt in PDF um",
-        "fr": "imprime et convertit en PDF",
-        "es": "imprime y convierte a PDF",
-        "it": "stampa e converte in PDF",
-        "pt": "imprime e converte em PDF",
-        "nl": "drukt af en zet om naar pdf",
-        "cs": "tiskne a převádí do PDF",
-        "sk": "tlačí a prevádza do PDF",
-        "uk": "друкує й перетворює в PDF",
-        "ru": "печатает и конвертирует в PDF",
-        "tr": "yazdırır ve PDF’e dönüştürür",
-        "zh": "打印并转换为 PDF"
+        "pl": "",
+        "en": ""
       },
       "icon": "banner/print-to-pdf.png",
       "url": "https://pakersoft.com/?app=print-to-pdf#biurowe",
@@ -240,20 +180,8 @@
         "zh": "二维码扫描与生成 by Paker"
       },
       "text": {
-        "pl": "zeskanuje i zrobi każdy kod",
-        "en": "scans and makes every code",
-        "de": "scannt und erstellt jeden Code",
-        "fr": "scanne et crée tous les codes",
-        "es": "escanea y crea cualquier código",
-        "it": "scansiona e crea ogni codice",
-        "pt": "lê e cria qualquer código",
-        "nl": "scant en maakt elke code",
-        "cs": "naskenuje a vytvoří každý kód",
-        "sk": "naskenuje a vytvorí každý kód",
-        "uk": "зчитає та створить будь-який код",
-        "ru": "считает и создаст любой код",
-        "tr": "her kodu tarar ve oluşturur",
-        "zh": "扫描并生成任何二维码"
+        "pl": "",
+        "en": ""
       },
       "icon": "banner/qr.png",
       "url": "https://pakersoft.com/?app=qr#narzedzia",
@@ -284,20 +212,8 @@
         "zh": "Wi-Fi 扫描器 by Paker"
       },
       "text": {
-        "pl": "znajdzie każdą sieć",
-        "en": "finds every network",
-        "de": "findet jedes Netz",
-        "fr": "trouve tous les réseaux",
-        "es": "encuentra cualquier red",
-        "it": "trova ogni rete",
-        "pt": "encontra qualquer rede",
-        "nl": "vindt elk netwerk",
-        "cs": "najde každou síť",
-        "sk": "nájde každú sieť",
-        "uk": "знайде будь-яку мережу",
-        "ru": "найдёт любую сеть",
-        "tr": "her ağı bulur",
-        "zh": "找到每一个网络"
+        "pl": "",
+        "en": ""
       },
       "icon": "banner/wifi-scanner.png",
       "url": "https://pakersoft.com/?app=wifi-scanner#siec",
@@ -328,20 +244,8 @@
         "zh": "电池与电源信息 by Paker"
       },
       "text": {
-        "pl": "zbada każdą baterię",
-        "en": "checks every battery",
-        "de": "prüft jeden Akku",
-        "fr": "vérifie chaque batterie",
-        "es": "comprueba cualquier batería",
-        "it": "controlla ogni batteria",
-        "pt": "verifica qualquer bateria",
-        "nl": "controleert elke accu",
-        "cs": "prověří každou baterii",
-        "sk": "preverí každú batériu",
-        "uk": "перевірить будь-яку батарею",
-        "ru": "проверит любую батарею",
-        "tr": "her pili kontrol eder",
-        "zh": "检查每一块电池"
+        "pl": "",
+        "en": ""
       },
       "icon": "banner/battery-info.png",
       "url": "https://pakersoft.com/?app=battery-info#sprzet",
@@ -371,20 +275,8 @@
         "zh": "HardCheck by Paker"
       },
       "text": {
-        "pl": "sprawdzi sprzęt przed zakupem",
-        "en": "checks hardware before you buy",
-        "de": "prüft Hardware vor dem Kauf",
-        "fr": "vérifie le matériel avant l’achat",
-        "es": "revisa el hardware antes de comprar",
-        "it": "controlla l’hardware prima dell’acquisto",
-        "pt": "verifica o hardware antes da compra",
-        "nl": "controleert hardware vóór aankoop",
-        "cs": "prověří hardware před koupí",
-        "sk": "preverí hardvér pred kúpou",
-        "uk": "перевірить обладнання перед покупкою",
-        "ru": "проверит железо перед покупкой",
-        "tr": "satın almadan önce donanımı kontrol eder",
-        "zh": "购买前检查硬件"
+        "pl": "",
+        "en": ""
       },
       "icon": "banner/hardcheck.png",
       "url": "https://pakersoft.com/?app=hardcheck#sprzet",
@@ -414,20 +306,8 @@
         "zh": "远程协助 by Paker"
       },
       "text": {
-        "pl": "połącz się i pomóż – albo poproś o pomoc",
-        "en": "connect and help – or ask for help",
-        "de": "verbinden und helfen – oder um Hilfe bitten",
-        "fr": "connectez-vous et aidez – ou demandez de l’aide",
-        "es": "conéctate y ayuda, o pide ayuda",
-        "it": "collegati e aiuta, oppure chiedi aiuto",
-        "pt": "conecte-se e ajude – ou peça ajuda",
-        "nl": "verbind en help – of vraag om hulp",
-        "cs": "připojte se a pomozte – nebo požádejte o pomoc",
-        "sk": "pripojte sa a pomôžte – alebo požiadajte o pomoc",
-        "uk": "підключіться й допоможіть – або попросіть допомоги",
-        "ru": "подключитесь и помогите – или попросите помощи",
-        "tr": "bağlan ve yardım et – ya da yardım iste",
-        "zh": "连接并协助,或请求协助"
+        "pl": "",
+        "en": ""
       },
       "icon": "banner/remote.png",
       "url": "https://pakersoft.com/?app=remote#siec",
@@ -458,20 +338,8 @@
         "zh": "您的全部视频 by Paker"
       },
       "text": {
-        "pl": "YouTube, Netflix, CDA i filmy z dysku w jednym programie",
-        "en": "YouTube, Netflix, Twitch and your own files in one app",
-        "de": "YouTube, Netflix, Twitch und eigene Dateien in einem Programm",
-        "fr": "YouTube, Netflix, Twitch et vos fichiers dans un seul programme",
-        "es": "YouTube, Netflix, Twitch y tus archivos en un solo programa",
-        "it": "YouTube, Netflix, Twitch e i tuoi file in un solo programma",
-        "pt": "YouTube, Netflix, Twitch e os seus ficheiros num só programa",
-        "nl": "YouTube, Netflix, Twitch en uw eigen bestanden in één programma",
-        "cs": "YouTube, Netflix, Twitch a vaše soubory v jednom programu",
-        "sk": "YouTube, Netflix, Twitch a vaše súbory v jednom programe",
-        "uk": "YouTube, Netflix, Twitch і ваші файли в одній програмі",
-        "ru": "YouTube, Netflix, Twitch и ваши файлы в одной программе",
-        "tr": "YouTube, Netflix, Twitch ve kendi dosyalarınız tek programda",
-        "zh": "YouTube、Netflix、Twitch 和您自己的文件，尽在一个程序"
+        "pl": "",
+        "en": ""
       },
       "icon": "banner/video.png",
       "url": "https://pakersoft.com/?app=video#multimedia",
@@ -502,20 +370,8 @@
         "zh": "IPTV by Paker"
       },
       "text": {
-        "pl": "telewizja internetowa z przewodnikiem TV",
-        "en": "internet TV with a TV guide",
-        "de": "Internet-TV mit TV-Guide",
-        "fr": "la TV par Internet avec guide TV",
-        "es": "TV por Internet con guía de TV",
-        "it": "TV via Internet con guida TV",
-        "pt": "TV pela Internet com guia de TV",
-        "nl": "internet-tv met tv-gids",
-        "cs": "internetová televize s TV průvodcem",
-        "sk": "internetová televízia s TV sprievodcom",
-        "uk": "інтернет-телебачення з телепрограмою",
-        "ru": "интернет-телевидение с телепрограммой",
-        "tr": "TV rehberli internet televizyonu",
-        "zh": "带电视指南的网络电视"
+        "pl": "",
+        "en": ""
       },
       "icon": "banner/iptv.png",
       "url": "https://pakersoft.com/?app=iptv#multimedia",
@@ -545,20 +401,8 @@
         "zh": "电台 by Paker"
       },
       "text": {
-        "pl": "radio z Polski i ze świata",
-        "en": "radio from your country and the world",
-        "de": "Radio aus Ihrem Land und aller Welt",
-        "fr": "la radio de votre pays et du monde",
-        "es": "radio de tu país y del mundo",
-        "it": "radio dal tuo paese e dal mondo",
-        "pt": "rádio do seu país e do mundo",
-        "nl": "radio uit uw land en de wereld",
-        "cs": "rádio z vaší země i ze světa",
-        "sk": "rádio z vašej krajiny aj zo sveta",
-        "uk": "радіо з вашої країни та світу",
-        "ru": "радио вашей страны и всего мира",
-        "tr": "ülkenizden ve dünyadan radyo",
-        "zh": "本国和全球电台"
+        "pl": "",
+        "en": ""
       },
       "icon": "banner/radio.png",
       "url": "https://pakersoft.com/?app=radio#multimedia",
@@ -589,20 +433,8 @@
         "zh": "您的全部音乐 by Paker"
       },
       "text": {
-        "pl": "Spotify, YouTube Music, TIDAL i muzyka z dysku w jednym programie",
-        "en": "Spotify, YouTube Music, TIDAL and your own files in one app",
-        "de": "Spotify, YouTube Music, TIDAL und eigene Dateien in einem Programm",
-        "fr": "Spotify, YouTube Music, TIDAL et vos fichiers dans un seul programme",
-        "es": "Spotify, YouTube Music, TIDAL y tus archivos en un solo programa",
-        "it": "Spotify, YouTube Music, TIDAL e i tuoi file in un solo programma",
-        "pt": "Spotify, YouTube Music, TIDAL e os seus ficheiros num só programa",
-        "nl": "Spotify, YouTube Music, TIDAL en uw eigen bestanden in één programma",
-        "cs": "Spotify, YouTube Music, TIDAL a vaše soubory v jednom programu",
-        "sk": "Spotify, YouTube Music, TIDAL a vaše súbory v jednom programe",
-        "uk": "Spotify, YouTube Music, TIDAL і ваші файли в одній програмі",
-        "ru": "Spotify, YouTube Music, TIDAL и ваши файлы в одной программе",
-        "tr": "Spotify, YouTube Music, TIDAL ve kendi dosyalarınız tek programda",
-        "zh": "Spotify、YouTube Music、TIDAL 和您自己的文件，尽在一个程序"
+        "pl": "",
+        "en": ""
       },
       "icon": "banner/music.png",
       "url": "https://pakersoft.com/?app=music#multimedia",
@@ -631,20 +463,8 @@
         "zh": "IMEI 与序列号查询 by Paker"
       },
       "text": {
-        "pl": "telefon i tablet po IMEI, laptop po numerze seryjnym, sterowniki",
-        "en": "phone and tablet by IMEI, laptop by serial number, drivers",
-        "de": "Handy und Tablet per IMEI, Laptop per Seriennummer, Treiber",
-        "fr": "téléphone et tablette par IMEI, portable par numéro de série, pilotes",
-        "es": "teléfono y tableta por IMEI, portátil por número de serie, controladores",
-        "it": "telefono e tablet da IMEI, portatile da numero di serie, driver",
-        "pt": "telemóvel e tablet pelo IMEI, portátil pelo número de série, controladores",
-        "nl": "telefoon en tablet via IMEI, laptop via serienummer, stuurprogramma's",
-        "cs": "telefon a tablet podle IMEI, notebook podle sériového čísla, ovladače",
-        "sk": "telefón a tablet podľa IMEI, notebook podľa sériového čísla, ovládače",
-        "uk": "телефон і планшет за IMEI, ноутбук за серійним номером, драйвери",
-        "ru": "телефон и планшет по IMEI, ноутбук по серийному номеру, драйверы",
-        "tr": "IMEI ile telefon ve tablet, seri numarası ile dizüstü, sürücüler",
-        "zh": "按 IMEI 查手机和平板,按序列号查笔记本,驱动程序"
+        "pl": "",
+        "en": ""
       },
       "icon": "https://jkusa87-art.github.io/img/imei.png?v=2",
       "url": "https://pakersoft.com/?app=imei#bezpieczenstwo",
@@ -675,20 +495,8 @@
         "zh": "音频与光盘 by Paker"
       },
       "text": {
-        "pl": "zgra, przekonwertuje i nagra płytę",
-        "en": "rips, converts and burns discs",
-        "de": "rippt, konvertiert und brennt Discs",
-        "fr": "extrait, convertit et grave des disques",
-        "es": "extrae, convierte y graba discos",
-        "it": "estrae, converte e masterizza dischi",
-        "pt": "extrai, converte e grava discos",
-        "nl": "ript, converteert en brandt schijven",
-        "cs": "zripuje, převede a vypálí disk",
-        "sk": "zripuje, prevedie a napáli disk",
-        "uk": "скопіює, сконвертує й запише диск",
-        "ru": "скопирует, сконвертирует и запишет диск",
-        "tr": "diski aktarır, dönüştürür ve yazar",
-        "zh": "抓取、转换并刻录光盘"
+        "pl": "",
+        "en": ""
       },
       "icon": "banner/audio-discs.png",
       "url": "https://pakersoft.com/?app=audio-discs#multimedia",
@@ -718,20 +526,8 @@
         "zh": "照片查看与编辑 by Paker"
       },
       "text": {
-        "pl": "obejrzy i poprawi każde zdjęcie",
-        "en": "views and fixes any photo",
-        "de": "zeigt und verbessert jedes Bild",
-        "fr": "affiche et retouche toute photo",
-        "es": "ve y retoca cualquier foto",
-        "it": "mostra e ritocca ogni foto",
-        "pt": "vê e retoca qualquer foto",
-        "nl": "bekijkt en verbetert elke foto",
-        "cs": "zobrazí a upraví každou fotku",
-        "sk": "zobrazí a upraví každú fotku",
-        "uk": "покаже й виправить будь-яке фото",
-        "ru": "покажет и исправит любое фото",
-        "tr": "her fotoğrafı gösterir ve düzeltir",
-        "zh": "查看并修饰任何照片"
+        "pl": "",
+        "en": ""
       },
       "icon": "banner/photo.png",
       "url": "https://pakersoft.com/?app=photo#multimedia",
@@ -762,20 +558,8 @@
         "zh": "屏幕录制 by Paker"
       },
       "text": {
-        "pl": "nagra ekran z dźwiękiem i kamerką",
-        "en": "records your screen with sound and webcam",
-        "de": "nimmt den Bildschirm mit Ton und Webcam auf",
-        "fr": "enregistre l’écran avec son et webcam",
-        "es": "graba la pantalla con sonido y cámara",
-        "it": "registra lo schermo con audio e webcam",
-        "pt": "grava o ecrã com som e câmara",
-        "nl": "neemt je scherm op met geluid en webcam",
-        "cs": "nahraje obrazovku se zvukem a kamerou",
-        "sk": "nahrá obrazovku so zvukom a kamerou",
-        "uk": "записує екран зі звуком і вебкамерою",
-        "ru": "записывает экран со звуком и веб-камерой",
-        "tr": "ekranı ses ve kamerayla kaydeder",
-        "zh": "录制屏幕，包含声音和摄像头"
+        "pl": "",
+        "en": ""
       },
       "icon": "banner/recorder.png",
       "url": "https://pakersoft.com/?app=recorder#multimedia",
@@ -806,20 +590,8 @@
         "zh": "聊天工具 by Paker"
       },
       "text": {
-        "pl": "wszystkie rozmowy w jednym oknie",
-        "en": "all your chats in one window",
-        "de": "alle Chats in einem Fenster",
-        "fr": "toutes vos discussions dans une fenêtre",
-        "es": "todos tus chats en una ventana",
-        "it": "tutte le chat in una finestra",
-        "pt": "todas as conversas em uma janela",
-        "nl": "al je chats in één venster",
-        "cs": "všechny chaty v jednom okně",
-        "sk": "všetky chaty v jednom okne",
-        "uk": "усі чати в одному вікні",
-        "ru": "все чаты в одном окне",
-        "tr": "tüm sohbetler tek pencerede",
-        "zh": "所有聊天尽在一个窗口"
+        "pl": "",
+        "en": ""
       },
       "icon": "banner/messengers.png",
       "url": "https://pakersoft.com/?app=messengers#siec",
@@ -848,20 +620,8 @@
         "zh": "驱动程序 by Paker"
       },
       "text": {
-        "pl": "znajdzie każdy sterownik",
-        "en": "finds every driver",
-        "de": "findet jeden Treiber",
-        "fr": "trouve chaque pilote",
-        "es": "encuentra cada controlador",
-        "it": "trova ogni driver",
-        "pt": "encontra cada driver",
-        "nl": "vindt elk stuurprogramma",
-        "cs": "najde každý ovladač",
-        "sk": "nájde každý ovládač",
-        "uk": "знайде кожен драйвер",
-        "ru": "найдёт каждый драйвер",
-        "tr": "her sürücüyü bulur",
-        "zh": "找到每一个驱动"
+        "pl": "",
+        "en": ""
       },
       "icon": "banner/drivers.png",
       "url": "https://pakersoft.com/?app=drivers#sprzet",
