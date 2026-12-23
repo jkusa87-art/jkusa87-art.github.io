@@ -14,7 +14,8 @@
   ROOT.classList.add(tv ? 'tv' : 'feed');
   /* telefon: układ z zakładkami na dole; komputer: menu z boku; telewizor: strony bez przewijania */
   const phoneMq = matchMedia('(max-width:720px),(max-height:480px) and (pointer:coarse)');
-  let mob = false;
+  const coarse = matchMedia('(pointer:coarse)');
+  let mob = false, landOn = false;
   const setMob = () => { mob = !tv && phoneMq.matches; ROOT.classList.toggle('m', mob); };
   setMob();
   const nativeCall = (m, ...a) => { if (android && typeof window.PakerAndroid[m] === 'function') { try { window.PakerAndroid[m](...a); return true; } catch (e) { /* stary most */ } } return false; };
@@ -630,7 +631,7 @@
 
   function go(name, arg, replace, key) {
     if (layer) { const l = layer; layer = null; l.close(); }
-    saveSnap(); document.body.classList.remove('land');
+    saveSnap(); document.body.classList.remove('land', 'carside'); if (landOn && name !== 'watch') { landOn = false; setMob(); }
     if (name !== 'watch') nativeCall('immersive', false);
     closeServices(false);
     listGeneration++; loading = false;
@@ -960,7 +961,7 @@
     g.querySelectorAll('.lt[data-i]').forEach((b) => { b.onclick = () => { toggleLater(items[+b.dataset.i]); draw(); }; });
     g.querySelectorAll('.lt[data-rm]').forEach((b) => { b.onclick = () => { const l = store.get(src.local, []); l.splice(+b.dataset.rm, 1); store.set(src.local, l); items = l; draw(); }; });
   }
-  let rT; window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { if (!tv) { const was = mob; setMob(); if (view.name === 'watch') layoutWatch(); else if (was !== mob && layer) closeLayer(); return; } if (view.name !== 'watch') { const first = pageIx * perPage; draw(); pageIx = Math.floor(first / perPage); draw(); } else layoutWatch(); }, 120); });
+  let rT; window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { if (!tv) { const was = mob; if (!landOn || innerWidth <= innerHeight) setMob(); if (view.name === 'watch') layoutWatch(); else if (was !== mob && layer) closeLayer(); return; } if (view.name !== 'watch') { const first = pageIx * perPage; draw(); pageIx = Math.floor(first / perPage); draw(); } else layoutWatch(); }, 120); });
 
   let ctx = null; // lista, z której otwarto film – po jego końcu gra następny
   function nextOf(id) {
@@ -1034,10 +1035,14 @@
     if (cinema) { const b = $('#pbox'); b.style.width = b.style.height = ''; return; }
     if (!tv) {
       const b = $('#pbox'), pip = document.body.classList.contains('pip');
-      const land = mob && !pip && innerWidth > innerHeight; // telefon bokiem: film na cały ekran, przyciski obok obrazu
-      document.body.classList.toggle('land', land); nativeCall('immersive', land);
-      w.classList.toggle('wide', !mob && !pip && main.clientWidth > 900);
-      let aw = land ? innerWidth - 104 : pip ? main.clientWidth : $('.pcol').clientWidth, ah = land ? innerHeight : pip ? main.clientHeight : mob ? main.clientHeight * 0.6 : main.clientHeight - 120;
+      /* Telefon bokiem i szeroki, niski ekran (np. w samochodzie): film na całą wysokość. Schowanie pasków systemu zmienia wysokość okna,
+         więc raz włączony układ trzyma się dalej, inaczej włączałby się i wyłączał w kółko. */
+      const land = !pip && innerWidth > innerHeight && (mob || (coarse.matches && innerWidth >= 800 && innerHeight <= (landOn ? 760 : 640)));
+      /* obok filmu lista następnych, gdy jest na nią miejsce; na telefonie same przyciski */
+      const free = innerWidth - innerHeight * 16 / 9, side = land && (free >= 230 || Math.min(screen.width, screen.height) > 480), lw = side ? Math.round(Math.min(420, Math.max(236, free, innerWidth * 0.23))) : 0;
+      landOn = land; document.body.classList.toggle('land', land); document.body.classList.toggle('carside', side); w.style.setProperty('--lw', lw + 'px'); nativeCall('immersive', land);
+      w.classList.toggle('wide', !mob && !land && !pip && main.clientWidth > 900);
+      let aw = side ? innerWidth - lw : land ? innerWidth - 104 : pip ? main.clientWidth : $('.pcol').clientWidth, ah = land ? innerHeight : pip ? main.clientHeight : mob ? main.clientHeight * 0.6 : main.clientHeight - 120;
       const pw = Math.min(aw, Math.max(ah, 120) * 16 / 9);
       b.style.width = Math.floor(pw) + 'px'; b.style.height = Math.floor(pw * 9 / 16) + 'px';
       return;

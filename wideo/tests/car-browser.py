@@ -1,0 +1,61 @@
+"""Ekran w samochodzie (szeroki i niski): film z listą obok, bez skakania układu, gdy program chowa paski systemu."""
+import http.server, threading, json, pathlib, os, sys
+from functools import partial
+from playwright.sync_api import sync_playwright
+ROOT=pathlib.Path(__file__).resolve().parents[2]; SHOT=os.environ.get('SHOTS')
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self,*args): pass
+server=http.server.ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT)))
+threading.Thread(target=server.serve_forever,daemon=True).start()
+base=f'http://127.0.0.1:{server.server_port}/wideo/'
+YT="window.YT={Player:function(id,o){const d=document.getElementById(id),f=document.createElement('div');f.id=id;f.style.cssText='width:100%;height:100%;background:linear-gradient(135deg,#357,#a53)';d.replaceWith(f);window.__players=(window.__players||0)+1;for(const k of ['setVolume','mute','unMute','setPlaybackRate','setOption','pauseVideo','destroy','loadVideoById'])this[k]=()=>{};this.getPlayerState=()=>1;this.getPlaybackRate=()=>1;this.getCurrentTime=()=>0;this.getDuration=()=>0;}};window.onYouTubeIframeAPIReady&&window.onYouTubeIframeAPIReady();"
+def item(n):
+    s={'title':f'Teledysk numer {n} (Official Video)','channelTitle':'Kanał próbny','channelId':'UC123','publishedAt':'2026-01-01T00:00:00Z','thumbnails':{}}
+    return {'id':'abcdefghi%02d'%n,'snippet':s,'contentDetails':{'duration':'PT3M8S'},'statistics':{'viewCount':'564000'}}
+# szerokość, wysokość z paskami, wysokość bez pasków, najkrótszy bok ekranu, czy ma być lista obok
+CASES=[(1070,470,510,540,True),(1280,455,500,720,True),(960,480,528,540,True),(1024,560,600,600,True),(1280,600,648,720,True),(860,370,412,412,False),(1280,752,800,800,None),(1920,1000,1000,1080,None)]
+bad=[]
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(headless=True, **({"executable_path":os.environ["CHROMIUM_PATH"]} if os.environ.get("CHROMIUM_PATH") else {}))
+    for w,low,high,short,side in CASES:
+        ctx=browser.new_context(viewport={'width':w,'height':low},screen={'width':w,'height':short},is_mobile=True,has_touch=True); page=ctx.new_page(); log=[]
+        def route(r):
+            u=r.request.url
+            if u.startswith(base):
+                return r.fulfill(content_type='application/javascript',body='window.PAKER_VIDEO_CONFIG={API_KEY:"test-only",CLIENT_ID:""};') if '/config.js' in u else r.continue_()
+            if 'youtube.com/iframe_api' in u: return r.fulfill(content_type='application/javascript',body=YT)
+            if 'www.googleapis.com/youtube/v3/' in u: return r.fulfill(status=200,headers={'access-control-allow-origin':'*'},json={'items':[item(n) for n in range(1,25)]})
+            return r.abort()
+        page.route('**/*',route)
+        page.add_init_script("localStorage.setItem('paker-lang','pl');localStorage.setItem('paker-video-welcomed','true');window.__imm=[];window.PakerAndroid={isTv:()=>false,immersive:(on)=>{window.__imm.push(!!on);},enterPip(){},setWatching(){},openUrl(){},openInBrave(){},setLang(){},setTheme(){}};")
+        page.goto(base,wait_until='domcontentloaded'); page.locator('#grid .card').first.wait_for(); page.locator('#grid .card .th').first.click(); page.locator('#pbox').wait_for()
+        state=None; flips=0; seen=[]
+        for _ in range(14):                                       # program chowa i pokazuje paski na polecenie strony, a okno zmienia wysokość
+            page.wait_for_timeout(180); on=page.evaluate("window.__imm.length?window.__imm[window.__imm.length-1]:false")
+            if on!=state: flips+=1 if state is not None else 0; state=on; page.set_viewport_size({'width':w,'height':high if on else low})
+            seen.append(page.evaluate("document.body.classList.contains('land')"))
+        info=page.evaluate("""()=>{const r=(s)=>{const e=document.querySelector(s);if(!e||!e.getClientRects().length)return null;const b=e.getBoundingClientRect();return [b.left,b.top,b.right,b.bottom].map(Math.round)};
+          return {box:r('#pbox'),side:r('.side'),nx:document.querySelectorAll('#next .card').length,cards:[...document.querySelectorAll('#next .card')].filter(c=>c.getClientRects().length&&c.getBoundingClientRect().bottom<=innerHeight+30).length,back:r('#rBack'),cast:r('#rCast'),H:innerHeight,W:innerWidth,over:document.documentElement.scrollWidth>innerWidth,players:window.__players,fb:(()=>{const f=document.querySelector('#paker-fb');return !!f&&getComputedStyle(f).display!=='none'})()}}""")
+        if SHOT: page.screenshot(path=f'{SHOT}/car-{w}x{high}.png')
+        errs=[]
+        if flips>1 or len(set(seen[4:]))!=1: errs.append(f'układ skacze ({flips} zmian)')
+        if side is not None and not seen[-1]: errs.append('brak układu z dużym filmem')
+        if side:
+            b,s=info['box'],info['side']
+            if not s: errs.append('brak listy obok filmu')
+            else:
+                if s[0]<b[2] or s[2]>info['W'] or info['cards']<3: errs.append(f'lista źle ułożona {info}')
+                if not info['back'] or not info['cast'] or info['back'][0]<b[2] or info['cast'][2]>info['W']: errs.append(f'przyciski źle ułożone {info}')
+                if (b[2]-b[0])<info['W']*.6 and (b[3]-b[1])<info['H']-2: errs.append(f'film za mały {b}')
+                page.locator('#next .card .th').nth(1).click(); page.wait_for_timeout(300)
+                if not page.evaluate("document.body.classList.contains('carside')&&!!document.querySelector('.side').getClientRects().length"): errs.append('lista znika po wybraniu następnego')
+        if side is False and info['side']: errs.append('telefon: lista nie powinna zabierać miejsca')
+        if side is not None and info['fb']: errs.append('przycisk uwag na filmie')
+        if info['over']: errs.append('strona szersza od ekranu')
+        if seen[-1]:
+            for _ in range(2):                                    # po drugim filmie „Wróć” prowadzi najpierw do pierwszego
+                if page.locator('#rBack').count(): page.locator('#rBack').click(); page.wait_for_timeout(400)
+            if page.evaluate("document.body.classList.contains('land')||document.body.classList.contains('carside')||window.__imm[window.__imm.length-1]"): errs.append('po powrocie zostaje układ filmu')
+        print(w,low,high,'BŁĄD '+'; '.join(errs) if errs else 'OK',info['box'],info['side']); bad+=errs; ctx.close()
+    browser.close()
+sys.exit(1 if bad else 0)

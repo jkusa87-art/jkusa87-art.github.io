@@ -24,3 +24,4 @@ jobs:
           python -m playwright install --with-deps chromium
           python wideo/tests/search-browser.py
           python wideo/tests/services-browser.py
+          python wideo/tests/car-browser.py
