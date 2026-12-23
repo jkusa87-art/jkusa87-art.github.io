@@ -7019,20 +7019,20 @@
         "zh": "浏览和复制文件，查找重复项。经你同意，应用会在本机根据所选文件的扩展名推荐合适的 Paker 工具。"
       },
       "platforms": {
-        "en": "Windows · Linux",
-        "pl": "Windows · Linux",
-        "de": "Windows · Linux",
-        "fr": "Windows · Linux",
-        "es": "Windows · Linux",
-        "it": "Windows · Linux",
-        "pt": "Windows · Linux",
-        "nl": "Windows · Linux",
-        "cs": "Windows · Linux",
-        "sk": "Windows · Linux",
-        "uk": "Windows · Linux",
-        "ru": "Windows · Linux",
-        "tr": "Windows · Linux",
-        "zh": "Windows · Linux"
+        "en": "Windows · Android · Linux",
+        "pl": "Windows · Android · Linux",
+        "de": "Windows · Android · Linux",
+        "fr": "Windows · Android · Linux",
+        "es": "Windows · Android · Linux",
+        "it": "Windows · Android · Linux",
+        "pt": "Windows · Android · Linux",
+        "nl": "Windows · Android · Linux",
+        "cs": "Windows · Android · Linux",
+        "sk": "Windows · Android · Linux",
+        "uk": "Windows · Android · Linux",
+        "ru": "Windows · Android · Linux",
+        "tr": "Windows · Android · Linux",
+        "zh": "Windows · Android · Linux"
       },
       "downloads": {
         "linux": "FileManager-Linux.AppImage"
@@ -7087,7 +7087,11 @@
         "tr": "Dosyalara göz atın, dosyaları kopyalayın ve yinelenenleri bulun. İzin verirseniz uygulama, seçtiğiniz dosyanın uzantısına göre cihazınızda Paker araçları önerir.",
         "zh": "浏览和复制文件，查找重复项。经你同意，应用会在本机根据所选文件的扩展名推荐合适的 Paker 工具。"
       },
-      "anim": "https://pakersoft.com/img/file-manager-ai-anim.webp"
+      "anim": "https://pakersoft.com/img/file-manager-ai-anim.webp",
+      "android": {
+        "package": "io.github.jkusa87art.filemanager",
+        "asset": "FileManager-Android.apk"
+      }
     },
     {
       "id": "speedtest",
