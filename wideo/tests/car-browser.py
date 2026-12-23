@@ -35,7 +35,7 @@ with sync_playwright() as pw:
             if on!=state: flips+=1 if state is not None else 0; state=on; page.set_viewport_size({'width':w,'height':high if on else low})
             seen.append(page.evaluate("document.body.classList.contains('land')"))
         info=page.evaluate("""()=>{const r=(s)=>{const e=document.querySelector(s);if(!e||!e.getClientRects().length)return null;const b=e.getBoundingClientRect();return [b.left,b.top,b.right,b.bottom].map(Math.round)};
-          return {box:r('#pbox'),side:r('.side'),nx:document.querySelectorAll('#next .card').length,cards:[...document.querySelectorAll('#next .card')].filter(c=>c.getClientRects().length&&c.getBoundingClientRect().bottom<=innerHeight+30).length,back:r('#rBack'),cast:r('#rCast'),H:innerHeight,W:innerWidth,over:document.documentElement.scrollWidth>innerWidth,players:window.__players,fb:(()=>{const f=document.querySelector('#paker-fb');return !!f&&getComputedStyle(f).display!=='none'})()}}""")
+          return {box:r('#pbox'),side:r('.side'),nx:document.querySelectorAll('#next .card').length,cards:[...document.querySelectorAll('#next .card')].filter(c=>c.getClientRects().length&&c.getBoundingClientRect().bottom<=innerHeight+30).length,back:r('#rBack'),later:r('#rQ'),next:r('#rNext'),H:innerHeight,W:innerWidth,over:document.documentElement.scrollWidth>innerWidth,players:window.__players,fb:(()=>{const f=document.querySelector('#paker-fb');return !!f&&getComputedStyle(f).display!=='none'})()}}""")
         if SHOT: page.screenshot(path=f'{SHOT}/car-{w}x{high}.png')
         errs=[]
         if flips>1 or len(set(seen[4:]))!=1: errs.append(f'układ skacze ({flips} zmian)')
@@ -45,7 +45,7 @@ with sync_playwright() as pw:
             if not s: errs.append('brak listy obok filmu')
             else:
                 if s[0]<b[2] or s[2]>info['W'] or info['cards']<3: errs.append(f'lista źle ułożona {info}')
-                if not info['back'] or not info['cast'] or info['back'][0]<b[2] or info['cast'][2]>info['W']: errs.append(f'przyciski źle ułożone {info}')
+                if not info['back'] or not info['later'] or info['back'][0]<b[2] or info['back'][2]>info['next'][0] or info['later'][2]>info['W'] or info['back'][2]-info['back'][0]<80: errs.append(f'przyciski źle ułożone {info}')
                 if (b[2]-b[0])<info['W']*.6 and (b[3]-b[1])<info['H']-2: errs.append(f'film za mały {b}')
                 page.locator('#next .card .th').nth(1).click(); page.wait_for_timeout(300)
                 if not page.evaluate("document.body.classList.contains('carside')&&!!document.querySelector('.side').getClientRects().length"): errs.append('lista znika po wybraniu następnego')
@@ -53,8 +53,11 @@ with sync_playwright() as pw:
         if side is not None and info['fb']: errs.append('przycisk uwag na filmie')
         if info['over']: errs.append('strona szersza od ekranu')
         if seen[-1]:
-            for _ in range(2):                                    # po drugim filmie „Wróć” prowadzi najpierw do pierwszego
-                if page.locator('#rBack').count(): page.locator('#rBack').click(); page.wait_for_timeout(400)
+            page.locator('#rBack').click(); page.wait_for_timeout(500)      # także po drugim filmie „Wróć” prowadzi od razu do listy
+            if not page.locator('#grid .card').count() or page.evaluate("history.state.p")!=0: errs.append('„Wróć” nie prowadzi do listy')
+            page.set_viewport_size({'width':w,'height':low}); page.wait_for_timeout(300)
+            page.locator('#grid .card .th').first.click(); page.wait_for_timeout(300); page.locator('#rBack').click(); page.wait_for_timeout(500)
+            if not page.locator('#grid .card').count(): errs.append('drugi powrót nie działa')
             if page.evaluate("document.body.classList.contains('land')||document.body.classList.contains('carside')||window.__imm[window.__imm.length-1]"): errs.append('po powrocie zostaje układ filmu')
         print(w,low,high,'BŁĄD '+'; '.join(errs) if errs else 'OK',info['box'],info['side']); bad+=errs; ctx.close()
     browser.close()

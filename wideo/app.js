@@ -574,7 +574,7 @@
   const main = $('#main');
 
   /* warstwy (arkusz, wyszukiwarka na telefonie): przycisk Wstecz najpierw zamyka warstwę */
-  let layer = null, pushed = 0, curKey = '', keyN = 0;
+  let layer = null, pushed = 0, curKey = '', keyN = 0, films = 0, leaving = 0;
   const snaps = new Map();
   function openLayer(close) { layer = { close }; try { history.pushState(Object.assign({}, history.state, { layer: 1 }), ''); } catch (e) { /* bez historii */ } }
   function closeLayer(after) { if (!layer) { if (after) after(); return; } layer.after = after; history.back(); }
@@ -627,6 +627,11 @@
     snaps.set(curKey, { items, nextTok, chInfo, top: g.scrollTop });
     if (snaps.size > 20) snaps.delete(snaps.keys().next().value);
   }
+  /* „Wróć” z dużego widoku: od razu do listy, z której zaczęło się oglądanie, choćby po kilku filmach z rzędu */
+  function leaveWatch() {
+    clearTimeout(leaving); if (!films || pushed < films) { go('home', null, true); return; }
+    history.go(-films); leaving = setTimeout(() => { if (view.name === 'watch') go('home', null, true); }, 700);
+  }
   function goBack() { if (pushed > 0) history.back(); else go('home', null, true); }
 
   function go(name, arg, replace, key) {
@@ -640,7 +645,9 @@
     view = { name, arg: arg == null ? null : arg };
     curKey = key || Date.now() + '-' + (++keyN);
     if (!replace) pushed++;
-    const st = { v: name, a: view.arg, k: curKey };
+    clearTimeout(leaving);
+    films = name !== 'watch' ? 0 : replace ? Math.max(1, films) : films + 1;
+    const st = { v: name, a: view.arg, k: curKey, w: films, p: pushed };
     try { if (replace) history.replaceState(st, ''); else history.pushState(st, ''); } catch (e) { /* bez historii */ }
     document.querySelectorAll('#nav button').forEach((b) => b.classList.toggle('on', b.dataset.v === (name === 'channels' ? 'subs' : name) || (b.dataset.v === 'me' && ['history', 'playlists', 'liked', 'queue'].includes(name))));
     if (name === 'watch') { openWatch(arg); return; }
@@ -739,7 +746,7 @@
   window.onPip = (on) => { document.body.classList.toggle('pip', !!on); setTimeout(() => { if (view.name === 'watch') layoutWatch(); }, 150); };
   window.addEventListener('popstate', (e) => {
     if (layer) { const l = layer; layer = null; l.close(); if (l.after) l.after(); return; }
-    const s = e.state; if (s && s.v) { pushed = Math.max(0, pushed - 1); go(s.v, s.a, true, s.k); }
+    const s = e.state; if (s && s.v) { pushed = s.p == null ? Math.max(0, pushed - 1) : s.p; films = s.w || 0; go(s.v, s.a, true, s.k); }
   });
   /* zakładka „Ty”: konto, historia, listy i ustawienia (telefon) */
   function renderMe() {
@@ -1040,7 +1047,7 @@
       const land = !pip && innerWidth > innerHeight && (mob || (coarse.matches && innerWidth >= 800 && innerHeight <= (landOn ? 760 : 640)));
       /* obok filmu lista następnych, gdy jest na nią miejsce; na telefonie same przyciski */
       const free = innerWidth - innerHeight * 16 / 9, side = land && (free >= 230 || Math.min(screen.width, screen.height) > 480), lw = side ? Math.round(Math.min(420, Math.max(236, free, innerWidth * 0.23))) : 0;
-      landOn = land; document.body.classList.toggle('land', land); document.body.classList.toggle('carside', side); w.style.setProperty('--lw', lw + 'px'); nativeCall('immersive', land);
+      landOn = land; document.body.classList.toggle('land', land); document.body.classList.toggle('carside', side); w.classList.toggle('narrow', side && lw < 330); w.style.setProperty('--lw', lw + 'px'); nativeCall('immersive', land);
       w.classList.toggle('wide', !mob && !land && !pip && main.clientWidth > 900);
       let aw = side ? innerWidth - lw : land ? innerWidth - 104 : pip ? main.clientWidth : $('.pcol').clientWidth, ah = land ? innerHeight : pip ? main.clientHeight : mob ? main.clientHeight * 0.6 : main.clientHeight - 120;
       const pw = Math.min(aw, Math.max(ah, 120) * 16 / 9);
@@ -1097,7 +1104,7 @@
         </div>
         <div class="desc" id="vd"></div></div></div>`;
     else main.innerHTML = `<div id="watch" class="watch">
-      <div class="wl"><div class="pcol"><div class="rail"><button class="hib" id="rBack" title="${T('Wróć')}">${ICO.down}</button></div><div id="pbox" class="pbox"><div id="player"></div></div>
+      <div class="wl"><div class="pcol"><div class="rail"><button class="hib" id="rBack" title="${T('Wróć')}" aria-label="${T('Wróć')}">${ICO.back}<span>${T('Wróć')}</span></button></div><div id="pbox" class="pbox"><div id="player"></div></div>
         <div class="rail">${[['rNext', 'next', 'Następny film'], ['rLater', 'later', 'Do obejrzenia'], ['rQ', 'queue', 'Do kolejki'], ['rShare', 'share', 'Udostępnij'], ['rCast', 'cast', 'Prześlij na telewizor']].map(([id, i, l]) => `<button class="hib" id="${id}" title="${T(l)}" aria-label="${T(l)}">${ICO[i]}</button>`).join('')}</div></div>
       <div class="info">
         <div class="row">
@@ -1131,7 +1138,7 @@
     $('#wRate').onchange = (e) => { store.set('rate', +e.target.value); try { player.setPlaybackRate(+e.target.value); } catch (er) { /* odtwarzacz niegotowy */ } };
     $('#wCopy').onclick = () => (tv ? copy('https://youtu.be/' + curVideo.id) : share(curVideo));
     if (!tv) {
-      $('#rBack').onclick = goBack; $('#rNext').onclick = playNext; $('#rQ').onclick = () => addQueue(curVideo); $('#rShare').onclick = () => share(curVideo); $('#rCast').onclick = openCast;
+      $('#rBack').onclick = leaveWatch; $('#rNext').onclick = playNext; $('#rQ').onclick = () => addQueue(curVideo); $('#rShare').onclick = () => share(curVideo); $('#rCast').onclick = openCast;
       $('#rLater').onclick = () => $('#wLater').click();
       $('#vav').onclick = () => $('#vch').click();
       $('#vd').onclick = (e) => { if (!e.target.closest('a')) toggleDesc(); }; $('#vdm').onclick = toggleDesc;
