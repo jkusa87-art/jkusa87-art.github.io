@@ -4,6 +4,7 @@ import { t, setLang, detectLang, getLang, translatePage, NAMES } from "./i18n.js
 import { host } from "./bridge.js";
 import { askSignature } from "./signature.js";
 import { bakeMarkups, screenLines, quadsRect, listSavedMarkups, updateSavedMarkup } from "./markups.js";
+import { parsePageSelection, assertRotationEditable, rotateDocumentPages } from "./page-rotation.js";
 import { createRecoveryStore, createNativeRecoveryStore, newRecoveryId, recoveryName, recoveryUI } from "./recovery.js";
 
 globalThis.pdfjsLib = pdfjsLib;
@@ -33,6 +34,8 @@ applyTheme();
 setLang(detectLang(settings.lang));
 translatePage();
 for (const [code, name] of Object.entries(NAMES)) $("setLang").add(new Option(name, code));
+$("setLang").value = settings.lang;
+$("setTheme").value = settings.theme;
 $("findInput").placeholder = t("findPlaceholder");
 if (settings.night && settings.sepia) settings.sepia = false;
 body.classList.toggle("night", !!settings.night);
@@ -799,7 +802,7 @@ function buildThumbs() {
       el.innerHTML = `<div class="ph" style="width:${w}px;height:${h}px"></div><div>${i}</div>`;
       el.onclick = () => {
         pdfViewer.currentPageNumber = i;
-        if (matchMedia("(max-width: 760px)").matches) $("sidebar").hidden = true;
+        if (matchMedia("(max-width: 900px)").matches) $("sidebar").hidden = true;
       };
       box.append(el);
       thumbObserver.observe(el);
@@ -856,7 +859,7 @@ async function buildOutline() {
         e.preventDefault();
         if (it.dest) linkService.goToDestination(it.dest);
         else if (it.url) host.connected ? host.send({ cmd: "link", url: it.url }) : window.open(it.url);
-        if (matchMedia("(max-width: 760px)").matches) $("sidebar").hidden = true;
+        if (matchMedia("(max-width: 900px)").matches) $("sidebar").hidden = true;
       };
       row.append(tw, a);
       li.append(row);
@@ -1419,7 +1422,7 @@ function markBookmark(n) {
 }
 function goPage(n) {
   pdfViewer.currentPageNumber = n;
-  if (matchMedia("(max-width: 760px)").matches) { $("sidebar").hidden = true; $("btnSidebar").classList.remove("on"); }
+  if (matchMedia("(max-width: 900px)").matches) { $("sidebar").hidden = true; $("btnSidebar").classList.remove("on"); }
 }
 
 // ───────── lista wyników wyszukiwania ─────────
@@ -1494,7 +1497,7 @@ function resultItem(page, idx, raw, a, b) {
   return el;
 }
 async function goToMatch(page, idx) {
-  if (matchMedia("(max-width: 760px)").matches) { $("sidebar").hidden = true; $("btnSidebar").classList.remove("on"); }
+  if (matchMedia("(max-width: 900px)").matches) { $("sidebar").hidden = true; $("btnSidebar").classList.remove("on"); }
   pdfViewer.scrollPageIntoView({ pageNumber: page });
   for (let tries = 0; tries < 40; tries++) {
     const div = pdfViewer.getPageView(page - 1)?.div;
@@ -2044,24 +2047,148 @@ async function showSavedMarks() {
   } catch (e) { console.error(e); $("savedMarksStatus").textContent = t("saveFailed", { e: e.message || e }); }
 }
 
-// ───────── menu i okna ─────────
-function toggleMenu(show) {
-  const m = $("moreMenu");
-  const open = show ?? m.hidden;
-  if (!open) return void (m.hidden = true);
-  m.hidden = false;
-  const r = $("btnMore").getBoundingClientRect();
-  m.style.top = r.bottom + 6 + "px";
-  m.style.right = Math.max(8, innerWidth - r.right) + "px";
+// Persistent page rotation is staged as an unsaved document edit.
+async function showPageRotation() {
+  if (!pdfDoc || saving || switching) return;
+  if (!customMarksAllowed) return toast(t("rotationProtected"), 7000);
+  const owner = activeTab, dlg = $("dlgRotatePages");
+  $("rotationPages").value = String(pdfViewer.currentPageNumber);
+  $("rotationDirection").value = "90";
+  $("rotationError").textContent = "";
+  dlg.returnValue = "cancel";
+  const form = dlg.querySelector("form");
+  form.onsubmit = e => {
+    if (e.submitter?.value !== "apply") return;
+    try { parsePageSelection($("rotationPages").value, pdfDoc.numPages); }
+    catch { e.preventDefault(); $("rotationError").textContent = t("rotationInvalid"); }
+  };
+  dlg.addEventListener("close", async () => {
+    if (dlg.returnValue !== "apply" || owner !== activeTab || !pdfDoc || saving || switching) return;
+    let selected;
+    try { selected = parsePageSelection($("rotationPages").value, pdfDoc.numPages); }
+    catch { return toast(t("rotationInvalid")); }
+    const delta = Number($("rotationDirection").value);
+    const priorPos = currentPos();
+    saving = true; body.inert = true;
+    try {
+      await assertRotationEditable(doc.data);
+      const old = await documentBytes();
+      if (!old || activeTab !== owner) return;
+      const oldDirty = dirty;
+      const next = await rotateDocumentPages(old, selected, delta);
+      owner.pos = { ...priorPos, rotation: 0 };
+      owner.data = next; owner.dirty = true;
+      if (!(await loadDoc(owner))) {
+        owner.pos = priorPos; owner.data = old; owner.dirty = oldDirty;
+        await loadDoc(owner);
+        return;
+      }
+      if (settings.recovery) await storeRecovery(owner, next);
+      toast(t("rotationStaged"), 5000);
+    } catch (e) {
+      console.error(e);
+      toast(e.code === "PAKER_ROTATION_PROTECTED" ? t("rotationProtected") : t("saveFailed", { e: e.message || e }), 7000);
+    } finally { saving = false; body.inert = false; }
+  }, { once: true });
+  dlg.showModal();
 }
-$("btnMore").onclick = e => { e.stopPropagation(); toggleMenu(); };
-document.addEventListener("click", e => { if (!e.target.closest("#moreMenu")) toggleMenu(false); });
+
+// ───────── menu i okna ─────────
+// Jedna instancja nawigacji, jeden stan i listenery także po obrocie ekranu.
+const compactHeader = matchMedia("(max-width: 900px)");
+function placeNavigation() {
+  const nav = $("navGroup");
+  const focus = nav.contains(document.activeElement) ? document.activeElement : null;
+  if (compactHeader.matches) $("compactNav").append(nav);
+  else $("docTitle").after(nav);
+  focus?.focus({ preventScroll: true });
+}
+compactHeader.addEventListener("change", placeNavigation);
+placeNavigation();
+// Above the compact breakpoint, translated action labels are optional; icons
+// and SDK buttons are never allowed to extend outside the actual header.
+function fitHeader() {
+  const toolbar = $("toolbar");
+  toolbar.classList.remove("hide-labels");
+  if (toolbar.scrollWidth > toolbar.clientWidth + 1) toolbar.classList.add("hide-labels");
+}
+const headerObserver = new ResizeObserver(fitHeader);
+headerObserver.observe($("toolbar"));
+for (const item of $("toolbar").children) if (item.id !== "docTitle") headerObserver.observe(item);
+fitHeader();
+
+
+function positionMenu() {
+  const m = $("moreMenu"), b = $("btnMore");
+  const r = b.getBoundingClientRect();
+  const top = r.bottom + 6;
+  m.style.top = top + "px";
+  m.style.right = (compactHeader.matches ? 8 : Math.max(8, innerWidth - r.right)) + "px";
+  m.style.maxWidth = Math.max(0, innerWidth - parseFloat(m.style.right) - 8) + "px";
+  m.style.maxHeight = Math.max(0, innerHeight - top - 8) + "px";
+  // A long translation or landscape orientation must not move the menu off screen.
+  if (m.getBoundingClientRect().left < 8) {
+    m.style.right = "8px";
+    m.style.maxWidth = Math.max(0, innerWidth - 16) + "px";
+  }
+}
+function toggleMenu(show, restoreFocus = false) {
+  const m = $("moreMenu"), b = $("btnMore");
+  const open = show ?? m.hidden;
+  m.hidden = !open;
+  b.setAttribute("aria-expanded", String(open));
+  if (!open) {
+    if (restoreFocus) b.focus({ preventScroll: true });
+    return;
+  }
+  positionMenu();
+  m.scrollTop = 0;
+  [...m.querySelectorAll("button")].find(el => el.offsetWidth && !el.disabled)?.focus({ preventScroll: true });
+}
+$("btnMore").onclick = e => { e.stopPropagation(); toggleMenu(undefined, true); };
+document.addEventListener("click", e => {
+  if (!e.target.closest("#moreMenu") && !e.target.closest("#btnMore")) {
+    toggleMenu(false);
+  }
+});
+function closePakerOverlay() {
+  for (const [popup, button] of [["paker-set", "paker-settings"], ["paker-lang-pop", "paker-lang"], ["paker-fav-tip", "paker-fav"]]) {
+    if ($(popup)) { $(button).click(); $(button).focus({ preventScroll: true }); return true; }
+  }
+  return false;
+}
+window.addEventListener("resize", () => {
+  // WebView can report a late resize when handling touch or system chrome.
+  // Preserve the open menu; recompute its bounds without moving focus.
+  if (!$("moreMenu").hidden) positionMenu();
+  closePakerOverlay();
+});
+// Escape works even on the welcome screen; do not also change the selected PDF tool.
+window.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if (!$("moreMenu").hidden) { toggleMenu(false, true); e.preventDefault(); e.stopImmediatePropagation(); }
+  else if (closePakerOverlay()) { e.preventDefault(); e.stopImmediatePropagation(); }
+}, true);
+$("moreMenu").addEventListener("keydown", e => {
+  const buttons = [...$("moreMenu").querySelectorAll("button")].filter(el => el.offsetWidth && !el.disabled);
+  if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key) || !buttons.length) return;
+  const i = buttons.indexOf(document.activeElement);
+  const next = e.key === "Home" ? 0 : e.key === "End" ? buttons.length - 1 :
+    (i + (e.key === "ArrowDown" ? 1 : -1) + buttons.length) % buttons.length;
+  buttons[next].focus();
+  e.preventDefault(); e.stopPropagation();
+});
 $("moreMenu").addEventListener("click", async e => {
-  const act = e.target.closest("button")?.dataset.act;
-  if (!act) return;
-  toggleMenu(false);
+  const button = e.target.closest("button");
+  const act = button?.dataset.act, proxy = button?.dataset.proxy;
+  if (!act && !proxy) return;
+  toggleMenu(false, true);
+  // Wywołaj dokładnie tę samą akcję co na pasku, bez kopiowania logiki zapisu/drukowania.
+  if (proxy) { $(proxy).click(); return; }
   switch (act) {
     case "rotate": pdfViewer.pagesRotation = (pdfViewer.pagesRotation + 90) % 360; break;
+    case "rotateLeft": pdfViewer.pagesRotation = (pdfViewer.pagesRotation + 270) % 360; break;
+    case "rotateDocument": await showPageRotation(); break;
     case "night": case "sepia": {
       const on = !settings[act];
       settings.night = act === "night" && on;
@@ -2141,6 +2268,7 @@ $("setLang").onchange = e => {
   settings.lang = e.target.value; saveSettings();
   setLang(detectLang(settings.lang));
   translatePage();
+  fitHeader();
   $("findInput").placeholder = t("findPlaceholder");
   renderRecent();
   host.send({ cmd: "settings", lang: getLang() });
@@ -2184,7 +2312,7 @@ window.addEventListener("keydown", e => {
     if (e.shiftKey) openSibling(step); else cycleTab(step);
     return;
   }
-  if (inField || e.target.closest?.("dialog")) return;
+  if (inField || e.target.closest?.("dialog, #moreMenu, button, #paker-set, #paker-lang-pop")) return;
   if (!e.defaultPrevented && mod && (k === "z" || k === "y") && pdfViewer.annotationEditorMode === ED.NONE) {
     e.preventDefault(); runHistory(k === "y" || e.shiftKey); return;
   }
@@ -2202,6 +2330,16 @@ window.addEventListener("keydown", e => {
 });
 
 // ───────── program-gospodarz ─────────
+host.on("defaultResult", m => {
+  toast(t(m.ok ? "defaultSet" : "defaultFailed"), 5000);
+});
+host.on("uiScale", m => {
+  const scale = Number(m.value);
+  if (Number.isFinite(scale) && scale >= 0.5 && scale <= 3) {
+    document.documentElement.style.setProperty("--ui-scale", String(scale));
+    fitHeader();
+  }
+});
 host.on("info", m => {
   hostInfo = { ...hostInfo, ...m };
   body.classList.toggle("store", !!m.store);
@@ -2283,7 +2421,31 @@ host.on("noSibling", m => toast(t(m.step > 0 ? "noNextFile" : "noPrevFile"), 350
 host.on("fileSaved", m => toast(t("saved", { n: m.name })));
 host.on("speakDone", () => { const r = hostSpeakResolve; hostSpeakResolve = null; r?.(); });
 host.on("speakError", () => { const r = hostSpeakResolve; hostSpeakResolve = null; stopSpeak(); r?.(); toast(t("noVoices"), 5000); });
-host.on("menu", m => { if (m.action === "back" && !$("findbar").hidden) closeFind(); });
+let handlingBack = false;
+host.on("menu", async m => {
+  if (m.action !== "back") return;
+  if (closePakerOverlay()) return;
+  const dlg = [...document.querySelectorAll("dialog[open]")].at(-1);
+  if (dlg) {
+    // Uruchom tę samą ścieżkę anulowania co Escape, również dla modalnych okien PDF.js.
+    if (dlg.dispatchEvent(new Event("cancel", { cancelable: true }))) dlg.close("cancel");
+    return;
+  }
+  if (!$("moreMenu").hidden) { toggleMenu(false, true); return; }
+  if (!ctxMenu.hidden) { hideCtx(); return; }
+  if (presenting) { stopPresentation(); return; }
+  if (fullscreen) { setFullscreen(false); return; }
+  if (snap) { exitSnap(); return; }
+  if (!$("findbar").hidden) { closeFind(); return; }
+  if (!$("sidebar").hidden && pdfDoc) { $("btnSidebar").click(); return; }
+  if (pdfDoc && currentTool !== "select") { selectTool("select"); return; }
+  if (switching || saving || handlingBack) return;
+  handlingBack = true;
+  try {
+    if (pdfDoc) await closeDocument();
+    else if (await confirmAll()) host.send({ cmd: "closeConfirmed" });
+  } finally { handlingBack = false; }
+});
 
 const RECENT_SHOWN = 3;   // standard Paker: domyślnie 3 pozycje, reszta po rozwinięciu
 let recentExpanded = false;

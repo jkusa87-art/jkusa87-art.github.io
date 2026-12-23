@@ -291,8 +291,8 @@
       "uninstallKey": "Paker",
       "exe": "Paker.exe",
       "icon": "https://jkusa87-art.github.io/img/paker.png",
-      "page": "https://jkusa87-art.github.io/",
-      "web": "https://jkusa87-art.github.io/Paker/",
+      "page": "https://pakersoft.com/",
+      "web": "https://pakersoft.com/Paker/",
       "category": "biuro",
       "android": {
         "package": "io.github.jkusa87art.paker",
@@ -398,8 +398,8 @@
       "uninstallKey": "PakerReader",
       "exe": "PakerReader.exe",
       "icon": "https://jkusa87-art.github.io/img/pdf-reader.png",
-      "page": "https://jkusa87-art.github.io/",
-      "web": "https://jkusa87-art.github.io/pdf-reader/",
+      "page": "https://pakersoft.com/",
+      "web": "https://pakersoft.com/pdf-reader/",
       "category": "biuro",
       "android": {
         "package": "io.github.jkusa87art.pakerreader",
@@ -503,8 +503,8 @@
       "uninstallKey": "PakerOffice",
       "exe": "Office by Paker.exe",
       "icon": "https://jkusa87-art.github.io/img/office.png",
-      "page": "https://jkusa87-art.github.io/",
-      "web": "https://jkusa87-art.github.io/Office-by-Paker/",
+      "page": "https://pakersoft.com/",
+      "web": "https://pakersoft.com/Office-by-Paker/",
       "category": "biuro",
       "android": {
         "package": "io.github.jkusa87art.office",
@@ -607,8 +607,8 @@
       "exe": "PakerEditor.exe",
       "icon": "https://jkusa87-art.github.io/img/pdf-editor.png",
       "anim": "https://jkusa87-art.github.io/img/pdf-editor-anim.webp",
-      "page": "https://jkusa87-art.github.io/",
-      "web": "https://jkusa87-art.github.io/pdf-editor/",
+      "page": "https://pakersoft.com/",
+      "web": "https://pakersoft.com/pdf-editor/",
       "category": "biuro",
       "android": {
         "package": "io.github.jkusa87art.pakereditor",
@@ -712,8 +712,8 @@
       "uninstallKey": "PakerPDF",
       "exe": "PakerPDF.exe",
       "icon": "https://jkusa87-art.github.io/img/print-to-pdf.png",
-      "page": "https://jkusa87-art.github.io/",
-      "web": "https://jkusa87-art.github.io/print-to-pdf/",
+      "page": "https://pakersoft.com/",
+      "web": "https://pakersoft.com/print-to-pdf/",
       "category": "biuro",
       "android": {
         "package": "io.github.jkusa87art.printtopdf",
@@ -814,8 +814,8 @@
       "uninstallKey": "PakerWiFiScanner",
       "exe": "WiFi Scanner by Paker.exe",
       "icon": "https://jkusa87-art.github.io/img/wifi-scanner.png",
-      "page": "https://jkusa87-art.github.io/WiFi-Scanner-by-Paker/",
-      "web": "https://jkusa87-art.github.io/WiFi-Scanner-by-Paker/",
+      "page": "https://pakersoft.com/WiFi-Scanner-by-Paker/",
+      "web": "https://pakersoft.com/WiFi-Scanner-by-Paker/",
       "category": "narzedzia",
       "android": {
         "package": "io.github.jkusa87art.wifiscanner",
@@ -1110,8 +1110,8 @@
       "uninstallKey": "PakerQR",
       "exe": "QR by Paker.exe",
       "icon": "https://jkusa87-art.github.io/img/qr.png",
-      "page": "https://jkusa87-art.github.io/QR-by-Paker/",
-      "web": "https://jkusa87-art.github.io/QR-by-Paker/",
+      "page": "https://pakersoft.com/QR-by-Paker/",
+      "web": "https://pakersoft.com/QR-by-Paker/",
       "category": "narzedzia",
       "android": {
         "package": "io.github.jkusa87art.qr",
@@ -1213,7 +1213,7 @@
       "uninstallKey": "PakerIPScanner",
       "exe": "PakerIPScanner.exe",
       "icon": "https://jkusa87-art.github.io/img/ip-scanner.png",
-      "page": "https://jkusa87-art.github.io/",
+      "page": "https://pakersoft.com/",
       "category": "narzedzia",
       "about": {
         "pl": "Znajduje urządzenia w sieci: adresy IP i MAC, nazwy, producentów i otwarte porty. Wykrywa nowe urządzenia, budzi komputery przez sieć (Wake-on-LAN) i eksportuje wyniki do Excela. Skanuj tylko własne sieci.",
@@ -1309,8 +1309,8 @@
       "exe": "Remote Help by Paker.exe",
       "icon": "https://jkusa87-art.github.io/img/remote.png",
       "anim": "https://jkusa87-art.github.io/img/remote-anim.webp",
-      "page": "https://jkusa87-art.github.io/Remote-by-Paker/",
-      "web": "https://jkusa87-art.github.io/Remote-by-Paker/",
+      "page": "https://pakersoft.com/Remote-by-Paker/",
+      "web": "https://pakersoft.com/Remote-by-Paker/",
       "category": "narzedzia",
       "android": {
         "package": "io.github.jkusa87art.remote",
@@ -1610,7 +1610,7 @@
       "uninstallKey": "PakerCleaner",
       "exe": "Cleaner Pro by Paker.exe",
       "icon": "https://jkusa87-art.github.io/img/cleaner-pro.png",
-      "page": "https://jkusa87-art.github.io/",
+      "page": "https://pakersoft.com/",
       "category": "narzedzia",
       "about": {
         "pl": "Darmowy zamiennik CCleanera: czyści pliki tymczasowe i rejestr (z kopią zapasową), zarządza autostartem i programami, usuwa dodatki z przeglądarek, blokuje reklamy, wyłącza telemetrię i powiadomienia oraz usuwa zbędne aplikacje Windows. Bez konta.",
@@ -1706,7 +1706,7 @@
       "exe": "SystemRepair.exe",
       "icon": "https://jkusa87-art.github.io/img/system-repair.png?v=2",
       "anim": "https://jkusa87-art.github.io/img/system-repair-anim.webp?v=2",
-      "page": "https://jkusa87-art.github.io/",
+      "page": "https://pakersoft.com/",
       "category": "narzedzia",
       "platforms": {
         "pl": "Windows 10 / 11",
@@ -1879,8 +1879,8 @@
       "uninstallKey": "PakerBatteryInfo",
       "exe": "Battery Info by Paker.exe",
       "icon": "https://jkusa87-art.github.io/img/battery-info.png",
-      "page": "https://jkusa87-art.github.io/Battery-Info-by-Paker/",
-      "web": "https://jkusa87-art.github.io/Battery-Info-by-Paker/",
+      "page": "https://pakersoft.com/Battery-Info-by-Paker/",
+      "web": "https://pakersoft.com/Battery-Info-by-Paker/",
       "category": "narzedzia",
       "android": {
         "package": "pl.paker.batteryinfo",
@@ -1979,8 +1979,8 @@
       "uninstallKey": "PakerHardCheck",
       "exe": "HardCheck.exe",
       "icon": "https://jkusa87-art.github.io/img/hardcheck.png",
-      "page": "https://jkusa87-art.github.io/",
-      "web": "https://jkusa87-art.github.io/hardcheck/",
+      "page": "https://pakersoft.com/",
+      "web": "https://pakersoft.com/hardcheck/",
       "category": "narzedzia",
       "android": {
         "package": "io.github.jkusa87art.hardcheck",
@@ -2074,7 +2074,7 @@
         "zh": "浏览器工具:通过 USB 调试扫描手机,移除预装应用、广告和追踪器。"
       },
       "webOnly": true,
-      "web": "https://jkusa87-art.github.io/debloat-pro/",
+      "web": "https://pakersoft.com/debloat-pro/",
       "icon": "https://jkusa87-art.github.io/img/debloat-pro.png",
       "category": "narzedzia",
       "platforms": {
@@ -2150,7 +2150,7 @@
       },
       "webOnly": true,
       "sitePage": true,
-      "web": "https://jkusa87-art.github.io/ai-security/#windows",
+      "web": "https://pakersoft.com/ai-security/#windows",
       "icon": "https://pakersoft.com/img/security.png",
       "category": "narzedzia",
       "section": "bezpieczenstwo",
@@ -2245,7 +2245,7 @@
       "silentArgs": "/S",
       "uninstallKey": "PakerPhoneBackup",
       "exe": "Phone Backup by Paker.exe",
-      "web": "https://jkusa87-art.github.io/phone-backup/",
+      "web": "https://pakersoft.com/phone-backup/",
       "icon": "https://jkusa87-art.github.io/img/phone-backup.png",
       "category": "narzedzia",
       "android": {
@@ -2323,7 +2323,7 @@
         "tr": "Tarayıcı aracı: Xbox, PS3, PS4, PS5 ve Switch kumandalarını test edin ve kalibre edin – kayma, ölü bölge, analog aralığı, tetikler, titreşim.",
         "zh": "浏览器工具:测试和校准 Xbox、PS3、PS4、PS5 和 Switch 手柄——漂移、死区、摇杆范围、扳机和震动。"
       },
-      "web": "https://jkusa87-art.github.io/Gamepad-Calibration-by-Paker/",
+      "web": "https://pakersoft.com/Gamepad-Calibration-by-Paker/",
       "icon": "https://jkusa87-art.github.io/img/gamepad-calibration.png",
       "category": "narzedzia",
       "repo": "jkusa87-art/Gamepad-Calibration-by-Paker",
@@ -2507,7 +2507,7 @@
       "exe": "IPTV by Paker.exe",
       "icon": "https://jkusa87-art.github.io/img/iptv.png",
       "anim": "https://jkusa87-art.github.io/img/iptv-anim.webp",
-      "page": "https://jkusa87-art.github.io/IPTV-by-Paker/",
+      "page": "https://pakersoft.com/IPTV-by-Paker/",
       "category": "multimedia",
       "android": {
         "package": "io.github.jkusa87art.iptv",
@@ -2551,7 +2551,7 @@
         "mac-x86": "IPTV-macOS-Intel.dmg"
       },
       "privacy": "https://github.com/jkusa87-art/IPTV-by-Paker/blob/main/PRIVACY.md",
-      "web": "https://jkusa87-art.github.io/IPTV-by-Paker/",
+      "web": "https://pakersoft.com/IPTV-by-Paker/",
       "section": "multimedia"
     },
     {
@@ -2613,7 +2613,7 @@
       "exe": "Radio by Paker.exe",
       "icon": "https://jkusa87-art.github.io/img/radio.png",
       "anim": "https://jkusa87-art.github.io/img/radio-anim.webp",
-      "page": "https://jkusa87-art.github.io/Radio-by-Paker/",
+      "page": "https://pakersoft.com/Radio-by-Paker/",
       "category": "multimedia",
       "android": {
         "package": "io.github.jkusa87art.radio",
@@ -2657,7 +2657,7 @@
         "mac-x86": "Radio-macOS-Intel.dmg"
       },
       "privacy": "https://github.com/jkusa87-art/Radio-by-Paker/blob/main/PRIVACY.md",
-      "web": "https://jkusa87-art.github.io/Radio-by-Paker/",
+      "web": "https://pakersoft.com/Radio-by-Paker/",
       "section": "multimedia"
     },
     {
@@ -2832,7 +2832,7 @@
       },
       "icon": "https://jkusa87-art.github.io/img/video.png",
       "anim": "https://jkusa87-art.github.io/img/video-anim.webp",
-      "web": "https://jkusa87-art.github.io/wideo/",
+      "web": "https://pakersoft.com/wideo/",
       "category": "multimedia",
       "about": {
         "pl": "Odtwarzacz lokalny Windows działa bez logowania i internetu. Skojarzenia plików wybiera użytkownik w ustawieniach Windows. Obsługa płyt bez gwarancji odtwarzania zabezpieczonych nośników; fizyczne CD/DVD nie były testowane w CI. W trybie online aplikacja desktopowa ma przełączaną blokadę żądań reklamowych, która nie gwarantuje usunięcia wszystkich reklam YouTube.",
@@ -2871,7 +2871,7 @@
       "silentArgs": "/S",
       "uninstallKey": "PakerVideo",
       "exe": "PakerPlayer.exe",
-      "page": "https://jkusa87-art.github.io/wideo/",
+      "page": "https://pakersoft.com/wideo/",
       "android": {
         "package": "io.github.jkusa87art.video",
         "asset": "Video-Android.apk"
@@ -2949,7 +2949,7 @@
       "exe": "Audio i Plyty by Paker.exe",
       "icon": "https://jkusa87-art.github.io/img/audio-discs.png",
       "anim": "https://jkusa87-art.github.io/img/audio-discs-anim.webp",
-      "page": "https://jkusa87-art.github.io/Audio-Discs-by-Paker/",
+      "page": "https://pakersoft.com/Audio-Discs-by-Paker/",
       "category": "multimedia",
       "about": {
         "pl": "Włóż płytę CD – program sam pobierze nazwy utworów i okładkę, zgra płytę do wybranego formatu i sprawdzi ją w AccurateRip. Przeciągnij pliki, żeby je przekonwertować albo nagrać na płytę z danymi, Audio CD lub MP3 do auta. Tworzy i nagrywa obrazy ISO, kopiuje płyty, czyści płyty RW i drukuje okładki do pudełek. W przeglądarce działa konwerter audio. Edytor tagów z odtwarzaczem, test powierzchni starych płyt i ratowanie plików z porysowanych płyt. Płyty DVD-Video z filmów z telefonu do zwykłego odtwarzacza. Pendrive startowy z ISO (Windows, Linux).",
@@ -2984,7 +2984,7 @@
         "zh": "Windows · Android · 网页（转换器、标签）"
       },
       "privacy": "https://github.com/jkusa87-art/Audio-Discs-by-Paker/blob/main/PRIVACY.md",
-      "web": "https://jkusa87-art.github.io/Audio-Discs-by-Paker/",
+      "web": "https://pakersoft.com/Audio-Discs-by-Paker/",
       "android": {
         "package": "io.github.jkusa87art.audiodiscs",
         "asset": "Audio-Discs-Android.apk"
@@ -3050,7 +3050,7 @@
       "exe": "Photo by Paker.exe",
       "icon": "https://jkusa87-art.github.io/img/photo.png",
       "anim": "https://jkusa87-art.github.io/img/photo-anim.webp",
-      "page": "https://jkusa87-art.github.io/Photo-by-Paker/",
+      "page": "https://pakersoft.com/Photo-by-Paker/",
       "category": "multimedia",
       "android": {
         "package": "io.github.jkusa87art.photo",
@@ -3094,7 +3094,7 @@
         "mac-x86": "Photo-macOS-Intel.dmg"
       },
       "privacy": "https://github.com/jkusa87-art/Photo-by-Paker/blob/main/PRIVACY.md",
-      "web": "https://jkusa87-art.github.io/Photo-by-Paker/",
+      "web": "https://pakersoft.com/Photo-by-Paker/",
       "section": "multimedia"
     },
     {
@@ -3255,7 +3255,7 @@
         "zh": "从 A 排到 K。每次翻 1 张或 3 张,无限撤销。"
       },
       "game": "pasjans",
-      "web": "https://jkusa87-art.github.io/gry/#pasjans",
+      "web": "https://pakersoft.com/gry/#pasjans",
       "icon": "https://jkusa87-art.github.io/gry/img/pasjans.png",
       "category": "rozrywka",
       "group": {
@@ -3330,7 +3330,7 @@
         "zh": "1、2 或 4 种花色的蜘蛛纸牌。"
       },
       "game": "pajak",
-      "web": "https://jkusa87-art.github.io/gry/#pajak",
+      "web": "https://pakersoft.com/gry/#pajak",
       "icon": "https://jkusa87-art.github.io/gry/img/pajak.png",
       "category": "rozrywka",
       "group": {
@@ -3405,7 +3405,7 @@
         "zh": "动脑型纸牌——四个空当,没有暗牌。"
       },
       "game": "freecell",
-      "web": "https://jkusa87-art.github.io/gry/#freecell",
+      "web": "https://pakersoft.com/gry/#freecell",
       "icon": "https://jkusa87-art.github.io/gry/img/freecell.png",
       "category": "rozrywka",
       "group": {
@@ -3480,7 +3480,7 @@
         "zh": "四人吃墩游戏——三名对手由电脑操控。"
       },
       "game": "kierki",
-      "web": "https://jkusa87-art.github.io/gry/#kierki",
+      "web": "https://pakersoft.com/gry/#kierki",
       "icon": "https://jkusa87-art.github.io/gry/img/kierki.png",
       "category": "rozrywka",
       "group": {
@@ -3555,7 +3555,7 @@
         "zh": "将点数之和为 13 的两张牌配对,清空金字塔。"
       },
       "game": "piramida",
-      "web": "https://jkusa87-art.github.io/gry/#piramida",
+      "web": "https://pakersoft.com/gry/#piramida",
       "icon": "https://jkusa87-art.github.io/gry/img/piramida.png",
       "category": "rozrywka",
       "group": {
@@ -3630,7 +3630,7 @@
         "zh": "打出比底牌大一或小一的牌——连击越长,得分越多。"
       },
       "game": "tripeaks",
-      "web": "https://jkusa87-art.github.io/gry/#tripeaks",
+      "web": "https://pakersoft.com/gry/#tripeaks",
       "icon": "https://jkusa87-art.github.io/gry/img/tripeaks.png",
       "category": "rozrywka",
       "group": {
@@ -3705,7 +3705,7 @@
         "zh": "与庄家对战二十一点:要牌、停牌或加倍。"
       },
       "game": "oko",
-      "web": "https://jkusa87-art.github.io/gry/#oko",
+      "web": "https://pakersoft.com/gry/#oko",
       "icon": "https://jkusa87-art.github.io/gry/img/oko.png",
       "category": "rozrywka",
       "group": {
@@ -3780,7 +3780,7 @@
         "zh": "轻松的纸牌游戏——翻开纸牌,赢走整副牌。"
       },
       "game": "wojna",
-      "web": "https://jkusa87-art.github.io/gry/#wojna",
+      "web": "https://pakersoft.com/gry/#wojna",
       "icon": "https://jkusa87-art.github.io/gry/img/wojna.png",
       "category": "rozrywka",
       "group": {
@@ -3855,7 +3855,7 @@
         "zh": "与电脑对战的经典游戏,另有五子连珠大棋盘。"
       },
       "game": "kolko",
-      "web": "https://jkusa87-art.github.io/gry/#kolko",
+      "web": "https://pakersoft.com/gry/#kolko",
       "icon": "https://jkusa87-art.github.io/gry/img/kolko.png",
       "category": "rozrywka",
       "group": {
@@ -3930,7 +3930,7 @@
         "zh": "投下棋子,任意方向连成四子即胜。"
       },
       "game": "czworki",
-      "web": "https://jkusa87-art.github.io/gry/#czworki",
+      "web": "https://pakersoft.com/gry/#czworki",
       "icon": "https://jkusa87-art.github.io/gry/img/czworki.png",
       "category": "rozrywka",
       "group": {
@@ -4005,7 +4005,7 @@
         "zh": "布置你的舰队,猜出敌舰藏在哪里。"
       },
       "game": "statki",
-      "web": "https://jkusa87-art.github.io/gry/#statki",
+      "web": "https://pakersoft.com/gry/#statki",
       "icon": "https://jkusa87-art.github.io/gry/img/statki.png",
       "category": "rozrywka",
       "group": {
@@ -4080,7 +4080,7 @@
         "zh": "与电脑对弈跳棋,三个难度。"
       },
       "game": "warcaby",
-      "web": "https://jkusa87-art.github.io/gry/#warcaby",
+      "web": "https://pakersoft.com/gry/#warcaby",
       "icon": "https://jkusa87-art.github.io/gry/img/warcaby.png",
       "category": "rozrywka",
       "group": {
@@ -4155,7 +4155,7 @@
         "zh": "支持王车易位、吃过路兵和升变的国际象棋。电脑有三个难度。"
       },
       "game": "szachy",
-      "web": "https://jkusa87-art.github.io/gry/#szachy",
+      "web": "https://pakersoft.com/gry/#szachy",
       "icon": "https://jkusa87-art.github.io/gry/img/szachy.png",
       "category": "rozrywka",
       "group": {
@@ -4230,7 +4230,7 @@
         "zh": "三个难度,第一次点击永远安全。"
       },
       "game": "saper",
-      "web": "https://jkusa87-art.github.io/gry/#saper",
+      "web": "https://pakersoft.com/gry/#saper",
       "icon": "https://jkusa87-art.github.io/gry/img/saper.png",
       "category": "rozrywka",
       "group": {
@@ -4305,7 +4305,7 @@
         "zh": "三个难度,支持笔记,每题都有唯一解。"
       },
       "game": "sudoku",
-      "web": "https://jkusa87-art.github.io/gry/#sudoku",
+      "web": "https://pakersoft.com/gry/#sudoku",
       "icon": "https://jkusa87-art.github.io/gry/img/sudoku.png",
       "category": "rozrywka",
       "group": {
@@ -4380,7 +4380,7 @@
         "zh": "经典“乌龟”布局和适合手机的小布局,支持提示和洗牌。"
       },
       "game": "mahjong",
-      "web": "https://jkusa87-art.github.io/gry/#mahjong",
+      "web": "https://pakersoft.com/gry/#mahjong",
       "icon": "https://jkusa87-art.github.io/gry/img/mahjong.png",
       "category": "rozrywka",
       "group": {
@@ -4455,7 +4455,7 @@
         "zh": "滑动并合并方块,直到得到 2048。"
       },
       "game": "2048",
-      "web": "https://jkusa87-art.github.io/gry/#2048",
+      "web": "https://pakersoft.com/gry/#2048",
       "icon": "https://jkusa87-art.github.io/gry/img/2048.png",
       "category": "rozrywka",
       "group": {
@@ -4530,7 +4530,7 @@
         "zh": "把塔移到另一根柱子上,大盘永远不能压在小盘上。"
       },
       "game": "hanoi",
-      "web": "https://jkusa87-art.github.io/gry/#hanoi",
+      "web": "https://pakersoft.com/gry/#hanoi",
       "icon": "https://jkusa87-art.github.io/gry/img/hanoi.png",
       "category": "rozrywka",
       "group": {
@@ -4605,7 +4605,7 @@
         "zh": "点击会切换一个格子及其相邻格子。把整个棋盘全部关掉。"
       },
       "game": "lights",
-      "web": "https://jkusa87-art.github.io/gry/#lights",
+      "web": "https://pakersoft.com/gry/#lights",
       "icon": "https://jkusa87-art.github.io/gry/img/lights.png",
       "category": "rozrywka",
       "group": {
@@ -4680,7 +4680,7 @@
         "zh": "根据每行每列旁的数字填充格子。"
       },
       "game": "nonogram",
-      "web": "https://jkusa87-art.github.io/gry/#nonogram",
+      "web": "https://pakersoft.com/gry/#nonogram",
       "icon": "https://jkusa87-art.github.io/gry/img/nonogram.png",
       "category": "rozrywka",
       "group": {
@@ -4755,7 +4755,7 @@
         "zh": "填入 1–9 的数字,组成给定的和,且不得重复。"
       },
       "game": "kakuro",
-      "web": "https://jkusa87-art.github.io/gry/#kakuro",
+      "web": "https://pakersoft.com/gry/#kakuro",
       "icon": "https://jkusa87-art.github.io/gry/img/kakuro.png",
       "category": "rozrywka",
       "group": {
@@ -4830,7 +4830,7 @@
         "zh": "翻开纸牌找出成对的牌。三种棋盘大小。"
       },
       "game": "memory",
-      "web": "https://jkusa87-art.github.io/gry/#memory",
+      "web": "https://pakersoft.com/gry/#memory",
       "icon": "https://jkusa87-art.github.io/gry/img/memory.png",
       "category": "rozrywka",
       "group": {
@@ -4905,7 +4905,7 @@
         "zh": "用互不交叉的线连接相同颜色的点。"
       },
       "game": "flow",
-      "web": "https://jkusa87-art.github.io/gry/#flow",
+      "web": "https://pakersoft.com/gry/#flow",
       "icon": "https://jkusa87-art.github.io/gry/img/flow.png",
       "category": "rozrywka",
       "group": {
@@ -4980,7 +4980,7 @@
         "zh": "根据提示小钉破解隐藏的颜色密码。"
       },
       "game": "mastermind",
-      "web": "https://jkusa87-art.github.io/gry/#mastermind",
+      "web": "https://pakersoft.com/gry/#mastermind",
       "icon": "https://jkusa87-art.github.io/gry/img/mastermind.png",
       "category": "rozrywka",
       "group": {
@@ -5055,7 +5055,7 @@
         "zh": "在机会用完前猜出字母。"
       },
       "game": "wisielec",
-      "web": "https://jkusa87-art.github.io/gry/#wisielec",
+      "web": "https://pakersoft.com/gry/#wisielec",
       "icon": "https://jkusa87-art.github.io/gry/img/wisielec.png",
       "category": "rozrywka",
       "group": {
@@ -5130,7 +5130,7 @@
         "zh": "猜出波兰语单词——颜色会提示哪些字母正确。"
       },
       "game": "wordle",
-      "web": "https://jkusa87-art.github.io/gry/#wordle",
+      "web": "https://pakersoft.com/gry/#wordle",
       "icon": "https://jkusa87-art.github.io/gry/img/wordle.png",
       "category": "rozrywka",
       "group": {
@@ -5205,7 +5205,7 @@
         "zh": "用波兰语线索完成一个小型填字游戏。"
       },
       "game": "krzyzowka",
-      "web": "https://jkusa87-art.github.io/gry/#krzyzowka",
+      "web": "https://pakersoft.com/gry/#krzyzowka",
       "icon": "https://jkusa87-art.github.io/gry/img/krzyzowka.png",
       "category": "rozrywka",
       "group": {
@@ -5280,7 +5280,7 @@
         "zh": "在方格中找出列表里的每个单词。"
       },
       "game": "wyszukiwanie",
-      "web": "https://jkusa87-art.github.io/gry/#wyszukiwanie",
+      "web": "https://pakersoft.com/gry/#wyszukiwanie",
       "icon": "https://jkusa87-art.github.io/gry/img/wyszukiwanie.png",
       "category": "rozrywka",
       "group": {
@@ -5355,7 +5355,7 @@
         "zh": "控制蛇吃掉食物,避开墙壁和自己的身体。"
       },
       "game": "waz",
-      "web": "https://jkusa87-art.github.io/gry/#waz",
+      "web": "https://pakersoft.com/gry/#waz",
       "icon": "https://jkusa87-art.github.io/gry/img/waz.png",
       "category": "rozrywka",
       "group": {
@@ -5430,7 +5430,7 @@
         "zh": "将下落的方块堆成完整的行。"
       },
       "game": "tetris",
-      "web": "https://jkusa87-art.github.io/gry/#tetris",
+      "web": "https://pakersoft.com/gry/#tetris",
       "icon": "https://jkusa87-art.github.io/gry/img/tetris.png",
       "category": "rozrywka",
       "group": {
@@ -5505,7 +5505,7 @@
         "zh": "用挡板反弹小球,击碎砖块。"
       },
       "game": "breakout",
-      "web": "https://jkusa87-art.github.io/gry/#breakout",
+      "web": "https://pakersoft.com/gry/#breakout",
       "icon": "https://jkusa87-art.github.io/gry/img/breakout.png",
       "category": "rozrywka",
       "group": {
@@ -5580,7 +5580,7 @@
         "zh": "经典挡板对决,先得七分者胜。"
       },
       "game": "pong",
-      "web": "https://jkusa87-art.github.io/gry/#pong",
+      "web": "https://pakersoft.com/gry/#pong",
       "icon": "https://jkusa87-art.github.io/gry/img/pong.png",
       "category": "rozrywka",
       "group": {
@@ -5655,7 +5655,7 @@
         "zh": "在外星人抵达底部前将它们一波波击落。"
       },
       "game": "invaders",
-      "web": "https://jkusa87-art.github.io/gry/#invaders",
+      "web": "https://pakersoft.com/gry/#invaders",
       "icon": "https://jkusa87-art.github.io/gry/img/invaders.png",
       "category": "rozrywka",
       "group": {
@@ -5730,7 +5730,7 @@
         "zh": "点击扇动翅膀,在水管之间穿行。"
       },
       "game": "flappy",
-      "web": "https://jkusa87-art.github.io/gry/#flappy",
+      "web": "https://pakersoft.com/gry/#flappy",
       "icon": "https://jkusa87-art.github.io/gry/img/flappy.png",
       "category": "rozrywka",
       "group": {
@@ -5805,7 +5805,7 @@
         "zh": "沿着平台向上跳,别掉下去。"
       },
       "game": "doodle",
-      "web": "https://jkusa87-art.github.io/gry/#doodle",
+      "web": "https://pakersoft.com/gry/#doodle",
       "icon": "https://jkusa87-art.github.io/gry/img/doodle.png",
       "category": "rozrywka",
       "group": {
@@ -5880,7 +5880,7 @@
         "zh": "保卫基地,每关摧毁 20 辆敌方坦克。砖墙可被击碎,钢墙不行。"
       },
       "game": "tanki",
-      "web": "https://jkusa87-art.github.io/gry/#tanki",
+      "web": "https://pakersoft.com/gry/#tanki",
       "icon": "https://jkusa87-art.github.io/gry/img/tanki.png",
       "category": "rozrywka",
       "group": {
@@ -5955,7 +5955,7 @@
         "zh": "叛变的机器人占领了仓库。找到门禁卡,从出口逃离。每一关都不一样。"
       },
       "game": "labirynt",
-      "web": "https://jkusa87-art.github.io/gry/#labirynt",
+      "web": "https://pakersoft.com/gry/#labirynt",
       "icon": "https://jkusa87-art.github.io/gry/img/labirynt.png",
       "category": "rozrywka",
       "group": {
@@ -6030,7 +6030,7 @@
         "zh": "带领 Paker 女巫抵达每关终点的传送门。踩扁机器人,收集金币和道具。"
       },
       "game": "przygoda",
-      "web": "https://jkusa87-art.github.io/gry/#przygoda",
+      "web": "https://pakersoft.com/gry/#przygoda",
       "icon": "https://jkusa87-art.github.io/gry/img/przygoda.png",
       "category": "rozrywka",
       "group": {
@@ -6105,7 +6105,7 @@
         "zh": "外星人成波来袭,排成编队并俯冲攻击你的战机。全部击落即可进入下一关。"
       },
       "game": "galaktyka",
-      "web": "https://jkusa87-art.github.io/gry/#galaktyka",
+      "web": "https://pakersoft.com/gry/#galaktyka",
       "icon": "https://jkusa87-art.github.io/gry/img/galaktyka.png",
       "category": "rozrywka",
       "group": {
@@ -6180,7 +6180,7 @@
         "zh": "驰骋沙漠、夜城、森林与雪地。避开车辆,在时间耗尽前抵达检查点。"
       },
       "game": "wyscig",
-      "web": "https://jkusa87-art.github.io/gry/#wyscig",
+      "web": "https://pakersoft.com/gry/#wyscig",
       "icon": "https://jkusa87-art.github.io/gry/img/wyscig.png",
       "category": "rozrywka",
       "group": {
@@ -6255,7 +6255,7 @@
         "zh": "杀穿叛变机器人基地。八方向射击,从胶囊中获取武器,摧毁首领核心。"
       },
       "game": "komando",
-      "web": "https://jkusa87-art.github.io/gry/#komando",
+      "web": "https://pakersoft.com/gry/#komando",
       "icon": "https://jkusa87-art.github.io/gry/img/komando.png",
       "category": "rozrywka",
       "group": {
@@ -6330,7 +6330,7 @@
         "zh": "Paker 女巫深入地下城。清除房间里的怪物,在宝箱中找到钥匙,击败每层的守卫。"
       },
       "game": "lochy",
-      "web": "https://jkusa87-art.github.io/gry/#lochy",
+      "web": "https://pakersoft.com/gry/#lochy",
       "icon": "https://jkusa87-art.github.io/gry/img/lochy.png",
       "category": "rozrywka",
       "group": {
@@ -6405,7 +6405,7 @@
         "zh": "Paker 女巫炸毁箱子。放置炸弹、击败敌人、找到隐藏的出口,并收集更多炸弹、更大范围和更快速度的升级。"
       },
       "game": "bomby",
-      "web": "https://jkusa87-art.github.io/gry/#bomby",
+      "web": "https://pakersoft.com/gry/#bomby",
       "icon": "https://jkusa87-art.github.io/gry/img/bomby.png",
       "category": "rozrywka",
       "group": {
@@ -6480,7 +6480,7 @@
         "zh": "Paker 女巫守卫传送门。沿路建造魔法塔并升级,抵御 15 波机器人进攻,其中包括首领。"
       },
       "game": "wieze",
-      "web": "https://jkusa87-art.github.io/gry/#wieze",
+      "web": "https://pakersoft.com/gry/#wieze",
       "icon": "https://jkusa87-art.github.io/gry/img/wieze.png",
       "category": "rozrywka",
       "group": {
@@ -6555,7 +6555,7 @@
         "zh": "Paker 女巫骑着扫帚飞越夜空。收集星星,躲避高塔、蝙蝠和雷暴,集满 12 颗星后可释放魔法冲刺。"
       },
       "game": "miotla",
-      "web": "https://jkusa87-art.github.io/gry/#miotla",
+      "web": "https://pakersoft.com/gry/#miotla",
       "icon": "https://jkusa87-art.github.io/gry/img/miotla.png",
       "category": "rozrywka",
       "group": {
@@ -6671,8 +6671,8 @@
       "exe": "IMEI by Paker.exe",
       "icon": "https://jkusa87-art.github.io/img/imei.png?v=2",
       "anim": "https://jkusa87-art.github.io/img/imei-anim.webp?v=2",
-      "page": "https://jkusa87-art.github.io/IMEI-by-Paker/",
-      "web": "https://jkusa87-art.github.io/IMEI-by-Paker/",
+      "page": "https://pakersoft.com/IMEI-by-Paker/",
+      "web": "https://pakersoft.com/IMEI-by-Paker/",
       "category": "narzedzia",
       "android": {
         "package": "io.github.jkusa87art.imei",
@@ -6769,7 +6769,7 @@
       ],
       "icon": "https://pakersoft.com/img/termo-s0-40-original-f01.png",
       "anim": "https://pakersoft.com/img/termo-s0-40-original-anim.webp",
-      "web": "https://jkusa87-art.github.io/termo/"
+      "web": "https://pakersoft.com/termo/"
     },
     {
       "id": "notepad",
@@ -6781,8 +6781,8 @@
       "uninstallKey": "PakerNotepad",
       "exe": "Notepad by Paker.exe",
       "icon": "https://pakersoft.com/img/notepad-original-f01.png",
-      "page": "https://jkusa87-art.github.io/Notepad-by-Paker/",
-      "web": "https://jkusa87-art.github.io/Notepad-by-Paker/",
+      "page": "https://pakersoft.com/Notepad-by-Paker/",
+      "web": "https://pakersoft.com/Notepad-by-Paker/",
       "about": {
         "pl": "Szybki edytor tekstu z kartami, numerami wierszy, szukaniem i zamianą (także wyrażenia regularne) oraz rozpoznawaniem kodowania. Działa też na Androidzie i w przeglądarce.",
         "en": "Fast text editor with tabs, line numbers, find and replace (regular expressions too) and encoding detection. Also on Android and in the browser.",
@@ -6891,8 +6891,8 @@
       "uninstallKey": "PakerBackup",
       "exe": "Backup by Paker.exe",
       "icon": "https://pakersoft.com/img/backup-original-f01.png",
-      "page": "https://jkusa87-art.github.io/Backup-by-Paker/",
-      "web": "https://jkusa87-art.github.io/Backup-by-Paker/",
+      "page": "https://pakersoft.com/Backup-by-Paker/",
+      "web": "https://pakersoft.com/Backup-by-Paker/",
       "about": {
         "pl": "Kopie zapasowe plików i folderów: przyrostowe kopiowanie tylko zmian, weryfikacja sum kontrolnych, przywracanie i dziennik. Na Androidzie i w przeglądarce: archiwum ZIP wybranych plików.",
         "en": "Backups of files and folders: incremental copying of changes only, checksum verification, restore and a log. On Android and in the browser: a ZIP archive of chosen files.",
@@ -7004,8 +7004,8 @@
       "uninstallKey": "PakerSpeedtest",
       "exe": "Speedtest by Paker.exe",
       "icon": "https://pakersoft.com/img/speedtest-original-f01.png",
-      "page": "https://jkusa87-art.github.io/Speedtest-by-Paker/",
-      "web": "https://jkusa87-art.github.io/Speedtest-by-Paker/",
+      "page": "https://pakersoft.com/Speedtest-by-Paker/",
+      "web": "https://pakersoft.com/Speedtest-by-Paker/",
       "about": {
         "pl": "Test prędkości internetu: pobieranie, wysyłanie, opóźnienie i drgania (jitter), do tego ping do wybranych serwerów, sprawdzanie DNS i adresu IP oraz historia wyników. Na komputerze także trasa (traceroute).",
         "en": "Internet speed test: download, upload, latency and jitter, plus ping to chosen servers, DNS and IP address checks and a results history. On the computer also traceroute.",
@@ -7114,23 +7114,23 @@
       "uninstallKey": "PakerBooks",
       "exe": "Books by Paker.exe",
       "icon": "https://pakersoft.com/img/books-original-f01.png",
-      "page": "https://jkusa87-art.github.io/Books-by-Paker/",
-      "web": "https://jkusa87-art.github.io/Books-by-Paker/",
+      "page": "https://pakersoft.com/Books-by-Paker/",
+      "web": "https://pakersoft.com/Books-by-Paker/",
       "about": {
-        "pl": "Czytnik e-booków: EPUB, FB2, komiksy CBZ i pliki tekstowe, z biblioteką, spisem treści, zakładkami, zapamiętywaniem miejsca, wyborem czcionki i motywu. Działa też na Androidzie i w przeglądarce.",
-        "en": "E-book reader: EPUB, FB2, CBZ comics and text files, with a library, table of contents, bookmarks, remembered position, and font and theme choice. Also on Android and in the browser.",
-        "de": "E-Book-Reader: EPUB, FB2, CBZ-Comics und Textdateien, mit Bibliothek, Inhaltsverzeichnis, Lesezeichen, gemerkter Position sowie Schrift- und Designwahl. Auch für Android und im Browser.",
-        "fr": "Lecteur d’e-books : EPUB, FB2, bandes dessinées CBZ et fichiers texte, avec bibliothèque, table des matières, signets, position mémorisée, choix de la police et du thème. Aussi sur Android et dans le navigateur.",
-        "es": "Lector de libros electrónicos: EPUB, FB2, cómics CBZ y archivos de texto, con biblioteca, índice, marcadores, posición recordada y elección de fuente y tema. También en Android y en el navegador.",
-        "it": "Lettore di e-book: EPUB, FB2, fumetti CBZ e file di testo, con libreria, indice, segnalibri, posizione ricordata e scelta di carattere e tema. Anche su Android e nel browser.",
-        "pt": "Leitor de e-books: EPUB, FB2, quadrinhos CBZ e arquivos de texto, com biblioteca, sumário, marcadores, posição lembrada e escolha de fonte e tema. Também no Android e no navegador.",
-        "nl": "E-boekenlezer: EPUB, FB2, CBZ-strips en tekstbestanden, met bibliotheek, inhoudsopgave, bladwijzers, onthouden positie en keuze van lettertype en thema. Ook op Android en in de browser.",
-        "cs": "Čtečka e-knih: EPUB, FB2, komiksy CBZ a textové soubory, s knihovnou, obsahem, záložkami, zapamatovanou pozicí a volbou písma a motivu. Také pro Android a v prohlížeči.",
-        "sk": "Čítačka e-kníh: EPUB, FB2, komiksy CBZ a textové súbory, s knižnicou, obsahom, záložkami, zapamätanou pozíciou a voľbou písma a motívu. Aj pre Android a v prehliadači.",
-        "uk": "Читалка е-книг: EPUB, FB2, комікси CBZ і текстові файли, з бібліотекою, змістом, закладками, запам’ятовуванням місця та вибором шрифту й теми. Також на Android і в браузері.",
-        "ru": "Читалка электронных книг: EPUB, FB2, комиксы CBZ и текстовые файлы, с библиотекой, оглавлением, закладками, запоминанием места и выбором шрифта и темы. Также на Android и в браузере.",
-        "tr": "E-kitap okuyucu: EPUB, FB2, CBZ çizgi romanlar ve metin dosyaları; kitaplık, içindekiler, yer imleri, hatırlanan konum, yazı tipi ve tema seçimi ile. Android’de ve tarayıcıda da.",
-        "zh": "电子书阅读器：支持 EPUB、FB2、CBZ 漫画和文本文件，带书库、目录、书签、记忆阅读位置以及字体和主题选择。也支持 Android 和浏览器。"
+        "pl": "Czytnik e-booków i audiobooków (MP3, M4B): EPUB, PDF, FB2, komiksy CBZ i pliki tekstowe, z biblioteką, spisem treści, zakładkami, zapamiętywaniem miejsca, wyborem czcionki i motywu. Działa też na Androidzie i w przeglądarce.",
+        "en": "E-book reader and audiobook player (MP3, M4B): EPUB, PDF, FB2, CBZ comics and text files, with a library, table of contents, bookmarks, remembered position, and font and theme choice. Also on Android and in the browser.",
+        "de": "E-Book-Reader und Hörbuch-Player (MP3, M4B): EPUB, PDF, FB2, CBZ-Comics und Textdateien, mit Bibliothek, Inhaltsverzeichnis, Lesezeichen, gemerkter Position sowie Schrift- und Designwahl. Auch für Android und im Browser.",
+        "fr": "Lecteur d’e-books et de livres audio (MP3, M4B) : EPUB, PDF, FB2, bandes dessinées CBZ et fichiers texte, avec bibliothèque, table des matières, signets, position mémorisée, choix de la police et du thème. Aussi sur Android et dans le navigateur.",
+        "es": "Lector de libros electrónicos y audiolibros (MP3, M4B): EPUB, PDF, FB2, cómics CBZ y archivos de texto, con biblioteca, índice, marcadores, posición recordada y elección de fuente y tema. También en Android y en el navegador.",
+        "it": "Lettore di e-book e audiolibri (MP3, M4B): EPUB, PDF, FB2, fumetti CBZ e file di testo, con libreria, indice, segnalibri, posizione ricordata e scelta di carattere e tema. Anche su Android e nel browser.",
+        "pt": "Leitor de e-books e audiolivros (MP3, M4B): EPUB, PDF, FB2, quadrinhos CBZ e arquivos de texto, com biblioteca, sumário, marcadores, posição lembrada e escolha de fonte e tema. Também no Android e no navegador.",
+        "nl": "E-boekenlezer en luisterboekspeler (MP3, M4B): EPUB, PDF, FB2, CBZ-strips en tekstbestanden, met bibliotheek, inhoudsopgave, bladwijzers, onthouden positie en keuze van lettertype en thema. Ook op Android en in de browser.",
+        "cs": "Čtečka e-knih a přehrávač audioknih (MP3, M4B): EPUB, PDF, FB2, komiksy CBZ a textové soubory, s knihovnou, obsahem, záložkami, zapamatovanou pozicí a volbou písma a motivu. Také pro Android a v prohlížeči.",
+        "sk": "Čítačka e-kníh a prehrávač audiokníh (MP3, M4B): EPUB, PDF, FB2, komiksy CBZ a textové súbory, s knižnicou, obsahom, záložkami, zapamätanou pozíciou a voľbou písma a motívu. Aj pre Android a v prehliadači.",
+        "uk": "Читалка е-книг і плеєр аудіокниг (MP3, M4B): EPUB, PDF, FB2, комікси CBZ і текстові файли, з бібліотекою, змістом, закладками, запам’ятовуванням місця та вибором шрифту й теми. Також на Android і в браузері.",
+        "ru": "Читалка электронных книг и плеер аудиокниг (MP3, M4B): EPUB, PDF, FB2, комиксы CBZ и текстовые файлы, с библиотекой, оглавлением, закладками, запоминанием места и выбором шрифта и темы. Также на Android и в браузере.",
+        "tr": "E-kitap okuyucu ve sesli kitap oynatıcı (MP3, M4B): EPUB, PDF, FB2, CBZ çizgi romanlar ve metin dosyaları; kitaplık, içindekiler, yer imleri, hatırlanan konum, yazı tipi ve tema seçimi ile. Android’de ve tarayıcıda da.",
+        "zh": "电子书阅读器和有声书播放器（MP3、M4B）：支持 EPUB、PDF、FB2、CBZ 漫画和文本文件，带书库、目录、书签、记忆阅读位置以及字体和主题选择。也支持 Android 和浏览器。"
       },
       "platforms": {
         "pl": "Windows · Android · Linux · przeglądarka",
@@ -7186,20 +7186,20 @@
         "zh": "打开任何电子书"
       },
       "description": {
-        "pl": "Czytnik e-booków: EPUB, FB2, komiksy CBZ i pliki tekstowe, z biblioteką, spisem treści, zakładkami, zapamiętywaniem miejsca, wyborem czcionki i motywu. Działa też na Androidzie i w przeglądarce.",
-        "en": "E-book reader: EPUB, FB2, CBZ comics and text files, with a library, table of contents, bookmarks, remembered position, and font and theme choice. Also on Android and in the browser.",
-        "de": "E-Book-Reader: EPUB, FB2, CBZ-Comics und Textdateien, mit Bibliothek, Inhaltsverzeichnis, Lesezeichen, gemerkter Position sowie Schrift- und Designwahl. Auch für Android und im Browser.",
-        "fr": "Lecteur d’e-books : EPUB, FB2, bandes dessinées CBZ et fichiers texte, avec bibliothèque, table des matières, signets, position mémorisée, choix de la police et du thème. Aussi sur Android et dans le navigateur.",
-        "es": "Lector de libros electrónicos: EPUB, FB2, cómics CBZ y archivos de texto, con biblioteca, índice, marcadores, posición recordada y elección de fuente y tema. También en Android y en el navegador.",
-        "it": "Lettore di e-book: EPUB, FB2, fumetti CBZ e file di testo, con libreria, indice, segnalibri, posizione ricordata e scelta di carattere e tema. Anche su Android e nel browser.",
-        "pt": "Leitor de e-books: EPUB, FB2, quadrinhos CBZ e arquivos de texto, com biblioteca, sumário, marcadores, posição lembrada e escolha de fonte e tema. Também no Android e no navegador.",
-        "nl": "E-boekenlezer: EPUB, FB2, CBZ-strips en tekstbestanden, met bibliotheek, inhoudsopgave, bladwijzers, onthouden positie en keuze van lettertype en thema. Ook op Android en in de browser.",
-        "cs": "Čtečka e-knih: EPUB, FB2, komiksy CBZ a textové soubory, s knihovnou, obsahem, záložkami, zapamatovanou pozicí a volbou písma a motivu. Také pro Android a v prohlížeči.",
-        "sk": "Čítačka e-kníh: EPUB, FB2, komiksy CBZ a textové súbory, s knižnicou, obsahom, záložkami, zapamätanou pozíciou a voľbou písma a motívu. Aj pre Android a v prehliadači.",
-        "uk": "Читалка е-книг: EPUB, FB2, комікси CBZ і текстові файли, з бібліотекою, змістом, закладками, запам’ятовуванням місця та вибором шрифту й теми. Також на Android і в браузері.",
-        "ru": "Читалка электронных книг: EPUB, FB2, комиксы CBZ и текстовые файлы, с библиотекой, оглавлением, закладками, запоминанием места и выбором шрифта и темы. Также на Android и в браузере.",
-        "tr": "E-kitap okuyucu: EPUB, FB2, CBZ çizgi romanlar ve metin dosyaları; kitaplık, içindekiler, yer imleri, hatırlanan konum, yazı tipi ve tema seçimi ile. Android’de ve tarayıcıda da.",
-        "zh": "电子书阅读器：支持 EPUB、FB2、CBZ 漫画和文本文件，带书库、目录、书签、记忆阅读位置以及字体和主题选择。也支持 Android 和浏览器。"
+        "pl": "Czytnik e-booków i audiobooków (MP3, M4B): EPUB, PDF, FB2, komiksy CBZ i pliki tekstowe, z biblioteką, spisem treści, zakładkami, zapamiętywaniem miejsca, wyborem czcionki i motywu. Działa też na Androidzie i w przeglądarce.",
+        "en": "E-book reader and audiobook player (MP3, M4B): EPUB, PDF, FB2, CBZ comics and text files, with a library, table of contents, bookmarks, remembered position, and font and theme choice. Also on Android and in the browser.",
+        "de": "E-Book-Reader und Hörbuch-Player (MP3, M4B): EPUB, PDF, FB2, CBZ-Comics und Textdateien, mit Bibliothek, Inhaltsverzeichnis, Lesezeichen, gemerkter Position sowie Schrift- und Designwahl. Auch für Android und im Browser.",
+        "fr": "Lecteur d’e-books et de livres audio (MP3, M4B) : EPUB, PDF, FB2, bandes dessinées CBZ et fichiers texte, avec bibliothèque, table des matières, signets, position mémorisée, choix de la police et du thème. Aussi sur Android et dans le navigateur.",
+        "es": "Lector de libros electrónicos y audiolibros (MP3, M4B): EPUB, PDF, FB2, cómics CBZ y archivos de texto, con biblioteca, índice, marcadores, posición recordada y elección de fuente y tema. También en Android y en el navegador.",
+        "it": "Lettore di e-book e audiolibri (MP3, M4B): EPUB, PDF, FB2, fumetti CBZ e file di testo, con libreria, indice, segnalibri, posizione ricordata e scelta di carattere e tema. Anche su Android e nel browser.",
+        "pt": "Leitor de e-books e audiolivros (MP3, M4B): EPUB, PDF, FB2, quadrinhos CBZ e arquivos de texto, com biblioteca, sumário, marcadores, posição lembrada e escolha de fonte e tema. Também no Android e no navegador.",
+        "nl": "E-boekenlezer en luisterboekspeler (MP3, M4B): EPUB, PDF, FB2, CBZ-strips en tekstbestanden, met bibliotheek, inhoudsopgave, bladwijzers, onthouden positie en keuze van lettertype en thema. Ook op Android en in de browser.",
+        "cs": "Čtečka e-knih a přehrávač audioknih (MP3, M4B): EPUB, PDF, FB2, komiksy CBZ a textové soubory, s knihovnou, obsahem, záložkami, zapamatovanou pozicí a volbou písma a motivu. Také pro Android a v prohlížeči.",
+        "sk": "Čítačka e-kníh a prehrávač audiokníh (MP3, M4B): EPUB, PDF, FB2, komiksy CBZ a textové súbory, s knižnicou, obsahom, záložkami, zapamätanou pozíciou a voľbou písma a motívu. Aj pre Android a v prehliadači.",
+        "uk": "Читалка е-книг і плеєр аудіокниг (MP3, M4B): EPUB, PDF, FB2, комікси CBZ і текстові файли, з бібліотекою, змістом, закладками, запам’ятовуванням місця та вибором шрифту й теми. Також на Android і в браузері.",
+        "ru": "Читалка электронных книг и плеер аудиокниг (MP3, M4B): EPUB, PDF, FB2, комиксы CBZ и текстовые файлы, с библиотекой, оглавлением, закладками, запоминанием места и выбором шрифта и темы. Также на Android и в браузере.",
+        "tr": "E-kitap okuyucu ve sesli kitap oynatıcı (MP3, M4B): EPUB, PDF, FB2, CBZ çizgi romanlar ve metin dosyaları; kitaplık, içindekiler, yer imleri, hatırlanan konum, yazı tipi ve tema seçimi ile. Android’de ve tarayıcıda da.",
+        "zh": "电子书阅读器和有声书播放器（MP3、M4B）：支持 EPUB、PDF、FB2、CBZ 漫画和文本文件，带书库、目录、书签、记忆阅读位置以及字体和主题选择。也支持 Android 和浏览器。"
       },
       "android": {
         "package": "io.github.jkusa87art.books",
@@ -7310,8 +7310,8 @@
       "uninstallKey": "PakerMonitor",
       "exe": "Monitor by Paker.exe",
       "icon": "https://pakersoft.com/img/monitor-original-f01.png",
-      "page": "https://jkusa87-art.github.io/Monitor-by-Paker/",
-      "web": "https://jkusa87-art.github.io/Monitor-by-Paker/",
+      "page": "https://pakersoft.com/Monitor-by-Paker/",
+      "web": "https://pakersoft.com/Monitor-by-Paker/",
       "about": {
         "pl": "Monitor temperatur, obciążenia, zegarów, wentylatorów, napięć i baterii: lista czujników, wykres na żywo, alarmy przegrzania, historia z eksportem do CSV i widżet na pulpicie. Windows korzysta z LibreHardwareMonitor, Linux z /sys, Android pokazuje to, co udostępnia system.",
         "en": "Monitor for temperatures, load, clocks, fans, voltages and battery: a sensor list, live chart, overheating alarms, history with CSV export and a desktop widget. Windows uses LibreHardwareMonitor, Linux reads /sys, Android shows what the system exposes.",
@@ -7420,7 +7420,7 @@
       "uninstallKey": "PakerDownloads",
       "exe": "Downloads by Paker.exe",
       "icon": "https://pakersoft.com/img/downloads-original-f01.png",
-      "page": "https://jkusa87-art.github.io/Downloads-by-Paker/",
+      "page": "https://pakersoft.com/Downloads-by-Paker/",
       "about": {
         "pl": "Menedżer pobierania: kilka połączeń naraz dla jednego pliku, wznawianie przerwanych pobierań, kolejka, limit prędkości, weryfikacja sumy SHA-256 i dodawanie wielu adresów naraz. Na Androidzie korzysta z systemowego menedżera pobierań. Na Windows i Linuxie także torrenty (linki magnet i pliki .torrent) oraz logowanie do serwisów z plikami w oknie programu.",
         "en": "Download manager: several connections for one file, resuming interrupted downloads, a queue, a speed limit, SHA-256 verification and adding many addresses at once. On Android it uses the system download manager. On Windows and Linux also torrents (magnet links and .torrent files) and signing in to file services inside the program.",
@@ -7529,8 +7529,8 @@
       "uninstallKey": "PakerCad",
       "exe": "CAD by Paker.exe",
       "icon": "https://pakersoft.com/img/cad-original-f01.png",
-      "page": "https://jkusa87-art.github.io/CAD-by-Paker/",
-      "web": "https://jkusa87-art.github.io/CAD-by-Paker/",
+      "page": "https://pakersoft.com/CAD-by-Paker/",
+      "web": "https://pakersoft.com/CAD-by-Paker/",
       "about": {
         "pl": "Przeglądarka rysunków 2D: DXF, Gerber, wiertła Excellon, HPGL/PLT i SVG. Przybliżanie, warstwy, pomiar odległości i zapis do PNG; kilka plików naraz jako nałożone warstwy (np. płytka PCB).",
         "en": "2D drawing viewer: DXF, Gerber, Excellon drill files, HPGL/PLT and SVG. Zoom, layers, distance measurement and PNG export; several files at once as stacked layers (e.g. a PCB).",
@@ -7639,8 +7639,8 @@
       "uninstallKey": "PakerSchematics",
       "exe": "Schematics by Paker.exe",
       "icon": "https://pakersoft.com/img/schematics.png",
-      "page": "https://jkusa87-art.github.io/Schematics-by-Paker/",
-      "web": "https://jkusa87-art.github.io/Schematics-by-Paker/",
+      "page": "https://pakersoft.com/Schematics-by-Paker/",
+      "web": "https://pakersoft.com/Schematics-by-Paker/",
       "about": {
         "pl": "Przeglądarka schematów laptopów, datasheetów i płyt boardview (PDF, BRD, BDV, BVR, CAD, ASC, CST, FZ, TVW). Kliknij element na schemacie, a program pokaże go na płycie – i odwrotnie.",
         "en": "Viewer for laptop schematics, datasheets and boardview files (PDF, BRD, BDV, BVR, CAD, ASC, CST, FZ, TVW). Click a part in the schematic and the app shows it on the board – and the other way round.",

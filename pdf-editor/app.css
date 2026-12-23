@@ -577,3 +577,21 @@ html.paker-bar body > #toolbar { padding-right: max(12px, env(safe-area-inset-ri
 /* palec przewija kartkę (tryb „Wskaźnik”); zaznaczony obiekt nadal się przesuwa */
 body.touch #ovLayer.m-select { touch-action: pan-x pan-y; }
 body.touch #ovLayer.m-select .ov.sel, body.touch #ovLayer.m-select .rh, body.touch #ovLayer.m-select .rot { touch-action: none; }
+
+/* ── telefon w poziomie: cała wysokość dla kartki, bez paska miniatur i podpisów (strony zmienia się strzałkami) ── */
+@media (orientation: landscape) and (max-height: 500px) {
+  :root { --bar-h: 44px; --foot: calc(var(--paker-ad-h, 0px) + env(safe-area-inset-bottom) + 40px); --strip: 0px; }
+  body.pageview #gridWrap { display: none; }
+  #tools, body.pageview #tools { left: 0; right: 0; top: auto; transform: none; height: 40px; padding: 2px 4px; bottom: calc(var(--paker-ad-h, 0px) + env(safe-area-inset-bottom)); border-radius: 0; border-width: 1px 0 0; box-shadow: none; justify-content: safe center; flex-direction: row; overflow-x: auto; }
+  button.tool, body.vbar button.tool { min-width: 44px; width: 44px; height: 36px; flex: none; }
+  button.tool span { display: none; }
+  body.pageview:not(.no-doc) #bigView, body.vbar.pageview:not(.no-doc) #bigView { left: 0; right: 0; bottom: var(--foot); padding: 38px 52px 0; }
+  #modeBar, body.vbar #modeBar { top: 0; left: 0; right: 0; transform: none; max-width: none; flex-direction: row; justify-content: safe center; border-width: 0 0 1px; border-radius: 0; box-shadow: none; height: 36px; box-sizing: border-box; overflow-x: auto; }
+  #modeBar button.mode, body.vbar #modeBar button.mode { width: auto; flex: none; flex-direction: row; padding: 3px 8px; white-space: nowrap; }
+  #modeBar button.mode span, body.vbar #modeBar button.mode span { display: inline; max-width: none; }
+  button.icon.big-nav { position: absolute; display: grid; place-items: center; width: 40px; height: 40px; min-width: 0; padding: 0; top: 45%; }
+  .big-nav svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  #bigPrev { left: 6px; } #bigNext, body.vbar #bigNext { right: 6px; }
+  #zoomBar, body.vbar #zoomBar { right: 6px; bottom: 2px; } #zoomBar #zoomFit { min-width: 48px; }
+  #bigInfo { left: 8px; right: auto; bottom: 6px; background: var(--bg); padding: 0 6px; border-radius: 6px; }
+}

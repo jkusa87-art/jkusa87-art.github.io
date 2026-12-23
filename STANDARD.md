@@ -107,7 +107,9 @@ Wszystkie programy, aplikacje i strony mają ten sam pasek okrągłych przycisk�
 - **Bez zbędnego menu „⋮”:** gdy wszystkie czynności są już przyciskami na ekranie, menu się nie pokazuje.
 - **Dół ekranu:** treść kończy się nad paskiem banerowym, nic nie jest ucięte.
 - **Ikony serwisów:** lista innych serwisów (np. w Wideo i Muzyce) pokazuje ich oryginalne ikony pobrane ze stron tych serwisów, a rysunek zastępczy tylko bez internetu.
-- **Strony i aplikacje webowe:** od prawej **tryb**, **język**, **dodaj do ulubionych** (gwiazdka; pokazuje skrót Ctrl+D / ⌘+D, bo przeglądarka nie pozwala dodać zakładki jednym kliknięciem).
+- **Strony i aplikacje webowe (telefon i komputer):** od prawej **koło zębate** z tym samym oknem ustawień co w programach (tryb i język) i **dodaj do ulubionych** (gwiazdka; pokazuje skrót Ctrl+D / ⌘+D, bo przeglądarka nie pozwala dodać zakładki jednym kliknięciem). Flagi i trybu nie ma już osobno w rogu.
+- **Nagłówek strony** zawiera tylko ikonę, nazwę i krótkie hasło. Dłuższy opis i przyciski są pod nim, na całą szerokość; na telefonie nic nie jest ściśnięte obok ikon.
+- **Pamięć podręczna strony (`sw.js`)** pobiera nową wersję w tle, a przy zmianie plików rośnie numer pamięci; inaczej telefon pokazuje starą stronę. PDF, HardCheck i Termo kopiuje na stronę `scripts/sync_web.py`.
 - Język: lista 14 języków z flagami , zawsze w tej samej kolejności, i pierwsza, domyślna pozycja „Język systemu”; tryb domyślnie „jak w systemie”. Program z większą liczbą tłumaczeń pokazuje w oknie tylko te 14.
 - W nagłówku zostaje wolne miejsce na pasek, także na telefonie. Własny pas pod ikony (do 560 px) mają tylko strony bez nagłówka.
 - Nowy program dołącza `paker-theme.js` i nie rysuje własnych przełączników motywu ani języka.
@@ -185,7 +187,7 @@ Wpis w `apps.json` ma pola: `id`, `name`, `nameEn`, `names`, `tagline`, `descrip
 - [ ] Okno ustawień zamyka przycisk „OK”
 - [ ] Program startuje w języku systemu, a gdy go nie ma na liście, po angielsku
 - [ ] Nazwa aplikacji jest lokalizowana w interfejsie, katalogu, instalatorze, systemie i ofertach sklepów (jeżeli są dostępne); angielski jako fallback, stabilne identyfikatory instalacji
-- [ ] Pasek w prawym górnym rogu: ustawienia (programy) / ulubione (web), tryb, język – okrągłe 36 px, to samo miejsce
+- [ ] Pasek w prawym górnym rogu: koło zębate, a w przeglądarce także gwiazdka – okrągłe 36 px, to samo miejsce
 - [ ] „Ostatnio otwierane” i podobne listy: 3 pozycje, reszta pod „Pokaż więcej”
 - [ ] Pasek banerowy na dole
 - [ ] Windows, Android (macOS, Linux tam, gdzie się da)
