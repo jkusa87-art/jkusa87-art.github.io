@@ -1195,7 +1195,7 @@
           }
         },
         onError: (e) => {
-          if (e.data === 101 || e.data === 150 || e.data === 152 || e.data === 153) {
+          if (e.data === 101 || (e.data >= 150 && e.data <= 159)) {
             if (desktop && window.paker.showYouTube) { ytPage(curVideo.id); return; } // ten sam film na stronie YouTube, w miejscu odtwarzacza
             const here = android && window.PakerAndroid.openYouTubePage;
             const ov = document.createElement('div'); ov.className = 'pover';

@@ -466,3 +466,7 @@ html.paker-app .gw .gear{display:none}html.paker-app .setm{position:fixed;top:56
 :root.dense #main>.grid .ci{gap:8px}:root.dense #main>.grid .ci b{font-size:13px;line-height:1.3}:root.dense #main>.grid .cm>*{font-size:12px}
 :root.dense #main>.grid .av{display:none}:root.dense #main>.grid .kb{width:32px;height:32px;margin:-6px -6px 0 0}
 :root.tiny #main>.grid .ci b{font-size:12px}:root.tiny #main>.grid .cm>*:nth-child(n+2){display:none}
+
+/* menu z boku: przewijanie bez szerokiego paska */
+.nav{scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
+:root.feed .nav{scrollbar-width:none}
