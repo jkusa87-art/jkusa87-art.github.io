@@ -28,7 +28,14 @@ with sync_playwright() as pw:
             return r.abort()
         page.route('**/*',route)
         page.add_init_script("localStorage.setItem('paker-lang','pl');localStorage.setItem('paker-video-welcomed','true');window.__imm=[];window.PakerAndroid={isTv:()=>false,immersive:(on)=>{window.__imm.push(!!on);},enterPip(){},setWatching(){},openUrl(){},openInBrave(){},setLang(){},setTheme(){}};")
-        page.goto(base,wait_until='domcontentloaded'); page.locator('#grid .card').first.wait_for(); page.locator('#grid .card .th').first.click(); page.locator('#pbox').wait_for()
+        page.goto(base,wait_until='domcontentloaded'); page.locator('#grid .card').first.wait_for()
+        row="(()=>{const c=[...document.querySelectorAll('#grid .card')].map(e=>Math.round(e.getBoundingClientRect().top));return c.filter(t=>t===c[0]).length})()"
+        cols=page.evaluate(row); first=page.evaluate("(()=>{const c=document.querySelector('#grid .card').getBoundingClientRect(),g=document.querySelector('#grid').getBoundingClientRect();return c.bottom<=g.bottom+1})()"); wide=page.evaluate('document.documentElement.scrollWidth>innerWidth')
+        if SHOT: page.screenshot(path=f'{SHOT}/home-{w}x{low}.png')
+        got=[]
+        for n in (3,5,6,0):
+            page.evaluate("n=>{localStorage.setItem('paker-video-cols',JSON.stringify(n));dispatchEvent(new Event('resize'))}",n); page.wait_for_timeout(200); got.append(page.evaluate(row))
+        page.locator('#grid .card .th').first.click(); page.locator('#pbox').wait_for()
         state=None; flips=0; seen=[]
         for _ in range(14):                                       # program chowa i pokazuje paski na polecenie strony, a okno zmienia wysokość
             page.wait_for_timeout(180); on=page.evaluate("window.__imm.length?window.__imm[window.__imm.length-1]:false")
@@ -38,6 +45,8 @@ with sync_playwright() as pw:
           return {box:r('#pbox'),side:r('.side'),nx:document.querySelectorAll('#next .card').length,cards:[...document.querySelectorAll('#next .card')].filter(c=>c.getClientRects().length&&c.getBoundingClientRect().bottom<=innerHeight+30).length,back:r('#rBack'),later:r('#rQ'),next:r('#rNext'),H:innerHeight,W:innerWidth,over:document.documentElement.scrollWidth>innerWidth,players:window.__players,fb:(()=>{const f=document.querySelector('#paker-fb');return !!f&&getComputedStyle(f).display!=='none'})()}}""")
         if SHOT: page.screenshot(path=f'{SHOT}/car-{w}x{high}.png')
         errs=[]
+        if side is not None and (cols!=4 or not first): errs.append(f'główna: {cols} w rzędzie, cały kafelek: {first}')
+        if got[:3]!=[3,5,6] or got[3]!=cols or wide: errs.append(f'wybór liczby kafelków: {got}')
         if flips>1 or len(set(seen[4:]))!=1: errs.append(f'układ skacze ({flips} zmian)')
         if side is not None and not seen[-1]: errs.append('brak układu z dużym filmem')
         if side:

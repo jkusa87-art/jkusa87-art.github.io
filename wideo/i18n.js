@@ -11,6 +11,8 @@
     "Menu": ["Menu", "Menu", "Menu", "Menu", "Menu", "Menu", "Menu", "Menu", "Menu", "Menu", "Menu", "Menu", "Menu"],
     "Główna": ["Home", "Startseite", "Accueil", "Inicio", "Home", "Início", "Start", "Domů", "Domov", "Головна", "Главная", "Ana Sayfa", "首页"],
     "Ty": ["You", "Du", "Vous", "Tú", "Tu", "Você", "Jij", "Vy", "Vy", "Ви", "Вы", "Sen", "我"],
+    "Filmy w rzędzie": ["Videos per row", "Videos pro Reihe", "Vidéos par ligne", "Vídeos por fila", "Video per riga", "Vídeos por linha", "Video's per rij", "Videa v řadě", "Videá v rade", "Відео в ряду", "Видео в ряду", "Satırdaki video sayısı", "每行视频数"],
+    "Automatycznie": ["Automatic", "Automatisch", "Automatique", "Automático", "Automatico", "Automático", "Automatisch", "Automaticky", "Automaticky", "Автоматично", "Автоматически", "Otomatik", "自动"],
     "Wróć": ["Back", "Zurück", "Retour", "Atrás", "Indietro", "Voltar", "Terug", "Zpět", "Späť", "Назад", "Назад", "Geri", "返回"],
     "Więcej": ["More", "Mehr", "Plus", "Más", "Altro", "Mais", "Meer", "Více", "Viac", "Більше", "Ещё", "Daha fazla", "更多"],
     "Pokaż więcej": ["Show more", "Mehr anzeigen", "Afficher plus", "Mostrar más", "Mostra altro", "Mostrar mais", "Meer weergeven", "Zobrazit více", "Zobraziť viac", "Показати більше", "Показать ещё", "Daha fazla göster", "显示更多"],

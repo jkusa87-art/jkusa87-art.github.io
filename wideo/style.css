@@ -457,3 +457,12 @@ html.paker-app .gw .gear{display:none}html.paker-app .setm{position:fixed;top:56
 /* własne ustawienia w zakładce okna standardowego */
 .setm.own,html.paker-app .setm.own{position:static;min-width:0;max-height:none;padding:4px 0;display:flex;flex-direction:column;gap:2px}.setm.own label[hidden]{display:none}
 .setm.own button{display:flex;align-items:center;gap:10px;padding:9px 10px;border:0;border-radius:8px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.setm.own button:hover{background:rgba(127,127,127,.15)}.setm.own svg{width:18px;height:18px}
+
+/* wybrana liczba filmów w rzędzie */
+:root.cols.feed #main>.grid{grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:12px 10px}
+:root.cols.m #main>.grid{padding:0 8px 12px}
+:root.cols #main>.grid .th{border-radius:8px}
+:root.cols.m #main>.grid .ci{padding:7px 0 0}
+:root.dense #main>.grid .ci{gap:8px}:root.dense #main>.grid .ci b{font-size:13px;line-height:1.3}:root.dense #main>.grid .cm>*{font-size:12px}
+:root.dense #main>.grid .av{display:none}:root.dense #main>.grid .kb{width:32px;height:32px;margin:-6px -6px 0 0}
+:root.tiny #main>.grid .ci b{font-size:12px}:root.tiny #main>.grid .cm>*:nth-child(n+2){display:none}

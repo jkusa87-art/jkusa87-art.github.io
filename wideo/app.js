@@ -18,6 +18,13 @@
   let mob = false, landOn = false;
   const setMob = () => { mob = !tv && phoneMq.matches; ROOT.classList.toggle('m', mob); };
   setMob();
+  /* Filmy w rzędzie: wybór z ustawień; „Automatycznie” daje więcej, mniejszych kafelków na niskich, szerokich ekranach (samochód, telefon bokiem) */
+  function setCols() {
+    if (tv) return; let n = 0; try { n = +JSON.parse(localStorage.getItem('paker-video-cols') || '0') || 0; } catch (e) { /* brak pamięci */ }
+    if (!n && coarse.matches && innerWidth > innerHeight && innerWidth >= 800 && innerHeight <= 640) n = innerWidth >= 1400 ? 5 : 4;
+    n = Math.min(n, Math.max(1, Math.floor(innerWidth / 110))); ROOT.classList.toggle('cols', n > 0); ROOT.style.setProperty('--cols', n || 1); ROOT.classList.toggle('dense', n > 0 && innerWidth / n < 330); ROOT.classList.toggle('tiny', n > 0 && innerWidth / n < 190);
+  }
+  setCols();
   const nativeCall = (m, ...a) => { if (android && typeof window.PakerAndroid[m] === 'function') { try { window.PakerAndroid[m](...a); return true; } catch (e) { /* stary most */ } } return false; };
   const $ = (s, r) => (r || document).querySelector(s);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -545,6 +552,7 @@
     const m = document.createElement('div'); m.className = 'menu setm';
     m.innerHTML = `<label class="srow">${T('Język')}<select id="sLang">${Object.keys(I.NAMES).map((c) => `<option value="${c}"${c === LANG ? ' selected' : ''}>${I.NAMES[c]}</option>`).join('')}</select></label>
       <label class="srow">${T('Język wyników wyszukiwania')}<select id="sSl"><option value="">${T('Jak język programu')}</option>${Object.keys(I.NAMES).map((c) => `<option value="${c}"${store.get('slang', '') === c ? ' selected' : ''}>${I.NAMES[c]}</option>`).join('')}</select></label>
+      ${tv ? '' : `<label class="srow">${T('Filmy w rzędzie')}<select id="sCols"><option value="0">${T('Automatycznie')}</option>${[1, 2, 3, 4, 5, 6, 7, 8].map((n) => `<option value="${n}"${store.get('cols', 0) === n ? ' selected' : ''}>${n}</option>`).join('')}</select></label>`}
       <label class="srow chk"><input type="checkbox" id="sAp"><span>${T('Autoodtwarzanie następnego z listy')}</span></label>
       <label class="srow chk"><input type="checkbox" id="sCc"><span>${T('Napisy domyślnie włączone')}</span></label>
       <label class="srow chk"><input type="checkbox" id="sSeen"><span>${T('Ukrywaj obejrzane w subskrypcjach')}</span></label>
@@ -556,6 +564,7 @@
     $('#sLang').onchange = (e) => { try { localStorage.setItem('paker-lang', e.target.value); } catch (er) { /* brak */ } location.reload(); };
     $('#sAp').checked = store.get('ap', true); $('#sAp').onchange = (e) => store.set('ap', e.target.checked);
     [['sCc', 'cc'], ['sSeen', 'hideSeen'], ['sSh', 'hideShorts']].forEach(([el, k]) => { $('#' + el).checked = store.get(k, false); $('#' + el).onchange = (e) => store.set(k, e.target.checked); });
+    if ($('#sCols')) $('#sCols').onchange = (e) => { store.set('cols', +e.target.value); setCols(); };
     $('#sSl').onchange = (e) => store.set('slang', e.target.value);
     $('#sBk').onclick = () => { m.remove(); openBackup(); };
     if ($('#sAd')) window.paker.getAdblock().then((on) => { $('#sAd').checked = on !== false; $('#sAd').onchange = (e) => { window.paker.setAdblock(e.target.checked); $('#sAdN').hidden = false; }; }).catch(() => {});
@@ -968,7 +977,7 @@
     g.querySelectorAll('.lt[data-i]').forEach((b) => { b.onclick = () => { toggleLater(items[+b.dataset.i]); draw(); }; });
     g.querySelectorAll('.lt[data-rm]').forEach((b) => { b.onclick = () => { const l = store.get(src.local, []); l.splice(+b.dataset.rm, 1); store.set(src.local, l); items = l; draw(); }; });
   }
-  let rT; window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { if (!tv) { const was = mob; if (!landOn || innerWidth <= innerHeight) setMob(); if (view.name === 'watch') layoutWatch(); else if (was !== mob && layer) closeLayer(); return; } if (view.name !== 'watch') { const first = pageIx * perPage; draw(); pageIx = Math.floor(first / perPage); draw(); } else layoutWatch(); }, 120); });
+  let rT; window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { setCols(); if (!tv) { const was = mob; if (!landOn || innerWidth <= innerHeight) setMob(); if (view.name === 'watch') layoutWatch(); else if (was !== mob && layer) closeLayer(); return; } if (view.name !== 'watch') { const first = pageIx * perPage; draw(); pageIx = Math.floor(first / perPage); draw(); } else layoutWatch(); }, 120); });
 
   let ctx = null; // lista, z której otwarto film – po jego końcu gra następny
   function nextOf(id) {
