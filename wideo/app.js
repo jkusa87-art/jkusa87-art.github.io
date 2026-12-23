@@ -782,7 +782,7 @@
   /* wyszukiwarka na telefonie otwiera się z ikony lupy; menu boczne na komputerze można zwinąć */
   $('#sOpen').onclick = () => { ROOT.classList.add('searching'); openLayer(() => ROOT.classList.remove('searching')); $('#q').focus(); $('#q').select(); };
   $('#sBack').onclick = () => closeLayer();
-  if (store.get('navmin', false)) ROOT.classList.add('navmin');
+  if (store.get('navmin', true)) ROOT.classList.add('navmin');
   $('#ham').onclick = () => store.set('navmin', ROOT.classList.toggle('navmin'));
   const syncTheme = () => { const dark = ROOT.dataset.theme !== 'light'; const mt = $('meta[name=theme-color]'); if (mt && !tv) mt.content = dark ? '#0f0f0f' : '#ffffff'; if (!tv) nativeCall('setTheme', dark); };
   new MutationObserver(syncTheme).observe(ROOT, { attributes: true, attributeFilter: ['data-theme'] }); syncTheme();
@@ -1064,7 +1064,7 @@
       w.classList.toggle('wide', !mob && !land && !pip && main.clientWidth > 900);
       let aw = side ? innerWidth - lw : land ? innerWidth - 104 : pip ? main.clientWidth : $('.pcol').clientWidth, ah = land ? innerHeight : pip ? main.clientHeight : mob ? main.clientHeight * 0.6 : main.clientHeight - 120;
       const pw = Math.min(aw, Math.max(ah, 120) * 16 / 9);
-      b.style.width = Math.floor(pw) + 'px'; b.style.height = Math.floor(pw * 9 / 16) + 'px';
+      b.style.width = Math.floor(pw) + 'px'; b.style.height = Math.floor(pw * 9 / 16) + 'px'; w.style.setProperty('--pw', Math.floor(pw) + 'px');
       return;
     }
     const box = $('#pbox'), wide = main.clientWidth > 900;
@@ -1087,7 +1087,7 @@
   function toggleMute() { if (!vol()) store.set('vol', 50); else store.set('muted', !store.get('muted', false)); applyVol(); }
   function bindSound() {
     if (!$('#wVol')) return; paintVol();
-    $('#wVol').oninput = (e) => setVol(+e.target.value); $('#wMute').onclick = toggleMute; $('#wFull').onclick = toggleFull;
+    $('#wVol').oninput = (e) => setVol(+e.target.value); $('#wMute').onclick = toggleMute;
     $('#wVol').parentNode.onwheel = (e) => { e.preventDefault(); setVol(vol() + (e.deltaY < 0 ? 5 : -5)); };
   }
   function setCinema(on) { cinema = on; document.body.classList.toggle('cinema', on); if (view.name === 'watch') setTimeout(layoutWatch, 0); }
@@ -1121,18 +1121,20 @@
         <div class="rail">${[['rNext', 'next', 'Następny film'], ['rLater', 'later', 'Do obejrzenia'], ['rQ', 'queue', 'Do kolejki'], ['rShare', 'share', 'Udostępnij'], ['rCast', 'cast', 'Prześlij na telewizor']].map(([id, i, l]) => `<button class="hib" id="${id}" title="${T(l)}" aria-label="${T(l)}">${ICO[i]}</button>`).join('')}</div></div>
       <div class="info">
         <div class="row">
-          ${android ? '' : `<button class="btn sm" id="wFull" title="${T('Pełny ekran')} (F)">${ICO.full}<span>${T('Pełny ekran')}</span></button><span class="volbox"><button type="button" class="volb" id="wMute"></button><input type="range" id="wVol" min="0" max="100" step="1" aria-label="${T('Głośność')}" title="${T('Głośność')}"></span>`}
+          ${android ? '' : `<span class="volbox"><button type="button" class="volb" id="wMute"></button><input type="range" id="wVol" min="0" max="100" step="1" aria-label="${T('Głośność')}" title="${T('Głośność')}"></span>`}
           ${`<button class="btn sm" id="wNext">${ICO.next}<span>${T('Następny film')}</span></button>`}
           <button class="btn sm" id="wQ">${ICO.queue}<span>${T('Do kolejki')}</span></button>
           <button class="btn sm" id="wLater">${inLater(a.id) ? ICO.check : ICO.later}<span>${T('Do obejrzenia')}</span></button>
-          <button class="btn sm" id="wCopy">${ICO.share}<span>${T('Udostępnij')}</span></button>
           <button class="btn sm" id="wCom">${ICO.chat}<span>${T('Komentarze')}</span></button>
           <select class="rate" id="wRate" title="${T('Prędkość')}" aria-label="${T('Prędkość')}">${[0.5, 0.75, 1, 1.25, 1.5, 1.75, 2].map((r) => `<option value="${r}"${store.get('rate', 1) === r ? ' selected' : ''}>${r}×</option>`).join('')}</select>
           <button class="btn sm" id="wSleep">${ICO.sleep}<span>${T('Timer snu')}${sleepEnd ? ' · ' + T('{n} min', { n: Math.max(1, Math.ceil((sleepEnd - Date.now()) / 6e4)) }) : ''}</span></button>
           ${android && window.PakerAndroid.enterPip ? `<button class="btn sm" id="wPip">${ICO.pip}<span>${T('Obraz w obrazie')}</span></button>` : ''}
           <button class="btn sm" id="wCast">${ICO.cast}<span>${T('Prześlij na telewizor')}</span></button>
+          <span class="morew"><button class="btn sm" id="wMore" aria-haspopup="true" aria-expanded="false">${ICO.dots}<span>${T('Więcej')}</span></button><span class="morep" id="wMoreP">
+          <button class="btn sm" id="wCopy">${ICO.share}<span>${T('Udostępnij')}</span></button>
           <button class="btn sm" id="wYt">${ICO.ext}<span>${T('Otwórz na YouTube')}</span></button>
           ${(desktop || android) ? `<button class="btn sm" id="wBr">${ICO.ext}<span>${T('Otwórz w Brave')}</span></button>` : ''}
+          </span></span>
         </div>
         <h2 id="vt">${esc(a.title || '')}</h2><div class="vm"><span id="vs"></span></div>
         <div class="chrow"><span id="vav">${avatar(a.chId, a.ch)}</span><div><a class="chl" id="vch">${esc(a.ch || '')}</a><small id="vsub"></small></div></div>
@@ -1149,6 +1151,12 @@
     if ($('#wPip')) $('#wPip').onclick = () => window.PakerAndroid.enterPip();
     $('#wSleep').onclick = openSleep;
     $('#wRate').onchange = (e) => { store.set('rate', +e.target.value); try { player.setPlaybackRate(+e.target.value); } catch (er) { /* odtwarzacz niegotowy */ } };
+    if ($('#wMore')) {
+      const w = $('.morew'), open = (on) => { w.classList.toggle('open', on); $('#wMore').setAttribute('aria-expanded', String(on)); };
+      $('#wMore').onclick = (e) => { e.stopPropagation(); open(!w.classList.contains('open')); };
+      $('#wMoreP').addEventListener('click', () => open(false)); w.addEventListener('keydown', (e) => { if (e.key === 'Escape') { open(false); $('#wMore').focus(); } });
+      $('#watch').addEventListener('pointerdown', (e) => { if (!w.contains(e.target)) open(false); });
+    }
     $('#wCopy').onclick = () => (tv ? copy('https://youtu.be/' + curVideo.id) : share(curVideo));
     if (!tv) {
       $('#rBack').onclick = leaveWatch; $('#rNext').onclick = playNext; $('#rQ').onclick = () => addQueue(curVideo); $('#rShare').onclick = () => share(curVideo); $('#rCast').onclick = openCast;

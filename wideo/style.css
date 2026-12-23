@@ -275,7 +275,12 @@ header{position:relative}
 .sk{animation:skp 1.4s ease-in-out infinite}
 @keyframes skp{50%{opacity:.55}}
 @media(prefers-reduced-motion:reduce){.sk{animation:none}}
-@media(min-width:981px){.feed.navmin .nav{width:72px}.feed.navmin .nav button{flex-direction:column;gap:4px;padding:10px 2px;font-size:10px;text-align:center}.feed.navmin .nav button span{max-width:100%;overflow:hidden;text-overflow:ellipsis}}
+/* zwinięte menu (domyślne): ikona nad nazwą; szerokość bierze się z najdłuższego słowa w danym języku */
+.feed.navmin:not(.m) .nav{width:min-content;min-width:84px;max-width:150px;padding:6px 6px}
+.feed.navmin:not(.m) .nav button{flex-direction:column;justify-content:center;gap:3px;padding:7px 6px;font-size:11.5px;line-height:1.2;text-align:center}
+.feed.navmin:not(.m) .nav button span{display:block;white-space:normal;overflow:visible}
+.feed.navmin:not(.m) .nav hr{margin:3px 8px}
+@media(max-height:700px){.feed.navmin:not(.m) .nav button{padding:4px 6px}.feed.navmin:not(.m) .nav button svg{width:19px;height:19px}}
 
 /* arkusz z działaniami */
 .shv{position:fixed;inset:0;z-index:4500;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center}
@@ -470,3 +475,19 @@ html.paker-app .gw .gear{display:none}html.paker-app .setm{position:fixed;top:56
 /* menu z boku: przewijanie bez szerokiego paska */
 .nav{scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
 :root.feed .nav{scrollbar-width:none}
+
+/* komputer: jeden pasek przycisków przyklejony do dolnej krawędzi filmu */
+.morew{position:relative;display:contents}.morep{display:contents}
+.m #wMore{display:none!important}
+:root.feed:not(.m):not(.tv) .pbox{border-radius:12px 12px 0 0}
+:root.feed:not(.m):not(.tv) .info{padding-top:0}
+:root.feed:not(.m):not(.tv) .info .row{width:var(--pw,100%);max-width:100%;margin:0 auto 4px;padding:5px 10px;background:var(--panel2);border-radius:0 0 12px 12px;gap:4px;flex-wrap:nowrap}
+:root.feed:not(.m):not(.tv) .info .row :is(.btn.sm,.rate,.volbox){background:none}
+:root.feed:not(.m):not(.tv) .info .row :is(.btn.sm,.volb,.rate):hover{background:rgba(127,127,127,.28)}
+:root.feed:not(.m):not(.tv) .morew{display:block;margin-left:auto}
+:root.feed:not(.m):not(.tv) .morep{display:none;position:absolute;right:0;top:calc(100% + 8px);z-index:30;min-width:210px;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--bg);box-shadow:0 10px 28px rgba(0,0,0,.35);flex-direction:column}
+:root.feed:not(.m):not(.tv) .morew.open .morep{display:flex}
+:root.feed:not(.m):not(.tv) .info .row .morep .btn.sm{width:100%;height:40px;border-radius:8px;justify-content:flex-start;gap:12px;padding:0 10px}
+:root.feed:not(.m):not(.tv) .info .row .morep .btn.sm>span:last-child{display:inline}
+/* telefon bokiem: niższe menu na dole, żeby kafelek z tytułem mieścił się w całości */
+@media (max-height:480px) and (min-width:560px){.m .nav{padding:0 4px}.m .nav :is([data-v=home],[data-v=sites],[data-v=subs],[data-v=later],[data-v=me]){flex-direction:row;gap:7px;min-height:34px;padding:2px 0;font-size:12px}.m .nav button svg{width:20px;height:20px}#meIco img{width:20px;height:20px}}
