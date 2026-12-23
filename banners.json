@@ -37,7 +37,7 @@
         "zh": "什么都能打包"
       },
       "icon": "banner/paker.png",
-      "url": "https://jkusa87-art.github.io/?app=paker#pliki",
+      "url": "https://pakersoft.com/?app=paker#pliki",
       "platforms": [
         "windows",
         "android",
@@ -81,7 +81,7 @@
         "zh": "打开任何 PDF"
       },
       "icon": "banner/pdf-reader.png",
-      "url": "https://jkusa87-art.github.io/?app=pdf-reader#biurowe",
+      "url": "https://pakersoft.com/?app=pdf-reader#biurowe",
       "platforms": [
         "windows",
         "android",
@@ -125,7 +125,7 @@
         "zh": "写作、计算、演示"
       },
       "icon": "banner/office.png",
-      "url": "https://jkusa87-art.github.io/?app=office#biurowe",
+      "url": "https://pakersoft.com/?app=office#biurowe",
       "platforms": [
         "windows",
         "android",
@@ -169,7 +169,7 @@
         "zh": "改造任何 PDF"
       },
       "icon": "banner/pdf-editor.png",
-      "url": "https://jkusa87-art.github.io/?app=pdf-editor#biurowe",
+      "url": "https://pakersoft.com/?app=pdf-editor#biurowe",
       "platforms": [
         "windows",
         "android",
@@ -213,7 +213,7 @@
         "zh": "打印并转换为 PDF"
       },
       "icon": "banner/print-to-pdf.png",
-      "url": "https://jkusa87-art.github.io/?app=print-to-pdf#biurowe",
+      "url": "https://pakersoft.com/?app=print-to-pdf#biurowe",
       "platforms": [
         "windows",
         "android",
@@ -256,7 +256,7 @@
         "zh": "扫描并生成任何二维码"
       },
       "icon": "banner/qr.png",
-      "url": "https://jkusa87-art.github.io/?app=qr#narzedzia",
+      "url": "https://pakersoft.com/?app=qr#narzedzia",
       "platforms": [
         "windows",
         "android",
@@ -300,7 +300,7 @@
         "zh": "找到每一个网络"
       },
       "icon": "banner/wifi-scanner.png",
-      "url": "https://jkusa87-art.github.io/?app=wifi-scanner#siec",
+      "url": "https://pakersoft.com/?app=wifi-scanner#siec",
       "platforms": [
         "windows",
         "android",
@@ -344,7 +344,7 @@
         "zh": "检查每一块电池"
       },
       "icon": "banner/battery-info.png",
-      "url": "https://jkusa87-art.github.io/?app=battery-info#sprzet",
+      "url": "https://pakersoft.com/?app=battery-info#sprzet",
       "platforms": [
         "windows",
         "android",
@@ -387,7 +387,7 @@
         "zh": "购买前检查硬件"
       },
       "icon": "banner/hardcheck.png",
-      "url": "https://jkusa87-art.github.io/?app=hardcheck#sprzet",
+      "url": "https://pakersoft.com/?app=hardcheck#sprzet",
       "platforms": [
         "windows",
         "android",
@@ -430,7 +430,7 @@
         "zh": "连接并协助,或请求协助"
       },
       "icon": "banner/remote.png",
-      "url": "https://jkusa87-art.github.io/?app=remote#siec",
+      "url": "https://pakersoft.com/?app=remote#siec",
       "platforms": [
         "windows",
         "android",
@@ -474,7 +474,7 @@
         "zh": "YouTube、Netflix、Twitch 和您自己的文件，尽在一个程序"
       },
       "icon": "banner/video.png",
-      "url": "https://jkusa87-art.github.io/?app=video#multimedia",
+      "url": "https://pakersoft.com/?app=video#multimedia",
       "platforms": [
         "windows",
         "android",
@@ -518,7 +518,7 @@
         "zh": "带电视指南的网络电视"
       },
       "icon": "banner/iptv.png",
-      "url": "https://jkusa87-art.github.io/?app=iptv#multimedia",
+      "url": "https://pakersoft.com/?app=iptv#multimedia",
       "platforms": [
         "windows",
         "android",
@@ -561,7 +561,7 @@
         "zh": "本国和全球电台"
       },
       "icon": "banner/radio.png",
-      "url": "https://jkusa87-art.github.io/?app=radio#multimedia",
+      "url": "https://pakersoft.com/?app=radio#multimedia",
       "platforms": [
         "windows",
         "android",
@@ -605,7 +605,7 @@
         "zh": "Spotify、YouTube Music、TIDAL 和您自己的文件，尽在一个程序"
       },
       "icon": "banner/music.png",
-      "url": "https://jkusa87-art.github.io/?app=music#multimedia",
+      "url": "https://pakersoft.com/?app=music#multimedia",
       "platforms": [
         "windows",
         "linux"
@@ -647,7 +647,7 @@
         "zh": "按 IMEI 查手机和平板,按序列号查笔记本,驱动程序"
       },
       "icon": "https://jkusa87-art.github.io/img/imei.png?v=2",
-      "url": "https://jkusa87-art.github.io/?app=imei#bezpieczenstwo",
+      "url": "https://pakersoft.com/?app=imei#bezpieczenstwo",
       "platforms": [
         "windows",
         "android",
@@ -691,7 +691,7 @@
         "zh": "抓取、转换并刻录光盘"
       },
       "icon": "banner/audio-discs.png",
-      "url": "https://jkusa87-art.github.io/?app=audio-discs#multimedia",
+      "url": "https://pakersoft.com/?app=audio-discs#multimedia",
       "platforms": [
         "windows",
         "android",
@@ -734,7 +734,7 @@
         "zh": "查看并修饰任何照片"
       },
       "icon": "banner/photo.png",
-      "url": "https://jkusa87-art.github.io/?app=photo#multimedia",
+      "url": "https://pakersoft.com/?app=photo#multimedia",
       "platforms": [
         "windows",
         "android",
@@ -778,7 +778,7 @@
         "zh": "录制屏幕，包含声音和摄像头"
       },
       "icon": "banner/recorder.png",
-      "url": "https://jkusa87-art.github.io/?app=recorder#multimedia",
+      "url": "https://pakersoft.com/?app=recorder#multimedia",
       "platforms": [
         "windows",
         "android",
@@ -822,7 +822,7 @@
         "zh": "所有聊天尽在一个窗口"
       },
       "icon": "banner/messengers.png",
-      "url": "https://jkusa87-art.github.io/?app=messengers#siec",
+      "url": "https://pakersoft.com/?app=messengers#siec",
       "platforms": [
         "windows",
         "linux"
@@ -864,7 +864,7 @@
         "zh": "找到每一个驱动"
       },
       "icon": "banner/drivers.png",
-      "url": "https://jkusa87-art.github.io/?app=drivers#sprzet",
+      "url": "https://pakersoft.com/?app=drivers#sprzet",
       "platforms": [
         "windows"
       ]

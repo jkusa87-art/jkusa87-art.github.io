@@ -124,7 +124,7 @@ def sync_banner_links(apps, check):
             raise ValueError(f"Unknown banner application {app_id}")
         section = sections[app_id]
         tab = "biurowe" if section == "biuro" else section
-        url = f"https://jkusa87-art.github.io/?app={app_id}#{tab}"
+        url = f"https://pakersoft.com/?app={app_id}#{tab}"
         if banner.get("url") != url:
             changed.append(app_id)
             banner["url"] = url
