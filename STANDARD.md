@@ -164,6 +164,7 @@ Na dole każdego programu, Menedżera i strony jest ten sam pasek banerowy z inn
 - Platformy w polu `platforms`: `windows`, `android`, `linux`, `web`; wydania ze Sklepu Play pokazują tylko pozycje z polem `play`.
 - Tekst w 14 językach (`titles`, `text`).
 - Grafiki tylko ze strony (PNG do 200 kB, tylko adresy https). Ikona banera to docelowo ta sama `img/<id>.png` co w katalogu.
+- Przycisk na pasku: „Zobacz na PakerSoft.com”, a gdy brakuje miejsca (telefon, wąskie okno), samo „Zobacz”. Tekst paska jest w języku programu, czyli domyślnie w języku systemu.
 - Wspólny kod paska: `paker-ads.js` oraz odpowiedniki w C# i Kotlinie, z tym samym wyglądem i wysokością.
 
 Wpis w `apps.json` ma pola: `id`, `name`, `nameEn`, `names`, `tagline`, `description`, `about`, `platforms` (wszystkie w 14 językach), `icon`, `anim`, `category`, `repo`, `asset`, `silentArgs`, `uninstallKey`, `exe`, `android`, `downloads`, `web`, `privacy`, `store`. Repozytorium programu trzyma swój wpis w `wpis-do-apps.json`.
