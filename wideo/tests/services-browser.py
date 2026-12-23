@@ -68,12 +68,12 @@ def open_page(browser,lang,theme,width,height,mode='web'):
 def geometry(p,lang,theme,w,h):
     phone=w<=720
     data=p.evaluate("""(phone) => {
-      const sel=phone?['.video-brand .logo','.video-brand .ttl h1','#serviceTrigger','#sOpen','#paker-bar']:['#ham','.video-brand .logo','.video-brand .ttl h1','#serviceTrigger','#sf','#gear','#acct','#paker-bar'];
+      const sel=phone?['.video-brand .logo','.video-brand .ttl h1','#serviceTrigger','#sOpen','#paker-bar']:['#ham','.video-brand .logo','.video-brand .ttl h1','#serviceTrigger','#sf','#acct','#paker-bar'];
       const box = s => { const r=document.querySelector(s).getBoundingClientRect();return [Math.round(r.left),Math.round(r.top),Math.round(r.right),Math.round(r.bottom)]};
       const r=sel.map(box);
       const overlaps=[];for(let i=0;i<r.length;i++)for(let j=i+1;j<r.length;j++){let a=r[i],b=r[j];if(Math.min(a[2],b[2])-Math.max(a[0],b[0])>1&&Math.min(a[3],b[3])-Math.max(a[1],b[1])>1)overlaps.push([sel[i],sel[j],a,b]);}
       const outside=r.filter(x=>x[0]<-1||x[2]>innerWidth+1||x[3]>innerHeight+1||x[2]<=x[0]||x[3]<=x[1]);
-      const hits=(phone?['#serviceTrigger','#sOpen','#paker-theme','#nav [data-v=home]','#nav [data-v=sites]','#nav [data-v=subs]','#nav [data-v=later]','#nav [data-v=me]']:['#ham','#serviceTrigger','#q','#sf .ib','#gear','#acct button','#paker-theme']).map(s=>{const el=document.querySelector(s);const b=el.getBoundingClientRect();return [s,el.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)),b.width]});
+      const hits=(phone?['#serviceTrigger','#sOpen','#paker-settings','#nav [data-v=home]','#nav [data-v=sites]','#nav [data-v=subs]','#nav [data-v=later]','#nav [data-v=me]']:['#ham','#serviceTrigger','#q','#sf .ib','#acct button','#paker-settings']).map(s=>{const el=document.querySelector(s);const b=el.getBoundingClientRect();return [s,el.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)),b.width]});
       return {overlaps,outside,hits,theme:document.documentElement.dataset.theme,language:document.documentElement.lang};
     }""",phone)
     assert not data['overlaps'] and not data['outside'],(lang,theme,w,h,data)
