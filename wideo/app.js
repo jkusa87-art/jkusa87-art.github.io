@@ -1143,8 +1143,11 @@
     $('#wYt').onclick = () => { try { if (player && player.pauseVideo) player.pauseVideo(); } catch (e) { /* nic */ } openExt('https://www.youtube.com/watch?v=' + curVideo.id + (curVideo.list ? '&list=' + curVideo.list : '')); };
     try { await loadYT(); } catch (e) { $('#player').outerHTML = `<div class="empty"><p>${T('Nie udało się wczytać odtwarzacza YouTube. Sprawdź połączenie z internetem.')}</p></div>`; return; }
     if (view.name !== 'watch' || !$('#player')) return;
-    const pv = { autoplay: 1, rel: 0, playsinline: 1, hl: LANG, origin: location.origin, cc_lang_pref: LANG };
-    if (store.get('cc', false)) pv.cc_load_policy = 1;
+    const pv = { autoplay: 1, rel: 0, playsinline: 1, hl: LANG, origin: location.origin };
+    /* Napisy: YouTube potrafi włączyć je sam, więc bez zgody w ustawieniach wyłączamy je na początku filmu. Przycisk CC w odtwarzaczu działa dalej. */
+    const cc = store.get('cc', false); if (cc) { pv.cc_load_policy = 1; pv.cc_lang_pref = LANG; }
+    let ccFor = '', ccUntil = 0;
+    const noCc = () => { if (!cc) try { player.setOption('captions', 'track', {}); } catch (er) { /* film bez napisów */ } };
     if (a.list) { pv.list = a.list; pv.listType = 'playlist'; }
     else { const p = posOf(a.id); if (p) { pv.start = p[0]; toast(T('Wznowiono od {t}', { t: clock(p[0]) })); } }
     clearInterval(posTimer); posTimer = setInterval(() => { if (view.name === 'watch' && player && player.getPlayerState && player.getPlayerState() === 1) savePos(); }, 5000);
@@ -1152,7 +1155,9 @@
       width: '100%', height: '100%', videoId: a.id, playerVars: pv,
       events: {
         onReady: (e) => { if (!android && !tv) applyVol(); try { e.target.setPlaybackRate(store.get('rate', 1)); } catch (er) { /* bez zmiany prędkości */ } },
+        onApiChange: () => { if (!ccFor || Date.now() < ccUntil) noCc(); },
         onStateChange: (e) => {
+          if (e.data === 1 && !cc) { const v = (player.getVideoData && player.getVideoData() || {}).video_id || a.id; if (v !== ccFor) { ccFor = v; ccUntil = Date.now() + 2500; noCc(); setTimeout(noCc, 1200); } }
           if (android && window.PakerAndroid.setWatching) window.PakerAndroid.setWatching(e.data === 1);
           if (e.data === 2 || e.data === 0) savePos();
           if (e.data === 1) { try { const r = store.get('rate', 1); if (player.getPlaybackRate() !== r) player.setPlaybackRate(r); } catch (er) { /* nic */ } }
@@ -1178,6 +1183,11 @@
     });
     details();
   }
+  /* Program na komputer: kliknięcie obok filmu od razu chowa pasek postępu (odtwarzacz sam robi to dopiero po kilku sekundach) */
+  if (desktop) document.addEventListener('pointerdown', (e) => {
+    const f = $('#pbox iframe'); if (!f || e.target.closest('#pbox')) return;
+    try { f.contentWindow.postMessage('paker:schowaj-pasek', new URL(f.src).origin); } catch (er) { /* odtwarzacz niegotowy */ }
+  }, true);
   /* Film, którego autor nie pozwala osadzać: program pokazuje w tym miejscu zwykłą stronę YouTube. To osobny widok nad stroną,
      więc na bieżąco dostaje położenie kolumny z filmem i znika, gdy coś ją zasłania (ustawienia, menu) albo gdy zmieni się widok. */
   function ytPage(id) {
