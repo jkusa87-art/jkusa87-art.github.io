@@ -1413,8 +1413,8 @@
       "silentArgs": "/S",
       "uninstallKey": "PakerKomunikatory",
       "exe": "Komunikatory by Paker.exe",
-      "icon": "https://pakersoft.com/img/messengers.png",
-      "anim": "https://pakersoft.com/img/messengers-anim.webp",
+      "icon": "https://pakersoft.com/img/messengers.png?v=4",
+      "anim": "https://pakersoft.com/img/messengers-anim.webp?v=4",
       "page": "https://pakersoft.com/",
       "category": "narzedzia",
       "section": "siec",
@@ -1513,8 +1513,8 @@
       "uninstallKey": "PakerMenuStart",
       "desktopShortcut": false,
       "exe": "MenuStart.exe",
-      "icon": "https://pakersoft.com/img/start-menu.png?v=2",
-      "anim": "https://pakersoft.com/img/start-menu-anim.webp?v=2",
+      "icon": "https://pakersoft.com/img/start-menu.png?v=4",
+      "anim": "https://pakersoft.com/img/start-menu-anim.webp?v=4",
       "page": "https://pakersoft.com/",
       "category": "narzedzia",
       "section": "narzedzia",
@@ -1783,7 +1783,7 @@
       "silentArgs": "/S",
       "uninstallKey": "PakerDrivers",
       "exe": "Drivers by Paker.exe",
-      "icon": "https://jkusa87-art.github.io/img/drivers.png",
+      "icon": "https://jkusa87-art.github.io/img/drivers.png?v=4",
       "page": "https://github.com/jkusa87-art/Drivers-by-Paker",
       "category": "narzedzia",
       "about": {
@@ -1818,7 +1818,7 @@
         "tr": "Windows",
         "zh": "Windows"
       },
-      "anim": "https://jkusa87-art.github.io/img/drivers-anim.webp",
+      "anim": "https://jkusa87-art.github.io/img/drivers-anim.webp?v=4",
       "section": "sprzet"
     },
     {
@@ -7271,8 +7271,8 @@
       "silentArgs": "/S",
       "uninstallKey": "PakerFaktury",
       "exe": "Faktury by Paker.exe",
-      "icon": "https://pakersoft.com/img/invoices.png",
-      "anim": "https://pakersoft.com/img/invoices-anim.webp",
+      "icon": "https://pakersoft.com/img/invoices.png?v=4",
+      "anim": "https://pakersoft.com/img/invoices-anim.webp?v=4",
       "page": "https://pakersoft.com/",
       "category": "biuro",
       "section": "biuro",
@@ -7638,7 +7638,7 @@
       "silentArgs": "/S",
       "uninstallKey": "PakerSchematics",
       "exe": "Schematics by Paker.exe",
-      "icon": "https://pakersoft.com/img/schematics.png",
+      "icon": "https://pakersoft.com/img/schematics.png?v=4",
       "page": "https://pakersoft.com/Schematics-by-Paker/",
       "web": "https://pakersoft.com/Schematics-by-Paker/",
       "about": {
@@ -7730,7 +7730,7 @@
         "zh": "笔记本电脑原理图、数据手册和点位图查看器（PDF, BRD, BDV, BVR, CAD, ASC, CST, FZ, TVW）。在原理图中点击元件，程序会在电路板上显示它，反之亦然。"
       },
       "section": "sprzet",
-      "anim": "https://pakersoft.com/img/schematics-anim.webp"
+      "anim": "https://pakersoft.com/img/schematics-anim.webp?v=4"
     }
   ]
 }
