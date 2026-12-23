@@ -25,6 +25,8 @@
     n = Math.min(n, Math.max(1, Math.floor(innerWidth / 110))); ROOT.classList.toggle('cols', n > 0); ROOT.style.setProperty('--cols', n || 1); ROOT.classList.toggle('dense', n > 0 && innerWidth / n < 330); ROOT.classList.toggle('tiny', n > 0 && innerWidth / n < 190);
   }
   setCols();
+  /* serwisy: co robić z oknami o plikach cookie (od wersji 2.1.7) */
+  const consentApi = desktop && typeof window.paker.setConsent === 'function' ? window.paker : android && typeof window.PakerAndroid.setConsent === 'function' ? window.PakerAndroid : null;
   const nativeCall = (m, ...a) => { if (android && typeof window.PakerAndroid[m] === 'function') { try { window.PakerAndroid[m](...a); return true; } catch (e) { /* stary most */ } } return false; };
   const $ = (s, r) => (r || document).querySelector(s);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -557,6 +559,7 @@
       <label class="srow chk"><input type="checkbox" id="sCc"><span>${T('Napisy domyślnie włączone')}</span></label>
       <label class="srow chk"><input type="checkbox" id="sSeen"><span>${T('Ukrywaj obejrzane w subskrypcjach')}</span></label>
       <label class="srow chk"><input type="checkbox" id="sSh"><span>${T('Ukrywaj Shorts (filmy do 1 min)')}</span></label>
+      ${consentApi ? `<label class="srow">${T('Okna o plikach cookie')}<select id="sCo">${[['reject', 'Odrzucaj zbędne'], ['accept', 'Akceptuj wszystkie'], ['ask', 'Pytaj za każdym razem']].map(([v, l]) => `<option value="${v}"${store.get('consent', 'reject') === v ? ' selected' : ''}>${T(l)}</option>`).join('')}</select></label>` : ''}
       ${desktop && window.paker.getAdblock ? `<label class="srow chk"><input type="checkbox" id="sAd"><span>${T('Blokada reklam')}</span></label><small id="sAdN" hidden>${T('Zmiana zadziała po ponownym uruchomieniu programu.')}</small>` : ''}
       <hr><button id="sBk">${ICO.link} ${T('Kopia zapasowa list')}</button><button id="sHist">${ICO.trash} ${T('Wyczyść historię')}</button><button id="sLater">${ICO.trash} ${T('Wyczyść „Do obejrzenia”')}</button><button id="sPos">${ICO.trash} ${T('Zapomnij miejsca oglądania')}</button>`;
     if (into && into.nodeType) { m.className = 'setm own'; into.appendChild(m); m.remove = shut; m.querySelector('#sLang').closest('label').hidden = true; }
@@ -564,6 +567,7 @@
     $('#sLang').onchange = (e) => { try { localStorage.setItem('paker-lang', e.target.value); } catch (er) { /* brak */ } location.reload(); };
     $('#sAp').checked = store.get('ap', true); $('#sAp').onchange = (e) => store.set('ap', e.target.checked);
     [['sCc', 'cc'], ['sSeen', 'hideSeen'], ['sSh', 'hideShorts']].forEach(([el, k]) => { $('#' + el).checked = store.get(k, false); $('#' + el).onchange = (e) => store.set(k, e.target.checked); });
+    if ($('#sCo')) $('#sCo').onchange = (e) => { store.set('consent', e.target.value); consentApi.setConsent(e.target.value); };
     if ($('#sCols')) $('#sCols').onchange = (e) => { store.set('cols', +e.target.value); setCols(); };
     $('#sSl').onchange = (e) => store.set('slang', e.target.value);
     $('#sBk').onclick = () => { m.remove(); openBackup(); };
