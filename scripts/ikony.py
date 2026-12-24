@@ -15,6 +15,7 @@ APPS = {
     "schematics": ("Schematics-by-Paker", "Schematics", "schemat i płyta", "w jednym oknie", "desktop/installer", {p: 512 for p in ("shared/icon.png", "desktop/icon.png", "ikona-dla-strony.png", "android/app/src/main/res/drawable/ic_launcher.png")}, ("desktop/build/icon.ico",), ""),
     "invoices": ("Invoices-by-Paker", "Faktury", "faktury, klienci", "i KSeF", "installer", {"build/icon.png": 512, "installer/icon.png": 512, "app/ikona.png": 128}, ("build/icon.ico",), ""),
     "messengers": ("Komunikatory-by-Paker", "Komunikatory", "all your chats", "in one window", "installer", {"build/icon.png": 512}, ("build/icon.ico",), "build/anim.webp"),
+    "web-browser": ("Web-Browser-by-Paker", "Web Browser", "the web without", "annoying ads", "desktop/installer", {"desktop/build/icon.png": 512, "desktop/ui/icon.png": 128}, ("desktop/build/icon.ico",), "desktop/ui/anim.webp"),
 }
 
 

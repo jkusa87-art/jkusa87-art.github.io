@@ -601,6 +601,36 @@
       ]
     },
     {
+      "id": "web-browser",
+      "title": "Web Browser by Paker",
+      "titles": {
+        "pl": "Przeglądarka Internetowa by Paker",
+        "en": "Web Browser by Paker",
+        "de": "Webbrowser by Paker",
+        "fr": "Navigateur Web by Paker",
+        "es": "Navegador web by Paker",
+        "it": "Browser web by Paker",
+        "pt": "Navegador web by Paker",
+        "nl": "Webbrowser by Paker",
+        "cs": "Webový prohlížeč by Paker",
+        "sk": "Webový prehliadač by Paker",
+        "uk": "Веббраузер by Paker",
+        "ru": "Веб-браузер by Paker",
+        "tr": "Web Tarayıcısı by Paker",
+        "zh": "网页浏览器 by Paker"
+      },
+      "text": {
+        "pl": "",
+        "en": ""
+      },
+      "icon": "banner/web-browser.png",
+      "url": "https://pakersoft.com/?app=web-browser#siec",
+      "platforms": [
+        "windows",
+        "linux"
+      ]
+    },
+    {
       "id": "drivers",
       "title": "Drivers by Paker",
       "titles": {
