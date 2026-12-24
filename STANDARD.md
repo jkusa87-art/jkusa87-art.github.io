@@ -164,6 +164,7 @@ Na dole każdego programu, Menedżera i strony jest ten sam pasek banerowy z inn
 - Platformy w polu `platforms`: `windows`, `android`, `linux`, `web`; wydania ze Sklepu Play pokazują tylko pozycje z polem `play`.
 - Tekst w 14 językach (`titles`, `text`).
 - Grafiki tylko ze strony (PNG do 200 kB, tylko adresy https). Ikona banera to docelowo ta sama `img/<id>.png` co w katalogu.
+- Telefon trzymany bokiem (wysokość do 480, szerokość od 560): u góry jedna cienka belka (44 px) z logo, nazwą, krótkim opisem, zakładkami i ustawieniami; pod nią ekran w dwóch kolumnach (po lewej sterowanie, po prawej treść); dolny pasek ma 32 px i sięga krawędzi ekranu. Żaden tekst nie może być ucięty. Wspólne style: `wspolne/poziom.py`.
 - Pasek na dole: ikona, nazwa programu i przycisk „Zobacz na PakerSoft.com” razem na środku, bez opisu programu, tak samo w pionie i w poziomie. Gdy brakuje miejsca, kolejno: mniejsze litery, nazwa bez „by Paker”, bez ikony, a na końcu przycisk „PakerSoft.com”. Tekst paska jest w języku programu, czyli domyślnie w języku systemu.
 - Telefon trzymany bokiem: pasek zostaje, tylko niższy (32 px). Znika wyłącznie przy otwartej klawiaturze. Zawartość ekranu startowego mieści się w poziomie bez ucinania.
 - Wspólny kod paska: `paker-ads.js` oraz odpowiedniki w C# i Kotlinie, z tym samym wyglądem i wysokością.

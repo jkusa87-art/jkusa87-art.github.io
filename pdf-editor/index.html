@@ -12,7 +12,7 @@
 <link rel="icon" href="icons/favicon-32.png?v=1" sizes="32x32">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=1">
 <link rel="icon" href="img/logo.svg">
-<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="app.css?v=poziom1">
 </head>
 <body class="no-doc">
 <script>/* uruchomienie z plikiem: od razu „otwieranie”, bez ekranu startowego */ if (/[?&]open=1/.test(location.search)) document.body.classList.add("starting");</script>
@@ -68,6 +68,7 @@
 </svg>
 
 <header id="toolbar" role="toolbar">
+  <div id="barBrand"><img src="img/logo.png" alt=""><div><b><span data-l="appShort"></span> <small>by Paker</small></b><i data-l="tagline"></i></div></div>
   <div class="group">
     <button id="btnOpen" class="icon" data-t="openTip"><svg><use href="#i-open"/></svg><span class="lbl" data-l="open"></span></button>
     <button id="btnSave" class="icon needs-doc" data-t="saveTip"><svg><use href="#i-save"/></svg><span class="lbl" data-l="save"></span><i id="dirtyDot" hidden></i></button>
