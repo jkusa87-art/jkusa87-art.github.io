@@ -286,3 +286,7 @@ Zasady migracji dystrybucji, weryfikacji praw i licencji, zachowania starego kan
 - **Dolna belka**: pionowo 48 px, bokiem 32 px; ikona programu jest zawsze (gdy ciasno, maleją litery), nazwa, „Zobacz na PakerSoft.com” i koperta w kółku.
 - Bez samych ikon, których nie da się zrozumieć: przycisk ma napis. Gdy program czegoś potrzebuje (GPS, zgoda), mówi to dużymi literami na środku i prowadzi do ustawienia.
 - Android: `targetSdk` co najmniej 35, żeby Menedżer mógł aktualizować bez pytania o każdy program.
+
+- **Tło dookoła programu zawsze w kolorze programu**: pas przy aparacie, pasek stanu i przyciski Androida. Robi to `PakerEdge.kt`, a kolory podaje `paker-ads.js` (także po zmianie trybu jasny / ciemny).
+- Paski Androida nigdy nie zasłaniają belek programu. Chowają się tylko przy filmie na pełnym ekranie.
+- Miejsce na aparat odejmuje tylko `PakerEdge.kt`; strona widzi już `safe-area-inset` równe 0.
