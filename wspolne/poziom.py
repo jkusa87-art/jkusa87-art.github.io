@@ -93,6 +93,22 @@ P = {
  'Audio-Discs-by-Paker/shared/style.css': HEAD + SPLASH + '''  header .brand { flex: none; min-height: 0 !important; padding: 0 !important; margin: 0 !important; } header .brand span { display: block !important; font-size: 15px; white-space: nowrap !important; } header .brand img { width: 30px; height: 30px; }
 ''',
 }
+# telefon pionowo: niska belka i niskie zakładki
+PION = '''
+@media (max-width: 640px) and (min-height: 481px) {
+  header { min-height: 0 !important; padding: 5px 12px !important; gap: 10px; }
+  header img.logo { width: 32px !important; height: 32px !important; }
+  header h1 { font-size: 16px !important; line-height: 1.2 !important; margin: 0 !important; }
+  header small, header .brand p { font-size: 11.5px !important; line-height: 1.2 !important; margin: 0 !important; }
+  .tabsbar { padding: 4px 10px 0 !important; } .tabsbar .mtab { padding: 6px 10px !important; }
+}
+'''
+TOP = {'HardCheck-by-Paker/web/style.css': 'header.top', 'Print-to-PDF-by-Paker/web/app.css': 'body > header.top'}
+OWN = ('IPTV', 'Audio-Discs', 'Music', 'Radio', 'Photo', 'Screen-Recorder')  # mają własny niski nagłówek
+def block(f, css):
+    books = '  html.paker-bar #paker-bar { top: 4px !important; }\n' if f.startswith('Books') else '  #home { padding-top: 6px !important; }\n' if f.startswith('HardCheck') else ''
+    pion = '' if f.startswith(OWN) else PION.replace('  header {', '  ' + TOP.get(f, 'header') + ' {').replace('\n}\n', '\n' + books + '}\n')
+    return f'{A}\n{Q}{css}{books}}}{pion}\n{Z}\n'
 Q = '@media (orientation: landscape) and (max-height: 480px) and (min-width: 560px) {'
 def main():
     root, only = sys.argv[1], sys.argv[2:]
@@ -100,6 +116,6 @@ def main():
         if only and not any(f.startswith(x) for x in only): continue
         p = os.path.join(root, f); s = open(p, encoding='utf-8', newline='').read(); nl = '\r\n' if '\r\n' in s else '\n'
         s = re.sub(r'\s*' + re.escape(A) + r'.*?' + re.escape(Z) + r'\s*', nl, s, flags=re.S).rstrip()
-        s += nl + (f'{A}\n{Q}{css}}}\n{Z}\n').replace('\n', nl)
+        s += nl + block(f, css).replace('\n', nl)
         open(p, 'w', encoding='utf-8', newline='').write(s)
 if __name__ == '__main__': main()
