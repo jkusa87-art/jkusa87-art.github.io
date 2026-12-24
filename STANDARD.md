@@ -279,3 +279,10 @@ Dotyczy wszystkich aplikacji z wpisem instalacyjnym w `apps.json`. Nie zastępuj
 ## 13. PakerSoft — marka, licencje i pomoc
 
 Zasady migracji dystrybucji, weryfikacji praw i licencji, zachowania starego kanału aktualizacji oraz pilotażu Feedback Center: [PAKERSOFT_STANDARD.md](PAKERSOFT_STANDARD.md). Pilotaż nie jest jeszcze pocztowym systemem wsparcia. Nie aktywujemy niezweryfikowanej domeny, adresu ani zmiany widoczności repozytorium bez spełnienia warunków migracji. Zgłoszenie jest dobrowolne, a dane pozostają lokalne do świadomego udostępnienia.
+
+## Belki na telefonie – wzór: Czytnik PDF by Paker (24.12.2026)
+- **Górna belka** jest taka sama w każdym programie: pionowo 52 px (logo 32, nazwa 16, opis 12), bokiem 44 px (logo 30, nazwa 15, opis 11). Od lewej logo, nazwa i obok niej „by Paker” mniejszą, jaśniejszą czcionką (76%), pod spodem krótki opis; po prawej tylko koło zębate z cienkim obrysem.
+- **Menu programu** (zakładki, przyciski, narzędzia) nigdy nie stoi w górnej belce – ma swój rząd pod nią.
+- **Dolna belka**: pionowo 48 px, bokiem 32 px; ikona programu jest zawsze (gdy ciasno, maleją litery), nazwa, „Zobacz na PakerSoft.com” i koperta w kółku.
+- Bez samych ikon, których nie da się zrozumieć: przycisk ma napis. Gdy program czegoś potrzebuje (GPS, zgoda), mówi to dużymi literami na środku i prowadzi do ustawienia.
+- Android: `targetSdk` co najmniej 35, żeby Menedżer mógł aktualizować bez pytania o każdy program.

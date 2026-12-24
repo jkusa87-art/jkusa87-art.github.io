@@ -1,5 +1,6 @@
 package @PKG@
 
+import android.graphics.Typeface
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
@@ -14,6 +15,17 @@ import kotlin.math.sin
 
 /** Standardowe przyciski Paker w prawym górnym rogu: okrągła flaga, tryb, ustawienia. Rysowane kodem, tak samo jak w innych programach Paker. */
 internal object PakerIcons {
+    /** Nazwa w górnej belce: „by Paker” obok, mniejszą i jaśniejszą czcionką (wzór: Czytnik PDF by Paker). */
+    fun named(full: String): CharSequence {
+        val at = full.lastIndexOf(" by Paker"); if (at < 1) return full
+        return android.text.SpannableString(full).apply {
+            val f = android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+            setSpan(android.text.style.RelativeSizeSpan(0.76f), at, full.length, f)
+            setSpan(android.text.style.TypefaceSpan("sans-serif"), at, full.length, f)
+            setSpan(object : android.text.style.CharacterStyle() { override fun updateDrawState(p: android.text.TextPaint) { p.isFakeBoldText = false; p.typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL); p.alpha = p.alpha * 7 / 10 } }, at, full.length, f)
+        }
+    }
+
     private fun fill(color: Int) = Paint(Paint.ANTI_ALIAS_FLAG).apply { this.color = color; style = Paint.Style.FILL }
     private fun pen(color: Int, w: Float) = Paint(Paint.ANTI_ALIAS_FLAG).apply { this.color = color; style = Paint.Style.STROKE; strokeWidth = w; strokeCap = Paint.Cap.ROUND }
     private fun hex(s: String) = Color.parseColor(s)
@@ -90,6 +102,7 @@ internal object PakerIcons {
         val path = Path().apply { fillType = Path.FillType.EVEN_ODD }; val m = 18f * s; val ro = 9.6f * s; val ri = 7.2f * s
         for (i in 0 until 8) { val t = i * Math.PI / 4; listOf(-0.30 to ri, -0.19 to ro, 0.19 to ro, 0.30 to ri).forEachIndexed { k, (a, r) ->
             val x = (m + r * cos(t + a)).toFloat(); val y = (m + r * sin(t + a)).toFloat(); if (i == 0 && k == 0) path.moveTo(x, y) else path.lineTo(x, y) } }
-        path.close(); path.addCircle(m, m, 3.4f * s, Path.Direction.CW); c.drawPath(path, fill(ink))
+        path.close(); val p = pen(ink, 1.5f * s).apply { strokeJoin = Paint.Join.ROUND; pathEffect = android.graphics.CornerPathEffect(2.2f * s) }
+        c.drawPath(path, p); c.drawCircle(m, m, 2.6f * s, pen(ink, 1.5f * s))
     }
 }
