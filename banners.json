@@ -689,6 +689,38 @@
       "platforms": [
         "windows"
       ]
+    },
+    {
+      "id": "phone-link",
+      "title": "Phone as USB Drive, Webcam and Mic by Paker",
+      "titles": {
+        "pl": "Telefon jako Pendrive, Kamera i Mikrofon by Paker",
+        "en": "Phone as USB Drive, Webcam and Mic by Paker",
+        "de": "Handy als USB-Stick, Webcam und Mikrofon by Paker",
+        "fr": "Téléphone clé USB, webcam et micro by Paker",
+        "es": "Móvil como USB, cámara web y micrófono by Paker",
+        "it": "Telefono come chiavetta, webcam e microfono by Paker",
+        "pt": "Telemóvel como pen USB, webcam e microfone by Paker",
+        "nl": "Telefoon als USB-stick, webcam en microfoon by Paker",
+        "cs": "Telefon jako flash disk, kamera a mikrofon by Paker",
+        "sk": "Telefón ako USB kľúč, kamera a mikrofón by Paker",
+        "uk": "Телефон як флешка, камера й мікрофон by Paker",
+        "ru": "Телефон как флешка, камера и микрофон by Paker",
+        "tr": "Telefon: USB Bellek, Kamera ve Mikrofon by Paker",
+        "zh": "手机变U盘、摄像头和麦克风 by Paker"
+      },
+      "text": {
+        "pl": "",
+        "en": ""
+      },
+      "icon": "banner/phone-link.png",
+      "url": "https://pakersoft.com/?app=phone-link#siec",
+      "platforms": [
+        "windows",
+        "android",
+        "linux",
+        "web"
+      ]
     }
   ]
 }
