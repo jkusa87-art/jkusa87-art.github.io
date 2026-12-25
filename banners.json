@@ -627,6 +627,7 @@
       "url": "https://pakersoft.com/?app=web-browser#siec",
       "platforms": [
         "windows",
+        "android",
         "linux"
       ]
     },
