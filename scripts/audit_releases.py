@@ -13,7 +13,7 @@ REPO = re.compile(r"jkusa87-art/[a-zA-Z0-9][a-zA-Z0-9_.-]{0,99}", re.I)
 TAG = re.compile(r"[vV]?[0-9]+\.[0-9]+(?:\.[0-9]+){0,2}")
 ASSET = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_.-]{0,199}")
 DIGEST = re.compile(r"sha256:[0-9a-f]{64}", re.I)
-EXTENSIONS = {"Windows": ".exe", "windows": ".zip", "Android": ".apk", "linux": ".AppImage", "mac-arm": ".dmg", "mac-x86": ".dmg"}
+EXTENSIONS = {"Windows": ".exe", "windows": ".zip", "Android": ".apk", "linux": ".AppImage", "mac-arm": ".dmg", "mac-x86": ".dmg", "windows-portable": ".zip", "windows-old": ".exe", "windows-old-portable": ".zip"}
 MANAGER_REPO = "jkusa87-art/Paker-Menedzer"
 SELF_TARGETS = (
     ("manager-self", "Windows", MANAGER_REPO, "Paker-Menedzer-Windows.exe"),

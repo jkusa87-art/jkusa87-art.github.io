@@ -569,13 +569,17 @@ footer strong{margin-right:auto}
     }
     box.appendChild(platforms(app,pf,files,isGame));
 
-    var links=el('div','links'), mine=files[os], any=files.windows||files.android||files.linux;
+    var oldWin=os==='windows' && /Windows NT [56]\./.test(navigator.userAgent||'') && files['windows-old'];   // Windows XP–8.1 dostaje wydanie na starsze systemy
+    var links=el('div','links'), mine=oldWin||files[os], any=files.windows||files.android||files.linux;
     if(isGame) button(links,local(web),t('play'),true);
     else {
       if(mine) download(button(links,'#',t('download'),true),os,mine);
       // brak stałego pliku: nieznany system albo program opisany jako działający na tym systemie -> strona wydania
       var listed=!web && NAMES[os] && (app.platforms||{}).en && app.platforms.en.indexOf(NAMES[os])>=0;
       if(!mine && any && (!os || listed)) button(links,GH+app.repo+'/releases/latest',t('download'),true);
+      if(os==='windows'||!os) [['windows-portable','Portable'],['windows-old','Windows XP–8'],['windows-old-portable','Portable']].forEach(function(x){
+        if(files[x[0]] && files[x[0]]!==mine && (x[0]==='windows-old-portable')===!!oldWin) button(links,GH+app.repo+'/releases/latest/download/'+files[x[0]].name,x[1]);
+      });
       if(app.store && os==='windows') button(links,app.store,'Store').title='Microsoft Store';
       if(app.sitePage) button(links,local(web),os==='windows'?t('download'):t('securityOpen'),true);   // plik i opis na stronie programu
       else if(web) button(links,local(web),mine?'Web':t('inBrowser'),!mine).title=t('inBrowser');
