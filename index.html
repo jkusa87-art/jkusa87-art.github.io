@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="google-site-verification" content="O4HUrH7qy0niNhDdtsOQZjiaHlCAYYaSe3QxO4rKiTg" />
+<meta name="theme-color" content="#0f172a">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paker – darmowe programy, które ułatwiają życie</title>
 <meta name="description" content="Paker – programy, które ułatwiają życie. Darmowe programy na Windows, Androida i Linuxa: archiwizator Paker (ZIP, RAR, 7z), PDF Reader, PDF Editor, Print to PDF, IP Scanner, QR Skaner i Generator, Radio, IPTV i inne – bez opłat i bez kont.">
@@ -127,6 +128,7 @@ footer strong{margin-right:auto}
  .mgr{flex-direction:column}.toolbar{margin-top:24px}
  .choice select{width:100%}
 }
+#panels{position:relative;touch-action:pan-y}#panels.swiping{overflow:clip;overflow-clip-margin:14px}#panels .beside{display:grid!important;position:absolute;left:0;right:0}body.grab,body.grab *{user-select:none!important;cursor:grabbing!important}
 </style>
 </head>
 <body>
@@ -601,6 +603,9 @@ footer strong{margin-right:auto}
     byId('navigation').classList.toggle('open',open);
     menu.setAttribute('aria-expanded',open);
   }
+  /* pasek z zegarem w telefonie ma kolor górnej belki strony */
+  function barColor(){ const c=getComputedStyle(document.querySelector('header')).backgroundColor, n=c.match(/[\d.]+/g)||[]; if(n.length>=3) document.querySelector('meta[name=theme-color]').content='rgb('+n.slice(0,3).join(',')+')'; }
+  barColor(); new MutationObserver(()=>setTimeout(barColor,250)).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
   menu.onclick=()=>toggleMenu(menu.getAttribute('aria-expanded')!=='true');
   document.addEventListener('click',e=>{ if(!menu.contains(e.target)) toggleMenu(false); });
   document.addEventListener('keydown',e=>{ if(e.key==='Escape') toggleMenu(false); });
@@ -628,6 +633,57 @@ footer strong{margin-right:auto}
   }
   function normalize(value){
     return value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l');
+  }
+
+  /* Kategorie przesuwa się palcem albo myszą, tak jak w programie Paker na telefonie: karty idą za palcem. */
+  var swipeStep=null, swipeOn=false;
+  function swipe(host,step){
+    swipeStep=step; if(swipeOn) return; swipeOn=true;
+    var id=null, x=0, y=0, dx=0, t0=0, side=0, move=false, target=null;
+    var calm=window.matchMedia('(prefers-reduced-motion: reduce)');
+    function put(p,v,anim){ p.style.transition=anim?'transform .22s ease-out':'none'; p.style.transform=v===null?'':'translateX('+v+'px)'; }
+    function clear(o){ [o.now,o.next].forEach(function(p){ p.removeAttribute('style'); }); o.next.classList.remove('beside'); host.classList.remove('swiping'); host.style.minHeight=''; }
+    function aim(d){
+      if(d===side) return;
+      if(target) clear(target);
+      side=d; target=swipeStep(d);
+      if(target){ host.style.minHeight=host.offsetHeight+'px'; host.classList.add('swiping'); target.next.classList.add('beside'); target.next.style.top=Math.max(0,-host.getBoundingClientRect().top+90)+'px'; }
+    }
+    host.addEventListener('pointerdown',function(e){
+      if(id!==null||e.button||e.target.closest('input,select,textarea')) return;
+      if(target){ clear(target); target=null; }
+      id=e.pointerId; x=e.clientX; y=e.clientY; dx=0; side=0; move=false; t0=Date.now();
+    });
+    window.addEventListener('pointermove',function(e){
+      if(e.pointerId!==id) return;
+      dx=e.clientX-x;
+      if(!move){
+        if(Math.abs(e.clientY-y)>12&&Math.abs(e.clientY-y)>Math.abs(dx)){ id=null; return; }
+        if(Math.abs(dx)<14||search.value.trim()) return;
+        move=true; host.setPointerCapture(e.pointerId); var sel=window.getSelection(); if(sel) sel.removeAllRanges(); document.body.classList.add('grab');
+      }
+      var now=host.querySelector('.apps:not(.off)'), w=host.clientWidth+16;
+      aim(dx<0?1:-1);
+      put(now,target?dx:dx/4,false);
+      if(target) put(target.next,dx+side*w,false);
+    });
+    function end(e){
+      if(e.pointerId!==id) return;
+      id=null; if(!move) return;
+      document.body.classList.remove('grab');
+      var o=target, w=host.clientWidth+16, now=host.querySelector('.apps:not(.off)');
+      var go=o&&e.type==='pointerup'&&(Math.abs(dx)>w*.28||(Math.abs(dx)>40&&Date.now()-t0<350));
+      put(now,go?-side*w:0,!calm.matches); if(o) put(o.next,go?0:side*w,!calm.matches);
+      setTimeout(function(){
+        if(o){ clear(o); if(target===o) target=null; } else now.removeAttribute('style');
+        if(go){ o.go(); var top=byId('tabs').getBoundingClientRect().top; if(top<70) window.scrollBy({top:top-80,behavior:'instant'}); }
+      },calm.matches?0:230);
+      /* przesunięcie to nie kliknięcie w przycisk pod palcem */
+      var stop=function(c){ c.preventDefault(); c.stopPropagation(); };
+      window.addEventListener('click',stop,true); setTimeout(function(){ window.removeEventListener('click',stop,true); },60);
+    }
+    window.addEventListener('pointerup',end); window.addEventListener('pointercancel',end);
+    host.addEventListener('dragstart',function(e){ e.preventDefault(); });
   }
 
   function render(data,os){
@@ -676,6 +732,11 @@ footer strong{margin-right:auto}
       cards.forEach(c=>c.classList.remove('promoted'));
     }
     search.oninput=function(){ clearPromotion(); show(); };
+    swipe(host,function(d){
+      if(search.value.trim()) return null;
+      const i=links.findIndex(l=>l.getAttribute('aria-current')==='true')+d;
+      return links[i]?{now:panels[i-d],next:panels[i],go:()=>links[i].onclick(new Event('x',{cancelable:true}))}:null;
+    });
     links.forEach(a=>a.onclick=function(e){
       e.preventDefault();
       search.value='';
