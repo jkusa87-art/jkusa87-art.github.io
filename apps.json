@@ -914,6 +914,7 @@
         "tr": "SMART, hız ve dosya boyutu testleri, SLC önbellek, yüzey taraması ve USB bellek ile kartlar için gerçek kapasite testi (sahteleri tespit eder).",
         "zh": "SMART、速度和文件大小测试、SLC 缓存、表面扫描以及 U 盘和存储卡真实容量测试(识别扩容假货)。"
       },
+      "guide": "https://pakersoft.com/pomoc/?app=disk-tools",
       "repo": "jkusa87-art/Disk-Tools-by-Paker",
       "asset": "DiskTools-Windows.exe",
       "silentArgs": "/S",
