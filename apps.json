@@ -7746,6 +7746,7 @@
       "id": "books",
       "name": "Książki by Paker",
       "nameEn": "Books by Paker",
+      "guide": "https://pakersoft.com/pomoc/?app=books",
       "repo": "jkusa87-art/Books-by-Paker",
       "asset": "Books-Windows.exe",
       "silentArgs": "/S",
