@@ -1010,6 +1010,7 @@
         "tr": "Disk ve bölüm haritası; ayrıca oluşturma, silme, biçimlendirme, sürücü harfleri, yeniden boyutlandırma ve MBR/GPT dönüştürme. Değişiklikler siz uygulayana kadar kuyrukta bekler. Tüm diski veya seçilen bölümleri, hasarlı sürücüden bile kopyalar. Kopya bir diske geri yüklenebilir.",
         "zh": "磁盘和分区一览图,并可创建、删除、格式化分区、分配盘符、调整大小及 MBR/GPT 转换。更改会先进入队列,应用后才执行。可复制整个磁盘或所选分区，即使介质已损坏。备份可以恢复到磁盘。"
       },
+      "guide": "https://pakersoft.com/pomoc/?app=partition-tools",
       "repo": "jkusa87-art/Partition-Tools-by-Paker",
       "asset": "PartitionTools-Windows.exe",
       "silentArgs": "/S",
