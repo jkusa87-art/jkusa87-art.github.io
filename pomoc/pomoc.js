@@ -62,7 +62,7 @@
   document.addEventListener('keydown', (e) => { if ($('#watch').hidden || e.target.closest('dialog,[role=dialog]')) return; if (e.key === 'ArrowLeft') $('#prev').click(); if (e.key === 'ArrowRight') $('#next').click(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden && play) { play = false; run(); } });
 
-  fetch(app + '.json?v=1').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
+  fetch(app + '.json?v=2').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
     D = d; const langs = [q.get('lang'), ls('paker-lang'), ls('lang'), ...(navigator.languages || [navigator.language])].filter(Boolean).map((x) => x.slice(0, 2).toLowerCase());
     li = D.langs.indexOf(langs.find((x) => D.langs.includes(x)) || 'en'); document.documentElement.lang = D.langs[li];
     const nm = D.names[li].replace(/ by Paker$/, ''); $('#name').append(nm + ' ', mk('span', '', 'by Paker')); $('#sub').textContent = T('Jak to działa'); document.title = T('Jak to działa') + ' – ' + D.names[li];
