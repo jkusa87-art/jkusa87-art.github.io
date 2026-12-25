@@ -1,8 +1,14 @@
 package pl.paker
 
 import android.app.Activity
+import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.ColorFilter
+import android.graphics.Paint
+import android.graphics.Path
+import android.graphics.PixelFormat
 import android.graphics.Rect
+import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.view.KeyEvent
 import android.view.View
@@ -13,6 +19,7 @@ import android.widget.AbsListView
 import android.widget.EditText
 import android.widget.HorizontalScrollView
 import android.widget.ScrollView
+import android.widget.TextView
 
 /** Pilot telewizora – wspólna obsługa dla programów Paker z oknem budowanym w kodzie (odpowiednik PakerPilot.cs i paker-pilot.js).
  *  Rysuje pomarańczową ramkę wokół zaznaczonego elementu i pilnuje, żeby strzałki zawsze miały dokąd przejść. */
@@ -27,7 +34,8 @@ object PakerPilot {
         decor.setTag(RING, true)
         val d = decor.resources.displayMetrics.density
         val ring = GradientDrawable().apply { cornerRadius = 12 * d; setColor(Color.TRANSPARENT); setStroke((3 * d).toInt(), Color.parseColor("#F97316")); setBounds(0, 0, 0, 0) }
-        decor.overlay.add(ring)
+        val gap = GradientDrawable().apply { cornerRadius = 10 * d; setColor(Color.TRANSPARENT); setStroke((2 * d).toInt(), Color.WHITE); setBounds(0, 0, 0, 0) } // ramkę widać też na pomarańczowym przycisku
+        decor.overlay.add(ring); decor.overlay.add(gap)
         val was = Rect()
         decor.viewTreeObserver.addOnPreDrawListener {
             val now = Rect()
@@ -38,7 +46,7 @@ object PakerPilot {
                 f.getDrawingRect(now)
                 try { decor.offsetDescendantRectToMyCoords(f, now); now.inset((-3 * d).toInt(), (-3 * d).toInt()) } catch (_: IllegalArgumentException) { now.setEmpty() }
             }
-            if (now != was) { was.set(now); ring.bounds = now; decor.invalidate() }
+            if (now != was) { was.set(now); ring.bounds = now; gap.bounds = Rect(now).apply { if (!isEmpty) inset((3 * d).toInt(), (3 * d).toInt()) }; decor.invalidate() }
             true
         }
         prepare(decor)
@@ -76,4 +84,18 @@ object PakerPilot {
         if (v.isClickable && v.isEnabled && !v.isFocusable && v.visibility == View.VISIBLE) v.isFocusable = true
         return v.isFocusable && v.isClickable
     }
+}
+
+/** Koperta rysowana dokładnie na środku pola (znak z czcionki leżał za nisko). Kolor bierze z napisu. */
+class PakerEnvelope(private val owner: TextView, private val size: Float) : Drawable() {
+    private val pen = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeJoin = Paint.Join.ROUND; strokeCap = Paint.Cap.ROUND }
+    override fun draw(c: Canvas) {
+        val s = size / 24f; val x = bounds.exactCenterX() - size / 2; val y = bounds.exactCenterY() - size / 2
+        pen.color = owner.currentTextColor; pen.strokeWidth = 1.8f * s
+        c.drawRoundRect(x + 3 * s, y + 5.5f * s, x + 21 * s, y + 18.5f * s, 2 * s, 2 * s, pen)
+        c.drawPath(Path().apply { moveTo(x + 3.8f * s, y + 7 * s); lineTo(x + 12 * s, y + 13 * s); lineTo(x + 20.2f * s, y + 7 * s) }, pen)
+    }
+    override fun setAlpha(alpha: Int) {}
+    override fun setColorFilter(filter: ColorFilter?) {}
+    @Deprecated("Wymagane przez Drawable") override fun getOpacity() = PixelFormat.TRANSLUCENT
 }

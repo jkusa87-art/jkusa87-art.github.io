@@ -2,17 +2,18 @@
    Strzałki przechodzą do najbliższego przycisku, OK go naciska, a pomarańczowa ramka pokazuje, gdzie jesteś.
    Źródło: jkusa87-art.github.io/wspolne/paker-pilot.js; do programów trafia wewnątrz paker-ads.js (scripts/pilot.py).
    Strona, która sama używa strzałek (gry), ustawia data-pilot="after": wtedy pilot działa tylko tam, gdzie ona klawisza nie obsłużyła.
+   Kartka książki, dokumentu albo zdjęcie dostaje data-strona: góra i dół ją przewijają, a lewo i prawo zostają dla programu (następna strona).
    Program z własną obsługą pilota wyłącza moduł klasą „tv” albo atrybutem data-pilot="off" na <html>. */
 (function () {
   'use strict';
   if (window.PakerPilot || !/Android|Tizen|Web0S|webOS|Smart-?TV|\bTV\b|AFT[A-Z]|BRAVIA|CrKey|PakerPilot/i.test(navigator.userAgent)) return;
   var H = document.documentElement, KEYS = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] };
-  var SEL = 'a[href],button,input:not([type=hidden]),select,textarea,summary,label[for],[tabindex]:not([tabindex="-1"]),[role=button],[role=link],[role=tab],[role=option],[role=menuitem],[role=switch],[role=checkbox],[onclick]';
+  var SEL = 'a[href],button,input:not([type=hidden]),select,textarea,summary,label[for],[tabindex]:not([tabindex="-1"]),[role=button],[role=link],[role=tab],[role=option],[role=menuitem],[role=switch],[role=checkbox],[onclick],[data-strona]';
   var on = false, last = null, at = null;
   function off() { return H.classList.contains('tv') || H.getAttribute('data-pilot') === 'off'; }
   function css() {
     if (css.done) return; css.done = true;
-    var t = 'html.paker-pilot :focus{outline:3px solid #f97316!important;outline-offset:2px!important;box-shadow:0 0 0 7px rgba(249,115,22,.35)!important}html.paker-pilot{scroll-padding:70px 0}';
+    var t = 'html.paker-pilot :focus{outline:3px solid #f97316!important;outline-offset:2px!important;box-shadow:0 0 0 2px #fff,0 0 0 9px rgba(249,115,22,.35)!important}html.paker-pilot{scroll-padding:70px 0}';
     try { var s = new CSSStyleSheet(); s.replaceSync(t); document.adoptedStyleSheets = document.adoptedStyleSheets.concat([s]); }
     catch (e) { var st = document.createElement('style'); st.textContent = t; (document.head || H).appendChild(st); }
   }
@@ -39,12 +40,13 @@
   }
   function list() {
     var out = [], seen = new Set(), all = document.querySelectorAll(SEL), i;
-    function add(e) { if (seen.has(e)) return; seen.add(e); var r = box(e); if (shown(e, r)) out.push({ e: e, r: r }); }
+    function add(e) { if (seen.has(e)) return; seen.add(e); if (e.hasAttribute('tabindex') && !e.matches('a,button,input,select,textarea,summary,[role],[data-strona],[onclick]') && e.querySelector('button,a[href],input:not([type=file]):not([type=hidden]),[tabindex]')) return; /* pojemnik na przyciski */ if (e.hasAttribute('data-strona') && hasButton(e)) return; var r = box(e); if (shown(e, r)) out.push({ e: e, r: r }); }
     for (i = 0; i < all.length; i++) { var e = all[i]; if (e.tagName === 'LABEL') { var f = document.getElementById(e.htmlFor); if (f && box(f).width >= 6) continue; } add(e); }
     /* klikalne kafelki bez roli: poznajemy po kursorze */
     var any = document.body.getElementsByTagName('*'); if (any.length < 2500) for (i = 0; i < any.length; i++) { var x = any[i]; if (seen.has(x) || !x.offsetWidth || x.closest('a[href],button,select,label,svg,summary')) continue; if (getComputedStyle(x).cursor === 'pointer' && getComputedStyle(x.parentElement).cursor !== 'pointer') add(x); }
     return out;
   }
+  function hasButton(e) { var b = e.querySelectorAll('button'); for (var i = 0; i < b.length; i++) if (b[i].offsetWidth) return true; return false; }
   function focus(e) {
     if (!e.matches('a[href],button,input,select,textarea,summary,[tabindex]')) e.setAttribute('tabindex', '-1');
     e.focus({ preventScroll: true }); last = e;
@@ -59,7 +61,7 @@
       else { main = d[1] > 0 ? r.top - from.bottom : from.top - r.bottom; if (d[1] > 0 ? (r.top + r.bottom) / 2 <= cy + 2 : (r.top + r.bottom) / 2 >= cy - 2) continue; over = Math.min(r.right, from.right) - Math.max(r.left, from.left); side = Math.abs((r.left + r.right) / 2 - cx); }
       if (main < -Math.max(12, (d[0] ? Math.min(r.width, from.right - from.left) : Math.min(r.height, from.bottom - from.top)) * .6)) continue;
       if (d[0] && over <= 0) { if (side > 260) continue; side *= 4; }
-      var cost = Math.max(0, main) + (over > 0 ? side * .15 : side * 2 + 40);
+      var cost = Math.max(0, main) * 1.5 + (over > 0 ? side * .07 : side * 2 + 40);
       if (cost < low && usable(e, r)) { low = cost; win = e; }
     }
     return win;
@@ -69,6 +71,12 @@
     items = items.filter(function (o) { return inView(o.r) && usable(o.e, o.r); }); items.sort(function (a, b) { return a.r.top - b.r.top || a.r.left - b.r.left; }); return items.length ? items[0].e : null;
   }
   function typing(e) { return e && (e.tagName === 'TEXTAREA' || e.isContentEditable || (e.tagName === 'INPUT' && !/^(checkbox|radio|button|submit|reset|file|color|image|range)$/i.test(e.type))); }
+  /* z pola tekstowego wychodzi się dopiero z pierwszego albo ostatniego wiersza */
+  function edge(a, d) {
+    if (a.tagName === 'TEXTAREA') { var t = a.value, n = a.selectionStart; if (!t) return true; return d[0] ? (d[0] < 0 ? n === 0 : n === t.length) : d[1] < 0 ? t.lastIndexOf('\n', n - 1) < 0 && n < 80 : t.indexOf('\n', n) < 0 && t.length - n < 80; }
+    if (!a.textContent) return true; var g = getSelection(); if (!g.rangeCount) return true; var r = g.getRangeAt(0), b = box(a), c = r.getClientRects()[0] || (r.startContainer.nodeType === 1 ? box(r.startContainer) : null); if (!c || d[0]) return false;
+    var pad = 40; return d[1] < 0 ? a.scrollTop < 4 && c.top - b.top < pad : a.scrollTop + a.clientHeight >= a.scrollHeight - 4 && b.bottom - c.bottom < pad + 60;
+  }
   function scrollBy(d) { var s = last && last.isConnected && scroller(last); (s || document.scrollingElement).scrollBy({ left: d[0] * innerWidth * .5, top: d[1] * innerHeight * .5 }); }
   function wake() { if (!on) { on = true; css(); H.classList.add('paker-pilot'); } }
   function after() { return H.getAttribute('data-pilot') === 'after'; }
@@ -79,11 +87,15 @@
     if (!d) {
       if (ev.key !== 'Enter' || !a || a === document.body) return; wake();
       if (a.tagName === 'INPUT' && /^(checkbox|radio)$/i.test(a.type)) { ev.preventDefault(); ev.stopPropagation(); a.click(); }
-      else if (!a.matches('a[href],button,input,select,textarea,summary') && a.tagName !== 'IFRAME') { ev.preventDefault(); ev.stopPropagation(); if (!ev.repeat) a.click(); }
+      else if (!a.matches('a[href],button,input,select,textarea,summary,[data-strona]') && a.tagName !== 'IFRAME') { ev.preventDefault(); ev.stopPropagation(); if (!ev.repeat) a.click(); }
       return;
     }
     if (a && a.closest && a.closest('[data-keys]')) return;
-    if (typing(a)) { if (a.isContentEditable || a.tagName === 'TEXTAREA') return; var n = null; try { n = a.selectionStart; } catch (e) { /* liczba, data */ } if (d[0] && n !== null && a.value && !(d[0] < 0 ? n === 0 : n === a.value.length)) return; }
+    if (a && a.hasAttribute && a.hasAttribute('data-strona') && !hasButton(a)) {
+      if (d[0]) return; var s = a.scrollHeight > a.clientHeight + 4 ? a : scroller(a) || document.scrollingElement;
+      if (d[1] > 0 ? s.scrollTop + s.clientHeight < s.scrollHeight - 4 : s.scrollTop > 4) { ev.preventDefault(); ev.stopImmediatePropagation(); s.scrollBy({ top: d[1] * s.clientHeight * .6, behavior: 'smooth' }); return; }
+    }
+    if (typing(a)) { if ((a.isContentEditable || a.tagName === 'TEXTAREA') && !edge(a, d)) return; var n = null; try { n = a.selectionStart; } catch (e) { /* liczba, data */ } if (d[0] && n !== null && a.tagName !== 'TEXTAREA' && a.value && !(d[0] < 0 ? n === 0 : n === a.value.length)) return; }
     if (a && a.tagName === 'INPUT' && a.type === 'range' && d[0]) return;
     if (go(d, a)) { ev.preventDefault(); ev.stopImmediatePropagation(); }
     else if (d[1]) { ev.preventDefault(); scrollBy(d); } /* w bok bez celu: klawisz dostaje program, np. następna strona listy */
@@ -95,7 +107,7 @@
     else if (at) { /* zaznaczony element zniknął po odświeżeniu listy: wracamy w to samo miejsce */ to = near(items) || best(at, d, items); }
     else to = start(items);
     if (to) { focus(to); return true; }
-    var edge = window.PakerPilotEdge; return !!(edge && !canScroll(d) && edge(d[0] ? (d[0] > 0 ? 'right' : 'left') : d[1] > 0 ? 'down' : 'up'));
+    var out = window.PakerPilotEdge; return !!(out && !canScroll(d) && out(d[0] ? (d[0] > 0 ? 'right' : 'left') : d[1] > 0 ? 'down' : 'up'));
   }
   function canScroll(d) { if (!d[1]) return false; var s = (last && last.isConnected && scroller(last)) || document.scrollingElement; return d[1] > 0 ? s.scrollTop + s.clientHeight < s.scrollHeight - 4 : s.scrollTop > 4; }
   function near(items) { var win = null, low = 90; for (var i = 0; i < items.length; i++) { var r = items[i].r, g = Math.abs(r.left - at.left) + Math.abs(r.top - at.top); if (g < low && usable(items[i].e, r)) { low = g; win = items[i].e; } } return win; }

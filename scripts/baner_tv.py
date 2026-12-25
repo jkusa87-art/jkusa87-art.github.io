@@ -8,7 +8,7 @@ def font(bold, size):
 def make(icon, name, out):
     im = Image.new("RGB", (320, 180), "#101522"); d = ImageDraw.Draw(im)
     pic = Image.open(icon).convert("RGBA"); pic.thumbnail((104, 104), Image.LANCZOS); im.paste(pic, (22 + (104 - pic.width) // 2, 38 + (104 - pic.height) // 2), pic)
-    words, lines, size = name.split(), [], 26
+    name = name.replace(" by Paker", ""); words, lines, size = name.split(), [], 26
     while size > 13:
         lines = [""]
         for w in words:
