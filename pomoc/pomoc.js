@@ -11,13 +11,17 @@
   const txt = (k) => T(k).replace(/\{([^}]+)\}/g, (m, x) => '„' + T(x) + '”').replace(/„([^”]*)”/g, li === 0 ? '„$1”' : '“$1”');
   const I = { play: '<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>', stop: '<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>' };
 
-  /* elementy okienka: ['h',tekst] ['f',etykieta,wartość] ['b',tekst,'p'|'d'] ['c',kod] ['w',ostrzeżenie] ['k',pole wyboru,zaznaczone] ['r',urządzenie,usunięte] ['x',znak] */
+  /* elementy okienka: ['h',tekst] ['f',etykieta,wartość] ['b',tekst,'p'|'d'] ['c',kod] ['w',ostrzeżenie] ['k',pole wyboru,zaznaczone] ['r',urządzenie,usunięte] ['x',znak]
+     ['p',pasek postępu,opis] ['o',gotowe] ['e',uszkodzone] ['m',mapa płyty: 0 dobre, 1 słabe, 2 nieczytelne] */
   function side(el, s) {
     el.replaceChildren(); if (!s) return;
     const dev = mk('div', 'dev ' + s.dev), box = mk('div', 'app' + (s.mirror ? ' mir' : ''));
     (s.ui || []).forEach((u, i) => {
       let e;
       if (u[0] === 'f') { e = mk('div', 'f'); e.append(mk('small', '', T(u[1])), mk('b', '', u[2])); }
+      else if (u[0] === 'p') { e = mk('div', 'p'); const h = mk('span', '', T(u[1])); if (u[2]) h.append(mk('b', '', u[2])); e.append(h, mk('i', u[2] ? 'part' : '')); }
+      else if (u[0] === 'm') { e = mk('div', 'm'); [...u[1]].forEach((c, k) => { const q = mk('i', 'c' + c); q.style.animationDelay = 1.6 + k * 0.05 + 's'; e.append(q); }); }
+      else if (u[0] === 'o' || u[0] === 'e') e = mk('div', u[0], T(u[1]) + (u[2] ? ' ' + u[2] : ''));
       else e = mk('div', u[0], u[0] === 'c' || u[0] === 'x' ? u[1] : T(u[1]));
       if (u[0] === 'b' && u[2]) e.classList.add(u[2]);
       if (u[0] === 'k' && u[2]) e.classList.add('done');
@@ -62,7 +66,7 @@
   document.addEventListener('keydown', (e) => { if ($('#watch').hidden || e.target.closest('dialog,[role=dialog]')) return; if (e.key === 'ArrowLeft') $('#prev').click(); if (e.key === 'ArrowRight') $('#next').click(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden && play) { play = false; run(); } });
 
-  fetch(app + '.json?v=2').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
+  fetch(app + '.json?v=3').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
     D = d; const langs = [q.get('lang'), ls('paker-lang'), ls('lang'), ...(navigator.languages || [navigator.language])].filter(Boolean).map((x) => x.slice(0, 2).toLowerCase());
     li = D.langs.indexOf(langs.find((x) => D.langs.includes(x)) || 'en'); document.documentElement.lang = D.langs[li];
     const nm = D.names[li].replace(/ by Paker$/, ''); $('#name').append(nm + ' ', mk('span', '', 'by Paker')); $('#sub').textContent = T('Jak to działa'); document.title = T('Jak to działa') + ' – ' + D.names[li];

@@ -3155,6 +3155,7 @@
         "tr": "CD’leri parça adları (CD-Text, MusicBrainz), kapaklar ve AccurateRip doğrulamasıyla MP3, FLAC ve diğer biçimlere aktarın. Ses dosyalarını dönüştürün. Veri diskleri, ses CD’leri ve araç için MP3 yazın, ISO kalıpları, disk kopyalama ve silme. CDex, ImgBurn ve Nero’nun ücretsiz alternatifi. Disk baskısı, etiket ve CD/DVD kapağı tasarımcısı. Oynatıcılı etiket düzenleyici, eski diskler için yüzey testi ve çizik disklerden dosya kurtarma. Telefon videolarından her oynatıcıya uygun DVD-Video. ISO’dan önyüklenebilir USB (Windows, Linux).",
         "zh": "将 CD 抓取为 MP3、FLAC 等格式，带曲目名称（CD-Text、MusicBrainz）、封面和 AccurateRip 校验。转换音频文件。刻录数据光盘、音频 CD 和车载 MP3，ISO 映像，复制和擦除光盘。CDex、ImgBurn 和 Nero 的免费替代品。 光盘打印、贴纸和 CD/DVD 封面设计器。 带播放器的标签编辑器、旧光盘表面检测，以及从划伤光盘抢救文件。 用手机视频制作任何播放机都能播放的 DVD 视频光盘。 用 ISO 制作启动 U 盘（Windows、Linux）。"
       },
+      "guide": "https://pakersoft.com/pomoc/?app=audio-discs",
       "repo": "jkusa87-art/Audio-Discs-by-Paker",
       "asset": "Audio-Discs-Windows.exe",
       "silentArgs": "/S",

@@ -1,22 +1,8 @@
 #!/usr/bin/env python3
 """Buduje pomoc/remote.json. Użycie: python3 pomoc/zrodla/remote.py <folder repozytorium Remote-by-Paker>
-Nazwy przycisków pochodzą z tłumaczeń programu, więc instrukcja zawsze zgadza się z tym, co widać na ekranie."""
-import json, re, sys, pathlib
-H = pathlib.Path(__file__).resolve().parent; APP = pathlib.Path(sys.argv[1])
-LANGS = "pl en de fr es it pt nl cs sk uk ru tr zh".split()
-src = {}
-for f in sorted((APP / "i18n").glob("strings*.txt")):
-    for l in f.read_text("utf-8").splitlines():
-        p = l.split("|")
-        if len(p) == 14: src[p[0]] = p
-own = {}
-for l in (H / "remote.txt").read_text("utf-8").splitlines():
-    if not l or l.startswith("#"): continue
-    p = l.split("|"); assert len(p) == 14, (len(p), l[:60]); own[p[0]] = p
-def S(start): return next(k for k in own if k.startswith(start))
-pc = lambda who, *ui, **k: dict(dev="pc", who=who, ui=[list(u) for u in ui], **k)
-ph = lambda who, *ui, **k: dict(dev="phone", who=who, ui=[list(u) for u in ui], **k)
-step = lambda t, L=None, R=None, **k: dict(t=S(t), L=L, R=R, **k)
+Treść: remote.txt."""
+from wspolne import Guide, pc, ph
+G = Guide("remote"); step = G.step
 ID, PW = "318 452 706", "k7fm3x"; P = "Osoba z problemem"; SCR = ("x", "🖥️")
 guides = [
  dict(t="Pomóż komuś", steps=[
@@ -40,20 +26,6 @@ guides = [
   step("Gdy program", pc("Ty", ("x", "🏦"), ("h", "Bank"), ("w", "Strona finansowa – ochrona włączona")), pc("Osoba pomagająca", ("x", "🛡️"), ("h", "Obraz i sterowanie są wstrzymane"))),
   step("Nie podawaj", pc("Ty", ("w", "Czat"), ("x", "🤫"), ("b", "Rozłącz", "d")), ph("Oszust", ("c", "SMS ?")), wire=1, back=1, tap=["L2"])]),
 ]
-own.setdefault("Osoba pomagająca", ["Osoba pomagająca", "Helper", "Helfende Person", "Assistant", "Quien ayuda", "Chi aiuta", "Quem ajuda", "Helper", "Pomáhající", "Pomáhajúci", "Помічник", "Помощник", "Yardım eden", "协助者"])
-own["Terminal"] = ["Terminal"] * 8 + ["Terminál", "Terminál", "Термінал", "Терминал", "Terminal", "终端"]; own["FTP"] = ["FTP"] * 14
-t, need = {}, set(k for k in ["Jak to działa", "Obejrzyj", "Czytaj", "Odtwórz", "Wstrzymaj", "Poprzedni krok", "Następny krok"])
-for g in guides:
-    need.add(g["t"])
-    for s in g["steps"]:
-        need.add(s["t"]); [need.add(x) for v in own[s["t"]] for x in re.findall(r"\{([^}]+)\}", v)]
-        for d in (s["L"], s["R"]):
-            if d: need.add(d["who"]); [need.add(u[1]) for u in d["ui"] if u[0] not in "cx"]
-        for r in s.get("tap", []): assert len(s[r[0]]["ui"]) > int(r[1:]), s["t"]
-for k in sorted(need):
-    v = own.get(k) or src.get(k)
-    if not v: sys.exit("Brak tekstu: " + k)
-    t[k] = v
-names = json.loads((APP / "i18n" / "names.json").read_text("utf-8"))
-out = dict(id="remote", langs=LANGS, names=[names[l] for l in LANGS], guides=guides, t=t)
-(H.parent / "remote.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), "utf-8"); print("remote.json:", len(t), "tekstów ×", len(LANGS))
+G.own.setdefault("Osoba pomagająca", ["Osoba pomagająca", "Helper", "Helfende Person", "Assistant", "Quien ayuda", "Chi aiuta", "Quem ajuda", "Helper", "Pomáhající", "Pomáhajúci", "Помічник", "Помощник", "Yardım eden", "协助者"])
+G.own["Terminal"] = ["Terminal"] * 8 + ["Terminál", "Terminál", "Термінал", "Терминал", "Terminal", "终端"]; G.own["FTP"] = ["FTP"] * 14
+G.save(guides)

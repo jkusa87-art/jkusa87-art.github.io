@@ -1,0 +1,8 @@
+# pl|en|de|fr|es|it|pt|nl|cs|sk|uk|ru|tr|zh   –   {nazwa} = tekst przycisku wzięty z tłumaczeń programu
+Jak to działa|How it works|So funktioniert es|Comment ça marche|Cómo funciona|Come funziona|Como funciona|Zo werkt het|Jak to funguje|Ako to funguje|Як це працює|Как это работает|Nasıl çalışır|使用方法
+Obejrzyj|Watch|Ansehen|Regarder|Ver|Guarda|Assistir|Bekijken|Přehrát|Prehrať|Переглянути|Смотреть|İzle|观看
+Czytaj|Read|Lesen|Lire|Leer|Leggi|Ler|Lezen|Číst|Čítať|Читати|Читать|Oku|阅读
+Odtwórz|Play|Abspielen|Lecture|Reproducir|Riproduci|Reproduzir|Afspelen|Přehrát|Prehrať|Відтворити|Воспроизвести|Oynat|播放
+Wstrzymaj|Pause|Pause|Pause|Pausa|Pausa|Pausar|Pauze|Pozastavit|Pozastaviť|Пауза|Пауза|Duraklat|暂停
+Poprzedni krok|Previous step|Vorheriger Schritt|Étape précédente|Paso anterior|Passo precedente|Passo anterior|Vorige stap|Předchozí krok|Predchádzajúci krok|Попередній крок|Предыдущий шаг|Önceki adım|上一步
+Następny krok|Next step|Nächster Schritt|Étape suivante|Paso siguiente|Passo successivo|Próximo passo|Volgende stap|Další krok|Ďalší krok|Наступний крок|Следующий шаг|Sonraki adım|下一步
