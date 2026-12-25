@@ -18,12 +18,17 @@
     folder: svg('<path d="M3 6h6l2 2h10v11H3z"/>', 1), left: svg('<path d="M15 5l-7 7 7 7"/>', 1), right: svg('<path d="M9 5l7 7-7 7"/>', 1), find: svg('<circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/>', 1),
     note: svg('<path d="M9 18a3 3 0 1 1-2-2.8V5l12-2v12a3 3 0 1 1-2-2.8V7L9 8.4z"/>'), svc: svg('<path d="M4 5h7v6H4zM13 5h7v6h-7zM4 13h7v6H4zM13 13h7v6h-7z"/>'), disc: svg('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/>', 1), who: svg('<circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/>', 1), x: svg('<path d="M6 6l12 12M18 6L6 18"/>', 1),
     list: svg('<path d="M4 6h11M4 11h11M4 16h6"/><path d="M17 19V9l4 2"/><circle cx="15" cy="19" r="2"/>', 1), plus: svg('<path d="M12 5v14M5 12h14"/>', 1), lyr: svg('<path d="M4 5h16v11H11l-4 4v-4H4zM8 9h8M8 12h5"/>', 1),
+    reload: svg('<path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7"/>', 1),
+    help: svg('<circle cx="12" cy="12" r="9"/><path d="M9.4 9.4a2.7 2.7 0 1 1 3.9 2.4c-.9.5-1.3 1-1.3 2M12 16.9v.1"/>', 1),
     imp: svg('<path d="M12 4v11M8 11l4 4 4-4M5 20h14"/>', 1), exp: svg('<path d="M12 15V4M8 8l4-4 4 4M5 20h14"/>', 1),
   };
   const btn = (act, icon, label, cls, extra) => `<button type="button" class="ic ${cls || ''}" data-a="${act}" title="${esc(label)}" aria-label="${esc(label)}" ${extra || ''}>${IC[icon]}</button>`;
   const SV = [['ytmusic', 'YouTube Music', 'YM', 0], ['spotify', 'Spotify', 'S', 140], ['tidal', 'TIDAL', 'T', 205], ['deezer', 'Deezer', 'D', 275], ['soundcloud', 'SoundCloud', 'SC', 22], ['apple', 'Apple Music', 'AM', 340], ['amazon', 'Amazon Music', 'A', 190], ['qobuz', 'Qobuz', 'Q', 240], ['bandcamp', 'Bandcamp', 'BC', 180]];
 
-  let tab = store.get('tab', 'svc'), sub = null, page = 0, q = '', lib = { folders: [], tracks: [], scanning: false }, info = { version: '', services: {}, icons: {} }, per = 12, moreRecent = false;
+  /* Serwis albo własna muzyka na start. Domyślnie YouTube Music, bo gra bez konta. */
+  const START = ['mine', ...SV.map(s => s[0])]; let begin = store.get('start', 'ytmusic'); if (!START.includes(begin)) begin = 'ytmusic';
+  let now = '', site = {}; // serwis widoczny w oknie i jego stan
+  let tab = !P.svcPlace ? store.get('tab', 'svc') : begin === 'mine' ? 'trk' : 'svc', sub = null, page = 0, q = '', lib = { folders: [], tracks: [], scanning: false }, info = { version: '', services: {}, icons: {} }, per = 12, moreRecent = false;
   let favs = new Set(store.get('fav', [])), recent = store.get('recent', []), byId = new Map(), lists = store.get('lists', []), level = store.get('level', true), lyr = null;
   let queue = [], pos = -1, order = [], shuffle = store.get('shuffle', false), repeat = store.get('repeat', 0), sleepAt = 0, sleepT = null, fails = 0;
 
@@ -69,7 +74,7 @@
   function started(t) {
     recent = [t.id, ...recent.filter(x => x !== t.id)].slice(0, 12); store.set('recent', recent);
     meta(t);
-    player(); recentBar(); marks(); if (lyr) lyrDlg();
+    player(); const h = $('#recent').hidden; recentBar(); if (h !== $('#recent').hidden) render(); else marks(); if (lyr) lyrDlg(); // pasek zabiera wysokość, więc strona listy liczy się od nowa
   }
   // Nakładka multimediów systemu przyjmuje okładkę tylko jako blob:
   let artUrl = '';
@@ -125,7 +130,7 @@
   }
   function frame() {
     const TB = [['svc', T('Serwisy'), 'svc'], ['trk', T('Utwory'), 'note'], ['alb', T('Albumy'), 'disc'], ['art', T('Wykonawcy'), 'who'], ['lst', T('Listy odtwarzania'), 'list'], ['fav', T('Ulubione'), 'heart']];
-    $('#app').innerHTML = `<header><button type="button" class="brand" data-a="about" title="${esc(T('O programie'))}"><img src="icon.png" alt=""><span>${esc(NAME)}</span></button><nav id="tabs">${TB.map(([k, n, i]) => `<button type="button" class="tab" data-a="tab" data-k="${k}">${IC[i]}<span>${esc(n)}</span></button>`).join('')}</nav></header>
+    $('#app').innerHTML = `<header><button type="button" class="brand" data-a="about" title="${esc(T('O programie'))}"><img src="icon.png" alt=""><span>${esc(NAME)}</span></button><nav id="tabs">${TB.map(([k, n, i]) => `<button type="button" class="tab" data-a="tab" data-k="${k}">${IC[i]}<span>${esc(n)}</span></button>`).join('')}<button type="button" class="tab" id="howTo" data-a="how">${IC.help}<span>${esc(T('Jak to działa'))}</span></button></nav></header>
       <div id="bar"></div><div id="recent" hidden></div><div id="grid"></div><div id="svg" class="grid-sv" hidden></div><div id="player"></div>`;
   }
   function bar(count, pages) {
@@ -136,15 +141,43 @@
     if (f && $('#q')) { $('#q').focus(); $('#q').setSelectionRange(at, at); }
   }
   function services() {
+    $('#svg').classList.toggle('emb', !!P.svcPlace);
+    if (P.svcPlace) return embedded();
     $('#svg').innerHTML = SV.map(([id, n, a, h]) => {
       const inApp = info.services[id] === 'app', ico = P.icon ? P.icon(id) : info.icons[id] && `icon/${id}?v=${info.icons[id]}`;
-      return `<div class="sv"><button type="button" class="go" data-a="svc" data-id="${id}"><span class="logo ${ico ? 'img' : ''}"><span class="ph" style="--h:${h}">${a}</span>${ico ? `<img alt="" src="${ico}">` : ''}</span><span><b>${n}</b><small>${esc(P.kind === 'web' ? T('Otwiera się w nowej karcie') : P.kind === 'android' ? T('Otwiera się w aplikacji serwisu albo w przeglądarce') : inApp ? T('Otwiera się w oknie programu') : T('Otwiera się w oknie przeglądarki'))}</small></span></button>${P.kind ? '' : btn('alt', inApp ? 'out' : 'win', inApp ? T('Otwórz w przeglądarce') : T('Otwórz w oknie programu'), '', `data-id="${id}" data-h="${inApp ? 'browser' : 'app'}"`) + btn('wipe', 'trash', T('Usuń dane logowania'), '', `data-id="${id}"`)}</div>`;
+      return `<div class="sv${P.kind === 'web' && id === 'ytmusic' ? ' main' : ''}"><button type="button" class="go" data-a="svc" data-id="${id}"><span class="logo ${ico ? 'img' : ''}"><span class="ph" style="--h:${h}">${a}</span>${ico ? `<img alt="" src="${ico}">` : ''}</span><span><b>${n}</b><small>${esc(P.kind === 'web' ? id === 'ytmusic' ? T('Słuchaj bez logowania. Otwiera się w nowej karcie.') : T('Otwiera się w nowej karcie') : P.kind === 'android' ? T('Otwiera się w aplikacji serwisu albo w przeglądarce') : inApp ? T('Otwiera się w oknie programu') : T('Otwiera się w oknie przeglądarki'))}</small></span></button>${P.kind ? '' : btn('alt', inApp ? 'out' : 'win', inApp ? T('Otwórz w przeglądarce') : T('Otwórz w oknie programu'), '', `data-id="${id}" data-h="${inApp ? 'browser' : 'app'}"`) + btn('wipe', 'trash', T('Usuń dane logowania'), '', `data-id="${id}"`)}</div>`;
     }).join('') + `<p class="note">${esc(T('Logujesz się na stronie serwisu. Program nie odczytuje hasła.'))}</p>`;
+  }
+  /* serwisy w oknie: pasek z ikonami, a pod nim strona serwisu */
+  function embedded() {
+    const box = $('#svg'); if (!$('#svcArea')) box.innerHTML = '<div id="svcBar"></div><div id="svcArea"></div>';
+    const chip = ([id, n, a, h]) => { const ico = P.icon ? P.icon(id) : info.icons[id] && `icon/${id}?v=${info.icons[id]}`, out = info.services[id] !== 'app'; return `<button type="button" class="sc ${id === now ? 'on' : ''}" data-a="svc" data-id="${id}" title="${esc(n + (out ? ' – ' + T(P.kind ? 'Otwiera się w aplikacji serwisu albo w przeglądarce' : 'Otwiera się w oknie przeglądarki') : ''))}" ${id === now ? 'aria-current="true"' : ''}><span class="logo sm ${ico ? 'img' : ''}"><span class="ph" style="--h:${h}">${a}</span>${ico ? `<img alt="" src="${ico}">` : ''}</span><b>${n}</b>${out ? IC.out : ''}</button>`; };
+    const keep = $('#svcBar .scs') ? $('#svcBar .scs').scrollLeft : 0;
+    $('#svcBar').innerHTML = `<div class="scs">${SV.slice().sort((a, b) => (info.services[b[0]] === 'app') - (info.services[a[0]] === 'app')).map(chip).join('')}</div>${now ? `<div class="scn">${btn('sback', 'left', T('Wróć'), '', site.back ? '' : 'disabled')}${btn('sre', 'reload', T('Odśwież'))}${btn('sout', 'out', T('Otwórz w przeglądarce'))}${btn('wipe', 'trash', T('Usuń dane logowania'), 'hm', `data-id="${now}"`)}</div>` : ''}`;
+    $('#svcBar .scs').scrollLeft = keep;
+    const name = (SV.find(s => s[0] === now) || [])[1];
+    $('#svcArea').innerHTML = !now ? `<div class="empty"><img class="anim big" src="icon-anim.webp" alt=""><p>${esc(T('Wybierz serwis z paska u góry.'))}</p></div>`
+      : site.failed ? `<div class="empty"><p>${esc(T('Nie udało się otworzyć strony'))}: ${name}</p><button type="button" class="btn" data-a="sre">${esc(T('Spróbuj ponownie'))}</button></div>`
+      : `<div class="empty"><span class="spin"></span><p>${esc(T('Wczytywanie strony…'))}</p></div>`;
+    place();
+  }
+  /* strona serwisu leży nad programem, więc chowamy ją pod oknami i ustawieniami */
+  let spot = ''; const covered = () => !$('#dlg').hidden || !!$('#paker-set') || !!$('#paker-lang-pop') || document.documentElement.classList.contains('mini');
+  function place() {
+    if (!P.svcPlace) return; const a = $('#svcArea'), r = a && now && tab === 'svc' && !site.failed && !covered() ? a.getBoundingClientRect() : null;
+    const k = r ? [r.left, r.top, r.width, r.height].map(Math.round).join() : ''; if (k === spot) return; spot = k; if (a) a.toggleAttribute('data-okno', !!r); P.svcPlace(r ? { x: r.left, y: r.top, width: r.width, height: r.height } : null);
+  }
+  /* pilot telewizora: strona serwisu to osobne okno, więc zaznaczenie przechodzi do niego */
+  window.PakerPilotEdge = d => { if (d !== 'okno' || !spot || !P.svcFocus) return false; P.svcFocus(); return true; };
+  async function openSvc(id, how) {
+    if (!P.svcPlace) return P.openService(id, how);
+    const r = await P.openService(id, how); if (r !== 'app') return;
+    if (now !== id) { now = id; site = {}; } if (tab === 'svc') services();
   }
   function render() {
     document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.k === tab));
-    const g = $('#grid'), sv = tab === 'svc'; g.hidden = sv; $('#svg').hidden = !sv; recentBar();
-    if (sv) { bar(null, 1); services(); return; }
+    const g = $('#grid'), sv = tab === 'svc'; g.hidden = sv; $('#svg').hidden = !sv; recentBar(); idle(); place();
+    $('#bar').hidden = sv && !!P.svcPlace; if (sv) { if (!P.svcPlace) bar(null, 1); services(); return; }
     const isG = !sub && (tab === 'alb' || tab === 'art' || tab === 'lst'), all = isG ? groups() : tracks();
     if ($('#bar').childElementCount === 0) bar(all.length, 1);
     const cols = Math.max(1, Math.floor((g.clientWidth - 22) / 290)), rows = Math.max(1, Math.floor((g.clientHeight - 6) / 82));
@@ -170,12 +203,14 @@
     const el = $('#recent'), l = recent.map(i => byId.get(i)).filter(Boolean); el.hidden = tab !== 'trk' || !!sub || !!q || !l.length; if (el.hidden) return;
     el.innerHTML = `<b>${esc(T('Ostatnio słuchane'))}</b><div class="rl">${(moreRecent ? l : l.slice(0, 3)).map(t => `<button type="button" class="rc" data-a="rec" data-id="${t.id}">${cover(t, 'sm')}<span>${esc(t.title)}</span></button>`).join('')}</div>${l.length > 3 ? `<button type="button" class="more" data-a="more">${esc(moreRecent ? T('Pokaż mniej') : T('Pokaż więcej'))}</button>` : ''}`;
   }
+  /* pusty odtwarzacz nie zabiera miejsca serwisowi */
+  const idle = () => { $('#player').hidden = tab === 'svc' && !!P.svcPlace && !cur() && !document.documentElement.classList.contains('mini'); };
   function player() {
     const t = cur(), m = document.documentElement.classList.contains('mini'), r = [T('Powtarzanie: wyłączone'), T('Powtarzanie: wszystko'), T('Powtarzanie: jeden utwór')][repeat];
     $('#player').innerHTML = `${cover(t, 'big')}<div class="now"><b>${esc(t ? t.title : T('Wybierz utwór albo otwórz serwis'))}</b><span class="np">${esc(t ? [t.artist || T('Nieznany wykonawca'), t.album].filter(Boolean).join(' · ') : '')}</span><div class="seek"><span id="a">0:00</span><input id="sk" type="range" min="0" max="1000" value="0" aria-label="${esc(T('Pozycja w utworze'))}" ${t ? '' : 'disabled'}><span id="b">0:00</span></div></div>
       <div class="ctl">${btn('shuf', 'shuf', T('Losowo'), 'hm ' + (shuffle ? 'on' : ''), `aria-pressed="${shuffle}"`)}${btn('prev', 'prev', T('Poprzedni'))}<button type="button" class="main" data-a="play"></button>${btn('next', 'next', T('Następny'))}${btn('rep', repeat === 2 ? 'rep1' : 'rep', r, 'hm ' + (repeat ? 'on' : ''))}</div>
       <div class="side">${t && !m ? heart(t.id, 'ic hm') + btn('lyr', 'lyr', T('Tekst utworu'), 'hm') : ''}${btn('eq', 'eq', T('Korektor'), 'hm')}${btn('sleep', 'sleep', sleepAt ? T('Timer snu: {n} min', { n: Math.ceil((sleepAt - Date.now()) / 60000) }) : T('Timer snu'), 'hm ' + (sleepAt ? 'on' : ''))}${P.kind ? '' : btn('mini', 'mini', m ? T('Wróć do pełnego okna') : T('Miniodtwarzacz'), m ? 'on' : '')}<span class="vol hm">${IC.vol.replace('<svg', '<svg width="20" height="20"')}<input id="vl" type="range" min="0" max="100" value="${Math.round(au.volume * 100)}" aria-label="${esc(T('Głośność'))}"></span></div>`;
-    playIcon(); seekUi();
+    playIcon(); seekUi(); idle(); place();
   }
   function playIcon() { const b = $('#player .main'); if (b) { b.innerHTML = au.paused ? IC.play : IC.pause; b.title = b.ariaLabel = au.paused ? T('Odtwórz') : T('Pauza'); } }
   let drag = false;
@@ -185,7 +220,7 @@
   let tt; function toast(s) { const e = $('#toast'); e.textContent = s; e.hidden = false; clearTimeout(tt); tt = setTimeout(() => { e.hidden = true; }, 3500); }
   let back = null;
   function dialog(title, body) { lyr = null; if ($('#dlg').hidden) back = document.activeElement; $('#dlg').innerHTML = `<div class="box" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="dh"><b>${esc(title)}</b>${btn('close', 'x', T('Zamknij'))}</div>${body}</div>`; $('#dlg').hidden = false; $('#dlg button').focus(); }
-  function close() { $('#dlg').hidden = true; lyr = null; if (back && back.isConnected) back.focus(); }
+  function close() { $('#dlg').hidden = true; if ($('#dlg iframe')) $('#dlg').innerHTML = ''; lyr = null; if (back && back.isConnected) back.focus(); }
   function eqDlg() { const LV = R ? '' : `<label class="chk"><input type="checkbox" id="lvl" ${level ? 'checked' : ''}>${esc(T('Wyrównaj głośność utworów (tagi ReplayGain)'))}</label>`; dialog(T('Korektor'), `<div class="eqz">${F.map((f, i) => `<label><input type="range" min="-12" max="12" step="1" value="${gains[i]}" data-eq="${i}">${f < 1000 ? f : f / 1000 + 'k'}</label>`).join('')}</div><div class="rowb">${PRE.map((p, i) => `<button type="button" class="btn ${String(p[1]) === String(gains) ? '' : 'off'}" data-a="pre" data-i="${i}">${esc(p[0])}</button>`).join('')}</div>${LV}`); }
   function sleepDlg() { dialog(T('Timer snu'), `<div class="rowb">${[15, 30, 45, 60, 90].map(n => `<button type="button" class="btn off" data-a="slp" data-n="${n}">${esc(T('{n} min', { n }))}</button>`).join('')}<button type="button" class="btn" data-a="slp" data-n="0">${esc(T('Wyłącz'))}</button></div>`); }
   function foldersDlg() { dialog(T('Foldery z muzyką'), `${lib.folders.map((f, i) => `<div class="fl"><span title="${esc(f)}">${esc(f)}</span>${btn('rmf', 'x', T('Usuń folder z listy'), '', `data-i="${i}"`)}</div>`).join('')}${P.kind === 'web' && !P.remembers ? `<p class="dtext">${esc(T('Ta przeglądarka nie zapamiętuje plików. Po ponownym otwarciu strony dodaj je jeszcze raz.'))}</p>` : ''}<div class="rowb">${P.kind === 'web' && !P.canFolder ? '' : `<button type="button" class="btn" data-a="add">${esc(T('Dodaj folder'))}</button>`}${P.kind === 'web' ? `<button type="button" class="btn" data-a="files">${esc(T('Dodaj pliki'))}</button>` : ''}<button type="button" class="btn off" data-a="scan">${esc(T('Odśwież bibliotekę'))}</button></div>`); }
@@ -203,19 +238,26 @@
   }
   /* zakładka „Ustawienia programu” w standardowym oknie ustawień (program na komputer) */
   function ownSettings() {
-    if (P.kind || window.PakerProgramSettings || !P.setAdblock) return;
+    if (window.PakerProgramSettings || !P.svcPlace) return;
     window.PakerProgramSettings = { mount: el => {
-      el.innerHTML = [['ad', 'Blokada reklam', info.adblock], ...(info.hasTray ? [['tr', 'Po zamknięciu okna graj dalej w zasobniku', info.tray]] : [])].map(([k, n, on]) => `<label class="chk pset"><input type="checkbox" data-pset="${k}" ${on ? 'checked' : ''}><span>${esc(T(n))}</span></label>`).join('');
-      el.onchange = e => { const k = e.target.dataset.pset; if (k === 'ad') P.setAdblock(e.target.checked); else if (k === 'tr') P.setTray(e.target.checked); };
+      el.innerHTML = `<label class="pset sel"><span>${esc(T('Otwieraj na start'))}</span><select data-pset="st">${START.map(k => `<option value="${k}" ${k === begin ? 'selected' : ''}>${esc(k === 'mine' ? T('Moja muzyka') : SV.find(s => s[0] === k)[1])}</option>`).join('')}</select></label>` + [...(P.setAdblock ? [['ad', 'Blokada reklam', info.adblock]] : []), ...(info.hasTray ? [['tr', 'Po zamknięciu okna graj dalej w zasobniku', info.tray]] : [])].map(([k, n, on]) => `<label class="chk pset"><input type="checkbox" data-pset="${k}" ${on ? 'checked' : ''}><span>${esc(T(n))}</span></label>`).join('');
+      el.onchange = e => { const k = e.target.dataset.pset; if (k === 'st') { begin = e.target.value; store.set('start', begin); } else if (k === 'ad') P.setAdblock(e.target.checked); else if (k === 'tr') P.setTray(e.target.checked); };
     } };
   }
   function aboutDlg() { dialog(T('O programie'), `<div class="about"><img class="anim big" src="icon-anim.webp" alt=""><h2>${esc(NAME)}</h2><p>${esc(T('Wersja {v}', { v: info.version }))} · <a href="https://pakersoft.com/" target="_blank" rel="noopener">pakersoft.com</a> · GNU GPL v3</p><p class="src">${esc(T('Nazwy i ikony serwisów są znakami towarowymi ich właścicieli.'))}</p></div>`); }
 
+  /* instrukcja „Jak to działa” (wspólna: pakersoft.com/pomoc) */
+  function howDlg() {
+    const t = T('Jak to działa'), g = { svc: 0, lst: 2, fav: 2 }[tab] ?? 1;
+    dialog(t, navigator.onLine ? `<iframe class="how" title="${esc(t)}" src="https://pakersoft.com/pomoc/?app=music&amp;embed=1&amp;g=${g}&amp;lang=${lang}&amp;theme=${document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'}"></iframe>` : `<p class="dtext">${esc(T('Do obejrzenia instrukcji potrzebny jest internet.'))}</p>`);
+    if (navigator.onLine) $('#dlg .box').classList.add('howbox');
+  }
+
   function setLib(l) { lib = l; byId = new Map(l.tracks.map(t => [t.id, t])); render(); if (!$('#dlg').hidden && $('.fl')) foldersDlg(); }
   const act = {
     tab: d => { tab = d.k; store.set('tab', tab); sub = null; page = 0; q = ''; render(); }, back: () => { sub = null; page = 0; q = ''; render(); }, pg: d => { page += +d.d; render(); },
-    svc: d => P.openService(d.id), alt: d => P.openService(d.id, d.h), about: aboutDlg, close, folders: foldersDlg, eq: eqDlg, sleep: sleepDlg,
-    wipe: async d => { const n = SV.find(s => s[0] === d.id)[1]; if (confirm(T('Usunąć z programu dane logowania: {s}?', { s: n })) && await P.clearService(d.id)) toast(T('Usunięto dane logowania: {s}', { s: n })); },
+    svc: d => openSvc(d.id), sback: () => P.svcNav('back'), sre: () => { site.failed = false; P.svcNav('reload'); services(); }, sout: () => { P.svcNav('browser'); }, alt: d => P.openService(d.id, d.h), about: aboutDlg, how: howDlg, close, folders: foldersDlg, eq: eqDlg, sleep: sleepDlg,
+    wipe: async d => { const n = SV.find(s => s[0] === d.id)[1]; if (confirm(T('Usunąć z programu dane logowania: {s}?', { s: n })) && await P.clearService(d.id)) { if (now === d.id) { now = ''; site = {}; services(); } toast(T('Usunięto dane logowania: {s}', { s: n })); } },
     files: () => P.addFiles().then(ok => { if (ok) { lib.scanning = true; close(); if (tab === 'svc') tab = 'trk'; render(); } }),
     add: () => P.addFolder().then(ok => { if (ok) { lib.scanning = true; close(); if (tab === 'svc') tab = 'trk'; render(); } }), scan: () => { lib.scanning = true; P.rescan(); close(); render(); }, rmf: d => { lib.scanning = true; P.removeFolder(+d.i); },
     trk: d => playList(tracks().map(t => t.id), +d.i), grp: d => { const g = groups()[+d.i]; sub = { kind: tab, key: g.key, name: g.name }; page = 0; q = ''; render(); }, rec: d => playList([d.id], 0), more: () => { moreRecent = !moreRecent; render(); },
@@ -247,6 +289,11 @@
   });
   let rs; new ResizeObserver(() => { clearTimeout(rs); rs = setTimeout(() => { if (!document.documentElement.classList.contains('mini')) render(); }, 80); }).observe(document.body);
   P.on('lib', setLib); P.on('scan', p => { const c = $('#cnt'); if (c && tab !== 'svc') c.textContent = T('Skanowanie…') + ' ' + p.n + ' / ' + p.all; }); P.on('pause', () => au.pause());
+  P.on('svc', s => {
+    if (s.login) { dialog(SV.find(x => x[0] === s.id)[1], `<p class="dtext">${esc(T('Google nie pozwala logować się w oknie programu. Tutaj słuchasz bez konta, a ze swoim kontem w aplikacji YouTube Music albo w przeglądarce.'))}</p><div class="rowb"><button type="button" class="btn" data-a="sout">${esc(T('Otwórz'))}</button></div>`); return; }
+    if (s.id !== now) return; const was = JSON.stringify([site.back, site.failed]); site = s; if (tab === 'svc' && JSON.stringify([s.back, s.failed]) !== was) services();
+  });
+  if (P.svcPlace) { let w = 0; const later = () => { if (!w) w = requestAnimationFrame(() => { w = 0; place(); }); }; addEventListener('resize', later); new MutationObserver(later).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class', 'style'] }); }
   P.on('cmd', c => { if (['play', 'prev', 'next'].includes(c)) act[c](); }); P.on('info', i => { info = i; if (tab === 'svc') services(); });
   // Androidowy odtwarzacz sam przechodzi do następnego utworu, także gdy okno jest zamknięte; tu tylko nadążamy.
   function follow(s) {
@@ -255,10 +302,10 @@
   }
   if (R) { P.on('state', s => { au.sync(s); follow(s); }); P.on('perr', () => toast(T('Nie udało się odtworzyć pliku.'))); }
   // przycisk „wstecz” w telefonie: zamknij okno, wróć z albumu, a dopiero potem wyjdź
-  window.pakerBack = () => { if (!$('#dlg').hidden) { close(); return true; } if (sub) { act.back(); return true; } return false; };
-  document.addEventListener('error', e => { if (e.target.tagName === 'IMG' && e.target.closest('.logo')) { const alt = P.iconAlt && e.target.closest('[data-id]') && P.iconAlt(e.target.closest('[data-id]').dataset.id); if (alt && e.target.src !== alt) { e.target.src = alt; return; } e.target.closest('.logo').classList.remove('img'); e.target.remove(); } }, true);
+  window.pakerBack = () => { if (!$('#dlg').hidden) { close(); return true; } if (sub) { act.back(); return true; } if (tab === 'svc' && now && site.back) { P.svcNav('back'); return true; } return false; };
+  document.addEventListener('error', e => { if (e.target.tagName === 'IMG' && e.target.closest('.logo')) { const sv = e.target.closest('[data-a=svc]'), alt = P.iconAlt && sv && P.iconAlt(sv.dataset.id); if (alt && e.target.src !== alt) { e.target.src = alt; return; } e.target.closest('.logo').classList.remove('img'); e.target.remove(); } }, true);
   frame(); player(); render();
-  P.info().then(i => { info = i; ownSettings(); render(); }); P.lib().then(l => { setLib(l); if (R) R.state(); });
+  P.info().then(i => { info = i; ownSettings(); render(); if (P.svcPlace && begin !== 'mine' && i.services[begin] === 'app') openSvc(begin); }); P.lib().then(l => { setLib(l); if (R) R.state(); });
   // Stan DRM jest znany dopiero po przygotowaniu Widevine, więc serwisy odświeżają się także po powrocie do okna.
   addEventListener('focus', () => P.info().then(i => { if (JSON.stringify(i) !== JSON.stringify(info)) { info = i; if (tab === 'svc') services(); } }));
 })();

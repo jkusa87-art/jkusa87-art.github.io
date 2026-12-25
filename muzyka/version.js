@@ -1,1 +1,1 @@
-window.PAKER_VERSION = '0.4.0';
+window.PAKER_VERSION = '0.5.10';
