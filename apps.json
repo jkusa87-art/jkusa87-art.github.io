@@ -7942,6 +7942,7 @@
       ],
       "name": "Monitor by Paker",
       "nameEn": "Monitor by Paker",
+      "guide": "https://pakersoft.com/pomoc/?app=monitor",
       "repo": "jkusa87-art/Monitor-by-Paker",
       "asset": "Monitor-Windows.exe",
       "silentArgs": "/S",
