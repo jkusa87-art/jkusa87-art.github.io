@@ -10,6 +10,8 @@
   const localPlayer = desktop && typeof window.paker.openLocal === 'function';
   const deviceVideos = android && typeof window.PakerAndroid.openLocal === 'function'; // filmy z pamięci telefonu, od wersji 2.1.0
   let tv = false; try { tv = android && !!window.PakerAndroid.isTv && window.PakerAndroid.isTv(); } catch (e) { /* stary most */ }
+  /* telewizor rozpoznajemy też bez mostu: adres z ?tv=1 albo Android bez ekranu dotykowego */
+  if (!tv && !desktop) tv = /[?&]tv=1/.test(location.search) || (/Android/.test(navigator.userAgent) && !navigator.maxTouchPoints && !matchMedia('(any-pointer:coarse)').matches);
   const ROOT = document.documentElement;
   ROOT.classList.add(tv ? 'tv' : 'feed');
   /* telefon: układ z zakładkami na dole; komputer: menu z boku; telewizor: strony bez przewijania */
