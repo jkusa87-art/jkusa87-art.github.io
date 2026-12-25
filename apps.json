@@ -1106,6 +1106,7 @@
         "tr": "QR kod tarayıcı ve oluşturucu: kamerayla, resimden veya ekrandan tarayın; kendi renkleriniz ve logonuzla kod (bağlantı, Wi-Fi, kişi, SMS…) oluşturun. Android’de ve tarayıcıda da.",
         "zh": "二维码扫描与生成:用摄像头、图片或屏幕扫描,并用自定义颜色和徽标生成二维码(链接、Wi-Fi、联系人、短信……)。也支持 Android 和浏览器。"
       },
+      "guide": "https://pakersoft.com/pomoc/?app=qr",
       "repo": "jkusa87-art/QR-by-Paker",
       "asset": "QR-Windows.exe",
       "silentArgs": "/S",
