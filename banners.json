@@ -753,6 +753,38 @@
         "linux",
         "web"
       ]
+    },
+    {
+      "id": "clouds",
+      "title": "All Your Clouds by Paker",
+      "titles": {
+        "pl": "Wszystkie Twoje Chmury by Paker",
+        "en": "All Your Clouds by Paker",
+        "de": "Alle deine Clouds by Paker",
+        "fr": "Tous vos Clouds by Paker",
+        "es": "Todas tus Nubes by Paker",
+        "it": "Tutti i tuoi Cloud by Paker",
+        "pt": "Todas as suas Nuvens by Paker",
+        "nl": "Al je Clouds by Paker",
+        "cs": "Všechny tvé Cloudy by Paker",
+        "sk": "Všetky tvoje Cloudy by Paker",
+        "uk": "Усі ваші хмари by Paker",
+        "ru": "Все ваши облака by Paker",
+        "tr": "Tüm Bulutlarınız by Paker",
+        "zh": "您的所有网盘 by Paker"
+      },
+      "text": {
+        "pl": "",
+        "en": ""
+      },
+      "icon": "banner/clouds.png",
+      "url": "https://pakersoft.com/?app=clouds#pliki",
+      "platforms": [
+        "windows",
+        "android",
+        "linux",
+        "web"
+      ]
     }
   ]
 }
