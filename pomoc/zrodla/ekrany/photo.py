@@ -15,9 +15,9 @@ FILES = None
 async def run(b, lang, s):
     global FILES
     if not FILES:
-        g = await b.new_page(viewport=dict(width=1500, height=1000)); FILES = []
-        for n, h in SCENES: await g.set_content(h); FILES.append(dict(name=n, mimeType="image/jpeg", buffer=await g.screenshot(type="jpeg", quality=88)))
-        await g.close()
+        g = await b.new_page(viewport=dict(width=1500, height=1000)); made = []
+        for n, h in SCENES: await g.set_content(h); made.append(dict(name=n, mimeType="image/jpeg", buffer=await g.screenshot(type="jpeg", quality=88)))
+        await g.close(); FILES = made  # dopiero gotowy komplet, bo języki idą równolegle
     cx = await b.new_context(viewport=dict(width=1100, height=720), device_scale_factor=1.5, locale=lang, color_scheme="light")
     async def serve(r):
         u = r.request.url
