@@ -20,6 +20,21 @@ def i18n(path):
     r = json.loads(subprocess.check_output(["node", H / "pakeri18n.mjs", pathlib.Path(sys.argv[1]).resolve() / path]))
     return r["src"], r["names"]
 
+def raw(id, *paths):
+    """To samo dla programów tłumaczonych w oknie (RAW = "pl|en|…" w i18n.js); nazwa programu z katalogu strony."""
+    import subprocess
+    js = """const s=require('fs').readFileSync(process.argv[1],'utf8'),a=s.search(/var RAW\\b/),b=s.indexOf('var KEY');console.log(JSON.stringify(Function(s.slice(a,b)+';return RAW')()))"""
+    src = {}
+    for path in paths:
+        for l in json.loads(subprocess.check_output(["node", "-e", js, pathlib.Path(sys.argv[1]).resolve() / path])).split("\n"):
+            f = l.split("|")
+            if len(f) >= 14: src[f[0]] = f[:14]
+    return src, catalog(id)
+
+def catalog(id):
+    a = next(x for x in json.loads((H.parents[1] / "apps.json").read_text("utf-8"))["apps"] if x["id"] == id)
+    return [a["names"].get(l) or a["names"]["en"] for l in LANGS]
+
 class Guide:
     def __init__(self, id, src=None, names=None):
         """src – teksty programu {klucz: [14 języków]}, gdy nie leżą w i18n/strings*.txt; names – nazwa programu w 14 językach."""

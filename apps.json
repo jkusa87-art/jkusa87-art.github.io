@@ -810,6 +810,7 @@
         "tr": "Wi-Fi tarayıcı: sinyal, kanallar, güvenlik, kanal önerisi ve modem bulucu. Android’de ve tarayıcıda da.",
         "zh": "Wi-Fi 扫描器:信号、信道、加密方式、信道推荐和路由器查找。也支持 Android 和浏览器。"
       },
+      "guide": "https://pakersoft.com/pomoc/?app=wifi-scanner",
       "repo": "jkusa87-art/WiFi-Scanner-by-Paker",
       "asset": "WiFiScanner-Windows.exe",
       "silentArgs": "/S",
