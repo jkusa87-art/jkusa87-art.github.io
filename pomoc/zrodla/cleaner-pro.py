@@ -14,5 +14,6 @@ guides = [
  dict(t="Rejestr i cofanie zmian", steps=[P("Rejestr czyść", "reg1", "reg1b"), P("Przed naprawą", "reg2")]),
  dict(t="Reklamy i prywatność", steps=[P("{Blokada", "ads1"), P("Zanim zmienisz", "priv1", "priv1b")]),
  dict(t="Klucz BitLocker", steps=[P("Windows potrafi", "bl1", "bl1b"), P("Kliknij {Zapisz klucz", "bl2"), P("Możesz też", "bl3")]),
+ dict(t="Komputer dla seniora", steps=[P("Otwórz {Komputer dla", "sen1", "sen1b"), P("Kliknij {Pokaż plan", "sen2", "sen2b"), P("Zapisz pracę", "sen3"), P("Odczekaj 5", "sen4", "sen4b"), P("Coś przestało", "sen5")]),
 ]
 G.save(guides)
