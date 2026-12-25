@@ -1425,6 +1425,7 @@
         "tr": "Reklam engelleme, dolandırıcılık ve sahte site uyarıları, Facebook ve sohbetlerde koruma, ebeveyn parolalı aile modu. Hesap gerekmez.",
         "zh": "广告拦截、诈骗和虚假网站警告、Facebook 与聊天防护、带家长密码的家庭模式。无需账号。"
       },
+      "guide": "https://pakersoft.com/pomoc/?app=web-browser",
       "repo": "jkusa87-art/Web-Browser-by-Paker",
       "asset": "Web-Browser-Windows.exe",
       "silentArgs": "/S",
