@@ -1,0 +1,87 @@
+/* Całe Twoje Wideo by Paker – telewizor (960×540 punktów na ekranie Full HD i 4K). Ciemne tło, duże miniatury, bez zbędnych przycisków. */
+html.tv,html.tv[data-theme]{--bg:#0f0f0f;--panel:#1b1b1b;--panel2:#272727;--line:#343434;--txt:#f1f1f1;--mut:#a5a5a5;--acc:#ff7a1a;color-scheme:dark!important}
+html.tv header,html.tv #nav,html.tv .foot,html.tv .pager,html.tv .snote,html.tv .bbar,html.tv #paker-ad,html.tv #paker-fb,html.tv #paker-bar{display:none!important}
+html.tv,html.tv body{height:100%!important;padding:0!important;margin:0!important}
+html.tv #app{height:100vh!important}
+html.tv .toast{top:20px;bottom:auto}
+html.tv :focus{outline:none}
+html.tv #main{margin-left:64px;padding:18px 28px 0 14px}
+html.tv .lh{margin:0 0 12px;min-height:34px;flex-wrap:nowrap;gap:14px}
+html.tv .lh h2{font-size:21px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.tv .lh .cav{width:34px;height:34px}
+.tvtabs{display:flex;gap:6px;min-width:0}
+.tvtabs button{border:0;border-radius:18px;background:var(--panel2);padding:6px 14px;white-space:nowrap;cursor:pointer}
+.tvtabs button.on{background:#484848}
+html.tv .tvtabs button:focus{background:#f1f1f1;color:#0f0f0f}
+#trail{position:fixed;left:0;top:0;bottom:0;width:64px;z-index:40;display:flex;flex-direction:column;gap:1px;padding:12px 8px;overflow:hidden;background:var(--bg);transition:width .16s;scrollbar-width:none}
+#trail:focus-within{width:236px;overflow-y:auto;background:#161616;box-shadow:12px 0 40px rgba(0,0,0,.7)}
+#trail .tvlogo{display:flex;align-items:center;gap:12px;padding:0 8px 10px;font-weight:600;white-space:nowrap}
+#trail .tvlogo{font-size:12.5px}
+#trail .tvlogo img{width:32px;height:32px;flex:none}
+#trail button{display:flex;align-items:center;gap:16px;flex:none;height:38px;padding:0 12px;border:0;border-radius:10px;background:none;color:#cfcfcf;font-size:15px;white-space:nowrap;cursor:pointer}
+#trail svg{width:24px;height:24px;flex:none}
+#trail button span,#trail .tvlogo span{opacity:0;transition:opacity .16s}
+#trail:focus-within span{opacity:1!important}
+#trail button.on{color:#fff;background:var(--panel2)}
+#trail button:focus{background:#f1f1f1;color:#0f0f0f}
+html.tv .grid.tvgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px 16px;overflow-y:auto;padding:5px 5px 40px;margin:0 -5px;scrollbar-width:none}
+.tvgrid::-webkit-scrollbar,#trail::-webkit-scrollbar,.tvnx::-webkit-scrollbar,.tvset::-webkit-scrollbar{display:none}
+html.tv .card{border-radius:12px;padding:0 0 4px;background:none!important;outline:none!important;box-shadow:none!important;min-width:0;transition:transform .14s}
+html.tv .card .th{border-radius:12px}
+html.tv .card:focus{transform:scale(1.025)}
+html.tv .card:focus .th{box-shadow:0 0 0 3px #fff}
+html.tv .card b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14.5px;line-height:1.3;font-weight:600;margin:8px 4px 0;color:#dcdcdc}
+html.tv .card:focus b{color:#fff}
+html.tv .card small{display:block;margin:2px 4px 0;font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.tv .btn:focus,html.tv .mbox button:focus,html.tv .flang button:focus{outline:none;background:#f1f1f1;border-color:#f1f1f1;color:#0f0f0f}
+html.tv .sites{grid-template-columns:repeat(3,1fr);padding:5px;overflow-y:auto}
+html.tv .sgo{padding:0 12px}html.tv .sgo em,html.tv .sext,html.tv .lh [data-local]{display:none!important}
+html.tv .sgo:focus{outline:none;background:#f1f1f1;color:#0f0f0f}
+/* szukanie */
+.tvsr{display:flex;flex-direction:column;gap:16px;height:100%}
+.tvq{display:flex;align-items:center;gap:12px;height:48px;padding:0 18px;border-radius:24px;background:var(--panel2);font-size:20px;color:var(--mut);flex:none}
+.tvq span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tvq .v{color:#fff}.tvq .v:after{content:"";display:inline-block;width:2px;height:20px;background:var(--acc);margin-left:3px;vertical-align:-3px}
+.tvsp{display:flex;gap:28px;min-height:0;flex:1}
+.tvkb{flex:none;display:grid;grid-template-columns:auto auto;gap:6px 14px;align-content:start}
+.tvl{display:grid;grid-template-columns:repeat(7,46px);gap:4px;align-content:start}
+.tvkb button{height:46px;border:0;border-radius:10px;background:none;color:#f1f1f1;font-size:20px;padding:0;cursor:pointer}
+.tve{display:flex;flex-direction:column;gap:4px}.tve button{width:64px;background:var(--panel2);font-size:15px;display:grid;place-items:center}
+.tvb{grid-column:1/-1;display:flex;gap:8px;margin-top:6px}.tvb button{flex:1;background:var(--panel2);font-size:15px;padding:0 12px}.tvb .go{background:var(--acc);color:#fff;font-weight:600}
+html.tv .tvkb button:focus{background:#f1f1f1;color:#0f0f0f}
+.tvsg{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;overflow:hidden}
+.tvsg button{display:flex;align-items:center;gap:12px;height:42px;flex:none;border:0;border-radius:10px;background:none;padding:0 12px;font-size:16px;text-align:left;cursor:pointer}
+.tvsg button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tvsg svg{flex:none;color:var(--mut)}
+html.tv .tvsg button:focus{background:#f1f1f1;color:#0f0f0f}
+/* ustawienia i listy wyboru */
+.tvset{overflow-y:auto;max-width:640px;padding:0 6px 30px;scrollbar-width:none}
+.tvset .setm.own{padding:0;border:0;box-shadow:none;background:none}
+.tvset .srow,.tvset button{min-height:44px;border-radius:10px;font-size:15px}
+.tvset .setm.own button,#tvAcc{display:flex;align-items:center;gap:12px;width:100%;padding:0 12px;border:0;background:none;text-align:left;cursor:pointer}
+#tvAcc{background:var(--panel2);margin-bottom:8px}#tvAcc img{width:28px;height:28px;border-radius:50%}
+.tvset .srow:focus-within,html.tv .tvset .setm.own button:focus,html.tv #tvAcc:focus{background:#f1f1f1;color:#0f0f0f}
+html.tv .tvset select:focus,html.tv .tvset input:focus{outline:none}
+.tvset select{max-width:260px}.tvset .srow select{background:var(--panel2);color:var(--txt)}
+.tvset .chk input{width:20px;height:20px}
+.tpick{position:fixed;inset:0;z-index:6000;background:rgba(0,0,0,.6);display:flex;justify-content:flex-end}
+.tpick div{width:320px;background:#1b1b1b;overflow-y:auto;padding:16px 12px;display:flex;flex-direction:column;gap:2px}.tpick div:before,.tpick div:after{content:"";margin:auto}
+.tpick button{flex:none;min-height:44px;border:0;border-radius:10px;background:none;text-align:left;padding:8px 14px;font-size:16px;cursor:pointer}
+.tpick button.on{color:var(--acc);font-weight:600}html.tv .tpick button:focus{background:#f1f1f1;color:#0f0f0f}
+/* film: cały ekran; po naciśnięciu pilota obraz się zmniejsza, a pod nim pokazuje się sterowanie (nic nie zasłania filmu) */
+.tvw{position:fixed;inset:0;z-index:50;background:#000;--h:0px}
+.tvw.on{--h:176px}.tvw.on.more{--h:300px}
+html.tv .tvw .pbox{position:absolute;left:0;right:0;top:0;bottom:var(--h);border-radius:0;max-width:none;width:auto!important;height:auto!important;transition:bottom .2s}
+#tvq{position:absolute;inset:0;pointer-events:none}
+.tvp{position:absolute;left:0;right:0;bottom:0;height:var(--h);overflow:hidden;padding:0 36px;transition:height .2s;background:#0f0f0f}
+.tvt{display:flex;align-items:baseline;gap:14px;padding-top:9px}
+.tvt h2{margin:0;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tvt span{color:var(--mut);white-space:nowrap;flex:none;font-size:14px}
+.tvtime{display:flex;align-items:center;gap:12px;height:28px;font-variant-numeric:tabular-nums;font-size:13px;color:#ddd}
+#tvBar{flex:1;height:22px;border:0;background:none;padding:0;display:flex;align-items:center}
+#tvBar i{display:block;width:100%;height:4px;border-radius:3px;background:#4a4a4a}#tvBar u{display:block;position:relative;height:100%;width:0;background:var(--acc);border-radius:3px}
+#tvBar:focus i{height:7px}#tvBar:focus u:after{content:"";position:absolute;right:-9px;top:-6px;width:18px;height:18px;border-radius:50%;background:#fff}
+.tvbt{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:56px}.tvbt span{display:flex;gap:10px;align-items:center}.tvbt .c{gap:20px}.tvbt .r{justify-content:flex-end}
+.tvbt button{width:42px;height:42px;border-radius:50%;border:0;background:none;color:#fff;display:grid;place-items:center;padding:0;font-size:14px;font-weight:600;cursor:pointer}.tvbt svg{width:24px;height:24px}
+#tvPlay{width:50px;height:50px;background:var(--panel2)}
+html.tv .tvbt button:focus{background:#f1f1f1!important;color:#0f0f0f}
+.tvnx{display:flex;gap:14px;overflow-x:auto;padding:6px 4px;scrollbar-width:none}
+html.tv .tvnx .card{flex:none;width:196px}html.tv .tvnx .card small{display:none}html.tv .tvnx .card b{font-size:13px;margin-top:6px}

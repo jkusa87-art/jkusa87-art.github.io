@@ -386,6 +386,7 @@
     SITES.map((x) => '<button type="button" role="menuitem" tabindex="-1" data-service="' + x.id + '">' +
       '<span class="service-icon">' + SERVICE_ICONS[x.id] + '</span><span class="service-name">' + esc(x.n) + '</span>' +
       (x.drm ? '<small class="service-drm">DRM</small>' : '') + ICO.ext + '</button>').join('');
+  let TV = null; // ekran telewizora (tv.js)
   const NAV = [['home', 'home', 'Na czasie'], ['subs', 'subs', 'Subskrypcje'], ['playlists', 'pl', 'Playlisty'], ['liked', 'like', 'Polubione'], ['later', 'later', 'Do obejrzenia'], ['queue', 'queue', 'Kolejka'], ['history', 'hist', 'Historia'], ['sites', 'grid', 'Serwisy']];
   $('#app').innerHTML = `
   <header>
@@ -435,6 +436,7 @@
     catch (e) { profile = { name: T('Konto Google') }; }
   }
   function renderAccount() {
+    if (TV) TV.account();
     const a = $('#acct');
     if ($('#meIco')) $('#meIco').innerHTML = signedIn() && profile && profile.thumb ? `<img src="${esc(profile.thumb)}" alt="" referrerpolicy="no-referrer">` : ICO.user;
     if (view.name === 'me') renderMe();
@@ -584,7 +586,7 @@
 
   /* ====================== widoki ====================== */
   let listGeneration = 0;
-  let view = { name: 'home', arg: null }, src = null, items = [], nextTok = null, pageIx = 0, perPage = 12, loading = false, chInfo = null, player = null, curVideo = null;
+  let view = { name: 'home', arg: null }, src = null, items = [], nextTok = null, loading = false, chInfo = null, player = null, curVideo = null;
   const main = $('#main');
 
   /* warstwy (arkusz, wyszukiwarka na telefonie): przycisk Wstecz najpierw zamyka warstwę */
@@ -666,9 +668,10 @@
     document.querySelectorAll('#nav button').forEach((b) => b.classList.toggle('on', b.dataset.v === (name === 'channels' ? 'subs' : name) || (b.dataset.v === 'me' && ['history', 'playlists', 'liked', 'queue'].includes(name))));
     if (name === 'watch') { openWatch(arg); return; }
     chInfo = null;
-    if (name === 'sites') { src = null; renderSites(); return; }
+    if (tv && (name === 'tvs' || name === 'tvset')) { src = null; TV.open(name, arg); return; }
+    if (name === 'sites') { src = null; renderSites(); if (tv) TV.sites(); return; }
     if (name === 'me') { src = null; renderMe(); return; }
-    src = SRC[name](arg); items = []; nextTok = null; pageIx = 0;
+    src = SRC[name](arg); items = []; nextTok = null;
     const snap = key && !src.local && snaps.get(key);
     if (snap) { items = snap.items; nextTok = snap.nextTok; chInfo = snap.chInfo; }
     renderList(snap);
@@ -760,6 +763,11 @@
   window.onPip = (on) => { document.body.classList.toggle('pip', !!on); setTimeout(() => { if (view.name === 'watch') layoutWatch(); }, 150); };
   window.addEventListener('popstate', (e) => {
     if (layer) { const l = layer; layer = null; l.close(); if (l.after) l.after(); return; }
+    if (tv) { // Wstecz na pilocie: zamyka okno albo pasek filmu, na pierwszym ekranie przenosi do menu, a dopiero potem wychodzi
+      const again = () => { try { history.pushState({ v: view.name, a: view.arg, k: curKey, w: films, p: pushed }, ''); } catch (er) { /* bez historii */ } };
+      if (TV.back()) { again(); return; }
+      if (e.state && e.state.root) { if (TV.toRail()) again(); else if (view.name !== 'home') go('home'); return; }
+    }
     const s = e.state; if (s && s.v) { pushed = s.p == null ? Math.max(0, pushed - 1) : s.p; films = s.w || 0; go(s.v, s.a, true, s.k); }
   });
   /* zakładka „Ty”: konto, historia, listy i ustawienia (telefon) */
@@ -770,7 +778,7 @@
       <div class="meacc"><span class="meav">${on && profile && profile.thumb ? `<img src="${esc(profile.thumb)}" alt="" referrerpolicy="no-referrer">` : ICO.user}</span>
         <div><b>${esc(on ? (profile ? profile.name : T('Konto Google')) : T('Konto Google'))}</b>${on ? '' : `<small>${T('Zaloguj się na konto Google, aby zobaczyć swoje subskrypcje, playlisty i polubione filmy.')}</small>`}</div></div>
       <div class="mebtn">${on ? `<button class="btn" id="mYt2">${ICO.ext}<span>${T('Moje konto na YouTube')}</span></button><button class="btn" id="mOut2">${T('Wyloguj się')}</button>` : `<button class="btn pri" id="mIn2">${ICO.user}<span>${T('Zaloguj się')}</span></button>`}</div>
-      ${h.length ? `<h3>${T('Historia')}</h3><div class="hstrip" id="hstrip">${h.map((x, i) => card(x, i)).join('')}</div>` : ''}
+      ${h.length ? `<h3>${T('Historia')}</h3><div class="hstrip" id="hstrip">${h.map((x, i) => feedCard(x, i)).join('')}</div>` : ''}
       ${deviceVideos ? `<button class="merow" data-local>${ICO.folder}<span>${T('Filmy z urządzenia')}</span></button>` : ''}${row('history', ICO.hist, T('Historia'))}${row('later', ICO.later, T('Do obejrzenia'), store.get('later', []).length)}${row('queue', ICO.queue, T('Kolejka'), queueLen())}${row('playlists', ICO.pl, T('Playlisty'))}${row('liked', ICO.like, T('Polubione'))}${row('sites', ICO.grid, T('Serwisy'))}
       <button class="merow" id="meHow">${ICO.help}<span>${T('Jak to działa')}</span></button>
       <button class="merow" id="meSet">${ICO.gear}<span>${T('Ustawienia')}</span></button></div>`;
@@ -805,7 +813,7 @@
   if ($('#howTo')) $('#howTo').onclick = openGuide;
 
   function renderHead() {
-    const h = $('#lh'); if (!h) return;
+    const h = $('#lh'); if (!h) return; if (tv) { TV.head(); return; }
     h.className = 'lh v-' + view.name;
     let t = `<h2>${esc(chInfo ? chInfo.title : src.title)}</h2>`;
     if (chInfo) t = `${chInfo.thumb ? `<img class="cav" src="${esc(chInfo.thumb)}" alt="">` : ''}<div><h2>${esc(chInfo.title)}</h2><small>${[chInfo.subs != null ? T('{n} subskrybentów', { n: NUM.format(chInfo.subs) }) : '', chInfo.videos ? T('{n} filmów', { n: NUM.format(chInfo.videos) }) : ''].filter(Boolean).join(' · ')}</small></div>`;
@@ -877,16 +885,6 @@
     }
     loading = false; return true;
   }
-  function fit() { // ile kafelków mieści się w oknie bez przewijania
-    const g = $('#grid'); if (!g) return 12;
-    const w = g.clientWidth, h = g.clientHeight;
-    const minW = w < 520 ? 150 : 210;
-    const cols = Math.max(1, Math.floor((w + 12) / (minW + 12)));
-    const cw = (w - 12 * (cols - 1)) / cols, ch = cw * 9 / 16 + 64;
-    const rows = Math.max(1, Math.floor((h + 12) / (ch + 12)));
-    g.style.gridTemplateColumns = `repeat(${cols}, minmax(0,1fr))`;
-    return cols * rows;
-  }
   /* karta jak w YouTube: duża miniatura, awatar kanału, tytuł i menu ⋮ */
   function feedCard(x, i) {
     const video = x.kind === 'video';
@@ -947,55 +945,12 @@
     g.insertAdjacentHTML('beforeend', items.slice(from || 0).map((x, k) => feedCard(x, (from || 0) + k)).join(''));
     feedEnd(); loadAvatars();
   }
-  function card(x, i) {
-    if (!tv) return feedCard(x, i);
-    const meta = [];
-    if (x.kind === 'video') {
-      if (x.ch) meta.push(`<a class="chl" data-ch="${esc(x.chId || '')}">${esc(x.ch)}</a>`);
-      const sub = [x.views ? T('{n} wyświetleń', { n: NUM.format(x.views) }) : '', x.date ? DATE.format(new Date(x.date)) : ''].filter(Boolean).join(' · ');
-      if (sub) meta.push(`<span>${sub}</span>`);
-    } else if (x.kind === 'channel') meta.push(`<span>${T('Kanał')}</span>`);
-    else if (x.kind === 'playlist') meta.push(`<span>${T('Playlista')}${x.count != null ? ' · ' + T('{n} filmów', { n: x.count }) : ''}${x.ch ? ' · ' + esc(x.ch) : ''}</span>`);
-    const badge = x.kind === 'video' ? (x.live ? `<i class="dur live">${T('NA ŻYWO')}</i>` : x.dur ? `<i class="dur">${esc(x.dur)}</i>` : '') : x.kind === 'playlist' ? `<i class="dur">${ICO.pl}</i>` : '';
-    const later = x.kind === 'video' ? `<button class="lt" data-i="${i}" title="${T(inLater(x.id) ? 'Usuń z „Do obejrzenia”' : 'Do obejrzenia')}">${inLater(x.id) ? ICO.check : ICO.later}</button>` : '';
-    const qb = x.kind === 'video' && !src.local ? `<button class="lt lq" data-q="${i}" title="${T('Do kolejki')}">${ICO.queue}</button>` : '';
-    const fb = x.kind === 'channel' && view.name === 'channels' ? `<button class="lt" data-f="${i}" title="${T('Przypisz do folderu')}">${ICO.folder}</button>` : '';
-    const rm = src.local ? `<button class="lt rm" data-rm="${i}" title="${T('Usuń z listy')}">${ICO.trash}</button>` : '';
-    const pp = x.kind === 'video' ? posOf(x.id) : null;
-    const bar = pp ? `<i class="pg"><u style="width:${Math.min(100, Math.round(pp[0] / pp[1] * 100))}%"></u></i>` : '';
-    return `<div class="card ${x.kind}" data-i="${i}" tabindex="0">
-      <div class="th">${x.thumb ? `<img loading="lazy" src="${esc(x.thumb)}" alt="">` : ''}${badge}${bar}${src.local ? rm : later + qb + fb}</div>
-      <div class="ci"><b title="${esc(x.title)}">${esc(x.title)}</b>${meta.join('')}</div></div>`;
-  }
   function draw() {
     const g = $('#grid'); if (!g) return;
-    if (!items.length) { empty(src.local ? (src.local === 'history' ? T('Nie obejrzano jeszcze żadnego filmu.') : src.local === 'queue' ? T('Dodawaj filmy do kolejki przyciskiem na miniaturze.') : T('Dodawaj filmy przyciskiem z zegarem na miniaturze.')) : T('Brak wyników.'), false, !!src.local); if (src.note) $('#pager').innerHTML = `<span class="note">${esc(src.note)}</span>`; return; }
-    if (!tv) { drawFeed(0); return; }
-    perPage = fit();
-    const pages = Math.ceil(items.length / perPage);
-    if (pageIx >= pages) pageIx = Math.max(0, pages - 1);
-    const from = pageIx * perPage;
-    g.innerHTML = items.slice(from, from + perPage).map((x, k) => card(x, from + k)).join('');
-    const more = !!nextTok;
-    $('#pager').innerHTML = `${src.note ? `<span class="note">${esc(src.note)}</span>` : ''}<span class="sp"></span>
-      <button class="btn sm" id="pPrev" ${pageIx ? '' : 'disabled'}>${ICO.prev}<span>${T('Poprzednie')}</span></button>
-      <span class="pn">${pageIx + 1} / ${pages}${more ? '+' : ''}</span>
-      <button class="btn sm" id="pNext" ${pageIx < pages - 1 || more ? '' : 'disabled'}><span>${T('Następne')}</span>${ICO.next}</button>`;
-    $('#pPrev').onclick = () => { pageIx--; draw(); };
-    $('#pNext').onclick = async () => { pageIx++; if ((pageIx + 1) * perPage > items.length && nextTok) { $('#pNext').disabled = true; if (!await fetchMore()) return; } draw(); };
-    if (tv && (!document.activeElement || document.activeElement === document.body)) { const f = g.querySelector('.card'); if (f) f.focus(); }
-    g.querySelectorAll('.card').forEach((c) => {
-      const open = () => openItem(items[+c.dataset.i]);
-      c.onclick = (e) => { if (e.target.closest('.lt,.chl')) return; open(); };
-      c.onkeydown = (e) => { if (e.key === 'Enter') open(); };
-    });
-    g.querySelectorAll('.chl').forEach((a) => { a.onclick = () => { if (a.dataset.ch) go('channel', a.dataset.ch); }; });
-    g.querySelectorAll('.lq').forEach((b) => { b.onclick = () => addQueue(items[+b.dataset.q]); });
-    g.querySelectorAll('.lt[data-f]').forEach((b) => { b.onclick = () => openAssign(items[+b.dataset.f]); });
-    g.querySelectorAll('.lt[data-i]').forEach((b) => { b.onclick = () => { toggleLater(items[+b.dataset.i]); draw(); }; });
-    g.querySelectorAll('.lt[data-rm]').forEach((b) => { b.onclick = () => { const l = store.get(src.local, []); l.splice(+b.dataset.rm, 1); store.set(src.local, l); items = l; draw(); }; });
+    if (!items.length) { empty(src.local ? (src.local === 'history' ? T('Nie obejrzano jeszcze żadnego filmu.') : src.local === 'queue' ? T('Dodawaj filmy do kolejki przyciskiem na miniaturze.') : T(tv ? 'Dodawaj filmy przyciskiem z zegarem pod filmem.' : 'Dodawaj filmy przyciskiem z zegarem na miniaturze.')) : T('Brak wyników.'), false, !!src.local); if (src.note) $('#pager').innerHTML = `<span class="note">${esc(src.note)}</span>`; return; }
+    if (tv) TV.grid(0); else drawFeed(0);
   }
-  let rT; window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { setCols(); if (!tv) { const was = mob; if (!landOn || innerWidth <= innerHeight) setMob(); if (view.name === 'watch') layoutWatch(); else if (was !== mob && layer) closeLayer(); return; } if (view.name !== 'watch') { const first = pageIx * perPage; draw(); pageIx = Math.floor(first / perPage); draw(); } else layoutWatch(); }, 120); });
+  let rT; window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { setCols(); if (!tv) { const was = mob; if (!landOn || innerWidth <= innerHeight) setMob(); if (view.name === 'watch') layoutWatch(); else if (was !== mob && layer) closeLayer(); } }, 120); });
 
   let ctx = null; // lista, z której otwarto film – po jego końcu gra następny
   function nextOf(id) {
@@ -1067,7 +1022,7 @@
   function layoutWatch() {
     const w = $('#watch'); if (!w) return;
     if (cinema) { const b = $('#pbox'); b.style.width = b.style.height = ''; return; }
-    if (!tv) {
+    if (!tv) { // telewizor: cały ekran w tv.css
       const b = $('#pbox'), pip = document.body.classList.contains('pip');
       /* Telefon bokiem i szeroki, niski ekran (np. w samochodzie): film na całą wysokość. Schowanie pasków systemu zmienia wysokość okna,
          więc raz włączony układ trzyma się dalej, inaczej włączałby się i wyłączał w kółko. */
@@ -1081,13 +1036,6 @@
       b.style.width = Math.floor(pw) + 'px'; b.style.height = Math.floor(pw * 9 / 16) + 'px'; w.style.setProperty('--pw', Math.floor(pw) + 'px');
       return;
     }
-    const box = $('#pbox'), wide = main.clientWidth > 900;
-    w.classList.toggle('wide', wide);
-    const availW = wide && !document.body.classList.contains('pip') ? main.clientWidth - 360 - 16 : main.clientWidth;
-    const availH = wide || document.body.classList.contains('pip') ? main.clientHeight : main.clientHeight - 150;
-    let pw = availW, ph = pw * 9 / 16;
-    if (ph > availH) { ph = availH; pw = ph * 16 / 9; }
-    box.style.width = Math.floor(pw) + 'px'; box.style.height = Math.floor(ph) + 'px';
   }
   /* Głośność i pełny ekran: własne przyciski, bo odtwarzacz YouTube na ekranach dotykowych nie pokazuje głośności. */
   let cinema = false;
@@ -1114,22 +1062,7 @@
   }
   async function openWatch(a) {
     curVideo = Object.assign({}, a);
-    if (tv) main.innerHTML = `<div id="watch" class="watch"><div class="pcol"><div id="pbox" class="pbox"><div id="player"></div>${tv ? '<div id="tvc" tabindex="0" data-strona aria-label="player"></div>' : ''}</div></div>
-      <div class="info"><h2 id="vt">${esc(a.title || '')}</h2>
-        <div class="vm"><a class="chl" id="vch">${esc(a.ch || '')}</a><span id="vs"></span></div>
-        <div class="row">
-          ${queueLen() || nextOf(a.id) ? `<button class="btn sm" id="wNext">${ICO.next}<span>${T('Następny film')}</span></button>` : ''}
-          <button class="btn sm" id="wQ">${ICO.queue}<span>${T('Do kolejki')}</span></button>
-          <button class="btn sm" id="wLater">${inLater(a.id) ? ICO.check : ICO.later}<span>${T('Do obejrzenia')}</span></button>
-          <button class="btn sm" id="wCopy">${ICO.link}<span>${T('Kopiuj link')}</span></button>
-          <select class="rate" id="wRate" title="${T('Prędkość')}" aria-label="${T('Prędkość')}">${[0.5, 0.75, 1, 1.25, 1.5, 1.75, 2].map((r) => `<option value="${r}"${store.get('rate', 1) === r ? ' selected' : ''}>${r}×</option>`).join('')}</select>
-          <button class="btn sm" id="wSleep">${ICO.sleep}<span>${T('Timer snu')}${sleepEnd ? ' · ' + T('{n} min', { n: Math.max(1, Math.ceil((sleepEnd - Date.now()) / 6e4)) }) : ''}</span></button>
-          ${android && window.PakerAndroid.enterPip ? `<button class="btn sm" id="wPip">${ICO.pip}<span>${T('Obraz w obrazie')}</span></button>` : ''}
-          <button class="btn sm" id="wCast">${ICO.cast}<span>${T('Prześlij na telewizor')}</span></button>
-          <button class="btn sm" id="wYt">${ICO.ext}<span>${T('Otwórz na YouTube')}</span></button>
-          ${(desktop || android) ? `<button class="btn sm" id="wBr">${ICO.ext}<span>${T('Otwórz w Brave')}</span></button>` : ''}
-        </div>
-        <div class="desc" id="vd"></div></div></div>`;
+    if (tv) main.innerHTML = TV.watchHtml(a);
     else main.innerHTML = `<div id="watch" class="watch">
       <div class="wl"><div class="pcol"><div class="rail"><button class="hib" id="rBack" title="${T('Wróć')}" aria-label="${T('Wróć')}">${ICO.back}<span>${T('Wróć')}</span></button></div><div id="pbox" class="pbox"><div id="player"></div></div>
         <div class="rail">${[['rNext', 'next', 'Następny film'], ['rLater', 'later', 'Do obejrzenia'], ['rQ', 'queue', 'Do kolejki'], ['rShare', 'share', 'Udostępnij'], ['rCast', 'cast', 'Prześlij na telewizor']].map(([id, i, l]) => `<button class="hib" id="${id}" title="${T(l)}" aria-label="${T(l)}">${ICO[i]}</button>`).join('')}</div></div>
@@ -1156,7 +1089,7 @@
       <div class="side"><h3>${T('Więcej filmów')}</h3><div id="next" class="nx"></div></div></div>`;
     layoutWatch(); if (cinema) setCinema(false); bindSound();
     if (!tv) { main.querySelectorAll('.info .row .btn').forEach((b) => { if (!b.title) b.title = b.textContent.trim(); b.setAttribute('aria-label', b.title); }); if (!android) { realIcon($('#wYt').querySelector('svg') && wrapIcon($('#wYt')), 'https://www.youtube.com/'); if ($('#wBr')) realIcon(wrapIcon($('#wBr')), 'https://brave.com/'); } }
-    if (tv && $('#tvc')) $('#tvc').focus();
+    if (tv) TV.watchBind();
     $('#vch').onclick = () => { if (curVideo.chId) go('channel', curVideo.chId); };
     $('#wLater').onclick = () => { toggleLater(curVideo); $('#wLater').innerHTML = (inLater(curVideo.id) ? ICO.check : ICO.later) + `<span>${T('Do obejrzenia')}</span>`; };
     if ($('#wNext')) $('#wNext').onclick = playNext;
@@ -1191,6 +1124,7 @@
     try { await loadYT(); } catch (e) { $('#player').outerHTML = `<div class="empty"><p>${T('Nie udało się wczytać odtwarzacza YouTube. Sprawdź połączenie z internetem.')}</p></div>`; return; }
     if (view.name !== 'watch' || !$('#player')) return;
     const pv = { autoplay: 1, rel: 0, playsinline: 1, hl: LANG, origin: location.origin };
+    if (tv) Object.assign(pv, { controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3 });
     /* Napisy: YouTube potrafi włączyć je sam, więc bez zgody w ustawieniach wyłączamy je na początku filmu. Przycisk CC w odtwarzaczu działa dalej. */
     const cc = store.get('cc', false); if (cc) { pv.cc_load_policy = 1; pv.cc_lang_pref = LANG; }
     let ccFor = '', ccUntil = 0;
@@ -1260,7 +1194,7 @@
     let list = store.get('queue', []).concat(i >= 0 ? ctx.slice(i + 1) : []);
     const show = () => {
       const seen = new Set([id]); list = list.filter((x) => x.kind === 'video' && !seen.has(x.id) && seen.add(x.id)).slice(0, 40);
-      el.innerHTML = list.map((x, k) => feedCard(x, k)).join(''); bindCards(el, () => list); loadAvatars();
+      el.innerHTML = list.map((x, k) => (tv ? TV.card : feedCard)(x, k)).join(''); bindCards(el, () => list); loadAvatars();
       if (!nextOf(id) && list.length) ctx = [slim(curVideo)].concat(list);
     };
     show();
@@ -1306,7 +1240,7 @@
       const s = v.snippet;
       Object.assign(curVideo, { title: (s.localized && s.localized.title) || s.title, ch: s.channelTitle, chId: s.channelId, thumb: best(s.thumbnails), dur: v.contentDetails ? dur(v.contentDetails.duration) : '' });
       $('#vt').textContent = curVideo.title; $('#vch').textContent = s.channelTitle;
-      if (!tv) { channelInfo(); if (!knownCh || !$('#next').children.length) renderNext(); }
+      channelInfo(); if (!knownCh || !$('#next').children.length) renderNext();
       $('#vs').textContent = (tv ? ' · ' : '') + [v.statistics.viewCount ? T('{n} wyświetleń', { n: NUM.format(v.statistics.viewCount) }) : '', v.statistics.likeCount ? T('{n} polubień', { n: NUM.format(v.statistics.likeCount) }) : '', DATE.format(new Date(s.publishedAt))].filter(Boolean).join(' · ');
       $('#vd').innerHTML = linkify((s.localized && s.localized.description) || s.description || ''); paintDesc();
       addHistory(curVideo);
@@ -1330,6 +1264,7 @@
   /* klawisze multimedialne pilota (z Androida) */
   window.tvKey = (k) => {
     if (view.name !== 'watch' || !player || !player.getPlayerState) return;
+    if (TV) TV.poke();
     try {
       if (k === 'playpause') player.getPlayerState() === 1 ? player.pauseVideo() : player.playVideo();
       else if (k === 'play') player.playVideo(); else if (k === 'pause') player.pauseVideo();
@@ -1345,7 +1280,6 @@
     if (e.key === '/' && !typing) { e.preventDefault(); $('#q').focus(); return; }
     if (typing || view.name !== 'watch' || !player || !player.getPlayerState) return;
     const k = e.key.toLowerCase();
-    if (tv && k === 'enter' && t && t.id === 'tvc') { e.preventDefault(); try { player.getPlayerState() === 1 ? player.pauseVideo() : player.playVideo(); } catch (er) { /* nic */ } return; }
     try {
       if (k === ' ' || k === 'k') { e.preventDefault(); player.getPlayerState() === 1 ? player.pauseVideo() : player.playVideo(); }
       else if (k === 'arrowright' || k === 'l') { e.preventDefault(); player.seekTo(player.getCurrentTime() + 5, true); }
@@ -1412,6 +1346,14 @@
     };
   }
 
+  /* ====================== telewizor ====================== */
+  if (tv) TV = window.PakerVideoTv({
+    $, esc, T, ICO, store, clock, LANG, NAME, go, signedIn, signIn, signOut, openSettings, bindCards, fetchMore, playNext, posOf, inLater, toggleLater, renderNext,
+    search: runSearch, localVideos: deviceVideos, openLocal: () => nativeCall('openLocal'),
+    view: () => view, src: () => src || {}, items: () => items, key: () => curKey, more: () => !!nextTok && !loading, busy: () => loading, chInfo: () => chInfo, profile: () => profile, player: () => player, video: () => curVideo, subs: () => subsCache || [],
+    prev: () => { const i = ctx ? ctx.findIndex((x) => x.id === curVideo.id) : -1; return i > 0 ? ctx[i - 1] : null; }, playItem: (x) => openItem(x, ctx),
+  });
+
   /* ====================== start ====================== */
   firstRun();
   renderAccount();
@@ -1421,5 +1363,6 @@
   const qv = new URLSearchParams(location.search), qid = qv.get('v');
   if (qid && /^[\w-]{11}$/.test(qid)) go('watch', { id: qid, list: qv.get('list') || null }, true);
   else if (st && st.v) go(st.v, st.a, true);
+  else if (tv) { try { history.replaceState({ root: 1 }, ''); } catch (e) { /* bez historii */ } go('home'); }
   else go(signedIn() ? 'subs' : 'home', null, true);
 })();

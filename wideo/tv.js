@@ -1,0 +1,244 @@
+/* Całe Twoje Wideo by Paker – ekran telewizora: menu ikon z lewej, duże miniatury, szukanie z klawiaturą liter i film na całym ekranie.
+   Wszystko działa na strzałkach, OK i Wstecz. Program (app.js) podaje swoje funkcje w obiekcie C. */
+window.PakerVideoTv = function (C) {
+  'use strict';
+  const { $, esc, T, ICO, store, clock, LANG } = C;
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const S = (d) => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const I = {
+    music: S('<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>'),
+    game: S('<rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7 10.5v4M5 12.5h4M15.5 11.5h.01M18 14h.01"/>'),
+    sport: S('<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 5H4c0 3 1.5 5 4 5M16 5h4c0 3-1.5 5-4 5M12 13v4M8 20h8M10 17h4"/>'),
+    news: S('<path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 12.5h7M7 16h4"/>'),
+    play: S('<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>'),
+    pause: S('<path d="M8 5v14M16 5v14" stroke-width="3.5"/>'),
+    before: S('<path d="M19 5v14L8 12z" fill="currentColor"/><path d="M5 5v14" stroke-width="2.5"/>'),
+    after: S('<path d="M5 5v14l11-7z" fill="currentColor"/><path d="M19 5v14" stroke-width="2.5"/>'),
+    del: S('<path d="M9 5h12v14H9l-6-7zM12.5 9.5l5 5M17.5 9.5l-5 5"/>'),
+  };
+  const main = $('#main');
+
+  /* ---------- menu z lewej ---------- */
+  const RAIL = [['tvs', ICO.search, 'Szukaj'], ['home', ICO.home, 'Główna'], ['subs', ICO.subs, 'Subskrypcje'], ['lib', ICO.folder, 'Biblioteka'],
+    ['home:10', I.music, 'Muzyka'], ['home:20', I.game, 'Gry'], ['home:17', I.sport, 'Sport'], ['home:25', I.news, 'Wiadomości'], ['sites', ICO.grid, 'Serwisy'],
+    ...(C.localVideos ? [['local', ICO.pl, 'Filmy z urządzenia']] : []), ['tvset', ICO.gear, 'Ustawienia']];
+  const LIB = [['later', 'Do obejrzenia'], ['history', 'Historia'], ['playlists', 'Playlisty'], ['liked', 'Polubione'], ['queue', 'Kolejka']];
+  const rail = document.createElement('nav'); rail.id = 'trail'; rail.setAttribute('aria-label', T('Menu'));
+  rail.innerHTML = `<div class="tvlogo"><img src="icon.png" alt=""><span>${esc(C.NAME)}</span></div>` + RAIL.map(([id, ico, l]) => `<button data-r="${id}">${ico}<span>${esc(T(l))}</span></button>`).join('');
+  document.body.appendChild(rail);
+  rail.onclick = (e) => {
+    const b = e.target.closest('button'); if (!b) return; const id = b.dataset.r;
+    if (id === 'local') { C.openLocal(); return; }
+    want = 'main'; const [v, a] = id.split(':');
+    C.go(v === 'lib' ? 'later' : v, a || null);
+    if (document.activeElement === b) b.blur();
+  };
+  const railId = () => { const v = C.view(); return v.name === 'home' ? (v.arg ? 'home:' + v.arg : 'home') : LIB.some((x) => x[0] === v.name) ? 'lib' : v.name === 'channels' || v.name === 'channel' ? 'subs' : v.name === 'search' ? 'tvs' : v.name === 'playlist' ? 'lib' : v.name; };
+  const paintRail = () => $$('button', rail).forEach((b) => b.classList.toggle('on', b.dataset.r === railId()));
+
+  /* ---------- poruszanie się strzałkami ---------- */
+  const SEL = 'button,a[href],input,select,textarea,[tabindex="0"]';
+  let want = 'main', lastIx = {}, lastEl = null;
+  const seen = (e) => { if (e.disabled || !e.isConnected) return false; const r = e.getBoundingClientRect(); return r.width > 5 && r.height > 5 && getComputedStyle(e).visibility !== 'hidden'; };
+  const over = () => $$('.mod,.first,.tpick').filter(seen).pop() || null;
+  const area = () => over() || (C.view().name === 'watch' ? $('#watch') : main);
+  const list = (a) => $$(SEL, a).filter(seen);
+  function focus(e) {
+    if (!e) return false; e.focus({ preventScroll: true }); lastEl = e;
+    if (e.closest('.tvw')) { const n = e.closest('#next'); if (n) n.scrollTo({ left: e.offsetLeft - n.offsetLeft - (n.clientWidth - e.offsetWidth) / 2, behavior: 'smooth' }); const t = $('.tvp'); if (t) t.scrollTop = 0; return true; }
+    e.scrollIntoView({ block: e.closest('.tvgrid') ? 'center' : 'nearest', inline: 'center', behavior: 'smooth' });
+    const c = e.closest('#grid .card'); if (c) { const i = +c.dataset.i; lastIx[C.key()] = i; if (i >= C.items().length - 8) grow(); }
+    return true;
+  }
+  function start() { // co zaznaczyć, gdy nic nie jest zaznaczone
+    const o = over(); if (o) return focus(o.querySelector('.on') || $$('.btn.pri', o).filter(seen)[0] || list(o)[0]);
+    if (C.view().name === 'watch') { const w = $('#watch'); return w && focus($('.pover button', w) || (w.classList.contains('on') ? $('#tvPlay') : $('#tvq'))); }
+    if (want === 'rail') return focus($('button.on', rail) || $('button', rail));
+    if (C.view().name === 'tvs') return focus($('.tvkb button'));
+    const cards = $$('#grid .card'), i = lastIx[C.key()];
+    return focus((i != null && cards[i]) || cards[0] || $('#grid .btn.pri') || list(main).find((x) => !x.closest('.tvtabs')) || (C.busy() ? null : list(main)[0]));
+  }
+  function next(a, dx, dy, l) {
+    const r = a.getBoundingClientRect(); let best = null, bs = 1e9;
+    l.forEach((e) => {
+      if (e === a || a.contains(e) || e.contains(a)) return; const q = e.getBoundingClientRect(); let d, o;
+      if (dx) { d = dx > 0 ? q.left - r.right : r.left - q.right; if (d < -6) return; o = Math.max(0, Math.max(q.top, r.top) - Math.min(q.bottom, r.bottom) + 4); if (o > 0) return; o = Math.abs((q.top + q.bottom - r.top - r.bottom) / 2) * 0.5; }
+      else { d = dy > 0 ? q.top - r.bottom : r.top - q.bottom; if (d < -6) return; o = Math.max(0, Math.max(q.left, r.left) - Math.min(q.right, r.right)) * 0.6 + Math.abs(q.left - r.left) * 0.15; }
+      const s = Math.max(0, d) + o; if (s < bs) { bs = s; best = e; }
+    });
+    return best;
+  }
+  function move(dx, dy) {
+    const a = document.activeElement, o = area();
+    if (rail.contains(a) && !over()) {
+      if (dx > 0) { want = 'main'; if (!start()) a.blur(); return; }
+      if (dy) focus(dy > 0 ? a.nextElementSibling : a.previousElementSibling && a.previousElementSibling.matches('button') ? a.previousElementSibling : null);
+      return;
+    }
+    if (!a || a === document.body || !o.contains(a)) { start(); return; }
+    const n = next(a, dx, dy, list(o));
+    if (n) { focus(n); return; }
+    if (dx < 0 && !over() && C.view().name !== 'watch') { want = 'rail'; paintRail(); start(); }
+    else if (dy < 0) { const g = a.closest('.tvgrid,.tvset'); if (g) g.scrollTo({ top: 0, behavior: 'smooth' }); }
+  }
+  document.addEventListener('keydown', (e) => {
+    const D = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], a = document.activeElement;
+    const watch = C.view().name === 'watch' && !over();
+    if (D) { e.preventDefault(); e.stopPropagation(); if (watch && watchKey(D[0], D[1], e.repeat)) return; move(D[0], D[1]); if (watch) poke(); return; }
+    if (e.key === 'Enter') {
+      if (watch) poke();
+      e.stopPropagation(); if (e.repeat) { e.preventDefault(); return; }
+      if (!a || a === document.body) { e.preventDefault(); start(); return; }
+      if (a.tagName === 'SELECT') { e.preventDefault(); pick(a); return; }
+      if (a.matches('input[type=checkbox]') || !/^(BUTTON|A|INPUT|TEXTAREA)$/.test(a.tagName)) { e.preventDefault(); a.click(); }
+      return;
+    }
+    if (e.key === 'Escape' || e.key === 'BrowserBack' || e.key === 'GoBack') { e.preventDefault(); e.stopPropagation(); history.back(); return; }
+    if (C.view().name === 'tvs' && !over()) {
+      if (e.key === 'Backspace') { e.preventDefault(); e.stopPropagation(); type(-1); } else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !(e.key === ' ' && a && a.tagName === 'BUTTON')) { e.preventDefault(); e.stopPropagation(); type(e.key); }
+    }
+  }, true);
+  /* lista wyboru zamiast systemowej: duże wiersze */
+  function pick(s) {
+    const o = document.createElement('div'); o.className = 'tpick'; o.innerHTML = '<div>' + Array.from(s.options).map((x, i) => `<button data-i="${i}" class="${i === s.selectedIndex ? 'on' : ''}">${esc(x.textContent)}</button>`).join('') + '</div>';
+    o.onclick = (e) => { const b = e.target.closest('button'); o.remove(); focus(s); if (b && +b.dataset.i !== s.selectedIndex) { s.selectedIndex = +b.dataset.i; s.dispatchEvent(new Event('change')); } };
+    document.body.appendChild(o); start();
+  }
+  /* Wstecz: najpierw zamyka to, co leży na wierzchu */
+  function back() {
+    const o = over();
+    if (o && !o.matches('.first')) { const x = $('#dX', o); if (x) x.click(); else o.remove(); start(); return true; }
+    if (C.view().name === 'watch') { const w = $('#watch'); if (w && w.classList.contains('on')) { hide(); return true; } }
+    return false;
+  }
+  const toRail = () => { if (rail.contains(document.activeElement)) return false; want = 'rail'; paintRail(); start(); return true; };
+
+  /* ---------- listy filmów ---------- */
+  function head() {
+    const h = $('#lh'); if (!h) return; paintRail(); const v = C.view(), src = C.src(), ch = C.chInfo(), lib = LIB.some((x) => x[0] === v.name);
+    const cat = v.name === 'home' && v.arg && RAIL.find((x) => x[0] === 'home:' + v.arg);
+    const tabs = lib ? LIB.filter((x) => x[0] !== 'queue' || v.name === 'queue' || store.get('queue', []).length) : v.name === 'subs' || v.name === 'channels' ? [['subs', 'Najnowsze filmy'], ['channels', 'Kanały']] : null;
+    h.className = 'lh'; h.innerHTML = `${ch && ch.thumb ? `<img class="cav" src="${esc(ch.thumb)}" alt="">` : ''}<h2>${esc(ch ? ch.title : cat ? T(cat[2]) : v.name === 'home' ? T('Główna') : lib ? T('Biblioteka') : src.title)}</h2>`
+      + (tabs ? `<div class="tvtabs">${tabs.map(([id, l]) => `<button data-t="${id}" class="${v.name === id ? 'on' : ''}">${esc(T(l))}</button>`).join('')}</div>` : '')
+      + (src.playAll ? `<div class="tvtabs"><button data-all>${esc(T('Odtwórz wszystko'))}</button></div>` : '');
+    h.onclick = (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.t) { C.go(b.dataset.t, null, true); const n = $(`#lh [data-t="${b.dataset.t}"]`); if (n) focus(n); } else { const f = C.items().find((x) => x.kind === 'video'); if (f) C.go('watch', { id: f.id, list: src.playAll, title: f.title, ch: f.ch, chId: f.chId, thumb: f.thumb }); }
+    };
+  }
+  function card(x, i) {
+    const pp = x.kind === 'video' ? C.posOf(x.id) : null;
+    const badge = x.kind === 'video' ? (x.live ? `<i class="dur live">${esc(T('NA ŻYWO'))}</i>` : x.dur ? `<i class="dur">${esc(x.dur)}</i>` : '') : x.kind === 'playlist' ? `<i class="dur">${ICO.pl}${x.count != null ? ' ' + x.count : ''}</i>` : '';
+    return `<div class="card ${x.kind}" data-i="${i}" tabindex="0"><div class="th">${x.thumb ? `<img loading="lazy" src="${esc(x.thumb)}" alt="">` : ''}${badge}${pp ? `<i class="pg"><u style="width:${Math.min(100, Math.round(pp[0] / pp[1] * 100))}%"></u></i>` : ''}</div><b>${esc(x.title)}</b>${x.ch ? `<small>${esc(x.ch)}</small>` : ''}</div>`;
+  }
+  let growing = false;
+  async function grow() { if (growing || !C.more()) return; growing = true; const n = C.items().length; try { if (await C.fetchMore()) grid(n); } finally { growing = false; } }
+  function grid(from) {
+    const g = $('#main > #grid'); if (!g) return; paintRail(); g.classList.add('tvgrid');
+    if (!from) { g.innerHTML = ''; C.bindCards(g, C.items); }
+    g.insertAdjacentHTML('beforeend', C.items().slice(from || 0).map((x, k) => card(x, (from || 0) + k)).join(''));
+    if (!from && !over() && !rail.contains(document.activeElement) && !(document.activeElement && document.activeElement.closest('.tvtabs'))) { start(); const a = document.activeElement; if (a && a.closest('.tvgrid')) a.scrollIntoView({ block: 'center' }); }
+  }
+
+  /* ---------- szukanie: litery pod strzałkami, obok ostatnie wyszukiwania i kanały ---------- */
+  const CYR = { ru: 'абвгдеёжзийклмнопрстуфхцчшщъыьэюя', uk: 'абвгґдеєжзиіїйклмнопрстуфхцчшщьюя' }[LANG];
+  const SETS = [...(CYR ? [CYR] : []), 'abcdefghijklmnopqrstuvwxyz-\'', '1234567890&#@!?.,:/_+()"%'];
+  let text = '', setIx = 0;
+  function searchView(arg) {
+    if (arg != null) text = String(arg);
+    paintRail();
+    main.innerHTML = `<div class="tvsr"><div class="tvq">${ICO.search}<span></span></div><div class="tvsp"><div class="tvkb"></div><div class="tvsg"></div></div></div>`;
+    keys(); paint(); start();
+    $('.tvsr').onclick = (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.c) type(b.dataset.c); else if (b.dataset.a === 'del') type(-1); else if (b.dataset.a === 'clr') { text = ''; paint(); }
+      else if (b.dataset.a === 'set') { setIx = (setIx + 1) % SETS.length; keys(); focus($('.tvkb [data-a=set]')); } else if (b.dataset.a === 'go') find(text); else if (b.dataset.ch) C.go('channel', b.dataset.ch); else if (b.dataset.q) { text = b.dataset.q; find(text); }
+    };
+  }
+  function keys() {
+    const l = Array.from(SETS[setIx]), nx = SETS[(setIx + 1) % SETS.length], lab = nx[0] === '1' ? '&amp;123' : nx[0] === 'a' ? 'ABC' : 'АБВ';
+    $('.tvkb').innerHTML = `<div class="tvl">${l.map((c) => `<button data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div><div class="tve"><button data-a="del" aria-label="${esc(T('Usuń'))}">${I.del}</button><button data-a="set">${lab}</button></div>
+      <div class="tvb"><button data-c=" ">${esc(T('Spacja'))}</button><button data-a="clr">${esc(T('Wyczyść'))}</button><button data-a="go" class="go">${esc(T('Szukaj'))}</button></div>`;
+  }
+  function type(c) { text = c === -1 ? Array.from(text).slice(0, -1).join('') : (text + c).replace(/^ +/, '').slice(0, 100); paint(); }
+  function paint() {
+    const q = $('.tvq span'); if (!q) return; q.textContent = text || T('Szukaj w YouTube'); q.className = text ? 'v' : '';
+    const t = text.trim().toLowerCase(), has = (s) => !t || String(s).toLowerCase().split(/\s+/).some((w) => w.startsWith(t)) || String(s).toLowerCase().startsWith(t), out = [], was = new Set();
+    store.get('sh', []).filter(has).slice(0, 8).forEach((x) => { was.add(x.toLowerCase()); out.push(`<button data-q="${esc(x)}">${ICO.hist}<span>${esc(x)}</span></button>`); });
+    C.subs().concat(store.get('history', []).map((x) => ({ id: x.chId, title: x.ch }))).forEach((c) => { const k = (c.title || '').toLowerCase(); if (out.length < 8 && c.id && k && has(k) && !was.has(k)) { was.add(k); out.push(`<button data-ch="${esc(c.id)}">${ICO.user}<span>${esc(c.title)}</span></button>`); } });
+    $('.tvsg').innerHTML = out.join('');
+  }
+  function find(q) { q = q.trim(); if (!q) return; want = 'main'; const st = history.state; if (st && st.v === 'tvs') { st.a = text; try { history.replaceState(st, ''); } catch (e) { /* bez historii */ } } C.search(q); }
+
+  /* ---------- ustawienia i konto ---------- */
+  function settings() {
+    paintRail(); const on = C.signedIn(), p = C.profile();
+    main.innerHTML = `<div class="lh"><h2>${esc(T('Ustawienia'))}</h2></div><div class="tvset"><button id="tvAcc">${p && p.thumb ? `<img src="${esc(p.thumb)}" alt="" referrerpolicy="no-referrer">` : ICO.user}<span>${esc(on ? (p ? p.name + ' – ' : '') + T('Wyloguj się') : T('Zaloguj się'))}</span></button></div>`;
+    C.openSettings($('.tvset'), () => {}); const l = $('#sLang'); if (l) l.closest('label').hidden = false;
+    $('#tvAcc').onclick = () => { if (on) { C.signOut(); setTimeout(() => { if (C.view().name === 'tvset') settings(); }, 100); } else C.signIn(); };
+    start();
+  }
+
+  /* ---------- film ---------- */
+  let hideT, target = null, seekT, hideAt = 0;
+  const P = () => C.player(), can = () => { const p = P(); return !!(p && p.getPlayerState); };
+  const playing = () => { try { return can() && [1, 3].includes(P().getPlayerState()); } catch (e) { return false; } };
+  function watchHtml(a) {
+    return `<div id="watch" class="tvw"><div id="pbox" class="pbox"><div id="player"></div></div><div id="tvq" tabindex="-1"></div>
+      <div class="tvp"><div class="tvt"><h2 id="vt">${esc(a.title || '')}</h2><span id="vch">${esc(a.ch || '')}</span></div>
+        <div class="tvtime"><time id="tvA">0:00</time><button id="tvBar" aria-label="${esc(T('Przewijanie'))}"><i><u></u></i></button><time id="tvZ">0:00</time></div>
+        <div class="tvbt"><span><button id="tvCh" title="${esc(T('Kanał'))}" aria-label="${esc(T('Kanał'))}">${ICO.user}</button></span><span class="c"><button id="tvPrev" aria-label="${esc(T('Poprzednie'))}">${I.before}</button><button id="tvPlay" aria-label="${esc(T('Odtwórz'))}">${I.play}</button><button id="tvNext" aria-label="${esc(T('Następny film'))}">${I.after}</button></span><span class="r"><button id="tvLater" aria-label="${esc(T('Do obejrzenia'))}">${C.inLater(a.id) ? ICO.check : ICO.later}</button><button id="tvRate" aria-label="${esc(T('Prędkość'))}">${store.get('rate', 1)}×</button></span></div>
+        <div id="next" class="tvnx"></div></div>
+      <div hidden><button id="wLater"></button><button id="wQ"></button><button id="wCast"></button><button id="wSleep"></button><button id="wCopy"></button><button id="wYt"></button><select id="wRate">${[0.5, 0.75, 1, 1.25, 1.5, 1.75, 2].map((r) => `<option value="${r}"${store.get('rate', 1) === r ? ' selected' : ''}>${r}×</option>`).join('')}</select><span id="vs"></span><span id="vd"></span></div></div>`;
+  }
+  function watchBind() {
+    target = null; const w = $('#watch');
+    $('#tvPlay').onclick = toggle; $('#tvBar').onclick = toggle; $('#tvNext').onclick = () => C.playNext();
+    $('#tvPrev').onclick = () => { try { if (P().getCurrentTime() > 5 || !C.prev()) P().seekTo(0, true); else C.playItem(C.prev()); } catch (e) { /* odtwarzacz niegotowy */ } };
+    $('#tvCh').onclick = () => { const v = C.video(); if (v.chId) { want = 'main'; C.go('channel', v.chId); } };
+    $('#tvLater').onclick = () => { C.toggleLater(C.video()); $('#tvLater').innerHTML = C.inLater(C.video().id) ? ICO.check : ICO.later; };
+    $('#tvRate').onclick = () => { const s = $('#wRate'); pick(s); const o = over(); if (o) { const f = o.onclick; o.onclick = (e) => { f(e); $('#tvRate').textContent = s.value + '×'; focus($('#tvRate')); }; } };
+    w.classList.add('on'); focus($('#tvPlay')); poke(); C.renderNext();
+  }
+  function toggle() { if (!can()) return; try { if (playing()) P().pauseVideo(); else P().playVideo(); } catch (e) { /* odtwarzacz niegotowy */ } setTimeout(tick, 150); }
+  function poke() { hideAt = Date.now() + 5000; }
+  function show(el) { const w = $('#watch'); if (!w) return; w.classList.add('on'); poke(); tick(); focus(el || $('#tvPlay')); }
+  function hide() { const w = $('#watch'); if (!w) return; w.classList.remove('on', 'more'); focus($('#tvq')); }
+  function seek(d, fast) {
+    if (!can()) return; try { const len = P().getDuration() || 0; if (target == null) target = P().getCurrentTime(); target = Math.max(0, Math.min(len ? len - 2 : 1e9, target + d * (fast ? 20 : 10))); } catch (e) { return; }
+    clearTimeout(seekT); seekT = setTimeout(() => { try { P().seekTo(target, true); } catch (e) { /* jw. */ } setTimeout(() => { target = null; }, 700); }, 350); tick();
+  }
+  function watchKey(dx, dy, rep) { // true = obsłużone tutaj
+    const w = $('#watch'), a = document.activeElement; if (!w || (a && a.closest('.pover'))) return false; poke();
+    if (!w.classList.contains('on')) { if (dx) { show($('#tvBar')); seek(dx, rep); } else show(dy > 0 ? $('#tvPlay') : $('#tvBar')); return true; }
+    if (dx && a && a.id === 'tvBar') { seek(dx, rep); return true; }
+    if (dy < 0 && a && a.id === 'tvBar') { hide(); return true; }
+    if (dy < 0 && a && a.closest('#next')) { w.classList.remove('more'); focus($('#tvPlay')); return true; }
+    if (dy < 0 && a && a.closest('.tvbt')) { focus($('#tvBar')); return true; }
+    if (dy > 0 && a && a.id === 'tvBar') { focus($('#tvPlay')); return true; }
+    if (dy > 0 && a && a.closest('.tvbt')) { const f = $('#next .card'); if (f) { w.classList.add('more'); focus(f); } return true; }
+    if (dy > 0 && a && a.closest('#next')) return true;
+    return false;
+  }
+  $('body').addEventListener('click', (e) => { if (e.target.id === 'tvq') { toggle(); show(); } });
+  document.addEventListener('focusin', () => { const w = $('#watch.tvw'); if (w) w.classList.toggle('more', !!document.activeElement.closest('#next')); });
+  function tick() {
+    if (!can() || !$('#tvBar')) return;
+    try {
+      const len = P().getDuration() || 0, now = target == null ? P().getCurrentTime() || 0 : target, st = P().getPlayerState();
+      $('#tvA').textContent = clock(now); $('#tvZ').textContent = len ? clock(len) : ''; $('#tvBar u').style.width = (len ? Math.min(100, now / len * 100) : 0) + '%';
+      const b = $('#tvPlay'), p = playing(); if (b.dataset.p !== String(p)) { b.dataset.p = String(p); b.innerHTML = p ? I.pause : I.play; }
+      const w = $('#watch');
+      if (st === 1 && w.classList.contains('on') && !w.classList.contains('more') && !over() && Date.now() > hideAt) hide();
+      if (st === 0 && !w.classList.contains('on')) show($('#tvNext'));
+    } catch (e) { /* odtwarzacz niegotowy */ }
+  }
+  setInterval(() => {
+    if (C.view().name === 'watch') { tick(); const p = $('.pover button'); if (p && !p.dataset.tv) { p.dataset.tv = 1; $('#watch').classList.add('on'); focus(p); } if (document.activeElement && document.activeElement.tagName === 'IFRAME') start(); }
+    const a = document.activeElement, o = over();
+    if (!a || a === document.body || (o && !o.contains(a))) start();
+  }, 400);
+
+  return { head, grid, card, back, toRail, watchHtml, watchBind, poke: () => { if (!$('#watch')) return; if (!$('#watch').classList.contains('on')) show(); else { poke(); tick(); } },
+    open: (name, arg) => { if (name === 'tvs') searchView(arg); else settings(); }, sites: () => { paintRail(); start(); }, account: () => { if (C.view().name === 'tvset') settings(); }, leave: () => { if (!rail.contains(document.activeElement) || want === 'main') want = 'main'; } };
+};
