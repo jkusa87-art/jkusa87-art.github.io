@@ -1924,6 +1924,7 @@
         "tr": "Gereksiz dosya ve kayıt defteri temizleyici, başlangıç yöneticisi, kaldırıcı, tarayıcı eklentileri, reklam engelleme, bildirimler ve Windows sadeleştirme. Diğer programları da günceller.",
         "zh": "垃圾和注册表清理、启动项管理、卸载程序、浏览器扩展、广告拦截、通知管理和 Windows 精简。还可更新其他程序。"
       },
+      "guide": "https://pakersoft.com/pomoc/?app=cleaner-pro",
       "repo": "jkusa87-art/Cleaner-Pro-by-Paker",
       "asset": "CleanerPro-Windows.exe",
       "silentArgs": "/S",
