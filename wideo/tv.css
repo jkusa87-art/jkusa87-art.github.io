@@ -33,7 +33,7 @@ html.tv .card:focus .th{box-shadow:0 0 0 3px #fff}
 html.tv .card b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14.5px;line-height:1.3;font-weight:600;margin:8px 4px 0;color:#dcdcdc}
 html.tv .card:focus b{color:#fff}
 html.tv .card small{display:block;margin:2px 4px 0;font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-html.tv .btn:focus,html.tv .mbox button:focus,html.tv .flang button:focus{outline:none;background:#f1f1f1;border-color:#f1f1f1;color:#0f0f0f}
+html.tv .btn:focus,html.tv .btn.pri:focus,html.tv .mbox button:focus,html.tv .flang button:focus{outline:none;background:#f1f1f1!important;border-color:#f1f1f1!important;color:#0f0f0f!important}
 html.tv .sites{grid-template-columns:repeat(3,1fr);padding:5px;overflow-y:auto}
 html.tv .sgo{padding:0 12px}html.tv .sgo em,html.tv .sext,html.tv .lh [data-local]{display:none!important}
 html.tv .sgo:focus{outline:none;background:#f1f1f1;color:#0f0f0f}
