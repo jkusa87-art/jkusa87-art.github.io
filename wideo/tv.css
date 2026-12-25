@@ -63,15 +63,15 @@ html.tv .tvsg button:focus{background:#f1f1f1;color:#0f0f0f}
 html.tv .tvset select:focus,html.tv .tvset input:focus{outline:none}
 .tvset select{max-width:260px}.tvset .srow select{background:var(--panel2);color:var(--txt)}
 .tvset .chk input{width:20px;height:20px}
-.tpick{position:fixed;inset:0;z-index:6000;background:rgba(0,0,0,.6);display:flex;justify-content:flex-end}
+.tpick{position:fixed;top:0;left:0;right:0;bottom:0;z-index:6000;background:rgba(0,0,0,.6);display:flex;justify-content:flex-end}
 .tpick div{width:320px;background:#1b1b1b;overflow-y:auto;padding:16px 12px;display:flex;flex-direction:column;gap:2px}.tpick div:before,.tpick div:after{content:"";margin:auto}
 .tpick button{flex:none;min-height:44px;border:0;border-radius:10px;background:none;text-align:left;padding:8px 14px;font-size:16px;cursor:pointer}
 .tpick button.on{color:var(--acc);font-weight:600}html.tv .tpick button:focus{background:#f1f1f1;color:#0f0f0f}
 /* film: cały ekran; po naciśnięciu pilota obraz się zmniejsza, a pod nim pokazuje się sterowanie (nic nie zasłania filmu) */
-.tvw{position:fixed;inset:0;z-index:50;background:#000;--h:0px}
+.tvw{position:fixed;top:0;left:0;right:0;bottom:0;z-index:50;background:#000;--h:0px}
 .tvw.on{--h:176px}.tvw.on.more{--h:300px}
 html.tv .tvw .pbox{position:absolute;left:0;right:0;top:0;bottom:var(--h);border-radius:0;max-width:none;width:auto!important;height:auto!important;transition:bottom .2s}
-#tvq{position:absolute;inset:0;pointer-events:none}
+#tvq{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none}
 .tvp{position:absolute;left:0;right:0;bottom:0;height:var(--h);overflow:hidden;padding:0 36px;transition:height .2s;background:#0f0f0f}
 .tvt{display:flex;align-items:baseline;gap:14px;padding-top:9px}
 .tvt h2{margin:0;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tvt span{color:var(--mut);white-space:nowrap;flex:none;font-size:14px}
@@ -85,3 +85,5 @@ html.tv .tvw .pbox{position:absolute;left:0;right:0;top:0;bottom:var(--h);border
 html.tv .tvbt button:focus{background:#f1f1f1!important;color:#0f0f0f}
 .tvnx{display:flex;gap:14px;overflow-x:auto;padding:6px 4px;scrollbar-width:none}
 html.tv .tvnx .card{flex:none;width:196px}html.tv .tvnx .card small{display:none}html.tv .tvnx .card b{font-size:13px;margin-top:6px}
+/* starsze telewizory (WebView sprzed 88): proporcje miniatur bez aspect-ratio */
+@supports not (aspect-ratio:1){html.tv .card .th{height:0;padding-top:56.25%}html.tv .card .th img{position:absolute;top:0;left:0}}
