@@ -14,4 +14,5 @@ data = new.encode("utf-8"); put(W / "paker-ads.js", data)
 for repo in ([ROOT] if "--site" in sys.argv else sorted(p for p in ROOT.parent.iterdir() if (p / ".git").exists())):
     for n in subprocess.run(["git", "-C", str(repo), "ls-files"], capture_output=True, text=True).stdout.split("\n"):
         if n.endswith("paker-ads.js") and (repo / n).exists(): put(repo / n, data)
+        elif n.endswith("paker-pilot.js") and repo != ROOT and (repo / n).exists(): put(repo / n, (W / "paker-pilot.js").read_bytes())
 sys.exit(1 if bad and check else 0)

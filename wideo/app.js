@@ -1100,7 +1100,7 @@
   }
   async function openWatch(a) {
     curVideo = Object.assign({}, a);
-    if (tv) main.innerHTML = `<div id="watch" class="watch"><div class="pcol"><div id="pbox" class="pbox"><div id="player"></div>${tv ? '<div id="tvc" tabindex="0" aria-label="player"></div>' : ''}</div></div>
+    if (tv) main.innerHTML = `<div id="watch" class="watch"><div class="pcol"><div id="pbox" class="pbox"><div id="player"></div>${tv ? '<div id="tvc" tabindex="0" data-strona aria-label="player"></div>' : ''}</div></div>
       <div class="info"><h2 id="vt">${esc(a.title || '')}</h2>
         <div class="vm"><a class="chl" id="vch">${esc(a.ch || '')}</a><span id="vs"></span></div>
         <div class="row">

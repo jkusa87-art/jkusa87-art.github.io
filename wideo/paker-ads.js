@@ -286,12 +286,12 @@
   'use strict';
   if (window.PakerPilot || !/Android|Tizen|Web0S|webOS|Smart-?TV|\bTV\b|AFT[A-Z]|BRAVIA|CrKey|PakerPilot/i.test(navigator.userAgent)) return;
   var H = document.documentElement, KEYS = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] };
-  var SEL = 'a[href],button,input:not([type=hidden]),select,textarea,summary,label[for],[tabindex]:not([tabindex="-1"]),[role=button],[role=link],[role=tab],[role=option],[role=menuitem],[role=switch],[role=checkbox],[onclick],[data-strona]';
+  var SEL = 'a[href],button,input:not([type=hidden]),select,textarea,summary,label[for],[tabindex]:not([tabindex="-1"]),[role=button],[role=link],[role=tab],[role=option],[role=menuitem],[role=switch],[role=checkbox],[onclick],[data-strona],[data-okno]';
   var on = false, last = null, at = null;
   function off() { return H.classList.contains('tv') || H.getAttribute('data-pilot') === 'off'; }
   function css() {
     if (css.done) return; css.done = true;
-    var t = 'html.paker-pilot :focus{outline:3px solid #f97316!important;outline-offset:2px!important;box-shadow:0 0 0 2px #fff,0 0 0 9px rgba(249,115,22,.35)!important}html.paker-pilot{scroll-padding:70px 0}';
+    var t = 'html.paker-pilot :focus{outline:3px solid #f97316!important;outline-offset:2px!important;box-shadow:0 0 0 2px #fff,0 0 0 9px rgba(249,115,22,.35)!important}html.paker-pilot [data-strona]:focus,html.paker-pilot [data-okno]:focus{outline-offset:-3px!important;box-shadow:none!important}html.paker-pilot{scroll-padding:70px 0}';
     try { var s = new CSSStyleSheet(); s.replaceSync(t); document.adoptedStyleSheets = document.adoptedStyleSheets.concat([s]); }
     catch (e) { var st = document.createElement('style'); st.textContent = t; (document.head || H).appendChild(st); }
   }
@@ -318,7 +318,7 @@
   }
   function list() {
     var out = [], seen = new Set(), all = document.querySelectorAll(SEL), i;
-    function add(e) { if (seen.has(e)) return; seen.add(e); if (e.hasAttribute('tabindex') && !e.matches('a,button,input,select,textarea,summary,[role],[data-strona],[onclick]') && e.querySelector('button,a[href],input:not([type=file]):not([type=hidden]),[tabindex]')) return; /* pojemnik na przyciski */ if (e.hasAttribute('data-strona') && hasButton(e)) return; var r = box(e); if (shown(e, r)) out.push({ e: e, r: r }); }
+    function add(e) { if (seen.has(e)) return; seen.add(e); if (e.hasAttribute('tabindex') && !e.matches('a,button,input,select,textarea,summary,[role],[data-strona],[data-okno],[onclick]') && e.querySelector('button,a[href],input:not([type=file]):not([type=hidden]),[tabindex]')) return; /* pojemnik na przyciski */ if (e.hasAttribute('data-strona') && hasButton(e)) return; var r = box(e); if (shown(e, r)) out.push({ e: e, r: r }); }
     for (i = 0; i < all.length; i++) { var e = all[i]; if (e.tagName === 'LABEL') { var f = document.getElementById(e.htmlFor); if (f && box(f).width >= 6) continue; } add(e); }
     /* klikalne kafelki bez roli: poznajemy po kursorze */
     var any = document.body.getElementsByTagName('*'); if (any.length < 2500) for (i = 0; i < any.length; i++) { var x = any[i]; if (seen.has(x) || !x.offsetWidth || x.closest('a[href],button,select,label,svg,summary')) continue; if (getComputedStyle(x).cursor === 'pointer' && getComputedStyle(x.parentElement).cursor !== 'pointer') add(x); }
@@ -329,6 +329,7 @@
     if (!e.matches('a[href],button,input,select,textarea,summary,[tabindex]')) e.setAttribute('tabindex', '-1');
     e.focus({ preventScroll: true }); last = e;
     var r = box(e); if (r.height < innerHeight * .8) e.scrollIntoView({ block: 'nearest', inline: 'nearest' }); at = box(e);
+    if (e.hasAttribute('data-okno') && window.PakerPilotEdge) window.PakerPilotEdge('okno'); /* w tym miejscu leży druga strona (np. serwis z muzyką) */
   }
   function best(from, d, items) {
     var win = null, low = Infinity, cx = (from.left + from.right) / 2, cy = (from.top + from.bottom) / 2;
@@ -349,6 +350,20 @@
     items = items.filter(function (o) { return inView(o.r) && usable(o.e, o.r); }); items.sort(function (a, b) { return a.r.top - b.r.top || a.r.left - b.r.left; }); return items.length ? items[0].e : null;
   }
   function typing(e) { return e && (e.tagName === 'TEXTAREA' || e.isContentEditable || (e.tagName === 'INPUT' && !/^(checkbox|radio|button|submit|reset|file|color|image|range)$/i.test(e.type))); }
+  /* klawisz należy do pola: przesuwa kursor albo suwak */
+  function caret(a, d) {
+    if (a && a.tagName === 'INPUT' && a.type === 'range' && d[0]) return true;
+    if (!typing(a)) return false;
+    if (a.isContentEditable || a.tagName === 'TEXTAREA') return !edge(a, d);
+    var n = null; try { n = a.selectionStart; } catch (e) { /* liczba, data */ }
+    return !!(d[0] && n !== null && a.value && !(d[0] < 0 ? n === 0 : n === a.value.length));
+  }
+  /* strona serwisu w oknie programu, film na pełnym ekranie: w bok przewija o 10 s, OK zatrzymuje */
+  function film(ev) {
+    var f = window.PakerPilotSite && document.fullscreenElement, v = f && (f.tagName === 'VIDEO' ? f : f.querySelector('video')); if (!v) return false;
+    if (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') v.currentTime += ev.key === 'ArrowLeft' ? -10 : 10; else if (ev.key === 'Enter' && !ev.repeat) { if (v.paused) v.play(); else v.pause(); } else return false;
+    ev.preventDefault(); ev.stopImmediatePropagation(); return true;
+  }
   /* z pola tekstowego wychodzi się dopiero z pierwszego albo ostatniego wiersza */
   function edge(a, d) {
     if (a.tagName === 'TEXTAREA') { var t = a.value, n = a.selectionStart; if (!t) return true; return d[0] ? (d[0] < 0 ? n === 0 : n === t.length) : d[1] < 0 ? t.lastIndexOf('\n', n - 1) < 0 && n < 80 : t.indexOf('\n', n) < 0 && t.length - n < 80; }
@@ -361,7 +376,7 @@
   window.addEventListener('keydown', function (ev) { if (!after()) key(ev); }, true);
   window.addEventListener('keydown', function (ev) { if (after() && !ev.defaultPrevented) key(ev); });
   function key(ev) {
-    if (off() || ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey) return; var d = KEYS[ev.key], a = document.activeElement;
+    if (off() || ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey || film(ev)) return; var d = KEYS[ev.key], a = document.activeElement;
     if (!d) {
       if (ev.key !== 'Enter' || !a || a === document.body) return; wake();
       if (a.tagName === 'INPUT' && /^(checkbox|radio)$/i.test(a.type)) { ev.preventDefault(); ev.stopPropagation(); a.click(); }
@@ -373,8 +388,7 @@
       if (d[0]) return; var s = a.scrollHeight > a.clientHeight + 4 ? a : scroller(a) || document.scrollingElement;
       if (d[1] > 0 ? s.scrollTop + s.clientHeight < s.scrollHeight - 4 : s.scrollTop > 4) { ev.preventDefault(); ev.stopImmediatePropagation(); s.scrollBy({ top: d[1] * s.clientHeight * .6, behavior: 'smooth' }); return; }
     }
-    if (typing(a)) { if ((a.isContentEditable || a.tagName === 'TEXTAREA') && !edge(a, d)) return; var n = null; try { n = a.selectionStart; } catch (e) { /* liczba, data */ } if (d[0] && n !== null && a.tagName !== 'TEXTAREA' && a.value && !(d[0] < 0 ? n === 0 : n === a.value.length)) return; }
-    if (a && a.tagName === 'INPUT' && a.type === 'range' && d[0]) return;
+    if (caret(a, d)) return;
     if (go(d, a)) { ev.preventDefault(); ev.stopImmediatePropagation(); }
     else if (d[1]) { ev.preventDefault(); scrollBy(d); } /* w bok bez celu: klawisz dostaje program, np. następna strona listy */
   }
@@ -393,6 +407,6 @@
   var wait = 0; new MutationObserver(function () { if (!on || wait || off()) return; wait = setTimeout(function () { wait = 0; var a = document.activeElement; if (at && last && (!a || a === document.body) && !last.isConnected) { var e = near(list()); if (e) focus(e); } }, 140); }).observe(H, { childList: true, subtree: true });
   window.addEventListener('focusin', function (e) { if (on && e.target !== document.body && e.target.getBoundingClientRect) { last = e.target; at = box(last); } }, true);
   window.addEventListener('touchstart', function () { on = false; H.classList.remove('paker-pilot'); }, { passive: true, capture: true });
-  window.PakerPilot = { move: function (key) { var d = KEYS[key]; if (go(d, document.activeElement)) return true; if (canScroll(d)) { scrollBy(d); return true; } return false; }, focus: function (e) { if (e && !off()) { wake(); focus(e); } }, active: function () { return on; } };
+  window.PakerPilot = { move: function (key) { var d = KEYS[key]; if (caret(document.activeElement, d)) return null; if (go(d, document.activeElement)) return true; if (canScroll(d)) { scrollBy(d); return true; } return false; }, focus: function (e) { if (e && !off()) { wake(); focus(e); } }, active: function () { return on; } };
 })();
 /* <<< pilot telewizora */
