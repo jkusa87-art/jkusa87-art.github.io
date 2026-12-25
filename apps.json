@@ -7206,6 +7206,7 @@
       "id": "backup",
       "name": "Backup by Paker",
       "nameEn": "Backup by Paker",
+      "guide": "https://pakersoft.com/pomoc/?app=backup",
       "repo": "jkusa87-art/Backup-by-Paker",
       "asset": "Backup-Windows.exe",
       "silentArgs": "/S",
