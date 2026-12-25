@@ -3370,6 +3370,7 @@
         "tr": "Ücretsiz IrfanView alternatifi: klasördeki fotoğrafları hızlı görüntüleme, yakınlaştırma, döndürme, kırpma, boyutlandırma, renk ve parlaklık, efektler, metin ve çerçeve, EXIF bilgisi, slayt gösterisi ve JPG, PNG, WEBP, BMP ve ICO’ya toplu dönüştürme. Hesap gerekmez, fotoğraflarınız cihazınızda kalır.",
         "zh": "免费的 IrfanView 替代品：快速浏览文件夹中的照片，缩放、旋转、裁剪、调整大小、颜色与亮度、效果、文字和边框、EXIF 信息、幻灯片放映，以及批量转换为 JPG、PNG、WEBP、BMP 和 ICO。无需账户，照片保存在您的设备上。"
       },
+      "guide": "https://pakersoft.com/pomoc/?app=photo",
       "repo": "jkusa87-art/Photo-by-Paker",
       "asset": "Photo-Windows.exe",
       "silentArgs": "/S",
