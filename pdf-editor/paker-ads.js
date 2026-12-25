@@ -384,7 +384,7 @@
   window.addEventListener('keydown', function (ev) { if (!after()) key(ev); }, true);
   window.addEventListener('keydown', function (ev) { if (after() && !ev.defaultPrevented) key(ev); });
   function key(ev) {
-    if (off() || ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey || film(ev)) return; var d = KEYS[ev.key], a = document.activeElement;
+    if (ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey || film(ev) || off()) return; var d = KEYS[ev.key], a = document.activeElement;
     if (!d) {
       if (ev.key !== 'Enter' || !a || a === document.body) return; wake();
       if (a === field) { ev.preventDefault(); ev.stopImmediatePropagation(); loud(); a.blur(); a.focus({ preventScroll: true }); return; }
