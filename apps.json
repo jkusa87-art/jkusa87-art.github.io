@@ -392,6 +392,7 @@
         "tr": "Ücretsiz PDF okuyucu: arama, yazdırma, formlar, vurgulama ve imza.",
         "zh": "免费 PDF 阅读器:搜索、打印、表单、高亮和签名。"
       },
+      "guide": "https://pakersoft.com/pomoc/?app=pdf-reader",
       "repo": "jkusa87-art/PDF-Reader-by-Paker",
       "asset": "PDFReader-Windows.exe",
       "silentArgs": "/S",
