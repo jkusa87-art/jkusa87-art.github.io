@@ -362,6 +362,7 @@ footer strong{margin-right:auto}
   var UI={
     apps:["Programy","Apps","Programme","Applications","Programas","Programmi","Aplicações","Apps","Programy","Programy","Програми","Программы","Uygulamalar","应用"],
     manager:["Menedżer","Manager","Manager","Gestionnaire","Gestor","Gestore","Gestor","Beheerder","Správce","Správca","Менеджер","Менеджер","Yönetici","管理器"],
+    howTo:["Jak to działa","How it works","So funktioniert es","Comment ça marche","Cómo funciona","Come funziona","Como funciona","Zo werkt het","Jak to funguje","Ako to funguje","Як це працює","Как это работает","Nasıl çalışır","使用方法"],
     about:["O projekcie","About","Über uns","À propos","Acerca de","Informazioni","Sobre","Over","O projektu","O projekte","Про проєкт","О проекте","Hakkında","关于"],
     dark:["Tryb ciemny","Dark mode","Dunkelmodus","Mode sombre","Modo oscuro","Modalità scura","Modo escuro","Donkere modus","Tmavý režim","Tmavý režim","Темна тема","Тёмная тема","Koyu mod","深色模式"],
     search:["Szukaj programu…","Search apps…","Programme suchen…","Rechercher…","Buscar programas…","Cerca programmi…","Pesquisar…","Apps zoeken…","Hledat…","Hľadať…","Пошук програм…","Поиск программ…","Uygulama ara…","搜索应用…"],
@@ -581,6 +582,7 @@ footer strong{margin-right:auto}
         var where=files.windows&&files.android ? 'onWinAndroid' : files.windows ? 'onWindows' : files.android ? 'onAndroid' : 'onLinux';
         links.appendChild(el('span','note',t('installOnly',{where:t(where)})));
       }
+      if(app.guide) button(links,local(app.guide)+'&lang='+lang,t('howTo'));
       if(app.repo){ var g=button(links,GH+app.repo+'/releases/latest','GitHub'); g.title=t('allPlatforms'); }
       // A pinned legacy release cannot become a replacement APK or an arbitrary external URL.
       if(app.android && /^jkusa87-art\/[a-zA-Z0-9_.-]+$/i.test(app.repo||'') &&

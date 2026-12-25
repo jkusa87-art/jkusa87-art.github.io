@@ -290,3 +290,9 @@ Zasady migracji dystrybucji, weryfikacji praw i licencji, zachowania starego kan
 - **Tło dookoła programu zawsze w kolorze programu**: pas przy aparacie, pasek stanu i przyciski Androida. Robi to `PakerEdge.kt`, a kolory podaje `paker-ads.js` (także po zmianie trybu jasny / ciemny).
 - Paski Androida nigdy nie zasłaniają belek programu. Chowają się tylko przy filmie na pełnym ekranie.
 - Miejsce na aparat odejmuje tylko `PakerEdge.kt`; strona widzi już `safe-area-inset` równe 0.
+
+## Instrukcje „Jak to działa” (25.12.2026)
+- Jeden odtwarzacz dla wszystkich programów: `pomoc/` na tej stronie. Treść programu to `pomoc/<id>.json`, budowany skryptem `pomoc/zrodla/<id>.py` z tekstów w 14 językach. Zmiana w tym miejscu działa od razu na stronie i w programach.
+- Instrukcja to krótkie animacje krok po kroku z tekstem pod spodem; każdą można też przeczytać. Nazwy przycisków pochodzą z tłumaczeń programu, nie są wpisywane ręcznie.
+- W `apps.json` pole `guide` włącza przycisk „Jak to działa” na kafelku. W programie przycisk o tej samej nazwie otwiera `pomoc/?app=<id>&lang=…&theme=…&embed=1` w oknie programu, a bez internetu pokazuje komunikat.
+- Zmiana działania programu opisanego w instrukcji = zmiana instrukcji w tym samym wydaniu. Proste gry instrukcji nie potrzebują.

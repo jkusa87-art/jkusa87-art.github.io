@@ -1353,6 +1353,7 @@
         "mac-arm": "Remote-macOS-AppleSilicon.dmg",
         "mac-x86": "Remote-macOS-Intel.dmg"
       },
+      "guide": "https://pakersoft.com/pomoc/?app=remote",
       "privacy": "https://github.com/jkusa87-art/Remote-by-Paker/blob/main/PRIVACY.md",
       "section": "siec"
     },
