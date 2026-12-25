@@ -3586,6 +3586,7 @@
         "tr": "OBS, Bandicam ve ShareX’e ücretsiz alternatif: tüm ekranı, bir pencereyi veya alanı sistem sesi ve mikrofonla kaydedin, köşede kamera, ekrana çizim, duraklatma, zamanlama, kırpma ve MP4, WebM ve GIF olarak kaydetme. Hesap, filigran ve süre sınırı yok, kayıtlarınız cihazınızda kalır. Android 1.0.1: 1.0.0 yanında bir defalık ayrı kurulum, güncelleme değil. Eski uygulamayı saklayın ve kaldırmadan önce kayıt yedeklerini doğrulayın.",
         "zh": "OBS、Bandicam 和 ShareX 的免费替代品：录制整个屏幕、窗口或区域，包含系统声音和麦克风，角落显示摄像头，可在屏幕上绘图、暂停、定时录制、剪辑，并保存为 MP4、WebM 和 GIF。无需账户、无水印、无时长限制，录制文件保存在您的设备上。 Android 1.0.1：需要与 1.0.0 并行进行一次独立安装，而非直接更新。请保留旧应用，并在卸载前确认录制文件的备份。"
       },
+      "guide": "https://pakersoft.com/pomoc/?app=recorder",
       "repo": "jkusa87-art/Screen-Recorder-by-Paker",
       "asset": "Recorder-Windows.exe",
       "silentArgs": "/S",
