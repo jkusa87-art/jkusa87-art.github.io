@@ -23,9 +23,10 @@ class Guide:
     def step(self, start, L=None, R=None, **k):
         hit = [x for x in self.own if x.startswith(start)]
         if len(hit) != 1: sys.exit(f"Krok „{start}”: {len(hit)} pasujących tekstów")
+        if "play" in k: k["play"] = [x.split(":") for x in k["play"].split()]
         return dict(t=hit[0], L=L, R=R, **k)
     def save(self, guides):
-        need, t = set(UI), {}
+        need, t, used = set(UI), {}, set()
         for g in guides:
             need.add(g["t"])
             for s in g["steps"]:
@@ -33,7 +34,9 @@ class Guide:
                 for c, x in zip(LANGS, v):
                     if sorted(re.findall(r"\{([^}]+)\}", x)) != want: sys.exit(f"Nazwy przycisków nie pasują ({c}): {s['t']}")
                 for d in (s["L"], s["R"]):
-                    if d: need.add(d["who"]); need.update(u[1] for u in d["ui"] if u[0] not in "cxm")
+                    if d: need.add(d["who"]); need.update(u[1] for u in d.get("ui", []) if u[0] not in "cxm")
+                for x in [d.get("shot") for d in (s["L"], s["R"]) if d] + [x[1] for x in s.get("play", [])]:
+                    if x: used.add(x)
                 for r in s.get("tap", []):
                     if int(r[1:]) >= len(s[r[0]]["ui"]): sys.exit("Kliknięcie poza oknem: " + s["t"])
         for k in sorted(need):
@@ -41,10 +44,22 @@ class Guide:
             if not v: sys.exit("Brak tekstu: " + k)
             t[k] = v
         names = json.loads((self.app / "i18n" / "names.json").read_text("utf-8"))
-        out = dict(id=self.id, langs=LANGS, names=[names[l] for l in LANGS], guides=guides, t=t)
+        extra = {}
+        if used:  # każdy język musi mieć wszystkie ekrany
+            import hashlib
+            raw = b""
+            for l in LANGS:
+                f = H.parent / "ekrany" / self.id / l / "ekrany.json"; b = f.read_bytes(); raw += b
+                miss = used - set(json.loads(b))
+                if miss: sys.exit(f"Brak ekranów ({l}): {', '.join(sorted(miss))}")
+            extra = dict(ekrany=hashlib.sha256(raw).hexdigest()[:8])
+        out = dict(id=self.id, **extra, langs=LANGS, names=[names[l] for l in LANGS], guides=guides, t=t)
         (H.parent / f"{self.id}.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), "utf-8")
         print(f"{self.id}.json: {len(t)} tekstów × {len(LANGS)}")
 
 def dev(kind):
     return lambda who, *ui, **k: dict(dev=kind, who=who, ui=[list(u) for u in ui], **k)
+def shot(kind):
+    return lambda who, name: dict(dev=kind, who=who, shot=name)
+okno, tel = shot("pc"), shot("phone")  # prawdziwe ekrany z ekrany/<id>.py
 pc, ph, box = dev("pc"), dev("phone"), dev("box")

@@ -294,5 +294,6 @@ Zasady migracji dystrybucji, weryfikacji praw i licencji, zachowania starego kan
 ## Instrukcje „Jak to działa” (25.12.2026)
 - Jeden odtwarzacz dla wszystkich programów: `pomoc/` na tej stronie. Treść programu to `pomoc/<id>.json`, budowany skryptem `pomoc/zrodla/<id>.py` z tekstów w 14 językach. Zmiana w tym miejscu działa od razu na stronie i w programach.
 - Instrukcja to krótkie animacje krok po kroku z tekstem pod spodem; każdą można też przeczytać. Nazwy przycisków pochodzą z tłumaczeń programu, nie są wpisywane ręcznie.
+- Instrukcje pokazują prawdziwe ekrany programu w każdym z 14 języków, nie rysunki. Robi je `pomoc/zrodla/ekrany/<id>.py` z folderu `web/` programu, na zmyślonych danych; po zmianie wyglądu programu uruchamia się go ponownie, a potem `pomoc/zrodla/<id>.py`. Rysunek zostaje tylko tam, gdzie nie ma ekranu programu (napęd, telewizor, oszust).
 - W `apps.json` pole `guide` włącza przycisk „Jak to działa” na kafelku. W programie przycisk o tej samej nazwie otwiera `pomoc/?app=<id>&lang=…&theme=…&embed=1` w oknie programu, a bez internetu pokazuje komunikat.
 - Zmiana działania programu opisanego w instrukcji = zmiana instrukcji w tym samym wydaniu. Proste gry instrukcji nie potrzebują.
