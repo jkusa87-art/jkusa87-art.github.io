@@ -2725,6 +2725,7 @@
         "tr": "Basit bir belge tarayıcı: tarayıcı seçimi, alan seçimli önizleme, ayarlar, sabit kayıt klasörü ve taramalarla PDF dosyalarını tek PDF’te birleştirme.",
         "zh": "简易文档扫描程序:选择扫描仪、预览并框选区域、设置、固定保存文件夹,并可将扫描件和 PDF 文件合并为一个 PDF。"
       },
+      "guide": "https://pakersoft.com/pomoc/?app=scan",
       "repo": "jkusa87-art/Scan-by-Paker",
       "asset": "Scan-Windows.exe",
       "silentArgs": "/S",
