@@ -39,6 +39,26 @@ class Shots:
     def save(self):
         (self.dir / "ekrany.json").write_text(json.dumps(self.meta, separators=(",", ":")), "utf-8")
 
+TYPES = {".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml", ".json": "application/json", ".wasm": "application/wasm", ".jpg": "image/jpeg"}
+async def app(b, lang, folder, stub="", w=1100, h=720, edit=None, page="index.html", net=None, **kw):
+    """Otwiera program z folderu pod https://app/. stub: skrypt przed startem (%L% = język), edit(nazwa, treść) -> treść, net(adres) -> odpowiedź."""
+    cx = await b.new_context(viewport=dict(width=w, height=h), device_scale_factor=1.5, locale=lang, color_scheme="light", timezone_id="Europe/Warsaw", bypass_csp=True, **kw)
+    async def serve(r):
+        u = r.request.url
+        if not u.startswith("https://app/"):
+            a = net(u) if net else None
+            return await (r.fulfill(**a) if a else r.abort())
+        n = u[12:].split("?")[0].split("#")[0] or page; f = folder / n
+        if not f.is_file(): return await r.fulfill(status=404, body="")
+        d = f.read_bytes()
+        await r.fulfill(body=edit(n, d) if edit else d, content_type=TYPES.get(f.suffix, "text/plain"))
+    await cx.route("**/*", serve)
+    await cx.add_init_script(("localStorage.setItem('paker-lang','%L%');localStorage.setItem('paker-theme','light');" + stub).replace("%L%", lang))
+    g = await cx.new_page(); g.on("pageerror", lambda e: print("  błąd strony:", lang, str(e)[:200], flush=True)); await g.goto("https://app/" + page); return g
+async def calm(g, t=200):
+    """Bez zaznaczonego pola, dymka i kursora na przycisku."""
+    await g.evaluate("()=>{document.activeElement&&document.activeElement.blur();const t=document.querySelector('.toast');if(t)t.hidden=true}"); await g.mouse.move(2, g.viewport_size["height"] - 3); await g.wait_for_timeout(t)
+
 def main(id, run, par=2):
     from playwright.async_api import async_playwright
     langs = sys.argv[2].split(",") if len(sys.argv) > 2 else LANGS
