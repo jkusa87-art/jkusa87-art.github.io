@@ -631,6 +631,36 @@
       ]
     },
     {
+      "id": "mail",
+      "title": "Mail by Paker",
+      "titles": {
+        "pl": "Poczta by Paker",
+        "en": "Mail by Paker",
+        "de": "E-Mail by Paker",
+        "fr": "E-mail by Paker",
+        "es": "Correo by Paker",
+        "it": "Posta by Paker",
+        "pt": "Correio by Paker",
+        "nl": "E-mail by Paker",
+        "cs": "Pošta by Paker",
+        "sk": "Pošta by Paker",
+        "uk": "Пошта by Paker",
+        "ru": "Почта by Paker",
+        "tr": "Posta by Paker",
+        "zh": "邮件 by Paker"
+      },
+      "text": {
+        "pl": "",
+        "en": ""
+      },
+      "icon": "banner/mail.png",
+      "url": "https://pakersoft.com/?app=mail#siec",
+      "platforms": [
+        "windows",
+        "linux"
+      ]
+    },
+    {
       "id": "drivers",
       "title": "Drivers by Paker",
       "titles": {
