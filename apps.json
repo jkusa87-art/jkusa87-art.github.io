@@ -1213,6 +1213,7 @@
         "tr": "Yerel ağ tarayıcı: cihazlar, adlar, MAC adresleri, portlar, yeni cihaz uyarıları ve Wake-on-LAN.",
         "zh": "局域网扫描器:设备、名称、MAC 地址、端口、新设备提醒和网络唤醒(Wake-on-LAN)。"
       },
+      "guide": "https://pakersoft.com/pomoc/?app=ip-scanner",
       "repo": "jkusa87-art/IP-Scanner-by-Paker",
       "asset": "IPScanner-Windows.exe",
       "silentArgs": "/S",
