@@ -55,7 +55,10 @@ function loop(fn) {
   return () => { stopped = true; cancelAnimationFrame(id); };
 }
 function onKeys(fn) {
-  const h = e => { if (!$('#modal').hidden || e.ctrlKey || e.metaKey || e.altKey) return; const r = fn(e); if (r !== false && (e.key.startsWith('Arrow') || e.key === ' ')) e.preventDefault(); };
+  const h = e => { if (!$('#modal').hidden || e.ctrlKey || e.metaKey || e.altKey) return; 
+    /* pilot telewizora: OK działa jak spacja (strzał, start), gdy nie jest zaznaczony żaden przycisk */
+    const ok = e.key === 'Enter' && window.PakerPilot && (!document.activeElement || document.activeElement === document.body); if (ok) { if (fn({ key: ' ', repeat: e.repeat, preventDefault() {} }) !== false) e.preventDefault(); return; }
+    const r = fn(e); if (r !== false && (e.key.startsWith('Arrow') || e.key === ' ')) e.preventDefault(); };
   addEventListener('keydown', h); return () => removeEventListener('keydown', h);
 }
 // płótno dopasowane do okna; przyciski dotykowe jak na padzie: kierunki (krzyżak) po lewej, akcje po prawej –

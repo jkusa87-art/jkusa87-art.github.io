@@ -88,7 +88,7 @@ function sudoku() {
     if (!$('#modal').hidden) return;
     if (/^[1-9]$/.test(e.key)) put(+e.key);
     else if (e.key === 'Backspace' || e.key === 'Delete' || e.key === '0') put(0);
-    else if (e.key.startsWith('Arrow')) {
+    else if (e.key.startsWith('Arrow') && !window.PakerPilot) { // na telewizorze po polach chodzi pilot
       const d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -9, ArrowDown: 9 }[e.key];
       sel = sel == null ? 40 : (sel + d + 81) % 81; e.preventDefault(); render();
     }

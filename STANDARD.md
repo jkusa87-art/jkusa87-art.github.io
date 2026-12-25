@@ -304,3 +304,13 @@ Każdy program, w którym ludzie dostają wiadomości albo linki z zewnątrz (po
 - zmiany robimy tylko w tym folderze, sprawdzamy `node wspolne/ochrona/oszustwa.test.cjs` i rozsyłamy `python3 scripts/ochrona.py`,
 - treść wiadomości nie wychodzi z urządzenia, nic nie jest kasowane po cichu, ostrzeżenie mówi, co zrobić, ochronę można wyłączyć,
 - nie obiecujemy pełnej skuteczności.
+
+## Pilot telewizora
+
+Każdy program na Androida i w przeglądarce ma się dać obsłużyć samym pilotem (strzałki, OK, Wstecz).
+
+- Strony i programy w WebView: `wspolne/paker-pilot.js`, dołączany do `paker-ads.js` przez `python3 scripts/pilot.py`. Strona, która sama używa strzałek (gry), ma `<html data-pilot="after">`; okno, które musi mieć wszystkie klawisze – `data-keys`; program z własną obsługą pilota – `<html class="tv">`.
+- Programy natywne: `wspolne/PakerPilot.kt` albo `wspolne/PakerPilot.cs`.
+- Zaznaczony element ma pomarańczową ramkę. Karta z własnymi przyciskami nie może ich zasłaniać przed pilotem.
+- Manifest: `LEANBACK_LAUNCHER`, `android:banner` (`scripts/baner_tv.py`), `touchscreen` i `leanback` z `required="false"`.
+- Koperta w kółku jest rysunkiem (SVG albo wektor), nie znakiem z czcionki, i leży dokładnie na środku.
