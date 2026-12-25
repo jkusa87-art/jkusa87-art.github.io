@@ -600,6 +600,7 @@
         "tr": "Ücretsiz PDF düzenleyici: sayfa döndürme, silme ve sıralama, birleştirme, bölme, sayfa numarası, filigran, kırpma, kitapçık, parola.",
         "zh": "免费 PDF 编辑器:旋转、删除和重排页面,合并、拆分、页码、水印、裁剪、小册子、密码。"
       },
+      "guide": "https://pakersoft.com/pomoc/?app=pdf-editor",
       "repo": "jkusa87-art/PDF-Editor-by-Paker",
       "asset": "PDFEditor-Windows.exe",
       "silentArgs": "/S",

@@ -14,10 +14,17 @@ def table(f, strict=True):
         elif strict: sys.exit(f"{f.name}: {len(p)} kolumn zamiast 14: {l[:60]}")
     return out
 
+def i18n(path):
+    """Teksty i nazwa programu z jego pliku i18n.js (kluczem jest tekst polski)."""
+    import subprocess
+    r = json.loads(subprocess.check_output(["node", H / "pakeri18n.mjs", pathlib.Path(sys.argv[1]).resolve() / path]))
+    return r["src"], r["names"]
+
 class Guide:
-    def __init__(self, id):
-        self.id, self.app = id, pathlib.Path(sys.argv[1])
-        self.src = {}
+    def __init__(self, id, src=None, names=None):
+        """src – teksty programu {klucz: [14 języków]}, gdy nie leżą w i18n/strings*.txt; names – nazwa programu w 14 językach."""
+        self.id, self.app, self.names = id, pathlib.Path(sys.argv[1]), names
+        self.src = dict(src or {})
         for f in sorted((self.app / "i18n").glob("strings*.txt")): self.src.update(table(f, False))
         self.common, self.own = table(H / "wspolne.txt"), table(H / f"{id}.txt")
     def step(self, start, L=None, R=None, **k):
@@ -43,7 +50,7 @@ class Guide:
             v = self.own.get(k) or (self.common.get(k) if k in UI else None) or self.src.get(k)
             if not v: sys.exit("Brak tekstu: " + k)
             t[k] = v
-        names = json.loads((self.app / "i18n" / "names.json").read_text("utf-8"))
+        names = dict(zip(LANGS, self.names)) if self.names else json.loads((self.app / "i18n" / "names.json").read_text("utf-8"))
         extra = {}
         if used:  # każdy język musi mieć wszystkie ekrany
             import hashlib
