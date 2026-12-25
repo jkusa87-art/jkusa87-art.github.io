@@ -63,7 +63,7 @@ main{flex:1;min-height:0;display:flex;justify-content:center;padding:10px 14px}
 #row{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
 .scr{position:relative;overflow:hidden;aspect-ratio:var(--r);background:var(--desk);border:max(3px,.5cqw) solid var(--case);border-radius:max(8px,1.1cqw);width:min(94cqw,calc(86cqh*var(--r)));box-shadow:0 8px 26px #0003;box-sizing:content-box}
 .scr.phone{border-radius:max(14px,2cqw)}
-#row.one .who{display:none}.one .scr{width:min(95cqw,calc(91cqh*var(--r)))}
+#row.one :is(.who,.wire){display:none}.one .scr{width:min(95cqw,calc(91cqh*var(--r)))}
 .one .side,.two .side,.mix .side{width:auto}
 .two .scr{width:min(43cqw,calc(84cqh*var(--r)))}.two .scr.phone{width:min(30cqw,calc(86cqh*var(--r)))}.two .wire{flex-basis:7cqw}.mix .scr{width:min(64cqw,calc(84cqh*var(--r)))}.mix .side:has(>.dev){width:min(20cqw,70cqh)}.mix .wire{flex-basis:7cqw}.mix .phone,.mix .box.dev{width:100%}
 .lay{position:absolute;inset:0;transform-origin:0 0;transition:transform .9s cubic-bezier(.4,0,.2,1)}.lay img{position:absolute;inset:0;width:100%;height:100%;display:block}.lay img.in{animation:fade .45s both}@keyframes fade{from{opacity:0}}

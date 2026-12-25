@@ -2717,6 +2717,7 @@
         "tr": "TiviMate tarzında bir internet TV oynatıcısı: M3U ve Xtream Codes listeleri, önizlemeli TV rehberi (EPG), geçmiş yayın, favoriler, arama ve ebeveyn denetimi. Android TV’de kumandayla kullanılır. Hesap gerekmez; program kanal içermez.",
         "zh": "TiviMate 风格的网络电视播放器:支持 M3U 和 Xtream Codes 列表、带预览的电视指南(EPG)、回看、收藏、搜索和家长控制。Android TV 上可用遥控器操作。无需账户,程序不包含任何频道。"
       },
+      "guide": "https://pakersoft.com/pomoc/?app=iptv",
       "repo": "jkusa87-art/IPTV-by-Paker",
       "asset": "IPTV-Windows.exe",
       "silentArgs": "/S",
