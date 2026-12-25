@@ -10,7 +10,7 @@ guides = [
  dict(t="Na start", steps=[P("Otwórz ustawienia", "ads2", "def1"), P("Gwiazdka", "def2", "def2b")]),
  dict(t="Reklamy i okienka cookie", steps=[P("Tarcza", "ads1", "ads1b"), P("Większość", "ads2b")]),
  dict(t="Podejrzane strony", steps=[P("Widzisz takie", "scam1"), P("Ochrona jest", "scam2")]),
- dict(t="Bezpieczne hasła", steps=[P("Na komputerze", "pass1", "pass1b"), P("Kliknij {Dodaj", "pass2"), P("{Sprawdź hasła}", "pass3", "pass3b"), P("Na stronie logowania", "pass4", "pass4b")]),
+ dict(t="Bezpieczne hasła", steps=[P("Otwórz w menu", "pass1", "pass1b"), P("Kliknij {Dodaj", "pass2"), P("{Sprawdź hasła}", "pass3", "pass3b"), P("Na stronie logowania", "pass4", "pass4b")]),
  dict(t="Prywatne przeglądanie", steps=[P("W menu", "priv1"), P("To nie jest", "priv1b")]),
  dict(t="Tryb rodzinny", steps=[P("W ustawieniach", "fam1", "fam1b"), P("Blokowane", "fam2")]),
 ]
