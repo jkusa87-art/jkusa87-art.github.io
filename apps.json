@@ -708,6 +708,7 @@
         "tr": "Sanal PDF yazıcı – çıktıları, PDF dosyalarını ve resimleri tek belgede birleştirir.",
         "zh": "虚拟 PDF 打印机——将打印内容、PDF 文件和图片合并为一个文档。"
       },
+      "guide": "https://pakersoft.com/pomoc/?app=print-to-pdf",
       "repo": "jkusa87-art/Print-to-PDF-by-Paker",
       "asset": "PakerPDF-Setup-{version}.exe",
       "silentArgs": "/S",
