@@ -17,9 +17,9 @@ SHEETS = None
 async def run(b, lang, s):
     global SHEETS
     if not SHEETS:
-        g = await b.new_page(viewport=dict(width=744, height=1052)); SHEETS = []
-        for n in (1, 2): await g.set_content(sheet(n)); SHEETS.append("data:image/jpeg;base64," + base64.b64encode(await g.screenshot(type="jpeg", quality=85)).decode())
-        await g.close()
+        g = await b.new_page(viewport=dict(width=744, height=1052)); made = []
+        for n in (1, 2): await g.set_content(sheet(n)); made.append("data:image/jpeg;base64," + base64.b64encode(await g.screenshot(type="jpeg", quality=85)).decode())
+        await g.close(); SHEETS = made  # dopiero gotowy komplet, bo języki idą równolegle
     cx = await b.new_context(viewport=dict(width=1180, height=760), device_scale_factor=1.5, locale=lang, color_scheme="light")
     async def serve(r):
         u = r.request.url
