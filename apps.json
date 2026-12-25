@@ -7207,6 +7207,7 @@
       "id": "notepad",
       "name": "Notatnik by Paker",
       "nameEn": "Notepad by Paker",
+      "guide": "https://pakersoft.com/pomoc/?app=notepad",
       "repo": "jkusa87-art/Notepad-by-Paker",
       "asset": "Notepad-Windows.exe",
       "silentArgs": "/S",
