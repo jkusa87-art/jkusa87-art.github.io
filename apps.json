@@ -7844,6 +7844,7 @@
       "id": "downloads",
       "name": "Pobieranie i Torrent by Paker",
       "nameEn": "Downloader and Torrent by Paker",
+      "guide": "https://pakersoft.com/pomoc/?app=downloads",
       "repo": "jkusa87-art/Downloads-by-Paker",
       "asset": "Downloads-Windows.exe",
       "silentArgs": "/S",
