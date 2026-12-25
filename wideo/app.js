@@ -94,6 +94,7 @@
     share: ic('<path d="M14 5l7 6-7 6v-4c-5 0-8 1.5-11 5 .8-5 4-9 11-9.500z"/>'),
     chat: ic('<path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-5 4v-4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M7 9h10M7 12.500h6"/>'),
     grid: ic('<rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/>'),
+    help: ic('<circle cx="12" cy="12" r="9"/><path d="M9.4 9.4a2.7 2.7 0 1 1 3.9 2.4c-.9.5-1.3 1-1.3 2M12 16.9v.1"/>'),
     user: ic('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'),
   };
 
@@ -401,7 +402,7 @@
     <select id="lang" hidden aria-label="${T('Język')}">${Object.keys(I.NAMES).map((c) => `<option value="${c}"${c === LANG ? ' selected' : ''}>${I.NAMES[c]}</option>`).join('')}</select>
   </header>
   <div class="body">
-    <nav id="nav" class="nav">${NAV.map(([id, ico, lbl]) => `${id === 'playlists' || id === 'sites' ? '<hr>' : ''}<button data-v="${id}" title="${T(lbl)}">${ICO[ico]}<span>${T(!tv && id === 'home' ? 'Główna' : lbl)}</span></button>`).join('')}${tv ? '' : `<button data-v="me" class="nme" title="${T('Ty')}"><i id="meIco">${ICO.user}</i><span>${T('Ty')}</span></button>`}${localPlayer ? `<hr><button id="openLocal" title="${esc(T('Filmy i muzyka z dysku'))}">${ICO.folder}<span>${T('Filmy i muzyka z dysku')}</span></button>` : ''}${deviceVideos ? `<hr><button data-local title="${esc(T('Filmy z urządzenia'))}">${ICO.folder}<span>${T('Filmy z urządzenia')}</span></button>` : ''}</nav>
+    <nav id="nav" class="nav">${NAV.map(([id, ico, lbl]) => `${id === 'playlists' || id === 'sites' ? '<hr>' : ''}<button data-v="${id}" title="${T(lbl)}">${ICO[ico]}<span>${T(!tv && id === 'home' ? 'Główna' : lbl)}</span></button>`).join('')}${tv ? '' : `<button data-v="me" class="nme" title="${T('Ty')}"><i id="meIco">${ICO.user}</i><span>${T('Ty')}</span></button>`}${localPlayer ? `<hr><button id="openLocal" title="${esc(T('Filmy i muzyka z dysku'))}">${ICO.folder}<span>${T('Filmy i muzyka z dysku')}</span></button>` : ''}${deviceVideos ? `<hr><button data-local title="${esc(T('Filmy z urządzenia'))}">${ICO.folder}<span>${T('Filmy z urządzenia')}</span></button>` : ''}${tv ? '' : `<button id="howTo" type="button" title="${T('Jak to działa')}">${ICO.help}<span>${T('Jak to działa')}</span></button>`}</nav>
     <main id="main"></main>
   </div>
   <div class="foot">${T('Filmy odtwarza oficjalny odtwarzacz YouTube.')} <a href="https://jkusa87-art.github.io/" target="_blank" rel="noopener">${T('Program z rodziny Paker')}</a> · ${T('YouTube jest znakiem towarowym Google LLC.')} <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">${T('Warunki YouTube')}</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">${T('Prywatność Google')}</a></div>`;
@@ -771,9 +772,10 @@
       <div class="mebtn">${on ? `<button class="btn" id="mYt2">${ICO.ext}<span>${T('Moje konto na YouTube')}</span></button><button class="btn" id="mOut2">${T('Wyloguj się')}</button>` : `<button class="btn pri" id="mIn2">${ICO.user}<span>${T('Zaloguj się')}</span></button>`}</div>
       ${h.length ? `<h3>${T('Historia')}</h3><div class="hstrip" id="hstrip">${h.map((x, i) => card(x, i)).join('')}</div>` : ''}
       ${deviceVideos ? `<button class="merow" data-local>${ICO.folder}<span>${T('Filmy z urządzenia')}</span></button>` : ''}${row('history', ICO.hist, T('Historia'))}${row('later', ICO.later, T('Do obejrzenia'), store.get('later', []).length)}${row('queue', ICO.queue, T('Kolejka'), queueLen())}${row('playlists', ICO.pl, T('Playlisty'))}${row('liked', ICO.like, T('Polubione'))}${row('sites', ICO.grid, T('Serwisy'))}
+      <button class="merow" id="meHow">${ICO.help}<span>${T('Jak to działa')}</span></button>
       <button class="merow" id="meSet">${ICO.gear}<span>${T('Ustawienia')}</span></button></div>`;
     main.querySelectorAll('.merow[data-v]').forEach((b) => { b.onclick = () => go(b.dataset.v); });
-    $('#meSet').onclick = () => openSettings();
+    $('#meSet').onclick = () => openSettings(); $('#meHow').onclick = openGuide;
     if ($('#mIn2')) $('#mIn2').onclick = signIn;
     if ($('#mOut2')) $('#mOut2').onclick = signOut;
     if ($('#mYt2')) $('#mYt2').onclick = () => openExt('https://www.youtube.com/account');
@@ -789,6 +791,18 @@
   document.querySelectorAll('#nav button[data-v]').forEach((b) => { b.onclick = () => go(b.dataset.v); });
   if ($('#openLocal')) $('#openLocal').onclick = async () => { try { if (!await window.paker.openLocal()) toast(T('Nie można uruchomić odtwarzacza lokalnego.')); } catch { toast(T('Nie można uruchomić odtwarzacza lokalnego.')); } };
   $('#logo').onclick = () => go('home');
+
+  /* instrukcja „Jak to działa” (wspólna: pakersoft.com/pomoc) */
+  function openGuide() {
+    if (!navigator.onLine) { toast(T('Do obejrzenia instrukcji potrzebny jest internet.')); return; }
+    const title = T('Jak to działa'), g = { sites: 1, later: 2, queue: 2, history: 2, subs: 3, channels: 3, playlists: 3, liked: 3 }[view.name] || 0, back = document.activeElement;
+    const d = document.createElement('div'); d.className = 'guide'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', title);
+    d.innerHTML = `<div class="gbox"><div class="ghead"><h2>${title}</h2><button class="hib" type="button" title="${T('Zamknij')}" aria-label="${T('Zamknij')}">${ICO.close}</button></div><iframe title="${title}" src="https://pakersoft.com/pomoc/?app=video&amp;embed=1&amp;g=${g}&amp;lang=${LANG}&amp;theme=${ROOT.dataset.theme === 'light' ? 'light' : 'dark'}"></iframe></div>`;
+    document.body.appendChild(d); openLayer(() => { d.remove(); if (back && back.isConnected) back.focus(); });
+    d.onclick = (e) => { if (e.target === d || e.target.closest('.ghead button')) closeLayer(); };
+    $('.ghead button', d).focus();
+  }
+  if ($('#howTo')) $('#howTo').onclick = openGuide;
 
   function renderHead() {
     const h = $('#lh'); if (!h) return;

@@ -3296,6 +3296,7 @@
         "tr": "Windows · Android · Linux · tarayıcı",
         "zh": "Windows · Android · Linux · 浏览器"
       },
+      "guide": "https://pakersoft.com/pomoc/?app=video",
       "repo": "jkusa87-art/Video-by-Paker",
       "asset": "Video-Windows.exe",
       "silentArgs": "/S",

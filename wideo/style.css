@@ -280,7 +280,7 @@ header{position:relative}
 .feed.navmin:not(.m) .nav button{flex-direction:column;justify-content:center;gap:3px;padding:7px 6px;font-size:11.5px;line-height:1.2;text-align:center}
 .feed.navmin:not(.m) .nav button span{display:block;white-space:normal;overflow:visible}
 .feed.navmin:not(.m) .nav hr{margin:3px 8px}
-@media(max-height:700px){.feed.navmin:not(.m) .nav button{padding:4px 6px}.feed.navmin:not(.m) .nav button svg{width:19px;height:19px}}
+@media(max-height:780px){.feed.navmin:not(.m) .nav button{padding:4px 6px}.feed.navmin:not(.m) .nav button svg{width:19px;height:19px}}
 
 /* arkusz z działaniami */
 .shv{position:fixed;inset:0;z-index:4500;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center}
@@ -491,3 +491,9 @@ html.paker-app .gw .gear{display:none}html.paker-app .setm{position:fixed;top:56
 :root.feed:not(.m):not(.tv) .info .row .morep .btn.sm>span:last-child{display:inline}
 /* telefon bokiem: niższe menu na dole, żeby kafelek z tytułem mieścił się w całości */
 @media (max-height:480px) and (min-width:560px){.m .nav{padding:0 4px}.m .nav :is([data-v=home],[data-v=sites],[data-v=subs],[data-v=later],[data-v=me]){flex-direction:row;gap:7px;min-height:34px;padding:2px 0;font-size:12px}.m .nav button svg{width:20px;height:20px}#meIco img{width:20px;height:20px}}
+
+/* instrukcja „Jak to działa” */
+.guide{position:fixed;inset:0;z-index:4600;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))}
+.gbox{width:min(960px,100%);height:min(700px,100%);box-sizing:border-box;padding:8px 12px 12px;display:flex;flex-direction:column;gap:4px;background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:14px}
+.ghead{display:flex;align-items:center;justify-content:space-between}.ghead h2{margin:0;font-size:17px}.ghead .hib{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:10px;background:none;color:inherit;cursor:pointer}.ghead .hib:hover{background:var(--panel2)}
+.guide iframe{flex:1;min-height:0;width:100%;border:0}
