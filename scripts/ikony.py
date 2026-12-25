@@ -16,6 +16,7 @@ APPS = {
     "invoices": ("Invoices-by-Paker", "Faktury", "faktury, klienci", "i KSeF", "installer", {"build/icon.png": 512, "installer/icon.png": 512, "app/ikona.png": 128}, ("build/icon.ico",), ""),
     "messengers": ("Komunikatory-by-Paker", "Komunikatory", "all your chats", "in one window", "installer", {"build/icon.png": 512}, ("build/icon.ico",), "build/anim.webp"),
     "clouds": ("Clouds-by-Paker", "All Your Clouds", "all your clouds", "in one window", "desktop/installer", {"desktop/build/icon.png": 512, "desktop/ui/icon.png": 128}, ("desktop/build/icon.ico",), "desktop/ui/anim.webp"),
+    "file-manager-ai": ("File-Manager-AI-by-Paker", "File Manager", "two panes,", "every file", "installer", {"art/icon.png": 512, "shared/paker.png": 256, "android/app/src/main/res/drawable-nodpi/paker.png": 256}, ("art/paker.ico",), "shared/paker-anim.webp"),
     "mail": ("Mail-by-Paker", "Mail", "all mailboxes,", "fewer scams", "desktop/installer", {"desktop/build/icon.png": 512, "desktop/ui/icon.png": 128}, ("desktop/build/icon.ico",), "desktop/ui/anim.webp"),
     "web-browser": ("Web-Browser-by-Paker", "Safe Browser", "fewer ads,", "fewer scams", "desktop/installer", {"desktop/build/icon.png": 512, "desktop/ui/icon.png": 128}, ("desktop/build/icon.ico",), "desktop/ui/anim.webp"),
 }
