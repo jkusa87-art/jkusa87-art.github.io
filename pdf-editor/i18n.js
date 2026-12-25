@@ -5,6 +5,7 @@ export const NAMES = { pl: "Polski", en: "English", de: "Deutsch", fr: "Françai
 
 const T = {
   pl: {
+    howTo: "Jak to działa", howToNet: "Do obejrzenia instrukcji potrzebny jest internet.",
     recoveryTitle: "Kopie awaryjne",
     recoveryEnable: "Automatycznie twórz lokalne kopie niezapisanych zmian",
     recoveryPrivacy: "Kopie są przechowywane lokalnie przez przeglądarkę lub aplikację, bez dodatkowego szyfrowania. Współdzielony profil przeglądarki może mieć do nich dostęp. Dokumenty zabezpieczone hasłem są pomijane. Usunięcie danych aplikacji może usunąć kopie.",
@@ -126,6 +127,7 @@ const T = {
     readerMissing: "Do czytania, podpisywania i wypełniania formularzy służy darmowy „Czytnik PDF by Paker”. Otworzyć stronę pobierania?",
   },
   en: {
+    howTo: "How it works", howToNet: "You need an internet connection to view the guide.",
     recoveryTitle: "Recovery copies",
     recoveryEnable: "Automatically create local recovery copies of unsaved changes",
     recoveryPrivacy: "Copies are stored locally by your browser or app without extra encryption. A shared browser profile may have access. Password-protected documents are skipped. Clearing app data may remove copies.",
@@ -248,7 +250,10 @@ const T = {
   },
 };
 
+import { TOOLS } from "./i18n-tools.js";
 CODES.forEach((c, i) => { T[c] = Object.fromEntries(Object.entries(MORE).map(([k, v]) => [k, v[i]])); });
+
+for (const c of Object.keys(TOOLS)) Object.assign(T[c], TOOLS[c]);
 
 let lang = "pl";
 

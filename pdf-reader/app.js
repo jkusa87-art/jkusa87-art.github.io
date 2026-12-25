@@ -167,6 +167,17 @@ function go(what) {
   if (what === "github") openLink("https://jkusa87-art.github.io/");
   else if (what === "feedback") openLink(feedbackUrl());
   else if (what === "checkUpdate") checkUpdate();
+  else if (what === "guide") howTo();
+}
+/** Instrukcja „Jak to działa”: wspólna dla strony i programu (pakersoft.com/pomoc). */
+function howTo() {
+  if (!navigator.onLine) return toast(t("howToNet"), 5000);
+  const g = pdfDoc ? 1 : 0;
+  const url = `https://pakersoft.com/pomoc/?app=pdf-reader&embed=1&g=${g}&lang=${getLang()}&theme=${document.documentElement.dataset.theme}`;
+  const dlg = document.createElement("dialog"), head = document.createElement("div"), h = document.createElement("h3"), x = document.createElement("button"), f = document.createElement("iframe");
+  dlg.className = "dlg guide"; head.className = "guide-head"; h.textContent = f.title = t("howTo"); f.src = url;
+  x.className = "icon"; x.title = t("close"); x.setAttribute("aria-label", t("close")); x.innerHTML = '<svg><use href="#i-close"/></svg>'; x.onclick = () => dlg.close();
+  head.append(h, x); dlg.append(head, f); dlg.addEventListener("close", () => dlg.remove()); body.append(dlg); dlg.showModal();
 }
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-go]");
@@ -1268,7 +1279,7 @@ function startPresentation() {
   if (currentTool !== "select") selectTool("select");
   hideCtx?.();
   toggleMenu(false);
-  body.classList.add("presenting");
+  body.classList.add("presenting"); document.documentElement.dataset.pilot = "off";
   setFullscreen(true);
   try { pdfViewer.scrollMode = 3; pdfViewer.spreadMode = 0; } catch {}
   const fit = () => { if (presenting) { pdfViewer.currentScaleValue = "page-fit"; pdfViewer.currentPageNumber = presenting.page; } };
@@ -1282,7 +1293,7 @@ function stopPresentation() {
   const p = presenting;
   if (!p) return;
   presenting = null;
-  body.classList.remove("presenting", "blank-black", "blank-white", "idle");
+  body.classList.remove("presenting", "blank-black", "blank-white", "idle"); delete document.documentElement.dataset.pilot;
   if (!p.wasFull) setFullscreen(false);
   const page = pdfViewer.currentPageNumber;
   try { pdfViewer.scrollMode = p.scroll; pdfViewer.spreadMode = p.spread; } catch {}
@@ -1877,7 +1888,12 @@ document.addEventListener("selectionchange", () => {
 });
 
 // notatka: kliknięcie na stronie przy narzędziu „Notatka”
-container.addEventListener("click", async e => {
+// (mouseup, nie click: po zakreślaniu pdf.js przestawia w trakcie kliknięcia warstwę zaznaczania i zdarzenie click nie przychodzi)
+let noteDown = null;
+container.addEventListener("mousedown", e => { noteDown = currentTool === "note" && e.button === 0 ? [e.clientX, e.clientY] : null; }, true);
+container.addEventListener("mouseup", async e => {
+  const from = noteDown; noteDown = null;
+  if (!from || Math.hypot(e.clientX - from[0], e.clientY - from[1]) > 6) return;
   if (currentTool !== "note" || e.button !== 0 || e.target.closest(".pk-note")) return;
   const pageDiv = e.target.closest(".page");
   if (!pageDiv) return;
@@ -2217,6 +2233,7 @@ $("moreMenu").addEventListener("click", async e => {
     case "savedMarks": await showSavedMarks(); break;
     case "recovery": await recoveryPanel.show(); break;
     case "settings": showSettings(); break;
+    case "guide": howTo(); break;
     case "github": case "feedback": case "checkUpdate": go(act); break;
     case "about":
       $("aboutVersion").textContent = hostInfo.version ? t("version", { v: hostInfo.version }) : "";
@@ -2274,7 +2291,8 @@ $("setLang").onchange = e => {
   host.send({ cmd: "settings", lang: getLang() });
   // silnik pdf.js wczytuje swoje teksty przy starcie – nowy język pokaże się w nim po ponownym otwarciu programu
 };
-$("setDefaultBtn").onclick = $("btnDefault").onclick = () => host.send({ cmd: "setDefault" });
+$("btnDefault").onclick = () => setDefaultApp();
+$("setDefaultBtn").onclick = () => { $("dlgSettings").close(); setDefaultApp(); };
 
 // ───────── przyciski paska ─────────
 $("btnOpen").onclick = $("btnOpenBig").onclick = openFileDialog;
@@ -2330,7 +2348,18 @@ window.addEventListener("keydown", e => {
 });
 
 // ───────── program-gospodarz ─────────
+/** Windows pyta sam, czym otwierać PDF; najpierw mówimy krótko, co w tym okienku kliknąć. */
+async function setDefaultApp(missed) {
+  if (hostInfo.askDefault) {
+    const go = await confirmBox(t("setDefault"), t(missed === true ? "defMissed" : "defHint"), [{ value: "cancel", label: t("cancel") }, { value: "ok", label: t("defNext"), primary: true }]);
+    if (go !== "ok") return;
+  }
+  host.send({ cmd: "setDefault" });
+}
+host.on("askDefault", () => setDefaultApp());
+host.on("defaultMissed", () => setDefaultApp(true));
 host.on("defaultResult", m => {
+  if (m.ok && hostInfo.platform === "windows") { hostInfo.canSetDefault = false; $("setDefaultBtn").hidden = $("btnDefault").hidden = true; }
   toast(t(m.ok ? "defaultSet" : "defaultFailed"), 5000);
 });
 host.on("uiScale", m => {
@@ -2464,7 +2493,7 @@ function renderRecent() {
     const li = document.createElement("li");
     li.innerHTML = `<button class="open"><span class="pdfbadge">PDF</span><span style="min-width:0"><span class="nm"></span><span class="pt"></span></span></button><button class="rm"><svg><use href="#i-close"/></svg></button>`;
     li.querySelector(".nm").textContent = r.name;
-    li.querySelector(".pt").textContent = r.path;
+    li.querySelector(".pt").textContent = /^content:/.test(r.path) ? "" : r.path; // adres techniczny Androida nic nie mówi
     li.querySelector(".open").onclick = () => host.send({ cmd: "openRecent", path: r.path });
     li.querySelector(".rm").onclick = () => host.send({ cmd: "removeRecent", path: r.path });
     ul.append(li);

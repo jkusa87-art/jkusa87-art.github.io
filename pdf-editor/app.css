@@ -615,12 +615,33 @@ body.touch #ovLayer.m-select .ov.sel, body.touch #ovLayer.m-select .rh, body.tou
 
 /* belka ekranu startowego: małe logo, nazwa programu i krótki opis; po otwarciu pliku ustępuje jego nazwie */
 #barBrand { display: none; }
+body.no-doc #btnOpen { display: none; } /* na ekranie startowym jest duży przycisk otwierania */
 body.no-doc #barBrand { flex: 1; min-width: 0; display: flex; align-items: center; gap: 9px; }
 body.no-doc #toolbar #docTitle { display: none; }
 #barBrand img { flex: none; margin-left: 4px; width: 32px; height: 32px; object-fit: contain; }
 #barBrand div { min-width: 0; line-height: 1.2; }
 #barBrand b, #barBrand i { display: block; font-style: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#barBrand b { font-size: 15px; } #barBrand small { font-size: 12px; font-weight: 500; color: var(--muted); }
+#barBrand b { font-size: 15px; } #barBrand small { font-size: 12px; font-weight: 500; opacity: .7; }
 #barBrand i { font-size: 12px; color: var(--muted); }
 /* na telefonie nie ma przeciągania plików do okna */
 @media (hover: none) and (pointer: coarse) { #welcome .drop-hint { display: none; } }
+
+/* okno „Więcej narzędzi” */
+.xgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+.xtool { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 12px; text-align: start; font-size: 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); color: var(--text); cursor: pointer; }
+.xtool:hover { background: var(--hover); }
+.xicon { display: inline-flex; flex: none; color: var(--accent); }
+.xform { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+.xform > * { grid-column: 1 / -1; }
+.xform > .half { grid-column: auto; }
+.xform input:disabled { opacity: .45; }
+.xform .chk { margin: 4px 0 12px; }
+#toolsText:empty { display: none; }
+#toolsBack { margin-inline-end: auto; }
+@media (max-width: 420px) { .xgrid { grid-template-columns: 1fr 1fr; } .xtool { padding: 6px 8px; font-size: 13px; gap: 7px; } }
+@media (max-height: 420px) { .xgrid { grid-template-columns: repeat(4, 1fr); gap: 6px; } .xtool { min-height: 42px; font-size: 12.5px; padding: 4px 8px; } }
+
+/* instrukcja „Jak to działa” */
+dialog.guide[open]{display:flex;flex-direction:column;gap:6px;width:min(960px,calc(100vw - 24px));max-width:none;height:min(700px,calc(100dvh - 24px));max-height:none;padding:10px 12px;box-sizing:border-box}
+.guide-head{display:flex;align-items:center;justify-content:space-between;flex:none}.guide-head h3{margin:0}
+dialog.guide iframe{flex:1;min-height:0;width:100%;border:0}

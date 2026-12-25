@@ -5,6 +5,7 @@ import { host } from "./bridge.js";
 import * as ops from "./pdfops.js";
 import * as eops from "./editops.js";
 import * as edit from "./edit.js";
+import { initTools } from "./tools.js";
 import { createRecoveryStore, createNativeRecoveryStore, newRecoveryId, recoveryName, recoveryUI } from "./recovery.js";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = new URL("./lib/pdfjs/pdf.worker.min.mjs", import.meta.url).href;
@@ -54,7 +55,18 @@ function feedbackUrl() {
 function go(what) {
   if (what === "github") openLink("https://jkusa87-art.github.io/pdf-editor/");
   else if (what === "feedback") openLink(feedbackUrl());
+  else if (what === "guide") howTo();
   else if (what === "checkUpdate") checkUpdate();
+}
+/** Instrukcja „Jak to działa”: wspólna dla strony i programu (pakersoft.com/pomoc). */
+function howTo() {
+  if (!navigator.onLine) return toast(t("howToNet"), 5000);
+  const g = !pages.length ? 0 : body.classList.contains("pageview") ? 0 : 1;
+  const url = `https://pakersoft.com/pomoc/?app=pdf-editor&embed=1&g=${g}&lang=${getLang()}&theme=${document.documentElement.dataset.theme}`;
+  const dlg = document.createElement("dialog"), head = document.createElement("div"), h = document.createElement("h3"), x = document.createElement("button"), f = document.createElement("iframe");
+  dlg.className = "dlg guide"; head.className = "guide-head"; h.textContent = f.title = t("howTo"); f.src = url;
+  x.className = "icon"; x.title = t("close"); x.setAttribute("aria-label", t("close")); x.innerHTML = '<svg><use href="#i-close"/></svg>'; x.onclick = () => dlg.close();
+  head.append(h, x); dlg.append(head, f); dlg.addEventListener("close", () => dlg.remove()); body.append(dlg); dlg.showModal();
 }
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-go]");
@@ -722,7 +734,7 @@ const editor = edit.initEdit({
   changed: () => render(),
 });
 function applyView() {
-  body.classList.toggle("pageview", settings.view !== "grid");
+  body.classList.toggle("pageview", settings.view !== "grid"); $("gridWrap").toggleAttribute("data-strona", settings.view !== "grid");
   const pv = isPageView();
   $("btnView").querySelector("use").setAttribute("href", pv ? "#i-select" : "#i-view-page");
   $("btnView").dataset.t = pv ? "viewGridTip" : "viewPageTip";
@@ -993,6 +1005,7 @@ function doAction(act) {
     case "compress": compressDialog(); break;
     case "redact": redactDialog(); break;
     case "password": passwordDialog(); break;
+    case "tools": toolsDialog(); break;
   }
 }
 for (const b of document.querySelectorAll("#tools .tool")) b.addEventListener("click", () => doAction(b.dataset.act));
@@ -1254,6 +1267,32 @@ async function bake(fn) {
     return null;
   } finally { busy(false); }
 }
+
+// ── więcej narzędzi ──
+const toolsDialog = initTools({
+  pages: () => pages, lang: getLang, toast, busy, progress, bake, deletePages, baseName, OPS: pdfjsLib.OPS,
+  selected: () => new Set(selPages().map(p => pages.indexOf(p))),
+  hasOverlays: () => pages.some(p => p.ov?.length),
+  renderPage: renderPageCanvas, editIO: () => edit.editIO(), textPng: watermarkPng,
+  setPages(list) { pushUndo(); pages = list; render(); },
+  /** Zastępuje dokument nowym, złożonym przez fn (np. kilka stron na kartce). */
+  async replaceBuilt(fn) {
+    const d = await buildDoc();
+    if (meta) ops.applyMeta(d, meta);
+    const out = await fn(d);
+    return replaceWith(await out.save({ useObjectStreams: true }));
+  },
+  /** Otwiera złożony dokument do odczytu; fn zwraca pliki do zapisania. */
+  async openBuilt(fn, prepare) {
+    const d = await buildDoc();
+    prepare?.(d);
+    const task = pdfjsLib.getDocument({ data: await d.save({ useObjectStreams: true }), cMapUrl: BASE + "cmaps/", cMapPacked: true,
+      standardFontDataUrl: BASE + "standard_fonts/", wasmUrl: BASE + "wasm/", iccUrl: BASE + "iccs/", isEvalSupported: false, isOffscreenCanvasSupported: false });
+    let files;
+    try { files = await fn(await task.promise); } finally { await task.destroy().catch(() => {}); }
+    if (Array.isArray(files)) await saveFiles(files);
+  },
+});
 
 // ── numery stron ──
 function drawNumPreview() {
@@ -1517,6 +1556,7 @@ $("moreMenu").addEventListener("click", async e => {
     case "recovery": await recoveryPanel.show(); break;
     case "settings": showSettings(); break;
     case "github": case "feedback": case "checkUpdate": go(act); break;
+    case "guide": howTo(); break;
     case "about":
       $("aboutVersion").textContent = hostInfo.version ? t("version", { v: hostInfo.version }) : "";
       $("dlgAbout").showModal();
@@ -1711,7 +1751,7 @@ function renderRecent() {
     const li = document.createElement("li");
     li.innerHTML = `<button class="open"><span class="pdfbadge">PDF</span><span style="min-width:0"><span class="nm"></span><span class="pt"></span></span></button><button class="rm"><svg><use href="#i-close"/></svg></button>`;
     li.querySelector(".nm").textContent = r.name;
-    li.querySelector(".pt").textContent = r.path;
+    li.querySelector(".pt").textContent = /^content:/.test(r.path) ? "" : r.path; // adres techniczny Androida nic nie mówi
     li.querySelector(".open").onclick = () => host.send({ cmd: "openRecent", path: r.path });
     li.querySelector(".rm").onclick = () => host.send({ cmd: "removeRecent", path: r.path });
     ul.append(li);

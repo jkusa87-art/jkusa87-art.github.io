@@ -587,6 +587,8 @@ body:not(.android) #moreMenu .only-android, body:not(.merge) #moreMenu .only-mer
 .overflow-save { display: none !important; }
 @media (max-width: 300px) { #moreMenu .overflow-save { display: flex !important; } body.no-doc #moreMenu .overflow-save { display: none !important; } }
 
+#confirmText { white-space: pre-line; }
+
 /* telefon trzymany bokiem: po lewej logo i przycisk, po prawej lista; nic nie jest ucinane */
 #welcome { align-items: safe center; }
 @media (max-height: 480px) and (min-width: 560px) {
@@ -606,12 +608,23 @@ body:not(.android) #moreMenu .only-android, body:not(.merge) #moreMenu .only-mer
 
 /* belka ekranu startowego: małe logo, nazwa programu i krótki opis; po otwarciu pliku ustępuje jego nazwie */
 #barBrand { display: none; }
+body.no-doc #btnOpen { display: none; } /* na ekranie startowym jest duży przycisk otwierania */
 body.no-doc #barBrand { flex: 1; min-width: 0; display: flex; align-items: center; gap: 9px; }
 body.no-doc #toolbar #docTitle { display: none; }
-#barBrand img { flex: none; width: 32px; height: 32px; object-fit: contain; }
+#barBrand img { flex: none; margin-left: 4px; width: 32px; height: 32px; object-fit: contain; }
 #barBrand div { min-width: 0; line-height: 1.2; }
 #barBrand b, #barBrand i { display: block; font-style: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#barBrand b { font-size: 15px; } #barBrand small { font-size: 12px; font-weight: 500; color: var(--muted); }
+#barBrand b { font-size: 15px; } #barBrand small { font-size: 12px; font-weight: 500; opacity: .7; }
 #barBrand i { font-size: 12px; color: var(--muted); }
 /* na telefonie nie ma przeciągania plików do okna */
 @media (hover: none) and (pointer: coarse) { #welcome .drop-hint { display: none; } }
+
+/* instrukcja „Jak to działa” */
+dialog.guide[open]{display:flex;flex-direction:column;gap:6px;width:min(960px,calc(100vw - 24px));max-width:none;height:min(700px,calc(100dvh - 24px));max-height:none;padding:10px 12px;box-sizing:border-box}
+.guide-head{display:flex;align-items:center;justify-content:space-between;flex:none}.guide-head h3{margin:0}
+dialog.guide iframe{flex:1;min-height:0;width:100%;border:0}
+
+/* otwarty panel boczny: pasek narzędzi środkuje się nad stroną i nie zasłania zakładek panelu */
+@media (min-width: 901px) {
+  body:not(.vbar):has(#sidebar:not([hidden])) #tools, body:not(.vbar):has(#sidebar:not([hidden])) #toolOptions { left: calc(50% + 120px); max-width: calc(100vw - 260px); }
+}
