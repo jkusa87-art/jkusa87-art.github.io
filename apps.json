@@ -2930,6 +2930,7 @@
         "tr": "Ülkenizden ve dünyadan binlerce radyo istasyonu, logosu ve şu an çalan şarkıyla. Ülkeler, türler, arama, favoriler. İstasyon listesi kendini günceller. Hesap gerekmez.",
         "zh": "收听本国和全球数千个电台，显示台标和正在播放的歌曲。国家、类型、搜索、收藏。电台列表自动更新。无需账户。"
       },
+      "guide": "https://pakersoft.com/pomoc/?app=radio",
       "repo": "jkusa87-art/Radio-by-Paker",
       "asset": "Radio-Windows.exe",
       "silentArgs": "/S",
