@@ -3141,6 +3141,7 @@
         "tr": "Program YouTube Music ile açılır ve oturum açmadan çalar; diğer servisler el altındadır. Ayrıca dosyalarınız için albüm, sanatçı ve ekolayzır destekli oynatıcı.",
         "zh": "程序启动即打开 YouTube Music，无需登录即可收听，其他服务触手可及。还可播放您自己的文件，支持专辑、艺人和均衡器。"
       },
+      "guide": "https://pakersoft.com/pomoc/?app=music",
       "repo": "jkusa87-art/Music-by-Paker",
       "asset": "Music-Windows.exe",
       "silentArgs": "/S",
