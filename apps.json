@@ -7095,6 +7095,7 @@
         "tr": "Windows · Android · Linux · web",
         "zh": "Windows · Android · Linux · 网页版"
       },
+      "guide": "https://pakersoft.com/pomoc/?app=imei",
       "repo": "jkusa87-art/IMEI-by-Paker",
       "asset": "IMEI-Windows.exe",
       "downloads": {
