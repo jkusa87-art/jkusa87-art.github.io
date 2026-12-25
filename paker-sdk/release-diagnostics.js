@@ -25,6 +25,7 @@ function catalogRows(data){
     };
     if(typeof a.asset==='string'&&a.asset)add('windows',a.repo,a.asset);
     for(const p of PLATFORMS){if(typeof a.downloads?.[p]==='string'&&a.downloads[p])add(p,a.repo,a.downloads[p]);}
+    for(const p of ['windows-portable','windows-old','windows-old-portable']){if(typeof a.downloads?.[p]==='string'&&a.downloads[p])add('windows',a.repo,a.downloads[p]);} // dodatkowe pliki dla Windows w tej samej kolumnie
     if(a.android&&validRepo(a.android.repo||a.repo))add('android',a.android.repo||a.repo,a.android.asset||null);
     if(!Object.keys(files).length)continue;
     res.push({name:a.names?.pl||a.name||a.repo.split('/')[1],nameEn:a.names?.en||a.nameEn||a.name||a.repo.split('/')[1],repo:a.repo,files});
