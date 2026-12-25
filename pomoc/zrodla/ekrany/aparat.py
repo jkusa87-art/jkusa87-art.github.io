@@ -10,13 +10,16 @@ CALM = "*,*::before,*::after{transition:none!important;caret-color:transparent!i
 
 class Shots:
     def __init__(self, id, lang):
-        self.dir, self.meta, self.lang = OUT / id / lang, {}, lang
+        self.dir, self.meta, self.lang, self.pl = OUT / id / lang, {}, lang, set()
         shutil.rmtree(self.dir, ignore_errors=True); self.dir.mkdir(parents=True)
     async def take(self, page, name, focus=(), tap=(), zoom=2.0):
         page.set_default_timeout(8000)
         if DEBUG: print(self.lang, name, flush=True)
         await page.add_style_tag(content=CALM); await page.wait_for_timeout(120)
         v = page.viewport_size; W, H = v["width"], v["height"]
+        if self.lang == "en":  # polskie słowa na angielskim ekranie to brak tłumaczenia w programie
+            for x in await page.evaluate("()=>[...new Set([...document.querySelectorAll('body *')].filter(e=>e.offsetWidth&&!['SCRIPT','STYLE'].includes(e.tagName)).flatMap(e=>[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.nodeValue.trim()).concat(['title','placeholder','aria-label'].map(a=>e.getAttribute(a)||''))).filter(t=>/[ąćęłńśźż]/i.test(t)&&t!=='Język'&&t!=='Polski'))]"):
+                if x not in self.pl: self.pl.add(x); print("  bez tłumaczenia:", x[:200], flush=True)
         async def rect(sel):
             b = await page.locator(sel).first.bounding_box()
             assert b, f"{self.lang}/{name}: nie widać {sel}"
