@@ -297,3 +297,10 @@ Zasady migracji dystrybucji, weryfikacji praw i licencji, zachowania starego kan
 - Instrukcje pokazują prawdziwe ekrany programu w każdym z 14 języków, nie rysunki. Robi je `pomoc/zrodla/ekrany/<id>.py` z folderu `web/` programu, na zmyślonych danych; po zmianie wyglądu programu uruchamia się go ponownie, a potem `pomoc/zrodla/<id>.py`. Rysunek zostaje tylko tam, gdzie nie ma ekranu programu (napęd, telewizor, oszust).
 - W `apps.json` pole `guide` włącza przycisk „Jak to działa” na kafelku. W programie przycisk o tej samej nazwie otwiera `pomoc/?app=<id>&lang=…&theme=…&embed=1` w oknie programu, a bez internetu pokazuje komunikat.
 - Zmiana działania programu opisanego w instrukcji = zmiana instrukcji w tym samym wydaniu. Proste gry instrukcji nie potrzebują.
+
+## Ochrona przed oszustwami (25.12.2026)
+Każdy program, w którym ludzie dostają wiadomości albo linki z zewnątrz (poczta, komunikatory, przeglądarka, pomoc zdalna i następne), używa wspólnego filtra z `wspolne/ochrona`:
+- `oszustwa.js` ocenia tekst i ma wyjaśnienia w 14 językach, `adresy.js` rozpoznaje podrobione adresy firm, `rozmowy.js` pilnuje rozmów i wpisów na stronach,
+- zmiany robimy tylko w tym folderze, sprawdzamy `node wspolne/ochrona/oszustwa.test.cjs` i rozsyłamy `python3 scripts/ochrona.py`,
+- treść wiadomości nie wychodzi z urządzenia, nic nie jest kasowane po cichu, ostrzeżenie mówi, co zrobić, ochronę można wyłączyć,
+- nie obiecujemy pełnej skuteczności.
