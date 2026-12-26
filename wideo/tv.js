@@ -108,7 +108,6 @@ window.PakerVideoTv = function (C) {
   function back() {
     const o = over();
     if (o && !o.matches('.first')) { const x = $('#dX', o); if (x) x.click(); else o.remove(); start(); return true; }
-    if (C.view().name === 'watch') { const w = $('#watch'); if (w && w.classList.contains('on')) { hide(); return true; } }
     return false;
   }
   const toRail = () => { if (rail.contains(document.activeElement)) return false; want = 'rail'; paintRail(); start(); return true; };

@@ -668,9 +668,11 @@
     listGeneration++; loading = false;
     if (name !== 'watch' && android && window.PakerAndroid.setWatching) window.PakerAndroid.setWatching(false);
     if (player && name !== 'watch') { savePos(); clearInterval(posTimer); try { player.destroy(); } catch (e) { /* nic */ } player = null; }
+    const was = curKey ? { v: view.name, a: view.arg, k: curKey } : null;
     view = { name, arg: arg == null ? null : arg };
     curKey = key || Date.now() + '-' + (++keyN);
     if (!replace) pushed++;
+    if (tv && !replace && was) trail.push(was);
     clearTimeout(leaving);
     films = name !== 'watch' ? 0 : replace ? Math.max(1, films) : films + 1;
     const st = { v: name, a: view.arg, k: curKey, w: films, p: pushed };
@@ -771,6 +773,17 @@
     main.querySelectorAll('.sext').forEach((b) => { b.onclick = () => openExt(SITES[+b.dataset.i].u); });
   }
   window.onPip = (on) => { document.body.classList.toggle('pip', !!on); setTimeout(() => { if (view.name === 'watch') layoutWatch(); }, 150); };
+  /* Wstecz na telewizorze (od wersji 2.1.11 pyta o to program): okno na wierzchu, potem poprzednia lista, menu, a na końcu wyjście */
+  let trail = [];
+  window.tvBack = () => {
+    if (!tv) return ''; if (TV.back()) return true;
+    let to = trail.pop(); while (to && to.v === 'watch') to = trail.pop(); // z filmu wracamy do listy, a nie przez wszystkie obejrzane
+    if (to) { go(to.v, to.a, true, to.k); return true; }
+    if (view.name !== 'home' || view.arg) { go('home', null, true); return true; }
+    return TV.toRail();
+  };
+  /* powrót ze zwykłej strony YouTube (film, którego autor nie pozwala osadzać) */
+  window.siteBack = (how) => { if (!tv || view.name !== 'watch') return; if (how === 'ended' && (queueLen() || (store.get('ap', true) && nextOf(curVideo.id)))) playNext(); else window.tvBack(); };
   window.addEventListener('popstate', (e) => {
     if (layer) { const l = layer; layer = null; l.close(); if (l.after) l.after(); return; }
     if (tv) { // Wstecz na pilocie: zamyka okno albo pasek filmu, na pierwszym ekranie przenosi do menu, a dopiero potem wychodzi
@@ -1168,6 +1181,7 @@
           if (e.data === 101 || (e.data >= 150 && e.data <= 159)) {
             if (desktop && window.paker.showYouTube) { ytPage(curVideo.id); return; } // ten sam film na stronie YouTube, w miejscu odtwarzacza
             const here = android && window.PakerAndroid.openYouTubePage;
+            if (here && tv && window.PakerAndroid.tvPage) { if (!document.hidden) window.PakerAndroid.openYouTubePage(curVideo.id); return; } // telewizor: ten sam film od razu na stronie YouTube, na całym ekranie
             const ov = document.createElement('div'); ov.className = 'pover';
             ov.innerHTML = `<p>${T('Autor nie pozwala odtwarzać tego filmu poza YouTube.')}</p>${here ? `<button class="btn pri" data-here>${ICO.play || ''}<span>${T('Odtwórz w programie')}</span></button>` : `<button class="btn pri">${ICO.ext}<span>${T('Otwórz na YouTube')}</span></button>`}`;
             ov.querySelector('button').onclick = () => (here ? window.PakerAndroid.openYouTubePage(curVideo.id) : openExt('https://www.youtube.com/watch?v=' + curVideo.id));
