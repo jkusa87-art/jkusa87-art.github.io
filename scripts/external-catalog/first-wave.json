@@ -1,0 +1,172 @@
+[
+  {
+    "id": "paker",
+    "repo": "jkusa87-art/Paker",
+    "tag": "1.8.31",
+    "old_tag": "1.8.30",
+    "win": {
+      "name": "Paker-Windows.exe",
+      "url": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.31/Paker-Windows.exe",
+      "digest": "sha256:9cf3742cea19095a62304beccb0ba08ef9e39f99a0a6f777c5a28782f0f5e660",
+      "size": 51710835
+    },
+    "old_win": {
+      "name": "Paker-Windows.exe",
+      "url": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.30/Paker-Windows.exe",
+      "digest": "sha256:55b4354d675b4117e227328c0e6599bc532f50032e8e35ec8833788ae3bb1419",
+      "size": 51702504
+    },
+    "apk": {
+      "name": "Paker-Android.apk",
+      "url": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.31/Paker-Android.apk",
+      "digest": "sha256:9c1cb6ce1f6c850b4a52e3db283cfc6c3a79bb4c46cb7f6d3b0eed669e7c28bb",
+      "size": 25600881
+    },
+    "old_apk": {
+      "name": "Paker-Android.apk",
+      "url": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.30/Paker-Android.apk",
+      "digest": "sha256:ddb11797ca7db80b08cbd3aaa816815ed315fae1577adc84b124368bcdbf93da",
+      "size": 25523057
+    },
+    "uninstall_key": "Paker",
+    "exe": "Paker.exe",
+    "package": "io.github.jkusa87art.paker",
+    "shortcuts": "Paker"
+  },
+  {
+    "id": "pdf-reader",
+    "repo": "jkusa87-art/PDF-Reader-by-Paker",
+    "tag": "0.11.26",
+    "old_tag": "0.11.25",
+    "win": {
+      "name": "PDFReader-Windows.exe",
+      "url": "https://github.com/jkusa87-art/PDF-Reader-by-Paker/releases/download/v0.11.26/PDFReader-Windows.exe",
+      "digest": "sha256:9e3c4d4dcf1fabc8bd5b409517aeaac02879f3c01226ec8513e5a8d5b90070f2",
+      "size": 27463264
+    },
+    "old_win": {
+      "name": "PDFReader-Windows.exe",
+      "url": "https://github.com/jkusa87-art/PDF-Reader-by-Paker/releases/download/v0.11.25/PDFReader-Windows.exe",
+      "digest": "sha256:ac0088c87b5a3a27ed0bfdc8b14475c2cda2429ad1d314084a38313bb26f315a",
+      "size": 27454921
+    },
+    "apk": {
+      "name": "PDFReader-Android.apk",
+      "url": "https://github.com/jkusa87-art/PDF-Reader-by-Paker/releases/download/v0.11.26/PDFReader-Android.apk",
+      "digest": "sha256:cbe14d2dbc94c95cfafcb195856aeb852db2a2f1cd62049791e399c0811e602a",
+      "size": 20264915
+    },
+    "old_apk": {
+      "name": "PDFReader-Android.apk",
+      "url": "https://github.com/jkusa87-art/PDF-Reader-by-Paker/releases/download/v0.11.25/PDFReader-Android.apk",
+      "digest": "sha256:8f8b0e061a1f79ba441092f7aeb73b1f3ed1bbb7c177060c98a78cfdff85fd1d",
+      "size": 20264915
+    },
+    "uninstall_key": "PakerReader",
+    "exe": "PakerReader.exe",
+    "package": "io.github.jkusa87art.pakerreader",
+    "shortcuts": "PDF Reader by Paker"
+  },
+  {
+    "id": "pdf-editor",
+    "repo": "jkusa87-art/PDF-Editor-by-Paker",
+    "tag": "0.21.4",
+    "old_tag": "0.21.3",
+    "win": {
+      "name": "PDFEditor-Windows.exe",
+      "url": "https://github.com/jkusa87-art/PDF-Editor-by-Paker/releases/download/v0.21.4/PDFEditor-Windows.exe",
+      "digest": "sha256:e03e7e8f81d59b1905c1e01fd9b35adfd18787d34f61f3026994d558f6dc336b",
+      "size": 36879639
+    },
+    "old_win": {
+      "name": "PDFEditor-Windows.exe",
+      "url": "https://github.com/jkusa87-art/PDF-Editor-by-Paker/releases/download/v0.21.3/PDFEditor-Windows.exe",
+      "digest": "sha256:e45984ee37850f094f58443be65a54efa7c74a13b33a2f78759538e9bfafd067",
+      "size": 36871182
+    },
+    "apk": {
+      "name": "PDFEditor-Android.apk",
+      "url": "https://github.com/jkusa87-art/PDF-Editor-by-Paker/releases/download/v0.21.4/PDFEditor-Android.apk",
+      "digest": "sha256:7ec7aeea18106d631e51b7fbc5959030014bce95477a8021dac1841ae410344e",
+      "size": 33629986
+    },
+    "old_apk": {
+      "name": "PDFEditor-Android.apk",
+      "url": "https://github.com/jkusa87-art/PDF-Editor-by-Paker/releases/download/v0.21.3/PDFEditor-Android.apk",
+      "digest": "sha256:aa200f801d0b9eeb668d156c25988b8c6022f00209c2fc2cdf82cc77e8bcf350",
+      "size": 33629986
+    },
+    "uninstall_key": "PakerEditor",
+    "exe": "PakerEditor.exe",
+    "package": "io.github.jkusa87art.pakereditor",
+    "shortcuts": "PDF Editor by Paker"
+  },
+  {
+    "id": "print-to-pdf",
+    "repo": "jkusa87-art/Print-to-PDF-by-Paker",
+    "tag": "0.10.20",
+    "old_tag": "0.10.19",
+    "win": {
+      "name": "PakerPDF-Setup-0.10.20.exe",
+      "url": "https://github.com/jkusa87-art/Print-to-PDF-by-Paker/releases/download/v0.10.20/PakerPDF-Setup-0.10.20.exe",
+      "digest": "sha256:c09974bfbb40bf7e2c4b2a3ca689759835a20a3a497b5a25661674b7bb800546",
+      "size": 58759868
+    },
+    "old_win": {
+      "name": "PakerPDF-Setup-0.10.19.exe",
+      "url": "https://github.com/jkusa87-art/Print-to-PDF-by-Paker/releases/download/v0.10.19/PakerPDF-Setup-0.10.19.exe",
+      "digest": "sha256:5987f07f045339c40fe8afd4ace1f9c5ce9fa473a4cdc5c891c090737c26c47b",
+      "size": 58779581
+    },
+    "apk": {
+      "name": "PrintToPDF-Android.apk",
+      "url": "https://github.com/jkusa87-art/Print-to-PDF-by-Paker/releases/download/v0.10.20/PrintToPDF-Android.apk",
+      "digest": "sha256:35a077bef15b0325d739402408b920861a005b0d41e7d2eb7b20414579b05684",
+      "size": 19026520
+    },
+    "old_apk": {
+      "name": "PrintToPDF-Android.apk",
+      "url": "https://github.com/jkusa87-art/Print-to-PDF-by-Paker/releases/download/v0.10.19/PrintToPDF-Android.apk",
+      "digest": "sha256:e437129121bf53595bfb64290664ab00be524ae923c5f52d2e4aaa5ba39842b6",
+      "size": 19022424
+    },
+    "uninstall_key": "PakerPDF",
+    "exe": "PakerPDF.exe",
+    "package": "io.github.jkusa87art.printtopdf",
+    "shortcuts": "Print to PDF by Paker"
+  },
+  {
+    "id": "office",
+    "repo": "jkusa87-art/Office-by-Paker",
+    "tag": "0.65.36",
+    "old_tag": "0.65.35",
+    "win": {
+      "name": "Office-Windows.exe",
+      "url": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.36/Office-Windows.exe",
+      "digest": "sha256:18bfcbe3643989e96480db60d01cd2ca2cb5c3907cc2d5e66b2ec8b9ed5abf19",
+      "size": 116608445
+    },
+    "old_win": {
+      "name": "Office-Windows.exe",
+      "url": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.35/Office-Windows.exe",
+      "digest": "sha256:b0b6d1e378fca6f6aad1900c76048a13e14b94e4a088e9122726d8f985b13085",
+      "size": 116706646
+    },
+    "apk": {
+      "name": "Office-Android.apk",
+      "url": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.36/Office-Android.apk",
+      "digest": "sha256:f92f2f3bff0189bdc35169b32da5198424c7215ab4f5bf6bd226740e509afdef",
+      "size": 5037321
+    },
+    "old_apk": {
+      "name": "Office-Android.apk",
+      "url": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.35/Office-Android.apk",
+      "digest": "sha256:37ff0cd57b288acea2f40dd637c242be08d760548c5091b8f7443989e0dd42fc",
+      "size": 5022925
+    },
+    "uninstall_key": "PakerOffice",
+    "exe": "Office by Paker.exe",
+    "package": "io.github.jkusa87art.office",
+    "shortcuts": "Office by Paker"
+  }
+]

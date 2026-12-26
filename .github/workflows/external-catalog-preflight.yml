@@ -1,0 +1,40 @@
+name: External catalogue preflight (first five)
+on:
+  push:
+    branches: [external-catalog-preflight-2026-12-26]
+    paths: ['scripts/external-catalog/**', '.github/workflows/external-catalog-preflight.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        id: [paker, pdf-reader, pdf-editor, print-to-pdf, office]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Anonymous download, hash, signature, install, upgrade, remove
+        shell: pwsh
+        env:
+          PRODUCT_ID: ${{ matrix.id }}
+        run: ./scripts/external-catalog/windows.ps1
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        id: [paker, pdf-reader, pdf-editor, print-to-pdf, office]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Anonymous download, hash, package and signing continuity
+        env:
+          PRODUCT_ID: ${{ matrix.id }}
+        run: python3 scripts/external-catalog/android.py
