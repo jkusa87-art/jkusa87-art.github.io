@@ -58,7 +58,7 @@ function onKeys(fn) {
   const h = e => { if (!$('#modal').hidden || e.ctrlKey || e.metaKey || e.altKey) return; 
     /* pilot telewizora: OK działa jak spacja (strzał, start), gdy nie jest zaznaczony żaden przycisk */
     const ok = e.key === 'Enter' && window.PakerPilot && (!document.activeElement || document.activeElement === document.body); if (ok) { if (fn({ key: ' ', repeat: e.repeat, preventDefault() {} }) !== false) e.preventDefault(); return; }
-    const r = fn(e); if (r !== false && (e.key.startsWith('Arrow') || e.key === ' ')) e.preventDefault(); };
+    const r = fn(e); if (r !== false && (e.key.startsWith('Arrow') || e.key === ' ')) { e.preventDefault(); const a = document.activeElement; if (window.PakerPilot && $('.cbox') && a && a !== document.body) a.blur(); } }; // strzałki sterują grą, więc OK też ma trafiać do gry
   addEventListener('keydown', h); return () => removeEventListener('keydown', h);
 }
 // płótno dopasowane do okna; przyciski dotykowe jak na padzie: kierunki (krzyżak) po lewej, akcje po prawej –
@@ -92,7 +92,8 @@ function canvasBox(W, H, padButtons) {
     } else k = Math.min(cw / W, ch / H);
     c.style.width = Math.floor(W * k) + 'px'; c.style.height = Math.floor(H * k) + 'px';
   };
-  fit();
+  fit(); // nagłówek i pasek przycisków powstają później i potrafią zabrać miejsce, więc plansza pilnuje rozmiaru sama
+  if (window.ResizeObserver) { const ro = new ResizeObserver(() => { if (!box.isConnected) { ro.disconnect(); return; } fit(); }); ro.observe(main); ro.observe(left); }
   const pos = e => { const r = c.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; };
   return { box, c, ctx: c.getContext('2d'), fit, pos, W, H };
 }
