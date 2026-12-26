@@ -1,0 +1,52 @@
+{
+  "products": [
+    {
+      "id": "hardcheck",
+      "repo": "jkusa87-art/HardCheck-by-Paker",
+      "tag": "0.1.33",
+      "old_tag": "0.1.32",
+      "win": {
+        "name": "HardCheck-Windows.exe",
+        "url": "https://github.com/jkusa87-art/HardCheck-by-Paker/releases/download/v0.1.33/HardCheck-Windows.exe",
+        "size": 2806279,
+        "digest": "sha256:8f85eacb8ebc4a5771610330f1f3842d54bd5aab1f9177559680d5b67ec35601"
+      },
+      "old_win": {
+        "name": "HardCheck-Windows.exe",
+        "url": "https://github.com/jkusa87-art/HardCheck-by-Paker/releases/download/v0.1.32/HardCheck-Windows.exe",
+        "size": 2794421,
+        "digest": "sha256:fdc47615b267e1f6ccc85a2457fc1b163347d3377f94b86a3b04d896f348fb2b"
+      },
+      "uninstall_key": "PakerHardCheck",
+      "exe": "HardCheck.exe",
+      "shortcuts": [
+        "HardCheck by Paker.lnk"
+      ],
+      "run_install": true
+    },
+    {
+      "id": "audio-discs",
+      "repo": "jkusa87-art/Audio-Discs-by-Paker",
+      "tag": "1.7.16",
+      "old_tag": "1.7.15",
+      "win": {
+        "name": "Audio-Discs-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Audio-Discs-by-Paker/releases/download/v1.7.16/Audio-Discs-Windows.exe",
+        "size": 103851093,
+        "digest": "sha256:9ab446f95581f8af1b15439f7b3e9845f244ba30bdfa693b06254ed54d0dc70e"
+      },
+      "old_win": {
+        "name": "Audio-Discs-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Audio-Discs-by-Paker/releases/download/v1.7.15/Audio-Discs-Windows.exe",
+        "size": 103880580,
+        "digest": "sha256:eb80e01ce4eeb553dcfc49a8c6c0c612f2381c4cc847faf9867a1bbe778d8913"
+      },
+      "uninstall_key": "PakerAudioDiscs",
+      "exe": "Audio i Plyty by Paker.exe",
+      "shortcuts": [
+        "Audio i Płyty by Paker.lnk"
+      ],
+      "run_install": true
+    }
+  ]
+}
