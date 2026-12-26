@@ -1,0 +1,104 @@
+name: Non-game portfolio offline functional source tests
+on:
+  push:
+    branches: [external-catalog-portfolio-2026-12-26]
+    paths: ['.github/workflows/portfolio-catalog-offline-functions.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline-functions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - id: wifi-scanner
+            repo: jkusa87-art/WiFi-Scanner-by-Paker
+            commit: f4d810ed3423f7595fea613241b0a669f0e030de
+            tag: v1.1.28
+          - id: ip-scanner
+            repo: jkusa87-art/IP-Scanner-by-Paker
+            commit: c8bf48a8378c21ca95bb4c7422a503d4e5162a3f
+            tag: v0.3.12
+          - id: hardcheck
+            repo: jkusa87-art/HardCheck-by-Paker
+            commit: 1728eb6a34b416d1a949be68b0328e295a875f22
+            tag: v0.1.33
+          - id: audio-discs
+            repo: jkusa87-art/Audio-Discs-by-Paker
+            commit: dbad8bdf458d121df7233b1b6caac0c524ec3d71
+            tag: v1.7.16
+          - id: backup
+            repo: jkusa87-art/Backup-by-Paker
+            commit: 1ba8b68e8b180911c2161b423d74a572cd3d20a1
+            tag: v0.1.18
+          - id: file-manager-ai
+            repo: jkusa87-art/File-Manager-AI-by-Paker
+            commit: 4a9762cacb4f429d5c48beed40d935c5aa3add3b
+            tag: v0.13.3
+          - id: speedtest
+            repo: jkusa87-art/Speedtest-by-Paker
+            commit: c2c942a70888998f6a2224870fefdde1e7d82615
+            tag: v0.2.12
+          - id: monitor
+            repo: jkusa87-art/Monitor-by-Paker
+            commit: defd3a1af05db6519da5a206dfa3d8cfb9fb553f
+            tag: v0.2.11
+    steps:
+      - name: Checkout pinned public release source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: ${{ matrix.repo }}
+          ref: ${{ matrix.commit }}
+          persist-credentials: false
+      - name: Verify snapshot and prepare dependencies
+        shell: bash
+        env:
+          ID: ${{ matrix.id }}
+          EXPECTED: ${{ matrix.commit }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED"
+          node --version
+          case "$ID" in
+            file-manager-ai) npm ci --omit=dev --ignore-scripts --no-fund ;;
+            ip-scanner) dotnet --list-sdks; dotnet restore tests/Tests.csproj ;;
+          esac
+      - name: Run existing functional tests in an isolated loopback-only network
+        shell: bash
+        env:
+          ID: ${{ matrix.id }}
+          EXPECTED: ${{ matrix.commit }}
+          RELEASE_TAG: ${{ matrix.tag }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED"
+          runner_user="$(id -un)"
+          testdir="$(mktemp -d)"
+          node_dir="$(dirname "$(command -v node)")"
+          test_path="$node_dir:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+          # New network namespace has no external interfaces or routes. Loopback is
+          # permitted for synthetic HTTP/IPC tests only. Tests run without root.
+          sudo unshare --net -- bash -c '
+            set -euo pipefail
+            ip link set lo up
+            test "$(ip -o link show | wc -l)" -eq 1
+            test -z "$(ip route show)"
+            test -z "$(ip -6 route show default)"
+            echo "Loopback-only network namespace verified"
+            exec runuser -u "$1" -- env -i PATH="$2" HOME="$3" TMPDIR="$3" DOTNET_CLI_HOME="$3" DOTNET_NOLOGO=1 bash -c '"'"'
+              set -euo pipefail
+              test "$(id -u)" -ne 0
+              case "$1" in
+                wifi-scanner|audio-discs|backup|speedtest|monitor) node tests/test.js ;;
+                hardcheck) node tests/events.test.cjs; node tests/blackbox.test.cjs ;;
+                ip-scanner) dotnet run --no-restore --project tests/Tests.csproj -c Release ;;
+                file-manager-ai) node --test tests/*.test.cjs ;;
+                *) exit 2 ;;
+              esac
+            '"'"' _ "$4"
+          ' _ "$runner_user" "$test_path" "$testdir" "$ID"
+          echo "RESULT: $ID $RELEASE_TAG SOURCE_FUNCTIONAL_OFFLINE PASS (no installed Windows app launch, no hardware or remote network test)"
