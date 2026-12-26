@@ -48,8 +48,10 @@ with sync_playwright() as pw:
     p = start(extra="window.pakerBack=()=>{log.push('app');return false};"); p.focus('#q'); p.keyboard.press('Enter'); n = p.evaluate('history.length'); eq(p.evaluate('pakerBack()'), True); assert not is_open(p); eq(p.evaluate('pakerBack()'), False); eq(p.evaluate('log'), ['app']); eq(p.evaluate('history.length'), n)
     # program rysuje pole od nowa w czasie pisania
     p = start(extra="document.addEventListener('input',e=>{if(e.target.id==='q'){const v=e.target.value,n=e.target.cloneNode();n.value=v;e.target.replaceWith(n)}});"); p.focus('#q'); p.keyboard.press('Enter'); go(p, 'cc'); go(p, 'cd'); go(p, 'ce'); eq(val(p, 'q'), 'cde')
+    # kliknięcie (kulka albo mysz) też otwiera, a program dostaje o tym znać
+    p = start(extra="window.PakerKlawiaturaWstecz=true;addEventListener('paker-klawiatura',e=>log.push(e.detail));"); n = p.evaluate('history.length'); p.click('#q'); assert is_open(p); go(p, 'cw'); eq(val(p, 'q'), 'w'); p.evaluate('PakerKlawiatura.close()'); eq(p.evaluate('log'), [True, False]); eq(p.evaluate('history.length'), n)
     # telefon: klawiatura systemowa zostaje, chiński też
-    p = start(touch=True); p.focus('#q'); eq(p.get_attribute('#q', 'inputmode'), None); p.keyboard.press('Enter'); assert not is_open(p)
+    p = start(touch=True); p.click('#q'); assert not is_open(p); p.focus('#q'); eq(p.get_attribute('#q', 'inputmode'), None); p.keyboard.press('Enter'); assert not is_open(p)
     p = start('zh'); p.focus('#q'); p.keyboard.press('Enter'); assert not is_open(p)
     # każdy język i ekran: wszystko mieści się w oknie i w klawiszach
     for lang in 'pl en de fr es it pt nl cs sk uk ru tr'.split():
