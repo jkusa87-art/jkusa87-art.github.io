@@ -8,7 +8,7 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 server=http.server.ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT)))
 threading.Thread(target=server.serve_forever,daemon=True).start()
 base=f'http://127.0.0.1:{server.server_port}/wideo/'
-YT="window.YT={Player:function(id,o){const d=document.getElementById(id),f=document.createElement('div');f.id=id;f.style.cssText='width:100%;height:100%;background:linear-gradient(135deg,#357,#a53)';d.replaceWith(f);window.__players=(window.__players||0)+1;for(const k of ['setVolume','mute','unMute','setPlaybackRate','setOption','pauseVideo','destroy','loadVideoById'])this[k]=()=>{};this.getPlayerState=()=>1;this.getPlaybackRate=()=>1;this.getCurrentTime=()=>0;this.getDuration=()=>0;}};window.onYouTubeIframeAPIReady&&window.onYouTubeIframeAPIReady();"
+YT="window.YT={Player:function(id,o){const d=document.getElementById(id),f=document.createElement('div');f.id=id;f.style.cssText='width:100%;height:100%;background:linear-gradient(135deg,#357,#a53)';d.replaceWith(f);window.__players=(window.__players||0)+1;window.__pv=o.playerVars;window.__id=o.videoId;for(const k of ['setVolume','mute','unMute','setPlaybackRate','setOption','pauseVideo','destroy','loadVideoById'])this[k]=()=>{};this.getPlayerState=()=>1;this.getPlaybackRate=()=>1;this.getCurrentTime=()=>0;this.getDuration=()=>0;}};window.onYouTubeIframeAPIReady&&window.onYouTubeIframeAPIReady();"
 def item(n):
     s={'title':f'Teledysk numer {n} (Official Video)','channelTitle':'Kanał próbny','channelId':'UC123','publishedAt':'2026-01-01T00:00:00Z','thumbnails':{}}
     return {'id':'abcdefghi%02d'%n,'snippet':s,'contentDetails':{'duration':'PT3M8S'},'statistics':{'viewCount':'564000'}}
@@ -42,7 +42,7 @@ with sync_playwright() as pw:
             if on!=state: flips+=1 if state is not None else 0; state=on; page.set_viewport_size({'width':w,'height':high if on else low})
             seen.append(page.evaluate("document.body.classList.contains('land')"))
         info=page.evaluate("""()=>{const r=(s)=>{const e=document.querySelector(s);if(!e||!e.getClientRects().length)return null;const b=e.getBoundingClientRect();return [b.left,b.top,b.right,b.bottom].map(Math.round)};
-          return {box:r('#pbox'),side:r('.side'),nx:document.querySelectorAll('#next .card').length,cards:[...document.querySelectorAll('#next .card')].filter(c=>c.getClientRects().length&&c.getBoundingClientRect().bottom<=innerHeight+30).length,back:r('#rBack'),later:r('#rQ'),next:r('#rNext'),H:innerHeight,W:innerWidth,over:document.documentElement.scrollWidth>innerWidth,players:window.__players,fb:(()=>{const f=document.querySelector('#paker-fb');return !!f&&getComputedStyle(f).display!=='none'})()}}""")
+          return {box:r('#pbox'),side:r('.side'),nx:document.querySelectorAll('#next .card').length,cards:[...document.querySelectorAll('#next .card')].filter(c=>c.getClientRects().length&&c.getBoundingClientRect().bottom<=innerHeight+30).length,back:r('#rBack'),later:r('#rQ'),next:r('#sNext'),prev:r('#sPrev'),H:innerHeight,W:innerWidth,over:document.documentElement.scrollWidth>innerWidth,players:window.__players,fb:(()=>{const f=document.querySelector('#paker-fb');return !!f&&getComputedStyle(f).display!=='none'})()}}""")
         if SHOT: page.screenshot(path=f'{SHOT}/car-{w}x{high}.png')
         errs=[]
         if side is not None and (cols!=4 or not first): errs.append(f'główna: {cols} w rzędzie, cały kafelek: {first}')
@@ -53,9 +53,13 @@ with sync_playwright() as pw:
             b,s=info['box'],info['side']
             if not s: errs.append('brak listy obok filmu')
             else:
-                if s[0]<b[2] or s[2]>info['W'] or info['cards']<3: errs.append(f'lista źle ułożona {info}')
-                if not info['back'] or not info['later'] or info['back'][0]<b[2] or info['back'][2]>info['next'][0] or info['later'][2]>info['W'] or info['back'][2]-info['back'][0]<80: errs.append(f'przyciski źle ułożone {info}')
+                if s[0]<b[2] or s[2]>info['W'] or info['cards']<2: errs.append(f'lista źle ułożona {info}')
+                if not info['back'] or not info['later'] or info['back'][0]<b[2] or info['next'][3]-info['next'][1]<50 or info['prev'][0]<b[2] or info['prev'][3]>s[1]+2 or info['next'][2]>info['W'] or info['later'][2]>info['W'] or info['back'][2]-info['back'][0]<80: errs.append(f'przyciski źle ułożone {info}')
                 if (b[2]-b[0])<info['W']*.6 and (b[3]-b[1])<info['H']-2: errs.append(f'film za mały {b}')
+                ti=lambda: page.evaluate("String(+window.__id.slice(-2))"); steps=[ti()]
+                page.locator('#sNext').click(); page.wait_for_timeout(250); steps.append(ti()); page.evaluate("tvKey('next')"); page.wait_for_timeout(250); steps.append(ti()); page.locator('#sPrev').click(); page.wait_for_timeout(250); steps.append(ti()); page.evaluate("tvKey('prev')"); page.wait_for_timeout(250); steps.append(ti())
+                if steps!=['1','2','3','2','1']: errs.append(f'następny/poprzedni: {steps}')
+                if len(page.evaluate("window.__pv.playlist||''").split(','))<10: errs.append('odtwarzacz nie dostał listy następnych')
                 page.locator('#next .card .th').nth(1).click(); page.wait_for_timeout(300)
                 if not page.evaluate("document.body.classList.contains('carside')&&!!document.querySelector('.side').getClientRects().length"): errs.append('lista znika po wybraniu następnego')
         if side is False and info['side']: errs.append('telefon: lista nie powinna zabierać miejsca')

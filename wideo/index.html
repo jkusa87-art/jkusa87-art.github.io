@@ -5,9 +5,9 @@
 <meta name="theme-color" content="#0f0f0f"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>/* starsze WebView na telewizorach: most programu bez skryptu startowego (od wersji 2.1.10) */
-if(!window.PakerAndroid&&window.PakerNative&&window===window.top)(function(){var a={isTv:function(){return /[?&]tv=1/.test(location.search)},tvPage:/[?&]tv=1/.test(location.search)&&/[?&]v=(\d+)/.test(location.search)};['openUrl','openInBrave','enterPip','setWatching','openYouTubeApp','openCastSettings','openSite','openYouTubePage','setLang','postForm','copyText','retry','immersive','setTheme','setConsent','share','openLocal'].forEach(function(m){a[m]=function(){window.PakerNative.postMessage(JSON.stringify({method:m,args:[].slice.call(arguments)}))}});window.PakerAndroid=Object.freeze(a)})();</script>
-<link rel="stylesheet" href="style.css?v=yt22"><link rel="stylesheet" href="tv.css?v=yt21"><script src="paker-theme.js?v=yt5"></script></head>
+if(!window.PakerAndroid&&window.PakerNative&&window===window.top)(function(){var a={isTv:function(){return /[?&]tv=1/.test(location.search)},tvPage:/[?&]tv=1/.test(location.search)&&/[?&]v=(\d+)/.test(location.search)};['openUrl','openInBrave','enterPip','setWatching','openYouTubeApp','openCastSettings','openSite','openYouTubePage','setLang','postForm','copyText','retry','immersive','setTheme','setConsent','share','openLocal','setNow'].forEach(function(m){a[m]=function(){window.PakerNative.postMessage(JSON.stringify({method:m,args:[].slice.call(arguments)}))}});window.PakerAndroid=Object.freeze(a)})();</script>
+<link rel="stylesheet" href="style.css?v=yt23"><link rel="stylesheet" href="tv.css?v=yt21"><script src="paker-theme.js?v=yt5"></script></head>
 <body><div id="app"></div>
-<script src="config.js"></script><script src="i18n.js?v=yt21"></script><script src="auth-policy.js"></script><script src="api-policy.js?v=ps014"></script><script src="tv.js?v=yt21"></script><script src="app.js?v=yt22"></script>
-<script src="paker-ads.js?v=yt22" data-app="video" defer></script>
+<script src="config.js"></script><script src="i18n.js?v=yt21"></script><script src="auth-policy.js"></script><script src="api-policy.js?v=ps014"></script><script src="tv.js?v=yt21"></script><script src="app.js?v=yt23"></script>
+<script src="paker-ads.js?v=yt23" data-app="video" defer></script>
 </body></html>

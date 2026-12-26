@@ -74,6 +74,8 @@
     search: ic('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'),
     prev: ic('<path d="M15 5l-7 7 7 7"/>'),
     next: ic('<path d="M9 5l7 7-7 7"/>'),
+    skipn: ic('<path d="M6 5.5v13L15.5 12z" fill="currentColor"/><path d="M18.5 5.5v13"/>'),
+    skipp: ic('<path d="M18 5.5v13L8.5 12z" fill="currentColor"/><path d="M5.5 5.5v13"/>'),
     vol: ic('<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/>'),
     mute: ic('<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M16 9.5l5 5m0-5l-5 5"/>'),
     full: ic('<path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/>'),
@@ -785,7 +787,7 @@
     return TV.toRail();
   };
   /* powrót ze zwykłej strony YouTube (film, którego autor nie pozwala osadzać) */
-  window.siteBack = (how) => { if (!tv || view.name !== 'watch') return; if (how === 'ended' && (queueLen() || (store.get('ap', true) && nextOf(curVideo.id)))) playNext(); else window.tvBack(); };
+  window.siteBack = (how) => { if (view.name === 'watch' && (how === 'next' || how === 'prev')) { if (how === 'next') playNext(); else playPrev(); return; } if (!tv || view.name !== 'watch') return; if (how === 'ended' && (queueLen() || (store.get('ap', true) && nextOf(curVideo.id)))) playNext(); else window.tvBack(); };
   window.addEventListener('popstate', (e) => {
     if (layer) { const l = layer; layer = null; l.close(); if (l.after) l.after(); return; }
     if (tv) { // Wstecz na pilocie: zamyka okno albo pasek filmu, na pierwszym ekranie przenosi do menu, a dopiero potem wychodzi
@@ -1004,9 +1006,29 @@
     const q = store.get('queue', []); const n = q.shift(); if (!n) return false;
     store.set('queue', q); go('watch', { id: n.id, title: n.title, ch: n.ch, chId: n.chId, thumb: n.thumb }); return true;
   }
-  function playNext() { if (queueLen()) { playQueue(); return; } const n = nextOf(curVideo.id); if (n) go('watch', { id: n.id, title: n.title, ch: n.ch, chId: n.chId, thumb: n.thumb }); }
+  /* Poprzedni i następny film: przyciski, klawiatura, przyciski na kierownicy i w słuchawkach (Android: klawisze multimedialne). */
+  let past = [], seq = []; // obejrzane przed bieżącym; kolejka podana odtwarzaczowi YouTube
+  const toWatch = (n) => go('watch', { id: n.id, title: n.title, ch: n.ch, chId: n.chId, thumb: n.thumb });
+  const before = () => past[past.length - 1] || (ctx && ctx[ctx.findIndex((x) => x.id === curVideo.id) - 1]) || null;
+  const coming = () => { const seen = new Set([curVideo.id]), i = ctx ? ctx.findIndex((x) => x.id === curVideo.id) : -1; return store.get('queue', []).concat(i >= 0 ? ctx.slice(i + 1) : []).filter((x) => /^[\w-]{11}$/.test(x.id) && !seen.has(x.id) && seen.add(x.id)); };
+  function playNext() {
+    if (!curVideo) return; const now = slim(curVideo), n = coming()[0];
+    if (curVideo.list && !queueLen()) { try { player.nextVideo(); } catch (e) { /* odtwarzacz niegotowy */ } return; }
+    if (!n) return;
+    /* na pełnym ekranie zmieniamy film w tym samym odtwarzaczu, żeby obraz nie zmalał */
+    if (document.fullscreenElement && seq.length && player && player.nextVideo) { try { const was = curVideo.id; player.nextVideo(); setTimeout(() => { if (view.name === 'watch' && curVideo.id === was) { past.push(now); jump(n); } }, 4000); return; } catch (e) { /* zwykłą drogą */ } }
+    past.push(now); jump(n);
+  }
+  function jump(n) { if (queueLen()) playQueue(); else toWatch(n); }
+  function playPrev() {
+    if (!curVideo) return; let at = 0; try { at = player.getCurrentTime() || 0; } catch (e) { /* odtwarzacz niegotowy */ }
+    if (curVideo.list) { try { if (at > 5) player.seekTo(0, true); else player.previousVideo(); } catch (e) { /* jw. */ } return; }
+    const p = before(); if (at > 5 || !p) { try { player.seekTo(0, true); } catch (e) { /* jw. */ } return; } // najpierw od początku, jak w odtwarzaczach muzyki
+    if (past.length) past.pop(); if (!ctx || !ctx.some((x) => x.id === p.id)) ctx = [p, slim(curVideo)].concat(coming()); toWatch(p);
+  }
   function openItem(x, list) {
     if (!x) return;
+    if (x.kind === 'video') past = curVideo && view.name === 'watch' ? past.concat(slim(curVideo)).slice(-50) : [];
     if (x.kind === 'video') ctx = (list || items).filter((y) => y.kind === 'video');
     if (x.kind === 'video') go('watch', { id: x.id, list: x.list || null, title: x.title, ch: x.ch, chId: x.chId, thumb: x.thumb });
     else if (x.kind === 'channel') go('channel', x.id);
@@ -1101,11 +1123,13 @@
     if (tv) main.innerHTML = TV.watchHtml(a);
     else main.innerHTML = `<div id="watch" class="watch">
       <div class="wl"><div class="pcol"><div class="rail"><button class="hib" id="rBack" title="${T('Wróć')}" aria-label="${T('Wróć')}">${ICO.back}<span>${T('Wróć')}</span></button></div><div id="pbox" class="pbox"><div id="player"></div></div>
-        <div class="rail">${[['rNext', 'next', 'Następny film'], ['rLater', 'later', 'Do obejrzenia'], ['rQ', 'queue', 'Do kolejki'], ['rShare', 'share', 'Udostępnij'], ['rCast', 'cast', 'Prześlij na telewizor']].map(([id, i, l]) => `<button class="hib" id="${id}" title="${T(l)}" aria-label="${T(l)}">${ICO[i]}</button>`).join('')}</div></div>
+        <div class="rail">${[['rPrev', 'skipp', 'Poprzednie'], ['rNext', 'skipn', 'Następny film'], ['rLater', 'later', 'Do obejrzenia'], ['rQ', 'queue', 'Do kolejki'], ['rShare', 'share', 'Udostępnij'], ['rCast', 'cast', 'Prześlij na telewizor']].map(([id, i, l]) => `<button class="hib" id="${id}" title="${T(l)}" aria-label="${T(l)}">${ICO[i]}</button>`).join('')}</div>
+        <div class="skips"><button type="button" id="sPrev" title="${T('Poprzednie')}" aria-label="${T('Poprzednie')}">${ICO.skipp}</button><button type="button" id="sNext" title="${T('Następny film')}" aria-label="${T('Następny film')}">${ICO.skipn}</button></div></div>
       <div class="info">
         <div class="row">
           ${android ? '' : `<span class="volbox"><button type="button" class="volb" id="wMute"></button><input type="range" id="wVol" min="0" max="100" step="1" aria-label="${T('Głośność')}" title="${T('Głośność')}"></span>`}
-          ${`<button class="btn sm" id="wNext">${ICO.next}<span>${T('Następny film')}</span></button>`}
+          <button class="btn sm" id="wPrev">${ICO.skipp}<span>${T('Poprzednie')}</span></button>
+          ${`<button class="btn sm" id="wNext">${ICO.skipn}<span>${T('Następny film')}</span></button>`}
           <button class="btn sm" id="wQ">${ICO.queue}<span>${T('Do kolejki')}</span></button>
           <button class="btn sm" id="wLater">${inLater(a.id) ? ICO.check : ICO.later}<span>${T('Do obejrzenia')}</span></button>
           <button class="btn sm" id="wCom">${ICO.chat}<span>${T('Komentarze')}</span></button>
@@ -1142,7 +1166,7 @@
     }
     $('#wCopy').onclick = () => (tv ? copy('https://youtu.be/' + curVideo.id) : share(curVideo));
     if (!tv) {
-      $('#rBack').onclick = leaveWatch; $('#rNext').onclick = playNext; $('#rQ').onclick = () => addQueue(curVideo); $('#rShare').onclick = () => share(curVideo); $('#rCast').onclick = openCast;
+      $('#rBack').onclick = leaveWatch; $('#rNext').onclick = $('#sNext').onclick = playNext; $('#rPrev').onclick = $('#sPrev').onclick = $('#wPrev').onclick = playPrev; $('#rQ').onclick = () => addQueue(curVideo); $('#rShare').onclick = () => share(curVideo); $('#rCast').onclick = openCast;
       $('#rLater').onclick = () => $('#wLater').click();
       $('#vav').onclick = () => $('#vch').click();
       $('#vd').onclick = (e) => { if (!e.target.closest('a')) toggleDesc(); }; $('#vdm').onclick = toggleDesc;
@@ -1167,6 +1191,8 @@
     const noCc = () => { if (!cc) try { player.setOption('captions', 'track', {}); } catch (er) { /* film bez napisów */ } };
     if (a.list) { pv.list = a.list; pv.listType = 'playlist'; }
     else { const p = posOf(a.id); if (p) { pv.start = p[0]; toast(T('Wznowiono od {t}', { t: clock(p[0]) })); } }
+    /* Lista następnych podana odtwarzaczowi: po dotknięciu filmu YouTube sam pokazuje swoją ikonę następnego. */
+    seq = !tv && !a.list && store.get('ap', true) ? coming().slice(0, 30) : []; if (seq.length) pv.playlist = seq.map((x) => x.id).join(',');
     clearInterval(posTimer); posTimer = setInterval(() => { if (view.name === 'watch' && player && player.getPlayerState && player.getPlayerState() === 1) savePos(); }, 5000);
     player = new YT.Player('player', {
       width: '100%', height: '100%', videoId: a.id, playerVars: pv,
@@ -1181,12 +1207,16 @@
           if (e.data === 0 && !curVideo.list && (queueLen() || (store.get('ap', true) && nextOf(curVideo.id)))) playNext();
           if (e.data === 1) { // gra – w playliście film mógł się zmienić
             const d = player.getVideoData && player.getVideoData();
-            if (d && d.video_id && d.video_id !== curVideo.id) { curVideo = { id: d.video_id, list: curVideo.list, title: d.title, ch: d.author }; if ($('#coms')) { $('#coms').hidden = true; $('#coms').innerHTML = ''; delete $('#coms').dataset.id; } details(); }
+            if (d && d.video_id && d.video_id !== curVideo.id) {
+              const s = seq.findIndex((x) => x.id === d.video_id);
+              if (s >= 0) { if (seq[s - 1] && seq[s - 1].id === curVideo.id || s === 0 && a.id === curVideo.id) past.push(slim(curVideo)); const gone = new Set(seq.slice(0, s + 1).map((x) => x.id)), rest = seq.slice(s + 1); store.set('queue', store.get('queue', []).filter((x) => !gone.has(x.id))); if (!ctx || !ctx.some((x) => x.id === d.video_id)) ctx = [seq[s]].concat(rest); }
+              curVideo = s >= 0 ? Object.assign({}, seq[s], { list: null }) : { id: d.video_id, list: curVideo.list, title: d.title, ch: d.author }; if (s >= 0) renderNext(); if ($('#coms')) { $('#coms').hidden = true; $('#coms').innerHTML = ''; delete $('#coms').dataset.id; } details(); }
             else if (d && !curVideo.title) { curVideo.title = d.title; curVideo.ch = d.author; $('#vt').textContent = d.title; $('#vch').textContent = d.author; }
-            addHistory(curVideo);
+            addHistory(curVideo); if (android && window.PakerAndroid.setNow) window.PakerAndroid.setNow(curVideo.title || '', curVideo.ch || '');
           }
         },
         onError: (e) => {
+          try { const i = seq.length ? player.getPlaylistIndex() : -1, x = i > 0 ? seq[i - 1] : null; if (x && x.id !== curVideo.id) { past.push(slim(curVideo)); toWatch(x); return; } } catch (er) { /* pojedynczy film */ }
           if (e.data === 101 || (e.data >= 150 && e.data <= 159)) {
             if (desktop && window.paker.showYouTube) { ytPage(curVideo.id); return; } // ten sam film na stronie YouTube, w miejscu odtwarzacza
             const here = android && window.PakerAndroid.openYouTubePage;
@@ -1300,7 +1330,9 @@
 
   /* klawisze multimedialne pilota (z Androida) */
   window.tvKey = (k) => {
-    if (view.name !== 'watch' || !player || !player.getPlayerState) return;
+    if (view.name !== 'watch') return;
+    if (k === 'next') { playNext(); return; } if (k === 'prev') { playPrev(); return; }
+    if (!player || !player.getPlayerState) return;
     if (TV) TV.poke();
     try {
       if (k === 'playpause') player.getPlayerState() === 1 ? player.pauseVideo() : player.playVideo();
@@ -1325,7 +1357,7 @@
       else if ((k === 'arrowup' || k === 'arrowdown') && !android && !tv) { e.preventDefault(); setVol(vol() + (k === 'arrowup' ? 5 : -5)); }
       else if (k === 'escape' && cinema) setCinema(false);
       else if (k === 'f') toggleFull();
-      else if (k === 'n' && nextOf(curVideo.id)) playNext();
+      else if (k === 'n') playNext(); else if (k === 'p') playPrev();
     } catch (er) { /* odtwarzacz niegotowy */ }
   });
 
