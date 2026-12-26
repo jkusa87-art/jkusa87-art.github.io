@@ -691,6 +691,35 @@
       ]
     },
     {
+      "id": "printer-service",
+      "title": "Printer Service by Paker",
+      "titles": {
+        "pl": "Serwis Drukarek by Paker",
+        "en": "Printer Service by Paker",
+        "de": "Druckerservice by Paker",
+        "fr": "Service Imprimantes by Paker",
+        "es": "Servicio de Impresoras by Paker",
+        "it": "Assistenza Stampanti by Paker",
+        "pt": "Serviço de Impressoras by Paker",
+        "nl": "Printerservice by Paker",
+        "cs": "Servis Tiskáren by Paker",
+        "sk": "Servis Tlačiarní by Paker",
+        "uk": "Сервіс Принтерів by Paker",
+        "ru": "Сервис Принтеров by Paker",
+        "tr": "Yazıcı Servisi by Paker",
+        "zh": "打印机维修 by Paker"
+      },
+      "text": {
+        "pl": "",
+        "en": ""
+      },
+      "icon": "banner/printer-service.png",
+      "url": "https://pakersoft.com/?app=printer-service#sprzet",
+      "platforms": [
+        "windows"
+      ]
+    },
+    {
       "id": "keyboard",
       "title": "Keyboard and Voice Typing by Paker",
       "titles": {
