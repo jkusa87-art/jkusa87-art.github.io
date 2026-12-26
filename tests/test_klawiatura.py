@@ -52,6 +52,20 @@ with sync_playwright() as pw:
     p = start(extra="window.PakerKlawiaturaWstecz=true;addEventListener('paker-klawiatura',e=>log.push(e.detail));"); n = p.evaluate('history.length'); p.click('#q'); assert is_open(p); go(p, 'cw'); eq(val(p, 'q'), 'w'); p.evaluate('PakerKlawiatura.close()'); eq(p.evaluate('log'), [True, False]); eq(p.evaluate('history.length'), n)
     # okienko z „Anuluj” na pierwszym miejscu: Gotowe zatwierdza
     p = start(); p.evaluate("document.body.insertAdjacentHTML('beforeend','<dialog id=d><form method=dialog><input id=di><button value=delete>Usuń</button><button value=no>Anuluj</button><button value=ok>OK</button></form></dialog>');d.returnValue='no';d.showModal()"); p.focus('#di'); p.keyboard.press('Enter'); go(p, 'cx'); go(p, 'go'); p.wait_for_timeout(200); eq(p.evaluate('[d.open,d.returnValue,di.value]'), [False, 'ok', 'x'])
+    # telewizor nie widzi pola do pisania (inaczej jego klawiatura zabiera OK), a po wyjściu z pola wszystko wraca
+    p = start(); p.focus('#q'); eq(p.evaluate('q.readOnly'), True); p.keyboard.press('Enter'); go(p, 'cr'); eq(p.evaluate('[q.readOnly,q.value]'), [True, 'r']); p.keyboard.press('Escape'); p.wait_for_timeout(100); p.focus('#a'); p.wait_for_timeout(150); eq(p.evaluate('q.readOnly'), False)
+    p.focus('#q'); p.keyboard.type('mf'); eq(val(p, 'q'), 'rmf')
+    # opcje: przezroczystość, miejsce i układ jak w telefonie; zostają na następny raz
+    p = start(); p.evaluate("document.body.style.background='#bfe3ff'"); box = lambda: p.evaluate(f"(()=>{{const r={KEY}.shadowRoot.querySelector('.p').getBoundingClientRect();return [r.left,r.top,innerWidth-r.right,innerHeight-r.bottom].map(Math.round)}})()")
+    p.focus('#q'); p.keyboard.press('Enter'); alpha = lambda: p.evaluate(f"getComputedStyle({KEY}.shadowRoot.querySelector('.p')).backgroundColor"); assert '0.5)' in alpha(), alpha()
+    if SHOT: p.screenshot(path=SHOT + '/x-start.png')
+    go(p, 'opt'); go(p, 'a+'); go(p, 'a+'); assert '0.3)' in alpha(), alpha(); go(p, 'ptr'); b1 = box(); assert b1[1] < 20 and b1[2] < 20, b1; go(p, 'q1')
+    if SHOT: p.screenshot(path=SHOT + '/x-opcje.png')
+    p.keyboard.press('Escape'); assert is_open(p); eq(sel(p), 'opt'); go(p, 'cw'); go(p, 'cp'); go(p, 'c.'); go(p, 'cp'); go(p, 'cl'); eq(val(p, 'q'), 'wp.pl')
+    if SHOT: p.screenshot(path=SHOT + '/x-qwerty.png')
+    p.keyboard.press('Escape'); p.wait_for_timeout(200); p.keyboard.press('Enter'); assert '0.3)' in alpha() and box()[1] < 20 and p.evaluate(f"{KEY}.shadowRoot.querySelectorAll('.l button').length") == 40
+    x, y = p.evaluate(f"(()=>{{const r={KEY}.shadowRoot.querySelector('.q').getBoundingClientRect();return [r.left+40,r.top+10]}})()"); p.mouse.move(x, y); p.mouse.down(); p.mouse.move(x - 400, y + 400, steps=5); p.mouse.up(); b2 = box(); assert b2[0] < 20 and b2[3] < 20, b2
+    p.evaluate("PakerKlawiatura.key('down');PakerKlawiatura.key('ok')"); assert is_open(p)
     # telefon: klawiatura systemowa zostaje, chiński też
     p = start(touch=True); p.click('#q'); assert not is_open(p); p.focus('#q'); eq(p.get_attribute('#q', 'inputmode'), None); p.keyboard.press('Enter'); assert not is_open(p)
     p = start('zh'); p.focus('#q'); p.keyboard.press('Enter'); assert not is_open(p)
@@ -59,9 +73,9 @@ with sync_playwright() as pw:
     for lang in 'pl en de fr es it pt nl cs sk uk ru tr'.split():
         for size in ((960, 540), (1280, 720), (1920, 1080)):
             p = start(lang, size=size); p.focus('#q'); p.keyboard.press('Enter')
-            for step in ('', 'more'):
-                if step and not p.evaluate(f"!!{KEY}.shadowRoot.querySelector('[data-k=more]')"): continue
-                if step: go(p, step)
+            for step in ('', 'more', 'opt', 'q1', 'back'):
+                if step == 'more' and not p.evaluate(f"!!{KEY}.shadowRoot.querySelector('[data-k=more]')"): continue
+                if step: go(p, 'opt' if step == 'back' else step)
                 bad = p.evaluate(f"(()=>{{const r={KEY}.shadowRoot,k=r.querySelector('.p').getBoundingClientRect();return [k.top<0||k.left<0||k.right>innerWidth||k.bottom>innerHeight,...[...r.querySelectorAll('button')].filter(b=>{{const i=b.firstChild.getBoundingClientRect(),q=b.getBoundingClientRect();return i.width>q.width||q.right>k.right}}).map(b=>b.textContent)].filter(Boolean)}})()"); eq(bad, [])
             if SHOT and size[0] == 960: p.screenshot(path=f'{SHOT}/{lang}.png')
             p.context.close()
