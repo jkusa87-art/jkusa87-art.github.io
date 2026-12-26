@@ -1,0 +1,157 @@
+{
+  "products": [
+    {
+      "id": "paker",
+      "repo": "jkusa87-art/Paker",
+      "tag": "1.8.32",
+      "old_tag": "1.8.31",
+      "win": {
+        "name": "Paker-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.32/Paker-Windows.exe",
+        "size": 51689940,
+        "digest": "sha256:449b1e2234ef0bba3c2d47790635196fa2750c0df88f698e495d9fcab05b18bc"
+      },
+      "old_win": {
+        "name": "Paker-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.31/Paker-Windows.exe",
+        "size": 51710835,
+        "digest": "sha256:9cf3742cea19095a62304beccb0ba08ef9e39f99a0a6f777c5a28782f0f5e660"
+      },
+      "apk": {
+        "name": "Paker-Android.apk",
+        "url": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.32/Paker-Android.apk",
+        "size": 25629553,
+        "digest": "sha256:87ea0a353a28d307e11c380fabcd2301c355badd3fa09dc059405cfb0126e606"
+      },
+      "old_apk": {
+        "name": "Paker-Android.apk",
+        "url": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.31/Paker-Android.apk",
+        "size": 25600881,
+        "digest": "sha256:9c1cb6ce1f6c850b4a52e3db283cfc6c3a79bb4c46cb7f6d3b0eed669e7c28bb"
+      },
+      "package": "io.github.jkusa87art.paker",
+      "uninstall_key": "Paker",
+      "exe": "Paker.exe",
+      "shortcuts": [
+        "Paker.lnk"
+      ],
+      "run_install": true,
+      "assets": [
+        {
+          "name": "paker-1.8.32-1.x86_64.rpm",
+          "url": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.32/paker-1.8.32-1.x86_64.rpm",
+          "size": 43630498,
+          "digest": "sha256:71ae58cbffbe52b39ec28e47e4140635a379862cb7fe4a48a429026e5699fa4f"
+        },
+        {
+          "name": "Paker-1.8.32-linux-x64.tar.gz",
+          "url": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.32/Paker-1.8.32-linux-x64.tar.gz",
+          "size": 43393314,
+          "digest": "sha256:d939550f73cd7e3843fdbcfe1a4e2785d1db59e935ec66b4a329943da711be3b"
+        },
+        {
+          "name": "Paker-1.8.32-macOS-AppleSilicon.zip",
+          "url": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.32/Paker-1.8.32-macOS-AppleSilicon.zip",
+          "size": 46358897,
+          "digest": "sha256:754bd36d67367044dc5fb48e0e405e540b989e165bf8c2717ddb1df41fd0f401"
+        },
+        {
+          "name": "Paker-1.8.32-macOS-Intel.zip",
+          "url": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.32/Paker-1.8.32-macOS-Intel.zip",
+          "size": 47993357,
+          "digest": "sha256:b1c6cddff3ad5e94fda4235ef1311a3e842e8af43a0dc86c4a535d142680e9de"
+        },
+        {
+          "name": "Paker-1.8.32-przenosny.zip",
+          "url": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.32/Paker-1.8.32-przenosny.zip",
+          "size": 64477075,
+          "digest": "sha256:9836d9ce0d7ca21ee21835b6e4c4822a03b19a5c1cbcd24a3f6ddfcf09f6008f"
+        },
+        {
+          "name": "Paker-1.8.32-Store.msix",
+          "url": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.32/Paker-1.8.32-Store.msix",
+          "size": 72020385,
+          "digest": "sha256:670404e5c8401ab874a01c88ae03d81d88403e87a6623069680fc6d2d6cc53c1"
+        },
+        {
+          "name": "Paker-1.8.32-x86_64.AppImage",
+          "url": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.32/Paker-1.8.32-x86_64.AppImage",
+          "size": 40909304,
+          "digest": "sha256:046ba854d41ed115ec2abf1621a0cc992b10378457de3e1b2ab2a2d891f5988d"
+        },
+        {
+          "name": "Paker-1.8.32-x86_64.flatpak",
+          "url": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.32/Paker-1.8.32-x86_64.flatpak",
+          "size": 32666816,
+          "digest": "sha256:e8fb333431d3a4f3c4f5dfbcacf52012562900c054a554d6c852e4e91ccb95be"
+        },
+        {
+          "name": "Paker-1.8.32.apk",
+          "url": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.32/Paker-1.8.32.apk",
+          "size": 25629553,
+          "digest": "sha256:87ea0a353a28d307e11c380fabcd2301c355badd3fa09dc059405cfb0126e606"
+        },
+        {
+          "name": "Paker-Android.apk",
+          "url": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.32/Paker-Android.apk",
+          "size": 25629553,
+          "digest": "sha256:87ea0a353a28d307e11c380fabcd2301c355badd3fa09dc059405cfb0126e606"
+        },
+        {
+          "name": "Paker-iOS.ipa",
+          "url": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.32/Paker-iOS.ipa",
+          "size": 14241691,
+          "digest": "sha256:8bb0656ffa7f1b9872964f1c179c0a72709fe5f582a4eda9371bd5ddb9b8cab0"
+        },
+        {
+          "name": "Paker-Linux.AppImage",
+          "url": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.32/Paker-Linux.AppImage",
+          "size": 40909304,
+          "digest": "sha256:046ba854d41ed115ec2abf1621a0cc992b10378457de3e1b2ab2a2d891f5988d"
+        },
+        {
+          "name": "Paker-macOS-AppleSilicon.dmg",
+          "url": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.32/Paker-macOS-AppleSilicon.dmg",
+          "size": 52193306,
+          "digest": "sha256:1ad3899318078775c7d430950964dbc12a8edce8cd148027eb73516df87fa410"
+        },
+        {
+          "name": "Paker-macOS-Intel.dmg",
+          "url": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.32/Paker-macOS-Intel.dmg",
+          "size": 53450755,
+          "digest": "sha256:a4c7581777b0fa08025eb1947d7f637ad10590b5339140614d31f0742097936e"
+        },
+        {
+          "name": "Paker-Setup-1.8.32.exe",
+          "url": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.32/Paker-Setup-1.8.32.exe",
+          "size": 51689940,
+          "digest": "sha256:449b1e2234ef0bba3c2d47790635196fa2750c0df88f698e495d9fcab05b18bc"
+        },
+        {
+          "name": "Paker-SteamOS.flatpak",
+          "url": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.32/Paker-SteamOS.flatpak",
+          "size": 32666816,
+          "digest": "sha256:e8fb333431d3a4f3c4f5dfbcacf52012562900c054a554d6c852e4e91ccb95be"
+        },
+        {
+          "name": "Paker-Windows.exe",
+          "url": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.32/Paker-Windows.exe",
+          "size": 51689940,
+          "digest": "sha256:449b1e2234ef0bba3c2d47790635196fa2750c0df88f698e495d9fcab05b18bc"
+        },
+        {
+          "name": "paker_1.8.32_amd64.deb",
+          "url": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.32/paker_1.8.32_amd64.deb",
+          "size": 34663576,
+          "digest": "sha256:98388fbef1b37974c503716698bda6126c2464d0e230712b1520e8d9854c9ee4"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "url": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.32/SHA256SUMS.txt",
+          "size": 1624,
+          "digest": "sha256:6e1268373d05f3b5a5ad1288c84ed3856dd045989852f9e6b98435885bdc8979"
+        }
+      ]
+    }
+  ]
+}

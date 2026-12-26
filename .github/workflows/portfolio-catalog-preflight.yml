@@ -1,0 +1,60 @@
+name: Non-game portfolio preflight
+on:
+  push:
+    branches: [external-catalog-portfolio-2026-12-26]
+    paths: ['scripts/portfolio-preflight/**', '.github/workflows/portfolio-catalog-preflight.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows-static:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        group: ["wifi-scanner,disk-tools,partition-tools,ip-scanner","remote,web-browser,mail,phone-link","messengers,keyboard,start-menu,cleaner-pro","system-repair,drivers,hardcheck,phone-backup","iptv,music,video,audio-discs","recorder,termo-s0-40,backup,clouds","file-manager-ai,speedtest,invoices,monitor","downloads,schematics,menedzer"]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Hash, size, Authenticode and Defender without installing
+        shell: pwsh
+        env:
+          PRODUCT_IDS: ${{ matrix.group }}
+        run: ./scripts/portfolio-preflight/windows.ps1
+  windows-install:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        id: ["qr","battery-info","gamepad-calibration","scan","radio","photo","imei","notepad","books","cad"]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Pinned previous and current installer, upgrade, startup and removal
+        shell: pwsh
+        env:
+          PRODUCT_IDS: ${{ matrix.id }}
+          INSTALL_TEST: 'true'
+        run: ./scripts/portfolio-preflight/windows.ps1
+  android-static:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        group: ["wifi-scanner,qr,remote,web-browser","phone-link,keyboard,battery-info,hardcheck","phone-backup,iptv,radio,music","video,audio-discs,photo,recorder","imei,termo-s0-40,notepad,backup","file-manager-ai,speedtest,books,monitor","downloads,cad,schematics,menedzer"]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Hash, verified signature, package and update continuity
+        env:
+          PRODUCT_IDS: ${{ matrix.group }}
+        run: python3 scripts/portfolio-preflight/android.py

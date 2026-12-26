@@ -1,0 +1,27 @@
+name: Non-game portfolio install-only checks
+on:
+  push:
+    branches: [external-catalog-portfolio-2026-12-26]
+    paths: ['scripts/portfolio-install-only/**', '.github/workflows/portfolio-catalog-install-only.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        id: ["wifi-scanner","ip-scanner","hardcheck","audio-discs","backup","file-manager-ai","speedtest","monitor"]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Pinned previous and current installer, upgrade and removal (no app startup)
+        shell: pwsh
+        env:
+          PRODUCT_IDS: ${{ matrix.id }}
+          INSTALL_TEST: 'true'
+        run: ./scripts/portfolio-install-only/windows.ps1

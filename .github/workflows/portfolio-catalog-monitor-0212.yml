@@ -1,0 +1,77 @@
+name: Monitor 0.2.12 independent catalogue verification and Audio synthetic identity gate
+on:
+  push:
+    branches: [external-catalog-portfolio-2026-12-26]
+    paths: ['scripts/portfolio-monitor-0212/**', '.github/workflows/portfolio-catalog-monitor-0212.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  monitor-windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Pinned upgrade, standard-user startup and removal
+        shell: pwsh
+        env:
+          PRODUCT_IDS: monitor
+        run: ./scripts/portfolio-monitor-0212/windows.ps1
+  monitor-android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: APK integrity and signing continuity
+        env:
+          PRODUCT_IDS: monitor
+        run: python3 scripts/portfolio-monitor-0212/android.py
+  monitor-assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 scripts/portfolio-monitor-0212/assets.py
+  monitor-defaults:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: jkusa87-art/Monitor-by-Paker
+          ref: ad1c0df792d4e329677dfb63428f09eaff617d2a
+          persist-credentials: false
+      - name: Verify explicit opt-in, no legacy automatic elevation
+        run: |
+          test "$(git rev-parse HEAD)" = ad1c0df792d4e329677dfb63428f09eaff617d2a
+          node -e "const a=require('assert'),m=require('./shared/core.js'); for(const c of [undefined,{}, {elevate:true},{adminOnStart:'true'},{adminOnStart:1},{adminOnStart:false}]) a.strictEqual(m.adminOnStart(c),false);a.strictEqual(m.adminOnStart({adminOnStart:true}),true);console.log('PASS explicit consent only')"
+          ! grep -qi 'ExecutionPolicy.*Bypass' desktop/engine.js
+          grep -F 'elevate: M.adminOnStart(cfg)' shared/app.js
+  audio-synthetic:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: jkusa87-art/Audio-Discs-by-Paker
+          ref: ec1d875c517ce939df4cf1905f1108cf30be2b97
+          persist-credentials: false
+      - name: Compile pinned helper and run synthetic identity checks only
+        shell: pwsh
+        run: |
+          if ((git rev-parse HEAD) -ne 'ec1d875c517ce939df4cf1905f1108cf30be2b97') { throw 'Wrong source revision' }
+          $csc = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+          $out = Join-Path $env:RUNNER_TEMP 'pakerdisc-test.exe'
+          & $csc /nologo /optimize+ /platform:x64 /target:exe /r:Microsoft.CSharp.dll /out:$out desktop\helper\pakerdisc.cs
+          if ($LASTEXITCODE -ne 0) { throw 'Compile failed' }
+          $result = & $out usb-safety-test
+          if ($LASTEXITCODE -ne 0) { throw 'Synthetic identity test failed' }
+          $parsed = $result | ConvertFrom-Json
+          if (!$parsed.ok -or $parsed.test -ne 'synthetic USB identity only') { throw 'Unexpected test result' }
+          Write-Host 'PASS synthetic USB identity; no disk enumeration, media write, mount, or production guard override'

@@ -1,0 +1,73 @@
+{
+  "products": [
+    {
+      "id": "schematics",
+      "repo": "jkusa87-art/Schematics-by-Paker",
+      "tag": "0.10.18",
+      "old_tag": "0.10.17",
+      "win": {
+        "name": "Schematics-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Schematics-by-Paker/releases/download/v0.10.18/Schematics-Windows.exe",
+        "size": 115410857,
+        "digest": "sha256:3af8911ba0f50227c877722bc4dfd2cd7d34563e7733032d64705547f2667e8b"
+      },
+      "old_win": {
+        "name": "Schematics-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Schematics-by-Paker/releases/download/v0.10.17/Schematics-Windows.exe",
+        "size": 115483908,
+        "digest": "sha256:190d90f0ca70666e1c614b4d63599439b392071dd42f20ce9da6d9eacbdea46e"
+      },
+      "apk": {
+        "name": "Schematics-Android.apk",
+        "url": "https://github.com/jkusa87-art/Schematics-by-Paker/releases/download/v0.10.18/Schematics-Android.apk",
+        "size": 5275066,
+        "digest": "sha256:5c7a3bd6e69b361b7baa2edb4be45bb3f864c044e277028f9a0b74b8abfe8626"
+      },
+      "old_apk": {
+        "name": "Schematics-Android.apk",
+        "url": "https://github.com/jkusa87-art/Schematics-by-Paker/releases/download/v0.10.17/Schematics-Android.apk",
+        "size": 5275066,
+        "digest": "sha256:304770542d04e0894bfdfe8a12f4d6d4e8670efc1d06b6cb7bf6e7d79b71e579"
+      },
+      "package": "io.github.jkusa87art.schematics",
+      "uninstall_key": "PakerSchematics",
+      "exe": "Schematics by Paker.exe",
+      "shortcuts": [
+        "Schematics by Paker.lnk"
+      ],
+      "run_install": true,
+      "assets": [
+        {
+          "name": "Schematics-Android.apk",
+          "url": "https://github.com/jkusa87-art/Schematics-by-Paker/releases/download/v0.10.18/Schematics-Android.apk",
+          "size": 5275066,
+          "digest": "sha256:5c7a3bd6e69b361b7baa2edb4be45bb3f864c044e277028f9a0b74b8abfe8626"
+        },
+        {
+          "name": "Schematics-Linux.AppImage",
+          "url": "https://github.com/jkusa87-art/Schematics-by-Paker/releases/download/v0.10.18/Schematics-Linux.AppImage",
+          "size": 129811395,
+          "digest": "sha256:04934a1731343f169c85ad4aaa7e46bc20ea2b971582ff8b3d9a5f78742c0ea3"
+        },
+        {
+          "name": "Schematics-Setup-0.10.18.exe",
+          "url": "https://github.com/jkusa87-art/Schematics-by-Paker/releases/download/v0.10.18/Schematics-Setup-0.10.18.exe",
+          "size": 115410857,
+          "digest": "sha256:3af8911ba0f50227c877722bc4dfd2cd7d34563e7733032d64705547f2667e8b"
+        },
+        {
+          "name": "Schematics-Windows.exe",
+          "url": "https://github.com/jkusa87-art/Schematics-by-Paker/releases/download/v0.10.18/Schematics-Windows.exe",
+          "size": 115410857,
+          "digest": "sha256:3af8911ba0f50227c877722bc4dfd2cd7d34563e7733032d64705547f2667e8b"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "url": "https://github.com/jkusa87-art/Schematics-by-Paker/releases/download/v0.10.18/SHA256SUMS.txt",
+          "size": 365,
+          "digest": "sha256:cca7260f5dcf6ae45cef243f0ec10a3201f35c795c40236ed3f81c18a0b52131"
+        }
+      ]
+    }
+  ]
+}

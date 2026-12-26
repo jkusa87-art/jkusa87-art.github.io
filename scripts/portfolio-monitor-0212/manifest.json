@@ -1,0 +1,73 @@
+{
+  "products": [
+    {
+      "id": "monitor",
+      "repo": "jkusa87-art/Monitor-by-Paker",
+      "tag": "0.2.12",
+      "old_tag": "0.2.11",
+      "win": {
+        "name": "Monitor-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.12/Monitor-Windows.exe",
+        "size": 83068872,
+        "digest": "sha256:58e83a499fc1e80420394c510908cd926a79e90fa6b981741b3a6a2cb8639244"
+      },
+      "old_win": {
+        "name": "Monitor-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.11/Monitor-Windows.exe",
+        "size": 83056342,
+        "digest": "sha256:8c5010189194c34399577b8291f439e53d04a6a9bd79f62a69ad3cd79f0b8c48"
+      },
+      "apk": {
+        "name": "Monitor-Android.apk",
+        "url": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.12/Monitor-Android.apk",
+        "size": 2118831,
+        "digest": "sha256:fe00b2c8cf6ccda05a8612fe32a05061a0358d527b3035b60c8af7c9d0f53e46"
+      },
+      "old_apk": {
+        "name": "Monitor-Android.apk",
+        "url": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.11/Monitor-Android.apk",
+        "size": 2118747,
+        "digest": "sha256:e7cec6d07a09075063e33902783d2568a197cbf0efafe364f94995ab9e2a131c"
+      },
+      "package": "io.github.jkusa87art.monitor",
+      "uninstall_key": "PakerMonitor",
+      "exe": "Monitor by Paker.exe",
+      "shortcuts": [
+        "Monitor by Paker.lnk"
+      ],
+      "run_install": true,
+      "assets": [
+        {
+          "name": "Monitor-Android.apk",
+          "url": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.12/Monitor-Android.apk",
+          "size": 2118831,
+          "digest": "sha256:fe00b2c8cf6ccda05a8612fe32a05061a0358d527b3035b60c8af7c9d0f53e46"
+        },
+        {
+          "name": "Monitor-Linux.AppImage",
+          "url": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.12/Monitor-Linux.AppImage",
+          "size": 108708196,
+          "digest": "sha256:6f6985a32f6d3d35166b557f20b29eb948bc6a8e0fd7fc76eecbd250aef50eed"
+        },
+        {
+          "name": "Monitor-Setup-0.2.12.exe",
+          "url": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.12/Monitor-Setup-0.2.12.exe",
+          "size": 83068872,
+          "digest": "sha256:58e83a499fc1e80420394c510908cd926a79e90fa6b981741b3a6a2cb8639244"
+        },
+        {
+          "name": "Monitor-Windows.exe",
+          "url": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.12/Monitor-Windows.exe",
+          "size": 83068872,
+          "digest": "sha256:58e83a499fc1e80420394c510908cd926a79e90fa6b981741b3a6a2cb8639244"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "url": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.12/SHA256SUMS.txt",
+          "size": 352,
+          "digest": "sha256:dec2679dae260402e7fb41c00dfb4258a122cfb6ef36a825b785f521b351a26a"
+        }
+      ]
+    }
+  ]
+}

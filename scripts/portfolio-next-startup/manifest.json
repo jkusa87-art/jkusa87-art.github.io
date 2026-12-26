@@ -1,0 +1,77 @@
+{
+  "products": [
+    {
+      "id": "wifi-scanner",
+      "repo": "jkusa87-art/WiFi-Scanner-by-Paker",
+      "tag": "1.1.28",
+      "old_tag": "1.1.27",
+      "win": {
+        "name": "WiFiScanner-Windows.exe",
+        "url": "https://github.com/jkusa87-art/WiFi-Scanner-by-Paker/releases/download/v1.1.28/WiFiScanner-Windows.exe",
+        "size": 82866492,
+        "digest": "sha256:88bf87e3feab20b5d9d4d8be3d7c442ea14c75543d51df0f2b8351d23ef5930c"
+      },
+      "old_win": {
+        "name": "WiFiScanner-Windows.exe",
+        "url": "https://github.com/jkusa87-art/WiFi-Scanner-by-Paker/releases/download/v1.1.27/WiFiScanner-Windows.exe",
+        "size": 82877140,
+        "digest": "sha256:11674804799e34364406a90dc5cf8466b707290f56ca6b999ea28d6a5bfa6822"
+      },
+      "uninstall_key": "PakerWiFiScanner",
+      "exe": "WiFi Scanner by Paker.exe",
+      "shortcuts": [
+        "WiFi Scanner by Paker.lnk"
+      ],
+      "run_install": true
+    },
+    {
+      "id": "ip-scanner",
+      "repo": "jkusa87-art/IP-Scanner-by-Paker",
+      "tag": "0.3.12",
+      "old_tag": "0.3.11",
+      "win": {
+        "name": "IPScanner-Windows.exe",
+        "url": "https://github.com/jkusa87-art/IP-Scanner-by-Paker/releases/download/v0.3.12/IPScanner-Windows.exe",
+        "size": 25672268,
+        "digest": "sha256:1a6f59dbafbb96ae323a853ed8f95c81232020d0b50cf804071b7029ed165b42"
+      },
+      "old_win": {
+        "name": "IPScanner-Windows.exe",
+        "url": "https://github.com/jkusa87-art/IP-Scanner-by-Paker/releases/download/v0.3.11/IPScanner-Windows.exe",
+        "size": 25691349,
+        "digest": "sha256:426162a16c0058273193928674294eea308069039125edc3af844ba44764caa8"
+      },
+      "uninstall_key": "PakerIPScanner",
+      "exe": "PakerIPScanner.exe",
+      "shortcuts": [
+        "IP Scanner by Paker.lnk"
+      ],
+      "run_install": true
+    },
+    {
+      "id": "file-manager-ai",
+      "repo": "jkusa87-art/File-Manager-AI-by-Paker",
+      "tag": "0.13.3",
+      "old_tag": "0.13.2",
+      "win": {
+        "name": "FileManager-Windows.exe",
+        "url": "https://github.com/jkusa87-art/File-Manager-AI-by-Paker/releases/download/v0.13.3/FileManager-Windows.exe",
+        "size": 113208469,
+        "digest": "sha256:0528e3726d45169d9b5aae78aa0f98a0af423eb6ac0d4fde812d9b0a4ca8abb3"
+      },
+      "old_win": {
+        "name": "FileManager-Windows.exe",
+        "url": "https://github.com/jkusa87-art/File-Manager-AI-by-Paker/releases/download/v0.13.2/FileManager-Windows.exe",
+        "size": 113205014,
+        "digest": "sha256:78858827b1ee9c36a2228a0f3cf309e49255c6a3ca54d39b0022abba26f7879e"
+      },
+      "uninstall_key": "PakerFileManager",
+      "exe": "File Manager by Paker.exe",
+      "shortcuts": [
+        "File Manager AI by Paker.lnk",
+        "File Manager by Paker.lnk"
+      ],
+      "run_install": true
+    }
+  ]
+}
