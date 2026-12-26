@@ -236,14 +236,23 @@
   function vItem(v) { // z videos.list
     const s = v.snippet || {};
     return { kind: 'video', id: v.id, title: s.title, ch: s.channelTitle, chId: s.channelId, thumb: best(s.thumbnails), date: s.publishedAt,
-      views: v.statistics && v.statistics.viewCount, dur: v.contentDetails ? dur(v.contentDetails.duration) : '', live: s.liveBroadcastContent === 'live' };
+      views: v.statistics && v.statistics.viewCount, dur: v.contentDetails ? dur(v.contentDetails.duration) : '', live: s.liveBroadcastContent === 'live', tall: !!(v.player && +v.player.embedHeight > +v.player.embedWidth) };
+  }
+  /* Shorts: pionowe do 3 minut i wszystko do minuty. Wymiary podaje odtwarzacz (part=player z maxHeight). */
+  const SHAPE = { maxHeight: 720 }, noShorts = () => store.get('noShorts', true);
+  const isShort = (x) => { if (x.kind !== 'video' || x.live || !x.dur) return x.kind === 'video' && /#shorts?\b/i.test(x.title || ''); const t = secs(x.dur); return t > 0 && (t <= 60 || (t <= 181 && (x.tall || /#shorts?\b/i.test(x.title || '')))); };
+  const full = (l) => (noShorts() ? l.filter((x) => !isShort(x)) : l);
+  /* filmy kanału: lista „UULF” ma same pełne filmy; gdy kanał jej nie ma, zwykła lista wgranych */
+  async function uploads(id, p) {
+    if (noShorts() && !/^UU:/.test(p.pageToken || '')) try { const j = await api('playlistItems', { ...p, playlistId: 'UULF' + id.slice(2) }); if ((j.items || []).length) return j; } catch (e) { if (e.message === 'quota' || e.message === 'expired' || e.message === 'network') throw e; }
+    const j = await api('playlistItems', { ...p, pageToken: (p.pageToken || '').replace(/^UU:/, ''), playlistId: 'UU' + id.slice(2) }); if (j.nextPageToken) j.nextPageToken = 'UU:' + j.nextPageToken; return j;
   }
   async function enrich(items) { // czasy trwania i wyświetlenia (1 jednostka na 50 filmów)
     const ids = items.filter((x) => x.kind === 'video').map((x) => x.id);
     if (!ids.length) return items;
     try {
-      const j = await api('videos', { part: 'snippet,contentDetails,statistics', id: ids.join(','), hl: LANG });
-      const m = {}; (j.items || []).forEach((v) => { m[v.id] = vItem(v); });
+      const m = {}, parts = []; for (let i = 0; i < ids.length; i += 50) parts.push(ids.slice(i, i + 50)); // najwyżej 50 filmów w jednym pytaniu
+      (await Promise.all(parts.map((l) => api('videos', { part: 'snippet,contentDetails,statistics,player', ...SHAPE, id: l.join(','), hl: LANG })))).forEach((j) => (j.items || []).forEach((v) => { m[v.id] = vItem(v); }));
       return items.map((x) => (x.kind === 'video' && m[x.id] ? Object.assign({}, x, m[x.id], { thumb: x.thumb || m[x.id].thumb }) : x));
     } catch (e) { return items; }
   }
@@ -260,7 +269,7 @@
   const WHEN = { day: 1, week: 7, month: 30, year: 365 };
   const SRC = {
     home: (cat) => ({ title: T('Na czasie'), needs: 'api', chips: CATS, chip: cat || '', async page(tok) {
-      const p = { part: 'snippet,contentDetails,statistics', chart: 'mostPopular', regionCode: REGION, maxResults: 50, hl: LANG, pageToken: tok || '' };
+      const p = { part: 'snippet,contentDetails,statistics,player', ...SHAPE, chart: 'mostPopular', regionCode: REGION, maxResults: 50, hl: LANG, pageToken: tok || '' };
       if (cat) p.videoCategoryId = cat;
       const j = await api('videos', p);
       return { items: (j.items || []).map(vItem), next: j.nextPageToken };
@@ -282,14 +291,13 @@
       if (tok) return { items: [] };
       const subs = await allSubs();
       const top = subs.filter((c) => inFolder(c.id)).slice(0, 25);
-      const lists = await Promise.all(top.map((c) => api('playlistItems', { part: 'snippet,contentDetails', playlistId: 'UU' + c.id.slice(2), maxResults: 6 })
+      const lists = await Promise.all(top.map((c) => uploads(c.id, { part: 'snippet,contentDetails', maxResults: 6 })
         .then((j) => j.items || []).catch(() => [])));
       let items = [].concat(...lists).filter((x) => x.contentDetails && x.snippet.title !== 'Private video' && x.snippet.title !== 'Deleted video')
         .map((x) => ({ kind: 'video', id: x.contentDetails.videoId, title: x.snippet.title, ch: x.snippet.channelTitle, chId: x.snippet.channelId, thumb: best(x.snippet.thumbnails), date: x.contentDetails.videoPublishedAt || x.snippet.publishedAt }));
       items.sort((a, b) => String(b.date).localeCompare(String(a.date)));
       items = items.slice(0, 100);
       items = await enrich(items);
-      if (store.get('hideShorts', false)) items = items.filter((x) => !x.dur || secs(x.dur) > 60);
       if (store.get('hideSeen', false)) { const seen = new Set(store.get('history', []).map((x) => x.id)); items = items.filter((x) => !seen.has(x.id)); }
       return { items };
     } }),
@@ -317,7 +325,7 @@
         const ch = c.items && c.items[0];
         if (ch) { chInfo = { id, title: ch.snippet.title, thumb: best(ch.snippet.thumbnails), subs: ch.statistics && !ch.statistics.hiddenSubscriberCount ? ch.statistics.subscriberCount : null, videos: ch.statistics && ch.statistics.videoCount }; renderHead(); }
       }
-      const j = await api('playlistItems', { part: 'snippet,contentDetails', playlistId: 'UU' + id.slice(2), maxResults: 50, pageToken: tok || '' });
+      const j = await uploads(id, { part: 'snippet,contentDetails', maxResults: 50, pageToken: tok || '' });
       const items = (j.items || []).filter((x) => x.contentDetails).map((x) => ({ kind: 'video', id: x.contentDetails.videoId, title: x.snippet.title, ch: x.snippet.channelTitle, chId: id, thumb: best(x.snippet.thumbnails), date: x.contentDetails.videoPublishedAt }));
       return { items: await enrich(items), next: j.nextPageToken };
     } }),
@@ -326,7 +334,7 @@
     later: () => ({ title: T('Do obejrzenia'), local: 'later', note: T('Lista „Do obejrzenia” jest zapisana tylko na tym urządzeniu.'), async page() { return { items: store.get('later', []) }; } }),
   };
   SRC.channelVideos = async (id) => { // nowe filmy kanału (do listy „Więcej filmów”)
-    const j = await api('playlistItems', { part: 'snippet,contentDetails', playlistId: 'UU' + id.slice(2), maxResults: 15 });
+    const j = await uploads(id, { part: 'snippet,contentDetails', maxResults: 15 });
     return enrich((j.items || []).filter((x) => x.contentDetails).map((x) => ({ kind: 'video', id: x.contentDetails.videoId, title: x.snippet.title, ch: x.snippet.channelTitle, chId: id, thumb: best(x.snippet.thumbnails), date: x.contentDetails.videoPublishedAt })));
   };
   let subsCache = null;
@@ -563,7 +571,7 @@
       <label class="srow chk"><input type="checkbox" id="sAp"><span>${T('Autoodtwarzanie następnego z listy')}</span></label>
       <label class="srow chk"><input type="checkbox" id="sCc"><span>${T('Napisy domyślnie włączone')}</span></label>
       <label class="srow chk"><input type="checkbox" id="sSeen"><span>${T('Ukrywaj obejrzane w subskrypcjach')}</span></label>
-      <label class="srow chk"><input type="checkbox" id="sSh"><span>${T('Ukrywaj Shorts (filmy do 1 min)')}</span></label>
+      <label class="srow chk"><input type="checkbox" id="sSh"><span>${T('Ukrywaj Shorts')}</span></label>
       ${consentApi ? `<label class="srow">${T('Okna o plikach cookie')}<select id="sCo">${[['reject', 'Odrzucaj zbędne'], ['accept', 'Akceptuj wszystkie'], ['ask', 'Pytaj za każdym razem']].map(([v, l]) => `<option value="${v}"${store.get('consent', 'reject') === v ? ' selected' : ''}>${T(l)}</option>`).join('')}</select></label>` : ''}
       ${desktop && window.paker.getAdblock ? `<label class="srow chk"><input type="checkbox" id="sAd"><span>${T('Blokada reklam')}</span></label><small id="sAdN" hidden>${T('Zmiana zadziała po ponownym uruchomieniu programu.')}</small>` : ''}
       <hr><button id="sBk">${ICO.link} ${T('Kopia zapasowa list')}</button><button id="sHist">${ICO.trash} ${T('Wyczyść historię')}</button><button id="sLater">${ICO.trash} ${T('Wyczyść „Do obejrzenia”')}</button><button id="sPos">${ICO.trash} ${T('Zapomnij miejsca oglądania')}</button>`;
@@ -571,7 +579,7 @@
     else if (mob) { openSheet('').appendChild(m); m.remove = () => closeLayer(); } else $('.gw').appendChild(m);
     $('#sLang').onchange = (e) => { try { localStorage.setItem('paker-lang', e.target.value); } catch (er) { /* brak */ } location.reload(); };
     $('#sAp').checked = store.get('ap', true); $('#sAp').onchange = (e) => store.set('ap', e.target.checked);
-    [['sCc', 'cc'], ['sSeen', 'hideSeen'], ['sSh', 'hideShorts']].forEach(([el, k]) => { $('#' + el).checked = store.get(k, false); $('#' + el).onchange = (e) => store.set(k, e.target.checked); });
+    [['sCc', 'cc'], ['sSeen', 'hideSeen'], ['sSh', 'noShorts']].forEach(([el, k]) => { $('#' + el).checked = store.get(k, k === 'noShorts'); $('#' + el).onchange = (e) => store.set(k, e.target.checked); });
     if ($('#sCo')) $('#sCo').onchange = (e) => { store.set('consent', e.target.value); consentApi.setConsent(e.target.value); };
     if ($('#sCols')) $('#sCols').onchange = (e) => { store.set('cols', +e.target.value); setCols(); };
     $('#sSl').onchange = (e) => store.set('slang', e.target.value);
@@ -870,9 +878,13 @@
     const generation = listGeneration, source = src;
     const g = $('#grid'); if (g && !items.length) g.innerHTML = tv ? `<div class="empty"><div class="spin"></div></div>` : `<div class="sk"><i></i><u></u><u></u></div>`.repeat(8);
     try {
-      const r = await source.page(nextTok);
-      if (generation !== listGeneration) return false;
-      items = items.concat(r.items || []); nextTok = (r.items || []).length ? r.next || null : null;
+      const mine = source.local || ['playlist', 'liked', 'playlists'].includes(view.name); // własnych list nie przesiewamy
+      for (let n = 0; n < 4; n++) {
+        const r = await source.page(nextTok);
+        if (generation !== listGeneration) return false;
+        const got = mine ? r.items || [] : full(r.items || []); items = items.concat(got); nextTok = (r.items || []).length ? r.next || null : null;
+        if (!nextTok || got.length >= 9 || view.name === 'search') break; // same Shorts na stronie: bierzemy następną (szukanie jest drogie, więc nie)
+      }
     } catch (e) {
       if (generation !== listGeneration) return false;
       const m = e.message === 'quota' ? T('Dzienny limit zapytań do YouTube został wyczerpany. Spróbuj jutro.') + ' ' + T('Możesz nadal wkleić link do filmu w polu wyszukiwania.')
@@ -1195,7 +1207,7 @@
     const i = ctx ? ctx.findIndex((x) => x.id === id) : -1;
     let list = store.get('queue', []).concat(i >= 0 ? ctx.slice(i + 1) : []);
     const show = () => {
-      const seen = new Set([id]); list = list.filter((x) => x.kind === 'video' && !seen.has(x.id) && seen.add(x.id)).slice(0, 40);
+      const seen = new Set([id]); list = full(list).filter((x) => x.kind === 'video' && !seen.has(x.id) && seen.add(x.id)).slice(0, 40);
       el.innerHTML = list.map((x, k) => (tv ? TV.card : feedCard)(x, k)).join(''); bindCards(el, () => list); loadAvatars();
       if (!nextOf(id) && list.length) ctx = [slim(curVideo)].concat(list);
     };
