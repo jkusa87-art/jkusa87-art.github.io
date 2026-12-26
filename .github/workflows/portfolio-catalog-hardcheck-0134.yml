@@ -1,0 +1,57 @@
+name: HardCheck 0.1.34 independent catalogue preflight
+on:
+  push:
+    branches: [external-catalog-portfolio-2026-12-26]
+    paths: ['scripts/portfolio-hardcheck-0134/**', '.github/workflows/portfolio-catalog-hardcheck-0134.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Pinned upgrade, application startup and removal with existing WebView2
+        shell: pwsh
+        env:
+          PRODUCT_IDS: hardcheck
+          INSTALL_TEST: 'true'
+        run: ./scripts/portfolio-hardcheck-0134/windows.ps1
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: APK integrity and signing continuity
+        env:
+          PRODUCT_IDS: hardcheck
+        run: python3 scripts/portfolio-hardcheck-0134/android.py
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 scripts/portfolio-hardcheck-0134/assets.py
+  fallback:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: jkusa87-art/HardCheck-by-Paker
+          ref: 615e0a340404397c08712d9b956ca398de71b95f
+          persist-credentials: false
+      - name: Controlled mock fallback, no downloaded code execution
+        shell: pwsh
+        run: |
+          if ((git rev-parse HEAD) -ne '615e0a340404397c08712d9b956ca398de71b95f') { throw 'Wrong source revision' }
+          node tests/installer-webview2.test.cjs
+          if ($LASTEXITCODE -ne 0) { throw 'Source guard failed' }
+          ./tests/webview2-verify.ps1

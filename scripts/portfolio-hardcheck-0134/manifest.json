@@ -1,0 +1,61 @@
+{
+  "products": [
+    {
+      "id": "hardcheck",
+      "repo": "jkusa87-art/HardCheck-by-Paker",
+      "tag": "0.1.34",
+      "old_tag": "0.1.33",
+      "win": {
+        "name": "HardCheck-Windows.exe",
+        "url": "https://github.com/jkusa87-art/HardCheck-by-Paker/releases/download/v0.1.34/HardCheck-Windows.exe",
+        "size": 2804071,
+        "digest": "sha256:b75c033b9f44714922f1df13b630878248539baeced36271c8c3e867d1ff0677"
+      },
+      "old_win": {
+        "name": "HardCheck-Windows.exe",
+        "url": "https://github.com/jkusa87-art/HardCheck-by-Paker/releases/download/v0.1.33/HardCheck-Windows.exe",
+        "size": 2806279,
+        "digest": "sha256:8f85eacb8ebc4a5771610330f1f3842d54bd5aab1f9177559680d5b67ec35601"
+      },
+      "apk": {
+        "name": "HardCheck-Android.apk",
+        "url": "https://github.com/jkusa87-art/HardCheck-by-Paker/releases/download/v0.1.34/HardCheck-Android.apk",
+        "size": 1685449,
+        "digest": "sha256:e77dc4fbecd9ace59fdfe0deb16ad49033d8ba00056aa1a98d4dc9003f090206"
+      },
+      "old_apk": {
+        "name": "HardCheck-Android.apk",
+        "url": "https://github.com/jkusa87-art/HardCheck-by-Paker/releases/download/v0.1.33/HardCheck-Android.apk",
+        "size": 1685449,
+        "digest": "sha256:2b7992475c77775a53df0537bbedb39c7f7ae9233e267489e44f3f4ae0a9b746"
+      },
+      "package": "io.github.jkusa87art.hardcheck",
+      "uninstall_key": "PakerHardCheck",
+      "exe": "HardCheck.exe",
+      "shortcuts": [
+        "HardCheck by Paker.lnk"
+      ],
+      "run_install": true,
+      "assets": [
+        {
+          "name": "HardCheck-Android.apk",
+          "url": "https://github.com/jkusa87-art/HardCheck-by-Paker/releases/download/v0.1.34/HardCheck-Android.apk",
+          "size": 1685449,
+          "digest": "sha256:e77dc4fbecd9ace59fdfe0deb16ad49033d8ba00056aa1a98d4dc9003f090206"
+        },
+        {
+          "name": "HardCheck-Windows.exe",
+          "url": "https://github.com/jkusa87-art/HardCheck-by-Paker/releases/download/v0.1.34/HardCheck-Windows.exe",
+          "size": 2804071,
+          "digest": "sha256:b75c033b9f44714922f1df13b630878248539baeced36271c8c3e867d1ff0677"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "url": "https://github.com/jkusa87-art/HardCheck-by-Paker/releases/download/v0.1.34/SHA256SUMS.txt",
+          "size": 176,
+          "digest": "sha256:10071683aa38064ea15a09e9679087bd121f82d312061c5e72ec43e27ce29349"
+        }
+      ]
+    }
+  ]
+}
