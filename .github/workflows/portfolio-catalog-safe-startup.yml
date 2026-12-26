@@ -1,0 +1,26 @@
+name: Non-game portfolio verified startup smoke (Backup and Speedtest)
+on:
+  push:
+    branches: [external-catalog-portfolio-2026-12-26]
+    paths: ['scripts/portfolio-safe-startup/**', '.github/workflows/portfolio-catalog-safe-startup.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        id: [backup, speedtest]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Pinned upgrade, application startup and removal
+        shell: pwsh
+        env:
+          PRODUCT_IDS: ${{ matrix.id }}
+          INSTALL_TEST: 'true'
+        run: ./scripts/portfolio-safe-startup/windows.ps1

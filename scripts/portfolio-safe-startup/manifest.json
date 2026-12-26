@@ -1,0 +1,53 @@
+{
+  "scope": "Two public candidate releases. Window startup only after old-to-new upgrade; disposable hosted Windows with Defender and executable-specific firewall blocks. No user data, measurement or backup job.",
+  "products": [
+    {
+      "id": "backup",
+      "repo": "jkusa87-art/Backup-by-Paker",
+      "tag": "0.1.18",
+      "old_tag": "0.1.17",
+      "win": {
+        "name": "Backup-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Backup-by-Paker/releases/download/v0.1.18/Backup-Windows.exe",
+        "size": 82014101,
+        "digest": "sha256:a48418d07b5d9fcbdaefcc5aa020d270f0323ea2041591aa35d6e73a68b46ec2"
+      },
+      "old_win": {
+        "name": "Backup-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Backup-by-Paker/releases/download/v0.1.17/Backup-Windows.exe",
+        "size": 82035744,
+        "digest": "sha256:59b7e61c908fb4d4af58aa64bec38e8aacb0cddcefe2432c27430751548c9681"
+      },
+      "uninstall_key": "PakerBackup",
+      "exe": "Backup by Paker.exe",
+      "shortcuts": [
+        "Backup by Paker.lnk"
+      ],
+      "run_install": true
+    },
+    {
+      "id": "speedtest",
+      "repo": "jkusa87-art/Speedtest-by-Paker",
+      "tag": "0.2.12",
+      "old_tag": "0.2.11",
+      "win": {
+        "name": "Speedtest-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Speedtest-by-Paker/releases/download/v0.2.12/Speedtest-Windows.exe",
+        "size": 81937799,
+        "digest": "sha256:30e703bf35dc7a75e4ba818bb1c9f5e6f0b950d1f206863df99a15af1e20c2f3"
+      },
+      "old_win": {
+        "name": "Speedtest-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Speedtest-by-Paker/releases/download/v0.2.11/Speedtest-Windows.exe",
+        "size": 81962439,
+        "digest": "sha256:f4db35f4dd4ccf126ced0c27252a64d5da44ce274a6bbb03c96f336da9edd0f4"
+      },
+      "uninstall_key": "PakerSpeedtest",
+      "exe": "Speedtest by Paker.exe",
+      "shortcuts": [
+        "Speedtest by Paker.lnk"
+      ],
+      "run_install": true
+    }
+  ]
+}
