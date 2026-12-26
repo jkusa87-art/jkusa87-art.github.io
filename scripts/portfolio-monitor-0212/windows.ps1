@@ -100,21 +100,61 @@ try {
   $admins = Get-LocalGroup -SID 'S-1-5-32-544'
   if (@(Get-LocalGroupMember -Group $admins | Where-Object { $_.SID -eq $account.SID }).Count) { throw 'Unexpected administrator membership' }
   $credential = [pscredential]::new("$env:COMPUTERNAME\$user",$password)
-  $process = Start-Process -FilePath $exe -Credential $credential -LoadUserProfile -WorkingDirectory $location -PassThru
-  $running = $null
-  for ($i=0; $i -lt 30; $i++) {
+  # Observe the window from the same standard-user desktop as the process, rather
+  # than relying on cross-account Get-Process.MainWindowHandle in the runner.
+  $probeDir = Join-Path $dir 'probe'
+  New-Item -ItemType Directory -Force $probeDir | Out-Null
+  $acl = Get-Acl -LiteralPath $probeDir
+  $acl.AddAccessRule([Security.AccessControl.FileSystemAccessRule]::new($account.SID,'Modify','ContainerInherit,ObjectInherit','None','Allow'))
+  Set-Acl -LiteralPath $probeDir -AclObject $acl
+  $resultFile = Join-Path $probeDir 'result.txt'
+  $probe = @'
+$ErrorActionPreference = 'Stop'
+$exitCode = 1
+try {
+  $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
+  $principal = [Security.Principal.WindowsPrincipal]::new($identity)
+  if ($principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) { throw 'Unexpected administrator token' }
+  if ($identity.User.Value -ne '__SID__') { throw 'Unexpected user token' }
+  $profile = [Environment]::GetFolderPath('UserProfile')
+  if (!$profile -or $profile -eq '__RUNNER_PROFILE__') { throw 'Standard-user profile not isolated' }
+  $env:USERPROFILE = $profile
+  $env:APPDATA = Join-Path $profile 'AppData\Roaming'
+  $env:LOCALAPPDATA = Join-Path $profile 'AppData\Local'
+  foreach ($d in @($env:APPDATA,$env:LOCALAPPDATA,(Join-Path $profile 'Desktop'))) { New-Item -ItemType Directory -Force $d | Out-Null }
+  $exe = '__APP_EXE__'
+  $p = Start-Process -FilePath $exe -WorkingDirectory (Split-Path -Parent $exe) -PassThru
+  $win = @()
+  for ($i=0; $i -lt 45; $i++) {
     Start-Sleep -Seconds 1
-    $running = @(Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.Path -and $_.Path.Equals($exe,[StringComparison]::OrdinalIgnoreCase) -and $_.MainWindowHandle -ne 0 })
-    if ($running.Count) { break }
+    $win = @(Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.Path -and $_.Path.Equals($exe,[StringComparison]::OrdinalIgnoreCase) -and $_.MainWindowHandle -ne 0 })
+    if ($win.Count) { break }
+    if ($p.HasExited) { throw ('Startup process exited: '+$p.ExitCode) }
   }
-  if (!$running.Count) { throw 'No installed application window observed' }
-  foreach ($item in $running) {
-    $record = Get-CimInstance Win32_Process -Filter "ProcessId=$($item.Id)"
-    $owner = Invoke-CimMethod -InputObject $record -MethodName GetOwner
-    if ($owner.ReturnValue -ne 0 -or $owner.User -ne $user) { throw 'App not running under isolated standard account' }
-  }
+  if (!$win.Count) { throw 'Same-user observer did not find application window' }
   Start-Sleep -Seconds 5
-  if (!(@(Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.Path -and $_.Path.Equals($exe,[StringComparison]::OrdinalIgnoreCase) -and $_.MainWindowHandle -ne 0 }).Count)) { throw 'Application window did not persist' }
+  $win = @(Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.Path -and $_.Path.Equals($exe,[StringComparison]::OrdinalIgnoreCase) -and $_.MainWindowHandle -ne 0 })
+  if (!$win.Count) { throw 'Application window did not persist' }
+  Set-Content -LiteralPath '__RESULT__' -Value ('PASS non-administrator token, persistent application window; PID=' + $win[0].Id)
+  $exitCode = 0
+} catch {
+  Set-Content -LiteralPath '__RESULT__' -Value ('FAIL ' + $_.Exception.Message)
+}
+exit $exitCode
+'@
+  $probe = $probe.Replace('__SID__',$account.SID.Value).Replace('__RUNNER_PROFILE__',$env:USERPROFILE.Replace("'","''")).Replace('__APP_EXE__',$exe.Replace("'","''")).Replace('__RESULT__',$resultFile.Replace("'","''"))
+  $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($probe))
+  $shell = (Get-Command powershell.exe -ErrorAction Stop).Source
+  $observer = Start-Process -FilePath $shell -Credential $credential -LoadUserProfile -ArgumentList "-NoProfile -NonInteractive -EncodedCommand $encoded" -WorkingDirectory $location -PassThru
+  if (!$observer.WaitForExit(90000)) { $observer.Kill(); throw 'Standard-user observer timed out' }
+  if (!(Test-Path -LiteralPath $resultFile)) { throw 'Observer did not write a result; check desktop/profile availability' }
+  $resultText = (Get-Content -LiteralPath $resultFile -Raw).Trim()
+  Write-Host $resultText
+  if ($observer.ExitCode -ne 0 -or $resultText -notmatch '^PASS non-administrator token, persistent application window; PID=(\d+)$') { throw 'Standard-user startup not verified' }
+  $record = Get-CimInstance Win32_Process -Filter "ProcessId=$($Matches[1])"
+  if (!$record) { throw 'Observed app process no longer running' }
+  $owner = Invoke-CimMethod -InputObject $record -MethodName GetOwner
+  if ($owner.ReturnValue -ne 0 -or $owner.User -ne $user) { throw 'App not running under isolated standard account' }
   if (@(Compare-Object $driversBefore (DriverSnapshot)).Count) { throw 'Driver inventory changed at startup' }
   if (@(Get-CimInstance Win32_Process | Where-Object { $_.Name -in @('winget.exe','consent.exe') }).Count) { throw 'Unexpected installer/elevation prompt' }
   Write-Host 'Standard account app window observed; no driver installation, no benchmark or physical-media action requested'
