@@ -191,13 +191,34 @@ window.PakerVideoTv = function (C) {
       <div hidden><button id="wLater"></button><button id="wQ"></button><button id="wCast"></button><button id="wSleep"></button><button id="wCopy"></button><button id="wYt"></button><select id="wRate">${[0.5, 0.75, 1, 1.25, 1.5, 1.75, 2].map((r) => `<option value="${r}"${store.get('rate', 1) === r ? ' selected' : ''}>${r}×</option>`).join('')}</select><span id="vs"></span><span id="vd"></span></div></div>`;
   }
   function watchBind() {
-    target = null; const w = $('#watch');
+    target = null; const w = $('#watch'); stalls = []; mark = null; lastSt = -1; calm = Date.now() + 8000; new MutationObserver(fit).observe(w, { attributes: true, attributeFilter: ['class'] }); fit();
     $('#tvPlay').onclick = toggle; $('#tvBar').onclick = toggle; $('#tvNext').onclick = () => C.playNext();
     $('#tvPrev').onclick = () => { try { if (P().getCurrentTime() > 5 || !C.prev()) P().seekTo(0, true); else C.playItem(C.prev()); } catch (e) { /* odtwarzacz niegotowy */ } };
     $('#tvCh').onclick = () => { const v = C.video(); if (v.chId) { want = 'main'; C.go('channel', v.chId); } };
     $('#tvLater').onclick = () => { C.toggleLater(C.video()); $('#tvLater').innerHTML = C.inLater(C.video().id) ? ICO.check : ICO.later; };
     $('#tvRate').onclick = () => { const s = $('#wRate'); pick(s); const o = over(); if (o) { const f = o.onclick; o.onclick = (e) => { f(e); $('#tvRate').textContent = s.value + '×'; focus($('#tvRate')); }; } };
     w.classList.add('on'); focus($('#tvPlay')); poke(); C.renderNext();
+  }
+  /* Obraz ma stały rozmiar, a do ekranu dopasowuje go samo powiększenie. YouTube dobiera jakość do rozmiaru odtwarzacza,
+     więc pasek sterowania nie zmienia już jakości w środku filmu, a słabszy telewizor nie dostaje pełnej rozdzielczości, z którą nie nadąża. */
+  const Q = [360, 480, 720, 1080]; let low = 720, stalls = [], lastSt = -1, calm = 0, mark = null;
+  const quality = () => { const q = +store.get('tvq', 0); return Q.includes(q) ? q : low; };
+  function fit() {
+    const w = $('#watch.tvw'); if (!w) return;
+    const h = Math.min(innerHeight, quality() / (devicePixelRatio || 1)), pw = Math.round(h * 16 / 9), ph = Math.round(h), free = innerHeight - (w.classList.contains('on') ? w.classList.contains('more') ? 300 : 176 : 0), s = Math.min(innerWidth / pw, free / ph);
+    const css = { '--pw': pw + 'px', '--ph': ph + 'px', '--fit': `translate(${(innerWidth - pw * s) / 2}px,${(free - ph * s) / 2}px) scale(${s})` };
+    Object.keys(css).forEach((k) => { if (w.style.getPropertyValue(k) !== css[k]) w.style.setProperty(k, css[k]); });
+  }
+  addEventListener('resize', fit);
+  /* film staje: trzy razy w półtorej minuty znaczy, że łącze albo telewizor nie nadąża – schodzimy o stopień niżej */
+  function smooth(st) {
+    const t = Date.now(), now = P().getCurrentTime() || 0, was = lastSt; lastSt = st;
+    if (target != null || document.hidden || (st !== 1 && st !== 3)) { mark = null; calm = t + 4000; return; }
+    let bad = was === 1 && st === 3;
+    if (st === 1) { if (!mark) mark = [t, now]; else if (t - mark[0] >= 2000) { if (now - mark[1] < (t - mark[0]) / 1000 * 0.4 * store.get('rate', 1)) bad = true; mark = [t, now]; } } else mark = null;
+    if (!bad || t < calm) return; stalls = stalls.filter((x) => t - x < 90000).concat(t);
+    const i = Q.indexOf(low); if (stalls.length < 3 || +store.get('tvq', 0) || i < 1) return;
+    low = Q[i - 1]; stalls = []; calm = t + 15000; fit(); C.toast(T('Niższa jakość, żeby film się nie zacinał.'));
   }
   function toggle() { if (!can()) return; try { if (playing()) P().pauseVideo(); else P().playVideo(); } catch (e) { /* odtwarzacz niegotowy */ } setTimeout(tick, 150); }
   function poke() { hideAt = Date.now() + 5000; }
@@ -227,6 +248,7 @@ window.PakerVideoTv = function (C) {
       const len = P().getDuration() || 0, now = target == null ? P().getCurrentTime() || 0 : target, st = P().getPlayerState();
       $('#tvA').textContent = clock(now); $('#tvZ').textContent = len ? clock(len) : ''; $('#tvBar u').style.width = (len ? Math.min(100, now / len * 100) : 0) + '%';
       const b = $('#tvPlay'), p = playing(); if (b.dataset.p !== String(p)) { b.dataset.p = String(p); b.innerHTML = p ? I.pause : I.play; }
+      smooth(st);
       const w = $('#watch');
       if (st === 1 && w.classList.contains('on') && !w.classList.contains('more') && !over() && Date.now() > hideAt) hide();
       if (st === 0 && !w.classList.contains('on')) show($('#tvNext'));

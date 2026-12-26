@@ -70,7 +70,9 @@ html.tv .tvset select:focus,html.tv .tvset input:focus{outline:none}
 /* film: cały ekran; po naciśnięciu pilota obraz się zmniejsza, a pod nim pokazuje się sterowanie (nic nie zasłania filmu) */
 .tvw{position:fixed;top:0;left:0;right:0;bottom:0;z-index:50;background:#000;--h:0px}
 .tvw.on{--h:176px}.tvw.on.more{--h:300px}
-html.tv .tvw .pbox{position:absolute;left:0;right:0;top:0;bottom:var(--h);border-radius:0;max-width:none;width:auto!important;height:auto!important;transition:bottom .2s}
+/* odtwarzacz nie zmienia rozmiaru, tylko powiększenie (tv.js: fit) */
+html.tv .tvw .pbox{position:absolute;left:0;right:0;top:0;bottom:0;border-radius:0;max-width:none;width:auto!important;height:auto!important;overflow:hidden}
+html.tv .tvw #player{position:absolute;left:0;top:0;width:var(--pw,100%)!important;height:var(--ph,100%)!important;transform:var(--fit,none);transform-origin:0 0;transition:transform .2s}
 #tvq{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none}
 .tvp{position:absolute;left:0;right:0;bottom:0;height:var(--h);overflow:hidden;padding:0 36px;transition:height .2s;background:#0f0f0f}
 .tvt{display:flex;align-items:baseline;gap:14px;padding-top:9px}

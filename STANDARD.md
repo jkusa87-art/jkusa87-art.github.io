@@ -310,6 +310,7 @@ Każdy program, w którym ludzie dostają wiadomości albo linki z zewnątrz (po
 Każdy program na Androida i w przeglądarce ma się dać obsłużyć samym pilotem (strzałki, OK, Wstecz).
 
 - Strony i programy w WebView: `wspolne/paker-pilot.js`, dołączany do `paker-ads.js` przez `python3 scripts/pilot.py`. Strona, która sama używa strzałek (gry), ma `<html data-pilot="after">`; okno, które musi mieć wszystkie klawisze – `data-keys`; program z własną obsługą pilota – `<html class="tv">`.
+- Klawiatura na telewizorze: `wspolne/paker-klawiatura.js` (litery od a do z pod strzałkami, jak w Całe Twoje Wideo), rozsyłana razem z pilotem. OK na polu tekstowym ją otwiera, Wstecz zamyka; program dostaje zwykłe `input`, `change` i Enter. Pole wyłącza `data-klawiatura="off"`. Program, który sam słucha `popstate`, pomija zdarzenie, gdy `PakerKlawiatura.busy`. Test: `python3 tests/test_klawiatura.py`.
 - Programy natywne: `wspolne/PakerPilot.kt` albo `wspolne/PakerPilot.cs`.
 - Zaznaczony element ma pomarańczową ramkę. Karta z własnymi przyciskami nie może ich zasłaniać przed pilotem.
 - Manifest: `LEANBACK_LAUNCHER`, `android:banner` (`scripts/baner_tv.py`), `touchscreen` i `leanback` z `required="false"`.

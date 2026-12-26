@@ -567,6 +567,7 @@
     const m = document.createElement('div'); m.className = 'menu setm';
     m.innerHTML = `<label class="srow">${T('Język')}<select id="sLang">${Object.keys(I.NAMES).map((c) => `<option value="${c}"${c === LANG ? ' selected' : ''}>${I.NAMES[c]}</option>`).join('')}</select></label>
       <label class="srow">${T('Język wyników wyszukiwania')}<select id="sSl"><option value="">${T('Jak język programu')}</option>${Object.keys(I.NAMES).map((c) => `<option value="${c}"${store.get('slang', '') === c ? ' selected' : ''}>${I.NAMES[c]}</option>`).join('')}</select></label>
+      ${tv ? `<label class="srow">${T('Jakość filmu')}<select id="sTvq"><option value="0">${T('Automatycznie')}</option>${[1080, 720, 480].map((n) => `<option value="${n}"${+store.get('tvq', 0) === n ? ' selected' : ''}>${n}p</option>`).join('')}</select></label>` : ''}
       ${tv ? '' : `<label class="srow">${T('Filmy w rzędzie')}<select id="sCols"><option value="0">${T('Automatycznie')}</option>${[1, 2, 3, 4, 5, 6, 7, 8].map((n) => `<option value="${n}"${store.get('cols', 0) === n ? ' selected' : ''}>${n}</option>`).join('')}</select></label>`}
       <label class="srow chk"><input type="checkbox" id="sAp"><span>${T('Autoodtwarzanie następnego z listy')}</span></label>
       <label class="srow chk"><input type="checkbox" id="sCc"><span>${T('Napisy domyślnie włączone')}</span></label>
@@ -581,6 +582,7 @@
     $('#sAp').checked = store.get('ap', true); $('#sAp').onchange = (e) => store.set('ap', e.target.checked);
     [['sCc', 'cc'], ['sSeen', 'hideSeen'], ['sSh', 'noShorts']].forEach(([el, k]) => { $('#' + el).checked = store.get(k, k === 'noShorts'); $('#' + el).onchange = (e) => store.set(k, e.target.checked); });
     if ($('#sCo')) $('#sCo').onchange = (e) => { store.set('consent', e.target.value); consentApi.setConsent(e.target.value); };
+    if ($('#sTvq')) $('#sTvq').onchange = (e) => store.set('tvq', +e.target.value);
     if ($('#sCols')) $('#sCols').onchange = (e) => { store.set('cols', +e.target.value); setCols(); };
     $('#sSl').onchange = (e) => store.set('slang', e.target.value);
     $('#sBk').onclick = () => { m.remove(); openBackup(); };
@@ -1376,7 +1378,7 @@
 
   /* ====================== telewizor ====================== */
   if (tv) TV = window.PakerVideoTv({
-    $, esc, T, ICO, store, clock, LANG, NAME, go, signedIn, signIn, signOut, openSettings, bindCards, fetchMore, playNext, posOf, inLater, toggleLater, renderNext,
+    $, esc, T, ICO, store, clock, LANG, NAME, toast, go, signedIn, signIn, signOut, openSettings, bindCards, fetchMore, playNext, posOf, inLater, toggleLater, renderNext,
     search: runSearch, localVideos: deviceVideos, openLocal: () => nativeCall('openLocal'),
     view: () => view, src: () => src || {}, items: () => items, key: () => curKey, more: () => !!nextTok && !loading, busy: () => loading, chInfo: () => chInfo, profile: () => profile, player: () => player, video: () => curVideo, subs: () => subsCache || [],
     prev: () => { const i = ctx ? ctx.findIndex((x) => x.id === curVideo.id) : -1; return i > 0 ? ctx[i - 1] : null; }, playItem: (x) => openItem(x, ctx),
