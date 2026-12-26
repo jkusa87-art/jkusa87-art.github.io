@@ -65,16 +65,32 @@ with sync_playwright() as pw:
     p.keyboard.press('Escape'); assert is_open(p); eq(sel(p), 'opt'); go(p, 'cw'); go(p, 'cp'); go(p, 'c.'); go(p, 'cp'); go(p, 'cl'); eq(val(p, 'q'), 'wp.pl')
     if SHOT: p.screenshot(path=SHOT + '/x-qwerty.png')
     p.keyboard.press('Escape'); p.wait_for_timeout(200); p.keyboard.press('Enter'); assert '0.3)' in alpha() and box()[1] < 20 and p.evaluate(f"{KEY}.shadowRoot.querySelectorAll('.r').length") == 4
-    x, y = p.evaluate(f"(()=>{{const r={KEY}.shadowRoot.querySelector('.q').getBoundingClientRect();return [r.left+40,r.top+10]}})()"); p.mouse.move(x, y); p.mouse.down(); p.mouse.move(x - 400, y + 400, steps=5); p.mouse.up(); b2 = box(); assert b2[0] < 20 and b2[3] < 20, b2
+    x, y = p.evaluate(f"(()=>{{const r={KEY}.shadowRoot.querySelector('.q').getBoundingClientRect();return [r.left+40,r.top+10]}})()"); p.mouse.move(x, y); p.mouse.down(); p.mouse.move(x - 400, y + 400, steps=5); p.mouse.up(); b2 = box(); assert b2[2] > 300 and b2[1] > b1[1], b2; saved = b2; p.keyboard.press('Escape'); p.wait_for_timeout(200); p.keyboard.press('Enter'); eq(box(), saved) # zostaje dokładnie tam, gdzie je puszczono
     p.evaluate("PakerKlawiatura.key('down');PakerKlawiatura.key('ok')"); assert is_open(p)
     # domyślny układ jak w telefonie: cztery rzędy, cyfry i znaki na osobnych stronach, polskie litery
     p = start(q=None); p.evaluate("document.body.style.background='#bfe3ff'"); p.focus('#q'); p.keyboard.press('Enter'); eq(sel(p), 'ca'); eq(p.evaluate(f"[...{KEY}.shadowRoot.querySelectorAll('.r')].map(r=>r.textContent)")[:3], ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'])
     if SHOT: p.screenshot(path=SHOT + '/q-abc.png')
-    go(p, 'up'); go(p, 'cp'); go(p, 'cs'); go(p, 'more'); go(p, 'cż')
-    if SHOT: p.screenshot(path=SHOT + '/q-more.png')
-    go(p, 'set'); go(p, 'more'); go(p, 'more'); go(p, 'c '); go(p, 'set'); go(p, 'c4'); go(p, 'c@')
+    eq(p.evaluate(f"[...{KEY}.shadowRoot.querySelectorAll('.h button')].slice(1).map(r=>r.textContent).join('')"), 'ąćęłńóśźż'); eq(p.evaluate(f"[...{KEY}.shadowRoot.querySelectorAll('.r:last-child button')].map(r=>r.getAttribute('data-k'))"), ['set', 'emo', 'c,', 'c ', 'c.', 'go'])
+    go(p, 'up'); go(p, 'cp'); go(p, 'cs'); go(p, 'cż'); go(p, 'c '); go(p, 'set'); go(p, 'c4'); go(p, 'c@')
     if SHOT: p.screenshot(path=SHOT + '/q-123.png')
-    go(p, 'set'); go(p, 'c€'); go(p, 'abc'); go(p, 'c.'); go(p, 'cl'); go(p, 'del'); go(p, 'go'); p.wait_for_timeout(200); eq(val(p, 'q'), 'Psż 4@€.'); assert not is_open(p)
+    go(p, 'set'); go(p, 'c€'); go(p, 'abc'); go(p, 'c.'); go(p, 'cl'); go(p, 'del'); eq(val(p, 'q'), 'Psż 4@€.')
+    # emoji i przytrzymany OK: odmiany litery na pasku
+    go(p, 'emo'); go(p, 'c🎄'); eq(val(p, 'q'), 'Psż 4@€.🎄')
+    if SHOT: p.screenshot(path=SHOT + '/q-emoji.png')
+    go(p, 'del'); go(p, 'abc')
+    def hold(k):
+        go(p, k); p.keyboard.press('Backspace'); p.keyboard.down('Enter'); p.wait_for_timeout(500); p.keyboard.down('Enter'); p.keyboard.down('Enter'); p.keyboard.up('Enter')
+    hold('cz'); eq(sel(p), 'vż' if sel(p) == 'vż' else 'vź')
+    if SHOT: p.screenshot(path=SHOT + '/q-hold.png')
+    go(p, 'vż'); eq(sel(p), 'cz'); hold('c.'); go(p, 'v?'); hold('cl'); eq(sel(p), 'vł'); p.keyboard.press('Escape'); assert is_open(p); eq(val(p, 'q'), 'Psż 4@€.ż?l')
+    # przenoszenie pilotem
+    p2 = "(()=>{const r=%s.shadowRoot.querySelector('.p').getBoundingClientRect();return [r.left,r.top]})()" % KEY; go(p, 'opt'); a = p.evaluate(p2); go(p, 'mv')
+    if SHOT: p.screenshot(path=SHOT + '/q-opcje.png')
+    for d in ('ArrowRight', 'ArrowRight', 'ArrowUp'): p.keyboard.press(d)
+    c = p.evaluate(p2); assert c[0] > a[0] + 30 and c[1] < a[1] - 15, (a, c); p.keyboard.press('Escape'); assert is_open(p); eq(sel(p), 'mv'); p.keyboard.press('Escape'); eq(sel(p), 'opt'); go(p, 'go'); p.wait_for_timeout(200); assert not is_open(p)
+    # adresy: małpa i końcówki zamiast emoji
+    p.evaluate("q.type='email';q.value=''"); p.focus('#a'); p.wait_for_timeout(100); p.focus('#q'); p.keyboard.press('Enter'); go(p, 'ca'); go(p, 'c@'); go(p, 'cb'); go(p, 'c.pl'); eq(val(p, 'q'), 'a@b.pl')
+    if SHOT: p.screenshot(path=SHOT + '/q-adres.png')
     # telefon: klawiatura systemowa zostaje, chiński też
     p = start(touch=True); p.click('#q'); assert not is_open(p); p.focus('#q'); eq(p.get_attribute('#q', 'inputmode'), None); p.keyboard.press('Enter'); assert not is_open(p)
     p = start('zh'); p.focus('#q'); p.keyboard.press('Enter'); assert not is_open(p)
@@ -82,7 +98,7 @@ with sync_playwright() as pw:
     for lang in 'pl en de fr es it pt nl cs sk uk ru tr'.split():
         for size in ((960, 540), (1280, 720), (1920, 1080)):
             p = start(lang, size=size); p.focus('#q'); p.keyboard.press('Enter')
-            for step in ('', 'more', 'opt', 'q1', 'back', 'set', 'set'):
+            for step in ('', 'more', 'opt', 'q1', 'back', 'set', 'set', 'abc', 'emo'):
                 if step == 'more' and not p.evaluate(f"!!{KEY}.shadowRoot.querySelector('[data-k=more]')"): continue
                 if step: go(p, 'opt' if step == 'back' else step)
                 bad = p.evaluate(f"(()=>{{const r={KEY}.shadowRoot,k=r.querySelector('.p').getBoundingClientRect();return [k.top<0||k.left<0||k.right>innerWidth||k.bottom>innerHeight,...[...r.querySelectorAll('button')].filter(b=>{{const i=b.firstChild.getBoundingClientRect(),q=b.getBoundingClientRect();return i.width>q.width||q.right>k.right}}).map(b=>b.textContent)].filter(Boolean)}})()"); eq(bad, [])
