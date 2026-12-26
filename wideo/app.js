@@ -71,6 +71,7 @@
     like: ic('<path d="M7 11v9H4v-9z"/><path d="M7 11l4-7a2 2 0 0 1 3 2l-1 4h6a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 17.8 20H7"/>'),
     hist: ic('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/>'),
     later: ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+    mic: ic('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/>'),
     search: ic('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'),
     prev: ic('<path d="M15 5l-7 7 7 7"/>'),
     next: ic('<path d="M9 5l7 7-7 7"/>'),
@@ -408,8 +409,9 @@
       <button id="serviceTrigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="serviceMenu" aria-label="${esc(T('Wybierz serwis'))}: YouTube" title="${esc(T('Wybierz serwis'))}"><i class="service-icon">${SERVICE_ICONS.youtube}</i><span>YouTube</span><svg class="service-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       <div id="servicePanel" hidden><div id="serviceMenu" role="menu" aria-labelledby="serviceTrigger">${serviceRows()}</div><p>${esc(T('Pozostałe serwisy otwierają się osobno.'))}</p></div>
     </div>
+    <button class="hib vopen" type="button" title="${T('Szukaj głosem')}" aria-label="${T('Szukaj głosem')}">${ICO.mic}</button>
     <button class="hib" id="sOpen" title="${T('Szukaj')}" aria-label="${T('Szukaj')}">${ICO.search}</button>
-    <form id="sf" class="sf" role="search"><button type="button" class="hib" id="sBack" title="${T('Wróć')}" aria-label="${T('Wróć')}">${ICO.back}</button><input id="q" type="search" autocomplete="off" list="qh" placeholder="${esc(T('Szukaj w YouTube lub wklej link do filmu'))}" aria-label="${esc(T('Szukaj w YouTube'))}"><button class="ib" title="${T('Szukaj')}" aria-label="${T('Szukaj')}">${ICO.search}</button><datalist id="qh"></datalist></form>
+    <form id="sf" class="sf" role="search"><button type="button" class="hib" id="sBack" title="${T('Wróć')}" aria-label="${T('Wróć')}">${ICO.back}</button><input id="q" type="search" autocomplete="off" list="qh" placeholder="${esc(T('Szukaj w YouTube lub wklej link do filmu'))}" aria-label="${esc(T('Szukaj w YouTube'))}"><button type="button" class="ib vopen" title="${T('Szukaj głosem')}" aria-label="${T('Szukaj głosem')}">${ICO.mic}</button><button class="ib" title="${T('Szukaj')}" aria-label="${T('Szukaj')}">${ICO.search}</button><datalist id="qh"></datalist></form>
     <span class="gw"><button class="ib gear" id="gear" title="${T('Ustawienia')}" aria-label="${T('Ustawienia')}">${ICO.gear}</button></span>
     <div id="acct" class="acct"></div>
     <select id="lang" hidden aria-label="${T('Język')}">${Object.keys(I.NAMES).map((c) => `<option value="${c}"${c === LANG ? ' selected' : ''}>${I.NAMES[c]}</option>`).join('')}</select>
@@ -844,7 +846,7 @@
     h.className = 'lh v-' + view.name;
     let t = `<h2>${esc(chInfo ? chInfo.title : src.title)}</h2>`;
     // telefon: w miejscu napisu „Wyniki” stoi pole z szukanym tekstem, gotowe do poprawienia
-    if (view.name === 'search') { t += `<form id="rf" class="sf" role="search"><input id="rq" type="search" enterkeyhint="search" autocomplete="off" list="qh" value="${esc(view.arg || '')}" placeholder="${esc(T('Szukaj w YouTube lub wklej link do filmu'))}" aria-label="${esc(T('Szukaj w YouTube'))}"><button type="button" class="ib" id="rx" title="${T('Wyczyść')}" aria-label="${T('Wyczyść')}">${ICO.close}</button><button class="ib" title="${T('Szukaj')}" aria-label="${T('Szukaj')}">${ICO.search}</button></form>`; $('#q').value = view.arg || ''; }
+    if (view.name === 'search') { t += `<form id="rf" class="sf" role="search"><input id="rq" type="search" enterkeyhint="search" autocomplete="off" list="qh" value="${esc(view.arg || '')}" placeholder="${esc(T('Szukaj w YouTube lub wklej link do filmu'))}" aria-label="${esc(T('Szukaj w YouTube'))}"><button type="button" class="ib" id="rx" title="${T('Wyczyść')}" aria-label="${T('Wyczyść')}">${ICO.close}</button><button type="button" class="ib vopen" title="${T('Szukaj głosem')}" aria-label="${T('Szukaj głosem')}">${ICO.mic}</button><button class="ib" title="${T('Szukaj')}" aria-label="${T('Szukaj')}">${ICO.search}</button></form>`; $('#q').value = view.arg || ''; }
     if (chInfo) t = `${chInfo.thumb ? `<img class="cav" src="${esc(chInfo.thumb)}" alt="">` : ''}<div><h2>${esc(chInfo.title)}</h2><small>${[chInfo.subs != null ? T('{n} subskrybentów', { n: NUM.format(chInfo.subs) }) : '', chInfo.videos ? T('{n} filmów', { n: NUM.format(chInfo.videos) }) : ''].filter(Boolean).join(' · ')}</small></div>`;
     if (src.tabs) t += `<div class="seg">${src.tabs.map(([id, l]) => `<button data-t="${id}" class="${view.name === id ? 'on' : ''}">${esc(l)}</button>`).join('')}</div>`;
     if (src.chips) t += `<div class="chips">${src.chips.map(([c, l]) => `<button data-c="${c}" class="${(src.chip || '') === c ? 'on' : ''}">${esc(T(l))}</button>`).join('')}</div>`;
@@ -1124,7 +1126,7 @@
     else main.innerHTML = `<div id="watch" class="watch">
       <div class="wl"><div class="pcol"><div class="rail"><button class="hib" id="rBack" title="${T('Wróć')}" aria-label="${T('Wróć')}">${ICO.back}<span>${T('Wróć')}</span></button></div><div id="pbox" class="pbox"><div id="player"></div></div>
         <div class="rail">${[['rPrev', 'skipp', 'Poprzednie'], ['rNext', 'skipn', 'Następny film'], ['rLater', 'later', 'Do obejrzenia'], ['rQ', 'queue', 'Do kolejki'], ['rShare', 'share', 'Udostępnij'], ['rCast', 'cast', 'Prześlij na telewizor']].map(([id, i, l]) => `<button class="hib" id="${id}" title="${T(l)}" aria-label="${T(l)}">${ICO[i]}</button>`).join('')}</div>
-        <div class="skips"><button type="button" id="sPrev" title="${T('Poprzednie')}" aria-label="${T('Poprzednie')}">${ICO.skipp}</button><button type="button" id="sNext" title="${T('Następny film')}" aria-label="${T('Następny film')}">${ICO.skipn}</button></div></div>
+        <div class="skips"><button type="button" id="sPrev" title="${T('Poprzednie')}" aria-label="${T('Poprzednie')}">${ICO.skipp}</button><button type="button" class="vopen" title="${T('Szukaj głosem')}" aria-label="${T('Szukaj głosem')}">${ICO.mic}</button><button type="button" id="sNext" title="${T('Następny film')}" aria-label="${T('Następny film')}">${ICO.skipn}</button></div></div>
       <div class="info">
         <div class="row">
           ${android ? '' : `<span class="volbox"><button type="button" class="volb" id="wMute"></button><input type="range" id="wVol" min="0" max="100" step="1" aria-label="${T('Głośność')}" title="${T('Głośność')}"></span>`}
@@ -1343,6 +1345,23 @@
       else if (k === 'rew') player.seekTo(Math.max(0, player.getCurrentTime() - 10), true);
     } catch (e) { /* odtwarzacz niegotowy */ }
   };
+
+  /* ====================== szukanie i wybieranie głosem (voice.js) ====================== */
+  const voice = window.PakerVoice && window.PakerVoice.init({
+    T, lang: LANG, android, desktop, tv, mic: ICO.mic, key: (k) => window.tvKey(k),
+    playing: () => { try { return view.name === 'watch' && player.getPlayerState() === 1; } catch (e) { return false; } },
+    where: () => ({ watch: view.name === 'watch', list: view.name !== 'watch' && !!main.querySelector('.card') }),
+    run(a) {
+      if (a.do === 'next') playNext(); else if (a.do === 'prev') playPrev(); else if (a.do === 'back') history.back(); else if (a.do === 'home') go('home');
+      else if (a.do === 'pick') { const c = main.querySelectorAll('.card')[a.n - 1]; if (c) c.click(); else toast(T('Nic nie znaleziono.')); }
+      else if (a.do === 'search') { ROOT.classList.add('vnums'); runSearch(a.q); }
+      else { // „włącz …”: od razu pierwszy film z wyników
+        flt = { type: 'video', dur: '', when: '' }; ROOT.classList.add('vnums'); runSearch(a.q, true); let n = 0;
+        const w = setInterval(() => { if (view.name !== 'search' || view.arg !== a.q || ++n > 80) { clearInterval(w); return; } const x = !loading && items.find((y) => y.kind === 'video'); if (x) { clearInterval(w); openItem(x, items); } }, 250);
+      }
+    },
+  });
+  if (voice) { ROOT.classList.add('voice'); document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('.vopen')) { e.preventDefault(); if (layer && ROOT.classList.contains('searching')) closeLayer(voice.open); else voice.open(); } }); }
 
   /* ====================== skróty klawiszowe ====================== */
   document.addEventListener('keydown', (e) => {

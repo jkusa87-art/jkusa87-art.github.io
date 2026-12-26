@@ -19,11 +19,13 @@ jobs:
       - run: |
           node wideo/tests/auth.test.cjs
           node wideo/tests/api.test.cjs
+          node --test wideo/tests/voice.test.cjs
           node --check wideo/app.js
           python -m pip install playwright
           python -m playwright install --with-deps chromium
           python wideo/tests/search-browser.py
           python wideo/tests/services-browser.py
           python wideo/tests/car-browser.py
+          python wideo/tests/voice-browser.py
           python wideo/tests/tv-browser.py
           python tests/test_klawiatura.py

@@ -496,3 +496,17 @@ html.paker-app .gw .gear{display:none}html.paker-app .setm{position:fixed;top:56
 .gbox{width:min(960px,100%);height:min(700px,100%);box-sizing:border-box;padding:8px 12px 12px;display:flex;flex-direction:column;gap:4px;background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:14px}
 .ghead{display:flex;align-items:center;justify-content:space-between}.ghead h2{margin:0;font-size:17px}.ghead .hib{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:10px;background:none;color:inherit;cursor:pointer}.ghead .hib:hover{background:var(--panel2)}
 .guide iframe{flex:1;min-height:0;width:100%;border:0}
+
+/* szukanie głosem */
+:root:not(.voice) .vopen{display:none!important}
+.vbox{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.72);display:grid;place-items:center;padding:16px}
+.vbox>div{background:#1f1f1f;color:#f1f1f1;border-radius:24px;padding:24px;width:min(560px,100%);display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.vbox .vm{width:84px;height:84px;border:0;border-radius:50%;background:#ff7a1a;color:#1b1206;display:grid;place-items:center;cursor:pointer}.vbox .vm svg{width:42px;height:42px}
+.vbox.on .vm{animation:vpulse 1.4s ease-out infinite}@keyframes vpulse{from{box-shadow:0 0 0 0 rgba(255,122,26,.55)}to{box-shadow:0 0 0 26px rgba(255,122,26,0)}}
+.vbox p{margin:0;font-size:22px;font-weight:600;min-height:1.4em;overflow-wrap:anywhere}.vbox p.err{font-size:18px}.vbox small{font-size:14px;opacity:.75}.vbox .vx{min-height:48px;padding:0 28px;background:#383838;border-color:#4a4a4a;color:#f1f1f1}
+@media (max-height:420px){.vbox>div{padding:14px;gap:8px}.vbox .vm{width:60px;height:60px}}
+@media (prefers-reduced-motion:reduce){.vbox.on .vm{animation:none}}
+/* po szukaniu głosem miniatury mają numery do wybrania głosem */
+.vnums .lh.v-search~.grid{counter-reset:vn}.vnums .lh.v-search~.grid .card{counter-increment:vn;position:relative}
+.vnums .lh.v-search~.grid .card::before{content:counter(vn);position:absolute;left:8px;top:8px;z-index:2;min-width:30px;height:30px;padding:0 6px;box-sizing:border-box;border-radius:15px;background:#ff7a1a;color:#1b1206;font:700 17px/30px system-ui,sans-serif;text-align:center;pointer-events:none}
+:root .sf .ib.vopen{border-radius:0;border-right:0}
