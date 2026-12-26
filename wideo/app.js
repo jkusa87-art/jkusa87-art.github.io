@@ -841,6 +841,8 @@
     const h = $('#lh'); if (!h) return; if (tv) { TV.head(); return; }
     h.className = 'lh v-' + view.name;
     let t = `<h2>${esc(chInfo ? chInfo.title : src.title)}</h2>`;
+    // telefon: w miejscu napisu „Wyniki” stoi pole z szukanym tekstem, gotowe do poprawienia
+    if (view.name === 'search') { t += `<form id="rf" class="sf" role="search"><input id="rq" type="search" enterkeyhint="search" autocomplete="off" list="qh" value="${esc(view.arg || '')}" placeholder="${esc(T('Szukaj w YouTube lub wklej link do filmu'))}" aria-label="${esc(T('Szukaj w YouTube'))}"><button type="button" class="ib" id="rx" title="${T('Wyczyść')}" aria-label="${T('Wyczyść')}">${ICO.close}</button><button class="ib" title="${T('Szukaj')}" aria-label="${T('Szukaj')}">${ICO.search}</button></form>`; $('#q').value = view.arg || ''; }
     if (chInfo) t = `${chInfo.thumb ? `<img class="cav" src="${esc(chInfo.thumb)}" alt="">` : ''}<div><h2>${esc(chInfo.title)}</h2><small>${[chInfo.subs != null ? T('{n} subskrybentów', { n: NUM.format(chInfo.subs) }) : '', chInfo.videos ? T('{n} filmów', { n: NUM.format(chInfo.videos) }) : ''].filter(Boolean).join(' · ')}</small></div>`;
     if (src.tabs) t += `<div class="seg">${src.tabs.map(([id, l]) => `<button data-t="${id}" class="${view.name === id ? 'on' : ''}">${esc(l)}</button>`).join('')}</div>`;
     if (src.chips) t += `<div class="chips">${src.chips.map(([c, l]) => `<button data-c="${c}" class="${(src.chip || '') === c ? 'on' : ''}">${esc(T(l))}</button>`).join('')}</div>`;
@@ -850,6 +852,11 @@
     if (chInfo) t += `<button class="btn sm" id="chYt">${ICO.ext}<span>${T('Otwórz na YouTube')}</span></button>`;
     if (src.local) t += `<button class="btn sm danger" id="clr">${ICO.trash}<span>${T('Wyczyść')}</span></button>`;
     h.innerHTML = t;
+    if ($('#rf')) {
+      const i = $('#rq'), x = $('#rx'), show = () => { x.hidden = !i.value; }; show(); i.oninput = show;
+      x.onclick = () => { i.value = ''; show(); i.focus(); };
+      $('#rf').onsubmit = (e) => { e.preventDefault(); const q = i.value.trim(); if (!q) return; i.blur(); runSearch(q, true); };
+    }
     h.querySelectorAll('.seg button').forEach((b) => { b.onclick = () => go(b.dataset.t, null, true); });
     if (src.filters) {
       const opt = (v, l, cur) => `<option value="${v}"${cur === v ? ' selected' : ''}>${esc(T(l))}</option>`;
@@ -1346,13 +1353,13 @@
     if (layer) { closeLayer(() => runSearch(q)); return; }
     runSearch(q);
   };
-  function runSearch(q) {
+  function runSearch(q, keep) { // keep: poprawka w wynikach zostawia wybrane filtry
     $('#q').blur();
     const l = parseLink(q);
     if (l && l.id) { go('watch', { id: l.id, list: l.list }); $('#q').value = ''; return; }
     if (l && l.playlist) { go('playlist', l.playlist); return; }
     if (l && l.channel) { go('channel', l.channel); return; }
-    flt = { type: '', dur: '', when: '' };
+    if (!keep) flt = { type: '', dur: '', when: '' };
     addSearch(q);
     go('search', q);
   }

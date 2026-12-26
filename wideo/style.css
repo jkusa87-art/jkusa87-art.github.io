@@ -341,6 +341,7 @@ header{position:relative}
 .m .lh>*{flex-shrink:0}
 .m .lh h2{font-size:18px;white-space:nowrap}
 .m .lh .chips{flex:none;overflow:visible;gap:8px}
+#rf{display:none}.m .lh.v-search{overflow:visible}.m .lh.v-search>h2,.m .lh.v-search>.sp{display:none}.m #rf{order:-2;display:flex;flex:1 0 100%;margin:0;max-width:none;min-width:0;background:var(--panel2);border-radius:22px}.m #rf input{min-width:0;background:none;font-size:17px;font-weight:600;padding-right:4px}.m #rf input::-webkit-search-cancel-button{display:none}.m #rf .ib{height:44px;padding:0 12px}.m #rf .ib[hidden]{display:none}
 .m .lh.v-search{flex-wrap:wrap}.m .lh.v-search .flt{flex-wrap:nowrap;overflow-x:auto}
 .m #main>.grid{gap:14px 12px;padding-bottom:12px;scrollbar-width:none;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr))}
 .m #main>.grid::-webkit-scrollbar,.m .watch::-webkit-scrollbar{display:none}

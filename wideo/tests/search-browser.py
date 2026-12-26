@@ -40,6 +40,17 @@ with sync_playwright() as pw:
             page.locator('#q').press('Enter')
         search('Pezet')
         page.get_by_text('Fixture Pezet',exact=True).first.wait_for()
+        if width<=720:
+            # Na telefonie w miejscu napisu „Wyniki” jest pole z szukanym tekstem, które można poprawić; filtry zostają.
+            assert page.locator('#rq').input_value()=='Pezet' and not page.locator('#lh h2').is_visible()
+            if os.environ.get('SHOTS'): page.screenshot(path=os.environ['SHOTS']+'/wideo-wyniki.png')
+            page.locator('#lh [data-f=when]').select_option('week')
+            page.locator('#rq').fill('Pezet live')
+            with page.expect_request(lambda q:'/search?' in q.url and 'q=Pezet+live' in q.url and 'publishedAfter' in q.url): page.locator('#rq').press('Enter')
+            page.get_by_text('Fixture Pezet',exact=True).first.wait_for()
+            assert page.locator('#rq').input_value()=='Pezet live'
+            page.locator('#rx').click(); assert page.locator('#rq').input_value()=='' and not page.locator('#rx').is_visible()
+        else: assert not page.locator('#rf').is_visible()
         mode['value']='denied'
         search('pezet & test')
         page.get_by_text('YouTube denied API access.',exact=False).wait_for()

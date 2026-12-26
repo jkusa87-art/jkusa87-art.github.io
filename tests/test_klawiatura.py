@@ -10,8 +10,9 @@ PAGE = '''<!doctype html><html lang="%s"><body style="background:#223;color:#fff
 KEY = "document.querySelector('[data-klawiatura=okno]')"
 with sync_playwright() as pw:
     b = pw.chromium.launch(**({'executable_path': os.environ['CHROMIUM_PATH']} if os.environ.get('CHROMIUM_PATH') else {}))
-    def start(lang='pl', extra='', touch=False, size=(960, 540)):
+    def start(lang='pl', extra='', touch=False, size=(960, 540), q=0): # q=0: układ A–Z, None: domyślny (jak w telefonie)
         c = b.new_context(user_agent=UA, viewport={'width': size[0], 'height': size[1]}, has_touch=touch, locale=lang); p = c.new_page()
+        if q is not None: p.add_init_script("if(!localStorage.getItem('paker-klawiatura'))localStorage.setItem('paker-klawiatura','{\"q\":%d,\"v\":2}')" % q)
         p.route('**/*', lambda r: r.fulfill(content_type='text/html; charset=utf-8', body=PAGE % (lang, extra))); p.goto('http://tv.test/'); p.add_script_tag(content=JS); return p
     def is_open(p): return p.evaluate(f'!!{KEY}')
     def sel(p): return p.evaluate(f"{KEY}.shadowRoot.querySelector('.f').getAttribute('data-k')")
@@ -63,9 +64,17 @@ with sync_playwright() as pw:
     if SHOT: p.screenshot(path=SHOT + '/x-opcje.png')
     p.keyboard.press('Escape'); assert is_open(p); eq(sel(p), 'opt'); go(p, 'cw'); go(p, 'cp'); go(p, 'c.'); go(p, 'cp'); go(p, 'cl'); eq(val(p, 'q'), 'wp.pl')
     if SHOT: p.screenshot(path=SHOT + '/x-qwerty.png')
-    p.keyboard.press('Escape'); p.wait_for_timeout(200); p.keyboard.press('Enter'); assert '0.3)' in alpha() and box()[1] < 20 and p.evaluate(f"{KEY}.shadowRoot.querySelectorAll('.l button').length") == 40
+    p.keyboard.press('Escape'); p.wait_for_timeout(200); p.keyboard.press('Enter'); assert '0.3)' in alpha() and box()[1] < 20 and p.evaluate(f"{KEY}.shadowRoot.querySelectorAll('.r').length") == 4
     x, y = p.evaluate(f"(()=>{{const r={KEY}.shadowRoot.querySelector('.q').getBoundingClientRect();return [r.left+40,r.top+10]}})()"); p.mouse.move(x, y); p.mouse.down(); p.mouse.move(x - 400, y + 400, steps=5); p.mouse.up(); b2 = box(); assert b2[0] < 20 and b2[3] < 20, b2
     p.evaluate("PakerKlawiatura.key('down');PakerKlawiatura.key('ok')"); assert is_open(p)
+    # domyślny układ jak w telefonie: cztery rzędy, cyfry i znaki na osobnych stronach, polskie litery
+    p = start(q=None); p.evaluate("document.body.style.background='#bfe3ff'"); p.focus('#q'); p.keyboard.press('Enter'); eq(sel(p), 'ca'); eq(p.evaluate(f"[...{KEY}.shadowRoot.querySelectorAll('.r')].map(r=>r.textContent)")[:3], ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'])
+    if SHOT: p.screenshot(path=SHOT + '/q-abc.png')
+    go(p, 'up'); go(p, 'cp'); go(p, 'cs'); go(p, 'more'); go(p, 'cż')
+    if SHOT: p.screenshot(path=SHOT + '/q-more.png')
+    go(p, 'set'); go(p, 'more'); go(p, 'more'); go(p, 'c '); go(p, 'set'); go(p, 'c4'); go(p, 'c@')
+    if SHOT: p.screenshot(path=SHOT + '/q-123.png')
+    go(p, 'set'); go(p, 'c€'); go(p, 'abc'); go(p, 'c.'); go(p, 'cl'); go(p, 'del'); go(p, 'go'); p.wait_for_timeout(200); eq(val(p, 'q'), 'Psż 4@€.'); assert not is_open(p)
     # telefon: klawiatura systemowa zostaje, chiński też
     p = start(touch=True); p.click('#q'); assert not is_open(p); p.focus('#q'); eq(p.get_attribute('#q', 'inputmode'), None); p.keyboard.press('Enter'); assert not is_open(p)
     p = start('zh'); p.focus('#q'); p.keyboard.press('Enter'); assert not is_open(p)
@@ -73,7 +82,7 @@ with sync_playwright() as pw:
     for lang in 'pl en de fr es it pt nl cs sk uk ru tr'.split():
         for size in ((960, 540), (1280, 720), (1920, 1080)):
             p = start(lang, size=size); p.focus('#q'); p.keyboard.press('Enter')
-            for step in ('', 'more', 'opt', 'q1', 'back'):
+            for step in ('', 'more', 'opt', 'q1', 'back', 'set', 'set'):
                 if step == 'more' and not p.evaluate(f"!!{KEY}.shadowRoot.querySelector('[data-k=more]')"): continue
                 if step: go(p, 'opt' if step == 'back' else step)
                 bad = p.evaluate(f"(()=>{{const r={KEY}.shadowRoot,k=r.querySelector('.p').getBoundingClientRect();return [k.top<0||k.left<0||k.right>innerWidth||k.bottom>innerHeight,...[...r.querySelectorAll('button')].filter(b=>{{const i=b.firstChild.getBoundingClientRect(),q=b.getBoundingClientRect();return i.width>q.width||q.right>k.right}}).map(b=>b.textContent)].filter(Boolean)}})()"); eq(bad, [])
