@@ -1,0 +1,42 @@
+name: Paker 1.8.32 independent catalogue preflight
+on:
+  push:
+    branches: [external-catalog-portfolio-2026-12-26]
+    paths: ['scripts/portfolio-paker-1832/**', '.github/workflows/portfolio-catalog-paker-1832.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Pinned upgrade, application startup and removal
+        shell: pwsh
+        env:
+          PRODUCT_IDS: paker
+          INSTALL_TEST: 'true'
+        run: ./scripts/portfolio-paker-1832/windows.ps1
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: APK integrity and signing continuity
+        env:
+          PRODUCT_IDS: paker
+        run: python3 scripts/portfolio-paker-1832/android.py
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: All 19 public release assets, pinned size and SHA-256
+        run: python3 scripts/portfolio-paker-1832/assets.py
