@@ -1192,7 +1192,8 @@
     if (a.list) { pv.list = a.list; pv.listType = 'playlist'; }
     else { const p = posOf(a.id); if (p) { pv.start = p[0]; toast(T('Wznowiono od {t}', { t: clock(p[0]) })); } }
     /* Lista następnych podana odtwarzaczowi: po dotknięciu filmu YouTube sam pokazuje swoją ikonę następnego. */
-    seq = !tv && !a.list && store.get('ap', true) ? coming().slice(0, 30) : []; if (seq.length) pv.playlist = seq.map((x) => x.id).join(',');
+    seq = !tv && !a.list && store.get('ap', true) ? coming().slice(0, 30) : []; if (seq.length) pv.playlist = [a.id].concat(seq.map((x) => x.id)).join(','); // wybrany film musi być pierwszy: YouTube zaczyna od początku tej listy, a nie od videoId
+    let sure = !!a.list; // dopóki nie zagra wybrany film, inny z listy jest pomyłką odtwarzacza
     clearInterval(posTimer); posTimer = setInterval(() => { if (view.name === 'watch' && player && player.getPlayerState && player.getPlayerState() === 1) savePos(); }, 5000);
     player = new YT.Player('player', {
       width: '100%', height: '100%', videoId: a.id, playerVars: pv,
@@ -1207,6 +1208,7 @@
           if (e.data === 0 && !curVideo.list && (queueLen() || (store.get('ap', true) && nextOf(curVideo.id)))) playNext();
           if (e.data === 1) { // gra – w playliście film mógł się zmienić
             const d = player.getVideoData && player.getVideoData();
+            if (!sure) { sure = true; if (d && d.video_id && d.video_id !== a.id) { seq = []; player.loadVideoById(a.id, pv.start || 0); return; } }
             if (d && d.video_id && d.video_id !== curVideo.id) {
               const s = seq.findIndex((x) => x.id === d.video_id);
               if (s >= 0) { if (seq[s - 1] && seq[s - 1].id === curVideo.id || s === 0 && a.id === curVideo.id) past.push(slim(curVideo)); const gone = new Set(seq.slice(0, s + 1).map((x) => x.id)), rest = seq.slice(s + 1); store.set('queue', store.get('queue', []).filter((x) => !gone.has(x.id))); if (!ctx || !ctx.some((x) => x.id === d.video_id)) ctx = [seq[s]].concat(rest); }

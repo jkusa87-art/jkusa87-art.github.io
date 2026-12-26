@@ -59,6 +59,7 @@ with sync_playwright() as pw:
                 ti=lambda: page.evaluate("String(+window.__id.slice(-2))"); steps=[ti()]
                 page.locator('#sNext').click(); page.wait_for_timeout(250); steps.append(ti()); page.evaluate("tvKey('next')"); page.wait_for_timeout(250); steps.append(ti()); page.locator('#sPrev').click(); page.wait_for_timeout(250); steps.append(ti()); page.evaluate("tvKey('prev')"); page.wait_for_timeout(250); steps.append(ti())
                 if steps!=['1','2','3','2','1']: errs.append(f'następny/poprzedni: {steps}')
+                if page.evaluate("(window.__pv.playlist||'').split(',')[0]!==window.__id"): errs.append('odtwarzacz zacznie od innego filmu niż wybrany')
                 if len(page.evaluate("window.__pv.playlist||''").split(','))<10: errs.append('odtwarzacz nie dostał listy następnych')
                 page.locator('#next .card .th').nth(1).click(); page.wait_for_timeout(300)
                 if not page.evaluate("document.body.classList.contains('carside')&&!!document.querySelector('.side').getClientRects().length"): errs.append('lista znika po wybraniu następnego')
