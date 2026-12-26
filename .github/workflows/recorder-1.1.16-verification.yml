@@ -1,0 +1,39 @@
+name: Screen Recorder 1.1.16 independent catalogue checks
+on:
+  push:
+    branches: [external-catalog-portfolio-2026-12-26]
+    paths: ['scripts/recorder-1.1.16-verification/**', '.github/workflows/recorder-1.1.16-verification.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-files:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 scripts/recorder-1.1.16-verification/release_files.py
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - shell: pwsh
+        env:
+          PRODUCT_IDS: recorder
+          INSTALL_TEST: 'true'
+        run: ./scripts/recorder-1.1.16-verification/windows.ps1
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - env:
+          PRODUCT_IDS: recorder
+        run: python3 scripts/recorder-1.1.16-verification/android.py

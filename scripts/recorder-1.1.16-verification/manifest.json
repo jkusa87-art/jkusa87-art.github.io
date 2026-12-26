@@ -1,0 +1,86 @@
+{
+  "scope": "Independent public artifact checks; Windows install/update/removal without capture or launch; source release CI separately passed startup and emulator.",
+  "products": [
+    {
+      "id": "recorder",
+      "repo": "jkusa87-art/Screen-Recorder-by-Paker",
+      "tag": "1.1.16",
+      "old_tag": "1.1.15",
+      "win": {
+        "name": "Recorder-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/download/v1.1.16/Recorder-Windows.exe",
+        "size": 86342567,
+        "digest": "sha256:baeb9d8fc09cc3ac218766e252fe6b9e34eb788a0a937852b228167774db496f"
+      },
+      "old_win": {
+        "name": "Recorder-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/download/v1.1.15/Recorder-Windows.exe",
+        "size": 86365555,
+        "digest": "sha256:08ac966084cf87a173f9a70bd8d2639119e7cb7b8cf083a4ca36f8dbd892b83f"
+      },
+      "apk": {
+        "name": "Recorder-Android-Paker.apk",
+        "url": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/download/v1.1.16/Recorder-Android-Paker.apk",
+        "size": 2049498,
+        "digest": "sha256:fea84fa83590e64327adc4e9a2839baf549379b44333e87d3d6b3ff8839079fd"
+      },
+      "old_apk": {
+        "name": "Recorder-Android-Paker.apk",
+        "url": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/download/v1.1.15/Recorder-Android-Paker.apk",
+        "size": 2047966,
+        "digest": "sha256:0a831700d439f9d325c0dfaf4682fcceabeafc410436171eb693766304c88f29"
+      },
+      "package": "io.github.jkusa87art.recorder.pakersoft",
+      "uninstall_key": "PakerRecorder",
+      "exe": "Screen Recorder by Paker.exe",
+      "shortcuts": [
+        "Screen Recorder by Paker.lnk"
+      ],
+      "run_install": true,
+      "assets": [
+        {
+          "name": "Recorder-Android-Paker.apk",
+          "url": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/download/v1.1.16/Recorder-Android-Paker.apk",
+          "size": 2049498,
+          "digest": "sha256:fea84fa83590e64327adc4e9a2839baf549379b44333e87d3d6b3ff8839079fd"
+        },
+        {
+          "name": "Recorder-Linux.AppImage",
+          "url": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/download/v1.1.16/Recorder-Linux.AppImage",
+          "size": 115480814,
+          "digest": "sha256:a9100768ea8b5b97a6b905f95348594c601dcb9cfb71ce157daa262b7b170dfa"
+        },
+        {
+          "name": "Recorder-macOS-AppleSilicon.dmg",
+          "url": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/download/v1.1.16/Recorder-macOS-AppleSilicon.dmg",
+          "size": 105815364,
+          "digest": "sha256:f1ea7a56740bb438c2af56f8ba07d4e871f479b6c4b5c729dc54893d5f3be661"
+        },
+        {
+          "name": "Recorder-macOS-Intel.dmg",
+          "url": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/download/v1.1.16/Recorder-macOS-Intel.dmg",
+          "size": 110428943,
+          "digest": "sha256:e5c65111c0201548dd8d7c5dad59505eb1f0da8a8e35e42d423f9f0a38eb7725"
+        },
+        {
+          "name": "Recorder-Setup-1.1.16.exe",
+          "url": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/download/v1.1.16/Recorder-Setup-1.1.16.exe",
+          "size": 86342567,
+          "digest": "sha256:baeb9d8fc09cc3ac218766e252fe6b9e34eb788a0a937852b228167774db496f"
+        },
+        {
+          "name": "Recorder-Windows.exe",
+          "url": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/download/v1.1.16/Recorder-Windows.exe",
+          "size": 86342567,
+          "digest": "sha256:baeb9d8fc09cc3ac218766e252fe6b9e34eb788a0a937852b228167774db496f"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "url": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/download/v1.1.16/SHA256SUMS.txt",
+          "size": 551,
+          "digest": "sha256:1b9acde0a10e6f264c4fa72a88b8cef509ef03fcdac60f19a58edce5748686eb"
+        }
+      ]
+    }
+  ]
+}
