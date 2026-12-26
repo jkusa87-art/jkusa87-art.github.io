@@ -1,0 +1,1405 @@
+{
+  "scope": "Non-game PakerSoft applications only; no submission or publish",
+  "products": [
+    {
+      "id": "paker",
+      "repo": "jkusa87-art/Paker",
+      "tag": "1.8.31",
+      "old_tag": "1.8.30",
+      "win": {
+        "name": "Paker-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.31/Paker-Windows.exe",
+        "size": 51710835,
+        "digest": "sha256:9cf3742cea19095a62304beccb0ba08ef9e39f99a0a6f777c5a28782f0f5e660"
+      },
+      "old_win": null,
+      "apk": {
+        "name": "Paker-Android.apk",
+        "url": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.31/Paker-Android.apk",
+        "size": 25600881,
+        "digest": "sha256:9c1cb6ce1f6c850b4a52e3db283cfc6c3a79bb4c46cb7f6d3b0eed669e7c28bb"
+      },
+      "old_apk": {
+        "name": "Paker-Android.apk",
+        "url": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.30/Paker-Android.apk",
+        "size": 25523057,
+        "digest": "sha256:ddb11797ca7db80b08cbd3aaa816815ed315fae1577adc84b124368bcdbf93da"
+      },
+      "package": "io.github.jkusa87art.paker",
+      "uninstall_key": null,
+      "exe": null,
+      "shortcuts": [],
+      "run_install": false,
+      "hold": true
+    },
+    {
+      "id": "pdf-reader",
+      "repo": "jkusa87-art/PDF-Reader-by-Paker",
+      "tag": "0.11.26",
+      "old_tag": "0.11.25",
+      "win": {
+        "name": "PDFReader-Windows.exe",
+        "url": "https://github.com/jkusa87-art/PDF-Reader-by-Paker/releases/download/v0.11.26/PDFReader-Windows.exe",
+        "size": 27463264,
+        "digest": "sha256:9e3c4d4dcf1fabc8bd5b409517aeaac02879f3c01226ec8513e5a8d5b90070f2"
+      },
+      "old_win": null,
+      "apk": {
+        "name": "PDFReader-Android.apk",
+        "url": "https://github.com/jkusa87-art/PDF-Reader-by-Paker/releases/download/v0.11.26/PDFReader-Android.apk",
+        "size": 20264915,
+        "digest": "sha256:cbe14d2dbc94c95cfafcb195856aeb852db2a2f1cd62049791e399c0811e602a"
+      },
+      "old_apk": {
+        "name": "PDFReader-Android.apk",
+        "url": "https://github.com/jkusa87-art/PDF-Reader-by-Paker/releases/download/v0.11.25/PDFReader-Android.apk",
+        "size": 20264915,
+        "digest": "sha256:8f8b0e061a1f79ba441092f7aeb73b1f3ed1bbb7c177060c98a78cfdff85fd1d"
+      },
+      "package": "io.github.jkusa87art.pakerreader",
+      "uninstall_key": null,
+      "exe": null,
+      "shortcuts": [],
+      "run_install": false,
+      "hold": false
+    },
+    {
+      "id": "office",
+      "repo": "jkusa87-art/Office-by-Paker",
+      "tag": "0.65.36",
+      "old_tag": "0.65.35",
+      "win": {
+        "name": "Office-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.36/Office-Windows.exe",
+        "size": 116608445,
+        "digest": "sha256:18bfcbe3643989e96480db60d01cd2ca2cb5c3907cc2d5e66b2ec8b9ed5abf19"
+      },
+      "old_win": null,
+      "apk": {
+        "name": "Office-Android.apk",
+        "url": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.36/Office-Android.apk",
+        "size": 5037321,
+        "digest": "sha256:f92f2f3bff0189bdc35169b32da5198424c7215ab4f5bf6bd226740e509afdef"
+      },
+      "old_apk": {
+        "name": "Office-Android.apk",
+        "url": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.35/Office-Android.apk",
+        "size": 5022925,
+        "digest": "sha256:37ff0cd57b288acea2f40dd637c242be08d760548c5091b8f7443989e0dd42fc"
+      },
+      "package": "io.github.jkusa87art.office",
+      "uninstall_key": null,
+      "exe": null,
+      "shortcuts": [],
+      "run_install": false,
+      "hold": false
+    },
+    {
+      "id": "pdf-editor",
+      "repo": "jkusa87-art/PDF-Editor-by-Paker",
+      "tag": "0.21.4",
+      "old_tag": "0.21.3",
+      "win": {
+        "name": "PDFEditor-Windows.exe",
+        "url": "https://github.com/jkusa87-art/PDF-Editor-by-Paker/releases/download/v0.21.4/PDFEditor-Windows.exe",
+        "size": 36879639,
+        "digest": "sha256:e03e7e8f81d59b1905c1e01fd9b35adfd18787d34f61f3026994d558f6dc336b"
+      },
+      "old_win": null,
+      "apk": {
+        "name": "PDFEditor-Android.apk",
+        "url": "https://github.com/jkusa87-art/PDF-Editor-by-Paker/releases/download/v0.21.4/PDFEditor-Android.apk",
+        "size": 33629986,
+        "digest": "sha256:7ec7aeea18106d631e51b7fbc5959030014bce95477a8021dac1841ae410344e"
+      },
+      "old_apk": {
+        "name": "PDFEditor-Android.apk",
+        "url": "https://github.com/jkusa87-art/PDF-Editor-by-Paker/releases/download/v0.21.3/PDFEditor-Android.apk",
+        "size": 33629986,
+        "digest": "sha256:aa200f801d0b9eeb668d156c25988b8c6022f00209c2fc2cdf82cc77e8bcf350"
+      },
+      "package": "io.github.jkusa87art.pakereditor",
+      "uninstall_key": null,
+      "exe": null,
+      "shortcuts": [],
+      "run_install": false,
+      "hold": false
+    },
+    {
+      "id": "print-to-pdf",
+      "repo": "jkusa87-art/Print-to-PDF-by-Paker",
+      "tag": "0.10.20",
+      "old_tag": "0.10.19",
+      "win": {
+        "name": "PakerPDF-Setup-0.10.20.exe",
+        "url": "https://github.com/jkusa87-art/Print-to-PDF-by-Paker/releases/download/v0.10.20/PakerPDF-Setup-0.10.20.exe",
+        "size": 58759868,
+        "digest": "sha256:c09974bfbb40bf7e2c4b2a3ca689759835a20a3a497b5a25661674b7bb800546"
+      },
+      "old_win": null,
+      "apk": {
+        "name": "PrintToPDF-Android.apk",
+        "url": "https://github.com/jkusa87-art/Print-to-PDF-by-Paker/releases/download/v0.10.20/PrintToPDF-Android.apk",
+        "size": 19026520,
+        "digest": "sha256:35a077bef15b0325d739402408b920861a005b0d41e7d2eb7b20414579b05684"
+      },
+      "old_apk": {
+        "name": "PrintToPDF-Android.apk",
+        "url": "https://github.com/jkusa87-art/Print-to-PDF-by-Paker/releases/download/v0.10.19/PrintToPDF-Android.apk",
+        "size": 19022424,
+        "digest": "sha256:e437129121bf53595bfb64290664ab00be524ae923c5f52d2e4aaa5ba39842b6"
+      },
+      "package": "io.github.jkusa87art.printtopdf",
+      "uninstall_key": null,
+      "exe": null,
+      "shortcuts": [],
+      "run_install": false,
+      "hold": false
+    },
+    {
+      "id": "wifi-scanner",
+      "repo": "jkusa87-art/WiFi-Scanner-by-Paker",
+      "tag": "1.1.28",
+      "old_tag": "1.1.27",
+      "win": {
+        "name": "WiFiScanner-Windows.exe",
+        "url": "https://github.com/jkusa87-art/WiFi-Scanner-by-Paker/releases/download/v1.1.28/WiFiScanner-Windows.exe",
+        "size": 82866492,
+        "digest": "sha256:88bf87e3feab20b5d9d4d8be3d7c442ea14c75543d51df0f2b8351d23ef5930c"
+      },
+      "old_win": null,
+      "apk": {
+        "name": "WiFiScanner-Android.apk",
+        "url": "https://github.com/jkusa87-art/WiFi-Scanner-by-Paker/releases/download/v1.1.28/WiFiScanner-Android.apk",
+        "size": 1322909,
+        "digest": "sha256:800f07a88f51d886f29b0536e821bb48857307c8d468bfa09195b778d4136867"
+      },
+      "old_apk": {
+        "name": "WiFiScanner-Android.apk",
+        "url": "https://github.com/jkusa87-art/WiFi-Scanner-by-Paker/releases/download/v1.1.27/WiFiScanner-Android.apk",
+        "size": 1278933,
+        "digest": "sha256:429413385f746712c56c4b8c6eb030f7e880ce62e31fb216b67678d935a4f4e3"
+      },
+      "package": "io.github.jkusa87art.wifiscanner",
+      "uninstall_key": null,
+      "exe": null,
+      "shortcuts": [],
+      "run_install": false,
+      "hold": false
+    },
+    {
+      "id": "disk-tools",
+      "repo": "jkusa87-art/Disk-Tools-by-Paker",
+      "tag": "0.2.31",
+      "old_tag": "0.2.30",
+      "win": {
+        "name": "DiskTools-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Disk-Tools-by-Paker/releases/download/v0.2.31/DiskTools-Windows.exe",
+        "size": 83490713,
+        "digest": "sha256:b6d348b80ffc88e10bf4ec8744aaef6e0fe494cdd2fb4c1bcb5e02222bd4fc21"
+      },
+      "old_win": null,
+      "apk": null,
+      "old_apk": null,
+      "package": null,
+      "uninstall_key": null,
+      "exe": null,
+      "shortcuts": [],
+      "run_install": false,
+      "hold": true
+    },
+    {
+      "id": "partition-tools",
+      "repo": "jkusa87-art/Partition-Tools-by-Paker",
+      "tag": "0.3.29",
+      "old_tag": "0.3.28",
+      "win": {
+        "name": "PartitionTools-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Partition-Tools-by-Paker/releases/download/v0.3.29/PartitionTools-Windows.exe",
+        "size": 82269887,
+        "digest": "sha256:1e2747f96fe464f9115be5f78186f59e52f3e03ec64f5a2f67df2f658a543aed"
+      },
+      "old_win": null,
+      "apk": null,
+      "old_apk": null,
+      "package": null,
+      "uninstall_key": null,
+      "exe": null,
+      "shortcuts": [],
+      "run_install": false,
+      "hold": true
+    },
+    {
+      "id": "qr",
+      "repo": "jkusa87-art/QR-by-Paker",
+      "tag": "1.1.29",
+      "old_tag": "1.1.28",
+      "win": {
+        "name": "QR-Windows.exe",
+        "url": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.29/QR-Windows.exe",
+        "size": 82256394,
+        "digest": "sha256:fc601bc7724ea1e1637b62c2a12d8e614616b46e82c04ae937ee5f221e956b77"
+      },
+      "old_win": {
+        "name": "QR-Windows.exe",
+        "url": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.28/QR-Windows.exe",
+        "size": 82238896,
+        "digest": "sha256:93db3af7651bccd92dbe60d93e96e6e291ee1ae08abde7fcb5a6698dd4c60e1f"
+      },
+      "apk": {
+        "name": "QR-Android.apk",
+        "url": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.29/QR-Android.apk",
+        "size": 2086110,
+        "digest": "sha256:6abad52d0a794e55ef271d66aef65bed09dfac167510c7346f5d6a71d401e742"
+      },
+      "old_apk": {
+        "name": "QR-Android.apk",
+        "url": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.28/QR-Android.apk",
+        "size": 2085850,
+        "digest": "sha256:5a0e0247ee8bd705ac45617471cc9e5eb6d08166d624b6afa668621cf2c865b5"
+      },
+      "package": "io.github.jkusa87art.qr",
+      "uninstall_key": "PakerQR",
+      "exe": "QR by Paker.exe",
+      "shortcuts": [
+        "QR by Paker.lnk"
+      ],
+      "run_install": true,
+      "hold": false
+    },
+    {
+      "id": "ip-scanner",
+      "repo": "jkusa87-art/IP-Scanner-by-Paker",
+      "tag": "0.3.12",
+      "old_tag": "0.3.11",
+      "win": {
+        "name": "IPScanner-Windows.exe",
+        "url": "https://github.com/jkusa87-art/IP-Scanner-by-Paker/releases/download/v0.3.12/IPScanner-Windows.exe",
+        "size": 25672268,
+        "digest": "sha256:1a6f59dbafbb96ae323a853ed8f95c81232020d0b50cf804071b7029ed165b42"
+      },
+      "old_win": null,
+      "apk": null,
+      "old_apk": null,
+      "package": null,
+      "uninstall_key": null,
+      "exe": null,
+      "shortcuts": [],
+      "run_install": false,
+      "hold": false
+    },
+    {
+      "id": "remote",
+      "repo": "jkusa87-art/Remote-by-Paker",
+      "tag": "1.9.2",
+      "old_tag": "1.9.1",
+      "win": {
+        "name": "Remote-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.2/Remote-Windows.exe",
+        "size": 90246124,
+        "digest": "sha256:7c1ec0fd6383941e51eb9c9bd0223088f61d4f15051607bc9febb4ea566a52bc"
+      },
+      "old_win": null,
+      "apk": {
+        "name": "Remote-Android.apk",
+        "url": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.2/Remote-Android.apk",
+        "size": 22462775,
+        "digest": "sha256:21629310fd488a9b1a5a907ae93b657c05d324dea45a819dffaebb9003db1ebb"
+      },
+      "old_apk": {
+        "name": "Remote-Android.apk",
+        "url": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.1/Remote-Android.apk",
+        "size": 22462515,
+        "digest": "sha256:ab8e1052076a3401c0b56d6915afde6bd6479c62e7222dd0fd33db6f8b65339b"
+      },
+      "package": "io.github.jkusa87art.remote",
+      "uninstall_key": null,
+      "exe": null,
+      "shortcuts": [],
+      "run_install": false,
+      "hold": true
+    },
+    {
+      "id": "web-browser",
+      "repo": "jkusa87-art/Web-Browser-by-Paker",
+      "tag": "0.20.1",
+      "old_tag": "0.20.0",
+      "win": {
+        "name": "Web-Browser-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.20.1/Web-Browser-Windows.exe",
+        "size": 119268058,
+        "digest": "sha256:117c9455e831d245fc78787aa685d12904b6f2bceaf7908c0cc295adc33f8235"
+      },
+      "old_win": null,
+      "apk": {
+        "name": "Web-Browser-Android.apk",
+        "url": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.20.1/Web-Browser-Android.apk",
+        "size": 177836948,
+        "digest": "sha256:6dbba580f3be9b53e5c44b2edd941784e82991324d48f493157e0021c4c3fa06"
+      },
+      "old_apk": {
+        "name": "Web-Browser-Android.apk",
+        "url": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.20.0/Web-Browser-Android.apk",
+        "size": 177823536,
+        "digest": "sha256:ae653dcc3e2e4b9947e3202ce485bf9e6d7b53b6ead2073e492a5196b7026139"
+      },
+      "package": "io.github.jkusa87art.webbrowser",
+      "uninstall_key": null,
+      "exe": null,
+      "shortcuts": [],
+      "run_install": false,
+      "hold": true
+    },
+    {
+      "id": "mail",
+      "repo": "jkusa87-art/Mail-by-Paker",
+      "tag": "0.10.0",
+      "old_tag": "0.9.0",
+      "win": {
+        "name": "Mail-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Mail-by-Paker/releases/download/v0.10.0/Mail-Windows.exe",
+        "size": 113647294,
+        "digest": "sha256:16b180fe0fad778c8a3a6e5c03ceb432307fc10786ca97a509fa92b3de1fc12f"
+      },
+      "old_win": null,
+      "apk": null,
+      "old_apk": null,
+      "package": null,
+      "uninstall_key": null,
+      "exe": null,
+      "shortcuts": [],
+      "run_install": false,
+      "hold": true
+    },
+    {
+      "id": "phone-link",
+      "repo": "jkusa87-art/Phone-Link-by-Paker",
+      "tag": "0.11.0",
+      "old_tag": "0.10.0",
+      "win": {
+        "name": "Phone-Link-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Phone-Link-by-Paker/releases/download/v0.11.0/Phone-Link-Windows.exe",
+        "size": 138447346,
+        "digest": "sha256:ce85a1b9216d4d901a83fbd5fe20a758d7fbf4db099187a9c0b85c23c825a964"
+      },
+      "old_win": null,
+      "apk": {
+        "name": "Phone-Link-Android.apk",
+        "url": "https://github.com/jkusa87-art/Phone-Link-by-Paker/releases/download/v0.11.0/Phone-Link-Android.apk",
+        "size": 1544347,
+        "digest": "sha256:dee942c2244f60259eb6e6e94b8adb850186e519a3ac4888e31398d1a593bbfe"
+      },
+      "old_apk": {
+        "name": "Phone-Link-Android.apk",
+        "url": "https://github.com/jkusa87-art/Phone-Link-by-Paker/releases/download/v0.10.0/Phone-Link-Android.apk",
+        "size": 1515615,
+        "digest": "sha256:c1a582b19260b956e874fbff03466e848e8a06943c897ced6648c1aa38e7f769"
+      },
+      "package": "io.github.jkusa87art.phonelink",
+      "uninstall_key": null,
+      "exe": null,
+      "shortcuts": [],
+      "run_install": false,
+      "hold": true
+    },
+    {
+      "id": "messengers",
+      "repo": "jkusa87-art/Komunikatory-by-Paker",
+      "tag": "0.5.0",
+      "old_tag": "0.4.9",
+      "win": {
+        "name": "Komunikatory-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Komunikatory-by-Paker/releases/download/v0.5.0/Komunikatory-Windows.exe",
+        "size": 113532539,
+        "digest": "sha256:fac6c31091bdfd144c12710b554d0c9456f6325b5fbc7f1fa2891ebf957f2cf7"
+      },
+      "old_win": null,
+      "apk": null,
+      "old_apk": null,
+      "package": null,
+      "uninstall_key": null,
+      "exe": null,
+      "shortcuts": [],
+      "run_install": false,
+      "hold": true
+    },
+    {
+      "id": "keyboard",
+      "repo": "jkusa87-art/Keyboard-by-Paker",
+      "tag": "0.10.0",
+      "old_tag": "0.9.0",
+      "win": {
+        "name": "Keyboard-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Keyboard-by-Paker/releases/download/v0.10.0/Keyboard-Windows.exe",
+        "size": 29523914,
+        "digest": "sha256:653ef4c227bab080313f3742eba3bd3e430372cdcb39a5f8ff39ef62adfb3c59"
+      },
+      "old_win": null,
+      "apk": {
+        "name": "Keyboard-Android.apk",
+        "url": "https://github.com/jkusa87-art/Keyboard-by-Paker/releases/download/v0.10.0/Keyboard-Android.apk",
+        "size": 50920224,
+        "digest": "sha256:2f09cd0bb5bdd592f522c1194ebdebc070292ff64628a7aa849b457553425fff"
+      },
+      "old_apk": {
+        "name": "Keyboard-Android.apk",
+        "url": "https://github.com/jkusa87-art/Keyboard-by-Paker/releases/download/v0.9.0/Keyboard-Android.apk",
+        "size": 50912032,
+        "digest": "sha256:f12b44b4857501cdb7cde9ea6b8022534838ab7c283b85962cf534bf09ceb53e"
+      },
+      "package": "io.github.jkusa87art.keyboard",
+      "uninstall_key": null,
+      "exe": null,
+      "shortcuts": [],
+      "run_install": false,
+      "hold": true
+    },
+    {
+      "id": "start-menu",
+      "repo": "jkusa87-art/Start-Menu-by-Paker",
+      "tag": "0.6.0",
+      "old_tag": "0.5.6",
+      "win": {
+        "name": "MenuStart-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Start-Menu-by-Paker/releases/download/v0.6.0/MenuStart-Windows.exe",
+        "size": 1084178,
+        "digest": "sha256:b1d68145ddf5f45514f234084394a668c26cb8f86648fc70113e0dd07f9e6538"
+      },
+      "old_win": null,
+      "apk": null,
+      "old_apk": null,
+      "package": null,
+      "uninstall_key": null,
+      "exe": null,
+      "shortcuts": [],
+      "run_install": false,
+      "hold": true
+    },
+    {
+      "id": "cleaner-pro",
+      "repo": "jkusa87-art/Cleaner-Pro-by-Paker",
+      "tag": "1.5.2",
+      "old_tag": "1.5.1",
+      "win": {
+        "name": "CleanerPro-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Cleaner-Pro-by-Paker/releases/download/v1.5.2/CleanerPro-Windows.exe",
+        "size": 82496870,
+        "digest": "sha256:8dbd11abbb636ec4e17d232b037dd12f1e03ffcd256dcd1de7cea1fa8fb94a79"
+      },
+      "old_win": null,
+      "apk": null,
+      "old_apk": null,
+      "package": null,
+      "uninstall_key": null,
+      "exe": null,
+      "shortcuts": [],
+      "run_install": false,
+      "hold": true
+    },
+    {
+      "id": "system-repair",
+      "repo": "jkusa87-art/System-Repair-by-Paker",
+      "tag": "0.4.0",
+      "old_tag": "0.3.8",
+      "win": {
+        "name": "SystemRepair-Setup.exe",
+        "url": "https://github.com/jkusa87-art/System-Repair-by-Paker/releases/download/v0.4.0/SystemRepair-Setup.exe",
+        "size": 1253855,
+        "digest": "sha256:e684a662e6d0647c53cc2b538ab79342b4024e5f15d8c520c46a2da046bef6ba"
+      },
+      "old_win": null,
+      "apk": null,
+      "old_apk": null,
+      "package": null,
+      "uninstall_key": null,
+      "exe": null,
+      "shortcuts": [],
+      "run_install": false,
+      "hold": true
+    },
+    {
+      "id": "drivers",
+      "repo": "jkusa87-art/Drivers-by-Paker",
+      "tag": "0.3.12",
+      "old_tag": "0.3.11",
+      "win": {
+        "name": "Drivers-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Drivers-by-Paker/releases/download/v0.3.12/Drivers-Windows.exe",
+        "size": 82290001,
+        "digest": "sha256:410fedb4db8633e0e165b8ff0de720bf8d77ee360bba5ce0518883f6e20d2bad"
+      },
+      "old_win": null,
+      "apk": null,
+      "old_apk": null,
+      "package": null,
+      "uninstall_key": null,
+      "exe": null,
+      "shortcuts": [],
+      "run_install": false,
+      "hold": true
+    },
+    {
+      "id": "battery-info",
+      "repo": "jkusa87-art/Battery-Info-by-Paker",
+      "tag": "0.7.2",
+      "old_tag": "0.7.1",
+      "win": {
+        "name": "BatteryInfo-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Battery-Info-by-Paker/releases/download/v0.7.2/BatteryInfo-Windows.exe",
+        "size": 83428364,
+        "digest": "sha256:bc865633e8e6fe22050a6cb4399b83de52637524fa751fb6cfe77485e3d1d59e"
+      },
+      "old_win": {
+        "name": "BatteryInfo-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Battery-Info-by-Paker/releases/download/v0.7.1/BatteryInfo-Windows.exe",
+        "size": 83395419,
+        "digest": "sha256:6e9e1536e3d37670e061d3b354ea0efc3dda614b25339c25000e80aa9f395b75"
+      },
+      "apk": {
+        "name": "BatteryInfo-Android.apk",
+        "url": "https://github.com/jkusa87-art/Battery-Info-by-Paker/releases/download/v0.7.2/BatteryInfo-Android.apk",
+        "size": 1433995,
+        "digest": "sha256:0bcb8f3aad538e55cbaf6b8d515fcf3f8fe0a179ca60d59bd95d378eb5208984"
+      },
+      "old_apk": {
+        "name": "BatteryInfo-Android.apk",
+        "url": "https://github.com/jkusa87-art/Battery-Info-by-Paker/releases/download/v0.7.1/BatteryInfo-Android.apk",
+        "size": 1394063,
+        "digest": "sha256:ea43803bcb2208a813574c491bb6e06ccf960cf4f1a81bd8e436ff3622c4ed54"
+      },
+      "package": "pl.paker.batteryinfo",
+      "uninstall_key": "PakerBatteryInfo",
+      "exe": "Battery Info by Paker.exe",
+      "shortcuts": [
+        "Battery & Power Info by Paker.lnk",
+        "Battery Info by Paker.lnk"
+      ],
+      "run_install": true,
+      "hold": false
+    },
+    {
+      "id": "hardcheck",
+      "repo": "jkusa87-art/HardCheck-by-Paker",
+      "tag": "0.1.33",
+      "old_tag": "0.1.32",
+      "win": {
+        "name": "HardCheck-Windows.exe",
+        "url": "https://github.com/jkusa87-art/HardCheck-by-Paker/releases/download/v0.1.33/HardCheck-Windows.exe",
+        "size": 2806279,
+        "digest": "sha256:8f85eacb8ebc4a5771610330f1f3842d54bd5aab1f9177559680d5b67ec35601"
+      },
+      "old_win": null,
+      "apk": {
+        "name": "HardCheck-Android.apk",
+        "url": "https://github.com/jkusa87-art/HardCheck-by-Paker/releases/download/v0.1.33/HardCheck-Android.apk",
+        "size": 1685449,
+        "digest": "sha256:2b7992475c77775a53df0537bbedb39c7f7ae9233e267489e44f3f4ae0a9b746"
+      },
+      "old_apk": {
+        "name": "HardCheck-Android.apk",
+        "url": "https://github.com/jkusa87-art/HardCheck-by-Paker/releases/download/v0.1.32/HardCheck-Android.apk",
+        "size": 1656409,
+        "digest": "sha256:0de7da25a1a615c9b66ed37a79c3467c16ea15a150ddf29de114382afa20ab92"
+      },
+      "package": "io.github.jkusa87art.hardcheck",
+      "uninstall_key": null,
+      "exe": null,
+      "shortcuts": [],
+      "run_install": false,
+      "hold": false
+    },
+    {
+      "id": "debloat-pro",
+      "repo": "jkusa87-art/debloat-pro",
+      "tag": null,
+      "old_tag": null,
+      "win": null,
+      "old_win": null,
+      "apk": null,
+      "old_apk": null,
+      "package": null,
+      "uninstall_key": null,
+      "exe": null,
+      "shortcuts": [],
+      "run_install": false,
+      "hold": true
+    },
+    {
+      "id": "phone-backup",
+      "repo": "jkusa87-art/phone-backup",
+      "tag": "1.13.6",
+      "old_tag": "1.13.5",
+      "win": {
+        "name": "PhoneBackup-Windows.exe",
+        "url": "https://github.com/jkusa87-art/phone-backup/releases/download/v1.13.6/PhoneBackup-Windows.exe",
+        "size": 115766384,
+        "digest": "sha256:c68f1dc1bfbbac4405b090cd51005cf12d458af430e18d91ac8993cae37abea0"
+      },
+      "old_win": null,
+      "apk": {
+        "name": "PhoneBackup-Android.apk",
+        "url": "https://github.com/jkusa87-art/phone-backup/releases/download/v1.13.6/PhoneBackup-Android.apk",
+        "size": 775977,
+        "digest": "sha256:a475650e52ec58e7f4e48035add4d0a05a3484f7212e7b6222358b3b76f7d67f"
+      },
+      "old_apk": {
+        "name": "PhoneBackup-Android.apk",
+        "url": "https://github.com/jkusa87-art/phone-backup/releases/download/v1.13.5/PhoneBackup-Android.apk",
+        "size": 740369,
+        "digest": "sha256:14c8c20ccfe1e2ec1dc3ba9c536a3c9e9bcd6dd1c489d6c5b65eaff902358e90"
+      },
+      "package": "pl.paker.phonebackup",
+      "uninstall_key": null,
+      "exe": null,
+      "shortcuts": [],
+      "run_install": false,
+      "hold": true
+    },
+    {
+      "id": "gamepad-calibration",
+      "repo": "jkusa87-art/Gamepad-Calibration-by-Paker",
+      "tag": "0.4.20",
+      "old_tag": "0.4.19",
+      "win": {
+        "name": "GamepadCalibration-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Gamepad-Calibration-by-Paker/releases/download/v0.4.20/GamepadCalibration-Windows.exe",
+        "size": 82202515,
+        "digest": "sha256:398f4140f736a1faae547d1f1b1e39c248c81a69a5999e33180f7a19b7e7d851"
+      },
+      "old_win": {
+        "name": "GamepadCalibration-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Gamepad-Calibration-by-Paker/releases/download/v0.4.19/GamepadCalibration-Windows.exe",
+        "size": 82283632,
+        "digest": "sha256:064cea6521c36b6dc143cfe007a324a124571f15c69e55af6a781b4c124f8c61"
+      },
+      "apk": null,
+      "old_apk": null,
+      "package": null,
+      "uninstall_key": "PakerGamepad",
+      "exe": "Gamepad Calibration by Paker.exe",
+      "shortcuts": [
+        "Gamepad Calibration by Paker.lnk"
+      ],
+      "run_install": true,
+      "hold": false
+    },
+    {
+      "id": "scan",
+      "repo": "jkusa87-art/Scan-by-Paker",
+      "tag": "0.3.22",
+      "old_tag": "0.3.21",
+      "win": {
+        "name": "Scan-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Scan-by-Paker/releases/download/v0.3.22/Scan-Windows.exe",
+        "size": 83975844,
+        "digest": "sha256:c756824bc5b44d3d984a42ddfc67c1a046546996172f605479bbd8e35ffcfda8"
+      },
+      "old_win": {
+        "name": "Scan-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Scan-by-Paker/releases/download/v0.3.21/Scan-Windows.exe",
+        "size": 83942595,
+        "digest": "sha256:191dd96c76714e3e86bb440f22cad69c4b83a0eb3b0a52bfe4100a33535317da"
+      },
+      "apk": null,
+      "old_apk": null,
+      "package": null,
+      "uninstall_key": "PakerScan",
+      "exe": "Prosty Skaner Dokumentów by Paker.exe",
+      "shortcuts": [
+        "Scan by Paker.lnk",
+        "Prosty Skaner Dokumentów by Paker.lnk"
+      ],
+      "run_install": true,
+      "hold": false
+    },
+    {
+      "id": "iptv",
+      "repo": "jkusa87-art/IPTV-by-Paker",
+      "tag": "2.4.11",
+      "old_tag": "2.4.10",
+      "win": {
+        "name": "IPTV-Windows.exe",
+        "url": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.4.11/IPTV-Windows.exe",
+        "size": 82180848,
+        "digest": "sha256:b39f5d449cfddea29e8befcd43079f440f5ca3107032b2f5c79028d1b9aa5d16"
+      },
+      "old_win": null,
+      "apk": {
+        "name": "IPTV-Android.apk",
+        "url": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.4.11/IPTV-Android.apk",
+        "size": 5134374,
+        "digest": "sha256:abb2e4f01ad8abb8fd4f01372392b7fa4f32bd6c9c6784c68b47ab26ae1a4df6"
+      },
+      "old_apk": {
+        "name": "IPTV-Android.apk",
+        "url": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.4.10/IPTV-Android.apk",
+        "size": 5127966,
+        "digest": "sha256:4144b095b3cb4c11fbc475f7d351ee3525c75ae665db5f6968529b953d9a1b6d"
+      },
+      "package": "io.github.jkusa87art.iptv",
+      "uninstall_key": null,
+      "exe": null,
+      "shortcuts": [],
+      "run_install": false,
+      "hold": true
+    },
+    {
+      "id": "radio",
+      "repo": "jkusa87-art/Radio-by-Paker",
+      "tag": "1.9.22",
+      "old_tag": "1.9.21",
+      "win": {
+        "name": "Radio-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.22/Radio-Windows.exe",
+        "size": 82663293,
+        "digest": "sha256:82300a2acbba7ec2dcb62485bf28f10b78f94220e5f2268f890639867de6202b"
+      },
+      "old_win": {
+        "name": "Radio-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.21/Radio-Windows.exe",
+        "size": 82596011,
+        "digest": "sha256:651112c3728ea24f95b530111f6001f874ad437d9bb810568c6db97b6671dc82"
+      },
+      "apk": {
+        "name": "Radio-Android.apk",
+        "url": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.22/Radio-Android.apk",
+        "size": 5266667,
+        "digest": "sha256:0905cae413461da9f468e26f35b4bf8ea09edfeb13a70161a27e898acd25d905"
+      },
+      "old_apk": {
+        "name": "Radio-Android.apk",
+        "url": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.21/Radio-Android.apk",
+        "size": 5260261,
+        "digest": "sha256:5fca25d8c805d8e638989ca270f364321aca22736be6e525451c976873842149"
+      },
+      "package": "io.github.jkusa87art.radio",
+      "uninstall_key": "PakerRadio",
+      "exe": "Radio by Paker.exe",
+      "shortcuts": [
+        "Radio by Paker.lnk"
+      ],
+      "run_install": true,
+      "hold": false
+    },
+    {
+      "id": "music",
+      "repo": "jkusa87-art/Music-by-Paker",
+      "tag": "0.5.12",
+      "old_tag": "0.5.11",
+      "win": {
+        "name": "Music-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Music-by-Paker/releases/download/v0.5.12/Music-Windows.exe",
+        "size": 114095844,
+        "digest": "sha256:e520db605092deacc7c64dbe69c05d4ce64a2c34163881e6b33d89969267dc9b"
+      },
+      "old_win": null,
+      "apk": {
+        "name": "Music-Android.apk",
+        "url": "https://github.com/jkusa87-art/Music-by-Paker/releases/download/v0.5.12/Music-Android.apk",
+        "size": 4612191,
+        "digest": "sha256:7fd8c3bb6e1b1879549d48007a16f65be5c34b943f15dbdc4567e45ea0161700"
+      },
+      "old_apk": {
+        "name": "Music-Android.apk",
+        "url": "https://github.com/jkusa87-art/Music-by-Paker/releases/download/v0.5.11/Music-Android.apk",
+        "size": 4599067,
+        "digest": "sha256:46a03e292bf079a98e0d00a8d80a6074499fc1b85d695aa8e9a5a5aa11813b0d"
+      },
+      "package": "io.github.jkusa87art.music",
+      "uninstall_key": null,
+      "exe": null,
+      "shortcuts": [],
+      "run_install": false,
+      "hold": true
+    },
+    {
+      "id": "video",
+      "repo": "jkusa87-art/Video-by-Paker",
+      "tag": "2.1.13",
+      "old_tag": "2.1.12",
+      "win": {
+        "name": "Video-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Video-by-Paker/releases/download/v2.1.13/Video-Windows.exe",
+        "size": 222066950,
+        "digest": "sha256:a36a209d7a689cdb8294b25a9602aab6552850d33867406fb5d0bd178636d560"
+      },
+      "old_win": null,
+      "apk": {
+        "name": "Video-Android.apk",
+        "url": "https://github.com/jkusa87-art/Video-by-Paker/releases/download/v2.1.13/Video-Android.apk",
+        "size": 3948145,
+        "digest": "sha256:691a522ebc063b09813af3b26c5d429d7a29798458230dbc45b0597623cca108"
+      },
+      "old_apk": {
+        "name": "Video-Android.apk",
+        "url": "https://github.com/jkusa87-art/Video-by-Paker/releases/download/v2.1.12/Video-Android.apk",
+        "size": 3939969,
+        "digest": "sha256:858cb239a331d22ed3020463ebb2eca80133409dd68823e93119cae6ae8bad0a"
+      },
+      "package": "io.github.jkusa87art.video",
+      "uninstall_key": null,
+      "exe": null,
+      "shortcuts": [],
+      "run_install": false,
+      "hold": true
+    },
+    {
+      "id": "audio-discs",
+      "repo": "jkusa87-art/Audio-Discs-by-Paker",
+      "tag": "1.7.16",
+      "old_tag": "1.7.15",
+      "win": {
+        "name": "Audio-Discs-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Audio-Discs-by-Paker/releases/download/v1.7.16/Audio-Discs-Windows.exe",
+        "size": 103851093,
+        "digest": "sha256:9ab446f95581f8af1b15439f7b3e9845f244ba30bdfa693b06254ed54d0dc70e"
+      },
+      "old_win": null,
+      "apk": {
+        "name": "Audio-Discs-Android.apk",
+        "url": "https://github.com/jkusa87-art/Audio-Discs-by-Paker/releases/download/v1.7.16/Audio-Discs-Android.apk",
+        "size": 34673114,
+        "digest": "sha256:e62aa87f6b12fe28da2266bdc3e80981d293cc21785830bbd607c046234f5b38"
+      },
+      "old_apk": {
+        "name": "Audio-Discs-Android.apk",
+        "url": "https://github.com/jkusa87-art/Audio-Discs-by-Paker/releases/download/v1.7.15/Audio-Discs-Android.apk",
+        "size": 34655495,
+        "digest": "sha256:4cef7285354adea1c43d037be302b8ef52609903764ee781ac1d4f1d5efabbf7"
+      },
+      "package": "io.github.jkusa87art.audiodiscs",
+      "uninstall_key": null,
+      "exe": null,
+      "shortcuts": [],
+      "run_install": false,
+      "hold": false
+    },
+    {
+      "id": "photo",
+      "repo": "jkusa87-art/Photo-by-Paker",
+      "tag": "2.0.15",
+      "old_tag": "2.0.14",
+      "win": {
+        "name": "Photo-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Photo-by-Paker/releases/download/v2.0.15/Photo-Windows.exe",
+        "size": 130571893,
+        "digest": "sha256:46c366fb46abb52e6fe8e5fd78637fd8fc86ce33e9beb137065bef2b1d18d999"
+      },
+      "old_win": {
+        "name": "Photo-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Photo-by-Paker/releases/download/v2.0.14/Photo-Windows.exe",
+        "size": 130558806,
+        "digest": "sha256:f840debe79c31fa96d717255b960a9c2240340fb62e3fc3473f3c8938d301141"
+      },
+      "apk": {
+        "name": "Photo-Android.apk",
+        "url": "https://github.com/jkusa87-art/Photo-by-Paker/releases/download/v2.0.15/Photo-Android.apk",
+        "size": 55571952,
+        "digest": "sha256:d67623cbb943a7a3b48ea87ddf768e425d04078a10bdf684c81d7fd9d585e6a7"
+      },
+      "old_apk": {
+        "name": "Photo-Android.apk",
+        "url": "https://github.com/jkusa87-art/Photo-by-Paker/releases/download/v2.0.14/Photo-Android.apk",
+        "size": 55571692,
+        "digest": "sha256:54a41186c75c9bf4f3298c9861ab9d76f3142abf541ee21d9cc27df63608ab77"
+      },
+      "package": "io.github.jkusa87art.photo",
+      "uninstall_key": "PakerPhoto",
+      "exe": "Photo by Paker.exe",
+      "shortcuts": [
+        "Photo by Paker.lnk"
+      ],
+      "run_install": true,
+      "hold": true
+    },
+    {
+      "id": "recorder",
+      "repo": "jkusa87-art/Screen-Recorder-by-Paker",
+      "tag": "1.1.15",
+      "old_tag": "1.1.14",
+      "win": {
+        "name": "Recorder-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/download/v1.1.15/Recorder-Windows.exe",
+        "size": 86365555,
+        "digest": "sha256:08ac966084cf87a173f9a70bd8d2639119e7cb7b8cf083a4ca36f8dbd892b83f"
+      },
+      "old_win": null,
+      "apk": {
+        "name": "Recorder-Android-Paker.apk",
+        "url": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/download/v1.1.15/Recorder-Android-Paker.apk",
+        "size": 2047966,
+        "digest": "sha256:0a831700d439f9d325c0dfaf4682fcceabeafc410436171eb693766304c88f29"
+      },
+      "old_apk": {
+        "name": "Recorder-Android-Paker.apk",
+        "url": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/download/v1.1.14/Recorder-Android-Paker.apk",
+        "size": 2029719,
+        "digest": "sha256:8e5cb58d9c211d73f6555e34848ca46990ffd3a8c3ce333806ed98ca8eae73a5"
+      },
+      "package": "io.github.jkusa87art.recorder.pakersoft",
+      "uninstall_key": null,
+      "exe": null,
+      "shortcuts": [],
+      "run_install": false,
+      "hold": true
+    },
+    {
+      "id": "imei",
+      "repo": "jkusa87-art/IMEI-by-Paker",
+      "tag": "1.2.21",
+      "old_tag": "1.2.20",
+      "win": {
+        "name": "IMEI-Windows.exe",
+        "url": "https://github.com/jkusa87-art/IMEI-by-Paker/releases/download/v1.2.21/IMEI-Windows.exe",
+        "size": 88583198,
+        "digest": "sha256:88078e04a80060c04f3bffa236e33c53576a0a60cf8d5f4a73a6eaacaed36e50"
+      },
+      "old_win": {
+        "name": "IMEI-Windows.exe",
+        "url": "https://github.com/jkusa87-art/IMEI-by-Paker/releases/download/v1.2.20/IMEI-Windows.exe",
+        "size": 88586422,
+        "digest": "sha256:ab01defe6455f03d5f3615cb5717df669fdf1c442e41f4c75fc4f7d8e35d8edc"
+      },
+      "apk": {
+        "name": "IMEI-Android.apk",
+        "url": "https://github.com/jkusa87-art/IMEI-by-Paker/releases/download/v1.2.21/IMEI-Android.apk",
+        "size": 11426207,
+        "digest": "sha256:3f34b3bd5e2b909ecf6a96b6e16793f19b4c80bc64b92514ce7f5ebad541f932"
+      },
+      "old_apk": {
+        "name": "IMEI-Android.apk",
+        "url": "https://github.com/jkusa87-art/IMEI-by-Paker/releases/download/v1.2.20/IMEI-Android.apk",
+        "size": 11424799,
+        "digest": "sha256:f3a489d4ff6a2942e9701891d270f987ab0c958bfb9e7703b35fff0c7d371d71"
+      },
+      "package": "io.github.jkusa87art.imei",
+      "uninstall_key": "PakerIMEI",
+      "exe": "IMEI by Paker.exe",
+      "shortcuts": [
+        "IMEI by Paker.lnk"
+      ],
+      "run_install": true,
+      "hold": false
+    },
+    {
+      "id": "termo-s0-40",
+      "repo": "jkusa87-art/termo-s0-40",
+      "tag": "0.9.15",
+      "old_tag": "0.9.14",
+      "win": {
+        "name": "Termo-Windows.exe",
+        "url": "https://github.com/jkusa87-art/termo-s0-40/releases/download/v0.9.15/Termo-Windows.exe",
+        "size": 62133858,
+        "digest": "sha256:3ec6586eef0e5075d030794268f53550f1fbb2581a12484dd61ac1091f973ed4"
+      },
+      "old_win": null,
+      "apk": {
+        "name": "TermoS040-Paker-0.9.15.apk",
+        "url": "https://github.com/jkusa87-art/termo-s0-40/releases/download/v0.9.15/TermoS040-Paker-0.9.15.apk",
+        "size": 3000437,
+        "digest": "sha256:846d68df594a32361c687dfe432aa92ab6c7906a32319d3d970d850ad4a9ca49"
+      },
+      "old_apk": {
+        "name": "TermoS040-Paker-0.9.14.apk",
+        "url": "https://github.com/jkusa87-art/termo-s0-40/releases/download/v0.9.14/TermoS040-Paker-0.9.14.apk",
+        "size": 3000437,
+        "digest": "sha256:0772a012bdc353f7f1a00acf5fbe3f4b00c49e963157aaf7ddf422cf36689ec5"
+      },
+      "package": "io.github.jkusa87art.termos040",
+      "uninstall_key": null,
+      "exe": null,
+      "shortcuts": [],
+      "run_install": false,
+      "hold": true
+    },
+    {
+      "id": "notepad",
+      "repo": "jkusa87-art/Notepad-by-Paker",
+      "tag": "0.3.12",
+      "old_tag": "0.3.11",
+      "win": {
+        "name": "Notepad-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Notepad-by-Paker/releases/download/v0.3.12/Notepad-Windows.exe",
+        "size": 88705884,
+        "digest": "sha256:efb06b20ec68b2765b92633352faff383c6819c5d3a99cb8944f2e73996913a7"
+      },
+      "old_win": {
+        "name": "Notepad-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Notepad-by-Paker/releases/download/v0.3.11/Notepad-Windows.exe",
+        "size": 88717647,
+        "digest": "sha256:1a27cd8c57b8a807b031c8f3fb528940bcfb000e412efc1ccd3f160047eeff3d"
+      },
+      "apk": {
+        "name": "Notepad-Android.apk",
+        "url": "https://github.com/jkusa87-art/Notepad-by-Paker/releases/download/v0.3.12/Notepad-Android.apk",
+        "size": 12124613,
+        "digest": "sha256:b138901adadcabfeb522fd1340520e1b592f573120e2e8192b1d324ffef27fa4"
+      },
+      "old_apk": {
+        "name": "Notepad-Android.apk",
+        "url": "https://github.com/jkusa87-art/Notepad-by-Paker/releases/download/v0.3.11/Notepad-Android.apk",
+        "size": 12124349,
+        "digest": "sha256:71b8443bc92de159e5cb05fb1efa73bc07ef9511e15cce662e117ea8fbd130eb"
+      },
+      "package": "io.github.jkusa87art.notepad",
+      "uninstall_key": "PakerNotepad",
+      "exe": "Notepad by Paker.exe",
+      "shortcuts": [
+        "Notepad by Paker.lnk"
+      ],
+      "run_install": true,
+      "hold": false
+    },
+    {
+      "id": "backup",
+      "repo": "jkusa87-art/Backup-by-Paker",
+      "tag": "0.1.18",
+      "old_tag": "0.1.17",
+      "win": {
+        "name": "Backup-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Backup-by-Paker/releases/download/v0.1.18/Backup-Windows.exe",
+        "size": 82014101,
+        "digest": "sha256:a48418d07b5d9fcbdaefcc5aa020d270f0323ea2041591aa35d6e73a68b46ec2"
+      },
+      "old_win": null,
+      "apk": {
+        "name": "Backup-Android.apk",
+        "url": "https://github.com/jkusa87-art/Backup-by-Paker/releases/download/v0.1.18/Backup-Android.apk",
+        "size": 2250304,
+        "digest": "sha256:877756569cf1ba4c058a505466c9a13a7aef7310d67c47cd1c725abd72e6999d"
+      },
+      "old_apk": {
+        "name": "Backup-Android.apk",
+        "url": "https://github.com/jkusa87-art/Backup-by-Paker/releases/download/v0.1.17/Backup-Android.apk",
+        "size": 2222616,
+        "digest": "sha256:fcf18ee6fa9168f7ef66c0f5a82ba75c40c4172dbce69867e05316d01905745d"
+      },
+      "package": "io.github.jkusa87art.backup",
+      "uninstall_key": null,
+      "exe": null,
+      "shortcuts": [],
+      "run_install": false,
+      "hold": false
+    },
+    {
+      "id": "clouds",
+      "repo": "jkusa87-art/Clouds-by-Paker",
+      "tag": "0.9.1",
+      "old_tag": "0.9.0",
+      "win": {
+        "name": "Clouds-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Clouds-by-Paker/releases/download/v0.9.1/Clouds-Windows.exe",
+        "size": 133996211,
+        "digest": "sha256:cbf85ed8439da27c5976591a2b830e19fbb8d803c978cd04dee796ae95d2066b"
+      },
+      "old_win": null,
+      "apk": null,
+      "old_apk": null,
+      "package": null,
+      "uninstall_key": null,
+      "exe": null,
+      "shortcuts": [],
+      "run_install": false,
+      "hold": true
+    },
+    {
+      "id": "file-manager-ai",
+      "repo": "jkusa87-art/File-Manager-AI-by-Paker",
+      "tag": "0.13.3",
+      "old_tag": "0.13.2",
+      "win": {
+        "name": "FileManager-Windows.exe",
+        "url": "https://github.com/jkusa87-art/File-Manager-AI-by-Paker/releases/download/v0.13.3/FileManager-Windows.exe",
+        "size": 113208469,
+        "digest": "sha256:0528e3726d45169d9b5aae78aa0f98a0af423eb6ac0d4fde812d9b0a4ca8abb3"
+      },
+      "old_win": null,
+      "apk": {
+        "name": "FileManager-Android.apk",
+        "url": "https://github.com/jkusa87-art/File-Manager-AI-by-Paker/releases/download/v0.13.3/FileManager-Android.apk",
+        "size": 1399978,
+        "digest": "sha256:70363d626f2335aa3537f9128a892b883498fce10855d9edda5677c64343abd8"
+      },
+      "old_apk": {
+        "name": "FileManager-Android.apk",
+        "url": "https://github.com/jkusa87-art/File-Manager-AI-by-Paker/releases/download/v0.13.2/FileManager-Android.apk",
+        "size": 1393566,
+        "digest": "sha256:ec9d1c9b15055737c5555005fd19f2983238ee11cf830f2502107030ce84fedb"
+      },
+      "package": "io.github.jkusa87art.filemanager",
+      "uninstall_key": null,
+      "exe": null,
+      "shortcuts": [],
+      "run_install": false,
+      "hold": false
+    },
+    {
+      "id": "speedtest",
+      "repo": "jkusa87-art/Speedtest-by-Paker",
+      "tag": "0.2.12",
+      "old_tag": "0.2.11",
+      "win": {
+        "name": "Speedtest-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Speedtest-by-Paker/releases/download/v0.2.12/Speedtest-Windows.exe",
+        "size": 81937799,
+        "digest": "sha256:30e703bf35dc7a75e4ba818bb1c9f5e6f0b950d1f206863df99a15af1e20c2f3"
+      },
+      "old_win": null,
+      "apk": {
+        "name": "Speedtest-Android.apk",
+        "url": "https://github.com/jkusa87-art/Speedtest-by-Paker/releases/download/v0.2.12/Speedtest-Android.apk",
+        "size": 2189104,
+        "digest": "sha256:aa71d7b33573bb31f733cbe9ac34cc1579df5fe9ba5cfde7f10d2547c3ac9a6f"
+      },
+      "old_apk": {
+        "name": "Speedtest-Android.apk",
+        "url": "https://github.com/jkusa87-art/Speedtest-by-Paker/releases/download/v0.2.11/Speedtest-Android.apk",
+        "size": 2188840,
+        "digest": "sha256:761ef5896aaafad4c525e819547f4d5c6d3d73a912feef33630f75cbc390b0f6"
+      },
+      "package": "io.github.jkusa87art.speedtest",
+      "uninstall_key": null,
+      "exe": null,
+      "shortcuts": [],
+      "run_install": false,
+      "hold": false
+    },
+    {
+      "id": "books",
+      "repo": "jkusa87-art/Books-by-Paker",
+      "tag": "0.2.13",
+      "old_tag": "0.2.12",
+      "win": {
+        "name": "Books-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Books-by-Paker/releases/download/v0.2.13/Books-Windows.exe",
+        "size": 83629736,
+        "digest": "sha256:48d8b30731dde1803029d9be8f6ea9b7b4dbdedbd03d7522ce985a009158d55e"
+      },
+      "old_win": {
+        "name": "Books-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Books-by-Paker/releases/download/v0.2.12/Books-Windows.exe",
+        "size": 83615122,
+        "digest": "sha256:3e2201ad76f351a69b5b77b106ab7d86c3236a968716c6bae2a35b3ac05aa891"
+      },
+      "apk": {
+        "name": "Books-Android.apk",
+        "url": "https://github.com/jkusa87-art/Books-by-Paker/releases/download/v0.2.13/Books-Android.apk",
+        "size": 4763440,
+        "digest": "sha256:c9c846483e5d6ef1ae0a1a79a05f5e22a73c4dbc13cc824fc1f10079d6d62335"
+      },
+      "old_apk": {
+        "name": "Books-Android.apk",
+        "url": "https://github.com/jkusa87-art/Books-by-Paker/releases/download/v0.2.12/Books-Android.apk",
+        "size": 4762344,
+        "digest": "sha256:d314ae5c3b7b3847f388f2ea53040b2bafae18527d2689512551a3ed7497129f"
+      },
+      "package": "io.github.jkusa87art.books",
+      "uninstall_key": "PakerBooks",
+      "exe": "Books by Paker.exe",
+      "shortcuts": [
+        "Books by Paker.lnk"
+      ],
+      "run_install": true,
+      "hold": false
+    },
+    {
+      "id": "invoices",
+      "repo": "jkusa87-art/Invoices-by-Paker",
+      "tag": "0.2.7",
+      "old_tag": "0.2.6",
+      "win": {
+        "name": "Faktury-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Invoices-by-Paker/releases/download/v0.2.7/Faktury-Windows.exe",
+        "size": 114071115,
+        "digest": "sha256:535aa059b05a90f3c9d78e22f762d081d0386978319a20742abe5fd361b9a521"
+      },
+      "old_win": null,
+      "apk": null,
+      "old_apk": null,
+      "package": null,
+      "uninstall_key": null,
+      "exe": null,
+      "shortcuts": [],
+      "run_install": false,
+      "hold": true
+    },
+    {
+      "id": "monitor",
+      "repo": "jkusa87-art/Monitor-by-Paker",
+      "tag": "0.2.11",
+      "old_tag": "0.2.10",
+      "win": {
+        "name": "Monitor-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.11/Monitor-Windows.exe",
+        "size": 83056342,
+        "digest": "sha256:8c5010189194c34399577b8291f439e53d04a6a9bd79f62a69ad3cd79f0b8c48"
+      },
+      "old_win": null,
+      "apk": {
+        "name": "Monitor-Android.apk",
+        "url": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.11/Monitor-Android.apk",
+        "size": 2118747,
+        "digest": "sha256:e7cec6d07a09075063e33902783d2568a197cbf0efafe364f94995ab9e2a131c"
+      },
+      "old_apk": {
+        "name": "Monitor-Android.apk",
+        "url": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.10/Monitor-Android.apk",
+        "size": 2117143,
+        "digest": "sha256:75da0b7c516ad7bbe48f7a7fe71a9cdeb15d6a5297bfeae35a38081bf56cdb0e"
+      },
+      "package": "io.github.jkusa87art.monitor",
+      "uninstall_key": null,
+      "exe": null,
+      "shortcuts": [],
+      "run_install": false,
+      "hold": false
+    },
+    {
+      "id": "downloads",
+      "repo": "jkusa87-art/Downloads-by-Paker",
+      "tag": "0.7.3",
+      "old_tag": "0.7.2",
+      "win": {
+        "name": "Downloads-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Downloads-by-Paker/releases/download/v0.7.3/Downloads-Windows.exe",
+        "size": 84652685,
+        "digest": "sha256:3813dd9a5f1f6e5d9d1440ed36568bff8b50f74c65459803fc4a26ff7a7199bf"
+      },
+      "old_win": null,
+      "apk": {
+        "name": "Downloads-Android.apk",
+        "url": "https://github.com/jkusa87-art/Downloads-by-Paker/releases/download/v0.7.3/Downloads-Android.apk",
+        "size": 20029364,
+        "digest": "sha256:1af29bcca0874b6189a66ffba558304281de5d074381fad91acbff33bf492650"
+      },
+      "old_apk": {
+        "name": "Downloads-Android.apk",
+        "url": "https://github.com/jkusa87-art/Downloads-by-Paker/releases/download/v0.7.2/Downloads-Android.apk",
+        "size": 20029096,
+        "digest": "sha256:9160df2d543b8ca7444fc45bf0cbb696446c883c5d096b5379dcc1ccb4775e48"
+      },
+      "package": "io.github.jkusa87art.downloads",
+      "uninstall_key": null,
+      "exe": null,
+      "shortcuts": [],
+      "run_install": false,
+      "hold": true
+    },
+    {
+      "id": "cad",
+      "repo": "jkusa87-art/CAD-by-Paker",
+      "tag": "0.1.17",
+      "old_tag": "0.1.16",
+      "win": {
+        "name": "CAD-Windows.exe",
+        "url": "https://github.com/jkusa87-art/CAD-by-Paker/releases/download/v0.1.17/CAD-Windows.exe",
+        "size": 81831758,
+        "digest": "sha256:3ebce1ca88979d5a8acd2a033fe4378d819f86be932220d72c8099d49c24a314"
+      },
+      "old_win": {
+        "name": "CAD-Windows.exe",
+        "url": "https://github.com/jkusa87-art/CAD-by-Paker/releases/download/v0.1.16/CAD-Windows.exe",
+        "size": 81804700,
+        "digest": "sha256:1a12ab5e707a785941e636374c74985de8df822538139aeac2280e6e179d0485"
+      },
+      "apk": {
+        "name": "CAD-Android.apk",
+        "url": "https://github.com/jkusa87-art/CAD-by-Paker/releases/download/v0.1.17/CAD-Android.apk",
+        "size": 2122468,
+        "digest": "sha256:69f14f59dc8f8ae589fdac2d103544b639e0dcb828f2b3080e2ae0bc9bd332b6"
+      },
+      "old_apk": {
+        "name": "CAD-Android.apk",
+        "url": "https://github.com/jkusa87-art/CAD-by-Paker/releases/download/v0.1.16/CAD-Android.apk",
+        "size": 2099456,
+        "digest": "sha256:26f93b5e734dd5f034995572d772d309dcf027e9b4b525a4635079c0eeb3a531"
+      },
+      "package": "io.github.jkusa87art.cad",
+      "uninstall_key": "PakerCad",
+      "exe": "CAD by Paker.exe",
+      "shortcuts": [
+        "CAD by Paker.lnk"
+      ],
+      "run_install": true,
+      "hold": false
+    },
+    {
+      "id": "schematics",
+      "repo": "jkusa87-art/Schematics-by-Paker",
+      "tag": "0.10.17",
+      "old_tag": "0.10.16",
+      "win": {
+        "name": "Schematics-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Schematics-by-Paker/releases/download/v0.10.17/Schematics-Windows.exe",
+        "size": 115483908,
+        "digest": "sha256:190d90f0ca70666e1c614b4d63599439b392071dd42f20ce9da6d9eacbdea46e"
+      },
+      "old_win": null,
+      "apk": {
+        "name": "Schematics-Android.apk",
+        "url": "https://github.com/jkusa87-art/Schematics-by-Paker/releases/download/v0.10.17/Schematics-Android.apk",
+        "size": 5275066,
+        "digest": "sha256:304770542d04e0894bfdfe8a12f4d6d4e8670efc1d06b6cb7bf6e7d79b71e579"
+      },
+      "old_apk": {
+        "name": "Schematics-Android.apk",
+        "url": "https://github.com/jkusa87-art/Schematics-by-Paker/releases/download/v0.10.16/Schematics-Android.apk",
+        "size": 5274806,
+        "digest": "sha256:6e312fc8ac1d48f3d2aa27d9baa2302a9df0d3ae0a141edf830530f05842c0c8"
+      },
+      "package": "io.github.jkusa87art.schematics",
+      "uninstall_key": null,
+      "exe": null,
+      "shortcuts": [],
+      "run_install": false,
+      "hold": true
+    },
+    {
+      "id": "menedzer",
+      "repo": "jkusa87-art/Paker-Menedzer",
+      "tag": "1.2.50",
+      "old_tag": "1.2.49",
+      "win": {
+        "name": "Paker-Menedzer-Windows.exe",
+        "url": "https://github.com/jkusa87-art/Paker-Menedzer/releases/download/v1.2.50/Paker-Menedzer-Windows.exe",
+        "size": 66542349,
+        "digest": "sha256:cfddc817fd2d6ed5f00834d29055d08b5c64a2adc77a6c9ea569b6f2dae26a06"
+      },
+      "old_win": null,
+      "apk": {
+        "name": "Paker-Menedzer-Android.apk",
+        "url": "https://github.com/jkusa87-art/Paker-Menedzer/releases/download/v1.2.50/Paker-Menedzer-Android.apk",
+        "size": 26650536,
+        "digest": "sha256:9d36e31585c2241341c35d2687f667f0f3cda248bff95aa3af03410a8f998e81"
+      },
+      "old_apk": {
+        "name": "Paker-Menedzer-Android.apk",
+        "url": "https://github.com/jkusa87-art/Paker-Menedzer/releases/download/v1.2.49/Paker-Menedzer-Android.apk",
+        "size": 26552232,
+        "digest": "sha256:011cf34dd9bf603e666852388580725219ad3d4747c4d7d380224f17d660411f"
+      },
+      "package": "io.github.jkusa87art.pakermenedzer",
+      "uninstall_key": null,
+      "exe": null,
+      "shortcuts": [],
+      "run_install": false,
+      "hold": true
+    },
+    {
+      "id": "paker-safe",
+      "repo": "jkusa87-art/paker-safe",
+      "tag": null,
+      "old_tag": null,
+      "win": null,
+      "old_win": null,
+      "apk": null,
+      "old_apk": null,
+      "package": null,
+      "uninstall_key": null,
+      "exe": null,
+      "shortcuts": [],
+      "run_install": false,
+      "hold": true
+    }
+  ]
+}
