@@ -47,7 +47,13 @@ function Invoke-Installer($file) {
 function Assert-Installed($version) {
   $reg = Find-Installed
   if (!$reg -or $reg.DisplayVersion -ne $version) { throw "Expected installed version $version" }
-  if ($reg.Publisher -ne 'pakersoft.com' -and $reg.Publisher -ne 'PakerSoft') { throw "Unexpected publisher: $($reg.Publisher)" }
+  if ($reg.Publisher -ne 'pakersoft.com' -and $reg.Publisher -ne 'PakerSoft') {
+    # Only the exact pinned historical Office 0.65.35 artifact predates
+    # the branding migration. The current installer must pass the strict gate.
+    if ($p.id -eq 'office' -and $version -eq '0.65.35' -and $p.old_tag -eq $version -and $p.old_win.digest -eq 'sha256:b0b6d1e378fca6f6aad1900c76048a13e14b94e4a088e9122726d8f985b13085' -and ![string]::IsNullOrWhiteSpace($reg.Publisher)) {
+      Write-Host 'Historical Office installer has legacy publisher; current installer must show PakerSoft'
+    } else { throw "Unexpected publisher for $($p.id) version $version" }
+  }
   $location = [IO.Path]::GetFullPath($reg.InstallLocation)
   $allowed = @($env:ProgramFiles, ${env:ProgramFiles(x86)}, (Join-Path $env:LOCALAPPDATA 'Programs')) | Where-Object { $_ }
   if (!($allowed | Where-Object { $location.StartsWith($_ + '\', [StringComparison]::OrdinalIgnoreCase) })) { throw 'Unexpected install location' }
