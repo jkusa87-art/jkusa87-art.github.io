@@ -50,6 +50,8 @@ with sync_playwright() as pw:
     p = start(extra="document.addEventListener('input',e=>{if(e.target.id==='q'){const v=e.target.value,n=e.target.cloneNode();n.value=v;e.target.replaceWith(n)}});"); p.focus('#q'); p.keyboard.press('Enter'); go(p, 'cc'); go(p, 'cd'); go(p, 'ce'); eq(val(p, 'q'), 'cde')
     # kliknięcie (kulka albo mysz) też otwiera, a program dostaje o tym znać
     p = start(extra="window.PakerKlawiaturaWstecz=true;addEventListener('paker-klawiatura',e=>log.push(e.detail));"); n = p.evaluate('history.length'); p.click('#q'); assert is_open(p); go(p, 'cw'); eq(val(p, 'q'), 'w'); p.evaluate('PakerKlawiatura.close()'); eq(p.evaluate('log'), [True, False]); eq(p.evaluate('history.length'), n)
+    # okienko z „Anuluj” na pierwszym miejscu: Gotowe zatwierdza
+    p = start(); p.evaluate("document.body.insertAdjacentHTML('beforeend','<dialog id=d><form method=dialog><input id=di><button value=delete>Usuń</button><button value=no>Anuluj</button><button value=ok>OK</button></form></dialog>');d.returnValue='no';d.showModal()"); p.focus('#di'); p.keyboard.press('Enter'); go(p, 'cx'); go(p, 'go'); p.wait_for_timeout(200); eq(p.evaluate('[d.open,d.returnValue,di.value]'), [False, 'ok', 'x'])
     # telefon: klawiatura systemowa zostaje, chiński też
     p = start(touch=True); p.click('#q'); assert not is_open(p); p.focus('#q'); eq(p.get_attribute('#q', 'inputmode'), None); p.keyboard.press('Enter'); assert not is_open(p)
     p = start('zh'); p.focus('#q'); p.keyboard.press('Enter'); assert not is_open(p)
