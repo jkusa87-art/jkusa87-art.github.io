@@ -143,9 +143,12 @@ try {
 exit $exitCode
 '@
   $probe = $probe.Replace('__SID__',$account.SID.Value).Replace('__RUNNER_PROFILE__',$env:USERPROFILE.Replace("'","''")).Replace('__APP_EXE__',$exe.Replace("'","''")).Replace('__RESULT__',$resultFile.Replace("'","''"))
-  $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($probe))
+  # CreateProcessWithLogonW has a short command-line limit. Use a local test script
+  # file with the existing PowerShell policy unchanged, not a long encoded command.
+  $probeFile = Join-Path $probeDir 'observe.ps1'
+  Set-Content -LiteralPath $probeFile -Value $probe -Encoding UTF8
   $shell = (Get-Command powershell.exe -ErrorAction Stop).Source
-  $observer = Start-Process -FilePath $shell -Credential $credential -LoadUserProfile -ArgumentList "-NoProfile -NonInteractive -EncodedCommand $encoded" -WorkingDirectory $location -PassThru
+  $observer = Start-Process -FilePath $shell -Credential $credential -LoadUserProfile -ArgumentList ('-NoProfile -NonInteractive -File "' + $probeFile + '"') -WorkingDirectory $location -PassThru
   if (!$observer.WaitForExit(90000)) { $observer.Kill(); throw 'Standard-user observer timed out' }
   if (!(Test-Path -LiteralPath $resultFile)) { throw 'Observer did not write a result; check desktop/profile availability' }
   $resultText = (Get-Content -LiteralPath $resultFile -Raw).Trim()
