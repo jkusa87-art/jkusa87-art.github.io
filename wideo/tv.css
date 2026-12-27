@@ -89,3 +89,4 @@ html.tv .tvbt button:focus{background:#f1f1f1!important;color:#0f0f0f}
 html.tv .tvnx .card{flex:none;width:196px}html.tv .tvnx .card small{display:none}html.tv .tvnx .card b{font-size:13px;margin-top:6px}
 /* starsze telewizory (WebView sprzed 88): proporcje miniatur bez aspect-ratio */
 @supports not (aspect-ratio:1){html.tv .card .th{height:0;padding-top:56.25%}html.tv .card .th img{position:absolute;top:0;left:0}}
+.tve button[data-a=mic] svg{width:24px;height:24px}html.tv .vbox button:focus{outline:3px solid #fff;outline-offset:3px}

@@ -252,7 +252,7 @@
   const full = (l) => (noShorts() ? l.filter((x) => !isShort(x)) : l);
   /* filmy kanału: lista „UULF” ma same pełne filmy; gdy kanał jej nie ma, zwykła lista wgranych */
   async function uploads(id, p) {
-    if (noShorts() && !/^UU:/.test(p.pageToken || '')) try { const j = await api('playlistItems', { ...p, playlistId: 'UULF' + id.slice(2) }); if ((j.items || []).length) return j; } catch (e) { if (e.message === 'quota' || e.message === 'expired' || e.message === 'network') throw e; }
+    if (noShorts() && !/^UU:/.test(p.pageToken || '')) try { const j = await api('playlistItems', { ...p, playlistId: 'UULF' + id.slice(2) }); if ((j.items || []).length) { j.films = true; return j; } } catch (e) { if (e.message === 'quota' || e.message === 'expired' || e.message === 'network') throw e; }
     const j = await api('playlistItems', { ...p, pageToken: (p.pageToken || '').replace(/^UU:/, ''), playlistId: 'UU' + id.slice(2) }); if (j.nextPageToken) j.nextPageToken = 'UU:' + j.nextPageToken; return j;
   }
   async function enrich(items) { // czasy trwania i wyświetlenia (1 jednostka na 50 filmów)
@@ -274,6 +274,10 @@
   const onFolderChip = (v) => { if (v === '+') { openFolders(); return; } subFolder = v; store.set('subFolder', v); go(view.name, null, true); };
   const secs = (d) => String(d).split(':').reduce((a, v) => a * 60 + (+v || 0), 0);
   let flt = { type: '', dur: '', when: '' };
+  /* podpowiedzi i literówki (suggest.js) */
+  const suggest = window.PakerSuggest.init({ lang: store.get('slang', '') || LANG, region: REGION }), fixes = new Map(); // wpisany tekst -> poprawiony ('' = bez zmian)
+  const channelNames = () => (subsCache || []).map((x) => x.title).concat(store.get('history', []).map((x) => x.ch)).filter(Boolean);
+  const exact = (q) => { fixes.set(q, ''); addSearch(q); go('search', q, true); };
   const WHEN = { day: 1, week: 7, month: 30, year: 365 };
   const SRC = {
     home: (cat) => ({ title: T('Na czasie'), needs: 'api', chips: CATS, chip: cat || '', async page(tok) {
@@ -282,8 +286,12 @@
       const j = await api('videos', p);
       return { items: (j.items || []).map(vItem), next: j.nextPageToken };
     } }),
-    search: (q) => ({ title: T('Wyniki: „{q}”', { q }), needs: 'api', filters: true, async page(tok) {
-      const sp = { part: 'snippet', q, type: flt.dur ? 'video' : (flt.type || 'video,channel,playlist'), maxResults: 25, safeSearch: 'moderate', relevanceLanguage: store.get('slang', '') || LANG, regionCode: REGION, pageToken: tok || '' };
+    search: (q) => ({ title: T('Wyniki: „{q}”', { q: fixes.get(q) || q }), fixed: fixes.get(q) ? q : '', needs: 'api', filters: true, async page(tok) {
+      if (!tok && !fixes.has(q)) { // literówka: szukamy tego, co najbardziej prawdopodobne, a wpisany tekst zostaje pod przyciskiem
+        const c = await Promise.race([suggest.fix(q, channelNames()), new Promise((ok) => setTimeout(() => ok(''), 5000))]).catch(() => ''); fixes.set(q, c);
+        if (c && src === this) { this.title = T('Wyniki: „{q}”', { q: c }); this.fixed = q; store.set('sh', store.get('sh', []).filter((x) => x !== q)); addSearch(c); renderHead(); }
+      }
+      const sp = { part: 'snippet', q: fixes.get(q) || q, type: flt.dur ? 'video' : (flt.type || 'video,channel,playlist'), maxResults: 25, safeSearch: 'moderate', relevanceLanguage: store.get('slang', '') || LANG, regionCode: REGION, pageToken: tok || '' };
       if (flt.dur) sp.videoDuration = flt.dur;
       if (flt.when) sp.publishedAfter = new Date(Date.now() - WHEN[flt.when] * 864e5).toISOString();
       const j = await api('search', sp);
@@ -334,8 +342,8 @@
         if (ch) { chInfo = { id, title: ch.snippet.title, thumb: best(ch.snippet.thumbnails), subs: ch.statistics && !ch.statistics.hiddenSubscriberCount ? ch.statistics.subscriberCount : null, videos: ch.statistics && ch.statistics.videoCount }; renderHead(); }
       }
       const j = await uploads(id, { part: 'snippet,contentDetails', maxResults: 50, pageToken: tok || '' });
-      const items = (j.items || []).filter((x) => x.contentDetails).map((x) => ({ kind: 'video', id: x.contentDetails.videoId, title: x.snippet.title, ch: x.snippet.channelTitle, chId: id, thumb: best(x.snippet.thumbnails), date: x.contentDetails.videoPublishedAt }));
-      return { items: await enrich(items), next: j.nextPageToken };
+      const items = (j.items || []).filter((x) => x.contentDetails).map((x) => ({ kind: 'video', id: x.contentDetails.videoId, title: x.snippet.title, ch: x.snippet.channelTitle, chId: id, thumb: best(x.snippet.thumbnails), date: x.contentDetails.videoPublishedAt })).sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+      return { items: await enrich(items), next: j.nextPageToken, films: j.films }; // films: YouTube sam oddzielił Shorts, więc krótki zwykły film (np. 20 sekund) zostaje
     } }),
     history: () => ({ title: T('Historia'), local: 'history', note: T('Historia oglądania jest zapisana tylko na tym urządzeniu.'), async page() { return { items: store.get('history', []) }; } }),
     queue: () => ({ title: T('Kolejka'), local: 'queue', playQueue: true, note: T('Kolejka jest zapisana tylko na tym urządzeniu.'), async page() { return { items: store.get('queue', []) }; } }),
@@ -852,16 +860,18 @@
     h.className = 'lh v-' + view.name;
     let t = `<h2>${esc(chInfo ? chInfo.title : src.title)}</h2>`;
     // telefon: w miejscu napisu „Wyniki” stoi pole z szukanym tekstem, gotowe do poprawienia
-    if (view.name === 'search') { t += `<form id="rf" class="sf" role="search"><input id="rq" type="search" enterkeyhint="search" autocomplete="off" list="qh" value="${esc(view.arg || '')}" placeholder="${esc(T('Szukaj w YouTube lub wklej link do filmu'))}" aria-label="${esc(T('Szukaj w YouTube'))}"><button type="button" class="ib" id="rx" title="${T('Wyczyść')}" aria-label="${T('Wyczyść')}">${ICO.close}</button><button type="button" class="ib vopen" title="${T('Szukaj głosem')}" aria-label="${T('Szukaj głosem')}">${ICO.mic}</button><button class="ib" title="${T('Szukaj')}" aria-label="${T('Szukaj')}">${ICO.search}</button></form>`; $('#q').value = view.arg || ''; }
+    if (view.name === 'search') { t += `<form id="rf" class="sf" role="search"><input id="rq" type="search" enterkeyhint="search" autocomplete="off" list="qh" value="${esc(src.fixed ? fixes.get(view.arg) : view.arg || '')}" placeholder="${esc(T('Szukaj w YouTube lub wklej link do filmu'))}" aria-label="${esc(T('Szukaj w YouTube'))}"><button type="button" class="ib" id="rx" title="${T('Wyczyść')}" aria-label="${T('Wyczyść')}">${ICO.close}</button><button type="button" class="ib vopen" title="${T('Szukaj głosem')}" aria-label="${T('Szukaj głosem')}">${ICO.mic}</button><button class="ib" title="${T('Szukaj')}" aria-label="${T('Szukaj')}">${ICO.search}</button></form>`; $('#q').value = view.arg || ''; }
     if (chInfo) t = `${chInfo.thumb ? `<img class="cav" src="${esc(chInfo.thumb)}" alt="">` : ''}<div><h2>${esc(chInfo.title)}</h2><small>${[chInfo.subs != null ? T('{n} subskrybentów', { n: NUM.format(chInfo.subs) }) : '', chInfo.videos ? T('{n} filmów', { n: NUM.format(chInfo.videos) }) : ''].filter(Boolean).join(' · ')}</small></div>`;
     if (src.tabs) t += `<div class="seg">${src.tabs.map(([id, l]) => `<button data-t="${id}" class="${view.name === id ? 'on' : ''}">${esc(l)}</button>`).join('')}</div>`;
     if (src.chips) t += `<div class="chips">${src.chips.map(([c, l]) => `<button data-c="${c}" class="${(src.chip || '') === c ? 'on' : ''}">${esc(T(l))}</button>`).join('')}</div>`;
     else t += '<span class="sp"></span>';
+    if (src.fixed) t += `<button class="btn sm" id="exact">${esc(T('Szukaj dokładnie: „{q}”', { q: src.fixed }))}</button>`;
     if (src.playQueue) t += `<button class="btn pri sm" id="playQ">${T('Odtwórz kolejkę')}</button>`;
     if (src.playAll) t += `<button class="btn pri sm" id="playAll">${T('Odtwórz wszystko')}</button>`;
     if (chInfo) t += `<button class="btn sm" id="chYt">${ICO.ext}<span>${T('Otwórz na YouTube')}</span></button>`;
     if (src.local) t += `<button class="btn sm danger" id="clr">${ICO.trash}<span>${T('Wyczyść')}</span></button>`;
     h.innerHTML = t;
+    if ($('#exact')) $('#exact').onclick = () => exact(src.fixed);
     if ($('#rf')) {
       const i = $('#rq'), x = $('#rx'), show = () => { x.hidden = !i.value; }; show(); i.oninput = show;
       x.onclick = () => { i.value = ''; show(); i.focus(); };
@@ -914,7 +924,7 @@
       for (let n = 0; n < 4; n++) {
         const r = await source.page(nextTok);
         if (generation !== listGeneration) return false;
-        const got = mine ? r.items || [] : full(r.items || []); items = items.concat(got); nextTok = (r.items || []).length ? r.next || null : null;
+        const got = mine || r.films ? r.items || [] : full(r.items || []); items = items.concat(got); nextTok = (r.items || []).length ? r.next || null : null;
         if (!nextTok || got.length >= 9 || view.name === 'search') break; // same Shorts na stronie: bierzemy następną (szukanie jest drogie, więc nie)
       }
     } catch (e) {
@@ -1517,6 +1527,7 @@
   /* ====================== telewizor ====================== */
   if (tv) TV = window.PakerVideoTv({
     $, esc, T, ICO, store, clock, LANG, NAME, toast, go, signedIn, signIn, signOut, openSettings, bindCards, fetchMore, playNext, posOf, inLater, toggleLater, renderNext,
+    suggest, exact, voice, ago, day: (d) => DATE.format(d), num: (n) => NUM.format(n),
     search: runSearch, localVideos: deviceVideos, openLocal: () => nativeCall('openLocal'),
     view: () => view, src: () => src || {}, items: () => items, key: () => curKey, more: () => !!nextTok && !loading, busy: () => loading, chInfo: () => chInfo, profile: () => profile, player: () => player, video: () => curVideo, subs: () => subsCache || [],
     prev: () => { const i = ctx ? ctx.findIndex((x) => x.id === curVideo.id) : -1; return i > 0 ? ctx[i - 1] : null; }, playItem: (x) => openItem(x, ctx),

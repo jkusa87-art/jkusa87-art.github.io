@@ -40,7 +40,7 @@ window.PakerVideoTv = function (C) {
   const SEL = 'button,a[href],input,select,textarea,[tabindex="0"]';
   let want = 'main', lastIx = {}, lastEl = null;
   const seen = (e) => { if (e.disabled || !e.isConnected) return false; const r = e.getBoundingClientRect(); return r.width > 5 && r.height > 5 && getComputedStyle(e).visibility !== 'hidden'; };
-  const over = () => $$('.mod,.first,.tpick').filter(seen).pop() || null;
+  const over = () => $$('.mod,.first,.tpick,.vbox').filter(seen).pop() || null;
   const area = () => over() || (C.view().name === 'watch' ? $('#watch') : main);
   const list = (a) => $$(SEL, a).filter(seen);
   function focus(e) {
@@ -94,10 +94,11 @@ window.PakerVideoTv = function (C) {
       return;
     }
     if (e.key === 'Escape' || e.key === 'BrowserBack' || e.key === 'GoBack') { e.preventDefault(); e.stopPropagation(); history.back(); return; }
-    if (C.view().name === 'tvs' && !over()) {
-      if (e.key === 'Backspace') { e.preventDefault(); e.stopPropagation(); type(-1); } else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !(e.key === ' ' && a && a.tagName === 'BUTTON')) { e.preventDefault(); e.stopPropagation(); type(e.key); }
+    if (C.view().name === 'tvs' && !over()) { // spacja z klawiatury w pilocie to odstęp, a nie naciśnięcie zaznaczonego przycisku (OK z pilota przychodzi jako Enter)
+      if (e.key === 'Backspace') { e.preventDefault(); e.stopPropagation(); type(-1); } else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey) { e.preventDefault(); e.stopPropagation(); type(e.key); }
     }
   }, true);
+  document.addEventListener('keyup', (e) => { if (e.key === ' ' && C.view().name === 'tvs' && !over()) { e.preventDefault(); e.stopPropagation(); } }, true);
   /* lista wyboru zamiast systemowej: duże wiersze */
   function pick(s) {
     const o = document.createElement('div'); o.className = 'tpick'; o.innerHTML = '<div>' + Array.from(s.options).map((x, i) => `<button data-i="${i}" class="${i === s.selectedIndex ? 'on' : ''}">${esc(x.textContent)}</button>`).join('') + '</div>';
@@ -107,6 +108,7 @@ window.PakerVideoTv = function (C) {
   /* Wstecz: najpierw zamyka to, co leży na wierzchu */
   function back() {
     const o = over();
+    if (o && o.matches('.vbox')) { C.voice.close(); start(); return true; }
     if (o && !o.matches('.first')) { const x = $('#dX', o); if (x) x.click(); else o.remove(); start(); return true; }
     return false;
   }
@@ -119,16 +121,23 @@ window.PakerVideoTv = function (C) {
     const tabs = lib ? LIB.filter((x) => x[0] !== 'queue' || v.name === 'queue' || store.get('queue', []).length) : v.name === 'subs' || v.name === 'channels' ? [['subs', 'Najnowsze filmy'], ['channels', 'Kanały']] : null;
     h.className = 'lh'; h.innerHTML = `${ch && ch.thumb ? `<img class="cav" src="${esc(ch.thumb)}" alt="">` : ''}<h2>${esc(ch ? ch.title : cat ? T(cat[2]) : v.name === 'home' ? T('Główna') : lib ? T('Biblioteka') : src.title)}</h2>`
       + (tabs ? `<div class="tvtabs">${tabs.map(([id, l]) => `<button data-t="${id}" class="${v.name === id ? 'on' : ''}">${esc(T(l))}</button>`).join('')}</div>` : '')
+      + (src.fixed ? `<div class="tvtabs"><button data-exact>${esc(T('Szukaj dokładnie: „{q}”', { q: src.fixed }))}</button></div>` : '')
       + (src.playAll ? `<div class="tvtabs"><button data-all>${esc(T('Odtwórz wszystko'))}</button></div>` : '');
     h.onclick = (e) => {
       const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.exact != null) { C.exact(src.fixed); return; }
       if (b.dataset.t) { C.go(b.dataset.t, null, true); const n = $(`#lh [data-t="${b.dataset.t}"]`); if (n) focus(n); } else { const f = C.items().find((x) => x.kind === 'video'); if (f) C.go('watch', { id: f.id, list: src.playAll, title: f.title, ch: f.ch, chId: f.chId, thumb: f.thumb }); }
     };
+  }
+  /* pod filmem: kiedy go opublikowano i na jakim kanale; na stronie kanału zamiast jego nazwy pełna data i wyświetlenia */
+  function sub(x) {
+    const d = x.kind === 'video' && x.date && !x.live ? new Date(x.date) : null, when = d && !isNaN(d) ? C.ago(x.date) : '', own = C.view().name === 'channel';
+    const l = own ? [when, when && C.day(d), x.views ? '▷ ' + C.num(x.views) : ''] : [when, x.ch]; const t = l.filter(Boolean).join(' · ') || x.ch; return t ? `<small>${esc(t)}</small>` : '';
   }
   function card(x, i) {
     const pp = x.kind === 'video' ? C.posOf(x.id) : null;
     const badge = x.kind === 'video' ? (x.live ? `<i class="dur live">${esc(T('NA ŻYWO'))}</i>` : x.dur ? `<i class="dur">${esc(x.dur)}</i>` : '') : x.kind === 'playlist' ? `<i class="dur">${ICO.pl}${x.count != null ? ' ' + x.count : ''}</i>` : '';
-    return `<div class="card ${x.kind}" data-i="${i}" tabindex="0"><div class="th">${x.thumb ? `<img loading="lazy" src="${esc(x.thumb)}" alt="">` : ''}${badge}${pp ? `<i class="pg"><u style="width:${Math.min(100, Math.round(pp[0] / pp[1] * 100))}%"></u></i>` : ''}</div><b>${esc(x.title)}</b>${x.ch ? `<small>${esc(x.ch)}</small>` : ''}</div>`;
+    return `<div class="card ${x.kind}" data-i="${i}" tabindex="0"><div class="th">${x.thumb ? `<img loading="lazy" src="${esc(x.thumb)}" alt="">` : ''}${badge}${pp ? `<i class="pg"><u style="width:${Math.min(100, Math.round(pp[0] / pp[1] * 100))}%"></u></i>` : ''}</div><b>${esc(x.title)}</b>${sub(x)}</div>`;
   }
   let growing = false;
   async function grow() { if (growing || !C.more()) return; growing = true; const n = C.items().length; try { if (await C.fetchMore()) grid(n); } finally { growing = false; } }
@@ -151,21 +160,28 @@ window.PakerVideoTv = function (C) {
     $('.tvsr').onclick = (e) => {
       const b = e.target.closest('button'); if (!b) return;
       if (b.dataset.c) type(b.dataset.c); else if (b.dataset.a === 'del') type(-1); else if (b.dataset.a === 'clr') { text = ''; paint(); }
-      else if (b.dataset.a === 'set') { setIx = (setIx + 1) % SETS.length; keys(); focus($('.tvkb [data-a=set]')); } else if (b.dataset.a === 'go') find(text); else if (b.dataset.ch) C.go('channel', b.dataset.ch); else if (b.dataset.q) { text = b.dataset.q; find(text); }
+      else if (b.dataset.a === 'set') { setIx = (setIx + 1) % SETS.length; keys(); focus($('.tvkb [data-a=set]')); } else if (b.dataset.a === 'mic') C.voice.open(); else if (b.dataset.a === 'go') find(text); else if (b.dataset.ch) C.go('channel', b.dataset.ch); else if (b.dataset.q) { text = b.dataset.q; find(text); }
     };
   }
   function keys() {
     const l = Array.from(SETS[setIx]), nx = SETS[(setIx + 1) % SETS.length], lab = nx[0] === '1' ? '&amp;123' : nx[0] === 'a' ? 'ABC' : 'АБВ';
-    $('.tvkb').innerHTML = `<div class="tvl">${l.map((c) => `<button data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div><div class="tve"><button data-a="del" aria-label="${esc(T('Usuń'))}">${I.del}</button><button data-a="set">${lab}</button></div>
+    $('.tvkb').innerHTML = `<div class="tvl">${l.map((c) => `<button data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div><div class="tve"><button data-a="del" aria-label="${esc(T('Usuń'))}">${I.del}</button><button data-a="set">${lab}</button>${C.voice ? `<button data-a="mic" aria-label="${esc(T('Szukaj głosem'))}">${ICO.mic}</button>` : ''}</div>
       <div class="tvb"><button data-c=" ">${esc(T('Spacja'))}</button><button data-a="clr">${esc(T('Wyczyść'))}</button><button data-a="go" class="go">${esc(T('Szukaj'))}</button></div>`;
   }
   function type(c) { text = c === -1 ? Array.from(text).slice(0, -1).join('') : (text + c).replace(/^ +/, '').slice(0, 100); paint(); }
   function paint() {
     const q = $('.tvq span'); if (!q) return; q.textContent = text || T('Szukaj w YouTube'); q.className = text ? 'v' : '';
-    const t = text.trim().toLowerCase(), has = (s) => !t || String(s).toLowerCase().split(/\s+/).some((w) => w.startsWith(t)) || String(s).toLowerCase().startsWith(t), out = [], was = new Set();
-    store.get('sh', []).filter(has).slice(0, 8).forEach((x) => { was.add(x.toLowerCase()); out.push(`<button data-q="${esc(x)}">${ICO.hist}<span>${esc(x)}</span></button>`); });
-    C.subs().concat(store.get('history', []).map((x) => ({ id: x.chId, title: x.ch }))).forEach((c) => { const k = (c.title || '').toLowerCase(); if (out.length < 8 && c.id && k && has(k) && !was.has(k)) { was.add(k); out.push(`<button data-ch="${esc(c.id)}">${ICO.user}<span>${esc(c.title)}</span></button>`); } });
-    $('.tvsg').innerHTML = out.join('');
+    draw([]); clearTimeout(sugT); const t = text.trim(); if (t.length > 1) sugT = setTimeout(async () => { const l = await C.suggest.list(t, () => text.trim() === t && C.view().name === 'tvs'); if (text.trim() === t) draw(l); }, 350);
+  }
+  let sugT = 0;
+  /* najpierw to, co znamy z tego urządzenia (także z literówką), potem podpowiedzi YouTube */
+  function draw(more) {
+    const box = $('.tvsg'); if (!box || box.contains(document.activeElement)) return; const G = window.PakerSuggest, t = text.trim(), all = [], was = new Set(), out = [];
+    store.get('sh', []).forEach((x) => all.push({ x, q: x, ico: ICO.hist })); C.subs().concat(store.get('history', []).map((x) => ({ id: x.chId, title: x.ch }))).forEach((c) => { if (c.id && c.title) all.push({ x: c.title, ch: c.id, ico: ICO.user }); });
+    const near = t.length > 3 ? all.filter((o) => !G.starts(t, o.x) && G.fits(t, o.x)) : [], own = all.filter((o) => G.starts(t, o.x)), typo = (o) => o.q && G.norm(o.q) === G.norm(t); // samego wpisanego tekstu nie podpowiadamy
+    const add = (l, max) => l.forEach((o) => { const k = (o.ch ? '@' : '') + G.norm(o.x); if (out.length < max && !was.has(k) && !(t && typo(o))) { was.add(k); out.push(`<button ${o.ch ? `data-ch="${esc(o.ch)}"` : `data-q="${esc(o.q)}"`}>${o.ico}<span>${esc(o.x)}</span></button>`); } });
+    const yt = more.map((x) => ({ x, q: x, ico: ICO.search })); if (t) { add(near.filter((o) => o.ch), 2); add(own, yt.length ? 4 : 8); add(yt, 8); add(near, 8); } else add(own, 8);
+    box.innerHTML = out.join('');
   }
   function find(q) { q = q.trim(); if (!q) return; want = 'main'; const st = history.state; if (st && st.v === 'tvs') { st.a = text; try { history.replaceState(st, ''); } catch (e) { /* bez historii */ } } C.search(q); }
 
