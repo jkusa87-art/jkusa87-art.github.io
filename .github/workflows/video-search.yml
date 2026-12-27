@@ -21,6 +21,7 @@ jobs:
           node wideo/tests/api.test.cjs
           node --test wideo/tests/voice.test.cjs
           node --test wideo/tests/suggest.test.cjs
+          node --test wideo/tests/foryou.test.cjs
           node --check wideo/app.js
           python -m pip install playwright
           python -m playwright install --with-deps chromium
@@ -32,4 +33,5 @@ jobs:
           python wideo/tests/tv-search-browser.py
           python wideo/tests/phone-search-browser.py
           python wideo/tests/speed-browser.py
+          python wideo/tests/foryou-browser.py
           python tests/test_klawiatura.py

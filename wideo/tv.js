@@ -33,7 +33,7 @@ window.PakerVideoTv = function (C) {
     C.go(v === 'lib' ? 'later' : v, a || null);
     if (document.activeElement === b) b.blur();
   };
-  const railId = () => { const v = C.view(); return v.name === 'home' ? (v.arg ? 'home:' + v.arg : 'home') : LIB.some((x) => x[0] === v.name) ? 'lib' : v.name === 'channels' || v.name === 'channel' ? 'subs' : v.name === 'search' ? 'tvs' : v.name === 'playlist' ? 'lib' : v.name; };
+  const railId = () => { const v = C.view(); return v.name === 'home' ? (v.arg && v.arg !== 'fy' ? 'home:' + v.arg : 'home') : LIB.some((x) => x[0] === v.name) ? 'lib' : v.name === 'channels' || v.name === 'channel' ? 'subs' : v.name === 'search' ? 'tvs' : v.name === 'playlist' ? 'lib' : v.name; };
   const paintRail = () => $$('button', rail).forEach((b) => b.classList.toggle('on', b.dataset.r === railId()));
 
   /* ---------- poruszanie się strzałkami ---------- */
@@ -118,15 +118,15 @@ window.PakerVideoTv = function (C) {
   function head() {
     const h = $('#lh'); if (!h) return; paintRail(); const v = C.view(), src = C.src(), ch = C.chInfo(), lib = LIB.some((x) => x[0] === v.name);
     const cat = v.name === 'home' && v.arg && RAIL.find((x) => x[0] === 'home:' + v.arg);
-    const tabs = lib ? LIB.filter((x) => x[0] !== 'queue' || v.name === 'queue' || store.get('queue', []).length) : v.name === 'subs' || v.name === 'channels' ? [['subs', 'Najnowsze filmy'], ['channels', 'Kanały']] : null;
+    const tabs = lib ? LIB.filter((x) => x[0] !== 'queue' || v.name === 'queue' || store.get('queue', []).length) : v.name === 'home' && !cat && C.canFy() ? [['home:fy', 'Dla Ciebie'], ['home:', 'Na czasie']] : v.name === 'subs' || v.name === 'channels' ? [['subs', 'Najnowsze filmy'], ['channels', 'Kanały']] : null;
     h.className = 'lh'; h.innerHTML = `${ch && ch.thumb ? `<img class="cav" src="${esc(ch.thumb)}" alt="">` : ''}<h2>${esc(ch ? ch.title : cat ? T(cat[2]) : v.name === 'home' ? T('Główna') : lib ? T('Biblioteka') : src.title)}</h2>`
-      + (tabs ? `<div class="tvtabs">${tabs.map(([id, l]) => `<button data-t="${id}" class="${v.name === id ? 'on' : ''}">${esc(T(l))}</button>`).join('')}</div>` : '')
+      + (tabs ? `<div class="tvtabs">${tabs.map(([id, l]) => `<button data-t="${id}" class="${v.name === id || (v.name === 'home' && id === (src.fy ? 'home:fy' : 'home:')) ? 'on' : ''}">${esc(T(l))}</button>`).join('')}</div>` : '')
       + (src.fixed ? `<div class="tvtabs"><button data-exact>${esc(T('Szukaj dokładnie: „{q}”', { q: src.fixed }))}</button></div>` : '')
       + (src.playAll ? `<div class="tvtabs"><button data-all>${esc(T('Odtwórz wszystko'))}</button></div>` : '');
     h.onclick = (e) => {
       const b = e.target.closest('button'); if (!b) return;
       if (b.dataset.exact != null) { C.exact(src.fixed); return; }
-      if (b.dataset.t) { C.go(b.dataset.t, null, true); const n = $(`#lh [data-t="${b.dataset.t}"]`); if (n) focus(n); } else { const f = C.items().find((x) => x.kind === 'video'); if (f) C.go('watch', { id: f.id, list: src.playAll, title: f.title, ch: f.ch, chId: f.chId, thumb: f.thumb }); }
+      if (b.dataset.t) { const [w, x] = b.dataset.t.split(':'); C.go(w, x == null ? null : x, true); const n = $(`#lh [data-t="${b.dataset.t}"]`); if (n) focus(n); } else { const f = C.items().find((x) => x.kind === 'video'); if (f) C.go('watch', { id: f.id, list: src.playAll, title: f.title, ch: f.ch, chId: f.chId, thumb: f.thumb }); }
     };
   }
   /* pod filmem: kiedy go opublikowano i na jakim kanale; na stronie kanału zamiast jego nazwy pełna data i wyświetlenia */

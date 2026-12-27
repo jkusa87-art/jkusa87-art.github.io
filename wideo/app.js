@@ -125,7 +125,7 @@
     const pending = store.get('authAttempt', null);
     const accepted = AUTH.verify(q, pending, AUTH_MODE, Date.now());
     if (!accepted) return;
-    store.del('authAttempt'); store.del('nonce'); authGeneration++; store.del('shelf'); subsCache = null; // inne konto, inne subskrypcje
+    store.del('authAttempt'); store.del('nonce'); authGeneration++; store.del('shelf'); store.del('pool'); subsCache = null; // inne konto, inne subskrypcje
     auth = accepted; store.set('auth', auth); watchExpiry();
     profile = null; loadProfile().then(() => { renderAccount(); go(view.name === 'home' ? 'subs' : view.name, view.arg, true); });
   }
@@ -154,7 +154,7 @@
   function takeTv(j) {
     auth = { token: j.access_token, exp: Date.now() + (parseInt(j.expires_in, 10) || 3600) * 1000 };
     store.set('auth', auth); if (j.refresh_token) store.set('tvr', j.refresh_token);
-    store.del('shelf'); subsCache = null; profile = null; return loadProfile().then(() => { renderAccount(); go(view.name === 'home' ? 'subs' : view.name, view.arg, true); });
+    store.del('shelf'); store.del('pool'); subsCache = null; profile = null; return loadProfile().then(() => { renderAccount(); go(view.name === 'home' ? 'subs' : view.name, view.arg, true); });
   }
   let refreshing = null;
   const refreshTv = () => refreshing || (refreshing = refreshNow().finally(() => { refreshing = null; }));
@@ -215,7 +215,7 @@
     if (popup) { try { popup.close(); } catch {} popup = null; }
     clearTimeout(expTimer); const token = store.get('tvr', '') || (auth && auth.token);
     if (token) fetch('https://oauth2.googleapis.com/revoke', { method: 'POST', redirect: 'error', credentials: 'omit', body: new URLSearchParams({ token }) }).catch(() => {});
-    auth = null; profile = null; subsCache = null; store.del('auth'); store.del('tvr'); store.del('shelf'); renderAccount(); go('home');
+    auth = null; profile = null; subsCache = null; store.del('auth'); store.del('tvr'); store.del('shelf'); store.del('pool'); renderAccount(); go('home');
   }
 
   /* ====================== YouTube Data API ====================== */
@@ -244,7 +244,7 @@
   function vItem(v) { // z videos.list
     const s = v.snippet || {};
     return { kind: 'video', id: v.id, title: s.title, ch: s.channelTitle, chId: s.channelId, thumb: best(s.thumbnails), date: s.publishedAt,
-      views: v.statistics && v.statistics.viewCount, dur: v.contentDetails ? dur(v.contentDetails.duration) : '', live: s.liveBroadcastContent === 'live', tall: !!(v.player && +v.player.embedHeight > +v.player.embedWidth) };
+      cat: s.categoryId || '', views: v.statistics && v.statistics.viewCount, dur: v.contentDetails ? dur(v.contentDetails.duration) : '', live: s.liveBroadcastContent === 'live', tall: !!(v.player && +v.player.embedHeight > +v.player.embedWidth) };
   }
   /* Shorts: pionowe do 3 minut i wszystko do minuty. Wymiary podaje odtwarzacz (part=player z maxHeight). */
   const SHAPE = { maxHeight: 720 }, noShorts = () => store.get('noShorts', true);
@@ -280,11 +280,18 @@
   const exact = (q) => { fixes.set(q, ''); addSearch(q); go('search', q, true); };
   const WHEN = { day: 1, week: 7, month: 30, year: 365 };
   const SRC = {
-    home: (cat) => ({ title: T('Na czasie'), needs: 'api', chips: CATS, chip: cat || '', async page(tok) {
+    home: (cat) => (cat === 'fy' || (cat == null && canFy()) ? {
+      title: T('Dla Ciebie'), needs: 'api', chips: homeChips(), chip: 'fy', fy: true, note: T('Propozycje powstają na tym urządzeniu z Twoich subskrypcji, polubionych i filmów oglądanych w tym programie.'), async page(tok) {
+        const p = await fyPool(), all = FY.rank({ taste: p.taste, pool: p.pool, popular: p.popular, history: store.get('history', []), no: fyNo(), now: Date.now(), slot: fySlot() }), at = +tok || 0;
+        if (!all.length) return SRC.home('').page(tok);
+        return { items: all.slice(at, at + 40), next: at + 40 < all.length ? String(at + 40) : null };
+      } } : { title: T('Na czasie'), needs: 'api', chips: homeChips(), chip: cat || '', async page(tok) {
       const p = { part: 'snippet,contentDetails,statistics,player', ...SHAPE, chart: 'mostPopular', regionCode: REGION, maxResults: 50, hl: LANG, pageToken: tok || '' };
       if (cat) p.videoCategoryId = cat;
-      const j = await api('videos', p);
-      return { items: (j.items || []).map(vItem), next: j.nextPageToken };
+      /* w kategorii (np. Muzyka) najpierw to, co pasuje do Ciebie, a dalej popularne w kraju */
+      const own = cat && !tok && canFy() ? await fyPool().then((x) => FY.rank({ taste: x.taste, pool: x.pool, popular: [], history: store.get('history', []), no: fyNo(), now: Date.now(), slot: fySlot(), cat })).catch(() => []) : [];
+      const j = await api('videos', p), mine = own.slice(0, 24), ids = new Set(mine.map((x) => x.id));
+      return { items: mine.concat((j.items || []).map(vItem).filter((x) => !ids.has(x.id))), next: j.nextPageToken };
     } }),
     search: (q) => ({ title: T('Wyniki: „{q}”', { q: fixes.get(q) || q }), fixed: fixes.get(q) ? q : '', needs: 'api', filters: true, async page(tok) {
       if (!tok && !fixes.has(q)) { // literówka: szukamy tego, co najbardziej prawdopodobne, a wpisany tekst zostaje pod przyciskiem
@@ -354,6 +361,26 @@
     const j = await uploads(id, { part: 'snippet,contentDetails', maxResults: 15 });
     return enrich((j.items || []).filter((x) => x.contentDetails).map((x) => ({ kind: 'video', id: x.contentDetails.videoId, title: x.snippet.title, ch: x.snippet.channelTitle, chId: id, thumb: best(x.snippet.thumbnails), date: x.contentDetails.videoPublishedAt })));
   };
+  /* ---------- „Dla Ciebie” (foryou.js) ----------
+     Pula filmów z ulubionych kanałów odświeża się co 6 godzin (około 30 z 10 000 dziennych jednostek YouTube); samo układanie nic nie kosztuje. */
+  const FY = window.PakerForYou, fyNo = () => new Set(store.get('fyno', [])), fySlot = () => Math.floor(Date.now() / 216e5);
+  const canFy = () => canApi() && (signedIn() || new Set(store.get('history', []).map((x) => x.chId).filter(Boolean)).size >= 3);
+  const homeChips = () => (canFy() ? [['fy', 'Dla Ciebie']] : []).concat(CATS);
+  let fyBusy = null;
+  function fyPool() { return fyBusy || (fyBusy = fyLoad().finally(() => { fyBusy = null; })); }
+  async function fyLoad() {
+    const history = store.get('history', []), no = fyNo(), old = store.get('pool', null), fresh6 = old && Date.now() - old.at < 216e5 && old.at <= Date.now() && old.lang === LANG;
+    if (fresh6) return { taste: FY.tastes({ subs: old.subs.map((id) => ({ id })), history, liked: old.liked, no }), pool: old.pool, popular: old.popular };
+    let subs = [], liked = [];
+    if (signedIn()) { try { subs = await allSubs(); } catch (e) { if (/quota|expired|network/.test(e.message)) { if (old) return { taste: FY.tastes({ subs: old.subs.map((id) => ({ id })), history, liked: old.liked, no }), pool: old.pool, popular: old.popular }; throw e; } } try { liked = (await SRC.liked().page('')).items; } catch (e) { /* bez polubionych */ } }
+    const taste = FY.tastes({ subs, history, liked, no }), ids = FY.channels(taste, fySlot());
+    const lists = await Promise.all(ids.map((id) => uploads(id, { part: 'snippet,contentDetails', maxResults: 10 }).then((j) => (j.items || []).filter((x) => x.contentDetails && x.snippet.title !== 'Private video' && x.snippet.title !== 'Deleted video').map((x) => ({ kind: 'video', id: x.contentDetails.videoId, title: x.snippet.title, ch: x.snippet.channelTitle, chId: id, thumb: best(x.snippet.thumbnails), date: x.contentDetails.videoPublishedAt || x.snippet.publishedAt }))).catch(() => [])));
+    const pool = full(await enrich([].concat(...lists))), popular = [];
+    for (const cat of FY.topCats(taste, pool)) try { popular.push(...full((await api('videos', { part: 'snippet,contentDetails,statistics,player', ...SHAPE, chart: 'mostPopular', regionCode: REGION, videoCategoryId: cat, maxResults: 30, hl: LANG })).items.map(vItem))); } catch (e) { /* kategoria bez listy popularnych */ }
+    if (!popular.length) try { popular.push(...full((await SRC.home('').page('')).items)); } catch (e) { /* jw. */ }
+    if (pool.length) store.set('pool', { at: Date.now(), lang: LANG, subs: subs.map((x) => x.id), liked: liked.slice(0, 50).map((x) => ({ chId: x.chId })), pool, popular }); // samo „popularne” spróbujemy uzupełnić następnym razem
+    return { taste, pool, popular };
+  }
   let subsCache = null;
   async function allSubs() {
     if (subsCache) return subsCache;
@@ -639,6 +666,7 @@
     if (x.chId) rows.push(['ch', ICO.user, T('Przejdź do kanału')]);
     rows.push(['yt', ICO.ext, T('Otwórz na YouTube')]);
     if (inList) rows.push(['rm', ICO.trash, T('Usuń z listy')]);
+    if (src && src.fy && x.chId && list === items) rows.push(['no', ICO.close, T('Nie proponuj tego kanału')]);
     const s = openSheet(`<p class="sttl">${esc(x.title)}</p>${rows.map(([a, i, l]) => `<button data-a="${a}">${i}<span>${l}</span></button>`).join('')}`);
     s.querySelectorAll('[data-a]').forEach((b) => { b.onclick = () => closeLayer(() => {
       const a = b.dataset.a;
@@ -647,6 +675,7 @@
       else if (a === 'share') share(x);
       else if (a === 'ch') go('channel', x.chId);
       else if (a === 'yt') openExt('https://www.youtube.com/watch?v=' + x.id);
+      else if (a === 'no') { store.set('fyno', [...fyNo(), x.chId].slice(-300)); store.del('shelf'); go('home', 'fy', true); }
       else if (a === 'rm') { store.set(src.local, store.get(src.local, []).filter((y) => y.id !== x.id)); go(view.name, null, true); }
     }); });
     const f = s.querySelector('button'); if (f) f.focus();
@@ -912,7 +941,7 @@
   }
   /* Ostatnia lista strony głównej i subskrypcji zostaje na urządzeniu (najwyżej 3 dni), żeby po otwarciu nie czekać na YouTube. */
   const shelf = {
-    key: () => (['home', 'subs', 'channels'].includes(view.name) ? [view.name, view.name === 'home' ? view.arg || '' : view.name === 'subs' ? subFolder : '', LANG, REGION, noShorts() ? 1 : 0, store.get('hideSeen', false) ? 1 : 0].join('|') : ''),
+    key: () => (['home', 'subs', 'channels'].includes(view.name) ? [view.name, view.name === 'home' ? (view.arg == null && canFy() ? 'fy' : view.arg || '') : view.name === 'subs' ? subFolder : '', LANG, REGION, noShorts() ? 1 : 0, store.get('hideSeen', false) ? 1 : 0].join('|') : ''),
     get() { const k = this.key(), x = k && store.get('shelf', {})[k]; return x && Array.isArray(x.items) && x.items.length && Date.now() - x.at < 2592e5 && x.at <= Date.now() ? x : null; },
     put() { const k = this.key(); if (!k || !items.length) return; const all = store.get('shelf', {}); delete all[k]; const ks = Object.keys(all); if (ks.length > 7) delete all[ks[0]]; all[k] = { at: Date.now(), items: items.slice(0, 100).map((x) => (x.desc ? Object.assign({}, x, { desc: '' }) : x)), next: items.length <= 100 ? nextTok : null }; store.set('shelf', all); },
   };
@@ -1662,7 +1691,7 @@
 
   /* ====================== telewizor ====================== */
   if (tv) TV = window.PakerVideoTv({
-    $, esc, T, ICO, store, clock, LANG, NAME, toast, go, signedIn, signIn, signOut, openSettings, bindCards, fetchMore, playNext, posOf, inLater, toggleLater, renderNext,
+    $, esc, T, ICO, store, clock, LANG, NAME, toast, go, signedIn, signIn, signOut, openSettings, bindCards, fetchMore, playNext, posOf, inLater, toggleLater, renderNext, canFy,
     suggest, sugItems, exact, voice, ago, day: (d) => DATE.format(d), num: (n) => NUM.format(n),
     search: runSearch, localVideos: deviceVideos, openLocal: () => nativeCall('openLocal'),
     view: () => view, src: () => src || {}, items: () => items, key: () => curKey, more: () => !!nextTok && !loading, busy: () => loading, chInfo: () => chInfo, profile: () => profile, player: () => player, video: () => curVideo, subs: () => subsCache || [],
