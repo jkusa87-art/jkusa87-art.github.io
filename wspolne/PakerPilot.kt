@@ -44,7 +44,7 @@ object PakerPilot {
             val f = v
             if (f != null && !decor.isInTouchMode && f.isShown && f !is WebView && !whole(decor, f)) {
                 f.getDrawingRect(now)
-                try { decor.offsetDescendantRectToMyCoords(f, now); now.inset((-3 * d).toInt(), (-3 * d).toInt()) } catch (_: IllegalArgumentException) { now.setEmpty() }
+                try { decor.offsetDescendantRectToMyCoords(f, now) } catch (_: IllegalArgumentException) { now.setEmpty() }
             }
             if (now != was) { was.set(now); ring.bounds = now; gap.bounds = Rect(now).apply { if (!isEmpty) inset((3 * d).toInt(), (3 * d).toInt()) }; decor.invalidate() }
             true
