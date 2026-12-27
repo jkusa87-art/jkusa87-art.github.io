@@ -1,0 +1,31 @@
+"""versions.json: najnowsze wydanie każdego programu i pliki dla systemów. Czytają to programy pytające „Aktualizuj / Pomiń”.
+Wydanie bez pliku dla systemu nie pojawia się dla niego, więc nikt nie dostaje pytania, zanim plik jest gotowy."""
+import json, os, re, sys, urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent.parent; OUT = ROOT / "versions.json"
+def get(repo):
+    q = urllib.request.Request(f"https://api.github.com/repos/{repo}/releases/latest", headers={"Accept": "application/vnd.github+json", **({"Authorization": "Bearer " + os.environ["GH_TOKEN"]} if os.environ.get("GH_TOKEN") else {})})
+    with urllib.request.urlopen(q, timeout=30) as r: return json.load(r)
+def pick(names, *rules):
+    """Pierwszy pasujący plik; nazwa bez numeru wersji ma pierwszeństwo."""
+    for rule in rules:
+        found = sorted((n for n in names if re.search(rule, n, re.I)), key=lambda n: (bool(re.search(r"\d+\.\d+\.\d+", n)), len(n)))
+        if found: return found[0]
+def files(rel, asset=""):
+    names = {a["name"]: a["browser_download_url"] for a in rel["assets"] if a.get("state", "uploaded") == "uploaded"}
+    found = {"windows": pick(names, r"^(?!.*(arm64|portable|x86|32)).*\.exe$", r"\.exe$", r"\.msi$"), "android": asset if asset in names else pick(names, r"\.apk$"), "linux": pick(names, r"\.AppImage$", r"\.deb$"), "mac": pick(names, r"(AppleSilicon|arm64).*\.dmg$", r"\.dmg$")}
+    return {k: names[v] for k, v in found.items() if v}
+def main():
+    old = json.loads(OUT.read_text("utf-8"))["apps"] if OUT.exists() else {}
+    apps = [a for a in json.loads((ROOT / "apps.json").read_text("utf-8-sig"))["apps"] if a.get("repo", "").startswith("jkusa87-art/") and not a.get("game")]
+    def one(a):
+        try: rel = get(a["repo"])
+        except Exception as e: print("bez zmian:", a["id"], e, file=sys.stderr); return a["id"], old.get(a["id"])
+        m = re.match(r"v?(\d+\.\d+\.\d+)$", rel["tag_name"]); f = files(rel, (a.get("android") or {}).get("asset") or "")
+        return a["id"], {"version": m[1], "files": f} if m and f else old.get(a["id"])
+    with ThreadPoolExecutor(6) as pool: new = {k: v for k, v in pool.map(one, apps) if v}
+    text = json.dumps({"format": 1, "apps": dict(sorted(new.items()))}, ensure_ascii=False, indent=1) + "\n"
+    if not OUT.exists() or OUT.read_text("utf-8") != text: OUT.write_text(text, "utf-8"); print("zmiany")
+    print(len(new), "programów")
+if __name__ == "__main__": main()
