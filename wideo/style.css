@@ -317,19 +317,22 @@ header{position:relative}
 .feed:not(.m) .nx .ci{flex:1;min-width:0;padding:0}
 .feed:not(.m) .nx .av{display:none}
 .feed:not(.m) .nx .ci b{font-size:14px}
-.feed:not(.m) .nx .lt{width:28px;height:28px;top:4px;right:4px}.feed:not(.m) .nx .lq{top:36px}
+
 
 /* telefon */
 .m body{overscroll-behavior:none}
 :root.m.paker-bar #app>header,.m #app>header{display:flex;flex-wrap:nowrap;align-items:center;gap:2px;height:52px;min-height:52px;padding:0 calc(var(--paker-bar-w,88px) + 16px) 0 12px!important}
-.m header>.video-brand{flex:1;gap:8px;padding:0;min-width:0}
+.m header>.video-brand{flex:0 1 auto;gap:8px;padding:0;min-width:0}
 .m .logo{width:32px;height:32px}
-.m header>.video-brand .ttl{flex:1;min-width:0}
+.m header>.video-brand .ttl{flex:0 1 auto;min-width:0}
 .m header h1{font-size:17px;font-weight:700;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis}
 .m header>.gw,.m header>.acct{display:none}
 .m .hib{display:grid}
 .m #serviceTrigger{width:40px;height:40px;min-height:40px;padding:0;border:0;border-radius:50%;background:none;justify-content:center}
 .m #serviceTrigger>span,.m #serviceTrigger>.service-chevron{display:none}
+/* wybór serwisu stoi zaraz za nazwą programu, a reszta ikon po prawej */
+.m header>#serviceSwitch{margin:0 auto 0 2px}
+@media (min-width:560px){.m #serviceTrigger{width:58px;border-radius:20px;gap:4px;background:var(--panel2)}.m #serviceTrigger>.service-chevron{display:block;width:14px;height:14px}}
 .m #serviceTrigger>svg{width:24px;height:24px}
 .m header>.sf{display:none}
 .m.searching header>.sf{display:flex;position:absolute;inset:0;z-index:20;background:var(--bg);align-items:center;padding:0 12px 0 4px;margin:0;gap:4px;max-width:none}
@@ -359,8 +362,8 @@ header{position:relative}
 .m .snote{padding:0 12px 8px}
 .m .nav{order:2;flex-direction:row;width:auto;justify-content:space-around;border-top:1px solid var(--line);padding:2px 4px;overflow:hidden}
 .m .nav hr,.m .nav button{display:none}
-.m .nav :is([data-v=home],[data-v=sites],[data-v=subs],[data-v=later],[data-v=me]){display:flex;flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:2px;padding:5px 0;border-radius:8px;font-size:10px;font-weight:400;min-height:46px}
-.m .nav [data-v=home]{order:1}.m .nav [data-v=sites]{order:2}.m .nav [data-v=subs]{order:3}.m .nav [data-v=later]{order:4}.m .nav [data-v=me]{order:5}
+.m .nav :is([data-v=home],[data-v=sites],[data-v=subs],[data-v=playlists],[data-v=me]){display:flex;flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:2px;padding:5px 0;border-radius:8px;font-size:10px;font-weight:400;min-height:46px}
+.m .nav [data-v=home]{order:1}.m .nav [data-v=sites]{order:2}.m .nav [data-v=subs]{order:3}.m .nav [data-v=playlists]{order:4}.m .nav [data-v=me]{order:5}
 .m .nav button span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .m .nav button svg{width:24px;height:24px}
 .m .nav button.on{background:none;font-weight:600}
@@ -501,7 +504,7 @@ html.paker-app .gw .gear{display:none}html.paker-app .setm{position:fixed;top:56
 :root.feed:not(.m):not(.tv) .info .row .morep .btn.sm{width:100%;height:40px;border-radius:8px;justify-content:flex-start;gap:12px;padding:0 10px}
 :root.feed:not(.m):not(.tv) .info .row .morep .btn.sm>span:last-child{display:inline}
 /* telefon bokiem: niższe menu na dole, żeby kafelek z tytułem mieścił się w całości */
-@media (max-height:480px) and (min-width:560px){.m .nav{padding:0 4px}.m .nav :is([data-v=home],[data-v=sites],[data-v=subs],[data-v=later],[data-v=me]){flex-direction:row;gap:7px;min-height:34px;padding:2px 0;font-size:12px}.m .nav button svg{width:20px;height:20px}#meIco img{width:20px;height:20px}}
+@media (max-height:480px) and (min-width:560px){.m .nav{padding:0 4px}.m .nav :is([data-v=home],[data-v=sites],[data-v=subs],[data-v=playlists],[data-v=me]){flex-direction:row;gap:7px;min-height:34px;padding:2px 0;font-size:12px}.m .nav button svg{width:20px;height:20px}#meIco img{width:20px;height:20px}}
 
 /* instrukcja „Jak to działa” */
 .guide{position:fixed;inset:0;z-index:4600;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))}
@@ -569,9 +572,9 @@ html.m.paker-ad-on body.watching{padding-bottom:0}
 .m .kb svg{transform:rotate(90deg)}
 @media (max-width:559px){.m:not(.cols) #main>.grid{padding:0 11px 12px}.m:not(.cols) #main>.grid .th,.m:not(.cols) #main>.grid .sk i{border-radius:12px}.m:not(.cols) #main>.grid .ci{padding:10px 0 0}}
 /* telefon bokiem: kategorie w jednej linii z nazwą, więc duże miniatury mieszczą się z tytułem */
-@media (max-height:480px) and (min-width:700px){.m .video-brand{max-width:210px}.m #main>.lh.v-home{position:absolute;top:0;left:226px;right:190px;height:52px;padding:0;align-items:center;z-index:21}.m.searching #main>.lh.v-home{visibility:hidden}.m #app{position:relative}}
+@media (max-height:480px) and (min-width:700px){.m .video-brand{max-width:210px}.m #main>.lh.v-home{position:absolute;top:0;left:290px;right:190px;height:52px;padding:0;align-items:center;z-index:21}.m.searching #main>.lh.v-home{visibility:hidden}.m #app{position:relative}}
 html.m.paker-bar body.watching:not(.land),html.m body.watching:not(.land){padding-top:0!important}
-@media (max-height:480px) and (min-width:700px){.m .video-brand{margin-right:auto}:root.m.cols #main>.grid{padding:0 40px 12px;gap:12px 14px}}
+@media (max-height:480px) and (min-width:700px){:root.m.cols #main>.grid{padding:0 40px 12px;gap:12px 14px}}
 /* lista pod polem szukania: na komputerze rozwija się pod polem, na telefonie zajmuje cały ekran */
 #sug{position:absolute;z-index:70;background:var(--bg);color:var(--txt);overflow:auto;overscroll-behavior:contain}#sug[hidden]{display:none}
 .sgr{display:flex;align-items:center}

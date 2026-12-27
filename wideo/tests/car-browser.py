@@ -35,6 +35,7 @@ with sync_playwright() as pw:
         row="(()=>{const c=[...document.querySelectorAll('#grid .card')].map(e=>Math.round(e.getBoundingClientRect().top));return c.filter(t=>t===c[0]).length})()"
         cols=page.evaluate(row); first=page.evaluate("(()=>{const c=document.querySelector('#grid .card').getBoundingClientRect(),g=document.querySelector('#grid').getBoundingClientRect();return c.bottom<=g.bottom+1})()"); wide=page.evaluate('document.documentElement.scrollWidth>innerWidth')
         if SHOT: page.screenshot(path=f'{SHOT}/home-{w}x{low}.png')
+        near=page.evaluate("(()=>{const b=(q)=>document.querySelector(q).getBoundingClientRect(),h=b('.video-brand .ttl h1'),t=b('#serviceTrigger'),c=document.querySelector('#main .chips');return [Math.round(t.left-h.right),c&&b('#main>.lh').top<40?Math.round(c.getBoundingClientRect().left-t.right):9]})()")
         got=[]
         for n in (3,5,6,0):
             page.evaluate("n=>{localStorage.setItem('paker-video-cols',JSON.stringify(n));dispatchEvent(new Event('resize'))}",n); page.wait_for_timeout(200); got.append(page.evaluate(row))
@@ -50,6 +51,7 @@ with sync_playwright() as pw:
         if side is False and cols!=2: errs.append(f'telefon bokiem: {cols} w rzędzie zamiast 2')
         if side and (cols!=4 or not first): errs.append(f'główna: {cols} w rzędzie, cały kafelek: {first}')
         if got[:3]!=[3,5,6] or got[3]!=cols or wide: errs.append(f'wybór liczby kafelków: {got}')
+        if side is not None and not (0<=near[0]<=24 and near[1]>=0): errs.append(f'wybór serwisu nie stoi za nazwą {near}')
         if flips>1 or len(set(seen[4:]))!=1: errs.append(f'układ skacze ({flips} zmian)')
         if side is not None and not seen[-1]: errs.append('brak układu z dużym filmem')
         if bool(side)!=page.evaluate("!!document.querySelector('#car')"): errs.append('zły układ: samochód')
@@ -62,7 +64,7 @@ with sync_playwright() as pw:
             im=Image.open(io.BytesIO(page.screenshot())).convert('RGB'); pink=sum(n for n,(a,b,c) in im.getcolors(1<<24) if a>120 and c>120 and b<90)  # udawane przyciski YouTube pod spodem
             if pink: errs.append(f'prześwitują przyciski YouTube: {pink} punktów')
             r=page.evaluate("[...document.querySelectorAll('#cOv button')].filter(e=>e.getClientRects().length).map(e=>{const b=e.getBoundingClientRect(),t=document.elementFromPoint((b.left+b.right)/2,(b.top+b.bottom)/2);return [e.id,Math.round(b.width),Math.round(b.height),b.left>=0&&b.right<=innerWidth&&b.top>=0&&b.bottom<=innerHeight,e.contains(t)]})")
-            if len(r)<11 or any(x[1]<50 or x[2]<50 or not x[3] or not x[4] for x in r): errs.append(f'przyciski za małe albo zasłonięte {r}')
+            if len(r)<9 or any(x[1]<50 or x[2]<50 or not x[3] or not x[4] for x in r): errs.append(f'przyciski za małe albo zasłonięte {r}')
             page.locator('#cPlay').click(); page.wait_for_timeout(5200)
             if not vis('#cOv'): errs.append('po zatrzymaniu przyciski znikają')
             page.locator('#cPlay').click(); page.evaluate("()=>{const s=document.querySelector('#cSeek');s.value=500;s.oninput();s.onchange()}")
@@ -93,8 +95,8 @@ with sync_playwright() as pw:
             if ti()!='2' or box('#car')[0]!=0: errs.append('wybranie filmu z listy przy małym okienku')
             tap('#cBack'); page.locator('#cMX').click(); page.wait_for_timeout(200)
             if page.evaluate("!!document.querySelector('#car')||!window.__gone"): errs.append('zamknięcie okienka')
-            page.locator('#grid .card .th').first.click(); page.wait_for_timeout(300); tap('#cBack'); page.locator('.nav [data-v=later]').click(); page.wait_for_timeout(300)
-            if page.evaluate("history.state.v")!='later' or not vis('#cMP'): errs.append('okienko znika na innej zakładce')
+            page.locator('#grid .card .th').first.click(); page.wait_for_timeout(300); tap('#cBack'); page.locator('.nav [data-v=playlists]').click(); page.wait_for_timeout(300)
+            if page.evaluate("history.state.v")!='playlists' or not vis('#cMP'): errs.append('okienko znika na innej zakładce')
         elif seen[-1]:
             page.locator('#rBack').click(); page.wait_for_timeout(500)
             if not page.locator('#grid .card').count() or page.evaluate("history.state.p")!=0: errs.append('„Wróć” nie prowadzi do listy')

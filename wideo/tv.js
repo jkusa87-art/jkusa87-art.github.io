@@ -22,7 +22,7 @@ window.PakerVideoTv = function (C) {
   const RAIL = [['tvs', ICO.search, 'Szukaj'], ['home', ICO.home, 'Główna'], ['subs', ICO.subs, 'Subskrypcje'], ['lib', ICO.folder, 'Biblioteka'],
     ['home:10', I.music, 'Muzyka'], ['home:20', I.game, 'Gry'], ['home:17', I.sport, 'Sport'], ['home:25', I.news, 'Wiadomości'], ['sites', ICO.grid, 'Serwisy'],
     ...(C.localVideos ? [['local', ICO.pl, 'Filmy z urządzenia']] : []), ['tvset', ICO.gear, 'Ustawienia']];
-  const LIB = [['later', 'Do obejrzenia'], ['history', 'Historia'], ['playlists', 'Playlisty'], ['liked', 'Polubione'], ['queue', 'Kolejka']];
+  const LIB = [['playlists', 'Playlisty'], ['history', 'Historia'], ['liked', 'Polubione']];
   const rail = document.createElement('nav'); rail.id = 'trail'; rail.setAttribute('aria-label', T('Menu'));
   rail.innerHTML = `<div class="tvlogo"><img src="icon.png" alt=""><span>${esc(C.NAME)}</span></div>` + RAIL.map(([id, ico, l]) => `<button data-r="${id}">${ico}<span>${esc(T(l))}</span></button>`).join('');
   document.body.appendChild(rail);
@@ -30,7 +30,7 @@ window.PakerVideoTv = function (C) {
     const b = e.target.closest('button'); if (!b) return; const id = b.dataset.r;
     if (id === 'local') { C.openLocal(); return; }
     want = 'main'; const [v, a] = id.split(':');
-    C.go(v === 'lib' ? 'later' : v, a || null);
+    C.go(v === 'lib' ? (C.signedIn() ? 'playlists' : 'history') : v, a || null);
     if (document.activeElement === b) b.blur();
   };
   const railId = () => { const v = C.view(); return v.name === 'home' ? (v.arg && v.arg !== 'fy' ? 'home:' + v.arg : 'home') : LIB.some((x) => x[0] === v.name) ? 'lib' : v.name === 'channels' || v.name === 'channel' ? 'subs' : v.name === 'search' ? 'tvs' : v.name === 'playlist' ? 'lib' : v.name; };
@@ -118,7 +118,7 @@ window.PakerVideoTv = function (C) {
   function head() {
     const h = $('#lh'); if (!h) return; paintRail(); const v = C.view(), src = C.src(), ch = C.chInfo(), lib = LIB.some((x) => x[0] === v.name);
     const cat = v.name === 'home' && v.arg && RAIL.find((x) => x[0] === 'home:' + v.arg);
-    const tabs = lib ? LIB.filter((x) => x[0] !== 'queue' || v.name === 'queue' || store.get('queue', []).length) : v.name === 'home' && !cat && C.canFy() ? [['home:fy', 'Dla Ciebie'], ['home:', 'Na czasie']] : v.name === 'subs' || v.name === 'channels' ? [['subs', 'Najnowsze filmy'], ['channels', 'Kanały']] : null;
+    const tabs = lib ? LIB : v.name === 'home' && !cat && C.canFy() ? [['home:fy', 'Dla Ciebie'], ['home:', 'Na czasie']] : v.name === 'subs' || v.name === 'channels' ? [['subs', 'Najnowsze filmy'], ['channels', 'Kanały']] : null;
     h.className = 'lh'; h.innerHTML = `${ch && ch.thumb ? `<img class="cav" src="${esc(ch.thumb)}" alt="">` : ''}<h2>${esc(ch ? ch.title : cat ? T(cat[2]) : v.name === 'home' ? T('Główna') : lib ? T('Biblioteka') : src.title)}</h2>`
       + (tabs ? `<div class="tvtabs">${tabs.map(([id, l]) => `<button data-t="${id}" class="${v.name === id || (v.name === 'home' && id === (src.fy ? 'home:fy' : 'home:')) ? 'on' : ''}">${esc(T(l))}</button>`).join('')}</div>` : '')
       + (src.fixed ? `<div class="tvtabs"><button data-exact>${esc(T('Szukaj dokładnie: „{q}”', { q: src.fixed }))}</button></div>` : '')
@@ -197,16 +197,15 @@ window.PakerVideoTv = function (C) {
     return `<div id="watch" class="tvw"><div id="pbox" class="pbox"><div id="player"></div></div><div id="tvq" tabindex="-1"></div>
       <div class="tvp"><div class="tvt"><h2 id="vt">${esc(a.title || '')}</h2><span id="vch">${esc(a.ch || '')}</span></div>
         <div class="tvtime"><time id="tvA">0:00</time><button id="tvBar" aria-label="${esc(T('Przewijanie'))}"><i><u></u></i></button><time id="tvZ">0:00</time></div>
-        <div class="tvbt"><span><button id="tvCh" title="${esc(T('Kanał'))}" aria-label="${esc(T('Kanał'))}">${ICO.user}</button></span><span class="c"><button id="tvPrev" aria-label="${esc(T('Poprzednie'))}">${I.before}</button><button id="tvPlay" aria-label="${esc(T('Odtwórz'))}">${I.play}</button><button id="tvNext" aria-label="${esc(T('Następny film'))}">${I.after}</button></span><span class="r"><button id="tvLater" aria-label="${esc(T('Do obejrzenia'))}">${C.inLater(a.id) ? ICO.check : ICO.later}</button><button id="tvRate" aria-label="${esc(T('Prędkość'))}">${store.get('rate', 1)}×</button></span></div>
+        <div class="tvbt"><span><button id="tvCh" title="${esc(T('Kanał'))}" aria-label="${esc(T('Kanał'))}">${ICO.user}</button></span><span class="c"><button id="tvPrev" aria-label="${esc(T('Poprzednie'))}">${I.before}</button><button id="tvPlay" aria-label="${esc(T('Odtwórz'))}">${I.play}</button><button id="tvNext" aria-label="${esc(T('Następny film'))}">${I.after}</button></span><span class="r"><button id="tvRate" aria-label="${esc(T('Prędkość'))}">${store.get('rate', 1)}×</button></span></div>
         <div id="next" class="tvnx"></div></div>
-      <div hidden><button id="wLater"></button><button id="wQ"></button><button id="wCast"></button><button id="wSleep"></button><button id="wCopy"></button><button id="wYt"></button><select id="wRate">${[0.5, 0.75, 1, 1.25, 1.5, 1.75, 2].map((r) => `<option value="${r}"${store.get('rate', 1) === r ? ' selected' : ''}>${r}×</option>`).join('')}</select><span id="vs"></span><span id="vd"></span></div></div>`;
+      <div hidden><button id="wCast"></button><button id="wSleep"></button><button id="wCopy"></button><button id="wYt"></button><select id="wRate">${[0.5, 0.75, 1, 1.25, 1.5, 1.75, 2].map((r) => `<option value="${r}"${store.get('rate', 1) === r ? ' selected' : ''}>${r}×</option>`).join('')}</select><span id="vs"></span><span id="vd"></span></div></div>`;
   }
   function watchBind() {
     target = null; const w = $('#watch'); stalls = []; mark = null; lastSt = -1; calm = Date.now() + 8000; new MutationObserver(fit).observe(w, { attributes: true, attributeFilter: ['class'] }); fit();
     $('#tvPlay').onclick = toggle; $('#tvBar').onclick = toggle; $('#tvNext').onclick = () => C.playNext();
     $('#tvPrev').onclick = () => { try { if (P().getCurrentTime() > 5 || !C.prev()) P().seekTo(0, true); else C.playItem(C.prev()); } catch (e) { /* odtwarzacz niegotowy */ } };
     $('#tvCh').onclick = () => { const v = C.video(); if (v.chId) { want = 'main'; C.go('channel', v.chId); } };
-    $('#tvLater').onclick = () => { C.toggleLater(C.video()); $('#tvLater').innerHTML = C.inLater(C.video().id) ? ICO.check : ICO.later; };
     $('#tvRate').onclick = () => { const s = $('#wRate'); pick(s); const o = over(); if (o) { const f = o.onclick; o.onclick = (e) => { f(e); $('#tvRate').textContent = s.value + '×'; focus($('#tvRate')); }; } };
     w.classList.add('on'); focus($('#tvPlay')); poke(); C.renderNext();
   }
