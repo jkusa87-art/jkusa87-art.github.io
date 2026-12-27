@@ -3,7 +3,7 @@
   python3 scripts/readme.py <folder z repozytoriami> [repo…]
 
 Podmienia tylko część między znacznikami PAKER:START i PAKER:KONIEC; reszta (dokumentacja programu) zostaje.
-Pliki do pobrania czyta z najnowszego wydania (gh api). Baner rysuje przeglądarka z playwright (inna niż /usr/bin/google-chrome: zmienna CHROMIUM_PATH)."""
+Pliki do pobrania czyta z najnowszego wydania (gh api). Baner rysuje przeglądarka z playwright (istniejące zostają przy BEZ_BANEROW=1; inna przeglądarka niż /usr/bin/google-chrome: zmienna CHROMIUM_PATH)."""
 import base64, html, json, os, re, subprocess, sys
 from pathlib import Path
 
@@ -48,6 +48,12 @@ def files(repo):
     return out, any(a["name"].upper().startswith("SHA256SUMS") for a in rel.get("assets", []))
 
 
+def guides(ident, lang):
+    """Tytuły instrukcji z pomoc/<id>.json w języku strony."""
+    d = json.loads((ROOT / "pomoc" / f"{ident}.json").read_text("utf-8"))
+    return [g["t"] if lang == d["langs"][0] else d["t"][g["t"]][d["langs"].index(lang)] for g in d["guides"]]
+
+
 def shield(label, message, color):
     q = lambda s: s.replace("-", "--").replace("_", "__").replace(" ", "%20").replace("|", "%7C")
     return f"https://img.shields.io/badge/{q(label)}-{q(message)}-{color}?style=for-the-badge"
@@ -79,6 +85,8 @@ def block(repo, app, lang, down, folder, sums):
         o += [f'  <a href="{lic}"><img src="{shield(T("licencja", "license"), "MIT", "green")}" alt="MIT"></a>']
     if systems:
         o += [f'  <img src="{shield(T("działa na", "platform"), systems, "blue")}" alt="{html.escape(systems)}">']
+    if app.get("guide"):
+        o += [f'  <a href="{app["guide"]}&lang={lang}"><img src="{shield(T("instrukcja", "guide"), T("jak to działa", "how it works"), "7c3aed")}" alt="{T("Instrukcja: jak to działa", "Guide: how it works")}"></a>']
     o += [f'  <a href="{page}"><img src="{shield(T("strona", "website"), "pakersoft.com", "c2410c")}" alt="pakersoft.com"></a>', "</p>", "", f"# {name}", "", f"**{tag[0].upper() + tag[1:]}.**", "", about, ""]
     o += [f"## 📥 {T('Pobierz', 'Download')}", ""]
     if not down and app.get("web"):
@@ -97,6 +105,10 @@ def block(repo, app, lang, down, folder, sums):
         o += ["", T(f"Wszystkie programy zainstalujesz i zaktualizujesz jednym kliknięciem w **[Menedżerze Paker](https://github.com/{OWNER}/Paker-Menedzer)**.", f"Install and update every program with one click in **[Paker App Manager](https://github.com/{OWNER}/Paker-Menedzer)**.")]
     all_apps = {a["id"]: a for a in apps.values()}
     row = "\n".join(f'  <a href="{SITE}?app={i}"><img src="{SITE}banner/{i}.png" width="48" height="48" alt="{html.escape(title(all_apps[i]))}" title="{html.escape(title(all_apps[i]))}"></a>' for i in SHOW if i in all_apps and i != app["id"] and (ROOT / "banner" / f"{i}.png").is_file())
+    if app.get("guide"):  # „Jak to działa”: animowane instrukcje ze strony
+        o += ["", f"## 🎬 {T('Jak to działa', 'How it works')}", "",
+              T(f"Krótkie animowane instrukcje krok po kroku, do obejrzenia albo przeczytania: **[zobacz wszystkie]({app['guide']}&lang=pl)**.", f"Short animated step-by-step guides to watch or read: **[see them all]({app['guide']}&lang=en)**."), ""]
+        o += [f"- [{name}]({app['guide']}&lang={lang}&g={i})" for i, name in enumerate(guides(app["id"], lang))]
     o += ["", f"## 💬 {T('Uwagi i pomysły', 'Feedback and ideas')}", "",
           T(f"Coś nie działa albo czegoś brakuje? **[Napisz albo nagraj wiadomość głosową]({SITE}feedback/index.html#app={app['id']}&lang=pl)**. Możesz też pisać na pakersoft@gmail.com.", f"Something not working or missing? **[Write or record a voice message]({SITE}feedback/index.html#app={app['id']}&lang=en)**, or email pakersoft@gmail.com."),
           "", " · ".join(f"[{t}]({f})" for t, f in ((T("Prywatność", "Privacy"), "PRIVACY.md"), (T("Bezpieczeństwo", "Security"), "SECURITY.md"), (T("Licencja", "License") + (" GNU GPL v3" if gpl else " MIT" if mit else ""), lic), (T("Składniki", "Components"), "NOTICE.md")) if has(f) or f == "SECURITY.md"), "",
@@ -171,7 +183,9 @@ def main():
                 path = folder / file
                 old = path.read_text("utf-8-sig") if path.is_file() else ""
                 path.write_text(merge(old, block(repo, app, lang, down, folder, sums), lang), "utf-8", newline="\n")
-                banner(app, lang, browser, folder / ".github" / "readme" / f"baner-{lang}.png")
+                target = folder / ".github" / "readme" / f"baner-{lang}.png"
+                if not target.is_file() or not os.environ.get("BEZ_BANEROW"):
+                    banner(app, lang, browser, target)
             if not (folder / "SECURITY.md").is_file():
                 (folder / "SECURITY.md").write_text(SECURITY, "utf-8", newline="\n")
             print(repo, [d[3] for d in down])
