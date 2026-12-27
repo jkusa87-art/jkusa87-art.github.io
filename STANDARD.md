@@ -296,6 +296,7 @@ Zasady migracji dystrybucji, weryfikacji praw i licencji, zachowania starego kan
 - Instrukcja to krótkie animacje krok po kroku z tekstem pod spodem; każdą można też przeczytać. Nazwy przycisków pochodzą z tłumaczeń programu, nie są wpisywane ręcznie.
 - Instrukcje pokazują prawdziwe ekrany programu w każdym z 14 języków, nie rysunki. Robi je `pomoc/zrodla/ekrany/<id>.py` z folderu `web/` programu, na zmyślonych danych; po zmianie wyglądu programu uruchamia się go ponownie, a potem `pomoc/zrodla/<id>.py`. Rysunek zostaje tylko tam, gdzie nie ma ekranu programu (napęd, telewizor, oszust).
 - W `apps.json` pole `guide` włącza przycisk „Jak to działa” na kafelku. W programie przycisk o tej samej nazwie otwiera `pomoc/?app=<id>&lang=…&theme=…&embed=1` w oknie programu, a bez internetu pokazuje komunikat.
+- Przycisk daje wspólny `paker-theme.js`: wystarczy `<script src="paker-theme.js" data-pomoc="<id>">` i `frame-src https://pakersoft.com` w CSP programu. W programach na Androidzie (WebView) instrukcja otwiera się w przeglądarce, żeby strona z sieci nie miała dostępu do funkcji programu. Programy natywne: `PakerSettings.guide(…)` w Kotlinie, a w pozostałych zwykły przycisk pod wyborem języka, który otwiera ten sam adres bez `embed`.
 - Zmiana działania programu opisanego w instrukcji = zmiana instrukcji w tym samym wydaniu. Proste gry instrukcji nie potrzebują.
 
 ## Ochrona przed oszustwami (25.12.2026)
