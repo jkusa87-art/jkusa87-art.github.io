@@ -14,6 +14,6 @@ guides = [
  dict(t="Otwórz program", steps=[P("Naciśnij klawisz", "menu"), P("Możesz też", "szukaj")]),
  dict(t="Miej ulubione pod ręką", steps=[P("Kliknij program prawym", "prawy")]),
  dict(t="Menu kołowe pod kursorem", steps=[P("Naciśnij Windows + Alt", "kolo")]),
- dict(t="Ustaw po swojemu", steps=[P("Otwórz program", "ust"), P("W {Ustawienia programu}", "ust1", "ust2")]),
+ dict(t="Ustaw po swojemu", steps=[P("Otwórz program Menu", "ust"), P("W {Ustawienia programu}", "ust1", "ust2")]),
 ]
 G.save(guides)

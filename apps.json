@@ -1946,6 +1946,7 @@
         "tr": "Windows 11 için klasik Başlat menüsü: Windows 7’deki gibi iki sütun veya açılır menü, internetsiz arama, sabitlenen programlar, dairesel menü ve koyu tema. 14 dil.",
         "zh": "适用于 Windows 11 的经典开始菜单：可选 Windows 7 风格的双列布局或级联菜单，支持离线搜索、固定程序、圆形菜单和深色主题。支持 14 种语言。"
       },
+      "guide": "https://pakersoft.com/pomoc/?app=start-menu",
       "repo": "jkusa87-art/Start-Menu-by-Paker",
       "asset": "MenuStart-Windows.exe",
       "silentArgs": "/S",
@@ -2139,6 +2140,7 @@
         "tr": "Önyükleme tanılama, BCD, SFC, DISM ve Windows Update onarımı, kullanıcı dosyalarının yedeklenmesi ve UEFI kurtarma USB'si oluşturma. Onarımlar sistemi değiştirebilir; seçilen sürücü silinir.",
         "zh": "启动诊断、BCD、SFC、DISM 和 Windows 更新修复、用户文件备份及 UEFI 救援 U 盘制作。修复可能更改系统；制作救援介质会清除所选驱动器的数据。"
       },
+      "guide": "https://pakersoft.com/pomoc/?app=system-repair",
       "repo": "jkusa87-art/System-Repair-by-Paker",
       "asset": "SystemRepair-Setup.exe",
       "silentArgs": "/S",
