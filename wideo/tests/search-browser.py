@@ -45,11 +45,11 @@ with sync_playwright() as pw:
             assert page.locator('#rq').input_value()=='Pezet' and not page.locator('#lh h2').is_visible()
             if os.environ.get('SHOTS'): page.screenshot(path=os.environ['SHOTS']+'/wideo-wyniki.png')
             page.locator('#lh [data-f=when]').select_option('week')
-            page.locator('#rq').fill('Pezet live')
-            with page.expect_request(lambda q:'/search?' in q.url and 'q=Pezet+live' in q.url and 'publishedAfter' in q.url): page.locator('#rq').press('Enter')
+            page.locator('#rq').click(); page.locator('#q').fill('Pezet live')
+            with page.expect_request(lambda q:'/search?' in q.url and 'q=Pezet+live' in q.url and 'publishedAfter' in q.url): page.locator('#q').press('Enter')
             page.get_by_text('Fixture Pezet',exact=True).first.wait_for()
             assert page.locator('#rq').input_value()=='Pezet live'
-            page.locator('#rx').click(); assert page.locator('#rq').input_value()=='' and not page.locator('#rx').is_visible()
+            page.locator('#rx').click(); assert page.locator('#q').input_value()=='' and page.locator('#q').is_visible(); page.go_back()
         else: assert not page.locator('#rf').is_visible()
         mode['value']='denied'
         search('pezet & test')

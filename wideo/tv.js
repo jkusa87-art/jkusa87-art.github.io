@@ -174,14 +174,9 @@ window.PakerVideoTv = function (C) {
     draw([]); clearTimeout(sugT); const t = text.trim(); if (t.length > 1) sugT = setTimeout(async () => { const l = await C.suggest.list(t, () => text.trim() === t && C.view().name === 'tvs'); if (text.trim() === t) draw(l); }, 350);
   }
   let sugT = 0;
-  /* najpierw to, co znamy z tego urządzenia (także z literówką), potem podpowiedzi YouTube */
   function draw(more) {
-    const box = $('.tvsg'); if (!box || box.contains(document.activeElement)) return; const G = window.PakerSuggest, t = text.trim(), all = [], was = new Set(), out = [];
-    store.get('sh', []).forEach((x) => all.push({ x, q: x, ico: ICO.hist })); C.subs().concat(store.get('history', []).map((x) => ({ id: x.chId, title: x.ch }))).forEach((c) => { if (c.id && c.title) all.push({ x: c.title, ch: c.id, ico: ICO.user }); });
-    const near = t.length > 3 ? all.filter((o) => !G.starts(t, o.x) && G.fits(t, o.x)) : [], own = all.filter((o) => G.starts(t, o.x)), typo = (o) => o.q && G.norm(o.q) === G.norm(t); // samego wpisanego tekstu nie podpowiadamy
-    const add = (l, max) => l.forEach((o) => { const k = (o.ch ? '@' : '') + G.norm(o.x); if (out.length < max && !was.has(k) && !(t && typo(o))) { was.add(k); out.push(`<button ${o.ch ? `data-ch="${esc(o.ch)}"` : `data-q="${esc(o.q)}"`}>${o.ico}<span>${esc(o.x)}</span></button>`); } });
-    const yt = more.map((x) => ({ x, q: x, ico: ICO.search })); if (t) { add(near.filter((o) => o.ch), 2); add(own, yt.length ? 4 : 8); add(yt, 8); add(near, 8); } else add(own, 8);
-    box.innerHTML = out.join('');
+    const box = $('.tvsg'); if (!box || box.contains(document.activeElement)) return;
+    box.innerHTML = C.sugItems(text, more, 8).map((o) => `<button ${o.ch ? `data-ch="${esc(o.ch)}"` : `data-q="${esc(o.q)}"`}>${o.ico}<span>${esc(o.x)}</span>${o.thumb ? `<img src="${esc(o.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer"${o.round ? ' class="ro"' : ''}>` : ''}</button>`).join('');
   }
   function find(q) { q = q.trim(); if (!q) return; want = 'main'; const st = history.state; if (st && st.v === 'tvs') { st.a = text; try { history.replaceState(st, ''); } catch (e) { /* bez historii */ } } C.search(q); }
 

@@ -560,3 +560,18 @@ html.m.paker-ad-on body.watching{padding-bottom:0}
 @media (max-height:480px) and (min-width:700px){.m .video-brand{max-width:210px}.m #main>.lh.v-home{position:absolute;top:0;left:226px;right:190px;height:52px;padding:0;align-items:center;z-index:21}.m.searching #main>.lh.v-home{visibility:hidden}.m #app{position:relative}}
 html.m.paker-bar body.watching:not(.land),html.m body.watching:not(.land){padding-top:0!important}
 @media (max-height:480px) and (min-width:700px){.m .video-brand{margin-right:auto}:root.m.cols #main>.grid{padding:0 40px 12px;gap:12px 14px}}
+/* lista pod polem szukania: na komputerze rozwija się pod polem, na telefonie zajmuje cały ekran */
+#sug{position:absolute;z-index:70;background:var(--bg);color:var(--txt);overflow:auto;overscroll-behavior:contain}#sug[hidden]{display:none}
+.sgr{display:flex;align-items:center}
+.sgr button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;display:flex;align-items:center;padding:0}
+.sgr>button:first-child{flex:1;min-width:0;gap:16px;min-height:44px;padding:4px 4px 4px 16px;text-align:left}
+.sgr span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sgr svg{flex:none;width:22px;height:22px}
+.sgr img{flex:none;width:64px;height:36px;object-fit:cover;border-radius:6px;background:var(--panel2)}.sgr img.ro{width:36px;border-radius:50%}
+.sgr .sgf{flex:none;width:44px;height:44px;justify-content:center;color:var(--mut)}
+.sgr>button:first-child:hover,.sgr>button:first-child:focus-visible{background:var(--panel2);outline:none}
+:root:not(.m) header:has(#sug){position:relative;z-index:80;overflow:visible}:root:not(.m) #sug{top:calc(100% + 2px);left:50%;transform:translateX(-50%);width:min(640px,94vw);max-height:min(560px,72vh);border:1px solid var(--line);border-radius:14px;padding:6px 0;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.m #sug{display:none}
+.m.searching #sug{display:block;position:fixed;inset:0;top:var(--sugtop,56px);padding:4px 0 calc(16px + env(safe-area-inset-bottom));z-index:1600}
+.m.searching #sug .sgr>button:first-child{gap:26px;min-height:46px;padding:5px 6px 5px 16px;font-size:16.5px;font-weight:500}.m.searching #sug svg{width:23px;height:23px}.m.searching #sug .sgf{width:46px;color:var(--txt)}
+.voice.m.searching header>.sf .ib:not(.vopen){display:none}.voice.m.searching header>.sf .vopen{width:40px;padding:0;justify-content:center;border-radius:50%;background:var(--panel2);margin-left:6px}
+.m.searching header>.sf input:focus{border:0;outline:none;box-shadow:none}

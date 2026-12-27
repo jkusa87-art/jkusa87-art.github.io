@@ -295,6 +295,7 @@
       if (flt.dur) sp.videoDuration = flt.dur;
       if (flt.when) sp.publishedAfter = new Date(Date.now() - WHEN[flt.when] * 864e5).toISOString();
       const j = await api('search', sp);
+      if (!tok) keepThumb(fixes.get(q) || q, j.items);
       const items = (j.items || []).map((x) => {
         const s = x.snippet || {}, k = x.id.kind.split('#')[1];
         if (k === 'channel') return { kind: 'channel', id: x.id.channelId, title: s.title, thumb: best(s.thumbnails), desc: s.description };
@@ -424,7 +425,7 @@
     </div>
     <button class="hib vopen" type="button" title="${T('Szukaj głosem')}" aria-label="${T('Szukaj głosem')}">${ICO.mic}</button>
     <button class="hib" id="sOpen" title="${T('Szukaj')}" aria-label="${T('Szukaj')}">${ICO.search}</button>
-    <form id="sf" class="sf" role="search"><button type="button" class="hib" id="sBack" title="${T('Wróć')}" aria-label="${T('Wróć')}">${ICO.back}</button><input id="q" type="search" autocomplete="off" list="qh" placeholder="${esc(T('Szukaj w YouTube lub wklej link do filmu'))}" aria-label="${esc(T('Szukaj w YouTube'))}"><button type="button" class="ib vopen" title="${T('Szukaj głosem')}" aria-label="${T('Szukaj głosem')}">${ICO.mic}</button><button class="ib" title="${T('Szukaj')}" aria-label="${T('Szukaj')}">${ICO.search}</button><datalist id="qh"></datalist></form>
+    <form id="sf" class="sf" role="search"><button type="button" class="hib" id="sBack" title="${T('Wróć')}" aria-label="${T('Wróć')}">${ICO.back}</button><input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="${esc(T('Szukaj w YouTube lub wklej link do filmu'))}" aria-label="${esc(T('Szukaj w YouTube'))}"><button type="button" class="ib vopen" title="${T('Szukaj głosem')}" aria-label="${T('Szukaj głosem')}">${ICO.mic}</button><button class="ib" title="${T('Szukaj')}" aria-label="${T('Szukaj')}">${ICO.search}</button></form>
     <span class="gw"><button class="ib gear" id="gear" title="${T('Ustawienia')}" aria-label="${T('Ustawienia')}">${ICO.gear}</button></span>
     <div id="acct" class="acct"></div>
     <select id="lang" hidden aria-label="${T('Język')}">${Object.keys(I.NAMES).map((c) => `<option value="${c}"${c === LANG ? ' selected' : ''}>${I.NAMES[c]}</option>`).join('')}</select>
@@ -545,7 +546,7 @@
         const merge = (k, arr) => { const cur = store.get(k, []), ids = new Set(cur.map((x) => x.id)); store.set(k, cur.concat((arr || []).filter((x) => x && x.id && !ids.has(x.id))).slice(0, k === 'later' ? 500 : 300)); };
         merge('history', d.history); merge('later', d.later);
         store.set('pos', Object.assign({}, d.pos || {}, store.get('pos', {})));
-        store.set('sh', Array.from(new Set(store.get('sh', []).concat(d.sh || []))).slice(0, 15)); fillSearchHist();
+        store.set('sh', Array.from(new Set(store.get('sh', []).concat(d.sh || []))).slice(0, 15));
         toast(T('Wczytano listy.')); ov.remove();
       } catch (e) { toast(T('To nie wygląda na kopię list.')); }
     };
@@ -605,7 +606,7 @@
     $('#sBk').onclick = () => { m.remove(); openBackup(); };
     if ($('#sAd')) window.paker.getAdblock().then((on) => { $('#sAd').checked = on !== false; $('#sAd').onchange = (e) => { window.paker.setAdblock(e.target.checked); $('#sAdN').hidden = false; }; }).catch(() => {});
     const done = (k, v) => { store.set(k, v); toast(T('Gotowe')); if (view.name === 'history' || view.name === 'later') go(view.name, null, true); m.remove(); };
-    $('#sHist').onclick = () => { store.set('sh', []); fillSearchHist(); done('history', []); };
+    $('#sHist').onclick = () => { store.set('sh', []); store.set('sht', {}); done('history', []); };
     $('#sLater').onclick = () => done('later', []);
     $('#sPos').onclick = () => done('pos', {});
     if (!mob && !(into && into.nodeType)) setTimeout(() => document.addEventListener('click', function off(e) { if (!m.contains(e.target) && !e.target.closest('#gear')) { m.remove(); document.removeEventListener('click', off); } }), 0);
@@ -833,7 +834,9 @@
     if ($('#hstrip')) bindCards($('#hstrip'), () => h);
   }
   /* wyszukiwarka na telefonie otwiera się z ikony lupy; menu boczne na komputerze można zwinąć */
-  $('#sOpen').onclick = () => { ROOT.classList.add('searching'); openLayer(() => ROOT.classList.remove('searching')); $('#q').focus(); $('#q').select(); };
+  let keepFlt = false; // poprawka w wynikach zostawia wybrane filtry
+  const openSearch = (keep) => { keepFlt = keep === true; ROOT.classList.add('searching'); $('#q').placeholder = T('Szukaj w YouTube'); openLayer(() => { ROOT.classList.remove('searching'); sugHide(); }); $('#q').focus(); $('#q').select(); sugShow(); };
+  $('#sOpen').onclick = () => openSearch();
   $('#sBack').onclick = () => closeLayer();
   if (store.get('navmin', true)) ROOT.classList.add('navmin');
   $('#ham').onclick = () => store.set('navmin', ROOT.classList.toggle('navmin'));
@@ -860,7 +863,7 @@
     h.className = 'lh v-' + view.name;
     let t = `<h2>${esc(chInfo ? chInfo.title : src.title)}</h2>`;
     // telefon: w miejscu napisu „Wyniki” stoi pole z szukanym tekstem, gotowe do poprawienia
-    if (view.name === 'search') { t += `<form id="rf" class="sf" role="search"><input id="rq" type="search" enterkeyhint="search" autocomplete="off" list="qh" value="${esc(src.fixed ? fixes.get(view.arg) : view.arg || '')}" placeholder="${esc(T('Szukaj w YouTube lub wklej link do filmu'))}" aria-label="${esc(T('Szukaj w YouTube'))}"><button type="button" class="ib" id="rx" title="${T('Wyczyść')}" aria-label="${T('Wyczyść')}">${ICO.close}</button><button type="button" class="ib vopen" title="${T('Szukaj głosem')}" aria-label="${T('Szukaj głosem')}">${ICO.mic}</button><button class="ib" title="${T('Szukaj')}" aria-label="${T('Szukaj')}">${ICO.search}</button></form>`; $('#q').value = view.arg || ''; }
+    if (view.name === 'search') { t += `<form id="rf" class="sf" role="search"><input id="rq" type="search" enterkeyhint="search" autocomplete="off" value="${esc(src.fixed ? fixes.get(view.arg) : view.arg || '')}" placeholder="${esc(T('Szukaj w YouTube lub wklej link do filmu'))}" aria-label="${esc(T('Szukaj w YouTube'))}"><button type="button" class="ib" id="rx" title="${T('Wyczyść')}" aria-label="${T('Wyczyść')}">${ICO.close}</button><button type="button" class="ib vopen" title="${T('Szukaj głosem')}" aria-label="${T('Szukaj głosem')}">${ICO.mic}</button><button class="ib" title="${T('Szukaj')}" aria-label="${T('Szukaj')}">${ICO.search}</button></form>`; $('#q').value = view.arg || ''; }
     if (chInfo) t = `${chInfo.thumb ? `<img class="cav" src="${esc(chInfo.thumb)}" alt="">` : ''}<div><h2>${esc(chInfo.title)}</h2><small>${[chInfo.subs != null ? T('{n} subskrybentów', { n: NUM.format(chInfo.subs) }) : '', chInfo.videos ? T('{n} filmów', { n: NUM.format(chInfo.videos) }) : ''].filter(Boolean).join(' · ')}</small></div>`;
     if (src.tabs) t += `<div class="seg">${src.tabs.map(([id, l]) => `<button data-t="${id}" class="${view.name === id ? 'on' : ''}">${esc(l)}</button>`).join('')}</div>`;
     if (src.chips) t += `<div class="chips">${src.chips.map(([c, l]) => `<button data-c="${c}" class="${(src.chip || '') === c ? 'on' : ''}">${esc(T(l))}</button>`).join('')}</div>`;
@@ -874,6 +877,7 @@
     if ($('#exact')) $('#exact').onclick = () => exact(src.fixed);
     if ($('#rf')) {
       const i = $('#rq'), x = $('#rx'), show = () => { x.hidden = !i.value; }; show(); i.oninput = show;
+      if (mob) i.onfocus = () => { if (layer) return; $('#q').value = i.value; openSearch(true); }; // telefon: poprawianie na tym samym czytelnym ekranie
       x.onclick = () => { i.value = ''; show(); i.focus(); };
       $('#rf').onsubmit = (e) => { e.preventDefault(); const q = i.value.trim(); if (!q) return; i.blur(); runSearch(q, true); };
     }
@@ -1485,16 +1489,45 @@
     if (list) return { playlist: list };
     return null;
   }
-  function fillSearchHist() { $('#qh').innerHTML = store.get('sh', []).map((x) => `<option value="${esc(x)}">`).join(''); }
-  function addSearch(q) { const l = store.get('sh', []).filter((x) => x !== q); l.unshift(q); store.set('sh', l.slice(0, 15)); fillSearchHist(); }
-  fillSearchHist();
+  /* ---------- lista pod polem: ostatnie wyszukiwania, kanały i podpowiedzi, z miniaturą ---------- */
+  function keepThumb(q, l) { const v = (l || []).find((x) => x.id && x.id.videoId && best(x.snippet.thumbnails)) || (l || [])[0]; if (!v) return; const m = store.get('sht', {}), k = window.PakerSuggest.norm(q); delete m[k]; m[k] = best(v.snippet.thumbnails); const ks = Object.keys(m); for (const x of ks.slice(0, Math.max(0, ks.length - 40))) delete m[x]; store.set('sht', m); }
+  function sugItems(text, more, max) { // [{ x: napis, q albo ch, ico, thumb }]; najpierw to, co znamy z tego urządzenia (także z literówką), potem YouTube
+    const G = window.PakerSuggest, t = String(text || '').trim(), hist = store.get('history', []), th = store.get('sht', {}), all = [], was = new Set(), out = [], seen = hist.slice(0, 300).map((x) => [G.norm(x.title + ' ' + x.ch), x.thumb]);
+    const pic = (q) => { const k = G.norm(q); return th[k] || (seen.find((x) => k && x[1] && x[0].includes(k)) || [])[1] || ''; };
+    store.get('sh', []).forEach((x) => all.push({ x, q: x, ico: ICO.hist }));
+    (subsCache || []).concat(hist.map((x) => ({ id: x.chId, title: x.ch, vid: x.thumb }))).forEach((c) => { if (c.id && c.title) all.push({ x: c.title, ch: c.id, ico: ICO.user, thumb: c.thumb || '', round: !!c.thumb }); });
+    const near = t.length > 3 ? all.filter((o) => !G.starts(t, o.x) && G.fits(t, o.x)) : [], own = all.filter((o) => G.starts(t, o.x)), typo = (o) => o.q && G.norm(o.q) === G.norm(t); // samego wpisanego tekstu nie podpowiadamy
+    const add = (l, n) => l.forEach((o) => { const k = (o.ch ? '@' : '') + G.norm(o.x); if (out.length < n && !was.has(k) && !(t && typo(o))) { was.add(k); out.push(o.q ? Object.assign(o, { thumb: pic(o.q) }) : o); } });
+    const yt = (more || []).map((x) => ({ x, q: x, ico: ICO.search })); if (t) { add(near.filter((o) => o.ch), 2); add(own, yt.length ? Math.ceil(max / 2) : max); add(yt, max); add(near, max); } else add(own.filter((o) => o.q), max), add(own, max);
+    return out;
+  }
+  let sugBox = null, sugT = 0;
+  function sugHide() { clearTimeout(sugT); if (sugBox) { sugBox.remove(); sugBox = null; } }
+  function sugShow() {
+    if (tv) return; if (!sugBox) {
+      sugBox = document.createElement('div'); sugBox.id = 'sug'; sugBox.setAttribute('role', 'listbox'); $('#sf').after(sugBox); sugBox.onpointerdown = (e) => { if (!mob) e.preventDefault(); }; // komputer: pole nie traci zaznaczenia
+      sugBox.onclick = (e) => {
+        const b = e.target.closest('button'); if (!b) return; const q = $('#q');
+        if (b.dataset.fill) { q.value = b.dataset.fill + ' '; q.focus(); q.setSelectionRange(q.value.length, q.value.length); sugShow(); return; }
+        const run = () => { sugHide(); if (b.dataset.ch) go('channel', b.dataset.ch); else { q.value = b.dataset.q; runSearch(b.dataset.q, !!layer0 && keepFlt); } }, layer0 = layer; if (layer) closeLayer(run); else run();
+      };
+    }
+    const t = $('#q').value.trim(), paint = (l) => { if (!sugBox) return; const it = sugItems(t, l, 14); sugBox.hidden = !it.length && !mob; sugBox.innerHTML = it.map((o) => `<div class="sgr"><button type="button" role="option" ${o.ch ? `data-ch="${esc(o.ch)}"` : `data-q="${esc(o.q)}"`}>${o.ico}<span>${esc(o.x)}</span>${o.thumb ? `<img src="${esc(o.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer"${o.round ? ' class="ro"' : ''}>` : ''}</button>${o.q ? `<button type="button" class="sgf" tabindex="-1" data-fill="${esc(o.q)}" title="${esc(T('Wstaw do pola'))}" aria-label="${esc(T('Wstaw do pola'))}: ${esc(o.q)}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 18 7 7M7 16V7h9"/></svg></button>` : ''}</div>`).join(''); };
+    paint([]); clearTimeout(sugT); if (t.length > 1 && !/^https?:/i.test(t)) sugT = setTimeout(async () => { const l = await suggest.list(t, () => !!sugBox && $('#q').value.trim() === t); if (sugBox && $('#q').value.trim() === t && l.length) paint(l); }, 250);
+  }
+  $('#q').addEventListener('input', sugShow); $('#q').addEventListener('focus', sugShow); $('#q').addEventListener('blur', () => { if (!mob) setTimeout(() => { if (sugBox && !sugBox.contains(document.activeElement) && document.activeElement !== $('#q')) sugHide(); }, 120); });
+  $('#sf').parentElement.addEventListener('keydown', (e) => { // strzałki po liście
+    if (!sugBox || !/^(ArrowDown|ArrowUp|Escape)$/.test(e.key)) return; if (e.key === 'Escape') { if (!layer) { sugHide(); e.preventDefault(); } return; }
+    const l = [$('#q'), ...sugBox.querySelectorAll('.sgr>button:first-child')], i = l.indexOf(document.activeElement); if (i < 0) return; e.preventDefault(); l[Math.max(0, Math.min(l.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)))].focus();
+  });
+  function addSearch(q) { const l = store.get('sh', []).filter((x) => x !== q); l.unshift(q); store.set('sh', l.slice(0, 15)); }
   $('#sf').onsubmit = (e) => {
     e.preventDefault();
     const q = $('#q').value.trim(); if (!q) return;
-    if (layer) { closeLayer(() => runSearch(q)); return; }
+    if (layer) { const keep = keepFlt; closeLayer(() => runSearch(q, keep)); return; }
     runSearch(q);
   };
-  function runSearch(q, keep) { // keep: poprawka w wynikach zostawia wybrane filtry
+  function runSearch(q, keep) { sugHide(); // keep: poprawka w wynikach zostawia wybrane filtry
     $('#q').blur();
     const l = parseLink(q);
     if (l && l.id) { go('watch', { id: l.id, list: l.list }); $('#q').value = ''; return; }
@@ -1527,7 +1560,7 @@
   /* ====================== telewizor ====================== */
   if (tv) TV = window.PakerVideoTv({
     $, esc, T, ICO, store, clock, LANG, NAME, toast, go, signedIn, signIn, signOut, openSettings, bindCards, fetchMore, playNext, posOf, inLater, toggleLater, renderNext,
-    suggest, exact, voice, ago, day: (d) => DATE.format(d), num: (n) => NUM.format(n),
+    suggest, sugItems, exact, voice, ago, day: (d) => DATE.format(d), num: (n) => NUM.format(n),
     search: runSearch, localVideos: deviceVideos, openLocal: () => nativeCall('openLocal'),
     view: () => view, src: () => src || {}, items: () => items, key: () => curKey, more: () => !!nextTok && !loading, busy: () => loading, chInfo: () => chInfo, profile: () => profile, player: () => player, video: () => curVideo, subs: () => subsCache || [],
     prev: () => { const i = ctx ? ctx.findIndex((x) => x.id === curVideo.id) : -1; return i > 0 ? ctx[i - 1] : null; }, playItem: (x) => openItem(x, ctx),
