@@ -148,7 +148,7 @@ def banner(app, lang, browser, target):
     free = "darmowy · bez konta" if lang == "pl" else "free · no account"
     p = browser.new_page(viewport={"width": 1200, "height": 320})
     p.set_content(f"""<meta charset=utf-8><style>*{{box-sizing:border-box}}body{{margin:0;width:1200px;height:320px;display:flex;align-items:center;gap:52px;padding:0 64px;background:radial-gradient(700px 420px at 12% 50%,#f9731633,transparent 70%),linear-gradient(120deg,#0b1120,#16203a);color:#fff;font-family:Inter,'Segoe UI',sans-serif;border-bottom:6px solid #f97316}}
-      img{{width:216px;height:216px;object-fit:contain;filter:drop-shadow(0 14px 26px #0009)}}h1{{margin:0;font-size:60px;line-height:1.08;letter-spacing:-1px}}h1 i{{font-style:normal;white-space:nowrap;font-weight:500;color:#fb923c}}p{{margin:14px 0 0;font-size:29px;color:#cbd5e1}}small{{display:inline-block;margin-top:22px;font-size:20px;color:#94a3b8}}b{{color:#fdba74}}</style>
+      img{{width:216px;height:216px;object-fit:contain;filter:drop-shadow(0 14px 26px #0009)}}h1{{margin:0;font-size:60px;line-height:1.08;letter-spacing:-1px}}h1 i{{font-style:normal;white-space:nowrap;font-weight:500;color:#fb923c}}p{{text-wrap:balance;margin:14px 0 0;font-size:29px;color:#cbd5e1}}small{{display:inline-block;margin-top:22px;font-size:20px;color:#94a3b8}}b{{color:#fdba74}}</style>
       {picture}<div><h1 id=h>{name}</h1><p>{html.escape(app['tagline'][lang])}</p><small>{free} · <b>pakersoft.com</b></small></div>
       <script>const h=document.getElementById('h');let s=60;while((h.offsetHeight>s*2.3||h.scrollWidth>h.clientWidth)&&s>34)h.style.fontSize=(--s)+'px'</script>""")
     p.wait_for_timeout(80)
