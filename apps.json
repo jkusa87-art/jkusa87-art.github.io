@@ -1538,6 +1538,7 @@
         "tr": "Tüm posta kutuları tek yerde. Program dolandırıcılığa karşı uyarır ve iletileri yalnızca bu cihazda denetler.",
         "zh": "所有邮箱集中一处。程序会警告诈骗，并仅在此设备上检查邮件。"
       },
+      "guide": "https://pakersoft.com/pomoc/?app=mail",
       "repo": "jkusa87-art/Mail-by-Paker",
       "asset": "Mail-Windows.exe",
       "silentArgs": "/S",
@@ -7489,6 +7490,7 @@
         "tr": "Bulutlarınızı bağlayın, tüm dosyalarınız tek pencerede olsun. Program onlara doğrudan bu bilgisayardan bağlanır.",
         "zh": "连接您的网盘，在一个窗口中查看所有文件。程序直接从此电脑连接。"
       },
+      "guide": "https://pakersoft.com/pomoc/?app=clouds",
       "repo": "jkusa87-art/Clouds-by-Paker",
       "asset": "Clouds-Windows.exe",
       "silentArgs": "/S",

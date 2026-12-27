@@ -31,6 +31,12 @@ def raw(id, *paths):
             if len(f) >= 14: src[f[0]] = f[:14]
     return src, catalog(id)
 
+def ui18n(path="desktop/ui/i18n.js"):
+    """Teksty i nazwa programów z desktop/ui/i18n.js (przeglądarka, poczta, chmury): D = {polski: [13 języków]}, APP = nazwy."""
+    import subprocess
+    r = json.loads(subprocess.check_output(["node", "-e", "const I=require(process.argv[1]);console.log(JSON.stringify({src:Object.fromEntries(Object.entries(I.D).map(([k,v])=>[k,[k,...v]])),names:I.APP}))", str(pathlib.Path(sys.argv[1]).resolve() / path)]))
+    return r["src"], [r["names"][l] for l in LANGS]
+
 def catalog(id):
     a = next(x for x in json.loads((H.parents[1] / "apps.json").read_text("utf-8"))["apps"] if x["id"] == id)
     return [a["names"].get(l) or a["names"]["en"] for l in LANGS]
