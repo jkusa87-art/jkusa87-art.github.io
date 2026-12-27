@@ -23,7 +23,7 @@
   /* Filmy w rzędzie: wybór z ustawień; „Automatycznie” daje więcej, mniejszych kafelków na niskich, szerokich ekranach (samochód, telefon bokiem) */
   function setCols() {
     if (tv) return; let n = 0; try { n = +JSON.parse(localStorage.getItem('paker-video-cols') || '0') || 0; } catch (e) { /* brak pamięci */ }
-    if (!n && coarse.matches && innerWidth > innerHeight && innerWidth >= 800 && innerHeight <= 640) n = innerWidth >= 1400 ? 5 : 4;
+    if (!n && coarse.matches && innerWidth > innerHeight && innerWidth >= 800 && innerHeight <= 640) n = Math.min(screen.width, screen.height) <= 480 ? 2 : innerWidth >= 1400 ? 5 : 4; // telefon bokiem: 2 duże filmy, samochód: 4–5
     n = Math.min(n, Math.max(1, Math.floor(innerWidth / 110))); ROOT.classList.toggle('cols', n > 0); ROOT.style.setProperty('--cols', n || 1); ROOT.classList.toggle('dense', n > 0 && innerWidth / n < 330); ROOT.classList.toggle('tiny', n > 0 && innerWidth / n < 190);
   }
   setCols();
@@ -65,6 +65,11 @@
   /* ====================== ikony ====================== */
   const ic = (d, f) => `<svg viewBox="0 0 24 24" width="20" height="20" fill="${f ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const ICO = {
+    speed: ic('<path d="M12 3a9 9 0 0 1 0 18"/><path d="M12 3a9 9 0 0 0 0 18" stroke-dasharray="3 3"/><path d="M10 8.500v7l5.500-3.500z" fill="currentColor"/>'),
+    cc: ic('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10.500 10.500a2 2 0 1 0 0 3M17 10.500a2 2 0 1 0 0 3"/>'),
+    loop: ic('<path d="M17 3l3 3-3 3M4 11V9a3 3 0 0 1 3-3h13M7 21l-3-3 3-3M20 13v2a3 3 0 0 1-3 3H4"/><path d="M11 10.500l1.300-.8v4.600"/>'),
+    amb: ic('<rect x="5" y="8" width="14" height="8" rx="1"/><path d="M8 5L7 3M12 5V3M16 5l1-2M8 19l-1 2M12 19v2M16 19l1 2"/>'),
+    chev: ic('<path d="M9 5l7 7-7 7"/>'),
     home: ic('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/>'),
     subs: ic('<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M7 3h10"/><path d="M10.5 9.8v5.4l4.5-2.7z" fill="currentColor"/>'),
     pl: ic('<path d="M4 6h11M4 11h11M4 16h7"/><path d="M16 14.5v6l5-3z" fill="currentColor"/>'),
@@ -670,6 +675,7 @@
     if (layer) { const l = layer; layer = null; l.close(); }
     saveSnap(); document.body.classList.remove('land', 'carside'); if (landOn && name !== 'watch') { landOn = false; setMob(); }
     if (name !== 'watch') nativeCall('immersive', false);
+    document.body.classList.toggle('watching', name === 'watch');
     closeServices(false);
     listGeneration++; loading = false;
     if (name !== 'watch' && android && window.PakerAndroid.setWatching) window.PakerAndroid.setWatching(false);
@@ -1127,6 +1133,13 @@
       <div class="wl"><div class="pcol"><div class="rail"><button class="hib" id="rBack" title="${T('Wróć')}" aria-label="${T('Wróć')}">${ICO.back}<span>${T('Wróć')}</span></button></div><div id="pbox" class="pbox"><div id="player"></div></div>
         <div class="rail">${[['rPrev', 'skipp', 'Poprzednie'], ['rNext', 'skipn', 'Następny film'], ['rLater', 'later', 'Do obejrzenia'], ['rQ', 'queue', 'Do kolejki'], ['rShare', 'share', 'Udostępnij'], ['rCast', 'cast', 'Prześlij na telewizor']].map(([id, i, l]) => `<button class="hib" id="${id}" title="${T(l)}" aria-label="${T(l)}">${ICO[i]}</button>`).join('')}</div>
         <div class="skips"><button type="button" id="sPrev" title="${T('Poprzednie')}" aria-label="${T('Poprzednie')}">${ICO.skipp}</button><button type="button" class="vopen" title="${T('Szukaj głosem')}" aria-label="${T('Szukaj głosem')}">${ICO.mic}</button><button type="button" id="sNext" title="${T('Następny film')}" aria-label="${T('Następny film')}">${ICO.skipn}</button></div></div>
+      ${tv ? '' : `<div class="mw" id="mw"><i class="mtint" id="mTint"></i>
+        <div class="mt"><h2 id="mT"></h2><button type="button" class="hib" id="mBack" title="${T('Wróć')}" aria-label="${T('Wróć')}">${ICO.down}</button></div>
+        <button type="button" class="mmeta" id="mMeta"><b id="mCh"></b><span id="mVs"></span><b>${T('więcej')}</b></button>
+        <div class="mrowb"><button type="button" class="mav" id="mAv" title="${T('Przejdź do kanału')}" aria-label="${T('Przejdź do kanału')}"></button>
+          <span class="mp two"><button type="button" id="mPrev" title="${T('Poprzednie')}" aria-label="${T('Poprzednie')}">${ICO.skipp}</button><button type="button" id="mNext" title="${T('Następny film')}" aria-label="${T('Następny film')}">${ICO.skipn}</button></span>
+          ${[['mSet', 'gear', 'Ustawienia'], ['mShare', 'share', 'Udostępnij'], ['mLater', inLater(a.id) ? 'check' : 'later', 'Do obejrzenia'], ['mQ', 'queue', 'Do kolejki'], ['mCast', 'cast', 'Prześlij na telewizor']].map(([id, i, l]) => `<button type="button" class="mp" id="${id}" title="${T(l)}" aria-label="${T(l)}">${ICO[i]}</button>`).join('')}</div>
+        <div class="mcom" id="mCom" role="button" tabindex="0" hidden></div></div>`}
       <div class="info">
         <div class="row">
           ${android ? '' : `<span class="volbox"><button type="button" class="volb" id="wMute"></button><input type="range" id="wVol" min="0" max="100" step="1" aria-label="${T('Głośność')}" title="${T('Głośność')}"></span>`}
@@ -1173,7 +1186,7 @@
       $('#vav').onclick = () => $('#vch').click();
       $('#vd').onclick = (e) => { if (!e.target.closest('a')) toggleDesc(); }; $('#vdm').onclick = toggleDesc;
       $('#wCom').onclick = () => { const c = $('#coms'); c.hidden = !c.hidden; if (!c.hidden && !c.dataset.id) loadComments(''); };
-      renderNext();
+      bindMob(); renderNext();
     }
     if ($('#wBr')) $('#wBr').onclick = () => {
       try { if (player && player.pauseVideo) player.pauseVideo(); } catch (e) { /* nic */ }
@@ -1190,22 +1203,23 @@
     /* Napisy: YouTube potrafi włączyć je sam, więc bez zgody w ustawieniach wyłączamy je na początku filmu. Przycisk CC w odtwarzaczu działa dalej. */
     const cc = store.get('cc', false); if (cc) { pv.cc_load_policy = 1; pv.cc_lang_pref = LANG; }
     let ccFor = '', ccUntil = 0;
-    const noCc = () => { if (!cc) try { player.setOption('captions', 'track', {}); } catch (er) { /* film bez napisów */ } };
+    const noCc = () => { if (!store.get('cc', false)) try { player.setOption('captions', 'track', {}); } catch (er) { /* film bez napisów */ } };
     if (a.list) { pv.list = a.list; pv.listType = 'playlist'; }
     else { const p = posOf(a.id); if (p) { pv.start = p[0]; toast(T('Wznowiono od {t}', { t: clock(p[0]) })); } }
     /* Lista następnych podana odtwarzaczowi: po dotknięciu filmu YouTube sam pokazuje swoją ikonę następnego. */
     seq = !tv && !a.list && store.get('ap', true) ? coming().slice(0, 30) : []; if (seq.length) pv.playlist = [a.id].concat(seq.map((x) => x.id)).join(','); // wybrany film musi być pierwszy: YouTube zaczyna od początku tej listy, a nie od videoId
     let sure = !!a.list; // dopóki nie zagra wybrany film, inny z listy jest pomyłką odtwarzacza
-    clearInterval(posTimer); posTimer = setInterval(() => { if (view.name === 'watch' && player && player.getPlayerState && player.getPlayerState() === 1) savePos(); }, 5000);
+    loop = false; clearInterval(posTimer); posTimer = setInterval(() => { if (view.name === 'watch' && player && player.getPlayerState && player.getPlayerState() === 1) savePos(); }, 5000);
     player = new YT.Player('player', {
       width: '100%', height: '100%', videoId: a.id, playerVars: pv,
       events: {
         onReady: (e) => { if (!android && !tv) applyVol(); try { e.target.setPlaybackRate(store.get('rate', 1)); } catch (er) { /* bez zmiany prędkości */ } },
         onApiChange: () => { if (!ccFor || Date.now() < ccUntil) noCc(); },
         onStateChange: (e) => {
-          if (e.data === 1 && !cc) { const v = (player.getVideoData && player.getVideoData() || {}).video_id || a.id; if (v !== ccFor) { ccFor = v; ccUntil = Date.now() + 2500; noCc(); setTimeout(noCc, 1200); } }
+          if (e.data === 1 && !store.get('cc', false)) { const v = (player.getVideoData && player.getVideoData() || {}).video_id || a.id; if (v !== ccFor) { ccFor = v; ccUntil = Date.now() + 2500; noCc(); setTimeout(noCc, 1200); } }
           if (android && window.PakerAndroid.setWatching) window.PakerAndroid.setWatching(e.data === 1);
           if (e.data === 2 || e.data === 0) savePos();
+          if (e.data === 0 && loop) { player.seekTo(0, true); player.playVideo(); return; }
           if (e.data === 1) { try { const r = store.get('rate', 1); if (player.getPlaybackRate() !== r) player.setPlaybackRate(r); } catch (er) { /* nic */ } }
           if (e.data === 0 && !curVideo.list && (queueLen() || (store.get('ap', true) && nextOf(curVideo.id)))) playNext();
           if (e.data === 1) { // gra – w playliście film mógł się zmienić
@@ -1214,7 +1228,7 @@
             if (d && d.video_id && d.video_id !== curVideo.id) {
               const s = seq.findIndex((x) => x.id === d.video_id);
               if (s >= 0) { if (seq[s - 1] && seq[s - 1].id === curVideo.id || s === 0 && a.id === curVideo.id) past.push(slim(curVideo)); const gone = new Set(seq.slice(0, s + 1).map((x) => x.id)), rest = seq.slice(s + 1); store.set('queue', store.get('queue', []).filter((x) => !gone.has(x.id))); if (!ctx || !ctx.some((x) => x.id === d.video_id)) ctx = [seq[s]].concat(rest); }
-              curVideo = s >= 0 ? Object.assign({}, seq[s], { list: null }) : { id: d.video_id, list: curVideo.list, title: d.title, ch: d.author }; if (s >= 0) renderNext(); if ($('#coms')) { $('#coms').hidden = true; $('#coms').innerHTML = ''; delete $('#coms').dataset.id; } details(); }
+              curVideo = s >= 0 ? Object.assign({}, seq[s], { list: null }) : { id: d.video_id, list: curVideo.list, title: d.title, ch: d.author }; if (s >= 0) renderNext(); if ($('#coms')) { $('#coms').hidden = true; $('#coms').innerHTML = ''; delete $('#coms').dataset.id; } if (layer && layer.film) closeLayer(); loop = false; details(); }
             else if (d && !curVideo.title) { curVideo.title = d.title; curVideo.ch = d.author; $('#vt').textContent = d.title; $('#vch').textContent = d.author; }
             addHistory(curVideo); if (android && window.PakerAndroid.setNow) window.PakerAndroid.setNow(curVideo.title || '', curVideo.ch || '');
           }
@@ -1257,6 +1271,69 @@
     };
     const t = setInterval(place, 150); place();
   }
+  /* ───── telefon: ekran filmu bez belek, pod filmem tytuł, jeden rząd ikon i ramka komentarzy ───── */
+  let loop = false, loopT = 0, mStat = {};
+  function setLoop(on) { // odtwarzacz sam przechodzi dalej po liście, więc wracamy tuż przed końcem
+    loop = on; clearInterval(loopT);
+    if (on) loopT = setInterval(() => { if (!loop || view.name !== 'watch') { clearInterval(loopT); return; } try { const d = player.getDuration(); if (d > 3 && d - player.getCurrentTime() < 0.7) player.seekTo(0, true); } catch (e) { /* odtwarzacz niegotowy */ } }, 300);
+  }
+  function setCc(on) {
+    store.set('cc', on);
+    try { if (on) { player.loadModule('captions'); player.setOption('captions', 'track', { languageCode: LANG }); } else player.setOption('captions', 'track', {}); } catch (e) { /* film bez napisów */ }
+  }
+  function paintMob() {
+    if (!$('#mw')) return; const c = curVideo;
+    $('#mT').textContent = c.title || ''; $('#mCh').textContent = c.ch || ''; $('#mVs').textContent = [mStat.views, mStat.date].filter(Boolean).join('  ');
+    const av = avatar(c.chId, c.ch); $('#mAv').innerHTML = av.replace(/^<a /, '<span ').replace(/<\/a>$/, '</span>');
+    const t = $('#mTint'), th = store.get('amb', true) && c.thumb; t.style.backgroundImage = th ? `url("${encodeURI(c.thumb)}")` : '';
+  }
+  function filmSheet(html, cls) { const s = openSheet('<i class="grab"></i>' + html); s.classList.add('film'); if (cls) s.classList.add(cls); layer.film = true; return s; }
+  const mRow = (id, i, l, v, sw) => `<button type="button" data-r="${id}"${sw ? ` role="switch" aria-checked="${!!v}"` : ''}>${ICO[i] || ''}<span>${l}</span>${sw ? '<i class="sw"></i>' : `<em>${v || ''}</em>${v != null ? ICO.chev : ''}`}</button>`;
+  function pickSheet(rows, cur, fn) {
+    const s = filmSheet(rows.map(([v, l]) => `<button type="button" data-v="${v}">${v === cur ? ICO.check : '<svg></svg>'}<span>${l}</span></button>`).join(''));
+    s.querySelectorAll('[data-v]').forEach((b) => { b.onclick = () => closeLayer(() => fn(+b.dataset.v)); });
+  }
+  const rateTxt = (r) => new Intl.NumberFormat(LANG, { minimumFractionDigits: 1 }).format(r);
+  function openFilmSet(more) {
+    const pip = android && window.PakerAndroid.enterPip, left = sleepEnd ? T('{n} min', { n: Math.max(1, Math.ceil((sleepEnd - Date.now()) / 6e4)) }) : T('Wyłączony');
+    const s = filmSheet(more
+      ? mRow('loop', 'loop', T('Odtwarzanie w pętli'), loop, 1) + mRow('amb', 'amb', T('Oświetlenie kinowe'), store.get('amb', true), 1) + mRow('ap', 'skipn', T('Autoodtwarzanie następnego z listy'), store.get('ap', true), 1) + mRow('sleep', 'sleep', T('Timer snu'), left) + mRow('yt', 'ext', T('Otwórz na YouTube')) + (android || desktop ? mRow('br', 'ext', T('Otwórz w Brave')) : '')
+      : mRow('rate', 'speed', T('Szybkość odtwarzania'), rateTxt(store.get('rate', 1))) + mRow('cc', 'cc', T('Napisy'), store.get('cc', false), 1) + (pip ? mRow('pip', 'pip', T('Obraz w obrazie')) : '') + mRow('cast', 'cast', T('Prześlij na telewizor')) + mRow('more', 'gear', T('Więcej'), ''));
+    const act = {
+      rate: () => closeLayer(() => pickSheet([0.5, 0.75, 1, 1.25, 1.5, 1.75, 2].map((r) => [r, rateTxt(r)]), store.get('rate', 1), (r) => { const e = $('#wRate'); e.value = String(r); e.onchange({ target: e }); })),
+      sleep: () => closeLayer(() => pickSheet([[0, T('Wyłączony')]].concat([15, 30, 60].map((n) => [n, T('{n} min', { n })])), sleepEnd ? -1 : 0, setSleep)),
+      more: () => closeLayer(() => openFilmSet(true)), pip: () => closeLayer(() => window.PakerAndroid.enterPip()), cast: () => closeLayer(openCast), yt: () => closeLayer(() => $('#wYt').click()), br: () => closeLayer(() => $('#wBr').click()),
+    };
+    const flip = { cc: setCc, loop: setLoop, amb: (on) => { store.set('amb', on); paintMob(); }, ap: (on) => store.set('ap', on) };
+    s.querySelectorAll('[data-r]').forEach((b) => { const r = b.dataset.r; b.onclick = flip[r] ? () => { const on = b.getAttribute('aria-checked') !== 'true'; b.setAttribute('aria-checked', String(on)); flip[r](on); } : act[r]; });
+  }
+  function underFilm(s) { const b = $('#pbox').getBoundingClientRect(); s.parentNode.classList.add('under'); s.style.height = Math.max(240, innerHeight - b.bottom) + 'px'; }
+  const sheetHead = (t) => `<div class="fh"><h3>${t}</h3><button type="button" class="hib" data-x title="${T('Zamknij')}" aria-label="${T('Zamknij')}">${ICO.close}</button></div>`;
+  function openAbout() {
+    const c = curVideo, s = filmSheet(sheetHead(T('Opis')) + `<div class="fb"><h2>${esc(c.title || '')}</h2><button type="button" class="chrow" data-ch>${$('#vav').innerHTML.replace(/<a /, '<span ').replace(/<\/a>/, '</span>')}<span><b>${esc(c.ch || '')}</b><small>${esc($('#vsub').textContent)}</small></span></button><p class="mut">${esc($('#vs').textContent)}</p><div>${$('#vd').innerHTML}</div></div>`, 'tall');
+    underFilm(s); s.querySelector('[data-x]').onclick = () => closeLayer(); s.querySelector('[data-ch]').onclick = () => { if (c.chId) closeLayer(() => go('channel', c.chId)); };
+  }
+  function openComs() { // ta sama lista co na komputerze, przeniesiona na czas oglądania do arkusza pod filmem
+    const c = $('#coms'), home = c.parentNode, s = filmSheet(sheetHead(T('Komentarze') + (mStat.com ? ` <small>${mStat.com}</small>` : '')), 'tall'), shut = layer.close;
+    underFilm(s); c.hidden = false; s.appendChild(c); layer.close = () => { c.hidden = true; home.appendChild(c); shut(); };
+    s.querySelector('[data-x]').onclick = () => closeLayer(); if (!c.dataset.id) loadComments('');
+  }
+  async function peekComs() { // trzy pierwsze komentarze w ramce
+    const el = $('#mCom'), id = curVideo.id; if (!el) return; el.hidden = true; if (!mob || !mStat.com) return;
+    let l = [];
+    try { l = ((await api('commentThreads', { part: 'snippet', videoId: id, order: 'relevance', maxResults: 3, textFormat: 'plainText' })).items || []).map((x) => x.snippet.topLevelComment.snippet); } catch (e) { return; }
+    if (!l.length || !el.isConnected || curVideo.id !== id) return;
+    el.innerHTML = `<div class="mch"><b>${T('Komentarze')}</b><span>${mStat.com}</span>${l.length > 1 ? `<i class="dots">${l.map((x, i) => `<u${i ? '' : ' class="on"'}></u>`).join('')}</i>` : ''}</div><div class="mcs">${l.map((x) => `<div class="mc1"><span class="av">${x.authorProfileImageUrl ? `<img src="${esc(x.authorProfileImageUrl)}" alt="" referrerpolicy="no-referrer">` : ''}</span><p>${esc(x.textDisplay)}</p></div>`).join('')}</div>`;
+    const b = el.querySelector('.mcs'), d = el.querySelectorAll('.dots u'); b.onscroll = () => { const n = Math.round(b.scrollLeft / b.clientWidth); d.forEach((x, i) => x.classList.toggle('on', i === n)); };
+    el.hidden = false;
+  }
+  function bindMob() {
+    mStat = {}; paintMob();
+    $('#mBack').onclick = leaveWatch; $('#mMeta').onclick = $('#mT').onclick = openAbout; $('#mAv').onclick = () => $('#vch').click();
+    $('#mPrev').onclick = playPrev; $('#mNext').onclick = playNext; $('#mSet').onclick = () => openFilmSet(false); $('#mShare').onclick = () => share(curVideo); $('#mQ').onclick = () => addQueue(curVideo); $('#mCast').onclick = openCast;
+    $('#mLater').onclick = () => { $('#wLater').click(); $('#mLater').innerHTML = inLater(curVideo.id) ? ICO.check : ICO.later; };
+    $('#mCom').onclick = openComs; $('#mCom').onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openComs(); } };
+  }
   /* „Więcej filmów”: kolejka, reszta listy, z której otwarto film, potem nowe filmy tego kanału i popularne */
   let popular = null;
   async function renderNext() {
@@ -1295,7 +1372,7 @@
     try {
       const j = await api('channels', { part: 'snippet,statistics', id }); const c = j.items && j.items[0];
       if (!c || curVideo.chId !== id || !$('#vsub')) return;
-      const th = c.snippet.thumbnails || {}; avs[id] = (th.default || th.medium || {}).url || ''; $('#vav').innerHTML = avatar(id, curVideo.ch);
+      const th = c.snippet.thumbnails || {}; avs[id] = (th.default || th.medium || {}).url || ''; $('#vav').innerHTML = avatar(id, curVideo.ch); paintMob();
       if (c.statistics && !c.statistics.hiddenSubscriberCount && c.statistics.subscriberCount) $('#vsub').textContent = T('{n} subskrybentów', { n: NUM.format(c.statistics.subscriberCount) });
     } catch (e) { /* dodatek */ }
   }
@@ -1303,7 +1380,7 @@
     const id = curVideo.id, knownCh = curVideo.chId;
     $('#vt').textContent = curVideo.title || '';
     $('#vch').textContent = curVideo.ch || '';
-    $('#vs').textContent = ''; $('#vd').textContent = ''; $('#vd').classList.remove('open'); paintDesc();
+    $('#vs').textContent = ''; $('#vd').textContent = ''; $('#vd').classList.remove('open'); paintDesc(); mStat = {}; paintMob(); if ($('#mCom')) $('#mCom').hidden = true; if ($('#mLater')) $('#mLater').innerHTML = inLater(id) ? ICO.check : ICO.later;
     if (!canApi()) return;
     try {
       const j = await api('videos', { part: 'snippet,statistics,contentDetails', id, hl: LANG });
@@ -1311,6 +1388,7 @@
       const s = v.snippet;
       Object.assign(curVideo, { title: (s.localized && s.localized.title) || s.title, ch: s.channelTitle, chId: s.channelId, thumb: best(s.thumbnails), dur: v.contentDetails ? dur(v.contentDetails.duration) : '' });
       $('#vt').textContent = curVideo.title; $('#vch').textContent = s.channelTitle;
+      mStat = { views: v.statistics.viewCount ? T('{n} wyświetleń', { n: NUM.format(v.statistics.viewCount) }) : '', date: ago(s.publishedAt), com: +v.statistics.commentCount ? NUM.format(v.statistics.commentCount) : '' }; if (!tv) { paintMob(); peekComs(); }
       channelInfo(); if (!knownCh || !$('#next').children.length) renderNext();
       $('#vs').textContent = (tv ? ' · ' : '') + [v.statistics.viewCount ? T('{n} wyświetleń', { n: NUM.format(v.statistics.viewCount) }) : '', v.statistics.likeCount ? T('{n} polubień', { n: NUM.format(v.statistics.likeCount) }) : '', DATE.format(new Date(s.publishedAt))].filter(Boolean).join(' · ');
       $('#vd').innerHTML = linkify((s.localized && s.localized.description) || s.description || ''); paintDesc();

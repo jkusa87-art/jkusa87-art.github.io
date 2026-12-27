@@ -45,7 +45,8 @@ with sync_playwright() as pw:
           return {box:r('#pbox'),side:r('.side'),nx:document.querySelectorAll('#next .card').length,cards:[...document.querySelectorAll('#next .card')].filter(c=>c.getClientRects().length&&c.getBoundingClientRect().bottom<=innerHeight+30).length,back:r('#rBack'),later:r('#rQ'),next:r('#sNext'),prev:r('#sPrev'),H:innerHeight,W:innerWidth,over:document.documentElement.scrollWidth>innerWidth,players:window.__players,fb:(()=>{const f=document.querySelector('#paker-fb');return !!f&&getComputedStyle(f).display!=='none'})()}}""")
         if SHOT: page.screenshot(path=f'{SHOT}/car-{w}x{high}.png')
         errs=[]
-        if side is not None and (cols!=4 or not first): errs.append(f'główna: {cols} w rzędzie, cały kafelek: {first}')
+        if side is False and cols!=2: errs.append(f'telefon bokiem: {cols} w rzędzie zamiast 2')
+        if side and (cols!=4 or not first): errs.append(f'główna: {cols} w rzędzie, cały kafelek: {first}')
         if got[:3]!=[3,5,6] or got[3]!=cols or wide: errs.append(f'wybór liczby kafelków: {got}')
         if flips>1 or len(set(seen[4:]))!=1: errs.append(f'układ skacze ({flips} zmian)')
         if side is not None and not seen[-1]: errs.append('brak układu z dużym filmem')

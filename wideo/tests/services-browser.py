@@ -172,15 +172,20 @@ with sync_playwright() as pw:
         p.locator('#grid .card').first.click()
         p.wait_for_function("window.__playerConfig!==undefined")
         assert p.evaluate('window.__playerConfig')=={'id':'player','videoId':'abcdefghijk','origin':base.split('/wideo/')[0]}
-        p.locator('#serviceTrigger').click()
-        p.keyboard.press('ArrowDown')
-        p.keyboard.press('Escape')
+        if phone: # film bez belek; ustawienia filmu nie przerywają odtwarzania
+            assert not p.locator('#serviceTrigger').is_visible() and not p.locator('#nav').is_visible()
+            p.locator('#mSet').click(); p.keyboard.press('Escape'); p.locator('.sht').wait_for(state='detached')
+        else:
+            p.locator('#serviceTrigger').click()
+            p.keyboard.press('ArrowDown')
+            p.keyboard.press('Escape')
         assert not p.evaluate('window.__destroyed===true')
         # Existing official YouTube restricted-embed fallback still controlled by the real app.
         p.evaluate('window.__playerEvents.onError({data:101})')
         p.locator('.pover button').click()
         expected=['web','https://www.youtube.com/watch?v=abcdefghijk','_blank','noopener'] if mode=='web' else ['external','https://www.youtube.com/watch?v=abcdefghijk']
         assert p.evaluate('window.__launches.at(-1)')==expected
+        if phone: p.locator('#mBack').click()
         p.locator('#nav button[data-v=sites]').click()
         assert p.locator('.sgo').count()==len(sites)
         p.locator('.sgo').first.click()

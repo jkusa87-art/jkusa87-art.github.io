@@ -510,3 +510,53 @@ html.paker-app .gw .gear{display:none}html.paker-app .setm{position:fixed;top:56
 .vnums .lh.v-search~.grid{counter-reset:vn}.vnums .lh.v-search~.grid .card{counter-increment:vn;position:relative}
 .vnums .lh.v-search~.grid .card::before{content:counter(vn);position:absolute;left:8px;top:8px;z-index:2;min-width:30px;height:30px;padding:0 6px;box-sizing:border-box;border-radius:15px;background:#ff7a1a;color:#1b1206;font:700 17px/30px system-ui,sans-serif;text-align:center;pointer-events:none}
 :root .sf .ib.vopen{border-radius:0;border-right:0}
+
+/* ───── telefon pionowo: ekran filmu jak w dużych serwisach: film od góry, tytuł, jeden rząd ikon, ramka komentarzy, dalej filmy ───── */
+.mw{display:none}
+.m .watching:not(.land) :is(header,.nav,.foot){display:none!important}
+.m .watching:not(.land) #paker-bar{visibility:hidden}
+.m .watching #paker-ad,.m .watching #paker-fb{display:none!important}
+html.m.paker-ad-on body.watching{padding-bottom:0}
+.m .watch .info{display:none}
+.m .watch .mw{display:block;position:relative;overflow:hidden;border-radius:16px 16px 0 0;padding:14px 11px 12px;background:var(--bg)}
+.m .mw>*{position:relative}
+.m .mw>.mtint{position:absolute;inset:-30px -30px auto;height:190px;background:center/cover;filter:blur(36px) saturate(1.3);opacity:.5;-webkit-mask-image:linear-gradient(#000 20%,transparent);mask-image:linear-gradient(#000 20%,transparent);pointer-events:none}
+:root.m[data-theme="light"] .mw>.mtint{opacity:.3}
+.mt{display:flex;align-items:center;gap:4px}
+.mt h2{flex:1;min-width:0;margin:0;font-size:18px;line-height:1.35;font-weight:700;white-space:nowrap;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.mt .hib{margin:-6px -6px -6px 0}
+.mmeta{display:flex;align-items:baseline;gap:7px;width:100%;margin:2px 0 0;padding:6px 0;border:0;background:none;color:var(--txt);font-size:13px;text-align:left;white-space:nowrap;cursor:pointer}
+.mmeta b{flex:none;font-weight:600}.mmeta b:first-child{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}.mmeta span{color:var(--mut);white-space:pre;overflow:hidden;text-overflow:ellipsis}
+.mrowb{display:flex;align-items:center;gap:8px;margin:8px -11px 0;padding:0 11px;overflow-x:auto;scrollbar-width:none}.mrowb::-webkit-scrollbar{display:none}
+.mrowb>*{flex:none}
+.mav{padding:0;border:0;background:none;color:inherit;cursor:pointer}.mav .av{width:34px;height:34px}
+.mp{display:inline-flex;align-items:center;justify-content:center;height:36px;min-width:46px;padding:0;border:0;border-radius:18px;background:color-mix(in srgb,var(--txt) 13%,transparent);color:var(--txt);cursor:pointer}
+.mp svg{width:21px;height:21px}
+.mp.two button{display:grid;place-items:center;width:48px;height:36px;padding:0;border:0;background:none;color:inherit;cursor:pointer}.mp.two button+button{border-left:1px solid color-mix(in srgb,var(--txt) 22%,transparent)}
+.mcom{margin-top:13px;padding:10px 11px 12px;border-radius:12px;background:color-mix(in srgb,var(--txt) 11%,transparent);cursor:pointer}
+.mch{display:flex;align-items:center;gap:6px;font-size:14px}.mch b{font-weight:600}.mch span{color:var(--mut)}
+.dots{margin-left:auto;display:flex;gap:4px}.dots u{width:5px;height:5px;border-radius:3px;background:color-mix(in srgb,var(--txt) 30%,transparent)}.dots u.on{width:11px;background:var(--txt)}
+.mcs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:8px}.mcs::-webkit-scrollbar{display:none}
+.mc1{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:flex;align-items:center;gap:8px}
+.mc1 .av{width:22px;height:22px}.mc1 p{flex:1;min-width:0;margin:0;font-size:13px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.m .watch .side h3{display:none}
+.pip .mw,.land .mw{display:none!important}
+/* wysuwane okno filmu */
+.sht .grab{align-self:center;flex:none;width:36px;height:4px;margin:2px 0 8px;border-radius:2px;background:color-mix(in srgb,var(--txt) 28%,transparent)}
+.m .sht.film{width:min(560px,calc(100% - 14px));margin-bottom:calc(7px + env(safe-area-inset-bottom));border:0;border-radius:14px;padding:8px 4px}
+.sht.film>button{gap:14px;font-size:15px;font-weight:500}
+.sht.film>button>span{flex:1;min-width:0}.sht.film em{font-style:normal;font-weight:400;color:var(--mut)}.sht.film em+svg{width:17px;height:17px;margin-left:-8px}
+.sw{flex:none;width:34px;height:20px;border-radius:10px;background:#777;position:relative}.sw::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#222;transition:transform .15s}
+[aria-checked=true]>.sw{background:#e3e3e3}[aria-checked=true]>.sw::after{transform:translateX(14px)}
+:root[data-theme="light"] .sw{background:#b5b5b5}:root[data-theme="light"] .sw::after{background:#fff}:root[data-theme="light"] [aria-checked=true]>.sw{background:#0f0f0f}
+.shv.under{background:none}
+.m .sht.film.tall{width:100%;max-width:none;max-height:none;margin:0;border-radius:16px 16px 0 0;padding:8px 12px 12px;box-shadow:0 -6px 20px var(--shade)}
+.fh{display:flex;align-items:center;justify-content:space-between;flex:none;border-bottom:1px solid var(--line);padding-bottom:4px;margin-bottom:10px}.fh h3{margin:0;font-size:17px}.fh small{color:var(--mut);font-weight:400}.fh .hib{display:grid}
+.fb{font-size:14px;overflow-wrap:anywhere}.fb h2{margin:0 0 10px;font-size:18px;line-height:1.3}.fb .chrow{padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer}
+/* lista na telefonie: zaokrąglone miniatury z marginesem, poziome kropki */
+.m .kb svg{transform:rotate(90deg)}
+@media (max-width:559px){.m:not(.cols) #main>.grid{padding:0 11px 12px}.m:not(.cols) #main>.grid .th,.m:not(.cols) #main>.grid .sk i{border-radius:12px}.m:not(.cols) #main>.grid .ci{padding:10px 0 0}}
+/* telefon bokiem: kategorie w jednej linii z nazwą, więc duże miniatury mieszczą się z tytułem */
+@media (max-height:480px) and (min-width:700px){.m .video-brand{max-width:210px}.m #main>.lh.v-home{position:absolute;top:0;left:226px;right:190px;height:52px;padding:0;align-items:center;z-index:21}.m.searching #main>.lh.v-home{visibility:hidden}.m #app{position:relative}}
+html.m.paker-bar body.watching:not(.land),html.m body.watching:not(.land){padding-top:0!important}
+@media (max-height:480px) and (min-width:700px){.m .video-brand{margin-right:auto}:root.m.cols #main>.grid{padding:0 40px 12px;gap:12px 14px}}
