@@ -125,7 +125,7 @@
     const pending = store.get('authAttempt', null);
     const accepted = AUTH.verify(q, pending, AUTH_MODE, Date.now());
     if (!accepted) return;
-    store.del('authAttempt'); store.del('nonce'); authGeneration++;
+    store.del('authAttempt'); store.del('nonce'); authGeneration++; store.del('shelf'); subsCache = null; // inne konto, inne subskrypcje
     auth = accepted; store.set('auth', auth); watchExpiry();
     profile = null; loadProfile().then(() => { renderAccount(); go(view.name === 'home' ? 'subs' : view.name, view.arg, true); });
   }
@@ -154,7 +154,7 @@
   function takeTv(j) {
     auth = { token: j.access_token, exp: Date.now() + (parseInt(j.expires_in, 10) || 3600) * 1000 };
     store.set('auth', auth); if (j.refresh_token) store.set('tvr', j.refresh_token);
-    profile = null; return loadProfile().then(() => { renderAccount(); go(view.name === 'home' ? 'subs' : view.name, view.arg, true); });
+    store.del('shelf'); subsCache = null; profile = null; return loadProfile().then(() => { renderAccount(); go(view.name === 'home' ? 'subs' : view.name, view.arg, true); });
   }
   let refreshing = null;
   const refreshTv = () => refreshing || (refreshing = refreshNow().finally(() => { refreshing = null; }));
@@ -215,7 +215,7 @@
     if (popup) { try { popup.close(); } catch {} popup = null; }
     clearTimeout(expTimer); const token = store.get('tvr', '') || (auth && auth.token);
     if (token) fetch('https://oauth2.googleapis.com/revoke', { method: 'POST', redirect: 'error', credentials: 'omit', body: new URLSearchParams({ token }) }).catch(() => {});
-    auth = null; profile = null; store.del('auth'); store.del('tvr'); renderAccount(); go('home');
+    auth = null; profile = null; subsCache = null; store.del('auth'); store.del('tvr'); store.del('shelf'); renderAccount(); go('home');
   }
 
   /* ====================== YouTube Data API ====================== */
@@ -906,7 +906,25 @@
     if (src.needs === 'login' && !signedIn()) { empty(T('Zaloguj się na konto Google, aby zobaczyć swoje subskrypcje, playlisty i polubione filmy.'), true); return; }
     if (src.needs === 'api' && !canApi()) { empty(T('Wyszukiwanie i strona główna działają po zalogowaniu się na konto Google.') + ' ' + T('Bez logowania możesz wkleić w pole wyszukiwania link do filmu.'), !!CFG.CLIENT_ID, false, view.name === 'search'); return; }
     if (snap) { draw(); $('#grid').scrollTop = snap.top; return; }
-    if (await fetchMore()) draw();
+    const old = shelf.get(); // ostatnia lista od razu, a świeża w tle
+    if (old) { items = old.items; if (Date.now() - old.at < 600000) { nextTok = old.next || null; draw(); return; } draw(); feedWait(); await freshen(); return; }
+    if (await fetchMore()) { draw(); shelf.put(); }
+  }
+  /* Ostatnia lista strony głównej i subskrypcji zostaje na urządzeniu (najwyżej 3 dni), żeby po otwarciu nie czekać na YouTube. */
+  const shelf = {
+    key: () => (['home', 'subs', 'channels'].includes(view.name) ? [view.name, view.name === 'home' ? view.arg || '' : view.name === 'subs' ? subFolder : '', LANG, REGION, noShorts() ? 1 : 0, store.get('hideSeen', false) ? 1 : 0].join('|') : ''),
+    get() { const k = this.key(), x = k && store.get('shelf', {})[k]; return x && Array.isArray(x.items) && x.items.length && Date.now() - x.at < 2592e5 && x.at <= Date.now() ? x : null; },
+    put() { const k = this.key(); if (!k || !items.length) return; const all = store.get('shelf', {}); delete all[k]; const ks = Object.keys(all); if (ks.length > 7) delete all[ks[0]]; all[k] = { at: Date.now(), items: items.slice(0, 100).map((x) => (x.desc ? Object.assign({}, x, { desc: '' }) : x)), next: items.length <= 100 ? nextTok : null }; store.set('shelf', all); },
+  };
+  const feedWait = () => { const f = $('#main > #grid > .fend'); if (f) f.innerHTML = '<div class="spin"></div>'; };
+  /* Ktoś już przewija albo wybiera pilotem: nic nie przeskakuje, nowe filmy dochodzą na końcu. */
+  function untouched() { const g = $('#main > #grid'), a = document.activeElement, c = a && a.closest && a.closest('#grid .card'); return !!g && !layer && g.scrollTop < 60 && (!c || c.dataset.i === '0'); }
+  async function freshen() {
+    const shown = items, gen = listGeneration; if (!await fetchMore(true)) { if (gen === listGeneration && src && !tv) feedEnd(); return; }
+    const now = items, ids = (l) => l.map((x) => x.id).join(); shelf.put();
+    if (!now.length || ids(now) === ids(shown.slice(0, now.length)) && now.length >= shown.length) { items = now.length ? now : shown; if (!tv) feedEnd(); return; }
+    if (untouched()) { draw(); return; }
+    const have = new Set(shown.map((x) => x.id)), n = shown.length; items = shown.concat(now.filter((x) => !have.has(x.id))); if (tv) TV.grid(n); else drawFeed(n);
   }
   function empty(msg, withLogin, browse, searchFallback = false, retry = false) {
     $('#grid').innerHTML = `<div class="empty"><img src="icon.png" alt="" class="eico"><p>${esc(msg)}</p>${withLogin && !signedIn() ? `<button class="btn pri" id="eLogin">${ICO.user}<span>${T('Zaloguj się')}</span></button>` : ''}${browse ? `<button class="btn pri" id="eBrowse">${ICO.home}<span>${T('Przeglądaj filmy')}</span></button>` : ''}</div>`;
@@ -921,17 +939,18 @@
     if ($('#eLogin')) $('#eLogin').onclick = signIn;
     if ($('#eBrowse')) $('#eBrowse').onclick = () => go('home');
   }
-  async function fetchMore() {
-    if (loading) return false; loading = true;
+  async function fetchMore(anew) { // anew: świeża wersja listy, która już jest na ekranie
+    if (loading) return false; loading = true; let list = anew ? [] : items, tok = anew ? null : nextTok;
     const generation = listGeneration, source = src;
     const g = $('#grid'); if (g && !items.length) g.innerHTML = tv ? `<div class="empty"><div class="spin"></div></div>` : `<div class="sk"><i></i><u></u><u></u></div>`.repeat(8);
     try {
       const mine = source.local || ['playlist', 'liked', 'playlists'].includes(view.name); // własnych list nie przesiewamy
       for (let n = 0; n < 4; n++) {
-        const r = await source.page(nextTok);
+        const r = await source.page(tok);
         if (generation !== listGeneration) return false;
-        const got = mine || r.films ? r.items || [] : full(r.items || []); items = items.concat(got); nextTok = (r.items || []).length ? r.next || null : null;
-        if (!nextTok || got.length >= 9 || view.name === 'search') break; // same Shorts na stronie: bierzemy następną (szukanie jest drogie, więc nie)
+        const got = mine || r.films ? r.items || [] : full(r.items || []); list = list.concat(got); tok = (r.items || []).length ? r.next || null : null;
+        if (!anew) { items = list; nextTok = tok; }
+        if (!tok || got.length >= 9 || view.name === 'search') break; // same Shorts na stronie: bierzemy następną (szukanie jest drogie, więc nie)
       }
     } catch (e) {
       if (generation !== listGeneration) return false;
@@ -942,9 +961,12 @@
           : e.message === 'network' ? T('Nie udało się pobrać listy. Sprawdź połączenie z internetem.')
           : T('Usługa YouTube jest chwilowo niedostępna. Spróbuj ponownie.');
       loading = false;
+      if (anew && e.message !== 'expired') { toast(m); return false; }
+      if (anew) items = [];
       if (!tv && items.length) { toast(m); feedEnd(true); return false; }
       empty(m, e.message === 'expired' || e.message === 'nokey', false, view.name === 'search', true); return false;
     }
+    if (anew) { items = list; nextTok = tok; }
     loading = false; return true;
   }
   /* karta jak w YouTube: duża miniatura, awatar kanału, tytuł i menu ⋮ */
@@ -1658,4 +1680,6 @@
   else if (st && st.v) go(st.v, st.a, true);
   else if (tv) { try { history.replaceState({ root: 1 }, ''); } catch (e) { /* bez historii */ } go('home'); }
   else go(signedIn() ? 'subs' : 'home', null, true);
+  /* następne otwarcie od razu z kopii na urządzeniu (sw.js) */
+  if (navigator.serviceWorker && (location.protocol === 'https:' || window.PakerSwTest)) setTimeout(() => navigator.serviceWorker.register('sw.js').catch(() => { /* bez kopii działa jak dotąd */ }), window.PakerSwTest ? 0 : 5000);
 })();

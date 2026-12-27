@@ -31,4 +31,5 @@ jobs:
           python wideo/tests/tv-browser.py
           python wideo/tests/tv-search-browser.py
           python wideo/tests/phone-search-browser.py
+          python wideo/tests/speed-browser.py
           python tests/test_klawiatura.py
