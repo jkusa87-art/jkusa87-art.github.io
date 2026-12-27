@@ -26,7 +26,7 @@
   "books": {
    "version": "0.2.13",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Books-by-Paker/releases/download/v0.2.13/Books-Online.exe",
+    "windows": "https://github.com/jkusa87-art/Books-by-Paker/releases/download/v0.2.13/Books-Windows.exe",
     "android": "https://github.com/jkusa87-art/Books-by-Paker/releases/download/v0.2.13/Books-Android.apk",
     "linux": "https://github.com/jkusa87-art/Books-by-Paker/releases/download/v0.2.13/Books-Linux.AppImage"
    }
@@ -306,7 +306,7 @@
   "system-repair": {
    "version": "0.4.1",
    "files": {
-    "windows": "https://github.com/jkusa87-art/System-Repair-by-Paker/releases/download/v0.4.1/SystemRepair-Setup.exe"
+    "windows": "https://github.com/jkusa87-art/System-Repair-by-Paker/releases/download/v0.4.1/SystemRepair-Windows.exe"
    }
   },
   "termo-s0-40": {
