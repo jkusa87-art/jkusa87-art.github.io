@@ -3,8 +3,8 @@
   python3 scripts/readme.py <folder z repozytoriami> [repo…]
 
 Podmienia tylko część między znacznikami PAKER:START i PAKER:KONIEC; reszta (dokumentacja programu) zostaje.
-Pliki do pobrania czyta z najnowszego wydania (gh api). Baner rysuje przeglądarka z playwright."""
-import base64, html, json, re, subprocess, sys
+Pliki do pobrania czyta z najnowszego wydania (gh api). Baner rysuje przeglądarka z playwright (inna niż /usr/bin/google-chrome: zmienna CHROMIUM_PATH)."""
+import base64, html, json, os, re, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,7 +19,8 @@ EXTRA = {
         about=dict(pl="Podłącz telefon kablem USB i wybierz, co usunąć: reklamy, śledzenie i aplikacje wgrane przez producenta. Działa prosto w przeglądarce na komputerze, a każdą zmianę można cofnąć.",
                    en="Connect the phone with a USB cable and choose what to remove: ads, tracking and preinstalled apps. Runs right in the browser on a computer, and every change can be undone."), icon="img/debloat-pro.png", web="https://pakersoft.com/debloat-pro/"),
 }
-SYSTEMS = [("windows", r"\.(exe|msi)$|windows", "Windows 10 i 11", "Windows 10 and 11"), ("android", r"\.apk$", "Android", "Android"), ("linux", r"\.(appimage|deb|rpm)$|linux", "Linux", "Linux"), ("mac", r"\.dmg$", "macOS", "macOS")]
+SYSTEMS = [("windows", r"\.(exe|msi)$|windows|(?<!linux-)portable\.zip$", "Windows 10 i 11", "Windows 10 and 11"), ("android", r"\.apk$", "Android", "Android"), ("linux", r"\.(appimage|deb|rpm)$|linux", "Linux", "Linux"), ("mac", r"\.dmg$", "macOS", "macOS")]
+OLD = re.compile("old-windows", re.I)
 SHOW = ["paker", "pdf-reader", "pdf-editor", "office", "print-to-pdf", "photo", "video", "music", "radio", "iptv", "wifi-scanner", "remote", "cleaner-pro", "hardcheck", "qr", "notepad"]
 
 
@@ -38,9 +39,12 @@ def files(repo):
     for key, rule, pl, en in SYSTEMS:
         mine = [n for n in names if re.search(rule, n, re.I) and not any(re.search(r, n, re.I) for k, r, *_ in SYSTEMS if k != key and SYSTEMS.index((k, r, *_)) < [s[0] for s in SYSTEMS].index(key))]
         fixed = [n for n in mine if not re.search(r"\d+\.\d+", n)]
-        for n in (fixed or mine)[:3]:
+        # najpierw zwykły instalator, potem wersja przenośna, na końcu wydania dla starszych Windowsów
+        for n in sorted(fixed or mine, key=lambda n: (bool(OLD.search(n)), bool(re.search("portable|przenosn", n, re.I)), n))[:4]:
             link = f"https://github.com/{OWNER}/{repo}/releases/" + (f"latest/download/{n}" if n in fixed else "latest")
-            out.append((key, pl, en, n, link))
+            a, b = ("Windows 7, 8 i 8.1", "Windows 7, 8 and 8.1") if OLD.search(n) else (pl, en)
+            more = re.search("portable|przenosn", n, re.I)
+            out.append((key, a + (", bez instalowania" if more else ""), b + (", no installation" if more else ""), n, link))
     return out, any(a["name"].upper().startswith("SHA256SUMS") for a in rel.get("assets", []))
 
 
@@ -53,6 +57,7 @@ def block(repo, app, lang, down, folder, sums):
     has = lambda f: (folder / f).is_file()
     lic = "LICENSE" if has("LICENSE") else "LICENSE.txt"
     gpl = has(lic) and "GNU GENERAL PUBLIC LICENSE" in (folder / lic).read_text("utf-8", "replace")[:3000]
+    mit = not gpl and has(lic) and re.search(r"licencji MIT|MIT License", (folder / lic).read_text("utf-8", "replace")[:3000])
     pl, T = lang == "pl", (lambda a, b: a if lang == "pl" else b)
     title = lambda a: "Paker" if a["id"] == "paker" else a["names"][lang]
     name, tag = title(app), app["tagline"][lang]
@@ -61,7 +66,7 @@ def block(repo, app, lang, down, folder, sums):
     if app["id"] in ("menedzer", "debloat-pro"):
         page = app.get("web", SITE)
     rel = f"https://github.com/{OWNER}/{repo}/releases"
-    systems = " | ".join(dict.fromkeys(d[1] if pl else d[2] for d in down)) or (app.get("platforms") or {}).get(lang, "").replace(" · ", " | ")
+    systems = " | ".join(dict.fromkeys(next(s[2] if pl else s[3] for s in SYSTEMS if s[0] == d[0]) for d in down)) or (app.get("platforms") or {}).get(lang, "").replace(" · ", " | ")
     systems = systems.replace("Windows 10 i 11", "Windows").replace("Windows 10 and 11", "Windows")
     o = [START, f'<p align="center"><a href="{page}"><img src=".github/readme/baner-{lang}.png" width="100%" alt="{html.escape(name)} – {html.escape(tag)}"></a></p>', "",
          '<p align="center">' + ('<b>🇵🇱 Polski</b> &nbsp;|&nbsp; <a href="README.en.md">🇬🇧 English</a>' if pl else '<a href="README.md">🇵🇱 Polski</a> &nbsp;|&nbsp; <b>🇬🇧 English</b>') + "</p>", "", '<p align="center">']
@@ -70,6 +75,8 @@ def block(repo, app, lang, down, folder, sums):
               f'  <a href="{rel}"><img src="https://img.shields.io/github/downloads/{OWNER}/{repo}/total?label={T("pobrania", "downloads")}&style=for-the-badge" alt="{T("Liczba pobrań", "Downloads")}"></a>']
     if gpl:
         o += [f'  <a href="{lic}"><img src="{shield(T("licencja", "license"), "GPL v3", "green")}" alt="GPL v3"></a>']
+    if mit:
+        o += [f'  <a href="{lic}"><img src="{shield(T("licencja", "license"), "MIT", "green")}" alt="MIT"></a>']
     if systems:
         o += [f'  <img src="{shield(T("działa na", "platform"), systems, "blue")}" alt="{html.escape(systems)}">']
     o += [f'  <a href="{page}"><img src="{shield(T("strona", "website"), "pakersoft.com", "c2410c")}" alt="pakersoft.com"></a>', "</p>", "", f"# {name}", "", f"**{tag[0].upper() + tag[1:]}.**", "", about, ""]
@@ -92,7 +99,7 @@ def block(repo, app, lang, down, folder, sums):
     row = "\n".join(f'  <a href="{SITE}?app={i}"><img src="{SITE}banner/{i}.png" width="48" height="48" alt="{html.escape(title(all_apps[i]))}" title="{html.escape(title(all_apps[i]))}"></a>' for i in SHOW if i in all_apps and i != app["id"] and (ROOT / "banner" / f"{i}.png").is_file())
     o += ["", f"## 💬 {T('Uwagi i pomysły', 'Feedback and ideas')}", "",
           T(f"Coś nie działa albo czegoś brakuje? **[Napisz albo nagraj wiadomość głosową]({SITE}feedback/index.html#app={app['id']}&lang=pl)**. Możesz też pisać na pakersoft@gmail.com.", f"Something not working or missing? **[Write or record a voice message]({SITE}feedback/index.html#app={app['id']}&lang=en)**, or email pakersoft@gmail.com."),
-          "", " · ".join(f"[{t}]({f})" for t, f in ((T("Prywatność", "Privacy"), "PRIVACY.md"), (T("Bezpieczeństwo", "Security"), "SECURITY.md"), (T("Licencja", "License") + (" GNU GPL v3" if gpl else ""), lic), (T("Składniki", "Components"), "NOTICE.md")) if has(f) or f == "SECURITY.md"), "",
+          "", " · ".join(f"[{t}]({f})" for t, f in ((T("Prywatność", "Privacy"), "PRIVACY.md"), (T("Bezpieczeństwo", "Security"), "SECURITY.md"), (T("Licencja", "License") + (" GNU GPL v3" if gpl else " MIT" if mit else ""), lic), (T("Składniki", "Components"), "NOTICE.md")) if has(f) or f == "SECURITY.md"), "",
           f"## 🧰 {T('Inne programy Paker', 'More Paker programs')}", "", '<p align="center">', row, "</p>", f'<p align="center"><a href="{SITE}"><b>{T("Zobacz wszystkie na pakersoft.com", "See them all at pakersoft.com")}</b></a></p>', "", END]
     return "\n".join(o)
 
@@ -104,6 +111,14 @@ def merge(old, new, lang):
     if body and body[0].startswith("# "):  # tytuł i odnośniki do języków są już w nowej części
         body = body[1:]
     text = "\n".join(body)
+    logo = re.match(r'<p align="center"><img src="[^"]*icon\.png"[^>]*></p>\s*# .*\n', text)
+    text = text[logo.end():] if logo else text
+    for old_part in (r"^.*🇵🇱 Polski.*\|.*🇬🇧 English.*$", r"^(Pobierz|Download): .*$", r"^Windows może pokazać ostrzeżenie SmartScreen.*$", r"^Windows may show a SmartScreen.*$",
+                     r"^© 2026 PakerSoft.*$", r"^\[(Prywatność|Privacy)\]\(PRIVACY\.md\) · .*$", r"^\| System \| (Plik|File) \|\n(\|.*\n)+", r"^## Uwagi\n\[Napisz albo nagraj.*$", r"^Feedback: \[form\].*$"):
+        text = re.sub("(?m)" + old_part + r"\n?", "", text)
+    text = re.sub(r" \[(English|Polski)\]\(README(\.en)?\.md\)", "", text)
+    text = re.sub(r"\n{3,}", "\n\n", text)
+    text = re.sub(r"\A\s*\*\*[^*\n]+\.\*\* ", "", text)  # hasło programu też jest już wyżej
     text = re.sub(r"(?m)^\[(English|Polski)\]\(README(\.en)?\.md\)\s*$\n?", "", text)
     if lang == "en":  # dawne angielskie opisy powtarzały pobieranie, prywatność i adres
         text = re.sub(r"(?ms)^## (Download|Privacy and licence)\n.*?(?=^## |\Z)", "", text)
@@ -117,11 +132,11 @@ def banner(app, lang, browser, target):
     if app["icon"]:  # program bez własnej ikony ma baner z samą nazwą
         icon = ROOT / (app["icon"].split("github.io/")[-1].split("pakersoft.com/")[-1].split("?")[0])
         picture = f'<img src="data:image/png;base64,{base64.b64encode(icon.read_bytes()).decode()}">'
-    name = app["names"][lang].replace(" by Paker", '<i> by Paker</i>') if app["id"] != "paker" else "Paker"
+    name = app["names"][lang].replace(" by Paker", ' <i>by Paker</i>') if app["id"] != "paker" else "Paker"
     free = "darmowy · bez konta" if lang == "pl" else "free · no account"
     p = browser.new_page(viewport={"width": 1200, "height": 320})
     p.set_content(f"""<meta charset=utf-8><style>*{{box-sizing:border-box}}body{{margin:0;width:1200px;height:320px;display:flex;align-items:center;gap:52px;padding:0 64px;background:radial-gradient(700px 420px at 12% 50%,#f9731633,transparent 70%),linear-gradient(120deg,#0b1120,#16203a);color:#fff;font-family:Inter,'Segoe UI',sans-serif;border-bottom:6px solid #f97316}}
-      img{{width:216px;height:216px;object-fit:contain;filter:drop-shadow(0 14px 26px #0009)}}h1{{margin:0;font-size:60px;line-height:1.08;letter-spacing:-1px}}h1 i{{font-style:normal;font-weight:500;color:#fb923c}}p{{margin:14px 0 0;font-size:29px;color:#cbd5e1}}small{{display:inline-block;margin-top:22px;font-size:20px;color:#94a3b8}}b{{color:#fdba74}}</style>
+      img{{width:216px;height:216px;object-fit:contain;filter:drop-shadow(0 14px 26px #0009)}}h1{{margin:0;font-size:60px;line-height:1.08;letter-spacing:-1px}}h1 i{{font-style:normal;white-space:nowrap;font-weight:500;color:#fb923c}}p{{margin:14px 0 0;font-size:29px;color:#cbd5e1}}small{{display:inline-block;margin-top:22px;font-size:20px;color:#94a3b8}}b{{color:#fdba74}}</style>
       {picture}<div><h1 id=h>{name}</h1><p>{html.escape(app['tagline'][lang])}</p><small>{free} · <b>pakersoft.com</b></small></div>
       <script>const h=document.getElementById('h');let s=60;while((h.offsetHeight>s*2.3||h.scrollWidth>h.clientWidth)&&s>34)h.style.fontSize=(--s)+'px'</script>""")
     p.wait_for_timeout(80)
@@ -144,7 +159,7 @@ def main():
     from playwright.sync_api import sync_playwright
     base, only = Path(sys.argv[1]), sys.argv[2:]
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+        browser = pw.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH", "/usr/bin/google-chrome"), args=["--no-sandbox"])
         for repo in only:
             app = apps.get(repo) or EXTRA.get(repo)
             folder = base / ("Termo" if repo == "termo-s0-40" else repo)
