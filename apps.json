@@ -1743,6 +1743,7 @@
         "tr": "Test sürümü – sizi denemeye davet ediyoruz! WhatsApp, Messenger, Telegram, Discord, Gadu-Gadu, Instagram, Slack ve Teams yan yana. Birden çok hesap, sayaçlar, sessiz saatler ve PIN kilidi. Dolandırıcılığa karşı uyarır: kargo ücreti, kod isteği, sahte yatırım ve bağlantılar.",
         "zh": "测试版，欢迎参与测试！WhatsApp、Messenger、Telegram、Discord、Gadu-Gadu、Instagram、Slack 和 Teams 并排显示。支持多账号、未读计数、免打扰时段和 PIN 锁。提醒诈骗：包裹补费、索要付款码、虚假投资和链接。"
       },
+      "guide": "https://pakersoft.com/pomoc/?app=messengers",
       "repo": "jkusa87-art/Komunikatory-by-Paker",
       "asset": "Komunikatory-Windows.exe",
       "silentArgs": "/S",
@@ -2679,6 +2680,7 @@
         "tr": "Windows programı, USB hata ayıklama olmadan Android’den fotoğraf, video, kayıt ve belgeleri, iPhone’dan fotoğraf ve videoları kabloyla kopyalar. SMS, arama kaydı, kişiler ve WhatsApp sohbetlerini yedekleyin ve geri yükleyin (SMS Backup & Restore uyumlu biçim). Yedeği telefona, seçtiğiniz klasöre veya Google hesabınıza (Drive) kaydedin ve başka bir telefonda yükleyin. Android uygulaması ve USB ile tarayıcı aracı. iPhone yedeğinden kişileri, mesajları ve ses kayıtlarını kaydeder.",
         "zh": "Windows 程序无需 USB 调试，即可通过数据线复制 Android 的照片、视频、录音和文档，以及 iPhone 的照片和视频。备份和恢复短信、通话记录、联系人和 WhatsApp 聊天(与 SMS Backup & Restore 兼容的格式)。备份可保存在手机上、指定文件夹或 Google 账户(云端硬盘)中,并在另一部手机上加载。提供 Android 应用和通过 USB 使用的浏览器工具。可从 iPhone 备份中保存联系人、信息和语音备忘录。"
       },
+      "guide": "https://pakersoft.com/pomoc/?app=phone-backup",
       "repo": "jkusa87-art/phone-backup",
       "asset": "PhoneBackup-Windows.exe",
       "silentArgs": "/S",
@@ -7922,6 +7924,7 @@
         "tr": "Test sürümü: yalnızca KSeF test ortamına bağlanır, henüz gerçek fatura kesemez. Polonya’daki şirketler için, arayüz Lehçe.",
         "zh": "测试版：仅连接 KSeF 测试环境，暂不能开具真实发票。面向波兰企业，界面为波兰语。"
       },
+      "guide": "https://pakersoft.com/pomoc/?app=invoices",
       "repo": "jkusa87-art/Invoices-by-Paker",
       "asset": "Faktury-Windows.exe",
       "silentArgs": "/S",
