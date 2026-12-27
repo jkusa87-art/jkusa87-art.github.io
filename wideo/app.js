@@ -1094,7 +1094,7 @@
     ytReady = new Promise((res, rej) => {
       if (window.YT && window.YT.Player) { res(); return; }
       window.onYouTubeIframeAPIReady = () => res();
-      const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.onerror = () => { ytReady = null; rej(new Error('net')); };
+      const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; const fail = () => { ytReady = null; s.remove(); rej(new Error('net')); }; s.onerror = fail; setTimeout(() => { if (!(window.YT && window.YT.Player)) fail(); }, 20000);
       document.head.appendChild(s);
     });
     return ytReady;
@@ -1140,12 +1140,30 @@
     // gdy system albo starsza wersja programu nie pozwoli na pełny ekran, film wypełnia całe okno
     const p = f.requestFullscreen ? f.requestFullscreen() : Promise.reject(new Error('fullscreen')); if (p && p.catch) p.catch(() => setCinema(true));
   }
+  /* Dopóki odtwarzacz nie zgłosi gotowości, w miejscu filmu jest czerń. Bez internetu ramka pokazałaby białą stronę błędu systemu,
+     więc zamiast niej jest krótki komunikat, a film włącza się sam, gdy sieć wróci. */
+  let guardN = 0, guardT = 0, tries = 0;
+  const netOk = () => { const c = window.AbortController ? new AbortController() : null, t = setTimeout(() => c && c.abort(), 6000); return fetch('https://www.youtube.com/generate_204', { mode: 'no-cors', cache: 'no-store', signal: c ? c.signal : undefined }).then(() => true, () => false).then((ok) => { clearTimeout(t); return ok; }); };
+  const guardOff = () => { guardN++; clearTimeout(guardT); const b = $('#pbox'); if (b) { b.classList.remove('wait'); const n = b.querySelector('.nonet'); if (n) n.remove(); } };
+  function guard() {
+    const me = ++guardN, live = () => me === guardN && view.name === 'watch' && !!$('#pbox'); clearTimeout(guardT); $('#pbox').classList.add('wait');
+    const again = () => { if (!live()) return; guardOff(); try { player.destroy(); } catch (e) { /* odtwarzacza nie ma */ } player = null; openWatch(curVideo); };
+    const wait = async () => { if (!live()) return; if (await netOk()) again(); else if (live()) guardT = setTimeout(wait, 3000); };
+    const lost = () => {
+      if (!live() || $('#pbox .nonet')) return; clearTimeout(guardT); const o = document.createElement('div'); o.className = 'pover nonet';
+      o.innerHTML = `<p>${T('Nie udało się wczytać odtwarzacza YouTube. Sprawdź połączenie z internetem.')}</p><button type="button" class="btn pri">${T('Spróbuj ponownie')}</button>`;
+      o.querySelector('button').onclick = again; $('#pbox').appendChild(o); guardT = setTimeout(wait, 3000);
+    };
+    const check = async (last) => { if (!live()) return; const ok = await netOk(); if (!live()) return; if (!ok) lost(); else if (!last) guardT = setTimeout(() => check(true), 8000); else if (tries++ < 2) again(); else guardOff(); };
+    guardT = setTimeout(() => check(false), 12000); // gdy ramka w ogóle nie odpowiada
+    return { lost, frame() { const f = $('#pbox iframe'); if (f) f.addEventListener('load', () => { if (!live() || $('#pbox .nonet')) return; clearTimeout(guardT); guardT = setTimeout(() => check(false), 1500); }); } };
+  }
   async function openWatch(a) {
     curVideo = Object.assign({}, a);
     if (tv) main.innerHTML = TV.watchHtml(a);
     else main.innerHTML = `<div id="watch" class="watch">
       <div class="wl"><div class="pcol"><div class="rail"><button class="hib" id="rBack" title="${T('Wróć')}" aria-label="${T('Wróć')}">${ICO.back}<span>${T('Wróć')}</span></button></div><div id="pbox" class="pbox"><div id="player"></div></div>
-        <div class="rail">${[['rPrev', 'skipp', 'Poprzednie'], ['rNext', 'skipn', 'Następny film'], ['rLater', 'later', 'Do obejrzenia'], ['rQ', 'queue', 'Do kolejki'], ['rShare', 'share', 'Udostępnij'], ['rCast', 'cast', 'Prześlij na telewizor']].map(([id, i, l]) => `<button class="hib" id="${id}" title="${T(l)}" aria-label="${T(l)}">${ICO[i]}</button>`).join('')}</div>
+        <div class="rail">${[['rPrev', 'skipp', 'Poprzednie'], ['rNext', 'skipn', 'Następny film'], ['rLater', 'later', 'Do obejrzenia'], ['rQ', 'queue', 'Do kolejki'], ['rShare', 'share', 'Udostępnij'], ['rCast', 'cast', 'Prześlij na telewizor'], ['rSet', 'gear', 'Ustawienia']].map(([id, i, l]) => `<button class="hib" id="${id}" title="${T(l)}" aria-label="${T(l)}">${ICO[i]}</button>`).join('')}</div>
         <div class="skips"><button type="button" id="sPrev" title="${T('Poprzednie')}" aria-label="${T('Poprzednie')}">${ICO.skipp}</button><button type="button" class="vopen" title="${T('Szukaj głosem')}" aria-label="${T('Szukaj głosem')}">${ICO.mic}</button><button type="button" id="sNext" title="${T('Następny film')}" aria-label="${T('Następny film')}">${ICO.skipn}</button></div></div>
       ${tv ? '' : `<div class="mw" id="mw"><i class="mtint" id="mTint"></i>
         <div class="mt"><h2 id="mT"></h2><button type="button" class="hib" id="mBack" title="${T('Wróć')}" aria-label="${T('Wróć')}">${ICO.down}</button></div>
@@ -1196,7 +1214,7 @@
     $('#wCopy').onclick = () => (tv ? copy('https://youtu.be/' + curVideo.id) : share(curVideo));
     if (!tv) {
       $('#rBack').onclick = leaveWatch; $('#rNext').onclick = $('#sNext').onclick = playNext; $('#rPrev').onclick = $('#sPrev').onclick = $('#wPrev').onclick = playPrev; $('#rQ').onclick = () => addQueue(curVideo); $('#rShare').onclick = () => share(curVideo); $('#rCast').onclick = openCast;
-      $('#rLater').onclick = () => $('#wLater').click();
+      $('#rLater').onclick = () => { $('#wLater').click(); paintLater(); }; $('#rSet').onclick = () => openFilmSet(); paintLater();
       $('#vav').onclick = () => $('#vch').click();
       $('#vd').onclick = (e) => { if (!e.target.closest('a')) toggleDesc(); }; $('#vdm').onclick = toggleDesc;
       $('#wCom').onclick = () => { const c = $('#coms'); c.hidden = !c.hidden; if (!c.hidden && !c.dataset.id) loadComments(''); };
@@ -1210,8 +1228,9 @@
       else openExt(u);
     };
     $('#wYt').onclick = () => { try { if (player && player.pauseVideo) player.pauseVideo(); } catch (e) { /* nic */ } openExt('https://www.youtube.com/watch?v=' + curVideo.id + (curVideo.list ? '&list=' + curVideo.list : '')); };
-    try { await loadYT(); } catch (e) { $('#player').outerHTML = `<div class="empty"><p>${T('Nie udało się wczytać odtwarzacza YouTube. Sprawdź połączenie z internetem.')}</p></div>`; return; }
-    if (view.name !== 'watch' || !$('#player')) return;
+    const g = guard(), spot = $('#player');
+    try { await loadYT(); } catch (e) { g.lost(); return; }
+    if (view.name !== 'watch' || !spot.isConnected) return;
     const pv = { autoplay: 1, rel: 0, playsinline: 1, hl: LANG, origin: location.origin };
     if (tv) Object.assign(pv, { controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3 });
     /* Napisy: YouTube potrafi włączyć je sam, więc bez zgody w ustawieniach wyłączamy je na początku filmu. Przycisk CC w odtwarzaczu działa dalej. */
@@ -1227,9 +1246,10 @@
     player = new YT.Player('player', {
       width: '100%', height: '100%', videoId: a.id, playerVars: pv,
       events: {
-        onReady: (e) => { if (!android && !tv) applyVol(); try { e.target.setPlaybackRate(store.get('rate', 1)); } catch (er) { /* bez zmiany prędkości */ } },
+        onReady: (e) => { tries = 0; guardOff(); if (!android && !tv) applyVol(); try { e.target.setPlaybackRate(store.get('rate', 1)); } catch (er) { /* bez zmiany prędkości */ } },
         onApiChange: () => { if (!ccFor || Date.now() < ccUntil) noCc(); },
         onStateChange: (e) => {
+          if (e.data === 1) guardOff();
           if (e.data === 1 && !store.get('cc', false)) { const v = (player.getVideoData && player.getVideoData() || {}).video_id || a.id; if (v !== ccFor) { ccFor = v; ccUntil = Date.now() + 2500; noCc(); setTimeout(noCc, 1200); } }
           if (android && window.PakerAndroid.setWatching) window.PakerAndroid.setWatching(e.data === 1);
           if (e.data === 2 || e.data === 0) savePos();
@@ -1248,6 +1268,7 @@
           }
         },
         onError: (e) => {
+          guardOff();
           try { const i = seq.length ? player.getPlaylistIndex() : -1, x = i > 0 ? seq[i - 1] : null; if (x && x.id !== curVideo.id) { past.push(slim(curVideo)); toWatch(x); return; } } catch (er) { /* pojedynczy film */ }
           if (e.data === 101 || (e.data >= 150 && e.data <= 159)) {
             if (desktop && window.paker.showYouTube) { ytPage(curVideo.id); return; } // ten sam film na stronie YouTube, w miejscu odtwarzacza
@@ -1261,6 +1282,7 @@
         },
       },
     });
+    g.frame();
     details();
   }
   /* Program na komputer: kliknięcie obok filmu od razu chowa pasek postępu (odtwarzacz sam robi to dopiero po kilku sekundach) */
@@ -1272,7 +1294,7 @@
      więc na bieżąco dostaje położenie kolumny z filmem i znika, gdy coś ją zasłania (ustawienia, menu) albo gdy zmieni się widok. */
   function ytPage(id) {
     const box = $('.wl'); if (!box) return;
-    try { player.destroy(); } catch (e) { /* odtwarzacz już zamknięty */ }
+    guardOff(); try { player.destroy(); } catch (e) { /* odtwarzacz już zamknięty */ }
     let last = '';
     const place = () => {
       if (!box.isConnected || view.name !== 'watch' || curVideo.id !== id) { clearInterval(t); window.paker.hideYouTube(); return; }
@@ -1295,7 +1317,9 @@
     store.set('cc', on);
     try { if (on) { player.loadModule('captions'); player.setOption('captions', 'track', { languageCode: LANG }); } else player.setOption('captions', 'track', {}); } catch (e) { /* film bez napisów */ }
   }
+  const paintLater = () => { const b = $('#rLater'); if (!b) return; const on = inLater(curVideo.id); b.innerHTML = on ? ICO.check : ICO.later; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); };
   function paintMob() {
+    paintLater();
     if (!$('#mw')) return; const c = curVideo;
     $('#mT').textContent = c.title || ''; $('#mCh').textContent = c.ch || ''; $('#mVs').textContent = [mStat.views, mStat.date].filter(Boolean).join('  ');
     const av = avatar(c.chId, c.ch); $('#mAv').innerHTML = av.replace(/^<a /, '<span ').replace(/<\/a>$/, '</span>');
@@ -1309,14 +1333,14 @@
   }
   const rateTxt = (r) => new Intl.NumberFormat(LANG, { minimumFractionDigits: 1 }).format(r);
   function openFilmSet(more) {
-    const pip = android && window.PakerAndroid.enterPip, left = sleepEnd ? T('{n} min', { n: Math.max(1, Math.ceil((sleepEnd - Date.now()) / 6e4)) }) : T('Wyłączony');
+    const car = document.body.classList.contains('carside'), pip = android && window.PakerAndroid.enterPip, left = sleepEnd ? T('{n} min', { n: Math.max(1, Math.ceil((sleepEnd - Date.now()) / 6e4)) }) : T('Wyłączony');
     const s = filmSheet(more
       ? mRow('loop', 'loop', T('Odtwarzanie w pętli'), loop, 1) + mRow('amb', 'amb', T('Oświetlenie kinowe'), store.get('amb', true), 1) + mRow('ap', 'skipn', T('Autoodtwarzanie następnego z listy'), store.get('ap', true), 1) + mRow('sleep', 'sleep', T('Timer snu'), left) + mRow('yt', 'ext', T('Otwórz na YouTube')) + (android || desktop ? mRow('br', 'ext', T('Otwórz w Brave')) : '')
-      : mRow('rate', 'speed', T('Szybkość odtwarzania'), rateTxt(store.get('rate', 1))) + mRow('cc', 'cc', T('Napisy'), store.get('cc', false), 1) + (pip ? mRow('pip', 'pip', T('Obraz w obrazie')) : '') + mRow('cast', 'cast', T('Prześlij na telewizor')) + mRow('more', 'gear', T('Więcej'), ''));
+      : mRow('rate', 'speed', T('Szybkość odtwarzania'), rateTxt(store.get('rate', 1))) + mRow('cc', 'cc', T('Napisy'), store.get('cc', false), 1) + (pip ? mRow('pip', 'pip', T('Obraz w obrazie')) : '') + (car ? mRow('later', inLater(curVideo.id) ? 'check' : 'later', T('Do obejrzenia')) + mRow('share', 'share', T('Udostępnij')) : '') + mRow('cast', 'cast', T('Prześlij na telewizor')) + mRow('more', 'gear', T('Więcej'), ''));
     const act = {
       rate: () => closeLayer(() => pickSheet([0.5, 0.75, 1, 1.25, 1.5, 1.75, 2].map((r) => [r, rateTxt(r)]), store.get('rate', 1), (r) => { const e = $('#wRate'); e.value = String(r); e.onchange({ target: e }); })),
       sleep: () => closeLayer(() => pickSheet([[0, T('Wyłączony')]].concat([15, 30, 60].map((n) => [n, T('{n} min', { n })])), sleepEnd ? -1 : 0, setSleep)),
-      more: () => closeLayer(() => openFilmSet(true)), pip: () => closeLayer(() => window.PakerAndroid.enterPip()), cast: () => closeLayer(openCast), yt: () => closeLayer(() => $('#wYt').click()), br: () => closeLayer(() => $('#wBr').click()),
+      more: () => closeLayer(() => openFilmSet(true)), pip: () => closeLayer(() => window.PakerAndroid.enterPip()), cast: () => closeLayer(openCast), share: () => closeLayer(() => share(curVideo)), later: () => closeLayer(() => $('#rLater').click()), yt: () => closeLayer(() => $('#wYt').click()), br: () => closeLayer(() => $('#wBr').click()),
     };
     const flip = { cc: setCc, loop: setLoop, amb: (on) => { store.set('amb', on); paintMob(); }, ap: (on) => store.set('ap', on) };
     s.querySelectorAll('[data-r]').forEach((b) => { const r = b.dataset.r; b.onclick = flip[r] ? () => { const on = b.getAttribute('aria-checked') !== 'true'; b.setAttribute('aria-checked', String(on)); flip[r](on); } : act[r]; });
