@@ -2308,6 +2308,7 @@
         "tr": "Dizüstü pilinizin şarj ve deşarj akımı, gücü, voltajı, sağlığı, döngüleri ve kapasitesi; pilsiz PC’de güç tüketimi, enerji kullanımı ve maliyet. Kulaklık, fare ve diğer kablosuz cihazların pilini de gösterir. Android’de de.",
         "zh": "笔记本电池的充放电电流、功率、电压、健康度、循环次数和容量;无电池的台式机则显示功耗、能耗和电费。还显示耳机、鼠标等无线设备的电量。也支持 Android。"
       },
+      "guide": "https://pakersoft.com/pomoc/?app=battery-info",
       "repo": "jkusa87-art/Battery-Info-by-Paker",
       "asset": "BatteryInfo-Windows.exe",
       "silentArgs": "/S",
@@ -2408,6 +2409,7 @@
         "tr": "Satın almadan önce donanım kontrolü: tam özellikler, disk sağlığı ve SMART, pil, USB portları ve monitörler, RAM ve CPU testleri. Mavi ekran geçmişini ve Windows olay günlüğünü de okur. Kara kutu, donma anına kadar sıcaklıkları kaydeder.",
         "zh": "购买前硬件检查:完整配置、磁盘健康和 SMART、电池、USB 端口和显示器、内存和 CPU 测试。还可读取蓝屏历史和 Windows 事件日志。黑匣子会记录直到死机瞬间的温度。"
       },
+      "guide": "https://pakersoft.com/pomoc/?app=hardcheck",
       "repo": "jkusa87-art/HardCheck-by-Paker",
       "asset": "HardCheck-Windows.exe",
       "silentArgs": "/S",
@@ -8176,6 +8178,7 @@
       "id": "cad",
       "name": "CAD by Paker",
       "nameEn": "CAD by Paker",
+      "guide": "https://pakersoft.com/pomoc/?app=cad",
       "repo": "jkusa87-art/CAD-by-Paker",
       "asset": "CAD-Windows.exe",
       "silentArgs": "/S",
