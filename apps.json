@@ -498,6 +498,7 @@
         "tr": "Ofis paketi: Belgeler, Tablolar ve Sunumlar. DOCX, XLSX, PPTX ile ODT, ODS, ODP açar ve kaydeder – PDF’e aktarma, parolalı dosyalar, kendi anahtarınızla isteğe bağlı yapay zekâ asistanı – ücretsiz, dosyalar cihazda işlenir.",
         "zh": "办公套件:文档、表格和演示。打开并保存 DOCX、XLSX、PPTX 及 ODT、ODS、ODP——导出 PDF、支持加密文件、可选使用自有密钥的 AI 助手——免费,文件在本地处理。"
       },
+      "guide": "https://pakersoft.com/pomoc/?app=office",
       "repo": "jkusa87-art/Office-by-Paker",
       "asset": "Office-Windows.exe",
       "silentArgs": "/S",
@@ -2216,6 +2217,7 @@
         "tr": "Test sürümü – sizi denemeye davet ediyoruz! Eksik sürücüleri bulur ve tek tıkla yükler. Formattan önce sürücüleri USB belleğe de kaydeder.",
         "zh": "测试版，欢迎参与测试！查找缺失的驱动并一键安装，还可在重装前将驱动保存到U盘。"
       },
+      "guide": "https://pakersoft.com/pomoc/?app=drivers",
       "repo": "jkusa87-art/Drivers-by-Paker",
       "asset": "Drivers-Windows.exe",
       "silentArgs": "/S",
@@ -2767,6 +2769,7 @@
       "web": "https://pakersoft.com/Gamepad-Calibration-by-Paker/",
       "icon": "https://jkusa87-art.github.io/img/gamepad-calibration.png",
       "category": "narzedzia",
+      "guide": "https://pakersoft.com/pomoc/?app=gamepad-calibration",
       "repo": "jkusa87-art/Gamepad-Calibration-by-Paker",
       "asset": "GamepadCalibration-Windows.exe",
       "silentArgs": "/S",
@@ -7183,6 +7186,7 @@
         "tr": "InfiRay S0-40 (QianLi Super Cam X) USB termal kamera desteği: canlı görüntü, sıcaklık ölçümü ve görüntü yakalama. Android 0.7 ve sonrası: ayrı Paker kurulumu, v0.5 güncellemesi değil. Eski uygulama ve ayarları korunur; ayarlar otomatik aktarılmaz. Web sürümü kayıtlı ölçümleri açar, canlı görüntü yoktur.",
         "zh": "支持 InfiRay S0-40（QianLi Super Cam X）USB 热像仪：实时画面、温度测量和图像保存。Android 自 0.7 起为独立的 Paker 安装，并非 v0.5 更新。旧应用及其设置保持不变；不会自动迁移设置。网页版可打开已保存的测量，不支持实时画面。"
       },
+      "guide": "https://pakersoft.com/pomoc/?app=termo-s0-40",
       "repo": "jkusa87-art/termo-s0-40",
       "asset": "Termo-Windows.exe",
       "silentArgs": "/S",

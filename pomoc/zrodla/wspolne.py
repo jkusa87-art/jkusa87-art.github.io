@@ -31,6 +31,11 @@ def raw(id, *paths):
             if len(f) >= 14: src[f[0]] = f[:14]
     return src, catalog(id)
 
+def wiersz(id, path):
+    """To samo dla i18n.js, w którym wszystkie teksty są w jednym wierszu: var RAW = "…";"""
+    s = (pathlib.Path(sys.argv[1]) / path).read_text("utf-8"); v = json.loads(re.search(r'^\s*var RAW = (".*");\s*$', s, re.M)[1])
+    return {f[0]: f for f in (l.split("|") for l in v.split("\n")) if len(f) == 14}, catalog(id)
+
 def ui18n(path="desktop/ui/i18n.js"):
     """Teksty i nazwa programów z desktop/ui/i18n.js (przeglądarka, poczta, chmury): D = {polski: [13 języków]}, APP = nazwy."""
     import subprocess
