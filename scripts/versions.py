@@ -14,7 +14,7 @@ def pick(names, *rules):
         if found: return found[0]
 def files(rel, asset=""):
     names = {a["name"]: a["browser_download_url"] for a in rel["assets"] if a.get("state", "uploaded") == "uploaded"}
-    found = {"windows": pick(names, r"^(?!.*(arm64|portable|x86|32)).*\.exe$", r"\.exe$", r"\.msi$"), "android": asset if asset in names else pick(names, r"\.apk$"), "linux": pick(names, r"\.AppImage$", r"\.deb$"), "mac": pick(names, r"(AppleSilicon|arm64).*\.dmg$", r"\.dmg$")}
+    found = {"windows": pick(names, r"-Windows\.exe$", r"^(?!.*(arm64|portable|x86|32)).*\.exe$", r"\.exe$", r"\.msi$"), "android": asset if asset in names else pick(names, r"\.apk$"), "linux": pick(names, r"\.AppImage$", r"\.deb$"), "mac": pick(names, r"(AppleSilicon|arm64).*\.dmg$", r"\.dmg$")}
     return {k: names[v] for k, v in found.items() if v}
 def main():
     old = json.loads(OUT.read_text("utf-8"))["apps"] if OUT.exists() else {}
