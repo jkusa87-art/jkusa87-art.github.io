@@ -47,7 +47,8 @@ STUB = r"""
   localStorage.setItem('paker-lang', L); localStorage.setItem('paker-theme', '%THEME%');
   if (!localStorage.getItem('s')) { localStorage.setItem('s', 1); st('welcomed', true); st('settings', { lastOnStart: false, listsOnStart: false, epgOnStart: false }); }
   const no = () => {};
-  if (TV) window.PakerAndroid = new Proxy({ isTv: () => true, version: () => '', deviceName: () => 'TV' }, { get: (o, k) => o[k] || no });
+  // bez natData: szybki ekran kanałów rysuje sam program, więc tu widać jego odpowiednik ze strony
+  if (TV) window.PakerAndroid = new Proxy({ isTv: () => true, version: () => '', deviceName: () => 'TV' }, { get: (o, k) => (/^nat/.test(k) ? undefined : o[k] || no) });
   else window.paker = { version: () => '', platform: () => 'win32', setLang: no, setUA: no, setFullScreen: no, setAutostart: no, openUrl: no, openSite: no, saveText: async () => true };
   const scene = %SCENE%;
   addEventListener('DOMContentLoaded', () => {
@@ -83,10 +84,14 @@ async def run(b, lang, s):
         cx = await b.new_context(viewport=dict(width=1280, height=720) if tv else dict(width=1100, height=720), device_scale_factor=1.3 if tv else 1.5, locale=lang, timezone_id="Europe/Warsaw", color_scheme="light")
         async def serve(r):
             u = urllib.parse.urlparse(r.request.url)
-            if u.path == "/proxy": u = urllib.parse.urlparse(urllib.parse.parse_qs(u.query)["u"][0])
+            pre = ""  # program na Androidzie: kod odpowiedzi stoi przed treścią (?s=1), a ?ping sprawdza, czy pobieranie działa w tle
+            if u.path == "/proxy":
+                q = urllib.parse.parse_qs(u.query)
+                if "u" not in q: return await (r.fulfill(body="ok") if "ping" in q else r.fulfill(status=404, body=""))
+                u = urllib.parse.urlparse(q["u"][0]); pre = "200" if "s" in q else ""
             h = {"Access-Control-Allow-Origin": "*"}
-            if u.path.endswith("player_api.php"): return await r.fulfill(json=api(urllib.parse.parse_qs(u.query), i), headers=h)
-            if u.path.endswith("xmltv.php"): return await r.fulfill(body=epg(i), headers=h)
+            if u.path.endswith("player_api.php"): return await r.fulfill(body=pre + json.dumps(api(urllib.parse.parse_qs(u.query), i)), content_type="application/json", headers=h)
+            if u.path.endswith("xmltv.php"): x = epg(i); return await r.fulfill(body=(pre.encode() + x) if isinstance(x, bytes) else pre + x, headers=h)
             if u.netloc != "app": return await r.abort()
             f = APP / (u.path[1:] or "index.html")
             await (r.fulfill(body=f.read_bytes(), content_type=TYPES.get(f.suffix, "text/plain")) if f.is_file() else r.fulfill(status=404, body=""))
@@ -131,13 +136,14 @@ async def run(b, lang, s):
     # blokada
     for _ in range(3): await g.keyboard.press("Escape")
     await s.take(g, "lock0", focus=["#paker-bar"], tap=["#paker-settings"], zoom=1.6); await g.click("#paker-settings"); await g.wait_for_selector("#paker-set"); await s.take(g, "lock0b", focus=["#paker-set > div"], tap=["#paker-set [role=tab] >> nth=1"], zoom=1.7); await g.click("#paker-set [role=tab] >> nth=1"); await g.wait_for_selector("#pBody .pi")
-    await s.take(g, "lock1", focus=["#panel .ph", PI], tap=[await item(g, "Kontrola rodzicielska")]); await g.click("#pBody [data-cel]"); await s.take(g, "lock1b", focus=["#panel .ph", "#pBody .pi.f"], tap=["#pBody .pi.f"]); await g.click("#pBody .pi.f"); await g.wait_for_selector("#pIn"); await g.fill("#pIn", "4827"); await calm(g); await s.take(g, "lock1c", focus=[BOX], tap=["#pIn"])
+    await s.take(g, "lock1", focus=["#panel .ph", PI], tap=[await item(g, "Kontrola rodzicielska")]); await g.click("#pBody [data-cel]"); await s.take(g, "lock1b", focus=["#panel .ph", "#pBody .pi.f"], tap=["#pBody .pi.f:has(.sw) >> nth=0"]); await g.click("#pBody .pi.f:has(.sw) >> nth=0"); await g.wait_for_selector("#pIn"); await g.fill("#pIn", "4827"); await calm(g); await s.take(g, "lock1c", focus=[BOX], tap=["#pIn"])
     await g.click("#dlg .btn.pri"); await g.wait_for_timeout(60); await g.fill("#pIn", "4827"); await g.click("#dlg .btn.pri"); await g.wait_for_timeout(100); await g.keyboard.press("Escape"); await g.keyboard.press("Escape"); await g.keyboard.press("Escape")
     n = await g.locator("#glist .gi").count() - 1; await g.locator(f"#glist .gi >> nth={n}").scroll_into_view_if_needed(); await group(g, n, "right"); await g.wait_for_selector(BOX); await calm(g); await s.take(g, "lock2", focus=[BOX], tap=["#dlg .mi"]); await g.click("#dlg .mi"); await g.wait_for_selector("#pIn"); await g.fill("#pIn", "4827"); await g.click("#dlg .btn.pri"); await g.wait_for_selector("#glist .gi svg")
     await g.click(nav("live")); await s.take(g, "lock3", focus=["#glist"], tap=[f"#glist .gi >> nth={n}"], zoom=1.6); await group(g, n); await g.wait_for_selector("#pIn"); await calm(g); await s.take(g, "lock3b", focus=[BOX])
     await cx.close()
     # telewizor i pilot
-    cx, g = await ctx(True); await fill(g); await g.click("#dlg [data-a=ok]"); await g.wait_for_selector("#rows .pg.now"); await group(g, 1); key = lambda k: g.evaluate("(k)=>{window.IPTV.key(k)}", k)
+    cx, g = await ctx(True); await g.click("#emptyAdd"); await g.click("#lType [data-t=xt]")  # na telewizorze pola czekają na OK, więc wpisujemy wprost
+    await g.evaluate("()=>{for(const [k,v] of [['lName','Paker TV'],['lSrv','https://tv.example.com:8080'],['lUser','anna'],['lPass','demo-demo']]){const e=document.getElementById(k);e.readOnly=false;e.value=v}}"); await g.click("#dlg [data-a=ok]"); await g.wait_for_selector("#rows .pg.now"); await group(g, 1); key = lambda k: g.evaluate("(k)=>{window.IPTV.key(k)}", k)
     await g.click(row(3) + " .ch"); await g.click(row(3) + " .ch"); await g.evaluate("window.IPTV.onTracks(JSON.stringify([{type:'audio',lang:'%s',ch:6,sel:1},{type:'audio',lang:'%s',ch:2},{type:'text',lang:'%s'}]))" % (lang, "fr" if lang == "en" else "en", lang))
     await key("info"); await g.wait_for_timeout(150); await s.take(g, "rem1", focus=["#osd"], zoom=1); await key("ok"); await g.wait_for_selector("#fsList:not([hidden])"); await s.take(g, "rem1b", focus=["#fsList h3", "#fsList .fl >> nth=5"], zoom=1.7); await key("back"); await key("long"); await g.wait_for_timeout(120); await s.take(g, "rem2b", focus=[BOX], zoom=1.8); await key("back"); await g.wait_for_timeout(50)
     while await g.evaluate("document.documentElement.classList.contains('fsmode')"): await key("back"); await g.wait_for_timeout(200)
