@@ -285,6 +285,7 @@
         "tr": "ZIP, RAR, 7z arşivleyici – WinRAR ve WinZip’e ücretsiz alternatif.",
         "zh": "ZIP、RAR、7z 压缩工具——WinRAR 和 WinZip 的免费替代品。"
       },
+      "guide": "https://pakersoft.com/pomoc/?app=paker",
       "repo": "jkusa87-art/Paker",
       "asset": "Paker-Windows.exe",
       "silentArgs": "/S",
