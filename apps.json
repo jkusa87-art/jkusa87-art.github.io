@@ -1642,6 +1642,7 @@
         "tr": "Telefon belleği Windows’ta sürücü, kamerası web kamerası olur; ayrıca mikrofon ve hoparlör. Aynı ağda Wi-Fi veya USB kablosuyla, bulut ve hesap olmadan. Bilgisayara ve telefona yükleyin. Ayrıca dokunmatik yüzey, klavye, sunum kumandası, ortak pano ve belge ile kod tarayıcı. Telefon ayrıca ikinci monitör ve oyun kolu olabilir.",
         "zh": "手机存储在 Windows 中变成磁盘，相机变成网络摄像头，还可用作麦克风和扬声器。通过同一网络的 Wi-Fi 或 USB 数据线连接，无需云端和账户。请在电脑和手机上都安装。还有触控板、键盘、演示遥控器、共享剪贴板以及文档和条码扫描。手机还可以作为第二显示器和游戏手柄。"
       },
+      "guide": "https://pakersoft.com/pomoc/?app=phone-link",
       "repo": "jkusa87-art/Phone-Link-by-Paker",
       "asset": "Phone-Link-Windows.exe",
       "silentArgs": "/S",
@@ -1841,6 +1842,7 @@
         "tr": "Telefon, tablet ve dokunmatik dizüstü için ekran klavyesi: yazın, harflerin üzerinde kaydırın veya internetsiz de dikte edin. Hataları düzeltir, işaretleri tamamlar; pano, kısaltmalar ve yaşlılar için çok büyük tuşlar içerir. Yapıştırırken dolandırıcılığa karşı uyarır. Yazdıklarınız cihazdan çıkmaz.",
         "zh": "适用于手机、平板和触屏笔记本的屏幕键盘：打字、在字母上滑行或听写，离线也能用。可纠错、补全重音符号，带剪贴板、快捷短语和适合长辈的特大按键。粘贴时提醒诈骗。输入内容不会离开设备。"
       },
+      "guide": "https://pakersoft.com/pomoc/?app=keyboard",
       "repo": "jkusa87-art/Keyboard-by-Paker",
       "asset": "Keyboard-Windows.exe",
       "silentArgs": "/S",
