@@ -27,6 +27,7 @@ with sync_playwright() as pw:
         c=b.new_context(viewport={'width':1280,'height':500},screen={'width':1280,'height':720},is_mobile=True,has_touch=True); p=c.new_page(); p.route('**/*',route)
         p.add_init_script("localStorage.setItem('paker-lang','pl');localStorage.setItem('paker-theme','%s');localStorage.setItem('paker-video-welcomed','true');window.PakerAndroid={isTv:()=>false,immersive(){},enterPip(){},setWatching(){},openUrl(){},openInBrave(){},setLang(){},setTheme(){}};"%theme); return p
     def dot(p,name=None):
+        p.evaluate("document.querySelector('.pover')||document.querySelector('#car').classList.remove('on')"); p.wait_for_timeout(300) # przyciski przyciemniają film
         s=p.screenshot(path=f"{os.environ['SHOTS']}/{name}.png" if name and os.environ.get('SHOTS') else None); return Image.open(io.BytesIO(s)).convert('RGB').getpixel((300,60))
     for theme in ('dark','light'):
         net.update(on=True,api=True,slow=1200); p=page(theme); p.goto(base+'?v=abcdefghi01'); p.locator('#pbox iframe').wait_for(state='attached')
@@ -34,7 +35,7 @@ with sync_playwright() as pw:
         p.locator('#pbox:not(.wait)').wait_for(timeout=5000); p.wait_for_timeout(100); assert dot(p)==(0,119,204),(theme,'film',dot(p))
         net.update(slow=0); p.goto('about:blank')
         # skrypt odtwarzacza też się nie wczytuje
-        net['on']=False; p.goto(base+'?v=abcdefghi03'); p.locator('.nonet').wait_for(timeout=9000); assert dot(p,'brak-'+theme)==(0,0,0),(theme,'brak sieci',dot(p))
+        net['on']=False; p.goto(base+'?v=abcdefghi03'); p.locator('.nonet').wait_for(timeout=9000); p.wait_for_timeout(300); assert p.evaluate("['.nonet button','#cBack'].every(q=>{const e=document.querySelector(q),b=e.getBoundingClientRect();return e.contains(document.elementFromPoint((b.left+b.right)/2,(b.top+b.bottom)/2))})"),'przyciski przy braku sieci'; assert dot(p,'brak-'+theme)==(0,0,0),(theme,'brak sieci',dot(p))
         net['on']=True; p.locator('#pbox:not(.wait) iframe').wait_for(timeout=9000); p.wait_for_timeout(200); assert dot(p)==(0,119,204) and not p.locator('.nonet').count(),(theme,'powrót sieci',dot(p)); p.close()
         # skrypt jest, a ramka dostaje stronę błędu systemu
         net.update(on=True,api=True); p=page(theme); embed=[True]; p.route('**/embed/**',lambda r: r.abort('namenotresolved') if embed[0] else r.fallback()); p.route('**/generate_204',lambda r: r.abort('namenotresolved') if embed[0] else r.fallback())

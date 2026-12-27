@@ -404,33 +404,38 @@ html.paker-ad-on body.land{padding-bottom:0}
 .land .rail .hib:hover{background:rgba(255,255,255,.15)}
 .land .rail .hib{display:grid}
 .land #paker-fb,.land .foot{display:none!important}.land .pbox{border-radius:0}
-/* szeroki, niski ekran (samochód): film po lewej na całą wysokość, po prawej przyciski i lista następnych */
-.carside .watch{display:grid!important;grid-template-columns:minmax(0,1fr) var(--lw,260px);grid-template-rows:auto auto minmax(0,1fr);gap:0;height:100vh;height:100dvh;align-items:stretch}
-.carside .wl,.carside .pcol{display:contents}
-.carside .pbox{grid-area:1/1/4/2;align-self:center;justify-self:center}
-.carside .rail,.land.carside .rail+.pbox+.rail{grid-area:1/2;flex-direction:row;height:auto;min-width:0;padding:8px 8px 0;gap:8px;align-self:start;justify-self:stretch;justify-content:flex-start;pointer-events:none}
-.land.carside .rail+.pbox+.rail{padding-left:132px}
-.carside .rail .hib{pointer-events:auto}
-.land.carside .rail+.pbox+.rail .hib{flex:1;min-width:0;width:auto;height:52px;border-radius:14px;background:rgba(255,255,255,.14);color:#fff}
-.land.carside .rail+.pbox+.rail .hib:active,.land.carside .rail #rLater.on{background:#ff7a1a;color:#1b1206}
-.land.carside .rail .hib svg{width:28px;height:28px;stroke-width:2.2}
 .rail #rBack span{display:none}.land .rail #rBack{background:rgba(255,255,255,.16)}
-.land.carside .rail #rBack{display:flex;align-items:center;justify-content:center;gap:6px;width:116px;height:52px;padding:0 6px;border-radius:14px;background:#ff7a1a;color:#1b1206;font-weight:700;font-size:16px}
-.land.carside .rail #rBack span{display:inline}
-.carside :is(#rShare,#rCast),.carside .narrow #rLater,.land:not(.carside) #rSet,body:not(.land) #rSet{display:none!important}
-.land.carside .side{display:flex!important;flex-direction:column;grid-area:3/2;min-width:0;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:0 8px 8px;color:#f1f1f1}
-.skips{display:none}.land.carside :is(#rPrev,#rNext){display:none}
-.carside .skips{display:flex;gap:8px;grid-area:2/2;padding:8px 8px 10px}.skips button{flex:1;height:56px;border:0;border-radius:14px;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;cursor:pointer}.skips button:active{background:#ff7a1a;color:#1b1206}.skips svg{width:30px;height:30px}.pip .skips{display:none!important}
-.carside .side::-webkit-scrollbar{display:none}
-.carside .side h3{display:none}
-:root .carside .nx{display:flex;flex-direction:column;gap:10px;padding:0}
-:root .carside .nx .card{display:flex;gap:8px;flex:none;padding:0}
-:root .carside .nx .th{flex:none;width:46%;height:auto;aspect-ratio:16/9;border-radius:8px}
-:root .carside .nx .ci{flex:1;min-width:0;padding:0;gap:0}
-:root .carside .nx .ci b{font-size:13px;line-height:1.3;font-weight:600;color:#f1f1f1}
-:root .carside .nx .cm>*{font-size:12px;color:#aaa}
-:root .carside .nx .cm>*:nth-child(n+2){display:none}
-:root .carside .nx :is(.av,.kb,.lt){display:none}
+/* samochód: film na cały ekran, przyciski po dotknięciu, lista z prawej, a po wyjściu małe okienko (app.js: car) */
+#car{position:fixed;inset:0;z-index:2000;background:#000;color:#fff;overflow:hidden;--r:0px}#car.list{--r:var(--lw,300px)}
+#car .watch{display:block;position:static;padding:0;height:auto;overflow:visible}#car :is(.wl,.pcol){display:contents}#car :is(.rail,.mw,.info){display:none!important}
+:root #car .pbox{position:absolute;inset:0 var(--r) 0 0;width:auto!important;height:auto!important;max-width:none;border-radius:0}
+#cTap{position:absolute;inset:0 var(--r) 0 0;z-index:2;clip-path:polygon(0 0,100% 0,100% calc(100% - 130px),calc(100% - 250px) calc(100% - 130px),calc(100% - 250px) 100%,0 100%)} /* prawy dolny róg zostaje dla przycisku „Pomiń reklamę” YouTube */
+#cOv{position:absolute;inset:0 var(--r) 0 0;z-index:4;display:flex;flex-direction:column;justify-content:space-between;padding:12px 18px 14px;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.18) 32%,rgba(0,0,0,.18) 60%,rgba(0,0,0,.78))}
+#car.on #cOv{opacity:1;visibility:visible}
+#car button{font:inherit;color:#fff;border:0;cursor:pointer}#cOv button,#cM button,#cX{display:grid;place-items:center;padding:0;background:none;border-radius:50%}
+#cOv button:active,#cM button:active,#cX:active{background:#ff7a1a;color:#1b1206}#cOv .sel{color:#ff9d4d}
+.cv-ct{display:flex;align-items:center;gap:6px}.cv-ct button{flex:none;width:54px;height:54px}.cv-ct svg{width:30px;height:30px}:root:not(.voice) #cMic{display:none}
+.cv-ctt{flex:1;min-width:0;padding:0 8px;text-shadow:0 1px 3px #000}.cv-ctt :is(b,span){display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cv-ctt b{font-size:19px}.cv-ctt span{font-size:15px;color:#ddd}
+.cv-cc{display:flex;align-items:center;justify-content:center;gap:clamp(28px,6vw,84px)}#car .cv-cc button{width:68px;height:68px;background:rgba(0,0,0,.5)}#car #cPlay{width:92px;height:92px}.cv-cc svg{width:36px;height:36px}#cPlay svg{width:52px;height:52px}
+.cv-ctime{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px #000}
+#cSeek{flex:1;min-width:0;height:36px;margin:0;appearance:none;-webkit-appearance:none;background:none;cursor:pointer}
+#cSeek::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#ff7a1a var(--v,0%),rgba(255,255,255,.4) var(--v,0%))}#cSeek::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:#ff7a1a}
+#cSeek::-moz-range-track{height:6px;border-radius:3px;background:rgba(255,255,255,.4)}#cSeek::-moz-range-progress{height:6px;border-radius:3px;background:#ff7a1a}
+.cv-crow{display:flex;align-items:center;justify-content:space-between;gap:12px}.cv-crow>span{display:flex;gap:4px;padding:0 6px;border-radius:28px;background:rgba(0,0,0,.55)}.cv-crow>span button{width:58px;height:54px}.cv-crow svg{width:28px;height:28px}
+#car #cList{display:flex;align-items:center;gap:10px;height:54px;padding:0 22px 0 18px;border-radius:28px;background:rgba(0,0,0,.55);font-size:17px;font-weight:600}
+#car.on .pover,#car .pover{inset:78px 0 0;z-index:5;background:#000;justify-content:flex-start;padding-top:8vh}#car:not(.mini) .pover .btn{min-height:54px;padding:0 24px;font-size:17px;border-radius:27px;color:#110b04}
+#car .side{display:none;position:absolute;top:0;right:0;bottom:0;width:var(--lw,300px);z-index:3;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:0 10px 10px;background:#0f0f0f;color:#f1f1f1}#car.list .side{display:block}#car .side::-webkit-scrollbar{display:none}
+#car .side h3{position:sticky;top:0;z-index:2;margin:0;padding:0 56px 0 2px;font-size:18px;line-height:58px;background:#0f0f0f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cX{position:absolute;top:3px;right:6px;z-index:6;width:52px;height:52px}#cX svg{width:28px;height:28px}#car:not(.list) #cX{display:none}
+:root #car .nx{display:flex;flex-direction:column;gap:12px;padding:0}:root #car .nx .card{display:flex;gap:10px;flex:none;padding:0}
+:root #car .nx .th{flex:none;width:46%;height:auto;aspect-ratio:16/9;border-radius:8px}:root #car .nx .ci{flex:1;min-width:0;padding:0;gap:0}
+:root #car .nx .ci b{font-size:14px;line-height:1.3;font-weight:600;color:#f1f1f1}:root #car .nx .cm>*{font-size:12.5px;color:#aaa}:root #car .nx .cm>*:nth-child(n+2),:root #car .nx :is(.av,.kb,.lt){display:none}
+#cM{display:none}#car.mini{--r:0px;inset:auto 12px var(--mb,60px) auto;width:clamp(210px,21vw,320px);height:auto;aspect-ratio:16/9;z-index:1500;border-radius:12px;box-shadow:0 6px 22px rgba(0,0,0,.6)}
+#car.mini :is(#cOv,.side,#cX){display:none!important}#car.mini #cTap{clip-path:none}#car.mini .pover{inset:0;padding:8px;font-size:12px;justify-content:center}#car.mini .pover .btn{display:none}
+#car.mini #cM{position:absolute;z-index:6;left:0;right:0;top:0;display:flex;justify-content:space-between;padding:4px;pointer-events:none;background:linear-gradient(rgba(0,0,0,.6),transparent)}#cM button{width:50px;height:50px;pointer-events:auto}#cM svg{width:30px;height:30px}
+.carfull :is(#paker-bar,#paker-ad,#paker-fb){visibility:hidden}
+.pip #car{--r:0px;inset:0;width:auto;height:auto;border-radius:0}.pip #car :is(#cOv,.side,#cX,#cM){display:none!important}
+.m header>.video-brand .ttl small{display:none}
 .pip .side,.pip .rail{display:none!important}
 .pip #paker-bar{visibility:hidden}
 .feed:not(.m) .nav .nme{display:none}
@@ -504,7 +509,7 @@ html.paker-app .gw .gear{display:none}html.paker-app .setm{position:fixed;top:56
 
 /* szukanie głosem */
 :root:not(.voice) .vopen{display:none!important}
-.vbox{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.72);display:grid;place-items:center;padding:16px}
+.vbox{position:fixed;inset:0;z-index:4700;background:rgba(0,0,0,.72);display:grid;place-items:center;padding:16px}
 .vbox>div{background:#1f1f1f;color:#f1f1f1;border-radius:24px;padding:24px;width:min(560px,100%);display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
 .vbox .vm{width:84px;height:84px;border:0;border-radius:50%;background:#ff7a1a;color:#1b1206;display:grid;place-items:center;cursor:pointer}.vbox .vm svg{width:42px;height:42px}
 .vbox.on .vm{animation:vpulse 1.4s ease-out infinite}@keyframes vpulse{from{box-shadow:0 0 0 0 rgba(255,122,26,.55)}to{box-shadow:0 0 0 26px rgba(255,122,26,0)}}

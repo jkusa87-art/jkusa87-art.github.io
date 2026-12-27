@@ -42,7 +42,7 @@ with sync_playwright() as pw:
         if SHOT: p.screenshot(path=f'{SHOT}/voice-list-{w}.png')
         assert p.locator('.vopen:visible').count()>=1; mic(p); say(p,'włącz trzeci'); assert vid(p)==3,vid(p)
         if w>h:
-            b=p.locator('.skips .vopen'); assert b.bounding_box()['height']>=50; b.click(); say(p,'następny'); assert vid(p)==4; b.click(); say(p,'włącz Sanah'); p.wait_for_timeout(900); assert vid(p)==1 and p.evaluate("history.length")>2
-            b.click(); p.evaluate("pakerSpeech({err:'network'})"); assert 'internetu' in p.locator('.vbox p').inner_text(); p.locator('.vx').click(); assert p.locator('.vbox').count()==0 and p.evaluate('__v').pop()=='stop:'
+            b=p.locator('#cMic'); show=lambda: (p.wait_for_timeout(300),p.evaluate("document.querySelector('#cTap').onclick()"),p.wait_for_timeout(300)); show(); assert b.bounding_box()['height']>=50; b.click(); assert p.evaluate("!!document.elementFromPoint(innerWidth/2,innerHeight/2).closest('.vbox')"); say(p,'następny'); assert vid(p)==4; show(); b.click(); say(p,'włącz Sanah'); p.wait_for_timeout(900); assert vid(p)==1 and p.evaluate("history.length")>2
+            show(); b.click(); p.evaluate("pakerSpeech({err:'network'})"); assert 'internetu' in p.locator('.vbox p').inner_text(); p.locator('.vx').click(); assert p.locator('.vbox').count()==0 and p.evaluate('__v').pop()=='stop:'
     browser.close()
 print('OK szukanie i wybieranie głosem')
