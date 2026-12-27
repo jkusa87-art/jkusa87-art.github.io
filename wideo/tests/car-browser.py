@@ -1,5 +1,6 @@
 """Ekran w samochodzie (szeroki i niski): film na cały ekran z przyciskami po dotknięciu, lista z prawej i małe okienko po wyjściu; bez skakania układu, gdy program chowa paski systemu."""
-import http.server, threading, json, pathlib, os, sys
+import http.server, threading, json, pathlib, os, sys, io
+from PIL import Image
 from functools import partial
 from playwright.sync_api import sync_playwright
 ROOT=pathlib.Path(__file__).resolve().parents[2]; SHOT=os.environ.get('SHOTS')
@@ -8,7 +9,7 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 server=http.server.ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT)))
 threading.Thread(target=server.serve_forever,daemon=True).start()
 base=f'http://127.0.0.1:{server.server_port}/wideo/'
-YT="""window.YT={Player:function(id,o){const d=document.getElementById(id),f=document.createElement('div');f.id=id;f.style.cssText='width:100%;height:100%;background:linear-gradient(135deg,#357,#a53)';d.replaceWith(f);window.__players=(window.__players||0)+1;window.__pv=o.playerVars;window.__id=o.videoId;window.__gone=false;
+YT="""window.YT={Player:function(id,o){const d=document.getElementById(id),f=document.createElement('div');f.id=id;f.style.cssText='width:100%;height:100%;background:linear-gradient(135deg,#357,#a53)';f.innerHTML='<style>#fy *{position:absolute;color:#f0f;background:#f0f}</style><div id="fy" style="position:absolute;inset:0;pointer-events:none"><i style="left:22px;top:14px;width:44px;height:44px"></i><b style="left:76px;top:14px;font:700 19px Roboto">KAMANO - Tak Tak Tak (Oficjalny Teledysk)</b><u style="left:calc(50% - 98px);top:calc(50% - 22px);width:44px;height:44px"></u><u style="left:calc(50% - 32px);top:calc(50% - 32px);width:64px;height:64px"></u><u style="left:calc(50% + 54px);top:calc(50% - 22px);width:44px;height:44px"></u><s style="right:20px;bottom:24px;width:230px;height:44px"></s></div>';d.replaceWith(f);window.__players=(window.__players||0)+1;window.__pv=o.playerVars;window.__id=o.videoId;window.__gone=false;
 for(const k of ['setVolume','mute','unMute','setPlaybackRate','setOption','loadModule'])this[k]=()=>{};let st=1,at=0;window.__end=()=>{st=0;o.events.onStateChange({data:0})};this.destroy=()=>{window.__gone=true};this.pauseVideo=()=>{st=2;o.events.onStateChange({data:2})};this.playVideo=()=>{st=1;o.events.onStateChange({data:1})};this.seekTo=(t)=>{at=t;window.__at=t};
 this.getPlayerState=()=>st;this.getPlaybackRate=()=>1;this.getCurrentTime=()=>at;this.getDuration=()=>200;setTimeout(()=>{o.events.onReady({target:this});o.events.onStateChange({data:1})},30)}};window.onYouTubeIframeAPIReady&&window.onYouTubeIframeAPIReady();"""
 def item(n):
@@ -58,6 +59,8 @@ with sync_playwright() as pw:
             if box('#pbox')!=[0,0,w,high]: errs.append(f'film nie na całym ekranie {box("#pbox")}')
             shot('film'); page.mouse.click(w/2,high/2); page.wait_for_timeout(350); shot('przyciski')
             if not vis('#cOv'): errs.append('dotknięcie nie pokazuje przycisków')
+            im=Image.open(io.BytesIO(page.screenshot())).convert('RGB'); pink=sum(n for n,(a,b,c) in im.getcolors(1<<24) if a>120 and c>120 and b<90)  # udawane przyciski YouTube pod spodem
+            if pink: errs.append(f'prześwitują przyciski YouTube: {pink} punktów')
             r=page.evaluate("[...document.querySelectorAll('#cOv button')].filter(e=>e.getClientRects().length).map(e=>{const b=e.getBoundingClientRect(),t=document.elementFromPoint((b.left+b.right)/2,(b.top+b.bottom)/2);return [e.id,Math.round(b.width),Math.round(b.height),b.left>=0&&b.right<=innerWidth&&b.top>=0&&b.bottom<=innerHeight,e.contains(t)]})")
             if len(r)<11 or any(x[1]<50 or x[2]<50 or not x[3] or not x[4] for x in r): errs.append(f'przyciski za małe albo zasłonięte {r}')
             page.locator('#cPlay').click(); page.wait_for_timeout(5200)

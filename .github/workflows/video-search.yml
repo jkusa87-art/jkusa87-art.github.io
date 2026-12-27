@@ -23,7 +23,7 @@ jobs:
           node --test wideo/tests/suggest.test.cjs
           node --test wideo/tests/foryou.test.cjs
           node --check wideo/app.js
-          python -m pip install playwright
+          python -m pip install playwright pillow
           python -m playwright install --with-deps chromium
           python wideo/tests/search-browser.py
           python wideo/tests/services-browser.py

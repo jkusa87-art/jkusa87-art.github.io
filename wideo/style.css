@@ -410,19 +410,21 @@ html.paker-ad-on body.land{padding-bottom:0}
 #car .watch{display:block;position:static;padding:0;height:auto;overflow:visible}#car :is(.wl,.pcol){display:contents}#car :is(.rail,.mw,.info){display:none!important}
 :root #car .pbox{position:absolute;inset:0 var(--r) 0 0;width:auto!important;height:auto!important;max-width:none;border-radius:0}
 #cTap{position:absolute;inset:0 var(--r) 0 0;z-index:2;clip-path:polygon(0 0,100% 0,100% calc(100% - 130px),calc(100% - 250px) calc(100% - 130px),calc(100% - 250px) 100%,0 100%)} /* prawy dolny róg zostaje dla przycisku „Pomiń reklamę” YouTube */
-#cOv{position:absolute;inset:0 var(--r) 0 0;z-index:4;display:flex;flex-direction:column;justify-content:space-between;padding:12px 18px 14px;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.18) 32%,rgba(0,0,0,.18) 60%,rgba(0,0,0,.78))}
+#cOv{position:absolute;inset:0 var(--r) 0 0;z-index:4;display:flex;flex-direction:column;justify-content:space-between;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+/* Na starcie i po zatrzymaniu YouTube pokazuje własny tytuł, przyciski i „Więcej filmów”. Nasze paski mają pełne tło i leżą dokładnie na nich, więc nic nie widać podwójnie. */
+.cv-ct,.cv-cb,.cv-cc{background:#0d0d0f}.cv-ct{padding:10px 18px}.cv-cb{padding:6px 18px 12px}
 #car.on #cOv{opacity:1;visibility:visible}
 #car button{font:inherit;color:#fff;border:0;cursor:pointer}#cOv button,#cM button,#cX{display:grid;place-items:center;padding:0;background:none;border-radius:50%}
 #cOv button:active,#cM button:active,#cX:active{background:#ff7a1a;color:#1b1206}#cOv .sel{color:#ff9d4d}
 .cv-ct{display:flex;align-items:center;gap:6px}.cv-ct button{flex:none;width:54px;height:54px}.cv-ct svg{width:30px;height:30px}:root:not(.voice) #cMic{display:none}
 .cv-ctt{flex:1;min-width:0;padding:0 8px;text-shadow:0 1px 3px #000}.cv-ctt :is(b,span){display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cv-ctt b{font-size:19px}.cv-ctt span{font-size:15px;color:#ddd}
-.cv-cc{display:flex;align-items:center;justify-content:center;gap:clamp(28px,6vw,84px)}#car .cv-cc button{width:68px;height:68px;background:rgba(0,0,0,.5)}#car #cPlay{width:92px;height:92px}.cv-cc svg{width:36px;height:36px}#cPlay svg{width:52px;height:52px}
+.cv-cc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;gap:clamp(20px,4vw,56px);padding:8px 22px;border-radius:60px}#car .cv-cc button{width:72px;height:72px}#car #cPlay{width:92px;height:92px}.cv-cc svg{width:36px;height:36px}#cPlay svg{width:52px;height:52px}
 .cv-ctime{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px #000}
 #cSeek{flex:1;min-width:0;height:36px;margin:0;appearance:none;-webkit-appearance:none;background:none;cursor:pointer}
 #cSeek::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#ff7a1a var(--v,0%),rgba(255,255,255,.4) var(--v,0%))}#cSeek::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:#ff7a1a}
 #cSeek::-moz-range-track{height:6px;border-radius:3px;background:rgba(255,255,255,.4)}#cSeek::-moz-range-progress{height:6px;border-radius:3px;background:#ff7a1a}
-.cv-crow{display:flex;align-items:center;justify-content:space-between;gap:12px}.cv-crow>span{display:flex;gap:4px;padding:0 6px;border-radius:28px;background:rgba(0,0,0,.55)}.cv-crow>span button{width:58px;height:54px}.cv-crow svg{width:28px;height:28px}
-#car #cList{display:flex;align-items:center;gap:10px;height:54px;padding:0 22px 0 18px;border-radius:28px;background:rgba(0,0,0,.55);font-size:17px;font-weight:600}
+.cv-crow{display:flex;align-items:center;justify-content:space-between;gap:12px}.cv-crow>span{display:flex;gap:4px;padding:0 6px;border-radius:28px;background:#232326}.cv-crow>span button{width:58px;height:54px}.cv-crow svg{width:28px;height:28px}
+#car #cList{display:flex;align-items:center;gap:10px;height:54px;padding:0 22px 0 18px;border-radius:28px;background:#232326;font-size:17px;font-weight:600}
 #car.on .pover,#car .pover{inset:78px 0 0;z-index:5;background:#000;justify-content:flex-start;padding-top:8vh}#car:not(.mini) .pover .btn{min-height:54px;padding:0 24px;font-size:17px;border-radius:27px;color:#110b04}
 #car .side{display:none;position:absolute;top:0;right:0;bottom:0;width:var(--lw,300px);z-index:3;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:0 10px 10px;background:#0f0f0f;color:#f1f1f1}#car.list .side{display:block}#car .side::-webkit-scrollbar{display:none}
 #car .side h3{position:sticky;top:0;z-index:2;margin:0;padding:0 56px 0 2px;font-size:18px;line-height:58px;background:#0f0f0f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
