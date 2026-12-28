@@ -336,7 +336,8 @@
       "downloads": {
         "linux": "Paker-Linux.AppImage",
         "mac-arm": "Paker-macOS-AppleSilicon.dmg",
-        "mac-x86": "Paker-macOS-Intel.dmg"
+        "mac-x86": "Paker-macOS-Intel.dmg",
+        "windows-old": "Paker-Windows7.exe"
       },
       "anim": "https://jkusa87-art.github.io/img/paker-anim.webp",
       "section": "pliki"
@@ -1221,6 +1222,9 @@
       "guide": "https://pakersoft.com/pomoc/?app=ip-scanner",
       "repo": "jkusa87-art/IP-Scanner-by-Paker",
       "asset": "IPScanner-Windows.exe",
+      "downloads": {
+        "windows-old": "IPScanner-Windows7.exe"
+      },
       "silentArgs": "/S",
       "uninstallKey": "PakerIPScanner",
       "exe": "PakerIPScanner.exe",
