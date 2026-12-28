@@ -3291,7 +3291,8 @@
       "downloads": {
         "linux": "Radio-Linux.AppImage",
         "mac-arm": "Radio-macOS-AppleSilicon.dmg",
-        "mac-x86": "Radio-macOS-Intel.dmg"
+        "mac-x86": "Radio-macOS-Intel.dmg",
+        "windows-old": "Radio-Windows7.exe"
       },
       "privacy": "https://github.com/jkusa87-art/Radio-by-Paker/blob/main/PRIVACY.md",
       "web": "https://pakersoft.com/Radio-by-Paker/",
