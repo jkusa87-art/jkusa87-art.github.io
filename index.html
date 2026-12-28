@@ -87,10 +87,22 @@ details[open] summary{font-weight:600}
 .app .links .note{order:-1}
 .app .links .primary{align-self:flex-end}
 .plat{margin-top:auto;padding:14px 0;font-size:13px;font-weight:500}
-.app .plat{display:flex;flex-wrap:wrap;gap:6px 11px;width:100%;margin-top:auto;padding:12px 0;font-size:12.5px}
-.app .plat:before{content:'';flex:0 0 100%;border-top:1px solid var(--line);margin-bottom:6px}
-.app .plat span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
-.app .plat svg{width:16px;height:16px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.app .plat{width:100%}
+.get{width:100%;margin-top:auto;padding-bottom:14px}
+.get>strong{display:block;border-top:1px solid var(--line);padding:12px 0 9px;font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.tiles>*{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:60px;padding:8px 2px;border:1px solid var(--edge);border-radius:9px;background:var(--bg);font-size:11px;font-weight:600;line-height:1.2;text-align:center;white-space:nowrap}
+.tiles>.two{white-space:normal;overflow-wrap:normal}
+.tiles>:hover,.tiles>[aria-expanded=true]{border-color:var(--brand);background:var(--warm);color:var(--accent);text-decoration:none}
+.tiles>.mine{background:var(--brand);border-color:var(--brand);color:#110b04}
+.tiles>.mine:hover{background:var(--hover);color:#080400}
+.get .tiles svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--accent)}
+.get .tiles .mine svg{color:inherit}
+.macs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.macs a{flex:1 1 120px;border:1px solid var(--edge);border-radius:9px;padding:9px 6px;font-size:12px;font-weight:600;text-align:center}
+.mgr .get{max-width:340px}
+.mgr .links .btn{padding-left:0}
+@media(max-width:400px){.tiles>*{font-size:10.5px}}
 .app>p,.app>details{padding-bottom:14px}
 .app .links{width:100%;border-top:1px solid var(--line);padding-top:14px;gap:9px;font-size:13px}
 .app .btn:not(.primary){padding:6px 0}
@@ -317,10 +329,8 @@ footer strong{margin-right:auto}
         <li data-i="mgr2">Sprawdzanie dostępności aktualizacji.</li>
         <li data-i="mgr3">Uruchamianie zainstalowanych aplikacji.</li>
       </ul>
-      <div class="plat">Windows 10 / 11 · Android</div>
+      <div class="get" id="mgr-get"><a class="btn primary" href="https://github.com/jkusa87-art/Paker-Menedzer/releases/latest" data-i="download">Pobierz</a></div>
       <div class="links">
-        <span class="note" id="mgr-only" data-i="winAndroidOnly" hidden></span>
-        <a class="btn primary" id="mgr-dl" href="https://github.com/jkusa87-art/Paker-Menedzer/releases/latest">Pobierz</a>
         <a class="btn" href="https://github.com/jkusa87-art/Paker-Menedzer/releases/latest" data-i-title="allVersions">GitHub</a>
       </div>
     </div>
@@ -404,6 +414,7 @@ footer strong{margin-right:auto}
     mgr2:['przy każdym uruchomieniu sam aktualizuje je z GitHuba,','updates them from GitHub every time it starts,','aktualisiert sie bei jedem Start von GitHub,','les met à jour depuis GitHub à chaque démarrage,','los actualiza desde GitHub cada vez que se abre,','li aggiorna da GitHub a ogni avvio,','atualiza-os a partir do GitHub sempre que é aberto,','werkt ze bij elke start bij vanaf GitHub,','při každém spuštění je sám aktualizuje z GitHubu,','pri každom spustení ich sám aktualizuje z GitHubu,','під час кожного запуску сам оновлює їх із GitHub,','при каждом запуске сам обновляет их с GitHub,','her açılışta onları GitHub’dan günceller,','每次启动时自动从 GitHub 更新它们,'],
     mgr3:['nowe programy pojawiają się w nim automatycznie.','new programs appear in it automatically.','neue Programme erscheinen darin automatisch.','les nouveaux logiciels y apparaissent automatiquement.','los programas nuevos aparecen en él automáticamente.','i nuovi programmi vi compaiono automaticamente.','novos programas aparecem nele automaticamente.','nieuwe programma’s verschijnen er automatisch in.','nové programy se v něm objevují automaticky.','nové programy sa v ňom objavujú automaticky.','нові програми з’являються в ньому автоматично.','новые программы появляются в нём автоматически.','yeni programlar içinde kendiliğinden görünür.','新软件会自动出现在其中。'],
     download:['Pobierz','Download','Herunterladen','Télécharger','Descargar','Scarica','Baixar','Downloaden','Stáhnout','Stiahnuť','Завантажити','Скачать','İndir','下载'],
+    getOrOpen:['Pobierz lub otwórz','Download or open','Herunterladen oder öffnen','Télécharger ou ouvrir','Descargar o abrir','Scarica o apri','Baixar ou abrir','Downloaden of openen','Stáhnout nebo otevřít','Stiahnuť alebo otvoriť','Завантажити або відкрити','Скачать или открыть','İndir veya aç','下载或打开'],
     downloadFor:['Pobierz dla {os}','Download for {os}','Für {os} herunterladen','Télécharger pour {os}','Descargar para {os}','Scarica per {os}','Baixar para {os}','Downloaden voor {os}','Stáhnout pro {os}','Stiahnuť pre {os}','Завантажити для {os}','Скачать для {os}','{os} için indir','下载 {os} 版'],
     allVersions:['Wszystkie wersje','All versions','Alle Versionen','Toutes les versions','Todas las versiones','Tutte le versioni','Todas as versões','Alle versies','Všechny verze','Všetky verzie','Усі версії','Все версии','Tüm sürümler','所有版本'],
     legacyAndroid:['Starszy Android {tag}','Legacy Android {tag}','Älteres Android {tag}','Ancien Android {tag}','Android anterior {tag}','Android precedente {tag}','Android anterior {tag}','Oudere Android {tag}','Starší Android {tag}','Starší Android {tag}','Попередній Android {tag}','Прежний Android {tag}','Eski Android {tag}','旧版 Android {tag}'],
@@ -414,12 +425,6 @@ footer strong{margin-right:auto}
     inBrowser:['W przeglądarce','In browser','Im Browser','Dans le navigateur','En el navegador','Nel browser','No navegador','In de browser','V prohlížeči','V prehliadači','У браузері','В браузере','Tarayıcıda','在浏览器中打开'],
     browser:['przeglądarka','web','Web','web','web','web','web','web','prohlížeč','prehliadač','браузер','браузер','tarayıcı','网页版'],
     gamePlat:['Komputer i telefon · w przeglądarce','Computer and phone · in the browser','Computer und Handy · im Browser','Ordinateur et téléphone · dans le navigateur','Ordenador y móvil · en el navegador','Computer e telefono · nel browser','Computador e celular · no navegador','Computer en telefoon · in de browser','Počítač a telefon · v prohlížeči','Počítač a telefón · v prehliadači','Комп’ютер і телефон · у браузері','Компьютер и телефон · в браузере','Bilgisayar ve telefon · tarayıcıda','电脑和手机 · 浏览器中运行'],
-    installOnly:['Instalacja tylko {where}','Install only {where}','Installation nur {where}','Installation uniquement {where}','Instalación solo {where}','Installazione solo {where}','Instalação só {where}','Alleen te installeren {where}','Instalace jen {where}','Inštalácia len {where}','Встановлення лише {where}','Установка только {where}','Yalnızca {where} kurulur','仅可安装于 {where}'],
-    onWindows:['na Windows','on Windows','unter Windows','sous Windows','en Windows','su Windows','no Windows','op Windows','na Windows','na Windows','на Windows','на Windows','Windows’a','Windows'],
-    onAndroid:['na Androida','on Android','auf Android','sur Android','en Android','su Android','no Android','op Android','na Android','na Android','на Android','на Android','Android’e','Android'],
-    onLinux:['na Linuksa','on Linux','unter Linux','sous Linux','en Linux','su Linux','no Linux','op Linux','na Linux','na Linux','на Linux','на Linux','Linux’a','Linux'],
-    onWinAndroid:['na Windows i Androida','on Windows and Android','unter Windows und Android','sous Windows et Android','en Windows y Android','su Windows e Android','no Windows e Android','op Windows en Android','na Windows a Android','na Windows a Android','на Windows і Android','на Windows и Android','Windows ve Android’e','Windows 和 Android'],
-    winAndroidOnly:['Tylko na Windows i Androida','Windows and Android only','Nur für Windows und Android','Uniquement pour Windows et Android','Solo para Windows y Android','Solo per Windows e Android','Só para Windows e Android','Alleen voor Windows en Android','Jen pro Windows a Android','Len pre Windows a Android','Лише для Windows і Android','Только для Windows и Android','Yalnızca Windows ve Android','仅支持 Windows 和 Android'],
     privacy:['Polityka prywatności','Privacy policy','Datenschutzerklärung','Politique de confidentialité','Política de privacidad','Informativa sulla privacy','Política de privacidade','Privacybeleid','Zásady ochrany soukromí','Zásady ochrany súkromia','Політика конфіденційності','Политика конфиденциальности','Gizlilik politikası','隐私政策'],
     loadFail:['Nie udało się wczytać listy – zobacz programy na GitHubie','Could not load the list – see the apps on GitHub','Liste konnte nicht geladen werden – Programme auf GitHub ansehen','Impossible de charger la liste – voir les logiciels sur GitHub','No se pudo cargar la lista: mira los programas en GitHub','Impossibile caricare l’elenco – guarda i programmi su GitHub','Não foi possível carregar a lista – veja os programas no GitHub','Kan de lijst niet laden – bekijk de programma’s op GitHub','Seznam se nepodařilo načíst – podívejte se na programy na GitHubu','Zoznam sa nepodarilo načítať – pozrite si programy na GitHube','Не вдалося завантажити список – перегляньте програми на GitHub','Не удалось загрузить список – посмотрите программы на GitHub','Liste yüklenemedi – programları GitHub’da görün','无法加载列表——请在 GitHub 上查看软件'],
     language:['Język','Language','Sprache','Langue','Idioma','Lingua','Idioma','Taal','Jazyk','Jazyk','Мова','Язык','Dil','语言']
@@ -503,15 +508,21 @@ footer strong{margin-right:auto}
     return f;
   }
 
-  /* Przycisk pobierania dla systemu, na którym otwarto stronę (plik z najnowszego wydania). */
+  /* Odsyłacz do pliku wybranego systemu (z najnowszego wydania). */
+  var RELEASES={};   // jedno zapytanie do GitHuba na program, także po zmianie języka
+  function latest(repo){
+    return RELEASES[repo]=RELEASES[repo]||fetch('https://api.github.com/repos/'+repo+'/releases/latest',{cache:'no-cache'})
+      .then(function(r){ return r.ok?r.json():null; });
+  }
+  function downloadFor(os){ return t('downloadFor',{os:(lang==='pl'&&OS_PL[os])||NAMES[os]}); }
   function download(a,os,file){
     var base=GH+file.repo+'/releases/latest';
-    function set(url){ a.href=url; a.setAttribute('download',''); a.title=t('downloadFor',{os:(lang==='pl'&&OS_PL[os])||NAMES[os]}); a.textContent=a.id==='mgr-dl'?a.title:t('download'); }
+    function set(url){ a.href=url; a.setAttribute('download',''); }
+    a.title=downloadFor(os);
     a.href=base;
     if(file.name && file.name.indexOf('{version}')<0){ set(base+'/download/'+file.name); return; }
     // Nazwa wersjonowana: dokładny stabilny tag, jeden plik, zweryfikowany adres i digest.
-    fetch('https://api.github.com/repos/'+file.repo+'/releases/latest',{cache:'no-cache'})
-      .then(function(r){ return r.ok?r.json():null; })
+    latest(file.repo)
       .then(function(j){
         if(!j || j.draft!==false || j.prerelease!==false || !/^[vV]?\d+\.\d+(?:\.\d+){0,2}$/.test(j.tag_name)) return;
         var want=file.name ? file.name.replace('{version}',j.tag_name.replace(/^[vV]/,'')) : null;
@@ -527,7 +538,7 @@ footer strong{margin-right:auto}
       .catch(function(){});
   }
 
-  // Systemy: własne, proste znaki i krótka nazwa; dokładny opis (np. „Windows 10 / 11”) jest w dymku i dla czytników ekranu.
+  // Systemy: własne, proste znaki i krótka nazwa. Każdy znak to przycisk: pobiera plik dla tego systemu albo otwiera wersję w przeglądarce.
   var PLAT=[
     ['Windows',/windows/i,'M3 4h18v12H3zM9 20h6M12 16v4'],
     ['Android',/android/i,'M7 2.5h10v19H7zM11 18.5h2'],
@@ -535,19 +546,46 @@ footer strong{margin-right:auto}
     ['macOS',/macos/i,'M5 5h14v10H5zM2 19h20'],
     ['Web',/web|browser/i,'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18']
   ];
-  function platforms(app,full,files,isGame){
-    var box=el('div','plat'), en=(app.platforms||{}).en||(isGame?'web':'')||'';
-    if(!en) en=Object.keys(files).concat(app.web?['web']:[]).join(' ');
-    box.setAttribute('role','img'); box.setAttribute('aria-label',full); box.title=full;
+  function tile(row,p,tag,mine,label){
+    var ns='http://www.w3.org/2000/svg', a=el(tag,mine?'mine':''), svg=document.createElementNS(ns,'svg'), path=document.createElementNS(ns,'path');
+    svg.setAttribute('viewBox','0 0 24 24'); svg.setAttribute('aria-hidden','true'); path.setAttribute('d',p[2]); svg.appendChild(path);
+    a.appendChild(svg); a.appendChild(el('span','',label||p[0])); if(label) a.classList.add('two');
+    a.dataset.os=p[0].toLowerCase(); row.appendChild(a); return a;
+  }
+  function getBox(app,os,files,full){
+    var en=(app.platforms||{}).en||Object.keys(files).concat(app.web?['web']:[]).join(' ');
+    var box=el('div','get'), head=el('strong','',t(app.web?'getOrOpen':'download')), row=el('div','tiles');
+    if(full) head.title=full;
+    box.appendChild(head); box.appendChild(row);
+    row.setAttribute('role','group'); row.setAttribute('aria-label',head.textContent+(full?': '+full:''));
     PLAT.forEach(function(p){
-      if(!p[1].test(en)) return;
-      var ns='http://www.w3.org/2000/svg', one=el('span'), svg=document.createElementNS(ns,'svg'), path=document.createElementNS(ns,'path');
-      svg.setAttribute('viewBox','0 0 24 24'); path.setAttribute('d',p[2]); svg.appendChild(path);
-      one.appendChild(svg); one.appendChild(document.createTextNode(p[0])); box.appendChild(one);
+      var key=p[0].toLowerCase(), a;
+      if(key==='web'){
+        if(!app.web) return;
+        a=tile(row,p,'a',!os||os==='ios'||!row.querySelector('.mine')); a.title=t('inBrowser');
+        a.href=local(app.sitePage?app.web.split('#')[0]:app.web); return;
+      }
+      if(key==='macos'){
+        if(!files['mac-arm']&&!files['mac-x86']) return;
+        // Safari nie zdradza procesora, więc na Macu zawsze wybiera użytkownik.
+        a=tile(row,p,'button',/^mac/.test(os)); a.type='button'; a.title=downloadFor('mac-arm'); a.setAttribute('aria-expanded','false');
+        var macs=el('div','macs'); macs.hidden=true; box.appendChild(macs);
+        [['mac-arm','Apple (M1, M2…)'],['mac-x86','Intel']].forEach(function(m){
+          if(files[m[0]]) download(macs.appendChild(el('a','',m[1])),m[0],files[m[0]]);
+        });
+        a.onclick=function(){ macs.hidden=!macs.hidden; a.setAttribute('aria-expanded',!macs.hidden); };
+        return;
+      }
+      if(!files[key] && !(app.sitePage && p[1].test(en))) return;   // bez gotowego pliku nie ma czego pobrać
+      a=tile(row,p,'a',os===key,key==='android'&&/^TVs/.test(en)?'Android TV':'');
+      // Windows XP–8.1 dostaje wydanie na starsze systemy
+      var file=key==='windows'&&oldWindows()&&files['windows-old']||files[key];
+      if(file) download(a,key,file);
+      else { a.href=local(app.web); a.title=downloadFor(key); }   // plik i opis na stronie programu
     });
-    if(!box.childNodes.length) box.textContent=full;
     return box;
   }
+  function oldWindows(){ return /Windows NT [56]\./.test(navigator.userAgent||''); }
 
   function card(app,os){
     var box=el('article','app'), isGame=!!app.game;
@@ -565,35 +603,19 @@ footer strong{margin-right:auto}
     else box.appendChild(el('p','',short));
 
     var files=filesOf(app), web=app.web, pf=app.platforms ? tx(app.platforms) : '';
-    if(!pf){
-      if(isGame) pf=t('gamePlat');
-      else {
-        var l=[]; if(files.windows) l.push('Windows'); if(files.android) l.push('Android'); if(files.linux) l.push('Linux');
-        pf=l.concat(web?[t('browser')]:[]).join(' · ');
-      }
-    }
-    box.appendChild(platforms(app,pf,files,isGame));
-
-    var oldWin=os==='windows' && /Windows NT [56]\./.test(navigator.userAgent||'') && files['windows-old'];   // Windows XP–8.1 dostaje wydanie na starsze systemy
-    var links=el('div','links'), mine=oldWin||files[os], any=files.windows||files.android||files.linux;
-    if(isGame) button(links,local(web),t('play'),true);
-    else {
-      if(mine) download(button(links,'#',t('download'),true),os,mine);
-      // brak stałego pliku: nieznany system albo program opisany jako działający na tym systemie -> strona wydania
-      var listed=!web && NAMES[os] && (app.platforms||{}).en && app.platforms.en.indexOf(NAMES[os])>=0;
-      if(!mine && any && (!os || listed)) button(links,GH+app.repo+'/releases/latest',t('download'),true);
-      if(os==='windows'||!os) [['windows-portable','Portable'],['windows-old','Windows XP–8'],['windows-old-portable','Portable']].forEach(function(x){
-        if(files[x[0]] && files[x[0]]!==mine && (x[0]==='windows-old-portable')===!!oldWin) button(links,GH+app.repo+'/releases/latest/download/'+files[x[0]].name,x[1]);
-      });
-      if(app.store && os==='windows') button(links,app.store,'Store').title='Microsoft Store';
-      if(app.sitePage) button(links,local(web),os==='windows'?t('download'):t('securityOpen'),true);   // plik i opis na stronie programu
-      else if(web) button(links,local(web),mine?'Web':t('inBrowser'),!mine).title=t('inBrowser');
-      if(!mine && any && os && !listed){   // program do instalacji, ale nie na ten system
-        var where=files.windows&&files.android ? 'onWinAndroid' : files.windows ? 'onWindows' : files.android ? 'onAndroid' : 'onLinux';
-        links.appendChild(el('span','note',t('installOnly',{where:t(where)})));
-      }
+    if(!pf && isGame) pf=t('gamePlat');
+    var links=el('div','links');
+    if(isGame){
+      box.appendChild(el('div','plat',pf));
+      button(links,local(web),t('play'),true);
+    } else {
+      box.appendChild(getBox(app,os,files,pf));
       if(app.guide) button(links,local(app.guide)+'&lang='+lang,t('howTo'));
       if(app.repo){ var g=button(links,GH+app.repo+'/releases/latest','GitHub'); g.title=t('allPlatforms'); }
+      [['windows-portable','Portable'],['windows-old','Windows XP–8'],['windows-old-portable','Windows XP–8 Portable']].forEach(function(x){
+        if(files[x[0]]) download(button(links,'#',x[1]),'windows',files[x[0]]);
+      });
+      if(app.store) button(links,app.store,'Store').title='Microsoft Store';
       // A pinned legacy release cannot become a replacement APK or an arbitrary external URL.
       if(app.android && /^jkusa87-art\/[a-zA-Z0-9_.-]+$/i.test(app.repo||'') &&
          /^v[0-9]+\.[0-9]+(?:\.[0-9]+){0,2}$/.test(app.legacyAndroidTag||'')){
@@ -796,12 +818,10 @@ footer strong{margin-right:auto}
   function feedbackLink(appId){ return window.PakerFeedback ? PakerFeedback.link(appId,lang) : "feedback/index.html"; }
   function manager(os){
     document.getElementById("mgr-feedback").href=feedbackLink("paker-menedzer");
-    var a=document.getElementById('mgr-dl'), repo='jkusa87-art/Paker-Menedzer';
-    a.textContent=t('download');
-    var f={windows:'Paker-Menedzer-Windows.exe', android:'Paker-Menedzer-Android.apk'};
-    if(f[os]) download(a,os,{repo:repo, name:f[os]});
-    else if(os){ a.hidden=true; var n=document.getElementById('mgr-only'); n.hidden=false; }
-    if(f[os]) { byId('hero-download').href=a.href; byId('hero-download').title=a.title; } else byId('hero-download').querySelector('span').textContent=t('mgr');
+    var repo='jkusa87-art/Paker-Menedzer', files={windows:{repo:repo,name:'Paker-Menedzer-Windows.exe'}, android:{repo:repo,name:'Paker-Menedzer-Android.apk'}};
+    byId('mgr-get').replaceChildren.apply(byId('mgr-get'),Array.from(getBox({repo:repo},os,files,'Windows 10 / 11 · Android').childNodes));
+    var hero=byId('hero-download');
+    if(files[os]) download(hero,os,files[os]); else hero.querySelector('span').textContent=t('mgr');
   }
 
   var DATA=null, OS='', FAILED=false;

@@ -61,7 +61,8 @@ with sync_playwright() as p:
     assert pending.value.json()["tag_name"] == "v0.7"
     page.evaluate("new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
     assert card.locator("a[href='"+repo+"/latest']").count() == 2
-    assert card.locator("a[download]").count() == 0
+    assert card.locator("a[data-os=android][download]").count() == 0
+    assert card.locator("a[data-os=windows][href='"+repo+"/latest/download/Termo-Windows.exe']").count() == 1
     assert card.locator("a[href='"+new+"']").count() == 0
     assert card.locator("a[href='"+old_version+"']").count() == 0
     print("Actual Chromium: all 14 translated migration descriptions, exact new Android download and pinned legacy link; cached old catalog rejects mismatched APK.")
