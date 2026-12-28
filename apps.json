@@ -2593,6 +2593,7 @@
         "tr": "Yalnızca Android TV veya Google TV’li televizyonlar ve kutular için; telefona veya tablete yüklemeyin. Reklamsız, hafif ana ekran: HDMI girişleri, uygulamalar, değişen duvar kâğıtları, PIN kilidi ve TV açılınca başlatma.",
         "zh": "仅适用于 Android TV 或 Google TV 电视和电视盒，请勿安装到手机或平板。无广告的轻量主屏幕：HDMI 输入、应用、自动更换壁纸、PIN 锁和开机启动。"
       },
+      "guide": "https://pakersoft.com/pomoc/?app=launcher",
       "repo": "jkusa87-art/Launcher-by-Paker",
       "icon": "https://pakersoft.com/img/launcher.png",
       "anim": "https://pakersoft.com/img/launcher-anim.webp",
