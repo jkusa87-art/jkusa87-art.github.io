@@ -1,4 +1,4 @@
-# HardCheck – test sprzętu przed zakupem (MVP, PWA)
+# Test Sprzętu (HardCheck) – test sprzętu przed zakupem (MVP, PWA)
 
 Aplikacja webowa bez zależności i bez budowania. Czysty HTML/CSS/JS, działa na telefonie i komputerze, daje się zainstalować jako PWA (także offline).
 
