@@ -860,7 +860,8 @@
         "zh": "Windows · Android · Linux · 网页版"
       },
       "downloads": {
-        "linux": "WiFiScanner-Linux.AppImage"
+        "linux": "WiFiScanner-Linux.AppImage",
+        "windows-old": "WiFiScanner-Windows7.exe"
       },
       "anim": "https://jkusa87-art.github.io/img/wifi-scanner-anim.webp",
       "section": "siec"
@@ -3034,6 +3035,9 @@
       "guide": "https://pakersoft.com/pomoc/?app=scan",
       "repo": "jkusa87-art/Scan-by-Paker",
       "asset": "Scan-Windows.exe",
+      "downloads": {
+        "windows-old": "Scan-Windows7.exe"
+      },
       "silentArgs": "/S",
       "uninstallKey": "PakerScan",
       "exe": "Prosty Skaner Dokumentów by Paker.exe",
@@ -7779,7 +7783,8 @@
         "zh": "Windows · Android · Linux"
       },
       "downloads": {
-        "linux": "FileManager-Linux.AppImage"
+        "linux": "FileManager-Linux.AppImage",
+        "windows-old": "FileManager-Windows7.exe"
       },
       "category": "narzedzia",
       "section": "pliki",
@@ -7997,7 +8002,8 @@
         "zh": "Windows · Android · Linux · 网页版"
       },
       "downloads": {
-        "linux": "Books-Linux.AppImage"
+        "linux": "Books-Linux.AppImage",
+        "windows-old": "Books-Windows7.exe"
       },
       "category": "biuro",
       "section": "biuro",
@@ -8416,7 +8422,8 @@
         "zh": "Windows · Android · Linux · 网页版"
       },
       "downloads": {
-        "linux": "CAD-Linux.AppImage"
+        "linux": "CAD-Linux.AppImage",
+        "windows-old": "CAD-Windows7.exe"
       },
       "category": "narzedzia",
       "section": "biuro",
@@ -8527,7 +8534,8 @@
         "zh": "Windows · Android · Linux · 网页版"
       },
       "downloads": {
-        "linux": "Schematics-Linux.AppImage"
+        "linux": "Schematics-Linux.AppImage",
+        "windows-old": "Schematics-Windows7.exe"
       },
       "category": "narzedzia",
       "android": {
