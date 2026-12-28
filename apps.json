@@ -546,7 +546,8 @@
         "zh": "Windows · Android · Linux · 网页版"
       },
       "downloads": {
-        "linux": "Office-Linux.AppImage"
+        "linux": "Office-Linux.AppImage",
+        "windows-old": "Office-Windows7.exe"
       },
       "anim": "https://jkusa87-art.github.io/img/office-anim.webp",
       "section": "biuro"
