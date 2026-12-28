@@ -443,7 +443,8 @@
       "store": "https://apps.microsoft.com/detail/9P5SSN0FFCNV",
       "privacy": "https://github.com/jkusa87-art/PDF-Reader-by-Paker/blob/main/PRIVACY.md",
       "downloads": {
-        "linux": "PDFReader-Linux.AppImage"
+        "linux": "PDFReader-Linux.AppImage",
+        "windows-old": "PDFReader-Windows7.exe"
       },
       "anim": "https://jkusa87-art.github.io/img/pdf-reader-anim.webp",
       "section": "biuro"
