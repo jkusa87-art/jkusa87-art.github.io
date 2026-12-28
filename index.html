@@ -820,7 +820,7 @@ footer strong{margin-right:auto}
   function feedbackLink(appId){ return window.PakerFeedback ? PakerFeedback.link(appId,lang) : "feedback/index.html"; }
   function manager(os){
     document.getElementById("mgr-feedback").href=feedbackLink("paker-menedzer");
-    var repo='jkusa87-art/Paker-Menedzer', files={windows:{repo:repo,name:'Paker-Menedzer-Windows.exe'}, android:{repo:repo,name:'Paker-Menedzer-Android.apk'}};
+    var repo='jkusa87-art/Paker-Menedzer', files={windows:{repo:repo,name:oldWindows()?'Paker-Menedzer-Windows7.exe':'Paker-Menedzer-Windows.exe'}, android:{repo:repo,name:'Paker-Menedzer-Android.apk'}};
     byId('mgr-get').replaceChildren.apply(byId('mgr-get'),Array.from(getBox({repo:repo},os,files,'Windows 10 / 11 · Android').childNodes));
     var hero=byId('hero-download');
     if(files[os]) download(hero,os,files[os]); else hero.querySelector('span').textContent=t('mgr');
