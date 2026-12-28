@@ -30,6 +30,7 @@ jobs:
           python wideo/tests/car-browser.py
           python wideo/tests/voice-browser.py
           python wideo/tests/tv-browser.py
+          python wideo/tests/tv-back-browser.py
           python wideo/tests/tv-search-browser.py
           python wideo/tests/phone-search-browser.py
           python wideo/tests/speed-browser.py

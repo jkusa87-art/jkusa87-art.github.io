@@ -749,7 +749,7 @@
     view = { name, arg: arg == null ? null : arg };
     curKey = key || Date.now() + '-' + (++keyN);
     if (!replace) pushed++;
-    if (tv && !replace && was) trail.push(was);
+    if (tv && !replace && was && was.v !== 'watch') lastList = was;
     clearTimeout(leaving);
     films = name !== 'watch' ? 0 : replace ? Math.max(1, films) : films + 1;
     const st = { v: name, a: view.arg, k: curKey, w: films, p: pushed };
@@ -851,23 +851,24 @@
     main.querySelectorAll('.sext').forEach((b) => { b.onclick = () => openExt(SITES[+b.dataset.i].u); });
   }
   window.onPip = (on) => { document.body.classList.toggle('pip', !!on); setTimeout(() => { if (watching()) layoutWatch(); }, 150); };
-  /* Wstecz na telewizorze (od wersji 2.1.11 pyta o to program): okno na wierzchu, potem poprzednia lista, menu, a na końcu wyjście */
-  let trail = [];
+  /* Wstecz na telewizorze ma zawsze trzy kroki: film -> lista, z której go włączono -> menu z lewej -> wyjście (false).
+     Obejrzane po drodze filmy i odwiedzone wcześniej listy nie wracają. Okno na wierzchu zamyka się najpierw. */
+  let lastList = null, leavingTv = false;
   window.tvBack = () => {
     if (!tv) return ''; if (TV.back()) return true;
-    let to = trail.pop(); while (to && to.v === 'watch') to = trail.pop(); // z filmu wracamy do listy, a nie przez wszystkie obejrzane
-    if (to) { go(to.v, to.a, true, to.k); return true; }
-    if (view.name !== 'home' || view.arg) { go('home', null, true); return true; }
-    return TV.toRail();
+    if (view.name !== 'watch') return TV.toRail();
+    const to = lastList; lastList = null;
+    if (to) go(to.v, to.a, true, to.k); else go('home', null, true);
+    return true;
   };
   /* powrót ze zwykłej strony YouTube (film, którego autor nie pozwala osadzać) */
   window.siteBack = (how) => { if (view.name === 'watch' && (how === 'next' || how === 'prev')) { if (how === 'next') playNext(); else playPrev(); return; } if (!tv || view.name !== 'watch') return; if (how === 'ended' && store.get('ap', true) && nextOf(curVideo.id)) playNext(); else window.tvBack(); };
   window.addEventListener('popstate', (e) => {
     if (layer) { const l = layer; layer = null; l.close(); if (l.after) l.after(); return; }
-    if (tv) { // Wstecz na pilocie: zamyka okno albo pasek filmu, na pierwszym ekranie przenosi do menu, a dopiero potem wychodzi
-      const again = () => { try { history.pushState({ v: view.name, a: view.arg, k: curKey, w: films, p: pushed }, ''); } catch (er) { /* bez historii */ } };
-      if (TV.back()) { again(); return; }
-      if (e.state && e.state.root) { if (TV.toRail()) again(); else if (view.name !== 'home') go('home'); return; }
+    if (tv) { // Wstecz jako historia przeglądarki (starszy program, klawisz Escape): te same kroki co tvBack
+      if (leavingTv) return;
+      if (window.tvBack() !== false) { try { history.pushState({ v: view.name, a: view.arg, k: curKey, w: films, p: pushed }, ''); } catch (er) { /* bez historii */ } return; }
+      leavingTv = true; if (history.length > 1) history.go(1 - history.length); setTimeout(() => { leavingTv = false; }, 1000); return;
     }
     const s = e.state; if (s && s.v) { pushed = s.p == null ? Math.max(0, pushed - 1) : s.p; films = s.w || 0; go(s.v, s.a, true, s.k); }
   });
