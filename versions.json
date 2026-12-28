@@ -2,47 +2,47 @@
  "format": 1,
  "apps": {
   "audio-discs": {
-   "version": "1.7.17",
+   "version": "1.7.18",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Audio-Discs-by-Paker/releases/download/v1.7.17/Audio-Discs-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Audio-Discs-by-Paker/releases/download/v1.7.17/Audio-Discs-Android.apk"
+    "windows": "https://github.com/jkusa87-art/Audio-Discs-by-Paker/releases/download/v1.7.18/Audio-Discs-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Audio-Discs-by-Paker/releases/download/v1.7.18/Audio-Discs-Android.apk"
    }
   },
   "backup": {
-   "version": "0.1.19",
+   "version": "0.1.20",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Backup-by-Paker/releases/download/v0.1.19/Backup-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Backup-by-Paker/releases/download/v0.1.19/Backup-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Backup-by-Paker/releases/download/v0.1.19/Backup-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/Backup-by-Paker/releases/download/v0.1.20/Backup-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Backup-by-Paker/releases/download/v0.1.20/Backup-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Backup-by-Paker/releases/download/v0.1.20/Backup-Linux.AppImage"
    }
   },
   "battery-info": {
-   "version": "0.7.5",
+   "version": "0.7.6",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Battery-Info-by-Paker/releases/download/v0.7.5/BatteryInfo-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Battery-Info-by-Paker/releases/download/v0.7.5/BatteryInfo-Android.apk"
+    "windows": "https://github.com/jkusa87-art/Battery-Info-by-Paker/releases/download/v0.7.6/BatteryInfo-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Battery-Info-by-Paker/releases/download/v0.7.6/BatteryInfo-Android.apk"
    }
   },
   "books": {
-   "version": "0.2.14",
+   "version": "0.2.15",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Books-by-Paker/releases/download/v0.2.14/Books-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Books-by-Paker/releases/download/v0.2.14/Books-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Books-by-Paker/releases/download/v0.2.14/Books-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/Books-by-Paker/releases/download/v0.2.15/Books-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Books-by-Paker/releases/download/v0.2.15/Books-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Books-by-Paker/releases/download/v0.2.15/Books-Linux.AppImage"
    }
   },
   "cad": {
-   "version": "0.1.19",
+   "version": "0.1.20",
    "files": {
-    "windows": "https://github.com/jkusa87-art/CAD-by-Paker/releases/download/v0.1.19/CAD-Windows.exe",
-    "android": "https://github.com/jkusa87-art/CAD-by-Paker/releases/download/v0.1.19/CAD-Android.apk",
-    "linux": "https://github.com/jkusa87-art/CAD-by-Paker/releases/download/v0.1.19/CAD-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/CAD-by-Paker/releases/download/v0.1.20/CAD-Windows.exe",
+    "android": "https://github.com/jkusa87-art/CAD-by-Paker/releases/download/v0.1.20/CAD-Android.apk",
+    "linux": "https://github.com/jkusa87-art/CAD-by-Paker/releases/download/v0.1.20/CAD-Linux.AppImage"
    }
   },
   "cleaner-pro": {
-   "version": "1.5.3",
+   "version": "1.5.4",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Cleaner-Pro-by-Paker/releases/download/v1.5.3/CleanerPro-Windows.exe"
+    "windows": "https://github.com/jkusa87-art/Cleaner-Pro-by-Paker/releases/download/v1.5.4/CleanerPro-Windows.exe"
    }
   },
   "clouds": {
@@ -53,44 +53,44 @@
    }
   },
   "debloat-pro": {
-   "version": "1.0.0",
+   "version": "1.0.1",
    "files": {
-    "windows": "https://github.com/jkusa87-art/debloat-pro/releases/download/v1.0.0/DebloatPro-Windows.exe"
+    "windows": "https://github.com/jkusa87-art/debloat-pro/releases/download/v1.0.1/DebloatPro-Windows.exe"
    }
   },
   "disk-tools": {
-   "version": "0.2.32",
+   "version": "0.2.33",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Disk-Tools-by-Paker/releases/download/v0.2.32/DiskTools-Windows.exe",
-    "linux": "https://github.com/jkusa87-art/Disk-Tools-by-Paker/releases/download/v0.2.32/DiskTools-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/Disk-Tools-by-Paker/releases/download/v0.2.33/DiskTools-Windows.exe",
+    "linux": "https://github.com/jkusa87-art/Disk-Tools-by-Paker/releases/download/v0.2.33/DiskTools-Linux.AppImage"
    }
   },
   "downloads": {
-   "version": "0.7.5",
+   "version": "0.7.6",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Downloads-by-Paker/releases/download/v0.7.5/Downloads-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Downloads-by-Paker/releases/download/v0.7.5/Downloads-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Downloads-by-Paker/releases/download/v0.7.5/Downloads-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/Downloads-by-Paker/releases/download/v0.7.6/Downloads-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Downloads-by-Paker/releases/download/v0.7.6/Downloads-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Downloads-by-Paker/releases/download/v0.7.6/Downloads-Linux.AppImage"
    }
   },
   "drivers": {
-   "version": "0.3.14",
+   "version": "0.3.15",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Drivers-by-Paker/releases/download/v0.3.14/Drivers-Windows.exe"
+    "windows": "https://github.com/jkusa87-art/Drivers-by-Paker/releases/download/v0.3.15/Drivers-Windows.exe"
    }
   },
   "file-manager-ai": {
-   "version": "0.13.8",
+   "version": "0.14.0",
    "files": {
-    "windows": "https://github.com/jkusa87-art/File-Manager-AI-by-Paker/releases/download/v0.13.8/FileManager-Windows.exe",
-    "android": "https://github.com/jkusa87-art/File-Manager-AI-by-Paker/releases/download/v0.13.8/FileManager-Android.apk",
-    "linux": "https://github.com/jkusa87-art/File-Manager-AI-by-Paker/releases/download/v0.13.8/FileManager-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/File-Manager-AI-by-Paker/releases/download/v0.14.0/FileManager-Windows.exe",
+    "android": "https://github.com/jkusa87-art/File-Manager-AI-by-Paker/releases/download/v0.14.0/FileManager-Android.apk",
+    "linux": "https://github.com/jkusa87-art/File-Manager-AI-by-Paker/releases/download/v0.14.0/FileManager-Linux.AppImage"
    }
   },
   "gamepad-calibration": {
-   "version": "0.4.22",
+   "version": "0.4.23",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Gamepad-Calibration-by-Paker/releases/download/v0.4.22/GamepadCalibration-Windows.exe"
+    "windows": "https://github.com/jkusa87-art/Gamepad-Calibration-by-Paker/releases/download/v0.4.23/GamepadCalibration-Windows.exe"
    }
   },
   "hardcheck": {
@@ -101,11 +101,11 @@
    }
   },
   "imei": {
-   "version": "1.2.22",
+   "version": "1.2.23",
    "files": {
-    "windows": "https://github.com/jkusa87-art/IMEI-by-Paker/releases/download/v1.2.22/IMEI-Windows.exe",
-    "android": "https://github.com/jkusa87-art/IMEI-by-Paker/releases/download/v1.2.22/IMEI-Android.apk",
-    "linux": "https://github.com/jkusa87-art/IMEI-by-Paker/releases/download/v1.2.22/IMEI-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/IMEI-by-Paker/releases/download/v1.2.23/IMEI-Windows.exe",
+    "android": "https://github.com/jkusa87-art/IMEI-by-Paker/releases/download/v1.2.23/IMEI-Android.apk",
+    "linux": "https://github.com/jkusa87-art/IMEI-by-Paker/releases/download/v1.2.23/IMEI-Linux.AppImage"
    }
   },
   "invoices": {
@@ -116,25 +116,25 @@
    }
   },
   "ip-scanner": {
-   "version": "0.3.13",
+   "version": "0.3.15",
    "files": {
-    "windows": "https://github.com/jkusa87-art/IP-Scanner-by-Paker/releases/download/v0.3.13/IPScanner-Windows.exe"
+    "windows": "https://github.com/jkusa87-art/IP-Scanner-by-Paker/releases/download/v0.3.15/IPScanner-Windows.exe"
    }
   },
   "iptv": {
-   "version": "2.7.8",
+   "version": "2.9.0",
    "files": {
-    "windows": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.7.8/IPTV-Windows.exe",
-    "android": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.7.8/IPTV-Android.apk",
-    "linux": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.7.8/IPTV-Linux.AppImage",
-    "mac": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.7.8/IPTV-macOS-AppleSilicon.dmg"
+    "windows": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.9.0/IPTV-Windows.exe",
+    "android": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.9.0/IPTV-Android.apk",
+    "linux": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.9.0/IPTV-Linux.AppImage",
+    "mac": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.9.0/IPTV-macOS-AppleSilicon.dmg"
    }
   },
   "keyboard": {
-   "version": "0.12.2",
+   "version": "0.12.3",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Keyboard-by-Paker/releases/download/v0.12.2/Keyboard-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Keyboard-by-Paker/releases/download/v0.12.2/Keyboard-Android.apk"
+    "windows": "https://github.com/jkusa87-art/Keyboard-by-Paker/releases/download/v0.12.3/Keyboard-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Keyboard-by-Paker/releases/download/v0.12.3/Keyboard-Android.apk"
    }
   },
   "launcher": {
@@ -159,35 +159,36 @@
    }
   },
   "monitor": {
-   "version": "0.2.13",
+   "version": "0.2.14",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.13/Monitor-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.13/Monitor-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.13/Monitor-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.14/Monitor-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.14/Monitor-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.14/Monitor-Linux.AppImage"
    }
   },
   "music": {
-   "version": "0.5.17",
+   "version": "0.5.18",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Music-by-Paker/releases/download/v0.5.17/Music-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Music-by-Paker/releases/download/v0.5.17/Music-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Music-by-Paker/releases/download/v0.5.17/Music-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/Music-by-Paker/releases/download/v0.5.18/Music-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Music-by-Paker/releases/download/v0.5.18/Music-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Music-by-Paker/releases/download/v0.5.18/Music-Linux.AppImage"
    }
   },
   "notepad": {
-   "version": "0.3.13",
+   "version": "0.3.15",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Notepad-by-Paker/releases/download/v0.3.13/Notepad-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Notepad-by-Paker/releases/download/v0.3.13/Notepad-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Notepad-by-Paker/releases/download/v0.3.13/Notepad-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Notepad-by-Paker/releases/download/v0.3.15/Notepad-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Notepad-by-Paker/releases/download/v0.3.15/Notepad-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Notepad-by-Paker/releases/download/v0.3.15/Notepad-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Notepad-by-Paker/releases/download/v0.3.15/Notepad-Linux.AppImage"
    }
   },
   "office": {
-   "version": "0.65.43",
+   "version": "0.65.44",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.43/Office-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.43/Office-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.43/Office-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.44/Office-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.44/Office-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.44/Office-Linux.AppImage"
    }
   },
   "paker": {
@@ -200,119 +201,119 @@
    }
   },
   "partition-tools": {
-   "version": "0.3.30",
+   "version": "0.3.31",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Partition-Tools-by-Paker/releases/download/v0.3.30/PartitionTools-Windows.exe"
+    "windows": "https://github.com/jkusa87-art/Partition-Tools-by-Paker/releases/download/v0.3.31/PartitionTools-Windows.exe"
    }
   },
   "pdf-editor": {
-   "version": "0.21.4",
+   "version": "0.21.6",
    "files": {
-    "windows": "https://github.com/jkusa87-art/PDF-Editor-by-Paker/releases/download/v0.21.4/PDFEditor-Windows.exe",
-    "android": "https://github.com/jkusa87-art/PDF-Editor-by-Paker/releases/download/v0.21.4/PDFEditor-Android.apk",
-    "linux": "https://github.com/jkusa87-art/PDF-Editor-by-Paker/releases/download/v0.21.4/PDFEditor-Linux.AppImage",
-    "mac": "https://github.com/jkusa87-art/PDF-Editor-by-Paker/releases/download/v0.21.4/PDFEditor-macOS-AppleSilicon.dmg"
+    "windows": "https://github.com/jkusa87-art/PDF-Editor-by-Paker/releases/download/v0.21.6/PDFEditor-Windows.exe",
+    "android": "https://github.com/jkusa87-art/PDF-Editor-by-Paker/releases/download/v0.21.6/PDFEditor-Android.apk",
+    "linux": "https://github.com/jkusa87-art/PDF-Editor-by-Paker/releases/download/v0.21.6/PDFEditor-Linux.AppImage",
+    "mac": "https://github.com/jkusa87-art/PDF-Editor-by-Paker/releases/download/v0.21.6/PDFEditor-macOS-AppleSilicon.dmg"
    }
   },
   "pdf-reader": {
-   "version": "0.11.26",
+   "version": "0.11.29",
    "files": {
-    "windows": "https://github.com/jkusa87-art/PDF-Reader-by-Paker/releases/download/v0.11.26/PDFReader-Windows.exe",
-    "android": "https://github.com/jkusa87-art/PDF-Reader-by-Paker/releases/download/v0.11.26/PDFReader-Android.apk",
-    "linux": "https://github.com/jkusa87-art/PDF-Reader-by-Paker/releases/download/v0.11.26/PDFReader-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/PDF-Reader-by-Paker/releases/download/v0.11.29/PDFReader-Windows.exe",
+    "android": "https://github.com/jkusa87-art/PDF-Reader-by-Paker/releases/download/v0.11.29/PDFReader-Android.apk",
+    "linux": "https://github.com/jkusa87-art/PDF-Reader-by-Paker/releases/download/v0.11.29/PDFReader-Linux.AppImage"
    }
   },
   "phone-backup": {
-   "version": "1.13.9",
+   "version": "1.13.10",
    "files": {
-    "windows": "https://github.com/jkusa87-art/phone-backup/releases/download/v1.13.9/PhoneBackup-Windows.exe",
-    "android": "https://github.com/jkusa87-art/phone-backup/releases/download/v1.13.9/PhoneBackup-Android.apk"
+    "windows": "https://github.com/jkusa87-art/phone-backup/releases/download/v1.13.10/PhoneBackup-Windows.exe",
+    "android": "https://github.com/jkusa87-art/phone-backup/releases/download/v1.13.10/PhoneBackup-Android.apk"
    }
   },
   "phone-link": {
-   "version": "0.11.2",
+   "version": "0.11.3",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Phone-Link-by-Paker/releases/download/v0.11.2/Phone-Link-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Phone-Link-by-Paker/releases/download/v0.11.2/Phone-Link-Android.apk"
+    "windows": "https://github.com/jkusa87-art/Phone-Link-by-Paker/releases/download/v0.11.3/Phone-Link-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Phone-Link-by-Paker/releases/download/v0.11.3/Phone-Link-Android.apk"
    }
   },
   "photo": {
-   "version": "2.0.18",
+   "version": "2.0.19",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Photo-by-Paker/releases/download/v2.0.18/Photo-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Photo-by-Paker/releases/download/v2.0.18/Photo-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Photo-by-Paker/releases/download/v2.0.18/Photo-Linux.AppImage",
-    "mac": "https://github.com/jkusa87-art/Photo-by-Paker/releases/download/v2.0.18/Photo-macOS-AppleSilicon.dmg"
+    "windows": "https://github.com/jkusa87-art/Photo-by-Paker/releases/download/v2.0.19/Photo-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Photo-by-Paker/releases/download/v2.0.19/Photo-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Photo-by-Paker/releases/download/v2.0.19/Photo-Linux.AppImage",
+    "mac": "https://github.com/jkusa87-art/Photo-by-Paker/releases/download/v2.0.19/Photo-macOS-AppleSilicon.dmg"
    }
   },
   "print-to-pdf": {
-   "version": "0.10.21",
+   "version": "0.10.22",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Print-to-PDF-by-Paker/releases/download/v0.10.21/PakerPDF-Setup-0.10.21.exe",
-    "android": "https://github.com/jkusa87-art/Print-to-PDF-by-Paker/releases/download/v0.10.21/PrintToPDF-Android.apk"
+    "windows": "https://github.com/jkusa87-art/Print-to-PDF-by-Paker/releases/download/v0.10.22/PakerPDF-Setup-0.10.22.exe",
+    "android": "https://github.com/jkusa87-art/Print-to-PDF-by-Paker/releases/download/v0.10.22/PrintToPDF-Android.apk"
    }
   },
   "printer-service": {
-   "version": "0.17.0",
+   "version": "0.17.1",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Printer-Service-by-Paker/releases/download/v0.17.0/PrinterService-Windows.exe"
+    "windows": "https://github.com/jkusa87-art/Printer-Service-by-Paker/releases/download/v0.17.1/PrinterService-Windows.exe"
    }
   },
   "qr": {
-   "version": "1.1.30",
+   "version": "1.1.31",
    "files": {
-    "windows": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.30/QR-Windows.exe",
-    "android": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.30/QR-Android.apk",
-    "linux": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.30/QR-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.31/QR-Windows.exe",
+    "android": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.31/QR-Android.apk",
+    "linux": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.31/QR-Linux.AppImage"
    }
   },
   "radio": {
-   "version": "1.9.29",
+   "version": "1.9.30",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.29/Radio-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.29/Radio-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.29/Radio-Linux.AppImage",
-    "mac": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.29/Radio-macOS-AppleSilicon.dmg"
+    "windows": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.30/Radio-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.30/Radio-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.30/Radio-Linux.AppImage",
+    "mac": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.30/Radio-macOS-AppleSilicon.dmg"
    }
   },
   "recorder": {
-   "version": "1.1.17",
+   "version": "1.1.18",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/download/v1.1.17/Recorder-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/download/v1.1.17/Recorder-Android-Paker.apk",
-    "linux": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/download/v1.1.17/Recorder-Linux.AppImage",
-    "mac": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/download/v1.1.17/Recorder-macOS-AppleSilicon.dmg"
+    "windows": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/download/v1.1.18/Recorder-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/download/v1.1.18/Recorder-Android-Paker.apk",
+    "linux": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/download/v1.1.18/Recorder-Linux.AppImage",
+    "mac": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/download/v1.1.18/Recorder-macOS-AppleSilicon.dmg"
    }
   },
   "remote": {
-   "version": "1.9.3",
+   "version": "1.9.4",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.3/Remote-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.3/Remote-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.3/Remote-Linux.AppImage",
-    "mac": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.3/Remote-macOS-AppleSilicon.dmg"
+    "windows": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.4/Remote-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.4/Remote-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.4/Remote-Linux.AppImage",
+    "mac": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.4/Remote-macOS-AppleSilicon.dmg"
    }
   },
   "scan": {
-   "version": "0.3.23",
+   "version": "0.3.24",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Scan-by-Paker/releases/download/v0.3.23/Scan-Windows.exe"
+    "windows": "https://github.com/jkusa87-art/Scan-by-Paker/releases/download/v0.3.24/Scan-Windows.exe"
    }
   },
   "schematics": {
-   "version": "0.11.0",
+   "version": "0.11.1",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Schematics-by-Paker/releases/download/v0.11.0/Schematics-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Schematics-by-Paker/releases/download/v0.11.0/Schematics-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Schematics-by-Paker/releases/download/v0.11.0/Schematics-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/Schematics-by-Paker/releases/download/v0.11.1/Schematics-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Schematics-by-Paker/releases/download/v0.11.1/Schematics-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Schematics-by-Paker/releases/download/v0.11.1/Schematics-Linux.AppImage"
    }
   },
   "speedtest": {
-   "version": "0.2.13",
+   "version": "0.2.14",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Speedtest-by-Paker/releases/download/v0.2.13/Speedtest-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Speedtest-by-Paker/releases/download/v0.2.13/Speedtest-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Speedtest-by-Paker/releases/download/v0.2.13/Speedtest-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/Speedtest-by-Paker/releases/download/v0.2.14/Speedtest-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Speedtest-by-Paker/releases/download/v0.2.14/Speedtest-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Speedtest-by-Paker/releases/download/v0.2.14/Speedtest-Linux.AppImage"
    }
   },
   "start-menu": {
@@ -335,27 +336,28 @@
    }
   },
   "video": {
-   "version": "2.1.18",
+   "version": "2.1.19",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Video-by-Paker/releases/download/v2.1.18/Video-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Video-by-Paker/releases/download/v2.1.18/Video-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Video-by-Paker/releases/download/v2.1.18/Video-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/Video-by-Paker/releases/download/v2.1.19/Video-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Video-by-Paker/releases/download/v2.1.19/Video-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Video-by-Paker/releases/download/v2.1.19/Video-Linux.AppImage"
    }
   },
   "web-browser": {
    "version": "0.20.7",
    "files": {
+    "windows7": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.20.7/Web-Browser-Old-Windows.exe",
     "windows": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.20.7/Web-Browser-Windows.exe",
     "android": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.20.7/Web-Browser-Android.apk",
     "linux": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.20.7/Web-Browser-Linux.AppImage"
    }
   },
   "wifi-scanner": {
-   "version": "1.1.30",
+   "version": "1.1.31",
    "files": {
-    "windows": "https://github.com/jkusa87-art/WiFi-Scanner-by-Paker/releases/download/v1.1.30/WiFiScanner-Windows.exe",
-    "android": "https://github.com/jkusa87-art/WiFi-Scanner-by-Paker/releases/download/v1.1.30/WiFiScanner-Android.apk",
-    "linux": "https://github.com/jkusa87-art/WiFi-Scanner-by-Paker/releases/download/v1.1.30/WiFiScanner-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/WiFi-Scanner-by-Paker/releases/download/v1.1.31/WiFiScanner-Windows.exe",
+    "android": "https://github.com/jkusa87-art/WiFi-Scanner-by-Paker/releases/download/v1.1.31/WiFiScanner-Android.apk",
+    "linux": "https://github.com/jkusa87-art/WiFi-Scanner-by-Paker/releases/download/v1.1.31/WiFiScanner-Linux.AppImage"
    }
   }
  }
