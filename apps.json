@@ -657,7 +657,8 @@
       "downloads": {
         "linux": "PDFEditor-Linux.AppImage",
         "mac-arm": "PDFEditor-macOS-AppleSilicon.dmg",
-        "mac-x86": "PDFEditor-macOS-Intel.dmg"
+        "mac-x86": "PDFEditor-macOS-Intel.dmg",
+        "windows-old": "PDFEditor-Windows7.exe"
       },
       "section": "biuro"
     },
