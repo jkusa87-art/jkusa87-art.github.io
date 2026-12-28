@@ -7457,7 +7457,8 @@
         "zh": "Windows · Android · Linux · 网页版"
       },
       "downloads": {
-        "linux": "Notepad-Linux.AppImage"
+        "linux": "Notepad-Linux.AppImage",
+        "windows-old": "Notepad-Windows7.exe"
       },
       "category": "biuro",
       "section": "biuro",

@@ -17,7 +17,7 @@ EXTRA = {
                    en="Installs, updates and removes programs from the Paker family with one click and keeps them up to date. Runs on Windows and Android, free and without an account."), icon="img/menedzer.png"),
 }
 SYSTEMS = [("windows", r"\.(exe|msi)$|windows|(?<!linux-)portable\.zip$", "Windows 10 i 11", "Windows 10 and 11"), ("android", r"\.apk$", "Android", "Android"), ("linux", r"\.(appimage|deb|rpm)$|linux", "Linux", "Linux"), ("mac", r"\.dmg$", "macOS", "macOS")]
-OLD = re.compile("old-windows", re.I)
+OLD = re.compile("old-windows|windows7", re.I)
 SHOW = ["paker", "pdf-reader", "pdf-editor", "office", "print-to-pdf", "photo", "video", "music", "radio", "iptv", "wifi-scanner", "remote", "cleaner-pro", "hardcheck", "qr", "notepad"]
 
 
@@ -40,6 +40,8 @@ def files(repo):
         for n in sorted(fixed or mine, key=lambda n: (bool(OLD.search(n)), bool(re.search("portable|przenosn", n, re.I)), n))[:4]:
             link = f"https://github.com/{OWNER}/{repo}/releases/" + (f"latest/download/{n}" if n in fixed else "latest")
             a, b = ("Windows 7, 8 i 8.1", "Windows 7, 8 and 8.1") if OLD.search(n) else (pl, en)
+            if n.endswith("-Windows7.exe"):  # osobne wydanie 32-bitowe
+                a, b = "Windows 7, 8.1 i komputery 32-bitowe (wersja testowa)", "Windows 7, 8.1 and 32-bit computers (test version)"
             more = re.search("portable|przenosn", n, re.I)
             out.append((key, a + (", bez instalowania" if more else ""), b + (", no installation" if more else ""), n, link))
     return out, any(a["name"].upper().startswith("SHA256SUMS") for a in rel.get("assets", []))

@@ -1,4 +1,5 @@
 """versions.json: najnowsze wydanie każdego programu i pliki dla systemów. Czytają to programy pytające „Aktualizuj / Pomiń”.
+„windows7” to osobne wydanie dla starszych Windows (w apps.json: downloads → windows-old).
 Wydanie bez pliku dla systemu nie pojawia się dla niego, więc nikt nie dostaje pytania, zanim plik jest gotowy."""
 import json, os, re, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -12,9 +13,9 @@ def pick(names, *rules):
     for rule in rules:
         found = sorted((n for n in names if re.search(rule, n, re.I)), key=lambda n: (bool(re.search(r"\d+\.\d+\.\d+", n)), len(n)))
         if found: return found[0]
-def files(rel, asset=""):
+def files(rel, asset="", old=""):
     names = {a["name"]: a["browser_download_url"] for a in rel["assets"] if a.get("state", "uploaded") == "uploaded"}
-    found = {"windows": pick(names, r"-Windows\.exe$", r"^(?!.*(arm64|portable|x86|32)).*\.exe$", r"\.exe$", r"\.msi$"), "android": asset if asset in names else pick(names, r"\.apk$"), "linux": pick(names, r"\.AppImage$", r"\.deb$"), "mac": pick(names, r"(AppleSilicon|arm64).*\.dmg$", r"\.dmg$")}
+    found = {"windows7": old if old in names else None, "windows": pick(names, r"-Windows\.exe$", r"^(?!.*(arm64|portable|x86|32|Windows7)).*\.exe$", r"(?<!-Windows7)\.exe$", r"\.msi$"), "android": asset if asset in names else pick(names, r"\.apk$"), "linux": pick(names, r"\.AppImage$", r"\.deb$"), "mac": pick(names, r"(AppleSilicon|arm64).*\.dmg$", r"\.dmg$")}
     return {k: names[v] for k, v in found.items() if v}
 def main():
     old = json.loads(OUT.read_text("utf-8"))["apps"] if OUT.exists() else {}
@@ -22,7 +23,7 @@ def main():
     def one(a):
         try: rel = get(a["repo"])
         except Exception as e: print("bez zmian:", a["id"], e, file=sys.stderr); return a["id"], old.get(a["id"])
-        m = re.match(r"v?(\d+\.\d+\.\d+)$", rel["tag_name"]); f = files(rel, (a.get("android") or {}).get("asset") or "")
+        m = re.match(r"v?(\d+\.\d+\.\d+)$", rel["tag_name"]); f = files(rel, (a.get("android") or {}).get("asset") or "", (a.get("downloads") or {}).get("windows-old") or "")
         return a["id"], {"version": m[1], "files": f} if m and f else old.get(a["id"])
     with ThreadPoolExecutor(6) as pool: new = {k: v for k, v in pool.map(one, apps) if v}
     text = json.dumps({"format": 1, "apps": dict(sorted(new.items()))}, ensure_ascii=False, indent=1) + "\n"

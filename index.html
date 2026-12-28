@@ -579,14 +579,14 @@ footer strong{margin-right:auto}
       }
       if(!files[key] && !(app.sitePage && p[1].test(en))) return;   // bez gotowego pliku nie ma czego pobrać
       a=tile(row,p,'a',os===key,key==='android'&&/^TVs/.test(en)?'Android TV':'');
-      // Windows XP–8.1 dostaje wydanie na starsze systemy
+      // Windows XP–8.1 i 32-bitowy Windows 10 dostają wydanie na starsze systemy
       var file=key==='windows'&&oldWindows()&&files['windows-old']||files[key];
       if(file) download(a,key,file);
       else { a.href=local(app.web); a.title=downloadFor(key); }   // plik i opis na stronie programu
     });
     return box;
   }
-  function oldWindows(){ return /Windows NT [56]\./.test(navigator.userAgent||''); }
+  function oldWindows(){ var u=navigator.userAgent||''; return /Windows NT [56]\./.test(u)||/Windows NT 10/.test(u)&&!/Win64|WOW64|ARM/i.test(u); }
 
   function card(app,os){
     var box=el('article','app'), isGame=!!app.game;
@@ -613,7 +613,8 @@ footer strong{margin-right:auto}
       box.appendChild(getBox(app,os,files,pf));
       if(app.guide) button(links,local(app.guide)+'&lang='+lang,t('howTo'));
       if(app.repo){ var g=button(links,GH+app.repo+'/releases/latest','GitHub'); g.title=t('allPlatforms'); }
-      [['windows-portable','Portable'],['windows-old','Windows XP–8'],['windows-old-portable','Windows XP–8 Portable']].forEach(function(x){
+      // „-Windows7.exe”: osobne wydanie 32-bitowe od Windows 7; przeglądarka ma swoje, od Windows XP
+      [['windows-portable','Portable'],['windows-old',/-Windows7\.exe$/.test((files['windows-old']||{}).name)?'Windows 7–8.1 · 32-bit':'Windows XP–8'],['windows-old-portable','Windows XP–8 Portable']].forEach(function(x){
         if(files[x[0]]) download(button(links,'#',x[1]),'windows',files[x[0]]);
       });
       if(app.store) button(links,app.store,'Store').title='Microsoft Store';
