@@ -1363,7 +1363,8 @@
       "downloads": {
         "linux": "Remote-Linux.AppImage",
         "mac-arm": "Remote-macOS-AppleSilicon.dmg",
-        "mac-x86": "Remote-macOS-Intel.dmg"
+        "mac-x86": "Remote-macOS-Intel.dmg",
+        "windows-old": "Remote-Windows7.exe"
       },
       "guide": "https://pakersoft.com/pomoc/?app=remote",
       "privacy": "https://github.com/jkusa87-art/Remote-by-Paker/blob/main/PRIVACY.md",
@@ -3187,7 +3188,8 @@
       "downloads": {
         "linux": "IPTV-Linux.AppImage",
         "mac-arm": "IPTV-macOS-AppleSilicon.dmg",
-        "mac-x86": "IPTV-macOS-Intel.dmg"
+        "mac-x86": "IPTV-macOS-Intel.dmg",
+        "windows-old": "IPTV-Windows7.exe"
       },
       "privacy": "https://github.com/jkusa87-art/IPTV-by-Paker/blob/main/PRIVACY.md",
       "web": "https://pakersoft.com/IPTV-by-Paker/",
