@@ -144,11 +144,11 @@
    }
   },
   "mail": {
-   "version": "0.11.4",
+   "version": "0.13.0",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Mail-by-Paker/releases/download/v0.11.4/Mail-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Mail-by-Paker/releases/download/v0.11.4/Mail-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Mail-by-Paker/releases/download/v0.11.4/Mail-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/Mail-by-Paker/releases/download/v0.13.0/Mail-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Mail-by-Paker/releases/download/v0.13.0/Mail-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Mail-by-Paker/releases/download/v0.13.0/Mail-Linux.AppImage"
    }
   },
   "messengers": {
@@ -294,11 +294,11 @@
    }
   },
   "schematics": {
-   "version": "0.10.20",
+   "version": "0.11.0",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Schematics-by-Paker/releases/download/v0.10.20/Schematics-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Schematics-by-Paker/releases/download/v0.10.20/Schematics-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Schematics-by-Paker/releases/download/v0.10.20/Schematics-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/Schematics-by-Paker/releases/download/v0.11.0/Schematics-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Schematics-by-Paker/releases/download/v0.11.0/Schematics-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Schematics-by-Paker/releases/download/v0.11.0/Schematics-Linux.AppImage"
    }
   },
   "speedtest": {
