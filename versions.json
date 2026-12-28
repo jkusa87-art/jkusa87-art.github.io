@@ -132,17 +132,17 @@
    }
   },
   "launcher": {
-   "version": "0.2.0",
+   "version": "0.2.1",
    "files": {
-    "android": "https://github.com/jkusa87-art/Launcher-by-Paker/releases/download/v0.2.0/Launcher-Android.apk"
+    "android": "https://github.com/jkusa87-art/Launcher-by-Paker/releases/download/v0.2.1/Launcher-Android.apk"
    }
   },
   "mail": {
-   "version": "0.11.2",
+   "version": "0.11.4",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Mail-by-Paker/releases/download/v0.11.2/Mail-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Mail-by-Paker/releases/download/v0.11.2/Mail-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Mail-by-Paker/releases/download/v0.11.2/Mail-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/Mail-by-Paker/releases/download/v0.11.4/Mail-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Mail-by-Paker/releases/download/v0.11.4/Mail-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Mail-by-Paker/releases/download/v0.11.4/Mail-Linux.AppImage"
    }
   },
   "messengers": {
