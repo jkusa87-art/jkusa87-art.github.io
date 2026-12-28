@@ -15,9 +15,6 @@ EXTRA = {
     "Paker-Menedzer": dict(id="menedzer", names=dict(pl="Menedżer aplikacji Paker", en="Paker App Manager"), tagline=dict(pl="wszystkie programy Paker w jednym miejscu", en="all Paker programs in one place"),
         about=dict(pl="Instaluje, aktualizuje i odinstalowuje programy z rodziny Paker jednym kliknięciem. Sam pilnuje nowych wersji. Działa na Windows i Androidzie, jest darmowy i nie wymaga konta.",
                    en="Installs, updates and removes programs from the Paker family with one click and keeps them up to date. Runs on Windows and Android, free and without an account."), icon="img/menedzer.png"),
-    "debloat-pro": dict(id="debloat-pro", names=dict(pl="Debloat Pro for Android by Paker", en="Debloat Pro for Android by Paker"), tagline=dict(pl="usunie reklamy i zbędne aplikacje z Androida", en="removes ads and bloatware from Android"),
-        about=dict(pl="Podłącz telefon kablem USB i wybierz, co usunąć: reklamy, śledzenie i aplikacje wgrane przez producenta. Działa prosto w przeglądarce na komputerze, a każdą zmianę można cofnąć.",
-                   en="Connect the phone with a USB cable and choose what to remove: ads, tracking and preinstalled apps. Runs right in the browser on a computer, and every change can be undone."), icon="img/debloat-pro.png", web="https://pakersoft.com/debloat-pro/"),
 }
 SYSTEMS = [("windows", r"\.(exe|msi)$|windows|(?<!linux-)portable\.zip$", "Windows 10 i 11", "Windows 10 and 11"), ("android", r"\.apk$", "Android", "Android"), ("linux", r"\.(appimage|deb|rpm)$|linux", "Linux", "Linux"), ("mac", r"\.dmg$", "macOS", "macOS")]
 OLD = re.compile("old-windows", re.I)
@@ -69,7 +66,7 @@ def block(repo, app, lang, down, folder, sums):
     name, tag = title(app), app["tagline"][lang]
     about = (app.get("about") or app.get("description"))[lang]
     page = f"{SITE}?app={app['id']}" if app["id"] != "menedzer" else SITE
-    if app["id"] in ("menedzer", "debloat-pro"):
+    if app["id"] == "menedzer":
         page = app.get("web", SITE)
     rel = f"https://github.com/{OWNER}/{repo}/releases"
     systems = " | ".join(dict.fromkeys(next(s[2] if pl else s[3] for s in SYSTEMS if s[0] == d[0]) for d in down)) or (app.get("platforms") or {}).get(lang, "").replace(" · ", " | ")

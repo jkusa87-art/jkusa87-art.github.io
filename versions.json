@@ -52,6 +52,12 @@
     "linux": "https://github.com/jkusa87-art/Clouds-by-Paker/releases/download/v0.9.3/Clouds-Linux.AppImage"
    }
   },
+  "debloat-pro": {
+   "version": "1.0.0",
+   "files": {
+    "windows": "https://github.com/jkusa87-art/debloat-pro/releases/download/v1.0.0/DebloatPro-Windows.exe"
+   }
+  },
   "disk-tools": {
    "version": "0.2.32",
    "files": {
