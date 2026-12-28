@@ -252,6 +252,12 @@
     "android": "https://github.com/jkusa87-art/Print-to-PDF-by-Paker/releases/download/v0.10.21/PrintToPDF-Android.apk"
    }
   },
+  "printer-service": {
+   "version": "0.16.0",
+   "files": {
+    "windows": "https://github.com/jkusa87-art/Printer-Service-by-Paker/releases/download/v0.16.0/PrinterService-Windows.exe"
+   }
+  },
   "qr": {
    "version": "1.1.30",
    "files": {
