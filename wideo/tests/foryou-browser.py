@@ -35,7 +35,9 @@ with sync_playwright() as pw:
         else: assert p.locator('.chips .on').inner_text()=='Dla Ciebie'; p.locator('.chips button',has_text='Wszystkie').click()
         p.wait_for_function("[...document.querySelectorAll('#grid .card')].every(x=>x.innerText.includes('Popularny'))&&document.querySelector('#grid .card')"); n=len(calls)
         # Muzyka: najpierw to, co się lubi, bez nowych zapytań o kanały
-        p.evaluate("()=>{}"); (p.locator('#trail [data-r="home:10"]') if tv else p.locator('.chips button',has_text='Muzyka')).click(); p.wait_for_function("document.querySelector('#grid .card')&&document.querySelector('#grid .card').innerText.includes('Kanał')"); t=titles(); assert t[0][:7] in ('Kanał A','Kanał C') and not any(x.startswith(('Kanał B','Kanał D')) for x in t) and any('Popularny' in x for x in t),t; assert calls[n:]==['videos'],calls[n:]
+        if tv: p.evaluate("history.replaceState({v:'home',a:'10'},'');dispatchEvent(new PopStateEvent('popstate',{state:{v:'home',a:'10'}}))") # na telewizorze „Muzyka” to osobny ekran (tv-music-browser.py)
+        else: p.locator('.chips button',has_text='Muzyka').click()
+        p.wait_for_function("document.querySelector('#grid .card')&&document.querySelector('#grid .card').innerText.includes('Kanał')"); t=titles(); assert t[0][:7] in ('Kanał A','Kanał C') and not any(x.startswith(('Kanał B','Kanał D')) for x in t) and any('Popularny' in x for x in t),t; assert calls[n:]==['videos'],calls[n:]
         if not tv:
             p.locator('.chips button',has_text='Dla Ciebie').click(); p.wait_for_timeout(300); p.locator('#grid .card .kb').first.click(); p.locator('.sht [data-a=no]').click(); p.wait_for_timeout(500); assert not any(x.startswith('Kanał A') for x in titles()); assert p.evaluate("JSON.parse(localStorage.getItem('paker-video-fyno'))")==[CH[0]]
         assert not errs,errs; c.close()

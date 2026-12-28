@@ -91,3 +91,11 @@ html.tv .tvnx .card{flex:none;width:196px}html.tv .tvnx .card small{display:none
 @supports not (aspect-ratio:1){html.tv .card .th{height:0;padding-top:56.25%}html.tv .card .th img{position:absolute;top:0;left:0}}
 .tve button[data-a=mic] svg{width:24px;height:24px}html.tv .vbox button:focus{outline:3px solid #fff;outline-offset:3px}
 .tvsg img{width:71px;height:40px;flex:none;object-fit:cover;border-radius:6px;background:var(--panel2)}.tvsg img.ro{width:36px;height:36px;border-radius:50%}
+/* muzyka: rzędy jak w YouTube na telewizorze */
+html.tv .grid.tvrows{display:block;padding-bottom:60px}
+.tvrows section{margin:0 0 14px}.tvrows h3{margin:0 0 4px 4px;font-size:16.5px;font-weight:600;color:#dcdcdc}
+.tvstrip{display:flex;gap:14px;overflow-x:auto;padding:7px 6px 6px;scrollbar-width:none}.tvstrip::-webkit-scrollbar{display:none}
+html.tv .tvstrip .card{flex:none;width:204px}html.tv .tvstrip .card b{font-size:13.5px}
+html.tv .tvstrip .mood{width:164px}html.tv .mood .th{display:grid;place-items:center;aspect-ratio:2/1;background:var(--mc)}
+html.tv .card.mood .th b{margin:0;padding:0 10px;color:#fff;font-size:16px;text-align:center}
+.tvtop{margin-left:auto}.tvtop button{display:flex;align-items:center;gap:10px;height:36px}.tvtop button[data-find]{min-width:230px}.tvtop svg{width:20px;height:20px}

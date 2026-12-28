@@ -14,6 +14,9 @@
   if (!tv && !desktop) tv = /[?&]tv=1/.test(location.search) || (/Android/.test(navigator.userAgent) && !navigator.maxTouchPoints && !matchMedia('(any-pointer:coarse)').matches);
   const ROOT = document.documentElement;
   ROOT.classList.add(tv ? 'tv' : 'feed');
+  /* Cała Twoja Muzyka na telewizorze: ta sama strona, tylko zaczyna od muzyki i ma własną historię (druga ikona programu, ?muzyka=1) */
+  const music = tv && /[?&]muzyka=1/.test(location.search), OWN = music ? { history: 'mhistory', pool: 'mpool', sh: 'msh', sht: 'msht', shelf: 'mshelf' } : {};
+  if (music) ROOT.classList.add('mz');
   /* telefon: układ z zakładkami na dole; komputer: menu z boku; telewizor: strony bez przewijania */
   const phoneMq = matchMedia('(max-width:720px),(max-height:480px) and (pointer:coarse)');
   const coarse = matchMedia('(pointer:coarse)');
@@ -33,9 +36,9 @@
   const $ = (s, r) => (r || document).querySelector(s);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const store = {
-    get(k, d) { try { const v = localStorage.getItem('paker-video-' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-    set(k, v) { try { localStorage.setItem('paker-video-' + k, JSON.stringify(v)); } catch (e) { /* brak pamięci */ } },
-    del(k) { try { localStorage.removeItem('paker-video-' + k); } catch (e) { /* brak pamięci */ } },
+    get(k, d) { try { const v = localStorage.getItem('paker-video-' + (OWN[k] || k)); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem('paker-video-' + (OWN[k] || k), JSON.stringify(v)); } catch (e) { /* brak pamięci */ } },
+    del(k) { try { localStorage.removeItem('paker-video-' + (OWN[k] || k)); } catch (e) { /* brak pamięci */ } },
   };
 
   /* ====================== język ====================== */
@@ -44,7 +47,7 @@
   try { saved = localStorage.getItem('paker-lang') || ''; } catch (e) { /* brak pamięci */ }
   const LANG = I.pick(saved, navigator.languages && navigator.languages.length ? navigator.languages : navigator.language);
   const T = I.translator(LANG);
-  const NAME = I.APP_NAMES[LANG] || I.APP_NAMES.en;
+  const NAMES = music ? I.MUSIC_NAMES : I.APP_NAMES, NAME = NAMES[LANG] || NAMES.en;
   document.documentElement.lang = LANG;
   document.title = NAME;
   if (android && window.PakerAndroid.setLang) try { window.PakerAndroid.setLang(LANG); } catch (e) { /* stary most */ }
@@ -123,7 +126,7 @@
     const pending = store.get('authAttempt', null);
     const accepted = AUTH.verify(q, pending, AUTH_MODE, Date.now());
     if (!accepted) return;
-    store.del('authAttempt'); store.del('nonce'); authGeneration++; store.del('shelf'); store.del('pool'); subsCache = null; // inne konto, inne subskrypcje
+    store.del('authAttempt'); store.del('nonce'); authGeneration++; store.del('shelf'); store.del('pool'); store.del('mliked'); store.del('mlists'); subsCache = null; // inne konto, inne subskrypcje
     auth = accepted; store.set('auth', auth); watchExpiry();
     profile = null; loadProfile().then(() => { renderAccount(); go(view.name === 'home' ? 'subs' : view.name, view.arg, true); });
   }
@@ -152,7 +155,7 @@
   function takeTv(j) {
     auth = { token: j.access_token, exp: Date.now() + (parseInt(j.expires_in, 10) || 3600) * 1000 };
     store.set('auth', auth); if (j.refresh_token) store.set('tvr', j.refresh_token);
-    store.del('shelf'); store.del('pool'); subsCache = null; profile = null; return loadProfile().then(() => { renderAccount(); go(view.name === 'home' ? 'subs' : view.name, view.arg, true); });
+    store.del('shelf'); store.del('pool'); store.del('mliked'); store.del('mlists'); subsCache = null; profile = null; return loadProfile().then(() => { renderAccount(); go(view.name === 'home' ? 'subs' : view.name, view.arg, true); });
   }
   let refreshing = null;
   const refreshTv = () => refreshing || (refreshing = refreshNow().finally(() => { refreshing = null; }));
@@ -213,7 +216,7 @@
     if (popup) { try { popup.close(); } catch {} popup = null; }
     clearTimeout(expTimer); const token = store.get('tvr', '') || (auth && auth.token);
     if (token) fetch('https://oauth2.googleapis.com/revoke', { method: 'POST', redirect: 'error', credentials: 'omit', body: new URLSearchParams({ token }) }).catch(() => {});
-    auth = null; profile = null; subsCache = null; store.del('auth'); store.del('tvr'); store.del('shelf'); store.del('pool'); renderAccount(); go('home');
+    auth = null; profile = null; subsCache = null; store.del('auth'); store.del('tvr'); store.del('shelf'); store.del('pool'); store.del('mliked'); store.del('mlists'); renderAccount(); go('home');
   }
 
   /* ====================== YouTube Data API ====================== */
@@ -278,7 +281,7 @@
   const exact = (q) => { fixes.set(q, ''); addSearch(q); go('search', q, true); };
   const WHEN = { day: 1, week: 7, month: 30, year: 365 };
   const SRC = {
-    home: (cat) => (cat === 'fy' || (cat == null && canFy()) ? {
+    home: (cat) => (music && cat == null ? SRC.music() : cat === 'fy' || (cat == null && canFy()) ? {
       title: T('Dla Ciebie'), needs: 'api', chips: homeChips(), chip: 'fy', fy: true, note: T('Propozycje powstają na tym urządzeniu z Twoich subskrypcji, polubionych i filmów oglądanych w tym programie.'), async page(tok) {
         const p = await fyPool(), all = FY.rank({ taste: p.taste, pool: p.pool, popular: p.popular, history: store.get('history', []), no: fyNo(), now: Date.now(), slot: fySlot() }), at = +tok || 0;
         if (!all.length) return SRC.home('').page(tok);
@@ -297,6 +300,7 @@
         if (c && src === this) { this.title = T('Wyniki: „{q}”', { q: c }); this.fixed = q; store.set('sh', store.get('sh', []).filter((x) => x !== q)); addSearch(c); renderHead(); }
       }
       const sp = { part: 'snippet', q: fixes.get(q) || q, type: flt.dur ? 'video' : (flt.type || 'video,channel,playlist'), maxResults: 25, safeSearch: 'moderate', relevanceLanguage: store.get('slang', '') || LANG, regionCode: REGION, pageToken: tok || '' };
+      if (music) sp.topicId = '/m/04rlf'; // w trybie muzyki szukamy muzyki, wykonawców i składanek
       if (flt.dur) sp.videoDuration = flt.dur;
       if (flt.when) sp.publishedAfter = new Date(Date.now() - WHEN[flt.when] * 864e5).toISOString();
       const j = await api('search', sp);
@@ -351,8 +355,27 @@
       const items = (j.items || []).filter((x) => x.contentDetails).map((x) => ({ kind: 'video', id: x.contentDetails.videoId, title: x.snippet.title, ch: x.snippet.channelTitle, chId: id, thumb: best(x.snippet.thumbnails), date: x.contentDetails.videoPublishedAt })).sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
       return { items: await enrich(items), next: j.nextPageToken, films: j.films }; // films: YouTube sam oddzielił Shorts, więc krótki zwykły film (np. 20 sekund) zostaje
     } }),
+    /* Główna w trybie muzyki: rzędy. Historia jest z tego urządzenia, więc pokazuje się także wtedy, gdy YouTube nie odpowiada. */
+    music: () => ({ title: T('Muzyka'), needs: 'api', rows: true, async page() {
+      const h = store.get('history', []), out = [], row = (t, l) => { const seen = new Set(); full(l).filter((x) => x.id && !seen.has(x.id) && seen.add(x.id)).slice(0, 24).forEach((x) => out.push(Object.assign({}, x, { row: T(t) }))); };
+      row('Ostatnio uruchamiane', h); row('Posłuchaj jeszcze raz', h.filter((x) => x.n > 1).sort((a, b) => b.n - a.n));
+      const on = signedIn(), ask = (k, hrs, fn) => kept(k, hrs, fn).then((l) => [l], (e) => [[], e]);
+      const [[hits, bad], [own], [liked], [lists]] = await Promise.all([ask('mhits', 3, async () => (await SRC.home('10').page('')).items),
+        canFy() ? fyPool().then((x) => [FY.rank({ taste: x.taste, pool: x.pool, popular: x.popular, history: h, no: fyNo(), now: Date.now(), slot: fySlot(), cat: '10' })], () => [[]]) : [[]],
+        on ? ask('mliked', 1, async () => (await SRC.liked().page('')).items.filter((x) => x.cat === '10')) : [[]], on ? ask('mlists', 1, async () => (await SRC.playlists().page('')).items) : [[]]]);
+      if (bad && !out.length) throw bad;
+      row('Dla Ciebie', own); row('Popularna muzyka', hits); row('Polubione', liked); row('Twoje playlisty', lists);
+      MOODS.forEach(([n, c]) => { if (n !== 'Disco polo' || LANG === 'pl') out.push({ kind: 'mood', id: 'mood-' + n, title: T(n), c, row: T('Gatunki i nastroje') }); });
+      return { items: out, films: true };
+    } }),
     history: () => ({ title: T('Historia'), local: 'history', note: T('Historia oglądania jest zapisana tylko na tym urządzeniu.'), async page() { return { items: store.get('history', []) }; } }),
   };
+  const MOODS = [['Pop', '#e0457b'], ['Rock', '#b3392f'], ['Hip-hop', '#7a4bd1'], ['Disco polo', '#d9822b'], ['Do tańca', '#1f8f6a'], ['Spokojna muzyka', '#2f6db3'], ['Do auta', '#59616e'], ['Do ćwiczeń', '#c2521b'], ['Muzyka klasyczna', '#8a6d3b'], ['Jazz', '#30507a'], ['Dla dzieci', '#3d9140']];
+  /* lista zapamiętana na kilka godzin: mniej zapytań do YouTube, a gdy nie odpowiada, zostaje poprzednia */
+  async function kept(k, hrs, fn) {
+    const a = store.get(k, null), ok = a && a.lang === LANG && Array.isArray(a.items) && a.at <= Date.now(); if (ok && Date.now() - a.at < hrs * 36e5) return a.items;
+    try { const l = await fn(); store.set(k, { at: Date.now(), lang: LANG, items: l.slice(0, 50).map((x) => Object.assign({}, x, { desc: '' })) }); return l; } catch (e) { if (ok && a.items.length) return a.items; throw e; }
+  }
   SRC.channelVideos = async (id) => { // nowe filmy kanału (do listy „Więcej filmów”)
     const j = await uploads(id, { part: 'snippet,contentDetails', maxResults: 15 });
     return enrich((j.items || []).filter((x) => x.contentDetails).map((x) => ({ kind: 'video', id: x.contentDetails.videoId, title: x.snippet.title, ch: x.snippet.channelTitle, chId: id, thumb: best(x.snippet.thumbnails), date: x.contentDetails.videoPublishedAt })));
@@ -391,7 +414,16 @@
 
   /* ====================== układ ====================== */
   /* serwisy otwierane w oknie programu (własna sesja z zapamiętanym logowaniem); drm = wymaga odtwarzacza z DRM */
-  const SITES = [
+  const SITES = music ? [
+    { id: 'ytmusic', n: 'YouTube Music', u: 'https://music.youtube.com/', c: '#ff0033' },
+    { id: 'spotify', n: 'Spotify', u: 'https://open.spotify.com/', c: '#1db954', drm: 1 },
+    { id: 'tidal', n: 'TIDAL', u: 'https://tidal.com/', c: '#4b5563', drm: 1 },
+    { id: 'deezer', n: 'Deezer', u: 'https://www.deezer.com/', c: '#a238ff', drm: 1 },
+    { id: 'soundcloud', n: 'SoundCloud', u: 'https://soundcloud.com/', c: '#ff5500' },
+    { id: 'apple', n: 'Apple Music', u: 'https://music.apple.com/', c: '#fa2d48', drm: 1 },
+    { id: 'amazon', n: 'Amazon Music', u: 'https://music.amazon.com/', c: '#25d1da', drm: 1 },
+    { id: 'bandcamp', n: 'Bandcamp', u: 'https://bandcamp.com/', c: '#1da0c3' },
+  ] : [
     { id: 'twitch', n: 'Twitch', u: 'https://www.twitch.tv/', c: '#9146ff' },
     { id: 'vimeo', n: 'Vimeo', u: 'https://vimeo.com/', c: '#1ab7ea' },
     { id: 'dailymotion', n: 'Dailymotion', u: 'https://www.dailymotion.com/', c: '#0066dc' },
@@ -933,7 +965,7 @@
   }
   /* Ostatnia lista strony głównej i subskrypcji zostaje na urządzeniu (najwyżej 3 dni), żeby po otwarciu nie czekać na YouTube. */
   const shelf = {
-    key: () => (['home', 'subs', 'channels'].includes(view.name) ? [view.name, view.name === 'home' ? (view.arg == null && canFy() ? 'fy' : view.arg || '') : view.name === 'subs' ? subFolder : '', LANG, REGION, noShorts() ? 1 : 0, store.get('hideSeen', false) ? 1 : 0].join('|') : ''),
+    key: () => (['home', 'subs', 'channels'].includes(view.name) && !src.rows ? [view.name, view.name === 'home' ? (view.arg == null && canFy() ? 'fy' : view.arg || '') : view.name === 'subs' ? subFolder : '', LANG, REGION, noShorts() ? 1 : 0, store.get('hideSeen', false) ? 1 : 0].join('|') : ''),
     get() { const k = this.key(), x = k && store.get('shelf', {})[k]; return x && Array.isArray(x.items) && x.items.length && Date.now() - x.at < 2592e5 && x.at <= Date.now() ? x : null; },
     put() { const k = this.key(); if (!k || !items.length) return; const all = store.get('shelf', {}); delete all[k]; const ks = Object.keys(all); if (ks.length > 7) delete all[ks[0]]; all[k] = { at: Date.now(), items: items.slice(0, 100).map((x) => (x.desc ? Object.assign({}, x, { desc: '' }) : x)), next: items.length <= 100 ? nextTok : null }; store.set('shelf', all); },
   };
@@ -1086,6 +1118,7 @@
     if (x.kind === 'video') go('watch', { id: x.id, list: x.list || null, title: x.title, ch: x.ch, chId: x.chId, thumb: x.thumb });
     else if (x.kind === 'channel') go('channel', x.id);
     else if (x.kind === 'playlist') go('playlist', x.id);
+    else if (x.kind === 'mood') go('search', x.title + ' ' + T('Muzyka').toLowerCase());
   }
 
   /* ====================== historia ====================== */
@@ -1106,9 +1139,11 @@
       store.set('pos', all);
     } catch (e) { /* odtwarzacz niegotowy */ }
   }
+  let tally = ''; // jedno otwarcie to jedno odtworzenie, choć tytuł i kanał dochodzą później
   function addHistory(x) {
-    const l = store.get('history', []).filter((y) => y.id !== x.id);
-    l.unshift(slim(x)); store.set('history', l.slice(0, 300));
+    const old = store.get('history', []), l = old.filter((y) => y.id !== x.id), was = old.find((y) => y.id === x.id);
+    l.unshift(Object.assign(slim(x), { n: Math.max(1, ((was && (was.n || 1)) || 0) + (tally === curKey + x.id ? 0 : 1)) })); // n: ile razy („Posłuchaj jeszcze raz”)
+    store.set('history', l.slice(0, 300)); tally = curKey + x.id;
   }
 
   /* ====================== odtwarzanie ====================== */
@@ -1458,7 +1493,7 @@
     show();
     if (list.length >= 8 || !canApi() || !curVideo.chId) return;
     try { const c = await SRC.channelVideos(curVideo.chId); list = list.concat(c); } catch (e) { /* lista jest dodatkiem */ }
-    try { if (list.length < 12) { popular = popular || (await SRC.home('').page('')).items; list = list.concat(popular); } } catch (e) { /* jw. */ }
+    try { if (list.length < 12) { popular = popular || (await SRC.home(music ? '10' : '').page('')).items; list = list.concat(popular); } } catch (e) { /* jw. */ }
     if (watching() && curVideo.id === id && $('#next') === el) show();
   }
   async function loadComments(tok) {
@@ -1655,7 +1690,7 @@
 
   /* ====================== telewizor ====================== */
   if (tv) TV = window.PakerVideoTv({
-    $, esc, T, ICO, store, clock, LANG, NAME, toast, go, signedIn, signIn, signOut, openSettings, bindCards, fetchMore, playNext, posOf, renderNext, canFy,
+    $, esc, T, ICO, store, clock, LANG, NAME, music, musicFiles: android && !!window.PakerAndroid.musicFiles, openMusicFiles: () => nativeCall('openMusicFiles'), toast, go, signedIn, signIn, signOut, openSettings, bindCards, fetchMore, playNext, posOf, renderNext, canFy,
     suggest, sugItems, exact, voice, ago, day: (d) => DATE.format(d), num: (n) => NUM.format(n),
     search: runSearch, localVideos: deviceVideos, openLocal: () => nativeCall('openLocal'),
     view: () => view, src: () => src || {}, items: () => items, key: () => curKey, more: () => !!nextTok && !loading, busy: () => loading, chInfo: () => chInfo, profile: () => profile, player: () => player, video: () => curVideo, subs: () => subsCache || [],

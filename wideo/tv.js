@@ -19,16 +19,20 @@ window.PakerVideoTv = function (C) {
   const main = $('#main');
 
   /* ---------- menu z lewej ---------- */
-  const RAIL = [['tvs', ICO.search, 'Szukaj'], ['home', ICO.home, 'Główna'], ['subs', ICO.subs, 'Subskrypcje'], ['lib', ICO.folder, 'Biblioteka'],
-    ['home:10', I.music, 'Muzyka'], ['home:20', I.game, 'Gry'], ['home:17', I.sport, 'Sport'], ['home:25', I.news, 'Wiadomości'], ['sites', ICO.grid, 'Serwisy'],
+  const other = (m) => { const q = new URLSearchParams(location.search); if (m) q.set('muzyka', '1'); else q.delete('muzyka'); location.replace('?' + q); }; // filmy i muzyka to jeden program
+  const RAIL = C.music ? [['tvs', ICO.search, 'Szukaj'], ['home', ICO.home, 'Główna'], ['home:10', I.music, 'Popularna muzyka'], ['subs', ICO.subs, 'Subskrypcje'], ['lib', ICO.folder, 'Biblioteka'], ...(C.musicFiles ? [['files', ICO.pl, 'Muzyka z urządzenia']] : []), ['sites', ICO.grid, 'Serwisy'], ['film', I.play, 'Wideo'], ['tvset', ICO.gear, 'Ustawienia']]
+    : [['tvs', ICO.search, 'Szukaj'], ['home', ICO.home, 'Główna'], ['subs', ICO.subs, 'Subskrypcje'], ['lib', ICO.folder, 'Biblioteka'],
+    ['muz', I.music, 'Muzyka'], ['home:20', I.game, 'Gry'], ['home:17', I.sport, 'Sport'], ['home:25', I.news, 'Wiadomości'], ['sites', ICO.grid, 'Serwisy'],
     ...(C.localVideos ? [['local', ICO.pl, 'Filmy z urządzenia']] : []), ['tvset', ICO.gear, 'Ustawienia']];
   const LIB = [['playlists', 'Playlisty'], ['history', 'Historia'], ['liked', 'Polubione']];
   const rail = document.createElement('nav'); rail.id = 'trail'; rail.setAttribute('aria-label', T('Menu'));
-  rail.innerHTML = `<div class="tvlogo"><img src="icon.png" alt=""><span>${esc(C.NAME)}</span></div>` + RAIL.map(([id, ico, l]) => `<button data-r="${id}">${ico}<span>${esc(T(l))}</span></button>`).join('');
+  rail.innerHTML = `<div class="tvlogo"><img src="${C.music ? 'muzyka.png' : 'icon.png'}" alt=""><span>${esc(C.NAME)}</span></div>` + RAIL.map(([id, ico, l]) => `<button data-r="${id}">${ico}<span>${esc(T(l))}</span></button>`).join('');
   document.body.appendChild(rail);
   rail.onclick = (e) => {
     const b = e.target.closest('button'); if (!b) return; const id = b.dataset.r;
     if (id === 'local') { C.openLocal(); return; }
+    if (id === 'files') { C.openMusicFiles(); return; }
+    if (id === 'film' || id === 'muz') { other(id === 'muz'); return; }
     want = 'main'; const [v, a] = id.split(':');
     C.go(v === 'lib' ? (C.signedIn() ? 'playlists' : 'history') : v, a || null);
     if (document.activeElement === b) b.blur();
@@ -47,7 +51,7 @@ window.PakerVideoTv = function (C) {
     if (!e) return false; e.focus({ preventScroll: true }); lastEl = e;
     if (e.closest('.tvw')) { const n = e.closest('#next'); if (n) n.scrollTo({ left: e.offsetLeft - n.offsetLeft - (n.clientWidth - e.offsetWidth) / 2, behavior: 'smooth' }); const t = $('.tvp'); if (t) t.scrollTop = 0; return true; }
     e.scrollIntoView({ block: e.closest('.tvgrid') ? 'center' : 'nearest', inline: 'center', behavior: 'smooth' });
-    const c = e.closest('#grid .card'); if (c) { const i = +c.dataset.i; lastIx[C.key()] = i; if (i >= C.items().length - 8) grow(); }
+    const c = e.closest('#grid .card'); if (c) { const i = +c.dataset.i; lastIx[C.key()] = c.dataset.x || i; if (!c.dataset.x && i >= C.items().length - 8) grow(); }
     return true;
   }
   function start() { // co zaznaczyć, gdy nic nie jest zaznaczone
@@ -55,7 +59,7 @@ window.PakerVideoTv = function (C) {
     if (C.view().name === 'watch') { const w = $('#watch'); return w && focus($('.pover button', w) || (w.classList.contains('on') ? $('#tvPlay') : $('#tvq'))); }
     if (want === 'rail') return focus($('button.on', rail) || $('button', rail));
     if (C.view().name === 'tvs') return focus($('.tvkb button'));
-    const cards = $$('#grid .card'), i = lastIx[C.key()];
+    const cards = $$('#grid .card'), was = lastIx[C.key()], i = typeof was === 'string' ? cards.findIndex((x) => x.dataset.x === was) : was;
     return focus((i != null && cards[i]) || cards[0] || $('#grid .btn.pri') || list(main).find((x) => !x.closest('.tvtabs')) || (C.busy() ? null : list(main)[0]));
   }
   function next(a, dx, dy, l) {
@@ -119,12 +123,13 @@ window.PakerVideoTv = function (C) {
     const h = $('#lh'); if (!h) return; paintRail(); const v = C.view(), src = C.src(), ch = C.chInfo(), lib = LIB.some((x) => x[0] === v.name);
     const cat = v.name === 'home' && v.arg && RAIL.find((x) => x[0] === 'home:' + v.arg);
     const tabs = lib ? LIB : v.name === 'home' && !cat && C.canFy() ? [['home:fy', 'Dla Ciebie'], ['home:', 'Na czasie']] : v.name === 'subs' || v.name === 'channels' ? [['subs', 'Najnowsze filmy'], ['channels', 'Kanały']] : null;
-    h.className = 'lh'; h.innerHTML = `${ch && ch.thumb ? `<img class="cav" src="${esc(ch.thumb)}" alt="">` : ''}<h2>${esc(ch ? ch.title : cat ? T(cat[2]) : v.name === 'home' ? T('Główna') : lib ? T('Biblioteka') : src.title)}</h2>`
+    h.className = 'lh'; h.innerHTML = `${ch && ch.thumb ? `<img class="cav" src="${esc(ch.thumb)}" alt="">` : ''}<h2>${esc(ch ? ch.title : cat ? T(cat[2]) : v.name === 'home' ? T(C.music ? 'Muzyka' : 'Główna') : lib ? T('Biblioteka') : src.title)}</h2>`
       + (tabs ? `<div class="tvtabs">${tabs.map(([id, l]) => `<button data-t="${id}" class="${v.name === id || (v.name === 'home' && id === (src.fy ? 'home:fy' : 'home:')) ? 'on' : ''}">${esc(T(l))}</button>`).join('')}</div>` : '')
       + (src.fixed ? `<div class="tvtabs"><button data-exact>${esc(T('Szukaj dokładnie: „{q}”', { q: src.fixed }))}</button></div>` : '')
       + (src.playAll ? `<div class="tvtabs"><button data-all>${esc(T('Odtwórz wszystko'))}</button></div>` : '');
+    if (src.rows) h.insertAdjacentHTML('beforeend', `<div class="tvtabs tvtop"><button data-find>${ICO.search}<span>${esc(T('Szukaj'))}</span></button>${C.voice ? `<button data-mic aria-label="${esc(T('Szukaj głosem'))}">${ICO.mic}</button>` : ''}</div>`);
     h.onclick = (e) => {
-      const b = e.target.closest('button'); if (!b) return;
+      const b = e.target.closest('button'); if (!b) return; if (b.dataset.find != null) { C.go('tvs'); return; } if (b.dataset.mic != null) { C.voice.open(); return; }
       if (b.dataset.exact != null) { C.exact(src.fixed); return; }
       if (b.dataset.t) { const [w, x] = b.dataset.t.split(':'); C.go(w, x == null ? null : x, true); const n = $(`#lh [data-t="${b.dataset.t}"]`); if (n) focus(n); } else { const f = C.items().find((x) => x.kind === 'video'); if (f) C.go('watch', { id: f.id, list: src.playAll, title: f.title, ch: f.ch, chId: f.chId, thumb: f.thumb }); }
     };
@@ -135,14 +140,22 @@ window.PakerVideoTv = function (C) {
     const l = own ? [when, when && C.day(d), x.views ? '▷ ' + C.num(x.views) : ''] : [when, x.ch]; const t = l.filter(Boolean).join(' · ') || x.ch; return t ? `<small>${esc(t)}</small>` : '';
   }
   function card(x, i) {
+    if (x.kind === 'mood') return `<div class="card mood" data-i="${i}" tabindex="0" style="--mc:${x.c}"><div class="th"><b>${esc(x.title)}</b></div></div>`;
     const pp = x.kind === 'video' ? C.posOf(x.id) : null;
     const badge = x.kind === 'video' ? (x.live ? `<i class="dur live">${esc(T('NA ŻYWO'))}</i>` : x.dur ? `<i class="dur">${esc(x.dur)}</i>` : '') : x.kind === 'playlist' ? `<i class="dur">${ICO.pl}${x.count != null ? ' ' + x.count : ''}</i>` : '';
     return `<div class="card ${x.kind}" data-i="${i}" tabindex="0"><div class="th">${x.thumb ? `<img loading="lazy" src="${esc(x.thumb)}" alt="">` : ''}${badge}${pp ? `<i class="pg"><u style="width:${Math.min(100, Math.round(pp[0] / pp[1] * 100))}%"></u></i>` : ''}</div><b>${esc(x.title)}</b>${sub(x)}</div>`;
   }
+  /* muzyka: rzędy przewijane w bok, w każdym następne utwory grają z tego samego rzędu */
+  function rows(g) {
+    const l = []; C.items().forEach((x) => { const r = l[l.length - 1]; if (r && r[0].row === x.row) r.push(x); else l.push([x]); });
+    g.innerHTML = ''; l.forEach((r) => { const s = document.createElement('section'); s.innerHTML = `<h3>${esc(r[0].row)}</h3><div class="tvstrip">${r.map(card).join('')}</div>`; $$('.card', s).forEach((c, i) => { c.dataset.x = r[0].row + '|' + r[i].id; }); C.bindCards(s, () => r); g.appendChild(s); });
+    if (!over() && !rail.contains(document.activeElement)) start();
+  }
   let growing = false;
   async function grow() { if (growing || !C.more()) return; growing = true; const n = C.items().length; try { if (await C.fetchMore()) grid(n); } finally { growing = false; } }
   function grid(from) {
-    const g = $('#main > #grid'); if (!g) return; paintRail(); g.classList.add('tvgrid');
+    const g = $('#main > #grid'); if (!g) return; paintRail(); g.classList.add('tvgrid'); g.classList.toggle('tvrows', !!C.src().rows);
+    if (C.src().rows) { rows(g); return; }
     if (!from) { g.innerHTML = ''; C.bindCards(g, C.items); }
     g.insertAdjacentHTML('beforeend', C.items().slice(from || 0).map((x, k) => card(x, (from || 0) + k)).join(''));
     if (!from && !over() && !rail.contains(document.activeElement) && !(document.activeElement && document.activeElement.closest('.tvtabs'))) { start(); const a = document.activeElement; if (a && a.closest('.tvgrid')) a.scrollIntoView({ block: 'center' }); }

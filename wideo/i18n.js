@@ -6,8 +6,22 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   const NAMES = {"pl": "Polski", "en": "English", "de": "Deutsch", "fr": "Français", "es": "Español", "it": "Italiano", "pt": "Português", "nl": "Nederlands", "cs": "Čeština", "sk": "Slovenčina", "uk": "Українська", "ru": "Русский", "tr": "Türkçe", "zh": "中文"};
   const APP_NAMES = {"pl": "Całe Twoje Wideo by Paker", "en": "All Your Video by Paker", "de": "Alle Ihre Videos by Paker", "fr": "Toutes vos vidéos by Paker", "es": "Todos tus vídeos by Paker", "it": "Tutti i tuoi video by Paker", "pt": "Todos os seus vídeos by Paker", "nl": "Al uw video’s by Paker", "cs": "Všechna vaše videa by Paker", "sk": "Všetky vaše videá by Paker", "uk": "Усі ваші відео by Paker", "ru": "Все ваши видео by Paker", "tr": "Tüm Videolarınız by Paker", "zh": "您的全部视频 by Paker"};
+  const MUSIC_NAMES = {"pl": "Cała Twoja Muzyka by Paker", "en": "All Your Music by Paker", "de": "Ihre ganze Musik by Paker", "fr": "Toute votre musique by Paker", "es": "Toda tu música by Paker", "it": "Tutta la tua musica by Paker", "pt": "Toda a sua música by Paker", "nl": "Al uw muziek by Paker", "cs": "Všechna vaše hudba by Paker", "sk": "Všetka vaša hudba by Paker", "uk": "Уся ваша музика by Paker", "ru": "Вся ваша музыка by Paker", "tr": "Tüm Müziğiniz by Paker", "zh": "您的全部音乐 by Paker"};
   const CODES = ["en", "de", "fr", "es", "it", "pt", "nl", "cs", "sk", "uk", "ru", "tr", "zh"];
   const D = {
+    "Muzyka z urządzenia": ["Music on this device", "Musik auf diesem Gerät", "Musique sur cet appareil", "Música de este dispositivo", "Musica su questo dispositivo", "Música neste dispositivo", "Muziek op dit apparaat", "Hudba v zařízení", "Hudba v zariadení", "Музика з пристрою", "Музыка с устройства", "Bu cihazdaki müzik", "本设备上的音乐"],
+    "Ostatnio uruchamiane": ["Recently played", "Zuletzt gespielt", "Écoutés récemment", "Reproducido recientemente", "Ascoltati di recente", "Tocadas recentemente", "Onlangs afgespeeld", "Naposledy přehrávané", "Naposledy prehrávané", "Нещодавно відтворені", "Недавно прослушанные", "Son çalınanlar", "最近播放"],
+    "Posłuchaj jeszcze raz": ["Listen again", "Noch einmal anhören", "Réécouter", "Volver a escuchar", "Ascolta di nuovo", "Ouvir novamente", "Opnieuw luisteren", "Poslechnout znovu", "Vypočuť znova", "Послухати ще раз", "Послушать ещё раз", "Tekrar dinle", "再听一遍"],
+    "Popularna muzyka": ["Popular music", "Beliebte Musik", "Musique populaire", "Música popular", "Musica popolare del momento", "Música em alta", "Populaire muziek", "Oblíbená hudba", "Obľúbená hudba", "Популярна музика", "Популярная музыка", "Popüler müzik", "热门音乐"],
+    "Twoje playlisty": ["Your playlists", "Ihre Playlists", "Vos playlists", "Tus listas", "Le tue playlist", "Suas playlists", "Uw afspeellijsten", "Vaše playlisty", "Vaše playlisty", "Ваші плейлисти", "Ваши плейлисты", "Oynatma listeleriniz", "您的播放列表"],
+    "Gatunki i nastroje": ["Genres and moods", "Genres und Stimmungen", "Genres et ambiances", "Géneros y estados de ánimo", "Generi e atmosfere", "Gêneros e climas", "Genres en sferen", "Žánry a nálady", "Žánre a nálady", "Жанри та настрої", "Жанры и настроения", "Türler ve ruh halleri", "流派与心情"],
+    "Wideo": ["Video", "Video", "Vidéo", "Vídeo", "Video", "Vídeo", "Video", "Video", "Video", "Відео", "Видео", "Video", "视频"],
+    "Do tańca": ["Dance", "Zum Tanzen", "Pour danser", "Para bailar", "Da ballare", "Para dançar", "Om te dansen", "K tanci", "Na tanec", "Для танців", "Для танцев", "Dans", "舞曲"],
+    "Spokojna muzyka": ["Relaxing", "Entspannung", "Détente", "Relajante", "Rilassante", "Relaxante", "Rustig", "Na uklidnění", "Na upokojenie", "Спокійна", "Спокойная", "Sakin", "放松"],
+    "Do auta": ["For the car", "Fürs Auto", "En voiture", "Para el coche", "In auto", "Para o carro", "Voor in de auto", "Do auta", "Do auta", "В авто", "В машину", "Araba için", "车载"],
+    "Do ćwiczeń": ["Workout", "Zum Sport", "Pour le sport", "Para entrenar", "Per allenarsi", "Para treinar", "Voor het sporten", "Na cvičení", "Na cvičenie", "Для тренувань", "Для тренировок", "Spor için", "健身"],
+    "Muzyka klasyczna": ["Classical", "Klassik", "Classique", "Clásica", "Classica", "Clássica", "Klassiek", "Klasická", "Klasická", "Класична", "Классическая", "Klasik", "古典"],
+    "Dla dzieci": ["For kids", "Für Kinder", "Pour enfants", "Para niños", "Per bambini", "Infantil", "Voor kinderen", "Pro děti", "Pre deti", "Для дітей", "Для детей", "Çocuklar için", "儿童"],
     "Szybkość odtwarzania": ["Playback speed", "Wiedergabegeschwindigkeit", "Vitesse de lecture", "Velocidad de reproducción", "Velocità di riproduzione", "Velocidade de reprodução", "Afspeelsnelheid", "Rychlost přehrávání", "Rýchlosť prehrávania", "Швидкість відтворення", "Скорость воспроизведения", "Oynatma hızı", "播放速度"],
     "Odtwarzanie w pętli": ["Loop video", "Video wiederholen", "Lire en boucle", "Reproducir en bucle", "Ripeti video", "Repetir vídeo", "Video herhalen", "Přehrávat ve smyčce", "Prehrávať v slučke", "Повторювати відео", "Повторять видео", "Videoyu döngüye al", "循环播放"],
     "Oświetlenie kinowe": ["Ambient lighting", "Kinobeleuchtung", "Éclairage cinéma", "Iluminación de cine", "Illuminazione cinema", "Iluminação de cinema", "Bioscoopverlichting", "Kinové osvětlení", "Kinové osvetlenie", "Кінопідсвітка", "Киноподсветка", "Sinema ışığı", "影院灯光"],
@@ -209,5 +223,5 @@
       return s;
     };
   }
-  return { NAMES, CODES, D, APP_NAMES, pick, translator };
+  return { NAMES, CODES, D, APP_NAMES, MUSIC_NAMES, pick, translator };
 });
