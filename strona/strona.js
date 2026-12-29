@@ -84,7 +84,7 @@ function program(D,V){
   function sec(id,title,kids,at){ var s=el('section','',[el('h2','',title)].concat(kids)); s.id=id; var a=link('#'+id,'',title); if(at){ body.insertBefore(s,at); side.insertBefore(a,side.querySelector('[href="#'+at.id+'"]')); } else { body.append(s); side.append(a); } var pair=[s,a]; a.onclick=function(){ picked=pair; }; secs.push(pair); return s; }
   /* opis */
   var d=tx(app.description), ab=tx(app.about), desc=sec('opis',t('desc'),[el('p','lead',d)].concat(ab&&ab!==d?[el('p','',ab)]:[]));
-  var I=window.PROGRAM_INFO&&PROGRAM_INFO[lang];   // dłuższy opis z scripts/opisy.txt
+  var I=window.PROGRAM_INFO&&(PROGRAM_INFO[lang]||PROGRAM_INFO.en);   // dłuższy opis z scripts/opisy.txt
   if(I){ if(I.can.length) desc.append(el('h3','',t('can')),el('ul','feats',I.can.map(function(x){return el('li','',x);}))); if(I.know.length) desc.append(el('h3','',t('know')),el('ul','know',I.know.map(function(x){return el('li','',x);}))); }
   /* pobieranie */
   var kids=[], get=el('div','get'); F.now.forEach(function(f){ get.append(row(f,f===first&&me!=='mac')); });
@@ -105,6 +105,7 @@ function program(D,V){
   if(sim.firstChild) sec('podobne',t('more'),[sim]);
   main.replaceChildren(link(here+'#'+tabOf(app.section),'back',[ic('back'),t('all')]),top,el('div','cols',[side,body]));
   var picked=null;   // po kliknięciu w menu zaznaczenie zostaje na wybranym punkcie
+  if(app.id==='tv-samsung-lg'){ var tv=el('div','get'); [['radio','radio-tv/'],['iptv','iptv-tv/'],['video','wideo-tv/']].forEach(function(x){ var a=D.apps.find(function(z){return z.id===x[0];}); if(a) tv.append(row(['web',short(a),'Samsung · LG',here+x[1]])); }); sec('jak',t('howTo'),[tv],help); }   // każda ma własną instrukcję instalacji
   function spy(){ var y=innerWidth<=820?150:120, cur=secs[0]; secs.slice().sort(function(a,b){return a[0].offsetTop-b[0].offsetTop;}).forEach(function(s){ if(s[0].getBoundingClientRect().top<=y) cur=s; });
     if(innerHeight+scrollY>=root.scrollHeight-4) cur=secs.slice().sort(function(a,b){return b[0].offsetTop-a[0].offsetTop;})[0];
     if(picked) cur=picked;

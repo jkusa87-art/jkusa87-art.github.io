@@ -62,6 +62,15 @@ def details():
     return out
 
 
+def translated(info):
+    """Pozostałe języki z scripts/opisy/<język>.json ({angielskie zdanie: tłumaczenie}); brakujące albo zmienione zdanie jest po angielsku."""
+    for file in sorted((ROOT / "scripts/opisy").glob("*.json")):
+        words = json.loads(file.read_text("utf-8"))
+        for item in info.values():
+            item[file.stem] = {k: [words.get(x, x) for x in item["en"][k]] for k in ("can", "know")}
+    return info
+
+
 def page(kind, title, description, path, body, versions, image="img/paker.png", extra="", attrs="", data=None):
     script = lambda f: f'<script src="/strona/{f}?v={versions[f]}"></script>'
     ld = f'\n<script type="application/ld+json">{json.dumps(data, ensure_ascii=False).replace("<", chr(92) + "u003c")}</script>' if data else ""
@@ -101,7 +110,7 @@ def program(app, info, address, versions):
 
 def build(data):
     """→ {ścieżka: treść} wszystkich tworzonych plików."""
-    apps, known, info, out = data["apps"], addresses(data["apps"]), details(), {}
+    apps, known, info, out = data["apps"], addresses(data["apps"]), translated(details()), {}
     programs = [a for a in apps if not a.get("game")]
     unknown = set(info) - {a["id"] for a in programs}
     if unknown:
