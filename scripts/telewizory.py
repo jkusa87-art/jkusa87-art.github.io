@@ -2,7 +2,7 @@
 Pliki *-LG.ipk i *-Samsung.wgt budują repozytoria programów (tv/build.js); numery wersji poprawia się w APPS."""
 import json, re
 from pathlib import Path
-APPS = {"radio-tv": ("Radio", "1.9.41", "radio"), "iptv-tv": ("IPTV", "2.12.1", "iptv")}  # folder: nazwa plików, wersja, ikona
+APPS = {"radio-tv": ("Radio", "1.9.41", "radio"), "iptv-tv": ("IPTV", "2.12.3", "iptv")}  # folder: nazwa plików, wersja, ikona
 R = Path(__file__).resolve().parents[1]
 L = "pl en de fr es it pt nl cs sk uk ru tr zh".split()
 T = {

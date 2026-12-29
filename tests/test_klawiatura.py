@@ -42,6 +42,16 @@ with sync_playwright() as pw:
     p.focus('#n'); p.keyboard.press('Enter'); go(p, 'c4'); go(p, 'c.'); go(p, 'c5'); eq(val(p, 'n'), '4.5'); p.keyboard.press('Escape'); p.wait_for_timeout(100)
     p.focus('#m'); p.keyboard.press('Enter'); [go(p, 'cb') for _ in range(5)]; eq(val(p, 'm'), 'bbb'); go(p, 'clr'); eq(val(p, 'm'), ''); p.keyboard.press('Escape'); p.wait_for_timeout(100)
     p.focus('#t'); p.keyboard.press('Enter'); go(p, 'ca'); go(p, 'nl'); go(p, 'cb'); eq(val(p, 't'), 'a\nb'); p.keyboard.press('Escape'); p.wait_for_timeout(100)
+    # kursor: kasowanie i dopisywanie w środku tekstu, w obu układach; długość pola nadal pilnowana
+    for q in (0, None):
+        z = start(q=q); z.evaluate("q.value='http://serwwer.pl/lista'"); z.focus('#q'); z.keyboard.press('Enter'); [go(z, 'lt') for _ in range(11)]; go(z, 'del'); eq(val(z, 'q'), 'http://serwer.pl/lista'); go(z, 'ca'); go(z, 'cb'); eq(val(z, 'q'), 'http://serwaber.pl/lista')
+        [go(z, 'lt') for _ in range(40)]; go(z, 'del'); go(z, 'cc'); eq(val(z, 'q'), 'chttp://serwaber.pl/lista'); [go(z, 'rt') for _ in range(40)]; go(z, 'cd'); eq(val(z, 'q'), 'chttp://serwaber.pl/listad'); eq(z.evaluate(f"{KEY}.shadowRoot.querySelector('.q').textContent"), 'chttp://serwaber.pl/listad')
+        z.keyboard.press('Escape'); z.evaluate("q.value='http://'+'bardzo-dlugi-adres.'.repeat(8)+'pl/lista.m3u'"); z.wait_for_timeout(100); z.focus('#q'); z.keyboard.press('Enter')
+        for n in (0, 60, 200):
+            for _ in range(n): z.keyboard.press('Enter') if sel(z) == 'lt' else go(z, 'lt')
+            assert z.evaluate(f"(()=>{{const r={KEY}.shadowRoot,a=r.querySelector('.q u').getBoundingClientRect(),b=r.querySelector('.q').getBoundingClientRect();return a.left>=b.left&&a.right<=b.right-20}})()"), ('kursor poza paskiem', q, n)
+            if SHOT: z.screenshot(path=f'{SHOT}/kursor-{q}-{n}.png')
+        z.keyboard.press('Escape'); z.wait_for_timeout(100); z.focus('#m'); z.keyboard.press('Enter'); [go(z, 'cb') for _ in range(3)]; go(z, 'lt'); go(z, 'cc'); eq(val(z, 'm'), 'bbb'); go(z, 'del'); go(z, 'cc'); eq(val(z, 'm'), 'bcb')
     p.focus('#off'); p.keyboard.press('Enter'); assert not is_open(p)
     # prawdziwa klawiatura: Enter zostaje dla programu
     p.focus('#q'); p.keyboard.type('z'); p.keyboard.press('Enter'); assert not is_open(p); assert p.evaluate('log.slice(-2)')[0].startswith('enter:')
@@ -70,7 +80,7 @@ with sync_playwright() as pw:
     # domyślny układ jak w telefonie: cztery rzędy, cyfry i znaki na osobnych stronach, polskie litery
     p = start(q=None); p.evaluate("document.body.style.background='#bfe3ff'"); p.focus('#q'); p.keyboard.press('Enter'); eq(sel(p), 'ca'); eq(p.evaluate(f"[...{KEY}.shadowRoot.querySelectorAll('.r')].map(r=>r.textContent)")[:3], ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'])
     if SHOT: p.screenshot(path=SHOT + '/q-abc.png')
-    eq(p.evaluate(f"[...{KEY}.shadowRoot.querySelectorAll('.h button')].slice(1).map(r=>r.textContent).join('')"), 'ąćęłńóśźż'); eq(p.evaluate(f"[...{KEY}.shadowRoot.querySelectorAll('.r:last-child button')].map(r=>r.getAttribute('data-k'))"), ['set', 'emo', 'c,', 'c ', 'c.', 'go'])
+    eq(p.evaluate(f"[...{KEY}.shadowRoot.querySelectorAll('.h button')].slice(1).map(r=>r.textContent).join('')"), 'ąćęłńóśźż'); eq(p.evaluate(f"[...{KEY}.shadowRoot.querySelectorAll('.r:last-child button')].map(r=>r.getAttribute('data-k'))"), ['set', 'emo', 'c,', 'c ', 'c.', 'lt', 'rt', 'go'])
     go(p, 'up'); go(p, 'cp'); go(p, 'cs'); go(p, 'cż'); go(p, 'c '); go(p, 'set'); go(p, 'c4'); go(p, 'c@')
     if SHOT: p.screenshot(path=SHOT + '/q-123.png')
     go(p, 'set'); go(p, 'c€'); go(p, 'abc'); go(p, 'c.'); go(p, 'cl'); go(p, 'del'); eq(val(p, 'q'), 'Psż 4@€.')
