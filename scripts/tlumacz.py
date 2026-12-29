@@ -10,7 +10,7 @@ LANGS = "de fr es it pt nl cs sk uk ru tr zh".split()
 OUT = strona.ROOT / "scripts/opisy"
 MODEL, REVISION, TOKENS = "santhosh/madlad400-3b-ct2", "c32ad0cf118807ea6258d14be137547155842723", "google/madlad400-3b-mt"
 NAMES = re.compile(r"\b(?:[A-Z]{2,}[A-Z0-9/.-]*|[A-Z][a-z]+[A-Z]\w*|Windows|Android|Linux|Excel|Netflix|Spotify|Discord|Telegram|Dropbox|Epson|Canon|Brother|Xbox|Paker|Gmail|Google|Teams|Zoom|Twitch|Microsoft|Defender)\b")
-FREE = {"AI", "PDF", "PIN", "USB", "TV", "TVs", "CD", "CDs", "DVD", "DVDs", "GIFs", "SMS", "ID", "SSD", "SSDs", "RAM", "IP"}
+FREE = {"AI", "PDF", "PIN", "USB", "TV", "TVs", "CD", "CDs", "DVD", "DVDs", "GIFs", "SMS", "ID", "SSD", "SSDs", "RAM", "IP", "MB", "GB"}
 
 
 def sentences(text):
@@ -76,6 +76,8 @@ def main():
             done = {}
             for p, r in zip(parts, res):  # pierwsza z sześciu propozycji, która przechodzi kontrolę
                 tries = [tidy(l, sp.decode(h).strip()) for h in r.hypotheses]
+                # gdy model dopisał coś po dobrym zdaniu, bierzemy samo pierwsze zdanie
+                tries += [re.split(r"(?<=[a-zà-ÿа-яіїєґčďěňřšťůžľĺŕığşçöü)\u4e00-\u9fff][.?!。？！])\s*(?=[^\s.)”»])", x)[0] for x in tries]
                 done[p] = next((x for x in tries if not fault(p, x)), tries[0])
             for x, v in split.items():
                 out = ("" if l == "zh" else " ").join(done[p] for p in v)
