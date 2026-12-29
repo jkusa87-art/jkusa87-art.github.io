@@ -1164,7 +1164,8 @@
         "zh": "Windows · Android · Linux · 网页版"
       },
       "downloads": {
-        "linux": "QR-Linux.AppImage"
+        "linux": "QR-Linux.AppImage",
+        "windows-old": "QR-Windows7.exe"
       },
       "anim": "https://jkusa87-art.github.io/img/qr-anim.webp",
       "section": "narzedzia"
@@ -7586,7 +7587,8 @@
         "zh": "Windows · Android · Linux · 网页版"
       },
       "downloads": {
-        "linux": "Backup-Linux.AppImage"
+        "linux": "Backup-Linux.AppImage",
+        "windows-old": "Backup-Windows7.exe"
       },
       "category": "narzedzia",
       "section": "pliki",
@@ -7904,7 +7906,8 @@
         "zh": "Windows · Android · Linux · 网页版"
       },
       "downloads": {
-        "linux": "Speedtest-Linux.AppImage"
+        "linux": "Speedtest-Linux.AppImage",
+        "windows-old": "Speedtest-Windows7.exe"
       },
       "category": "narzedzia",
       "section": "siec",
