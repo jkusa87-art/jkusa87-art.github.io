@@ -964,7 +964,8 @@
         "zh": "Windows · Linux"
       },
       "downloads": {
-        "linux": "DiskTools-Linux.AppImage"
+        "linux": "DiskTools-Linux.AppImage",
+        "windows-old": "DiskTools-Windows7.exe"
       },
       "anim": "https://jkusa87-art.github.io/img/disk-tools-anim.webp",
       "section": "sprzet"
