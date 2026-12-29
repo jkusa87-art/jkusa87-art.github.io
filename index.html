@@ -612,6 +612,7 @@ footer strong{margin-right:auto}
     } else {
       box.appendChild(getBox(app,os,files,pf));
       if(app.guide) button(links,local(app.guide)+'&lang='+lang,t('howTo'));
+      if(app.id==='radio') button(links,'./radio-tv/','Samsung · LG TV');   // osobna strona z instrukcją instalacji
       if(app.repo){ var g=button(links,GH+app.repo+'/releases/latest','GitHub'); g.title=t('allPlatforms'); }
       // „-Windows7.exe”: osobne wydanie 32-bitowe od Windows 7; przeglądarka ma swoje, od Windows XP
       [['windows-portable','Portable'],['windows-old',/-Windows7\.exe$/.test((files['windows-old']||{}).name)?'Windows 7–8.1 · 32-bit':'Windows XP–8'],['windows-old-portable','Windows XP–8 Portable']].forEach(function(x){
