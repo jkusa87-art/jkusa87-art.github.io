@@ -2329,6 +2329,9 @@
       "guide": "https://pakersoft.com/pomoc/?app=battery-info",
       "repo": "jkusa87-art/Battery-Info-by-Paker",
       "asset": "BatteryInfo-Windows.exe",
+      "downloads": {
+        "windows-old": "BatteryInfo-Windows7.exe"
+      },
       "silentArgs": "/S",
       "uninstallKey": "PakerBatteryInfo",
       "exe": "Battery Info by Paker.exe",
@@ -2874,6 +2877,9 @@
       "guide": "https://pakersoft.com/pomoc/?app=gamepad-calibration",
       "repo": "jkusa87-art/Gamepad-Calibration-by-Paker",
       "asset": "GamepadCalibration-Windows.exe",
+      "downloads": {
+        "windows-old": "GamepadCalibration-Windows7.exe"
+      },
       "silentArgs": "/S",
       "uninstallKey": "PakerGamepad",
       "exe": "Gamepad Calibration by Paker.exe",
@@ -7321,7 +7327,8 @@
       "repo": "jkusa87-art/IMEI-by-Paker",
       "asset": "IMEI-Windows.exe",
       "downloads": {
-        "linux": "IMEI-Linux.AppImage"
+        "linux": "IMEI-Linux.AppImage",
+        "windows-old": "IMEI-Windows7.exe"
       },
       "silentArgs": "/S",
       "uninstallKey": "PakerIMEI",
@@ -8217,7 +8224,8 @@
         "zh": "Windows · Android · Linux · 网页版"
       },
       "downloads": {
-        "linux": "Monitor-Linux.AppImage"
+        "linux": "Monitor-Linux.AppImage",
+        "windows-old": "Monitor-Windows7.exe"
       },
       "category": "narzedzia",
       "section": "sprzet",
