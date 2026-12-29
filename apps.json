@@ -7813,6 +7813,7 @@
         "tr": "Disklerden, USB belleklerden ve hafıza kartlarından silinen dosyaları kurtarır (test sürümü). Programı dosyalarınızın kaybolduğu diske kurmayın.",
         "zh": "从磁盘、U 盘和存储卡恢复已删除的文件（测试版）。请勿将程序安装到丢失文件的磁盘上。"
       },
+      "guide": "https://pakersoft.com/pomoc/?app=file-recovery",
       "repo": "jkusa87-art/File-Recovery-by-Paker",
       "asset": "FileRecovery-Windows.exe",
       "silentArgs": "/S",
