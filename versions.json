@@ -93,6 +93,14 @@
     "linux": "https://github.com/jkusa87-art/File-Manager-AI-by-Paker/releases/download/v0.15.0/FileManager-Linux.AppImage"
    }
   },
+  "file-recovery": {
+   "version": "0.9.1",
+   "files": {
+    "windows7": "https://github.com/jkusa87-art/File-Recovery-by-Paker/releases/download/v0.9.1/FileRecovery-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/File-Recovery-by-Paker/releases/download/v0.9.1/FileRecovery-Windows.exe",
+    "linux": "https://github.com/jkusa87-art/File-Recovery-by-Paker/releases/download/v0.9.1/FileRecovery-Linux.AppImage"
+   }
+  },
   "gamepad-calibration": {
    "version": "0.4.24",
    "files": {
@@ -131,13 +139,13 @@
    }
   },
   "iptv": {
-   "version": "2.12.2",
+   "version": "2.13.0",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.12.2/IPTV-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.12.2/IPTV-Windows.exe",
-    "android": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.12.2/IPTV-Android.apk",
-    "linux": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.12.2/IPTV-Linux.AppImage",
-    "mac": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.12.2/IPTV-macOS-AppleSilicon.dmg"
+    "windows7": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.13.0/IPTV-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.13.0/IPTV-Windows.exe",
+    "android": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.13.0/IPTV-Android.apk",
+    "linux": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.13.0/IPTV-Linux.AppImage",
+    "mac": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.13.0/IPTV-macOS-AppleSilicon.dmg"
    }
   },
   "keyboard": {
