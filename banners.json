@@ -785,6 +785,36 @@
         "linux",
         "web"
       ]
+    },
+    {
+      "id": "file-recovery",
+      "title": "File Recovery by Paker",
+      "titles": {
+        "pl": "Odzyskiwanie plików by Paker",
+        "en": "File Recovery by Paker",
+        "de": "Dateiwiederherstellung by Paker",
+        "fr": "Récupération de fichiers by Paker",
+        "es": "Recuperación de archivos by Paker",
+        "it": "Recupero file by Paker",
+        "pt": "Recuperação de arquivos by Paker",
+        "nl": "Bestandsherstel by Paker",
+        "cs": "Obnova souborů by Paker",
+        "sk": "Obnova súborov by Paker",
+        "uk": "Відновлення файлів by Paker",
+        "ru": "Восстановление файлов by Paker",
+        "tr": "Dosya Kurtarma by Paker",
+        "zh": "文件恢复 by Paker"
+      },
+      "text": {
+        "pl": "",
+        "en": ""
+      },
+      "icon": "banner/file-recovery.png",
+      "url": "https://pakersoft.com/?app=file-recovery#pliki",
+      "platforms": [
+        "windows",
+        "linux"
+      ]
     }
   ]
 }
