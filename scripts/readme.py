@@ -58,6 +58,17 @@ def shield(label, message, color):
     return f"https://img.shields.io/badge/{q(label)}-{q(message)}-{color}?style=for-the-badge"
 
 
+def warning(lang, android):
+    """Uczciwa informacja o ostrzeżeniach przy instalacji i odnośnik do strony, która je wyjaśnia."""
+    pl = lang == "pl"
+    o = ""
+    if android:
+        o = ("Android (Google Play Protect) też może ostrzec, bo ten plik pobierasz spoza sklepu Google Play. " if pl
+             else "Android (Google Play Protect) may also show a warning, because this file does not come from the Google Play store. ")
+    return o + (f"Jeśli komunikat mówi wprost o wirusie, nie instaluj programu i napisz do nas. **[Masz ostrzeżenie albo problem? Zajrzyj tutaj]({SITE}ostrzezenie/)**." if pl
+                else f"If the message clearly says it is a virus, do not install the program and write to us. **[Got a warning or a problem? Look here]({SITE}ostrzezenie/?lang=en)**.")
+
+
 def block(repo, app, lang, down, folder, sums):
     has = lambda f: (folder / f).is_file()
     lic = "LICENSE" if has("LICENSE") else "LICENSE.txt"
@@ -95,6 +106,7 @@ def block(repo, app, lang, down, folder, sums):
         o += [f"| **{a if pl else b}** | [`{n}`]({u}) |" for _, a, b, n, u in down]
         if any(d[0] == "windows" for d in down):
             o += ["", T("Windows może pokazać ostrzeżenie SmartScreen, bo pliki nie mają płatnego podpisu cyfrowego." + (" Sumy kontrolne są w pliku `SHA256SUMS.txt` przy wydaniu." if sums else ""), "Windows may show a SmartScreen warning because the files have no paid digital signature." + (" Checksums are in `SHA256SUMS.txt` next to the release." if sums else ""))]
+        o += ["", warning(lang, any(d[0] == "android" for d in down))]
     else:
         o += [T("Nie ma jeszcze gotowego wydania.", "There is no finished release yet.")]
     if app.get("web"):
