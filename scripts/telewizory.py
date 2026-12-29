@@ -156,7 +156,7 @@ build("radio-tv", T); build("iptv-tv", iptv()); build("wideo-tv", wideo())
 
 def razem():  # pakersoft.com/tv-samsung-lg: wszystkie trzy programy razem; tu prowadzi pozycja „tv-samsung-lg” z katalogu Menedżera
     A_ = {a["id"]: a for a in json.loads((R / "apps.json").read_text("utf-8"))["apps"]}; me = A_["tv-samsung-lg"]; order = [("radio", "radio-tv"), ("iptv", "iptv-tv"), ("video", "wideo-tv")]
-    X = {"title": me["names"], "desc": me["description"], "atv": {l: re.sub(r"\{ATV\}", '<a href="../tv/">pakersoft.com/tv</a>', x) for l, x in zip(L, T["atv"])}}
+    X = {"title": me["names"], "desc": me["description"], "atv": {l: re.sub(r"\{ATV\}", '<a href="../tv/">pakersoft.com/tv</a> (Downloader: <b>9702075</b>)', x) for l, x in zip(L, T["atv"])}}
     for i, _ in order: X["n-" + i] = A_[i]["names"]; X["t-" + i] = A_[i]["tagline"] if i != "video" else dict(zip(L, ["YouTube na telewizorze", "YouTube on your TV", "YouTube auf dem Fernseher", "YouTube sur le téléviseur", "YouTube en el televisor", "YouTube sul televisore", "YouTube na televisão", "YouTube op de tv", "YouTube na televizoru", "YouTube na televízore", "YouTube на телевізорі", "YouTube на телевизоре", "Televizyonda YouTube", "电视上的 YouTube"]))
     s = lambda k, tag="p": f'<{tag} data-t="{k}">{X[k]["pl"]}</{tag}>'
     cards = "".join(f'<a class="k" href="../{d}/"><img src="../img/{i}.png" alt="" width="88" height="88">{s("n-" + i, "b")}{s("t-" + i, "span")}<i>Samsung · LG</i></a>' for i, d in order)
