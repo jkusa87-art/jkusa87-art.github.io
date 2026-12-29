@@ -4974,13 +4974,20 @@ html.tv .tvstrip .mood {
   width: 164px;
 }
 html.tv .mood .th {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   aspect-ratio: 2/1;
   background: var(--mc);
 }
+@supports not (aspect-ratio:1) {
+  html.tv .mood .th {
+    padding-top: 50%;
+  }
+}
 html.tv .card.mood .th b {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
   margin: 0;
   padding: 0 10px;
   color: #fff;

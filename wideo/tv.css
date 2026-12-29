@@ -96,6 +96,7 @@ html.tv .grid.tvrows{display:block;padding-bottom:60px}
 .tvrows section{margin:0 0 14px}.tvrows h3{margin:0 0 4px 4px;font-size:16.5px;font-weight:600;color:#dcdcdc}
 .tvstrip{display:flex;gap:14px;overflow-x:auto;padding:7px 6px 6px;scrollbar-width:none}.tvstrip::-webkit-scrollbar{display:none}
 html.tv .tvstrip .card{flex:none;width:204px}html.tv .tvstrip .card b{font-size:13.5px}
-html.tv .tvstrip .mood{width:164px}html.tv .mood .th{display:grid;place-items:center;aspect-ratio:2/1;background:var(--mc)}
-html.tv .card.mood .th b{margin:0;padding:0 10px;color:#fff;font-size:16px;text-align:center}
+html.tv .tvstrip .mood{width:164px}html.tv .mood .th{aspect-ratio:2/1;background:var(--mc)}
+@supports not (aspect-ratio:1){html.tv .mood .th{padding-top:50%}}
+html.tv .card.mood .th b{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);margin:0;padding:0 10px;color:#fff;font-size:16px;text-align:center}
 .tvtop{margin-left:auto}.tvtop button{display:flex;align-items:center;gap:10px;height:36px}.tvtop button[data-find]{min-width:230px}.tvtop svg{width:20px;height:20px}
