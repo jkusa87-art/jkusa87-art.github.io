@@ -68,13 +68,13 @@ def main():
         model = ctranslate2.Translator(folder, device="cpu", compute_type="int8", inter_threads=1, intra_threads=4)
     for l in LANGS:
         start, bad = time.time(), 0
-        # każde zdanie osobno: przy dwóch naraz model potrafi zgubić drugie
+        # „</s>” na końcu jest konieczne: bez znaku końca model dopisuje zmyślone zdania; każde zdanie osobno: przy dwóch naraz model potrafi zgubić drugie
         split = {x: re.split(r"(?<=[.?!])\s+(?=[A-Z“])", x) for x in todo[l]}
         parts = list(dict.fromkeys(p for v in split.values() for p in v))
         if parts:
-            res = model.translate_batch([sp.encode(f"<2{l}> {p}", out_type=str) for p in parts], batch_type="tokens", max_batch_size=1024, beam_size=6, num_hypotheses=6, repetition_penalty=1.1, max_decoding_length=200)
+            res = model.translate_batch([sp.encode(f"<2{l}> {p}", out_type=str) + ["</s>"] for p in parts], batch_type="tokens", max_batch_size=1024, beam_size=4, num_hypotheses=4, max_decoding_length=200)
             done = {}
-            for p, r in zip(parts, res):  # pierwsza z sześciu propozycji, która przechodzi kontrolę
+            for p, r in zip(parts, res):  # pierwsza z czterech propozycji, która przechodzi kontrolę
                 tries = [tidy(l, sp.decode(h).strip()) for h in r.hypotheses]
                 # gdy model dopisał coś po dobrym zdaniu, bierzemy samo pierwsze zdanie
                 tries += [re.split(r"(?<=[a-zà-ÿа-яіїєґčďěňřšťůžľĺŕığşçöü)\u4e00-\u9fff][.?!。？！])\s*(?=[^\s.)”»])", x)[0] for x in tries]
