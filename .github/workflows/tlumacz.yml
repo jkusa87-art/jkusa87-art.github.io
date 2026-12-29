@@ -1,0 +1,30 @@
+# Robot tłumacz: po zmianie scripts/opisy.txt tłumaczy nowe zdania na 12 języków i odświeża podstrony programów.
+name: Tłumaczenia opisów
+on:
+  workflow_dispatch:
+  push: { branches: [main, robot-tlumacz], paths: ['scripts/opisy.txt', 'scripts/tlumacz.py', '.github/workflows/tlumacz.yml'] }
+permissions: { contents: write, pages: write }
+concurrency: { group: tlumacz, cancel-in-progress: false }
+jobs:
+  tlumacz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q ctranslate2 sentencepiece huggingface_hub pillow
+      - run: python scripts/tlumacz.py
+      - run: python scripts/generate_catalog.py
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          git add scripts/opisy programy strona index.html pulpit sitemap.xml; git diff --cached --quiet && exit 0
+          git config user.name PakerSoft.com; git config user.email PakerSoft@gmail.com
+          git commit -qm "Tłumaczenia opisów programów"
+          for i in 1 2 3; do
+            if git pull --rebase -q && git push; then
+              [ "$GITHUB_REF_NAME" != main ] || gh api -X POST repos/$GITHUB_REPOSITORY/pages/builds # zmiana od robota sama nie odświeża strony
+              exit 0
+            fi
+            sleep 5
+          done; exit 1
