@@ -18,10 +18,11 @@
    }
   },
   "battery-info": {
-   "version": "0.7.6",
+   "version": "0.7.7",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Battery-Info-by-Paker/releases/download/v0.7.6/BatteryInfo-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Battery-Info-by-Paker/releases/download/v0.7.6/BatteryInfo-Android.apk"
+    "windows7": "https://github.com/jkusa87-art/Battery-Info-by-Paker/releases/download/v0.7.7/BatteryInfo-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Battery-Info-by-Paker/releases/download/v0.7.7/BatteryInfo-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Battery-Info-by-Paker/releases/download/v0.7.7/BatteryInfo-Android.apk"
    }
   },
   "books": {
@@ -43,9 +44,9 @@
    }
   },
   "cleaner-pro": {
-   "version": "1.5.4",
+   "version": "1.5.5",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Cleaner-Pro-by-Paker/releases/download/v1.5.4/CleanerPro-Windows.exe"
+    "windows": "https://github.com/jkusa87-art/Cleaner-Pro-by-Paker/releases/download/v1.5.5/CleanerPro-Windows.exe"
    }
   },
   "clouds": {
@@ -62,10 +63,11 @@
    }
   },
   "disk-tools": {
-   "version": "0.2.33",
+   "version": "0.2.34",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Disk-Tools-by-Paker/releases/download/v0.2.33/DiskTools-Windows.exe",
-    "linux": "https://github.com/jkusa87-art/Disk-Tools-by-Paker/releases/download/v0.2.33/DiskTools-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Disk-Tools-by-Paker/releases/download/v0.2.34/DiskTools-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Disk-Tools-by-Paker/releases/download/v0.2.34/DiskTools-Windows.exe",
+    "linux": "https://github.com/jkusa87-art/Disk-Tools-by-Paker/releases/download/v0.2.34/DiskTools-Linux.AppImage"
    }
   },
   "downloads": {
@@ -94,6 +96,7 @@
   "gamepad-calibration": {
    "version": "0.4.24",
    "files": {
+    "windows7": "https://github.com/jkusa87-art/Gamepad-Calibration-by-Paker/releases/download/v0.4.24/GamepadCalibration-Windows7.exe",
     "windows": "https://github.com/jkusa87-art/Gamepad-Calibration-by-Paker/releases/download/v0.4.24/GamepadCalibration-Windows.exe"
    }
   },
@@ -107,6 +110,7 @@
   "imei": {
    "version": "1.2.24",
    "files": {
+    "windows7": "https://github.com/jkusa87-art/IMEI-by-Paker/releases/download/v1.2.24/IMEI-Windows7.exe",
     "windows": "https://github.com/jkusa87-art/IMEI-by-Paker/releases/download/v1.2.24/IMEI-Windows.exe",
     "android": "https://github.com/jkusa87-art/IMEI-by-Paker/releases/download/v1.2.24/IMEI-Android.apk",
     "linux": "https://github.com/jkusa87-art/IMEI-by-Paker/releases/download/v1.2.24/IMEI-Linux.AppImage"
@@ -127,13 +131,13 @@
    }
   },
   "iptv": {
-   "version": "2.12.0",
+   "version": "2.12.1",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.12.0/IPTV-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.12.0/IPTV-Windows.exe",
-    "android": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.12.0/IPTV-Android.apk",
-    "linux": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.12.0/IPTV-Linux.AppImage",
-    "mac": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.12.0/IPTV-macOS-AppleSilicon.dmg"
+    "windows7": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.12.1/IPTV-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.12.1/IPTV-Windows.exe",
+    "android": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.12.1/IPTV-Android.apk",
+    "linux": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.12.1/IPTV-Linux.AppImage",
+    "mac": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.12.1/IPTV-macOS-AppleSilicon.dmg"
    }
   },
   "keyboard": {
@@ -165,11 +169,12 @@
    }
   },
   "monitor": {
-   "version": "0.2.14",
+   "version": "0.2.15",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.14/Monitor-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.14/Monitor-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.14/Monitor-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.15/Monitor-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.15/Monitor-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.15/Monitor-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.15/Monitor-Linux.AppImage"
    }
   },
   "music": {
@@ -190,12 +195,12 @@
    }
   },
   "office": {
-   "version": "0.65.46",
+   "version": "0.65.47",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.46/Office-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.46/Office-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.46/Office-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.46/Office-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.47/Office-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.47/Office-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.47/Office-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.47/Office-Linux.AppImage"
    }
   },
   "paker": {
@@ -279,13 +284,13 @@
    }
   },
   "radio": {
-   "version": "1.9.36",
+   "version": "1.9.40",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.36/Radio-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.36/Radio-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.36/Radio-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.36/Radio-Linux.AppImage",
-    "mac": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.36/Radio-macOS-AppleSilicon.dmg"
+    "windows7": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.40/Radio-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.40/Radio-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.40/Radio-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.40/Radio-Linux.AppImage",
+    "mac": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.40/Radio-macOS-AppleSilicon.dmg"
    }
   },
   "recorder": {
