@@ -815,6 +815,35 @@
         "windows",
         "linux"
       ]
+    },
+    {
+      "id": "taskbar",
+      "title": "Taskbar by Paker",
+      "titles": {
+        "pl": "Pasek Zadań by Paker",
+        "en": "Taskbar by Paker",
+        "de": "Taskleiste by Paker",
+        "fr": "Barre des tâches by Paker",
+        "es": "Barra de tareas by Paker",
+        "it": "Barra delle applicazioni by Paker",
+        "pt": "Barra de Tarefas by Paker",
+        "nl": "Taakbalk by Paker",
+        "cs": "Hlavní panel by Paker",
+        "sk": "Panel úloh by Paker",
+        "uk": "Панель завдань by Paker",
+        "ru": "Панель задач by Paker",
+        "tr": "Görev Çubuğu by Paker",
+        "zh": "任务栏 by Paker"
+      },
+      "text": {
+        "pl": "",
+        "en": ""
+      },
+      "icon": "banner/taskbar.png",
+      "url": "https://pakersoft.com/?app=taskbar#narzedzia",
+      "platforms": [
+        "windows"
+      ]
     }
   ]
 }

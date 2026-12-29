@@ -357,6 +357,12 @@
     "windows": "https://github.com/jkusa87-art/System-Repair-by-Paker/releases/download/v0.4.2/SystemRepair-Windows.exe"
    }
   },
+  "taskbar": {
+   "version": "0.1.0",
+   "files": {
+    "windows": "https://github.com/jkusa87-art/Taskbar-by-Paker/releases/download/v0.1.0/Taskbar-Windows.exe"
+   }
+  },
   "termo-s0-40": {
    "version": "0.9.17",
    "files": {
