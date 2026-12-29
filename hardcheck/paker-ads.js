@@ -390,16 +390,18 @@
       if (MORE[l] && page !== 'more') key(S, 'more', MORE[l].slice(0, 2)); if (page !== 'num' && page !== 'sym') key(S, 'up', draw(shift), up ? 'on' : '');
     }
     var B = node('div', 'b', P); key(B, 'opt', draw(view ? 'M5 12l5 5L20 7' : gear), 'opt').setAttribute('aria-label', t[8]);
-    if (!view) { if (e.tagName === 'TEXTAREA') key(B, 'nl', '↵'); key(B, 'c ', t[0]); key(B, 'clr', t[1]); key(B, 'go', goes, 'go'); }
+    if (!view) { mic(B, 'opt'); if (e.tagName === 'TEXTAREA') key(B, 'nl', '↵'); key(B, 'c ', t[0]); key(B, 'clr', t[1]); key(B, 'go', goes, 'go'); }
     choose(kept); place();
   }
   function choose(kept) {
     var all = list(); pick(all.filter(function (b) { return b.getAttribute('data-k').toLowerCase() === (kept || '').toLowerCase(); })[0] || (set.q && !view ? at('ca') || at('cф') || at('c1') || at('c~') || at('c😀') : null) || all[0]);
   }
+  /* Mikrofon jest tylko wtedy, gdy program sam umie rozpoznawać mowę: window.PakerMowa = { title, for(pole), start(pole) } */
+  function mic(into, cls) { var m = window.PakerMowa; if (m && m.start && (!m.for || m.for(el))) key(into, 'mic', draw('M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3'), cls).setAttribute('aria-label', m.title || ''); }
   /* pasek i cztery rzędy jak w telefonie: litery z wcięciem, Shift i cofanie po bokach, emoji, długa spacja i Enter; szerokości w połówkach klawisza */
   function strip(P, l, t) {
     var h = node('div', 'h', P), web = addr(el), c = vars ? Array.from(vars.of) : web ? ['@', '.com', '.' + (/^(pl|de|fr|es|it|pt|nl|cs|sk|tr|ru)$/.test(l) ? (l === 'cs' ? 'cz' : l) : l === 'uk' ? 'ua' : 'net'), 'www.', '/', '-', '_'] : Array.from(MORE[l] || '-\'"?!:()');
-    key(h, 'opt', draw('M6 15l6-6 6 6'), 'opt').setAttribute('aria-label', t[8]); c.forEach(function (x) { key(h, (vars ? 'v' : 'c') + x, up && x !== 'ß' && x.length === 1 ? x.toUpperCase() : x, (vars ? 'vr' : '') + (x.length > 1 ? ' w' : '')); });
+    key(h, 'opt', draw('M6 15l6-6 6 6'), 'opt').setAttribute('aria-label', t[8]); if (!vars) mic(h, 'opt'); c.forEach(function (x) { key(h, (vars ? 'v' : 'c') + x, up && x !== 'ß' && x.length === 1 ? x.toUpperCase() : x, (vars ? 'vr' : '') + (x.length > 1 ? ' w' : '')); });
   }
   function phone(P, l, t, label, goes, ico) {
     if (page === 'more') page = pages()[0]; strip(P, l, t);
@@ -450,6 +452,7 @@
     if (k.charAt(0) === 'v') { variant(k.slice(1)); return; } if (vars) { vars = null; if (k !== 'opt') { keys(); b = at(k) || b; pick(b); } }
     if (k.charAt(0) === 'c' && k !== 'clr') type(k.slice(1)); else if (k === 'del') put(Array.from(text).slice(0, -1).join('')); else if (k === 'clr') put(''); else if (k === 'nl') put(text + '\n');
     else if (k === 'up') { up = (up + 1) % 3; keys(); } else if (k === 'abc') { page = pages()[0]; keys(); } else if (k === 'more') { if (page === 'more') { page = pages()[0]; keys(); } else { page = 'more'; keys(); pick(list()[0]); } } else if (k === 'set') { var p = pages(); page = page === 'more' ? (set.q ? 'num' : 'abc') : p[(p.indexOf(page) + 1) % p.length]; keys(); } else if (k === 'go') done();
+    else if (k === 'mic') { var f = live(); close(); if (f) setTimeout(function () { window.PakerMowa.start(f); }, 0); }
     else if (k === 'emo') { page = page === 'emo' ? pages()[0] : 'emo'; up = 0; keys(); }
     else if (k === 'mv') { mv = true; root.querySelector('.p').classList.add('mv'); }
     else if (k === 'opt') { view = !view; keys(); if (!view) pick(at('opt')); } else if (k === 'q0' || k === 'q1') { set.q = +k.charAt(1); if (page === 'emo') page = pages()[0]; keep(); keys(); }
@@ -677,7 +680,7 @@
   var parts = function (s) { return (/^v?(\d+)\.(\d+)\.(\d+)/.exec(s || '') || []).slice(1).map(Number); };
   function newer(a, b) { a = parts(a); b = parts(b); if (a.length < 3 || b.length < 3) return false; for (var i = 0; i < 3; i++) if (a[i] !== b[i]) return a[i] > b[i]; return false; }
   function mine() { var v = opt.wersja || window.PakerVersion || ''; try { if (!v && A && typeof A.version === 'function') v = A.version(); } catch (e) { /* starszy program */ } if (!v) { var e = /Gecko\)(?: \S+)*? \S+\/(\d+\.\d+\.\d+)\S* Chrome\/\S+ (?:\S+ )*?Electron\//.exec(ua); v = e ? e[1] : ''; } v = parts(String(v)); return v.length === 3 ? v.join('.') : ''; }
-  var os = /; wv\)/.test(ua) || A ? 'android' : /Windows/.test(ua) ? 'windows' : /Mac OS X/.test(ua) ? 'mac' : 'linux';
+  var os = /; wv\)/.test(ua) || A ? 'android' : /Windows/.test(ua) ? (/ Electron\/22\./.test(ua) ? 'windows7' : 'windows') : /Mac OS X/.test(ua) ? 'mac' : 'linux';
   function go(url) {
     /* Android: Menedżer aplikacji Paker instaluje bez pobierania pliku ręcznie; gdy go nie ma – plik z wydania */
     try { if (os === 'android' && A && typeof A.openManager === 'function' && A.openManager()) return; } catch (e) { /* brak Menedżera */ }
