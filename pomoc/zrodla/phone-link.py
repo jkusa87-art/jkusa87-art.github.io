@@ -10,5 +10,6 @@ guides = [
  dict(t="Pliki z telefonu na komputerze", steps=[P("Włącz {Pendrive}", "usb1", "usb1b")]),
  dict(t="Telefon jako kamera", steps=[P("Włącz {Kamera}", "cam1", "cam1b"), P("W Teams", "cam2")]),
  dict(t="Telefon jako gładzik i pilot", steps=[P("Na komputerze otwórz", "pad1", "pad1b"), T("Na telefonie otwórz", "pad2", "pad2b")]),
+ dict(t="Telefon na ekranie komputera", steps=[P("Otwórz {Ekran telefonu}", "mir1", "mir1b"), P("Włącz {Ekran telefonu na", "mir2", "mir2b"), P("Kliknij {Przełącz", "mir3")]),
 ]
 G.save(guides)

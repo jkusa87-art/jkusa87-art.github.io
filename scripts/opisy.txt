@@ -108,9 +108,11 @@
 + Mikrofon i głośnik komputera w telefonie. | The phone as a microphone and speaker for your computer.
 + Gładzik, klawiatura i pilot do prezentacji. | Touchpad, keyboard and presentation remote.
 + Drugi monitor albo pad do gier. | A second monitor or a gamepad.
++ Ekran telefonu w oknie na komputerze: sterujesz nim myszą i klawiaturą, kablem albo przez Wi-Fi. | The phone screen in a window on the computer: control it with mouse and keyboard, over a cable or Wi-Fi.
 + Wspólny schowek oraz skaner dokumentów i kodów. | A shared clipboard and a scanner for documents and codes.
 ! Program instalujesz na komputerze i na telefonie. Oba muszą być w tej samej sieci Wi-Fi albo połączone kablem. | Install it on both the computer and the phone. They must share a Wi-Fi network or a cable.
 ! Żeby inne programy widziały mikrofon telefonu, potrzebny jest darmowy VB-CABLE. | Other programs need the free VB-CABLE to see the phone’s microphone.
+! Okno z ekranem telefonu wymaga włączenia w telefonie debugowania USB. Aplikacje bankowe i chronione filmy mogą być w nim czarne. | The phone screen window needs USB debugging turned on in the phone. Banking apps and protected films may be black in it.
 ## messengers
 + WhatsApp, Messenger, Telegram, Discord, Gadu-Gadu, Instagram, Slack, Teams i inne w jednym oknie. | WhatsApp, Messenger, Telegram, Discord, Gadu-Gadu, Instagram, Slack, Teams and more in one window.
 + Od 1 do 4 rozmów obok siebie i kilka kont tego samego komunikatora. | One to four chats side by side and several accounts for the same service.
