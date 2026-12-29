@@ -112,7 +112,7 @@ VIDEO = {
 "三星和 LG 电视版没有：应用内的 Netflix 等服务、广告拦截和硬盘视频。电脑版和安卓版有这些功能。"
 ]
 }
-def wideo():  # te same kroki z nazwą Wideo; strona testowa, bez linków i poza wyszukiwarkami, dopóki ktoś nie sprawdzi programu na telewizorze
+def wideo():  # te same kroki z nazwą Wideo
     out = {k: [x.replace("IPTV’yi", "Wideo’yu").replace("IPTV", "Wideo") for x in v] for k, v in iptv().items() if k not in ("phone",)}
     out.update(VIDEO); return out
 for k, v in list(T.items()) + list(OWN.items()): assert len(v) == 14, (k, len(v))
@@ -123,11 +123,11 @@ def build(D, T):
     pl = lambda k: re.sub(r"\{(\w+)\}", lambda m: LINKS[m[1]], T[k][0])
     p = lambda k, tag="p", c="": f'<{tag}{c} data-t="{k}">{pl(k)}</{tag}>'
     steps = lambda ks: "<ol>" + "".join(p(k, "li") for k in ks) + "</ol>"
-    SHOT = f'<img class="shot" src="ekran.webp" width="1280" height="720" alt="{N} by Paker">' if (R / D / "ekran.webp").exists() else ""; HIDE = '<meta name="robots" content="noindex">' if D == "wideo-tv" else ""
+    SHOT = f'<img class="shot" src="ekran.webp" width="1280" height="720" alt="{N} by Paker">' if (R / D / "ekran.webp").exists() else ""
     page = f'''<!doctype html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{T["title"][0]}</title><meta name="description" content="{T["title"][0]}: pobieranie i instrukcja instalacji krok po kroku. Wersja testowa."><link rel="canonical" href="https://pakersoft.com/{D}/"><link rel="icon" href="../favicon.ico?v=4">
-{HIDE}<script src="../wspolne/paker-theme.js"></script>
+<script src="../wspolne/paker-theme.js"></script>
 <style>:root{{--bg:#f4f6fb;--panel:#fff;--line:#d5deec;--txt:#172033;--mut:#55627a;--acc:#9a3412}}:root[data-theme=dark]{{--bg:#0f1420;--panel:#171e2e;--line:#2a3550;--txt:#e7ecf6;--mut:#a5b1c9;--acc:#fdba74}}
 *{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 "Segoe UI",system-ui,Roboto,sans-serif;overflow-wrap:anywhere}}a{{color:var(--acc)}}
 header{{display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line)}}header img{{width:36px;height:36px}}header a{{color:inherit;text-decoration:none;font-weight:700}}header .sp{{flex:1}}
@@ -153,3 +153,19 @@ show();}})();
     (R / D / "index.html").write_text(page, "utf-8"); print(D, len(page))
 
 build("radio-tv", T); build("iptv-tv", iptv()); build("wideo-tv", wideo())
+
+def razem():  # pakersoft.com/tv-samsung-lg: wszystkie trzy programy razem; tu prowadzi pozycja „tv-samsung-lg” z katalogu Menedżera
+    A_ = {a["id"]: a for a in json.loads((R / "apps.json").read_text("utf-8"))["apps"]}; me = A_["tv-samsung-lg"]; order = [("radio", "radio-tv"), ("iptv", "iptv-tv"), ("video", "wideo-tv")]
+    X = {"title": me["names"], "desc": me["description"], "atv": {l: re.sub(r"\{ATV\}", '<a href="../tv/">pakersoft.com/tv</a>', x) for l, x in zip(L, T["atv"])}}
+    for i, _ in order: X["n-" + i] = A_[i]["names"]; X["t-" + i] = A_[i]["tagline"] if i != "video" else dict(zip(L, ["YouTube na telewizorze", "YouTube on your TV", "YouTube auf dem Fernseher", "YouTube sur le téléviseur", "YouTube en el televisor", "YouTube sul televisore", "YouTube na televisão", "YouTube op de tv", "YouTube na televizoru", "YouTube na televízore", "YouTube на телевізорі", "YouTube на телевизоре", "Televizyonda YouTube", "电视上的 YouTube"]))
+    s = lambda k, tag="p": f'<{tag} data-t="{k}">{X[k]["pl"]}</{tag}>'
+    cards = "".join(f'<a class="k" href="../{d}/"><img src="../img/{i}.png" alt="" width="88" height="88">{s("n-" + i, "b")}{s("t-" + i, "span")}<i>Samsung · LG</i></a>' for i, d in order)
+    page = f'''<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{X["title"]["pl"]}</title><meta name="description" content="{X["desc"]["pl"]}"><link rel="canonical" href="https://pakersoft.com/tv-samsung-lg/"><link rel="icon" href="../favicon.ico?v=4"><script src="../wspolne/paker-theme.js"></script>
+<style>:root{{--bg:#f4f6fb;--panel:#fff;--line:#d5deec;--txt:#172033;--mut:#55627a;--acc:#9a3412}}:root[data-theme=dark]{{--bg:#0f1420;--panel:#171e2e;--line:#2a3550;--txt:#e7ecf6;--mut:#a5b1c9;--acc:#fdba74}}*{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 "Segoe UI",system-ui,Roboto,sans-serif;overflow-wrap:anywhere}}a{{color:var(--acc)}}header{{display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line)}}header img{{width:36px;height:36px}}header a{{color:inherit;text-decoration:none;font-weight:700}}header .sp{{flex:1}}main{{width:min(1000px,100%);margin:auto;padding:20px 16px 40px}}h1{{font-size:clamp(24px,4.5vw,36px);line-height:1.2;margin:10px 0}}p{{margin:0 0 12px}}
+.g{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin:20px 0}}.k{{display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:inherit;text-decoration:none;text-align:center}}.k b{{font-size:20px;line-height:1.25}}.k span{{color:var(--mut);flex:1}}.k i{{font-style:normal;font-weight:700;background:#f97316;color:#110b04;border-radius:9px;padding:9px 18px}}.k:hover{{border-color:#f97316}}:focus-visible{{outline:3px solid var(--acc);outline-offset:2px}}</style></head>
+<body><header><a href="../"><img src="../img/tv-samsung-lg.png" alt=""></a><a href="../">PakerSoft</a><span class="sp"></span></header><main>{s("title","h1")}{s("desc")}<div class="g">{cards}</div>{s("atv")}</main>
+<script>(function(){{var T={json.dumps(X,ensure_ascii=False)};function get(k){{try{{return localStorage.getItem(k)||'';}}catch(e){{return '';}}}}var c=[get('paker-lang'),get('lang'),new URLSearchParams(location.search).get('lang')||''].concat(navigator.languages||[navigator.language||'en'],['en']).map(function(x){{return x.slice(0,2).toLowerCase();}}).filter(function(x){{return T.title[x];}})[0];document.documentElement.lang=c;document.title=T.title[c];document.querySelectorAll('[data-t]').forEach(function(e){{e.innerHTML=T[e.dataset.t][c];}});}})();</script><script src="/wspolne/paker-pilot.js" defer></script></body></html>
+'''
+    (R / "tv-samsung-lg").mkdir(exist_ok=True); (R / "tv-samsung-lg/index.html").write_text(page, "utf-8"); print("tv-samsung-lg", len(page))
+razem()

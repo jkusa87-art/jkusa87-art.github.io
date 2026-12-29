@@ -16,7 +16,7 @@ page = f'''<!doctype html>
 {f'<p>Kod do programu Downloader / Downloader code: <span class="kod">{kod}</span></p>' if kod else ''}
 <p>Najwygodniej zainstalować Menedżer aplikacji: z niego zainstalujesz i zaktualizujesz całą resztę. / Install the App Manager first: it installs and updates all the others.</p>
 {tile("Menedżer aplikacji / App Manager", "/img/menedzer.png", "https://github.com/jkusa87-art/Paker-Menedzer/releases/latest/download/Paker-Menedzer-Android.apk", " big")}
-<p>Telewizor Samsung albo LG (bez Androida)? / Samsung or LG TV (not Android)? <a href="/radio-tv/" style="color:#fdba74">Radio</a> · <a href="/iptv-tv/" style="color:#fdba74">IPTV</a></p>
+<p>Telewizor Samsung albo LG (bez Androida)? / Samsung or LG TV (not Android)? <a href="/radio-tv/" style="color:#fdba74">Radio</a> · <a href="/iptv-tv/" style="color:#fdba74">IPTV</a> · <a href="/wideo-tv/" style="color:#fdba74">Całe Twoje Wideo</a></p>
 <h2>Albo od razu program / Or pick an app</h2>
 <div class="g">
 {chr(10).join(app(i) for i in ids)}
