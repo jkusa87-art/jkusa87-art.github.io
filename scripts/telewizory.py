@@ -2,7 +2,7 @@
 Pliki *-LG.ipk i *-Samsung.wgt budują repozytoria programów (tv/build.js); numery wersji poprawia się w APPS."""
 import json, re
 from pathlib import Path
-APPS = {"radio-tv": ("Radio", "1.9.41", "radio"), "iptv-tv": ("IPTV", "2.13.0", "iptv")}  # folder: nazwa plików, wersja, ikona
+APPS = {"radio-tv": ("Radio", "1.9.41", "radio"), "iptv-tv": ("IPTV", "2.13.0", "iptv"), "wideo-tv": ("Wideo", "0.1.0", "video")}  # folder: nazwa plików, wersja, ikona
 R = Path(__file__).resolve().parents[1]
 L = "pl en de fr es it pt nl cs sk uk ru tr zh".split()
 T = {
@@ -46,6 +46,75 @@ def iptv():  # te same kroki, tylko z nazwą IPTV
             a.append(x)
         out[k] = a
     out.update(OWN); return out
+VIDEO = {
+"title": [
+"Całe Twoje Wideo by Paker na telewizory Samsung i LG",
+"All Your Video by Paker for Samsung and LG TVs",
+"All Your Video by Paker für Samsung- und LG-Fernseher",
+"All Your Video by Paker pour téléviseurs Samsung et LG",
+"All Your Video by Paker para televisores Samsung y LG",
+"All Your Video by Paker per TV Samsung e LG",
+"All Your Video by Paker para televisores Samsung e LG",
+"All Your Video by Paker voor Samsung- en LG-tv’s",
+"All Your Video by Paker pro televizory Samsung a LG",
+"All Your Video by Paker pre televízory Samsung a LG",
+"All Your Video by Paker для телевізорів Samsung і LG",
+"All Your Video by Paker для телевизоров Samsung и LG",
+"Samsung ve LG televizyonlar için All Your Video by Paker",
+"适用于三星和 LG 电视的 All Your Video by Paker"
+],
+"u1": [
+"YouTube na ekranie telewizora: szukanie, duże miniatury i film na całym ekranie. Aby zobaczyć subskrypcje i playlisty, wybierz <b>Ustawienia → Zaloguj się</b> i wpisz kod na telefonie.",
+"YouTube on the TV screen: search, large thumbnails and full-screen video. To see your subscriptions and playlists, choose <b>Settings → Sign in</b> and enter the code on your phone.",
+"YouTube auf dem Fernseher: Suche, große Vorschaubilder und Videos im Vollbild. Für Abos und Playlists wählen Sie <b>Einstellungen → Anmelden</b> und geben den Code am Handy ein.",
+"YouTube sur le téléviseur : recherche, grandes miniatures et vidéo en plein écran. Pour voir vos abonnements et playlists, choisissez <b>Paramètres → Se connecter</b> et saisissez le code sur le téléphone.",
+"YouTube en el televisor: búsqueda, miniaturas grandes y vídeo a pantalla completa. Para ver tus suscripciones y listas, elige <b>Ajustes → Iniciar sesión</b> e introduce el código en el móvil.",
+"YouTube sul televisore: ricerca, miniature grandi e video a schermo intero. Per vedere iscrizioni e playlist, scegli <b>Impostazioni → Accedi</b> e inserisci il codice sul telefono.",
+"YouTube na televisão: pesquisa, miniaturas grandes e vídeo em ecrã inteiro. Para ver as subscrições e playlists, escolha <b>Definições → Iniciar sessão</b> e introduza o código no telemóvel.",
+"YouTube op de tv: zoeken, grote miniaturen en video op volledig scherm. Kies voor je abonnementen en playlists <b>Instellingen → Inloggen</b> en voer de code in op je telefoon.",
+"YouTube na televizoru: hledání, velké náhledy a video na celou obrazovku. Pro odběry a playlisty zvolte <b>Nastavení → Přihlásit se</b> a zadejte kód v telefonu.",
+"YouTube na televízore: hľadanie, veľké náhľady a video na celú obrazovku. Pre odbery a playlisty zvoľte <b>Nastavenia → Prihlásiť sa</b> a zadajte kód v telefóne.",
+"YouTube на телевізорі: пошук, великі мініатюри та відео на весь екран. Щоб побачити підписки й плейлисти, виберіть <b>Налаштування → Увійти</b> і введіть код на телефоні.",
+"YouTube на телевизоре: поиск, крупные миниатюры и видео на весь экран. Чтобы увидеть подписки и плейлисты, выберите <b>Настройки → Войти</b> и введите код на телефоне.",
+"Televizyonda YouTube: arama, büyük küçük resimler ve tam ekran video. Abonelikler ve oynatma listeleri için <b>Ayarlar → Giriş yap</b>’ı seçin ve kodu telefonda girin.",
+"在电视上看 YouTube：搜索、大缩略图和全屏视频。要查看订阅和播放列表，请选择<b>设置 → 登录</b>，并在手机上输入代码。"
+],
+"keys": [
+"Pilot: strzałki i OK wybierają film, strzałki w lewo i w prawo przewijają, a Wstecz wraca do listy.",
+"Remote: arrows and OK pick a video, left and right skip through it, and Back returns to the list.",
+"Fernbedienung: Pfeiltasten und OK wählen ein Video, links und rechts spulen, Zurück führt zur Liste.",
+"Télécommande : flèches et OK choisissent la vidéo, gauche et droite avancent ou reculent, Retour revient à la liste.",
+"Mando: las flechas y OK eligen el vídeo, izquierda y derecha avanzan o retroceden, y Atrás vuelve a la lista.",
+"Telecomando: frecce e OK scelgono il video, sinistra e destra scorrono, Indietro torna all’elenco.",
+"Comando: as setas e OK escolhem o vídeo, esquerda e direita avançam ou recuam, e Voltar regressa à lista.",
+"Afstandsbediening: pijltjes en OK kiezen een video, links en rechts spoelen, Terug gaat naar de lijst.",
+"Ovladač: šipky a OK vybírají video, vlevo a vpravo přetáčí, Zpět vrací na seznam.",
+"Ovládač: šípky a OK vyberajú video, vľavo a vpravo pretáča, Späť vracia na zoznam.",
+"Пульт: стрілки й OK вибирають відео, вліво та вправо перемотують, а «Назад» повертає до списку.",
+"Пульт: стрелки и OK выбирают видео, влево и вправо перематывают, а «Назад» возвращает к списку.",
+"Kumanda: oklar ve OK videoyu seçer, sol ve sağ ileri geri sarar, Geri listeye döner.",
+"遥控器：方向键和 OK 选择视频，左右键快进快退，返回键回到列表。"
+],
+"miss": [
+"Na telewizorach Samsung i LG nie ma: Netfliksa i innych serwisów w programie, blokady reklam i filmów z dysku. Są w wersji na komputer i Androida.",
+"Not available on Samsung and LG TVs: Netflix and other services inside the app, ad blocking and videos from a drive. The computer and Android versions have them.",
+"Auf Samsung- und LG-Fernsehern fehlen: Netflix und andere Dienste in der App, Werbeblocker und Videos vom Laufwerk. Die Versionen für Computer und Android haben sie.",
+"Absents sur les téléviseurs Samsung et LG : Netflix et autres services dans l’application, blocage des publicités et vidéos d’un disque. Ils existent dans les versions ordinateur et Android.",
+"No disponible en televisores Samsung y LG: Netflix y otros servicios dentro de la aplicación, bloqueo de anuncios y vídeos del disco. Están en las versiones para ordenador y Android.",
+"Sui TV Samsung e LG mancano: Netflix e altri servizi nell’app, blocco della pubblicità e video dal disco. Ci sono nelle versioni per computer e Android.",
+"Nas televisões Samsung e LG não há: Netflix e outros serviços na aplicação, bloqueio de anúncios e vídeos do disco. Existem nas versões para computador e Android.",
+"Niet op Samsung- en LG-tv’s: Netflix en andere diensten in de app, advertentieblokkering en video’s van een schijf. De versies voor computer en Android hebben ze wel.",
+"Na televizorech Samsung a LG není: Netflix a další služby v programu, blokování reklam a videa z disku. Jsou ve verzi pro počítač a Android.",
+"Na televízoroch Samsung a LG nie je: Netflix a ďalšie služby v programe, blokovanie reklám a videá z disku. Sú vo verzii pre počítač a Android.",
+"На телевізорах Samsung і LG немає: Netflix та інших сервісів у програмі, блокування реклами й відео з диска. Вони є у версіях для комп’ютера та Android.",
+"На телевизорах Samsung и LG нет: Netflix и других сервисов в программе, блокировки рекламы и видео с диска. Они есть в версиях для компьютера и Android.",
+"Samsung ve LG televizyonlarda yok: uygulama içinde Netflix ve diğer servisler, reklam engelleme ve diskteki videolar. Bilgisayar ve Android sürümlerinde var.",
+"三星和 LG 电视版没有：应用内的 Netflix 等服务、广告拦截和硬盘视频。电脑版和安卓版有这些功能。"
+]
+}
+def wideo():  # te same kroki z nazwą Wideo; strona testowa, bez linków i poza wyszukiwarkami, dopóki ktoś nie sprawdzi programu na telewizorze
+    out = {k: [x.replace("IPTV’yi", "Wideo’yu").replace("IPTV", "Wideo") for x in v] for k, v in iptv().items() if k not in ("phone",)}
+    out.update(VIDEO); return out
 for k, v in list(T.items()) + list(OWN.items()): assert len(v) == 14, (k, len(v))
 A = lambda u, t, x="": f'<a href="{u}"{x}>{t}</a>'
 def build(D, T):
@@ -54,10 +123,11 @@ def build(D, T):
     pl = lambda k: re.sub(r"\{(\w+)\}", lambda m: LINKS[m[1]], T[k][0])
     p = lambda k, tag="p", c="": f'<{tag}{c} data-t="{k}">{pl(k)}</{tag}>'
     steps = lambda ks: "<ol>" + "".join(p(k, "li") for k in ks) + "</ol>"
+    SHOT = f'<img class="shot" src="ekran.webp" width="1280" height="720" alt="{N} by Paker">' if (R / D / "ekran.webp").exists() else ""; HIDE = '<meta name="robots" content="noindex">' if D == "wideo-tv" else ""
     page = f'''<!doctype html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{T["title"][0]}</title><meta name="description" content="{T["title"][0]}: pobieranie i instrukcja instalacji krok po kroku. Wersja testowa."><link rel="canonical" href="https://pakersoft.com/{D}/"><link rel="icon" href="../favicon.ico?v=4">
-<script src="../wspolne/paker-theme.js"></script>
+{HIDE}<script src="../wspolne/paker-theme.js"></script>
 <style>:root{{--bg:#f4f6fb;--panel:#fff;--line:#d5deec;--txt:#172033;--mut:#55627a;--acc:#9a3412}}:root[data-theme=dark]{{--bg:#0f1420;--panel:#171e2e;--line:#2a3550;--txt:#e7ecf6;--mut:#a5b1c9;--acc:#fdba74}}
 *{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 "Segoe UI",system-ui,Roboto,sans-serif;overflow-wrap:anywhere}}a{{color:var(--acc)}}
 header{{display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line)}}header img{{width:36px;height:36px}}header a{{color:inherit;text-decoration:none;font-weight:700}}header .sp{{flex:1}}
@@ -67,7 +137,7 @@ main{{width:min(1000px,100%);margin:auto;padding:20px 16px 40px}}h1{{font-size:c
 ol{{margin:0;padding-left:24px}}li{{margin:0 0 10px}}.btn{{display:inline-block;background:#f97316;color:#110b04;font-weight:700;text-decoration:none;border-radius:9px;padding:11px 18px;margin:0 0 14px}}.btn:hover{{background:#ea580c}}.note{{border-left:4px solid #d99a1c;padding:2px 0 2px 12px;margin:12px 0 0}}small,.mut{{color:var(--mut)}}:focus-visible{{outline:3px solid var(--acc);outline-offset:2px}}</style></head>
 <body><header><a href="../"><img src="../img/{ICON}.png" alt=""></a><a href="../">PakerSoft</a><span class="sp"></span></header>
 <main><span class="badge" data-t="badge">{pl("badge")}</span> <small>{V}</small>{p("title","h1")}{p("intro")}{p("atv")}
-<img class="shot" src="ekran.webp" width="1280" height="720" alt="{N} by Paker">
+{SHOT}
 {p("net","p",' class="mut"')}
 <div class="two"><section id="lg"><h2>LG (webOS)</h2><a class="btn" href="{N}-LG.ipk" download><span data-t="get">{pl("get")}</span> · LG</a>{steps(["l1","l2","l3","l4","l5"])}{p("l6","p",' class="note"')}</section>
 <section id="samsung"><h2>Samsung (Tizen)</h2><a class="btn" href="{N}-Samsung.wgt" download><span data-t="get">{pl("get")}</span> · Samsung</a>{steps(["s1","s2","s3","s4","s5"])}</section></div>
@@ -82,4 +152,4 @@ show();}})();
 '''
     (R / D / "index.html").write_text(page, "utf-8"); print(D, len(page))
 
-build("radio-tv", T); build("iptv-tv", iptv())
+build("radio-tv", T); build("iptv-tv", iptv()); build("wideo-tv", wideo())

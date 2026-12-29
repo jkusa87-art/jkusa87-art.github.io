@@ -24,6 +24,7 @@ window.PakerVideoTv = function (C) {
     : [['tvs', ICO.search, 'Szukaj'], ['home', ICO.home, 'Główna'], ['subs', ICO.subs, 'Subskrypcje'], ['lib', ICO.folder, 'Biblioteka'],
     ['muz', I.music, 'Muzyka'], ['home:20', I.game, 'Gry'], ['home:17', I.sport, 'Sport'], ['home:25', I.news, 'Wiadomości'], ['sites', ICO.grid, 'Serwisy'],
     ...(C.localVideos ? [['local', ICO.pl, 'Filmy z urządzenia']] : []), ['tvset', ICO.gear, 'Ustawienia']];
+  if (window.PakerTvApp) RAIL.splice(RAIL.findIndex((x) => x[0] === 'sites'), 1); // Samsung i LG: serwisów nie da się otworzyć w tym programie, mają swoje aplikacje
   const LIB = [['playlists', 'Playlisty'], ['history', 'Historia'], ['liked', 'Polubione']];
   const rail = document.createElement('nav'); rail.id = 'trail'; rail.setAttribute('aria-label', T('Menu'));
   rail.innerHTML = `<div class="tvlogo"><img src="${C.music ? 'muzyka.png' : 'icon.png'}" alt=""><span>${esc(C.NAME)}</span></div>` + RAIL.map(([id, ico, l]) => `<button data-r="${id}">${ico}<span>${esc(T(l))}</span></button>`).join('');

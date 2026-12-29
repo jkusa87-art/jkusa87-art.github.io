@@ -1,0 +1,3 @@
+/* Samsung i LG: ekran ma zawsze 960 × 540 punktów, powiększonych do telewizora */
+html,body{overflow:hidden!important;background:#0f0f0f}
+html.nogap .tvtabs>*+*{margin-left:6px}
