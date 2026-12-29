@@ -8,9 +8,14 @@ import strona
 
 LANGS = "de fr es it pt nl cs sk uk ru tr zh".split()
 OUT = strona.ROOT / "scripts/opisy"
-MODEL, TOKENS = "santhosh/madlad400-3b-ct2", "google/madlad400-3b-mt"
+MODEL, REVISION, TOKENS = "santhosh/madlad400-3b-ct2", "c32ad0cf118807ea6258d14be137547155842723", "google/madlad400-3b-mt"
 NAMES = re.compile(r"\b(?:[A-Z]{2,}[A-Z0-9/.-]*|[A-Z][a-z]+[A-Z]\w*|Windows|Android|Linux|Excel|Netflix|Spotify|Discord|Telegram|Dropbox|Epson|Canon|Brother|Xbox|Paker|Gmail|Google|Teams|Zoom|Twitch|Microsoft|Defender)\b")
 FREE = {"AI", "PDF", "PIN", "USB", "TV", "TVs", "CD", "CDs", "DVD", "DVDs", "GIFs", "SMS", "ID", "SSD", "SSDs", "RAM", "IP"}
+
+
+def sentences(text):
+    """Liczba zdań; kropki w liczbach i skrótach (8.1, r.) się nie liczą."""
+    return len(re.findall(r"(?:[.?!…][”»\"]?(?=\s+\S)|[。？！](?=\s*[^\s”]))", text.strip())) + 1
 
 
 def fault(src, out):
@@ -26,10 +31,24 @@ def fault(src, out):
     lost = [w for w in names if w.lower().rstrip(".") not in out.lower()]
     if len(lost) > 1:
         return "zgubione nazwy: " + ", ".join(lost)
+    if any(out.lower().count(w.lower()) > src.lower().count(w.lower()) for w in set(names) if len(w) > 3):
+        return "powtórzona nazwa"
+    if sentences(out) != sentences(src):
+        return "inna liczba zdań"   # model potrafi dopisać coś od siebie
+    if len(out) / len(src) > (.9 if re.search("[\u4e00-\u9fff]", out) else 1.9) and len(src) > 25:
+        return "za długie"
     words = out.lower().split()
     if any(words[i] == words[i + 1] == words[i + 2] for i in range(len(words) - 2)):
         return "powtórzenia"
     return ""
+
+
+def tidy(lang, text):
+    if lang == "zh":  # chińska interpunkcja zamiast łacińskiej
+        for a, b in ((",", "，"), (";", "；"), (":", "："), ("(", "（"), (")", "）")):
+            text = re.sub(rf"(?<=[\u4e00-\u9fff”）])\s*{re.escape(a)}\s*|\s*{re.escape(a)}\s*(?=[\u4e00-\u9fff“])", b, text)
+        text = re.sub(r"\s*([、。，；：（）])\s*", r"\1", text)
+    return text
 
 
 def main():
@@ -44,7 +63,7 @@ def main():
         import ctranslate2, sentencepiece
         from huggingface_hub import hf_hub_download, snapshot_download
         sp = sentencepiece.SentencePieceProcessor(hf_hub_download(TOKENS, "spiece.model"))
-        folder = snapshot_download(MODEL)
+        folder = snapshot_download(MODEL, revision=REVISION)
         print(folder, flush=True)
         model = ctranslate2.Translator(folder, device="cpu", compute_type="int8", inter_threads=1, intra_threads=4)
     for l in LANGS:
@@ -53,8 +72,11 @@ def main():
         split = {x: re.split(r"(?<=[.?!])\s+(?=[A-Z“])", x) for x in todo[l]}
         parts = list(dict.fromkeys(p for v in split.values() for p in v))
         if parts:
-            res = model.translate_batch([sp.encode(f"<2{l}> {p}", out_type=str) for p in parts], batch_type="tokens", max_batch_size=1024, beam_size=4, repetition_penalty=1.1, max_decoding_length=200)
-            done = {p: sp.decode(r.hypotheses[0]).strip() for p, r in zip(parts, res)}
+            res = model.translate_batch([sp.encode(f"<2{l}> {p}", out_type=str) for p in parts], batch_type="tokens", max_batch_size=1024, beam_size=6, num_hypotheses=6, repetition_penalty=1.1, max_decoding_length=200)
+            done = {}
+            for p, r in zip(parts, res):  # pierwsza z sześciu propozycji, która przechodzi kontrolę
+                tries = [tidy(l, sp.decode(h).strip()) for h in r.hypotheses]
+                done[p] = next((x for x in tries if not fault(p, x)), tries[0])
             for x, v in split.items():
                 out = ("" if l == "zh" else " ").join(done[p] for p in v)
                 why = fault(x, out)
