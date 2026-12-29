@@ -1,0 +1,378 @@
+# Dłuższe opisy programów na podstrony pakersoft.com/programy/…
+# "## id" z apps.json, "+" = co potrafi, "!" = warto wiedzieć. Po polsku | po angielsku. Na podstawie README programów.
+## paker
++ Rozpakowuje ZIP, RAR (także stary i wieloczęściowy), 7z, TAR, GZ, BZ2, XZ i ARJ, również z hasłem. | Extracts ZIP, RAR (old and multi-part too), 7z, TAR, GZ, BZ2, XZ and ARJ, including password-protected archives.
++ Pakuje do ZIP (z hasłem AES-256), 7z, TAR, TAR.GZ i TAR.BZ2. | Packs to ZIP (with an AES-256 password), 7z, TAR, TAR.GZ and TAR.BZ2.
++ Archiwum przeglądasz jak zwykły folder: dwuklik otwiera plik, a pliki przeciągasz do Eksploratora i z powrotem. | Browse an archive like a folder: double-click opens a file, and you can drag files to and from Explorer.
++ Dodaje i usuwa pliki w otwartym archiwum, bez pakowania od nowa. | Adds and removes files in an open archive without repacking it yourself.
++ „Wypakuj tutaj” samo rozpoznaje, czy potrzebny jest dodatkowy folder. | “Extract here” works out whether an extra folder is needed.
++ Przesyła pliki między urządzeniami w sieci domowej. | Sends files between devices on your home network.
+! Wersje na Maca są testowe. | The Mac versions are test versions.
+## pdf-reader
++ Otwiera nawet duże pliki, z miniaturami stron, spisem treści i kilkoma dokumentami w kartach. | Opens even large files, with page thumbnails, a table of contents and several documents in tabs.
++ Szuka tekstu i pokazuje listę wszystkich wyników. | Searches text and lists every match.
++ Wypełnia formularze i druki urzędowe, a potem je zapisuje albo drukuje. | Fills in forms and official documents, then saves or prints them.
++ Zakreślacz, podkreślenie, przekreślenie, notatki, dopisywanie tekstu, rysowanie i wstawianie obrazów. Dopiski widać też w innych czytnikach. | Highlighter, underline, strikethrough, notes, added text, drawing and images. Other readers show your annotations too.
++ Podpis odręczny narysowany palcem lub myszą albo wpisany. Program go zapamięta. | Handwritten signature drawn with a finger or mouse, or typed. The app remembers it.
++ Czyta tekst na głos, ma tryb nocny, sepię, dwie strony obok siebie i tryb prezentacji. | Reads text aloud, with night mode, sepia, two pages side by side and presentation mode.
+! Podpis odręczny to obrazek, a nie podpis elektroniczny. | A handwritten signature is a picture, not a digital signature.
+! Podkreśleń i notatek nie da się jeszcze zapisać w pliku chronionym hasłem. Program o tym uprzedza. | Underlines and notes cannot be saved to password-protected files yet. The app tells you when this happens.
+## office
++ Dokumenty: nagłówki, listy, tabele, obrazy, odnośniki, linijka z wcięciami i malarz formatów. | Documents: headings, lists, tables, images, links, a ruler with indents and a format painter.
++ Tabele i Prezentacje w tym samym programie. | Spreadsheets and Presentations in the same app.
++ Otwiera i zapisuje DOCX, XLSX i PPTX oraz ODT, ODS i ODP, także pliki z hasłem. | Opens and saves DOCX, XLSX and PPTX as well as ODT, ODS and ODP, including password-protected files.
++ Zapisuje do PDF i drukuje. | Saves to PDF and prints.
++ Wersja robocza zapisuje się sama i wraca po ponownym otwarciu. | Drafts save themselves and come back when you reopen the app.
++ Pole „Szukaj w menu” znajdzie każdą funkcję po nazwie. | “Search the menus” finds any feature by name.
+! Asystent AI jest dodatkiem. Potrzebuje Twojego klucza i wysyła pytania do wybranego przez Ciebie dostawcy. Bez niego pliki nie opuszczają urządzenia. | The AI assistant is optional. It needs your own key and sends questions to the provider you choose. Without it, files stay on your device.
+## pdf-editor
++ Przeciągasz miniatury, żeby zmienić kolejność stron. Obracasz, usuwasz, powielasz i wstawiasz puste strony. | Drag thumbnails to reorder pages. Rotate, delete, duplicate and insert blank pages.
++ Łączy kilka plików PDF i zdjęć w jeden dokument. | Merges several PDF files and photos into one document.
++ Dzieli plik co stronę, co kilka stron albo według zakresów, np. 1-3, 5, 8-10. | Splits a file by page, every few pages or by ranges such as 1-3, 5, 8-10.
++ Zamienia zdjęcia na PDF, a strony PDF na JPG lub PNG. | Turns photos into PDF, and PDF pages into JPG or PNG.
++ Dodaje numery stron, znak wodny, nagłówek i stopkę, przycina strony i składa broszurę. | Adds page numbers, a watermark, a header and footer, crops pages and makes booklets.
++ Zmniejsza rozmiar pliku, zakłada hasło AES-256 albo je zdejmuje. | Reduces file size, adds an AES-256 password or removes one.
++ „Trwałe zamazanie” naprawdę usuwa dane spod czarnych prostokątów. | “Permanent redaction” really removes the data under black boxes.
+! Zwykły prostokąt tylko zasłania treść. Do ukrywania danych użyj „Trwałego zamazania” i sprawdź każdą stronę. | An ordinary rectangle only covers the content. To hide data, use “Permanent redaction” and check every page.
+! Edycja może unieważnić podpis cyfrowy w dokumencie. | Editing can invalidate a digital signature in the document.
+## print-to-pdf
++ Dodaje drukarkę PDF widoczną w każdym programie, od Worda po przeglądarkę. | Adds a PDF printer that every program can see, from Word to your browser.
++ Łączy wydruki, pliki PDF i zdjęcia w jeden dokument, w wybranej kolejności. | Combines printouts, PDF files and photos into one document, in the order you choose.
++ Zapisuje jeden wspólny PDF albo każdy dokument osobno. | Saves one combined PDF or each document separately.
++ Prawy przycisk myszy na plikach: „Połącz w PDF (Paker)”. | Right-click files and choose “Merge into PDF (Paker)”.
++ Może zapisywać każdy wydruk od razu do wybranego folderu, bez pytania. | Can save every printout straight to a chosen folder without asking.
+! Drukarka działa na Windows 10 i 11. Instalator prosi o uprawnienia administratora, bo dodaje drukarkę. | The printer works on Windows 10 and 11. The installer asks for administrator rights because it adds a printer.
+## wifi-scanner
++ Pokazuje sieci w pobliżu: nazwę, siłę sygnału, kanał, pasmo i zabezpieczenia. | Shows nearby networks: name, signal strength, channel, band and security.
++ Ocenia obciążenie kanałów i podpowiada najlepszy dla Twojego routera. | Rates how busy each channel is and suggests the best one for your router.
++ „Szukaj routera” pokazuje duży licznik, a na telefonie piknięcia przyspieszają, gdy się zbliżasz. | “Find the router” shows a big meter, and on a phone the beeps speed up as you get closer.
++ Rysuje wykres sygnału w czasie i zapisuje wyniki do CSV lub JSON. | Charts the signal over time and saves results to CSV or JSON.
+! Windows 11 i Android wymagają włączonej lokalizacji, żeby pokazać sieci. | Windows 11 and Android need location turned on to show networks.
+! Przeglądarka nie potrafi skanować Wi-Fi. Strona tylko analizuje wynik z programu. | A browser cannot scan Wi-Fi. The web version only analyses results from the app.
+## disk-tools
++ Czyta SMART: godziny pracy, błędy, temperaturę i zużycie, i ocenia dysk w skali 0–100. | Reads SMART data: hours, errors, temperature and wear, and rates the drive from 0 to 100.
++ Sprawdza prawdziwą pojemność pendrive’ów i kart, więc wykrywa podróbki. | Tests the real capacity of USB drives and cards, so it spots fakes.
++ Mierzy prędkość, także na małych plikach, i pokazuje, kiedy kończy się szybki bufor SSD. | Measures speed, including small files, and shows when an SSD’s fast cache runs out.
++ Skanuje powierzchnię dysku bez zapisywania czegokolwiek. | Scans the drive surface without writing anything.
++ Zapisuje raport do HTML lub CSV. | Saves a report to HTML or CSV.
+! Tylko pełny test potwierdza prawdziwą pojemność. Szybki nie jest dowodem. | Only the full test confirms real capacity. The quick one is not proof.
+! Niektóre obudowy USB nie przekazują danych SMART. | Some USB enclosures do not pass on SMART data.
+## partition-tools
++ Pokazuje mapę dysków i partycji z zajętością i BitLockerem. | Shows a map of drives and partitions with usage and BitLocker.
++ Tworzy, usuwa, formatuje, powiększa i zmniejsza partycje oraz zmienia litery dysków. | Creates, deletes, formats, grows and shrinks partitions and changes drive letters.
++ Zamienia MBR na GPT i odwrotnie bez kasowania plików. | Converts MBR to GPT and back without deleting files.
++ Kopiuje cały dysk albo wybrane partycje, także z uszkodzonego nośnika, i przywraca kopię na dysk. | Copies a whole drive or chosen partitions, even from a failing one, and restores the copy to a drive.
++ Zmiany czekają w kolejce z podglądem, aż klikniesz „Zastosuj”. | Changes wait in a queue with a preview until you click “Apply”.
+! Przed zmianami zrób kopię ważnych danych. | Back up important data before making changes.
+! Przywracanie kopii sprawdzono na dyskach wirtualnych, nie na fizycznych. | Restoring a copy has been tested on virtual drives, not physical ones.
+## qr
++ Czyta kody z kamery, ze zdjęcia, ze schowka, a na komputerze także prosto z ekranu. | Reads codes from the camera, a photo, the clipboard and, on a computer, straight from the screen.
++ Rozpoznaje link, Wi-Fi z hasłem, kontakt, telefon, SMS, e-mail i lokalizację. | Recognises links, Wi-Fi with a password, contacts, phone numbers, SMS, email and locations.
++ Tworzy kody z własnymi kolorami i logo w środku. | Makes codes with your own colours and a logo in the middle.
++ Zapisuje do PNG i SVG, kopiuje i drukuje. Ostrzega, gdy kod może być nieczytelny. | Saves to PNG and SVG, copies and prints. Warns you when a code may be hard to read.
++ Link nigdy nie otwiera się sam. Najpierw widzisz cały adres. | A link never opens by itself. You see the full address first.
+! Przed drukiem sprawdź gotowy kod telefonem. | Check the finished code with a phone before printing.
+## ip-scanner
++ Znajduje urządzenia w sieci, także te, które nie odpowiadają na ping. | Finds devices on your network, even those that do not answer a ping.
++ Podaje adres IP i MAC, nazwę, producenta i rodzaj urządzenia: router, kamera, drukarka, NAS. | Shows the IP and MAC address, name, maker and type of device: router, camera, printer, NAS.
++ Oznacza nowe, obce urządzenia i pokazuje, co zmieniło się od ostatniego skanu. | Marks new, unknown devices and shows what changed since the last scan.
++ Jednym kliknięciem otwiera stronę urządzenia, pulpit zdalny, udziały lub SSH i budzi komputer przez sieć. | Opens a device’s web page, remote desktop, shares or SSH in one click, and wakes computers over the network.
++ Sprawdza porty i zapisuje wyniki do pliku dla Excela. | Checks ports and saves results to a file for Excel.
+! Skanuj tylko własne sieci albo te, w których masz na to zgodę. | Only scan your own networks or those where you have permission.
+## remote
++ Łączysz się przez ID i hasło jednorazowe albo kod QR. Druga osoba zawsze wyraża zgodę i wybiera poziom dostępu. | Connect with an ID and one-time password or a QR code. The other person always agrees and chooses the access level.
++ Trzy poziomy: sam podgląd, sterowanie albo pełny dostęp z plikami i listą programów. | Three levels: view only, control, or full access with files and the program list.
++ Czat, przesyłanie plików, rozmowa głosowa i wideo w trakcie połączenia. | Chat, file transfer, voice and video calls during a connection.
++ Chroni przed oszustwem: gdy otworzy się bank lub płatność, pomocnik traci obraz i sterowanie. | Protects against scams: when a bank or payment page opens, the helper loses the picture and control.
++ Stały dostęp do własnych komputerów i do Home Assistanta, także spoza domu. | Permanent access to your own computers and Home Assistant, even away from home.
++ Dociera do dekoderów i innych urządzeń w sieci drugiej osoby. Ma wbudowany terminal SSH i Telnet. | Reaches set-top boxes and other devices on the other person’s network. Has a built-in SSH and Telnet terminal.
+! Bank, policja ani urząd nigdy nie proszą o zdalny dostęp do Twojego urządzenia. | A bank, the police or a government office never asks for remote access to your device.
+! Na Macu i w przeglądarce własny ekran możesz tylko pokazać, bez sterowania. | On a Mac and in the browser you can only show your own screen, not let others control it.
+## web-browser
++ Blokuje reklamy i śledzenie tym samym otwartym silnikiem, z którego korzysta Brave, z polskimi listami. | Blocks ads and trackers with the same open engine Brave uses, with Polish lists included.
++ Zatrzymuje fałszywe strony: podrobione OLX, Allegro, InPost, banki, urzędy i „pewne” inwestycje. | Stops fake pages: imitation shops, parcel firms, banks, offices and “guaranteed” investments.
++ Ukrywa reklamy na Facebooku i ostrzega, gdy ktoś w komunikatorze prosi o BLIK lub pieniądze. | Hides ads on Facebook and warns you when someone in a chat asks for money or payment codes.
++ Menedżer haseł zapisuje je zaszyfrowane tylko na Twoim komputerze i nie poda hasła podrobionej stronie. | The password manager keeps them encrypted only on your computer and will not fill them in on a fake site.
++ Tryb rodzinny z hasłem rodzica blokuje pornografię, drastyczne nagrania i hazard. | Family mode with a parent password blocks pornography, graphic videos and gambling.
++ Usypia nieużywane karty, sama odrzuca zbędne cookie i ma wersję przenośną oraz na starsze Windowsy. | Puts unused tabs to sleep, declines unnecessary cookies and comes in portable and older-Windows versions.
+! To wersja testowa. Żadna ochrona nie wykryje wszystkich oszustw. | This is a test version. No protection catches every scam.
+## mail
++ Kilka skrzynek naraz: Gmail, WP, o2, Onet, Interia, iCloud, Yahoo i własne domeny. | Several mailboxes at once: Gmail, WP, o2, Onet, Interia, iCloud, Yahoo and your own domains.
++ Wykrywa podszywanie się pod banki i firmy, dopłaty do paczek, prośby o BLIK i niebezpieczne załączniki, i wyjaśnia dlaczego. | Spots messages posing as banks and companies, parcel surcharges, payment-code requests and dangerous attachments, and explains why.
++ Filtr spamu uczy się z tego, co oznaczasz. | The spam filter learns from what you mark.
++ Blokuje obrazki śledzące i pokazuje prawdziwy adres przed otwarciem podejrzanego linku. | Blocks tracking images and shows the real address before opening a suspicious link.
+! Gmail działa z hasłem do aplikacji. Skrzynek Outlook i Hotmail jeszcze nie ma. | Gmail works with an app password. Outlook and Hotmail mailboxes are not supported yet.
+! Filtr może się pomylić. Gdy ktoś prosi o pieniądze lub kod, zadzwoń do niego. | The filter can be wrong. If someone asks for money or a code, call them.
+## phone-link
++ Pamięć telefonu i karta SD jako dysk w Eksploratorze Windows. | Your phone’s storage and SD card as a drive in Windows Explorer.
++ Aparat telefonu jako kamera w Teams, Zoom, OBS i przeglądarce. | The phone’s camera as a webcam in Teams, Zoom, OBS and the browser.
++ Mikrofon i głośnik komputera w telefonie. | The phone as a microphone and speaker for your computer.
++ Gładzik, klawiatura i pilot do prezentacji. | Touchpad, keyboard and presentation remote.
++ Drugi monitor albo pad do gier. | A second monitor or a gamepad.
++ Wspólny schowek oraz skaner dokumentów i kodów. | A shared clipboard and a scanner for documents and codes.
+! Program instalujesz na komputerze i na telefonie. Oba muszą być w tej samej sieci Wi-Fi albo połączone kablem. | Install it on both the computer and the phone. They must share a Wi-Fi network or a cable.
+! Żeby inne programy widziały mikrofon telefonu, potrzebny jest darmowy VB-CABLE. | Other programs need the free VB-CABLE to see the phone’s microphone.
+## messengers
++ WhatsApp, Messenger, Telegram, Discord, Gadu-Gadu, Instagram, Slack, Teams i inne w jednym oknie. | WhatsApp, Messenger, Telegram, Discord, Gadu-Gadu, Instagram, Slack, Teams and more in one window.
++ Od 1 do 4 rozmów obok siebie i kilka kont tego samego komunikatora. | One to four chats side by side and several accounts for the same service.
++ Licznik nieprzeczytanych, godziny ciszy i ukrywanie treści powiadomień. | Unread counters, quiet hours and hidden notification text.
++ Blokada PIN-em, także po chwili bezczynności. | PIN lock, also after a period of inactivity.
++ Ostrzega przed oszustwami: dopłaty do paczek, prośby o BLIK, fałszywe inwestycje. | Warns about scams: parcel surcharges, payment-code requests, fake investments.
+! Signal, Viber i Wiadomości Google otwierają się osobno. | Signal, Viber and Google Messages open separately.
+! PIN zasłania okno programu, ale nie szyfruje danych na dysku. | The PIN covers the app window but does not encrypt data on the drive.
+## keyboard
++ Piszesz przesuwając palcem albo stukając, w 13 językach, także w dwóch naraz. | Type by swiping or tapping, in 13 languages, even two at once.
++ Poprawia błędy i uzupełnia polskie litery. Cofnięta poprawka już nie wraca. | Corrects mistakes and fills in accented letters. A correction you undo does not come back.
++ Dyktowanie, także bez internetu. | Voice typing, also offline.
++ Historia schowka i własne skróty, np. „adr” zamienia się w cały adres. | Clipboard history and your own shortcuts, so “adr” becomes your full address.
++ Bardzo duże klawisze dla seniora i pisanie jedną ręką. | Very large keys for seniors and one-handed typing.
++ Ostrzega przy wklejaniu podejrzanych wiadomości oraz wpisywaniu kodu BLIK i numeru karty. | Warns you when pasting suspicious messages or typing a payment code or card number.
+! Dyktowanie bez internetu wymaga pobrania modelu mowy (672 MB) i mocniejszego urządzenia: telefonu z 6 GB lub komputera z 8 GB RAM. | Offline dictation needs a 672 MB speech model and a stronger device: a phone with 6 GB or a computer with 8 GB of RAM.
+## start-menu
++ Dwie kolumny jak w Windows 7 albo rozwijane menu. | Two columns as in Windows 7, or a cascading menu.
++ Otwiera się klawiszem Windows i przyciskiem Start. | Opens with the Windows key and the Start button.
++ Szuka programów i ustawień bez internetu, także gdy pominiesz polskie znaki. | Searches programs and settings offline, even without accented letters.
++ Przypinasz programy, foldery i pliki, a kolejność zmieniasz myszą. | Pin programs, folders and files, and reorder them with the mouse.
++ Menu kołowe przy kursorze i menu okna: na wierzchu, przezroczystość, zwijanie. | A radial menu at the cursor and a window menu: always on top, transparency, roll-up.
+! Nie zmienia plików systemu. Po zamknięciu programu od razu wraca zwykłe menu Windows. | It does not change system files. Close it and the normal Windows menu is back at once.
+## taskbar
++ Cztery style i pięć kolorów, pasek na dole albo na górze ekranu. Styl „Lekki” jest dla słabszych komputerów. | Four styles and five colours, at the bottom or top of the screen. The “Light” style suits weaker computers.
++ Kapsuła na środku pokazuje, co gra, z pauzą i następnym utworem. | A capsule in the middle shows what is playing, with pause and next track.
++ Pogoda, kalendarz i szybkie ustawienia: głośność, jasność, sieć, Bluetooth. | Weather, calendar and quick settings: volume, brightness, network, Bluetooth.
++ Stan sprzętu: procesor, pamięć, dysk i bateria. | Hardware status: processor, memory, drive and battery.
++ Współpracuje z naszym Menu Start. | Works together with our Start Menu.
+! Nie zmienia plików systemu. Po zamknięciu, także po awarii, wraca pasek Windows. | It does not change system files. The Windows taskbar returns when you close it, even after a crash.
+! Działa na głównym ekranie. Na pozostałych zostaje pasek Windows. | It works on the main screen. Other screens keep the Windows taskbar.
+## cleaner-pro
++ Usuwa pliki tymczasowe i śmieci przeglądarek, Windows Update, Discorda, Teams, Spotify i Steama. | Removes temporary files and leftovers from browsers, Windows Update, Discord, Teams, Spotify and Steam.
++ Czyści martwe wpisy rejestru i zawsze robi najpierw kopię, którą przywrócisz jednym kliknięciem. | Cleans dead registry entries and always makes a backup first, restored in one click.
++ Wyłącza zbędne programy przy starcie, odinstalowuje aplikacje i dodatki do przeglądarek. | Turns off unneeded startup programs and uninstalls apps and browser add-ons.
++ Wyłącza reklamy i telemetrię w Windows. Zmiany da się cofnąć. | Turns off ads and telemetry in Windows. Changes can be undone.
++ „Komputer dla seniora” pyta, z czego korzystasz, i jednym przyciskiem wyłącza resztę. | “Computer for seniors” asks what you use and turns off the rest with one button.
++ Pokazuje stan BitLockera, zapisuje klucz odzyskiwania i podpowiada, co warto wymienić w komputerze. | Shows BitLocker status, saves the recovery key and suggests worthwhile hardware upgrades.
+! Przed czyszczeniem zamknij przeglądarki i zapisz otwarte dokumenty. | Close your browsers and save open documents before cleaning.
+## system-repair
++ Sprawdza rozruch i aktualizacje Windows. Diagnoza niczego nie zmienia. | Checks Windows startup and updates. The diagnosis changes nothing.
++ Naprawia rozruch (z kopią ustawień), pliki systemowe, Windows Update i błędy dysku. | Repairs startup (with a backup of its settings), system files, Windows Update and drive errors.
++ Naprawia uszkodzony profil użytkownika i kopiuje jego pliki na inny dysk. | Repairs a damaged user profile and copies its files to another drive.
++ Tworzy pendrive ratunkowy, z którego program działa, gdy Windows nie wstaje. | Makes a rescue USB drive that runs the app when Windows will not start.
+! Utworzenie pendrive’a ratunkowego kasuje wszystko, co na nim jest. Odłącz wcześniej inne dyski USB. | Making the rescue drive erases everything on it. Unplug other USB drives first.
+! Naprawy zmieniają system, więc najpierw zrób kopię ważnych plików. | Repairs change the system, so back up important files first.
+## drivers
++ Znajduje brakujące sterowniki i instaluje je jednym przyciskiem z Windows Update. | Finds missing drivers and installs them with one button from Windows Update.
++ Robi punkt przywracania i kopię, więc zmianę można cofnąć. | Makes a restore point and a backup, so you can undo a change.
++ Przed formatem zapisuje sterowniki na pendrive i wgrywa je potem bez internetu. | Saves drivers to a USB drive before a reinstall and loads them later without internet.
++ Pilnuje, żeby Windows nie podmienił sterownika na starszy. | Stops Windows from replacing a driver with an older one.
++ Dla serwisu: oficjalne paczki sterowników Dell, HP i Lenovo po modelu. | For repair shops: official Dell, HP and Lenovo driver packs by model.
+! Nie aktualizuje BIOS-u. | It does not update the BIOS.
+## battery-info
++ Prąd ładowania i poboru, moc, napięcie i poziom na żywo, z wykresem. | Live charging and discharging current, power, voltage and level, with a chart.
++ Zdrowie baterii, liczba cykli oraz pojemność obecna i fabryczna. | Battery health, cycle count, and current and original capacity.
++ Zapisuje sesje ładowania, więc porównasz ładowarki i kable. | Records charging sessions, so you can compare chargers and cables.
++ Powiadamia przy wybranym poziomie, np. 80% i 20%. | Alerts you at chosen levels, such as 80% and 20%.
++ Na komputerze bez baterii pokazuje pobór mocy i koszt prądu. | On a computer without a battery it shows power use and electricity cost.
++ Raport do pliku HTML, TXT lub CSV. | Report to an HTML, TXT or CSV file.
+! Liczbę cykli i stan zdrowia telefon podaje od Androida 14. | Phones report cycle count and health from Android 14.
+## hardcheck
++ Sprawdza matrycę, dotyk, klawiaturę, kamerę, mikrofon i głośniki. | Checks the screen, touch, keyboard, camera, microphone and speakers.
++ Pokazuje pełną specyfikację: płytę, BIOS, pamięć i numery seryjne. | Shows the full specification: motherboard, BIOS, memory and serial numbers.
++ Ocenia zdrowie dysku i baterii, testuje pamięć, procesor i porty USB. | Rates drive and battery health, and tests memory, processor and USB ports.
++ Czyta historię niebieskich ekranów i dziennik zdarzeń Windows. | Reads the blue-screen history and the Windows event log.
++ „Czarna skrzynka” zapisuje temperatury aż do chwili zawieszenia. | A “black box” records temperatures right up to a freeze.
++ Na końcu dostajesz raport, przydatny przy kupnie używanego sprzętu. | You get a report at the end, handy when buying used hardware.
+! Sprzętowe odczyty wymagają programu na Windows. Przeglądarka ich nie widzi. | Hardware readings need the Windows app. A browser cannot see them.
+## debloat-pro
++ Łączy się z telefonem kablem i pokazuje zbędne aplikacje, reklamy i śledzenie, z opisem każdej pozycji. | Connects to your phone by cable and lists unneeded apps, ads and trackers, each with a description.
++ Sam wybierasz, co usunąć, a aplikacje systemowe można przywrócić. | You choose what to remove, and system apps can be restored.
++ Porównuje pamięć i procesy przed i po czyszczeniu. | Compares memory and processes before and after cleaning.
++ Znajduje największe pliki i włącza blokadę reklam w całym telefonie. | Finds the largest files and turns on ad blocking across the phone.
++ Działa też z telewizorami z Androidem przez Wi-Fi. | Also works with Android TVs over Wi-Fi.
+! Trzeba włączyć debugowanie USB w Opcjach programisty. W przeglądarce działa w Chrome, Edge i Operze na komputerze. | You need to turn on USB debugging in Developer options. The web version works in Chrome, Edge and Opera on a computer.
+## launcher
++ Prosty ekran główny telewizora bez reklam. | A simple TV home screen without ads.
++ Po włączeniu telewizora od razu uruchamia wybraną aplikację albo wejście HDMI. | Starts a chosen app or HDMI input as soon as the TV turns on.
++ Nazywasz wejścia HDMI po swojemu i układasz kafelki. | Name the HDMI inputs your way and arrange the tiles.
++ Blokada PIN dla aplikacji, wejść i ustawień. | PIN lock for apps, inputs and settings.
++ Tapety z krajobrazami albo własne zdjęcia i ochrona ekranu z zegarem. | Landscape wallpapers or your own photos, and a clock screensaver.
+! Tylko na telewizory i przystawki z Android TV lub Google TV. Nie instaluj na telefonie. | Only for TVs and boxes with Android TV or Google TV. Do not install it on a phone.
+! Fabryczny ekran zostaje w telewizorze, więc zawsze możesz do niego wrócić. | The factory home screen stays on the TV, so you can always go back.
+## security
++ Szybki skan plików na Windows i kwarantanna podejrzanych. | Quick file scan on Windows and quarantine for suspicious files.
++ Sprawdza podejrzane wiadomości, także w przeglądarce. | Checks suspicious messages, also in the browser.
+! Działa obok antywirusa i go nie zastępuje. | It works alongside your antivirus and does not replace it.
+## phone-backup
++ Kopiuje kablem zdjęcia, filmy, nagrania i dokumenty z Androida, a z iPhone’a zdjęcia i filmy. | Copies photos, videos, recordings and documents from Android by cable, and photos and videos from iPhone.
++ Kopiuje i przywraca SMS-y, historię połączeń, kontakty i czaty WhatsApp. | Backs up and restores texts, call history, contacts and WhatsApp chats.
++ Kolejna kopia dopisuje tylko nowe i zmienione pliki. | The next backup only adds new and changed files.
++ Kopię zapiszesz na telefonie, na komputerze albo na swoim Dysku Google. | Save the backup on the phone, the computer or your Google Drive.
+! Haseł i danych z wnętrza aplikacji Android nie pozwala skopiować. | Android does not allow passwords or data inside apps to be copied.
+! Kopię WhatsAppa wgraj na nowy telefon, zanim pierwszy raz go tam otworzysz. | Restore the WhatsApp copy to a new phone before you open WhatsApp there for the first time.
+## gamepad-calibration
++ Test na żywo: drążki, triggery, przyciski i wibracje. | Live test of sticks, triggers, buttons and vibration.
++ Kreator mierzy drift, martwą strefę, zakres i okrągłość drążków. | A wizard measures drift, dead zone, range and stick circularity.
++ Obsługuje pady Xbox, PS3, PS4, PS5, Switch Pro i inne. | Supports Xbox, PS3, PS4, PS5, Switch Pro and other gamepads.
++ Zapisuje profil kalibracji do pliku. | Saves the calibration profile to a file.
+! Zwykła kalibracja zapisuje profil w programie i nie zmienia ustawień systemu. | Normal calibration saves a profile in the app and does not change system settings.
+! Zapisu do pada DualShock 4 i DualSense nie używaj na podróbkach. | Do not use the DualShock 4 and DualSense write feature on copies.
+## printer-service
++ Pokazuje stan, tusz, toner i liczniki drukarek Epson, Canon, HP, Brother i innych. | Shows status, ink, toner and counters for Epson, Canon, HP, Brother and other printers.
++ Robi test dysz i czyści głowicę, delikatnie albo mocniej. | Runs a nozzle check and cleans the head, gently or more strongly.
++ W wielu Epsonach i wybranych Canonach zeruje licznik zużytego tuszu. | Resets the waste-ink counter on many Epsons and selected Canons.
++ Podpowiada przyczyny usterek po objawie, zdjęciu wady lub kodzie błędu. | Suggests causes from the symptom, the print defect or the error code.
++ W Epsonach przed każdym zapisem robi kopię pamięci drukarki. | On Epson printers it backs up the printer’s memory before every write.
+! Zerowanie nie opróżnia poduszek. Najpierw je wymień lub wyczyść, inaczej tusz może się wylać. | Resetting does not empty the ink pads. Replace or clean them first, or ink may leak out.
+! Wersja testowa, sprawdzona na symulatorach, jeszcze nie na prawdziwych drukarkach. | A test version, checked on simulators but not yet on real printers.
+## scan
++ Wybierasz skaner, robisz podgląd i zaznaczasz obszar. | Choose a scanner, preview and select the area.
++ Ustawiasz rozdzielczość i kolor, a skany trafiają zawsze do tego samego folderu. | Set resolution and colour, and scans always go to the same folder.
++ Zapisuje do PDF, JPG i PNG. | Saves to PDF, JPG and PNG.
++ Łączy kilka skanów i istniejących plików w jeden PDF. | Merges several scans and existing files into one PDF.
+## iptv
++ Dodajesz listę od swojego dostawcy: adres lub plik M3U, Xtream Codes albo Stalker. | Add a list from your provider: an M3U address or file, Xtream Codes or Stalker.
++ Przewodnik TV z osią czasu i podglądem, a miniony program obejrzysz z archiwum. | A TV guide with a timeline and preview, and past programmes from the archive.
++ Filmy i seriale z plakatami, wznawianiem i napisami. | Films and series with posters, resume and subtitles.
++ Wybór ścieżki dźwięku, ulubione, ostatnio oglądane i wyszukiwanie. | Audio track choice, favourites, recently watched and search.
++ Kontrola rodzicielska z PIN-em. | Parental control with a PIN.
++ Całość obsłużysz pilotem na Android TV. | Everything works with a remote on Android TV.
+! Program nie zawiera kanałów. Odtwarza tylko listy, które sam dodasz. | The app contains no channels. It only plays the lists you add.
+## radio
++ Tysiące stacji z Polski i ponad 200 krajów, według kraju, gatunku albo nazwy. | Thousands of stations from over 200 countries, by country, genre or name.
++ Pokazuje logo stacji i tytuł utworu, który właśnie leci. | Shows the station logo and the title of the current song.
++ Lista aktualizuje się sama, a ulubione stacje dostają nowe adresy, gdy je zmienią. | The list updates itself, and favourites get new addresses when stations change them.
++ Na telefonie gra w tle, ze sterowaniem z ekranu blokady i słuchawek. | On a phone it plays in the background, with controls on the lock screen and headphones.
++ Na komputerze działają klawisze multimedialne. | Media keys work on a computer.
+! Tytuł utworu widać tylko wtedy, gdy stacja go podaje. | The song title appears only when the station provides it.
+## music
++ YouTube Music, Spotify, TIDAL, Deezer, SoundCloud, Apple Music i inne w jednym programie. | YouTube Music, Spotify, TIDAL, Deezer, SoundCloud, Apple Music and more in one app.
++ Na start otwiera się YouTube Music i gra bez logowania. | It opens on YouTube Music and plays without signing in.
++ Odtwarza własne pliki: MP3, FLAC, M4A, OGG, Opus i WAV, z albumami, okładkami i tekstami. | Plays your own files: MP3, FLAC, M4A, OGG, Opus and WAV, with albums, covers and lyrics.
++ Korektor, timer snu, miniodtwarzacz i listy odtwarzania. | Equaliser, sleep timer, mini player and playlists.
++ Włączenie muzyki w jednym serwisie zatrzymuje pozostałe. | Starting music in one service pauses the others.
+! Na Androidzie część serwisów otwiera się w ich własnych aplikacjach. | On Android some services open in their own apps.
+## video
++ YouTube z wyszukiwarką, kanałami i playlistami, a po zalogowaniu także z Twoimi subskrypcjami. | YouTube with search, channels and playlists, plus your subscriptions once you sign in.
++ Netflix, HBO Max, Disney+, Prime Video, CDA, TVP VOD, Twitch i inne serwisy pod ręką. | Netflix, HBO Max, Disney+, Prime Video, CDA, TVP VOD, Twitch and other services close at hand.
++ Na Windows odtwarza filmy i muzykę z dysku, napisy, DVD-Video i Audio CD. | On Windows it plays films and music from your drive, subtitles, DVD-Video and Audio CDs.
++ Na Androidzie odtwarza filmy z pamięci telefonu, także bez internetu. | On Android it plays videos from the phone’s storage, also offline.
++ Pamięta, gdzie skończyłeś oglądać. | Remembers where you stopped watching.
++ Na komputerze ma blokadę reklam, którą można wyłączyć. | On a computer it has an ad blocker you can turn off.
+! Blokada nie gwarantuje usunięcia wszystkich reklam, bo YouTube często się zmienia. | The blocker cannot guarantee removing every ad, because YouTube changes often.
+## audio-discs
++ Zgrywa płyty CD do MP3, FLAC i innych formatów, z nazwami utworów i okładką. | Rips CDs to MP3, FLAC and other formats, with track names and cover art.
++ Konwertuje pliki audio i dźwięk z filmów. | Converts audio files and sound from videos.
++ Nagrywa płyty z danymi, Audio CD i MP3 do auta, kopiuje płyty i obsługuje obrazy ISO. | Burns data discs, Audio CDs and MP3 discs for the car, copies discs and handles ISO images.
++ Robi DVD do zwykłego odtwarzacza z filmów z telefonu. | Makes DVDs for a regular player from phone videos.
++ Ratuje pliki z porysowanych płyt i pokazuje mapę uszkodzeń. | Rescues files from scratched discs and shows a map of the damage.
++ Projektuje nadruki, naklejki i okładki. Robi pendrive startowy z Windows lub Linuksem. | Designs disc prints, stickers and covers. Makes a bootable USB drive with Windows or Linux.
+! Nagrywanie płyt działa na Windows. Na telefonie jest konwerter i projektant nadruków, a w przeglądarce konwerter. | Burning works on Windows. The phone has the converter and print designer, and the browser has the converter.
+## photo
++ Szybko przegląda zdjęcia z folderu, także z iPhone’a (HEIC) i RAW z aparatu. | Quickly browses a folder of photos, including iPhone HEIC and camera RAW files.
++ Obraca, kadruje, zmienia rozmiar i poprawia kolory. Zdjęcie przed i po porównasz suwakiem. | Rotates, crops, resizes and corrects colours. Compare before and after with a slider.
++ Usuwa tło i zbędne obiekty, zamazuje twarze, naprawia i koloruje stare zdjęcia. | Removes backgrounds and unwanted objects, blurs faces, and repairs and colourises old photos.
++ Przerabia wiele zdjęć naraz: format, rozmiar, znak wodny, nazwy według daty. | Processes many photos at once: format, size, watermark, names by date.
++ Robi kolaże, GIF-y, filmy, kalendarze, kartki, panoramy i zdjęcia do dowodu. | Makes collages, GIFs, films, calendars, cards, panoramas and ID photos.
++ Usuwa lokalizację GPS i inne ukryte dane ze zdjęcia. | Removes GPS location and other hidden data from a photo.
+## recorder
++ Nagrywa cały ekran, okno, zaznaczony obszar, kamerkę albo sam dźwięk. | Records the whole screen, a window, a selected area, the webcam or just sound.
++ Dźwięk systemu i mikrofon razem lub osobno, z kamerką w rogu nagrania. | System sound and microphone together or separately, with the webcam in a corner.
++ Pauza, rysowanie po ekranie i start o wybranej godzinie. | Pause, drawing on the screen and a scheduled start.
++ Do 4K i 60 klatek, zapis do MP4, WebM lub GIF, z przycinaniem. | Up to 4K and 60 frames, saved to MP4, WebM or GIF, with trimming.
++ Zrzuty ekranu ze strzałkami i automatycznym zakrywaniem numerów i adresów. | Screenshots with arrows and automatic hiding of numbers and addresses.
++ Kopiuje tekst z dowolnego miejsca na ekranie. | Copies text from anywhere on the screen.
+! Przed wysłaniem zrzutu sprawdź, czy wszystkie dane zostały zakryte. | Before sending a screenshot, check that all private data is covered.
+## imei
++ Po numerze IMEI podaje model, producenta, zdjęcie i parametry telefonu. | From an IMEI it gives the phone’s model, maker, photo and specifications.
++ Po numerze seryjnym rozpoznaje laptopa Dell, Lenovo, HP, Apple, Acer, ASUS i innych. | From a serial number it recognises Dell, Lenovo, HP, Apple, Acer, ASUS and other laptops.
++ Numer sam odczyta ze zdjęcia naklejki lub pudełka. | Reads the number itself from a photo of the label or box.
++ Otwiera oficjalne strony gwarancji i sterowników producenta. | Opens the maker’s official warranty and driver pages.
+! Program nie mówi, czy telefon jest kradziony. Daje odnośnik do serwisu, który to sprawdza. | The app does not tell you whether a phone is stolen. It links to a service that checks this.
+## termo-s0-40
++ Obraz na żywo z temperaturą najniższą, najwyższą, w środku i w dotkniętym punkcie. | Live image with the lowest, highest, centre and touched-point temperature.
++ Mierzy wybrany obszar i pozwala ustawić rodzaj materiału. | Measures a selected area and lets you set the type of material.
++ Kilka palet kolorów, obrót obrazu i zakres do 450 °C. | Several colour palettes, image rotation and a range up to 450 °C.
++ Zapisuje zdjęcia z temperaturami, a na telefonie także filmy. | Saves photos with temperatures and, on a phone, videos too.
+! Sprawdzona kamera to S0-40 (QianLi Super Cam X). Inne z tej rodziny działają eksperymentalnie. | The tested camera is the S0-40 (QianLi Super Cam X). Others in the family are experimental.
+! Projekt nieoficjalny, niezwiązany z QianLi ani InfiRay. Telefon musi mieć Androida 12 lub nowszego i USB-C z OTG. | An unofficial project, not linked to QianLi or InfiRay. The phone needs Android 12 or later and USB-C with OTG.
+## notepad
++ Kilka plików w kartach, numery wierszy i zawijanie tekstu. | Several files in tabs, line numbers and word wrap.
++ Szukanie i zamiana, także wyrażeniami regularnymi. | Find and replace, including regular expressions.
++ Karteczki, listy do odhaczania i przypomnienia, które przypniesz do pulpitu. | Sticky notes, checklists and reminders you can pin to the desktop.
++ Rozpoznaje kodowanie, więc polskie litery nie zamieniają się w krzaczki. | Detects the encoding, so accented letters do not turn into gibberish.
++ Zapisuje kopię roboczą, więc tekst wraca po zamknięciu okna. | Keeps a working copy, so your text comes back after you close the window.
+## backup
++ Kopiuje tylko nowe i zmienione pliki, więc kolejna kopia trwa krótko. | Copies only new and changed files, so the next backup is quick.
++ Tryb lustrzany odkłada usunięte pliki do archiwum zamiast je kasować. | Mirror mode moves deleted files to an archive instead of erasing them.
++ Sprawdza sumy kontrolne, a przerwana kopia nie psuje poprzedniej. | Verifies checksums, and an interrupted backup does not damage the previous one.
++ Przywracanie nigdy nie nadpisuje nowszych plików. | Restoring never overwrites newer files.
+! Automatyczna kopia działa tylko, gdy program jest otwarty. | Automatic backups run only while the app is open.
+! Na Androidzie i w przeglądarce zrobisz tylko archiwum ZIP z wybranych plików. | On Android and in the browser you can only make a ZIP of chosen files.
+## clouds
++ Dysk Google, OneDrive, Dropbox, MEGA, pCloud i własny serwer lub NAS w jednym oknie. | Google Drive, OneDrive, Dropbox, MEGA, pCloud and your own server or NAS in one window.
++ Kopiuje i przenosi pliki między chmurami, bez nadpisywania. | Copies and moves files between clouds without overwriting.
++ Jedno szukanie we wszystkich chmurach, największe pliki i duplikaty. | One search across all clouds, plus the largest files and duplicates.
++ Kopia całej chmury na dysk, ze starszymi wersjami osobno. | A copy of a whole cloud on your drive, with older versions kept separately.
++ Szyfrowany sejf: treść i nazwy plików są zaszyfrowane, zanim opuszczą komputer. | An encrypted vault: file contents and names are encrypted before they leave your computer.
+! iCloud działa przez folder jego programu na komputerze. | iCloud works through its own program’s folder on your computer.
+! Przy logowaniu Google pokaże ostrzeżenie, bo program czeka jeszcze na weryfikację. | Google shows a warning at sign-in because the app is still awaiting verification.
+## file-recovery
++ Szybko znajduje niedawno skasowane pliki, z nazwami i folderami. | Quickly finds recently deleted files, with names and folders.
++ Głębokie szukanie przegląda cały dysk, także po szybkim formatowaniu. | Deep search goes through the whole drive, even after a quick format.
++ Pokazuje szanse na odzyskanie i podgląd zdjęć. | Shows the chances of recovery and a photo preview.
++ Robi kopię uszkodzonego dysku i szuka plików w kopii. | Copies a failing drive and searches the copy.
++ Dysk, z którego odzyskujesz pliki, tylko czyta. | It only reads the drive you recover files from.
+! Nie instaluj programu ani nic nie zapisuj na dysku, z którego zniknęły pliki. | Do not install the app or save anything on the drive the files disappeared from.
+! Na dyskach SSD szanse są małe, bo system szybko czyści miejsce po skasowanych plikach. | On SSDs the chances are small, because the system quickly clears the space of deleted files.
+## file-manager-ai
++ Dwa panele obok siebie, pliki przeciągasz między nimi i z Eksploratora. | Two panes side by side, with dragging between them and from Explorer.
++ Klawisze F2–F8 i pełne menu pod prawym przyciskiem myszy. | F2–F8 keys and a full right-click menu.
++ Kopiuje i przenosi całe foldery, z postępem i pytaniem przy istniejących plikach. | Copies and moves whole folders, with progress and a question when a file exists.
++ Zmienia wiele nazw naraz, szuka po nazwie i treści, pakuje do ZIP. | Renames many files at once, searches by name and content, packs to ZIP.
++ Usunięte pliki trafiają do Kosza, a operację można cofnąć. | Deleted files go to the Recycle Bin, and actions can be undone.
+! Nowe okno z dwoma panelami jest na razie na Windows i Linuksa. | The new two-pane window is for Windows and Linux for now.
+## speedtest
++ Mierzy pobieranie, wysyłanie, opóźnienie i jego wahania. | Measures download, upload, latency and jitter.
++ Sprawdza ping do wybranych serwerów, DNS i Twój adres IP. | Checks ping to chosen servers, DNS and your IP address.
++ Zapisuje historię wyników i eksportuje ją do CSV. | Keeps a history of results and exports it to CSV.
++ Na komputerze pokazuje też trasę połączenia. | On a computer it also shows the connection route.
+! Test potrafi zużyć ponad sto megabajtów, więc uważaj na internet z limitem. | A test can use over a hundred megabytes, so take care on a limited plan.
+## books
++ Otwiera EPUB, PDF, FB2, komiksy CBZ i pliki tekstowe. | Opens EPUB, PDF, FB2, CBZ comics and text files.
++ Odtwarza audiobooki MP3 i M4B. | Plays MP3 and M4B audiobooks.
++ Biblioteka, spis treści i zakładki. Zapamiętuje miejsce, w którym skończyłeś. | A library, table of contents and bookmarks. It remembers where you stopped.
++ Sam ustawiasz czcionkę i motyw. | Choose your own font and theme.
+! Nie otwiera MOBI, AZW ani książek z zabezpieczeniem DRM. | It does not open MOBI, AZW or books with DRM protection.
+## invoices
++ Faktury, korekty, pro formy i wpłaty, z PDF i kodem QR. | Invoices, corrections, pro formas and payments, with PDF and a QR code.
++ Klienci, produkty i usługi oraz podgląd przed wystawieniem. | Customers, products and services, and a preview before issuing.
++ Pobiera faktury kosztowe i robi raport miesiąca dla księgowej. | Downloads cost invoices and makes a monthly report for your accountant.
++ Dane zostają tylko na Twoim komputerze. | Data stays only on your computer.
+! Wersja testowa łączy się tylko z testowym KSeF. Prawdziwej faktury jeszcze nim nie wystawisz. | The test version connects only to the KSeF test environment. You cannot issue a real invoice with it yet.
+! Obsługuje tylko złotówki. Nie ma zaliczek ani faktur marża. | It supports Polish zloty only. There are no advance or margin invoices.
+## monitor
++ Temperatury, obciążenie, zegary, wentylatory, napięcia i bateria na jednym ekranie. | Temperatures, load, clock speeds, fans, voltages and battery on one screen.
++ Alarm, gdy coś się przegrzewa, z dźwiękiem i powiadomieniem. | An alarm when something overheats, with sound and a notification.
++ Wykres na żywo i zapis historii do CSV. | A live chart and history saved to CSV.
++ Mały widżet na pulpicie komputera. | A small widget on your computer’s desktop.
+! Telefon pokazuje tylko to, co udostępnia Android. | A phone shows only what Android makes available.
+## downloads
++ Pobiera jeden plik kilkoma połączeniami i wznawia po przerwaniu, także po restarcie. | Downloads one file over several connections and resumes after an interruption, even after a restart.
++ Torrenty z linków magnet i plików, z limitami, kolejką i harmonogramem. | Torrents from magnet links and files, with limits, a queue and a schedule.
++ Film lub muzykę z torrenta włączysz już w trakcie pobierania. | Play a video or music from a torrent while it is still downloading.
++ Układa pliki w folderach i sprawdza programy w Microsoft Defender. | Sorts files into folders and checks programs with Microsoft Defender.
++ Listą pobierania sterujesz z telefonu w domowym Wi-Fi. | Control the download list from your phone on home Wi-Fi.
++ Statystyki z wykresem i przenoszenie torrentów z qBittorrenta. | Statistics with a chart, and moving torrents over from qBittorrent.
+! Większość dodatków działa na komputerze. Android ma pobieranie systemowe i torrenty od Androida 9. | Most extras work on a computer. Android has system downloads, and torrents from Android 9.
+! Pamiętaj o prawach autorskich do pobieranych plików. | Remember the copyright of the files you download.
+## cad
++ Otwiera rysunki DXF i SVG, pliki Gerber i Excellon płytek drukowanych oraz HPGL/PLT. | Opens DXF and SVG drawings, Gerber and Excellon circuit-board files, and HPGL/PLT.
++ Kilka plików naraz pokazuje jako nałożone warstwy. | Shows several files at once as stacked layers.
++ Mierzy odległości, przybliża i zapisuje widok do PNG. | Measures distances, zooms and saves the view to PNG.
+! Nie otwiera plików DWG. Zapisz je wcześniej jako DXF. | It does not open DWG files. Save them as DXF first.
+! Ważne wymiary sprawdź w programie, w którym powstał rysunek. | Check critical dimensions in the program the drawing was made in.
+## schematics
++ Klikasz element na schemacie, a program pokazuje go na płycie, i odwrotnie. | Click a part on the schematic and the app shows it on the board, and the other way round.
++ Otwiera PDF oraz pliki płyt BRD, BDV, BVR, CAD, ASC, CST, FZ i TVW, także spakowane. | Opens PDF and board files BRD, BDV, BVR, CAD, ASC, CST, FZ and TVW, also from archives.
++ Zapisuje pomiary i zaznacza, co odbiega od wartości z dobrej płyty. | Records measurements and marks what differs from a good board.
++ Prowadzi przez naprawę krok po kroku: co zmierzyć i co oznacza wynik. | Guides you through a repair step by step: what to measure and what the result means.
++ Przeszukuje Twoją bibliotekę schematów z folderu lub GitHuba. | Searches your own library of schematics from a folder or GitHub.
+! Wbudowany katalog ma tylko projekty na otwartych licencjach. Zaszyfrowane pliki FZ i XZZ wymagają własnego klucza. | The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.

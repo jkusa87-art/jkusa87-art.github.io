@@ -17,263 +17,96 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon.png?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <script>
-try {
-  const saved=localStorage.getItem('theme');
-  document.documentElement.classList.toggle('dark',saved==='dark'||(!saved&&matchMedia('(prefers-color-scheme: dark)').matches));
-} catch(e) {}
+/* dawne odnośniki /?app=… (paski w programach, GitHub) prowadzą teraz do podstrony programu */
+document.documentElement.classList.add('js');
+try{var s=localStorage.getItem('theme');document.documentElement.classList.toggle('dark',s==='dark'||(!s&&matchMedia('(prefers-color-scheme: dark)').matches));}catch(e){}
 </script>
+<script src="/strona/dane.js?v=84a7e7b5"></script>
+<script>(function(){var a=new URLSearchParams(location.search).get('app'),s=a&&Object.prototype.hasOwnProperty.call(SITE_DATA.slug,a)&&SITE_DATA.slug[a];if(s)location.replace('/programy/'+s+'/');})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-<style>
-:root{--bg:#f8fafc;--card:#fff;--line:#e2e8f0;--ink:#0f172a;--muted:#475569;--warm:#fff7ed;--accent:#9a3412;--edge:#8491a4;--brand:#f97316;--hover:#ea580c}
-.dark{color-scheme:dark;--bg:#020617;--card:#0f172a;--line:#1e293b;--ink:#f8fafc;--muted:#cbd5e1;--warm:#251b19;--accent:#fdba74;--edge:#64748b}
-*{box-sizing:border-box}
-html{scroll-padding-top:88px}
-body{margin:0;background:linear-gradient(155deg,var(--warm),transparent 70%) no-repeat 0 0/100% 810px,var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,sans-serif;overflow-wrap:anywhere}
-.wrap{width:min(1140px,93%);margin:auto}
-a{color:inherit;text-decoration:none}
-a:hover,summary:hover{color:var(--accent);text-decoration:underline}
-button,input,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--edge);border-radius:8px;max-width:100%;padding:8px}
-button,select,summary{cursor:pointer}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-svg{width:20px;height:20px;flex:none;color:var(--accent)}
-.topbar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
-.bar,.brand,.bar nav,.actions,.links,.toolbar,.tabs,footer,.choice{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.bar{min-height:64px;gap:18px;padding:9px 0;flex-wrap:nowrap}
-.warnlink{margin:0 0 16px}.warnlink a{display:flex;align-items:center;gap:10px;padding:11px 15px;border:1px solid var(--brand);border-radius:10px;background:var(--warm);color:var(--ink);font-weight:600}.warnlink a::before,#dlnote a::before{content:"?";flex:none;width:24px;height:24px;border-radius:50%;background:var(--brand);color:#110b04;font-weight:800;display:grid;place-items:center}
-#dlnote{position:fixed;left:12px;right:12px;bottom:14px;z-index:20;max-width:620px;margin:auto;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 14px;border:2px solid var(--brand);border-radius:12px;background:var(--card);box-shadow:0 10px 34px #0005}#dlnote[hidden]{display:none}#dlnote a{display:flex;align-items:center;gap:12px;flex:1;font-weight:600}#dlnote button{flex:none;width:40px;height:40px;border:0;font-size:22px;line-height:1}
-.brand{font-size:20px;letter-spacing:-.7px;font-weight:750;gap:7px}
-.brand svg{width:28px;height:28px}
-.bar nav{font-size:13px;font-weight:500;gap:20px}
-.actions{margin-left:auto;gap:9px;flex-wrap:nowrap}
-#theme{border:0;display:grid;place-items:center}
-#theme svg{color:inherit}
-.dark .sun,html:not(.dark) .moon,#menu{display:none}
-#lang{max-width:112px}
-.hero{text-align:center;padding:clamp(36px,5vw,64px) 0}
-.badge,.tabs a{display:inline-block;font-size:13px;font-weight:600;border-radius:30px;padding:7px 12px}
-.badge{color:var(--accent);background:var(--warm);border:1px solid color-mix(in srgb,var(--accent) 18%,transparent)}
-h1{font-size:clamp(32px,3.55vw,48px);letter-spacing:-.045em;line-height:1.13;margin:23px auto 18px;font-weight:800;text-wrap:balance}
-.hero p{max-width:680px;margin:0 auto 30px;color:var(--muted);font-size:18px;text-wrap:balance}
-.hero .links{justify-content:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;font-weight:600;gap:9px;border-radius:8px;padding:9px 15px;text-align:center}
-.hero .btn{font-size:16px;padding:13px 24px;border:1px solid var(--line);background:var(--card);box-shadow:0 2px 4px #0001}
-.btn.primary,.tabs a[aria-current=true]{background:var(--brand);color:#110b04;border-color:transparent}
-.btn.primary:hover,.tabs a[aria-current=true]:hover{background:var(--hover);color:#080400;text-decoration:none}
-.primary svg{color:inherit}
-.trust,.support,.apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.trust>*,.support a,.app,.mgr,.choice,.fallback-catalog{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 4px #0f172a08;padding:20px}
-.trust>*,.support a,.mgr{display:flex;align-items:flex-start;gap:11px}
-small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
-.toolbar{margin:36px 0 20px;justify-content:space-between}
-.tabs{gap:7px;flex:1}
-.tabs a{background:var(--line);padding:8px 11px}
-.search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--edge);border-radius:8px;padding:0 10px}
-.search svg{color:var(--muted);width:17px}
-input{width:190px;border:0;padding:10px 0}
-input::placeholder{color:var(--muted)}
-.apps{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:auto;gap:22px}
-.app{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
-.app.promoted{outline:3px solid var(--brand);outline-offset:2px}
-.app:hover,.app:focus-within{border-color:var(--edge);box-shadow:0 6px 18px #0f172a0d}
-.app img,.app svg{width:44px;height:44px;object-fit:contain}
-h2{font-size:18px;line-height:1.3;letter-spacing:-.025em;margin:15px 0 8px}
-.app p,.mgr p,.fallback-catalog .description,.plat,.note{color:var(--muted);margin:0}
-details p{padding:10px 0}
-summary{color:var(--muted)}
-details:not([open]) summary{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
-details:not([open]) summary:before{content:'＋ ';color:var(--accent);font-weight:700}
-details[open] summary{font-weight:600}
-.app .links{align-items:flex-end}
-.app .links .btn:not(.primary){padding-bottom:8px}
-.app .links .note{order:-1}
-.app .links .primary{align-self:flex-end}
-.plat{margin-top:auto;padding:14px 0;font-size:13px;font-weight:500}
-.app .plat{width:100%}
-.get{width:100%;margin-top:auto;padding-bottom:14px}
-.get>strong{display:block;border-top:1px solid var(--line);padding:12px 0 9px;font-size:13px}
-.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.tiles>*{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:60px;padding:8px 2px;border:1px solid var(--edge);border-radius:9px;background:var(--bg);font-size:11px;font-weight:600;line-height:1.2;text-align:center;white-space:nowrap}
-.tiles>.two{white-space:normal;overflow-wrap:normal}
-.tiles>:hover,.tiles>[aria-expanded=true]{border-color:var(--brand);background:var(--warm);color:var(--accent);text-decoration:none}
-.tiles>.mine{background:var(--brand);border-color:var(--brand);color:#110b04}
-.tiles>.mine:hover{background:var(--hover);color:#080400}
-.get .tiles svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--accent)}
-.get .tiles .mine svg{color:inherit}
-.macs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.macs a{flex:1 1 120px;border:1px solid var(--edge);border-radius:9px;padding:9px 6px;font-size:12px;font-weight:600;text-align:center}
-.mgr .get{max-width:340px}
-.mgr .links .btn{padding-left:0}
-@media(max-width:400px){.tiles>*{font-size:10.5px}}
-.app>p,.app>details{padding-bottom:14px}
-.app .links{width:100%;border-top:1px solid var(--line);padding-top:14px;gap:9px;font-size:13px}
-.app .btn:not(.primary){padding:6px 0}
-.app .primary{order:2;margin-left:auto;padding:8px 12px}
-.note{width:100%;font-size:12px}
-.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:22px;grid-auto-rows:auto}
-.results .apps{display:contents}
-.mgr{margin:44px 0 18px;gap:20px}
-.mgr img{width:68px;height:68px}
-.mgr h2{margin-top:0}
-.support{grid-template-columns:repeat(2,minmax(0,1fr))}
-.choice{margin-top:18px}
-.choice a,footer a,.fallback-catalog a{color:var(--accent);text-decoration:underline}
-.choice select{min-width:0}
-footer{padding:30px 0 45px;color:var(--muted)}
-footer strong{margin-right:auto}
-.off,[hidden]{display:none!important}
-@media(max-width:1100px){
- #menu{display:flex;border:0}
- .bar nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--card);padding:20px 4%;border-bottom:1px solid var(--line)}
- .bar nav.open{display:flex}
- .toolbar{align-items:stretch}
- .tabs{flex-basis:100%}
- .search{width:100%}input{width:100%}
- .trust{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:920px){.apps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:650px){
- .apps,.support{grid-template-columns:minmax(0,1fr)}
- .bar,.actions{gap:4px}.actions a{display:none}
- .brand{font-size:17px}.brand svg{width:22px}
- #lang{max-width:85px}
- .hero p{font-size:16px}.hero .btn{width:100%}
- .trust{gap:9px}.trust>*{display:flex;gap:8px;padding:13px}
- .mgr{flex-direction:column}.toolbar{margin-top:24px}
- .choice select{width:100%}
-}
-#panels{position:relative;touch-action:pan-y}#panels.swiping{overflow:clip;overflow-clip-margin:14px}#panels .beside{display:grid!important;position:absolute;left:0;right:0}body.grab,body.grab *{user-select:none!important;cursor:grabbing!important}
-</style>
+<link rel="stylesheet" href="/strona/strona.css?v=cafd6390">
 </head>
-<body>
-<header class="topbar"><div class="wrap bar">
-  <a class="brand" href="./"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 22 7v10l-10 5-10-5V7zM2 7l10 5 10-5M12 12v10M7 4.5l10 5"/></svg>PakerSoft</a>
-  <nav id="navigation">
-    <a href="#catalog" data-i="apps">Programy</a>
-    <a href="#manager" data-i="manager">Menedżer</a>
-    <a href="tv/" data-i="tvPage">Na telewizor</a>
-  <a href="release-status/" data-i="releaseStatus">Status wydań</a>
-    <a href="#about" data-i="about">O projekcie</a>
-    <a href="#contact" data-i="contact">Kontakt</a>
-    <a href="https://github.com/jkusa87-art?tab=repositories">GitHub</a>
-  </nav>
-  <div class="actions">
-    <button id="theme" data-i-label="dark" aria-pressed="false"><svg class="sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg><svg class="moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></button>
-    <select id="lang" data-i-label="language" aria-label="Język / Language"></select>
-    <a class="btn primary" href="#manager" data-i="manager">Menedżer</a>
-    <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-  </div>
-</div></header>
+<body data-page="home">
+<header class="top"></header>
 <main class="wrap">
-<section class="hero">
-  <span class="badge" data-i="free">100% darmowe · Bez subskrypcji · Także dla firm i szkół</span>
-  <h1 data-i="sub">Proste programy, które ułatwiają pracę.</h1>
-  <p data-i="lead">Narzędzia PDF, pakiet biurowy, skaner i programy systemowe na Windows, Linux, Android i do przeglądarki.</p>
-  <div class="links">
-    <a class="btn primary" id="hero-download" href="#manager"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span data-i="getManager">Pobierz Menedżer Paker</span></a>
-    <a class="btn" href="#catalog" data-i="browse">Przeglądaj programy</a>
-  </div>
-</section>
-<div class="trust">
-  <a href="#about" id="privacy-link"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6zM8 12l3 3 5-6"/></svg><span><strong data-i="privacyShort"></strong><small data-i="privacy"></small></span></a>
-  <a href="#about"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-2a6 5 0 0 0-12 0v2M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M17 4q6 3 0 6m1 5q4 1 4 6"/></svg><span><strong data-i="everyone"></strong><small data-i="schools"></small></span></a>
-  <a href="#manager"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4v6h-6M3 20v-6h6M4 9a9 9 0 0 1 17 1M3 14a9 9 0 0 0 17 1"/></svg><span><strong data-i="updates"></strong><small data-i="releaseStatus"></small></span></a>
-  <a href="#catalog"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h8l-1 8 11-13h-9z"/></svg><span><strong data-i="web"></strong><small data-i="inBrowser"></small></span></a>
-</div>
-<div class="toolbar" id="catalog" hidden>
-<nav class="tabs" id="tabs" data-i-label="cats"></nav>
-  <label class="search"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg><input type="search" id="search" data-i-label="search"></label>
-</div>
-<p role="status" id="empty" hidden data-i="empty"></p>
-<p class="warnlink"><a href="ostrzezenie/" data-i="installWarn">Ostrzeżenie podczas instalacji</a></p>
-<div id="panels">
-  <article class="app preview" id="security-preview">
-    <svg aria-hidden="true" viewBox="0 0 96 96">
-      <defs><linearGradient id="shield" x2=".8" y2="1"><stop stop-color="#ffbc51"/><stop offset="1" stop-color="#dc5700"/></linearGradient></defs>
-      <path fill="url(#shield)" d="M48 4Q68 15 86 17V42Q86 73 48 92Q10 73 10 42V17Q28 15 48 4"/>
-      <path fill="#202738" d="M48 13Q64 22 78 24V42Q78 68 48 83Q18 68 18 42V24Q32 22 48 13"/>
-      <path fill="none" stroke="#ffa337" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M32 46l11 11 21-23"/>
-    </svg>
-    <h2>AI Security by Paker</h2>
-    <p class="tag" data-i="securityPreview">Drugi skaner i ochrona przed oszustwami · Beta</p>
-    <p data-i="securityHint">Szybki skan, kwarantanna i sprawdzanie podejrzanych wiadomości na Windows. Wiadomość sprawdzisz też w przeglądarce.</p>
-    <div class="links"><a class="btn primary" href="ai-security/" data-i="securityOpen">Zobacz program</a></div>
-  </article>
+  <div class="static">
+  <h1>Paker – darmowe programy, które ułatwiają życie</h1>
   <!-- CATALOG:START -->
   <section class="fallback-catalog" aria-label="Katalog programów">
     <h2>Programy i gry</h2>
     <h3>Biurowe</h3>
     <ul>
-      <li><strong>Czytnik PDF by Paker</strong> <span class="description">Darmowy Czytnik PDF: wyszukiwanie, druk, formularze, zakreślanie i podpis.</span> · <a href="https://github.com/jkusa87-art/PDF-Reader-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/pdf-reader/">Otwórz wersję web</a></li>
-      <li><strong>Office by Paker</strong> <span class="description">Pakiet biurowy: Dokumenty, Tabele i Prezentacje. Otwiera i zapisuje DOCX, XLSX, PPTX oraz ODT, ODS, ODP – eksport do PDF, pliki z hasłem, opcjonalny asystent AI z własnym kluczem – za darmo, pliki przetwarzane lokalnie.</span> · <a href="https://github.com/jkusa87-art/Office-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/Office-by-Paker/">Otwórz wersję web</a></li>
-      <li><strong>Edytor PDF by Paker</strong> <span class="description">Darmowy Edytor PDF: obracanie, usuwanie i przestawianie stron, łączenie, dzielenie, numery stron, znak wodny, przycinanie, broszura, hasło.</span> · <a href="https://github.com/jkusa87-art/PDF-Editor-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/pdf-editor/">Otwórz wersję web</a></li>
-      <li><strong>Drukuj do PDF by Paker</strong> <span class="description">Wirtualna drukarka PDF – łączy wydruki, pliki PDF i zdjęcia w jeden dokument.</span> · <a href="https://github.com/jkusa87-art/Print-to-PDF-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/print-to-pdf/">Otwórz wersję web</a></li>
-      <li><strong>Prosty Skaner Dokumentów by Paker</strong> <span class="description">Prosty skaner dokumentów: wybór skanera, podgląd z zaznaczaniem obszaru, ustawienia, stały folder zapisu oraz łączenie skanów i plików PDF w jeden PDF.</span> · <a href="https://github.com/jkusa87-art/Scan-by-Paker/releases/latest">Wydania</a></li>
-      <li><strong>Notatnik by Paker</strong> <span class="description">Szybki edytor tekstu z kartami, numerami wierszy, szukaniem i zamianą (także wyrażenia regularne) oraz rozpoznawaniem kodowania. Działa też na Androidzie i w przeglądarce.</span> · <a href="https://github.com/jkusa87-art/Notepad-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/Notepad-by-Paker/">Otwórz wersję web</a></li>
-      <li><strong>Książki by Paker</strong> <span class="description">Czytnik e-booków i audiobooków (MP3, M4B): EPUB, PDF, FB2, komiksy CBZ i pliki tekstowe, z biblioteką, spisem treści, zakładkami, zapamiętywaniem miejsca, wyborem czcionki i motywu. Działa też na Androidzie i w przeglądarce.</span> · <a href="https://github.com/jkusa87-art/Books-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/Books-by-Paker/">Otwórz wersję web</a></li>
-      <li><strong>Faktury by Paker</strong> <span class="description">Wersja testowa: łączy się tylko z testowym KSeF, prawdziwej faktury jeszcze nim nie wystawisz. Faktury, korekty, klienci, koszty, PDF i raport dla księgowej.</span> · <a href="https://github.com/jkusa87-art/Invoices-by-Paker/releases/latest">Wydania</a></li>
-      <li><strong>CAD by Paker</strong> <span class="description">Przeglądarka rysunków 2D: DXF, Gerber, wiertła Excellon, HPGL/PLT i SVG. Przybliżanie, warstwy, pomiar odległości i zapis do PNG; kilka plików naraz jako nałożone warstwy (np. płytka PCB).</span> · <a href="https://github.com/jkusa87-art/CAD-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/CAD-by-Paker/">Otwórz wersję web</a></li>
+      <li><strong>Czytnik PDF by Paker</strong> <span class="description">Darmowy Czytnik PDF: wyszukiwanie, druk, formularze, zakreślanie i podpis.</span> · <a href="/programy/czytnik-pdf/">Strona programu</a> · <a href="https://github.com/jkusa87-art/PDF-Reader-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/pdf-reader/">Otwórz wersję web</a></li>
+      <li><strong>Office by Paker</strong> <span class="description">Pakiet biurowy: Dokumenty, Tabele i Prezentacje. Otwiera i zapisuje DOCX, XLSX, PPTX oraz ODT, ODS, ODP – eksport do PDF, pliki z hasłem, opcjonalny asystent AI z własnym kluczem – za darmo, pliki przetwarzane lokalnie.</span> · <a href="/programy/office/">Strona programu</a> · <a href="https://github.com/jkusa87-art/Office-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/Office-by-Paker/">Otwórz wersję web</a></li>
+      <li><strong>Edytor PDF by Paker</strong> <span class="description">Darmowy Edytor PDF: obracanie, usuwanie i przestawianie stron, łączenie, dzielenie, numery stron, znak wodny, przycinanie, broszura, hasło.</span> · <a href="/programy/edytor-pdf/">Strona programu</a> · <a href="https://github.com/jkusa87-art/PDF-Editor-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/pdf-editor/">Otwórz wersję web</a></li>
+      <li><strong>Drukuj do PDF by Paker</strong> <span class="description">Wirtualna drukarka PDF – łączy wydruki, pliki PDF i zdjęcia w jeden dokument.</span> · <a href="/programy/drukuj-do-pdf/">Strona programu</a> · <a href="https://github.com/jkusa87-art/Print-to-PDF-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/print-to-pdf/">Otwórz wersję web</a></li>
+      <li><strong>Prosty Skaner Dokumentów by Paker</strong> <span class="description">Prosty skaner dokumentów: wybór skanera, podgląd z zaznaczaniem obszaru, ustawienia, stały folder zapisu oraz łączenie skanów i plików PDF w jeden PDF.</span> · <a href="/programy/prosty-skaner-dokumentow/">Strona programu</a> · <a href="https://github.com/jkusa87-art/Scan-by-Paker/releases/latest">Wydania</a></li>
+      <li><strong>Notatnik by Paker</strong> <span class="description">Szybki edytor tekstu z kartami, numerami wierszy, szukaniem i zamianą (także wyrażenia regularne) oraz rozpoznawaniem kodowania. Działa też na Androidzie i w przeglądarce.</span> · <a href="/programy/notatnik/">Strona programu</a> · <a href="https://github.com/jkusa87-art/Notepad-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/Notepad-by-Paker/">Otwórz wersję web</a></li>
+      <li><strong>Książki by Paker</strong> <span class="description">Czytnik e-booków i audiobooków (MP3, M4B): EPUB, PDF, FB2, komiksy CBZ i pliki tekstowe, z biblioteką, spisem treści, zakładkami, zapamiętywaniem miejsca, wyborem czcionki i motywu. Działa też na Androidzie i w przeglądarce.</span> · <a href="/programy/ksiazki/">Strona programu</a> · <a href="https://github.com/jkusa87-art/Books-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/Books-by-Paker/">Otwórz wersję web</a></li>
+      <li><strong>Faktury by Paker</strong> <span class="description">Wersja testowa: łączy się tylko z testowym KSeF, prawdziwej faktury jeszcze nim nie wystawisz. Faktury, korekty, klienci, koszty, PDF i raport dla księgowej.</span> · <a href="/programy/faktury/">Strona programu</a> · <a href="https://github.com/jkusa87-art/Invoices-by-Paker/releases/latest">Wydania</a></li>
+      <li><strong>CAD by Paker</strong> <span class="description">Przeglądarka rysunków 2D: DXF, Gerber, wiertła Excellon, HPGL/PLT i SVG. Przybliżanie, warstwy, pomiar odległości i zapis do PNG; kilka plików naraz jako nałożone warstwy (np. płytka PCB).</span> · <a href="/programy/cad/">Strona programu</a> · <a href="https://github.com/jkusa87-art/CAD-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/CAD-by-Paker/">Otwórz wersję web</a></li>
     </ul>
     <h3>Pliki</h3>
     <ul>
-      <li><strong>Paker by Paker</strong> <span class="description">Archiwizator ZIP, RAR, 7z – darmowy zamiennik WinRAR-a i WinZipa.</span> · <a href="https://github.com/jkusa87-art/Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/Paker/">Otwórz wersję web</a></li>
-      <li><strong>Backup by Paker</strong> <span class="description">Kopie zapasowe plików i folderów: przyrostowe kopiowanie tylko zmian, weryfikacja sum kontrolnych, przywracanie i dziennik. Na Androidzie i w przeglądarce: archiwum ZIP wybranych plików.</span> · <a href="https://github.com/jkusa87-art/Backup-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/Backup-by-Paker/">Otwórz wersję web</a></li>
-      <li><strong>Wszystkie Twoje Chmury by Paker</strong> <span class="description">Połącz swoje chmury i miej wszystkie pliki w jednym oknie. Program łączy się z nimi prosto z tego komputera.</span> · <a href="https://github.com/jkusa87-art/Clouds-by-Paker/releases/latest">Wydania</a></li>
-      <li><strong>Odzyskiwanie plików by Paker</strong> <span class="description">Odzyskuje skasowane pliki z dysków, pendrive&#x27;ów i kart pamięci (wersja testowa). Nie instaluj programu na dysku, z którego zniknęły pliki.</span> · <a href="https://github.com/jkusa87-art/File-Recovery-by-Paker/releases/latest">Wydania</a></li>
-      <li><strong>Menedżer plików by Paker</strong> <span class="description">Menedżer plików z dwoma panelami. Przeciągaj pliki i foldery między panelami, kopiuj, przenoś, zmieniaj nazwy i pakuj do ZIP. Prawy przycisk myszy i klawisze F2–F8 pod ręką.</span> · <a href="https://github.com/jkusa87-art/File-Manager-AI-by-Paker/releases/latest">Wydania</a></li>
+      <li><strong>Paker by Paker</strong> <span class="description">Archiwizator ZIP, RAR, 7z – darmowy zamiennik WinRAR-a i WinZipa.</span> · <a href="/programy/paker/">Strona programu</a> · <a href="https://github.com/jkusa87-art/Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/Paker/">Otwórz wersję web</a></li>
+      <li><strong>Backup by Paker</strong> <span class="description">Kopie zapasowe plików i folderów: przyrostowe kopiowanie tylko zmian, weryfikacja sum kontrolnych, przywracanie i dziennik. Na Androidzie i w przeglądarce: archiwum ZIP wybranych plików.</span> · <a href="/programy/backup/">Strona programu</a> · <a href="https://github.com/jkusa87-art/Backup-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/Backup-by-Paker/">Otwórz wersję web</a></li>
+      <li><strong>Wszystkie Twoje Chmury by Paker</strong> <span class="description">Połącz swoje chmury i miej wszystkie pliki w jednym oknie. Program łączy się z nimi prosto z tego komputera.</span> · <a href="/programy/wszystkie-twoje-chmury/">Strona programu</a> · <a href="https://github.com/jkusa87-art/Clouds-by-Paker/releases/latest">Wydania</a></li>
+      <li><strong>Odzyskiwanie plików by Paker</strong> <span class="description">Odzyskuje skasowane pliki z dysków, pendrive&#x27;ów i kart pamięci (wersja testowa). Nie instaluj programu na dysku, z którego zniknęły pliki.</span> · <a href="/programy/odzyskiwanie-plikow/">Strona programu</a> · <a href="https://github.com/jkusa87-art/File-Recovery-by-Paker/releases/latest">Wydania</a></li>
+      <li><strong>Menedżer plików by Paker</strong> <span class="description">Menedżer plików z dwoma panelami. Przeciągaj pliki i foldery między panelami, kopiuj, przenoś, zmieniaj nazwy i pakuj do ZIP. Prawy przycisk myszy i klawisze F2–F8 pod ręką.</span> · <a href="/programy/menedzer-plikow/">Strona programu</a> · <a href="https://github.com/jkusa87-art/File-Manager-AI-by-Paker/releases/latest">Wydania</a></li>
     </ul>
     <h3>System i narzędzia</h3>
     <ul>
-      <li><strong>Narzędzia partycji by Paker</strong> <span class="description">Mapa dysków i partycji oraz tworzenie, usuwanie, formatowanie, litery, zmiana rozmiaru i konwersja MBR/GPT. Zmiany czekają w kolejce, aż je zatwierdzisz. Zrobi kopię całego dysku albo wybranych partycji, także z uszkodzonego nośnika. Kopię można przywrócić na dysk.</span> · <a href="https://github.com/jkusa87-art/Partition-Tools-by-Paker/releases/latest">Wydania</a></li>
-      <li><strong>QR Skaner i Generator by Paker</strong> <span class="description">Skaner i generator kodów QR: odczyt kamerą, ze zdjęcia i z ekranu oraz tworzenie kodów (link, Wi-Fi, kontakt, SMS…) z własnymi kolorami i logo. Działa też na Androidzie i w przeglądarce.</span> · <a href="https://github.com/jkusa87-art/QR-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/QR-by-Paker/">Otwórz wersję web</a></li>
-      <li><strong>Klawiatura i Dyktowanie by Paker</strong> <span class="description">Klawiatura ekranowa na telefon, tablet i laptop z dotykiem: piszesz, przesuwasz palcem po literach albo dyktujesz, także bez internetu. Poprawia błędy, uzupełnia polskie znaki, ma schowek, skróty i bardzo duże klawisze dla seniora. Ostrzega przed oszustwami przy wklejaniu i kodzie BLIK. Wpisany tekst nie wychodzi z urządzenia.</span> · <a href="https://github.com/jkusa87-art/Keyboard-by-Paker/releases/latest">Wydania</a></li>
-      <li><strong>Menu Start by Paker</strong> <span class="description">Klasyczne menu Start dla Windows 11: dwie kolumny jak w Windows 7 albo rozwijane menu, wyszukiwarka bez internetu, przypinanie programów, menu kołowe i ciemny motyw. 14 języków.</span> · <a href="https://github.com/jkusa87-art/Start-Menu-by-Paker/releases/latest">Wydania</a></li>
-      <li><strong>Pasek Zadań by Paker</strong> <span class="description">Ładniejszy pasek zadań dla Windows 10 i 11: cztery style, pięć kolorów, kapsuła z muzyką, pogoda, kalendarz, szybkie ustawienia i stan sprzętu. 14 języków.</span> · <a href="https://github.com/jkusa87-art/Taskbar-by-Paker/releases/latest">Wydania</a></li>
-      <li><strong>Czyszczenie Pro by Paker</strong> <span class="description">Czyszczenie śmieci i rejestru, autostart, odinstalowywanie programów, dodatki przeglądarek, blokada reklam, powiadomienia i debloat Windows. Aktualizuje też inne programy.</span> · <a href="https://github.com/jkusa87-art/Cleaner-Pro-by-Paker/releases/latest">Wydania</a></li>
-      <li><strong>Naprawa systemu by Paker</strong> <span class="description">Diagnostyka rozruchu, naprawy BCD, SFC, DISM, Windows Update, kopia dokumentów użytkownika i tworzenie pendrive&#x27;a ratunkowego UEFI. Naprawy mogą zmieniać system; utworzenie nośnika usuwa jego dane.</span> · <a href="https://github.com/jkusa87-art/System-Repair-by-Paker/releases/latest">Wydania</a></li>
-      <li><strong>Debloat Pro na Androida by Paker</strong> <span class="description">Narzędzie w przeglądarce: skanuje telefon przez debugowanie USB i usuwa zbędne aplikacje, reklamy i śledzenie. Program na Windows ma też wbudowaną pełną kopię telefonu i obsługuje telewizory z Androidem przez Wi-Fi.</span> · <a href="https://github.com/jkusa87-art/debloat-pro/releases/latest">Wydania</a> · <a href="https://pakersoft.com/debloat-pro/">Otwórz wersję web</a></li>
-      <li><strong>Launcher na telewizor by Paker</strong> <span class="description">Tylko na telewizory i przystawki z Android TV lub Google TV, nie instaluj na telefonie ani tablecie. Lekki ekran główny bez reklam: wejścia HDMI, aplikacje, zmieniające się tapety, blokada PIN i uruchamianie po włączeniu telewizora.</span> · <a href="https://github.com/jkusa87-art/Launcher-by-Paker/releases/latest">Wydania</a></li>
+      <li><strong>Narzędzia partycji by Paker</strong> <span class="description">Mapa dysków i partycji oraz tworzenie, usuwanie, formatowanie, litery, zmiana rozmiaru i konwersja MBR/GPT. Zmiany czekają w kolejce, aż je zatwierdzisz. Zrobi kopię całego dysku albo wybranych partycji, także z uszkodzonego nośnika. Kopię można przywrócić na dysk.</span> · <a href="/programy/narzedzia-partycji/">Strona programu</a> · <a href="https://github.com/jkusa87-art/Partition-Tools-by-Paker/releases/latest">Wydania</a></li>
+      <li><strong>QR Skaner i Generator by Paker</strong> <span class="description">Skaner i generator kodów QR: odczyt kamerą, ze zdjęcia i z ekranu oraz tworzenie kodów (link, Wi-Fi, kontakt, SMS…) z własnymi kolorami i logo. Działa też na Androidzie i w przeglądarce.</span> · <a href="/programy/qr-skaner-i-generator/">Strona programu</a> · <a href="https://github.com/jkusa87-art/QR-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/QR-by-Paker/">Otwórz wersję web</a></li>
+      <li><strong>Klawiatura i Dyktowanie by Paker</strong> <span class="description">Klawiatura ekranowa na telefon, tablet i laptop z dotykiem: piszesz, przesuwasz palcem po literach albo dyktujesz, także bez internetu. Poprawia błędy, uzupełnia polskie znaki, ma schowek, skróty i bardzo duże klawisze dla seniora. Ostrzega przed oszustwami przy wklejaniu i kodzie BLIK. Wpisany tekst nie wychodzi z urządzenia.</span> · <a href="/programy/klawiatura-i-dyktowanie/">Strona programu</a> · <a href="https://github.com/jkusa87-art/Keyboard-by-Paker/releases/latest">Wydania</a></li>
+      <li><strong>Menu Start by Paker</strong> <span class="description">Klasyczne menu Start dla Windows 11: dwie kolumny jak w Windows 7 albo rozwijane menu, wyszukiwarka bez internetu, przypinanie programów, menu kołowe i ciemny motyw. 14 języków.</span> · <a href="/programy/menu-start/">Strona programu</a> · <a href="https://github.com/jkusa87-art/Start-Menu-by-Paker/releases/latest">Wydania</a></li>
+      <li><strong>Pasek Zadań by Paker</strong> <span class="description">Ładniejszy pasek zadań dla Windows 10 i 11: cztery style, pięć kolorów, kapsuła z muzyką, pogoda, kalendarz, szybkie ustawienia i stan sprzętu. 14 języków.</span> · <a href="/programy/pasek-zadan/">Strona programu</a> · <a href="https://github.com/jkusa87-art/Taskbar-by-Paker/releases/latest">Wydania</a></li>
+      <li><strong>Czyszczenie Pro by Paker</strong> <span class="description">Czyszczenie śmieci i rejestru, autostart, odinstalowywanie programów, dodatki przeglądarek, blokada reklam, powiadomienia i debloat Windows. Aktualizuje też inne programy.</span> · <a href="/programy/czyszczenie-pro/">Strona programu</a> · <a href="https://github.com/jkusa87-art/Cleaner-Pro-by-Paker/releases/latest">Wydania</a></li>
+      <li><strong>Naprawa systemu by Paker</strong> <span class="description">Diagnostyka rozruchu, naprawy BCD, SFC, DISM, Windows Update, kopia dokumentów użytkownika i tworzenie pendrive&#x27;a ratunkowego UEFI. Naprawy mogą zmieniać system; utworzenie nośnika usuwa jego dane.</span> · <a href="/programy/naprawa-systemu/">Strona programu</a> · <a href="https://github.com/jkusa87-art/System-Repair-by-Paker/releases/latest">Wydania</a></li>
+      <li><strong>Debloat Pro na Androida by Paker</strong> <span class="description">Narzędzie w przeglądarce: skanuje telefon przez debugowanie USB i usuwa zbędne aplikacje, reklamy i śledzenie. Program na Windows ma też wbudowaną pełną kopię telefonu i obsługuje telewizory z Androidem przez Wi-Fi.</span> · <a href="/programy/debloat-pro-na-androida/">Strona programu</a> · <a href="https://github.com/jkusa87-art/debloat-pro/releases/latest">Wydania</a> · <a href="https://pakersoft.com/debloat-pro/">Otwórz wersję web</a></li>
+      <li><strong>Launcher na telewizor by Paker</strong> <span class="description">Tylko na telewizory i przystawki z Android TV lub Google TV, nie instaluj na telefonie ani tablecie. Lekki ekran główny bez reklam: wejścia HDMI, aplikacje, zmieniające się tapety, blokada PIN i uruchamianie po włączeniu telewizora.</span> · <a href="/programy/launcher-na-telewizor/">Strona programu</a> · <a href="https://github.com/jkusa87-art/Launcher-by-Paker/releases/latest">Wydania</a></li>
     </ul>
     <h3>Sprzęt i diagnostyka</h3>
     <ul>
-      <li><strong>Narzędzia dysków by Paker</strong> <span class="description">SMART, prędkość i pliki różnej wielkości, bufor SLC, skan powierzchni oraz test prawdziwej pojemności pendrive&#x27;ów i kart (wykrywa podróbki).</span> · <a href="https://github.com/jkusa87-art/Disk-Tools-by-Paker/releases/latest">Wydania</a></li>
-      <li><strong>Sterowniki by Paker</strong> <span class="description">Wersja testowa – zapraszamy do testów! Znajduje brakujące sterowniki i instaluje je jednym kliknięciem. Zapisuje też sterowniki na pendrive przed formatem.</span> · <a href="https://github.com/jkusa87-art/Drivers-by-Paker/releases/latest">Wydania</a></li>
-      <li><strong>Bateria i zasilanie by Paker</strong> <span class="description">Prąd ładowania i poboru, moc, napięcie, zdrowie, cykle i pojemność baterii laptopa, a bez baterii – pobór mocy, zużycie i koszt prądu. Pokazuje też baterie słuchawek, myszy i innych urządzeń bezprzewodowych. Działa też na Androidzie.</span> · <a href="https://github.com/jkusa87-art/Battery-Info-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/Battery-Info-by-Paker/">Otwórz wersję web</a></li>
-      <li><strong>Test Sprzętu by Paker</strong> <span class="description">Test sprzętu przed zakupem: pełna specyfikacja, zdrowie dysków i SMART, bateria, porty USB i monitory, test RAM i procesora. Odczyta też historię niebieskich ekranów i dziennik zdarzeń Windows. Czarna skrzynka zapisuje temperatury do chwili zawieszenia.</span> · <a href="https://github.com/jkusa87-art/HardCheck-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/hardcheck/">Otwórz wersję web</a></li>
-      <li><strong>Kalibracja pada by Paker</strong> <span class="description">Narzędzie w przeglądarce: test i kalibracja padów Xbox, PS3, PS4, PS5 i Switch – drift, martwa strefa, zakres drążków, triggery, wibracje.</span> · <a href="https://github.com/jkusa87-art/Gamepad-Calibration-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/Gamepad-Calibration-by-Paker/">Otwórz wersję web</a></li>
-      <li><strong>Serwis Drukarek by Paker</strong> <span class="description">Wersja testowa – zapraszamy do testów! Pokazuje stan, tusz i liczniki drukarek Epson, Canon, HP, Brother i innych. Robi test dysz i czyści głowicę.</span> · <a href="https://github.com/jkusa87-art/Printer-Service-by-Paker/releases/latest">Wydania</a></li>
-      <li><strong>Termo S0-40 by Paker</strong> <span class="description">Obsługa kamery termowizyjnej USB InfiRay S0-40 (QianLi Super Cam X): obraz na żywo, pomiary temperatury i zapis zdjęć. Android od 0.7: nowa instalacja Paker, nie aktualizacja v0.5. Poprzednia aplikacja i jej ustawienia pozostają; ustawienia nie są automatycznie przenoszone. W przeglądarce otworzysz zapisane pomiary, bez obrazu na żywo.</span> · <a href="https://github.com/jkusa87-art/termo-s0-40/releases/latest">Wydania</a> · <a href="https://github.com/jkusa87-art/termo-s0-40/releases/tag/v0.5">Starsza wersja Android v0.5</a> · <a href="https://pakersoft.com/termo/">Otwórz wersję web</a></li>
-      <li><strong>Monitor by Paker</strong> <span class="description">Monitor temperatur, obciążenia, zegarów, wentylatorów, napięć i baterii: lista czujników, wykres na żywo, alarmy przegrzania, historia z eksportem do CSV i widżet na pulpicie. Windows korzysta z LibreHardwareMonitor, Linux z /sys, Android pokazuje to, co udostępnia system.</span> · <a href="https://github.com/jkusa87-art/Monitor-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/Monitor-by-Paker/">Otwórz wersję web</a></li>
-      <li><strong>Schematy by Paker</strong> <span class="description">Przeglądarka schematów laptopów, datasheetów i płyt boardview (PDF, BRD, BDV, BVR, CAD, ASC, CST, FZ, TVW). Kliknij element na schemacie, a program pokaże go na płycie – i odwrotnie.</span> · <a href="https://github.com/jkusa87-art/Schematics-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/Schematics-by-Paker/">Otwórz wersję web</a></li>
+      <li><strong>Narzędzia dysków by Paker</strong> <span class="description">SMART, prędkość i pliki różnej wielkości, bufor SLC, skan powierzchni oraz test prawdziwej pojemności pendrive&#x27;ów i kart (wykrywa podróbki).</span> · <a href="/programy/narzedzia-dyskow/">Strona programu</a> · <a href="https://github.com/jkusa87-art/Disk-Tools-by-Paker/releases/latest">Wydania</a></li>
+      <li><strong>Sterowniki by Paker</strong> <span class="description">Wersja testowa – zapraszamy do testów! Znajduje brakujące sterowniki i instaluje je jednym kliknięciem. Zapisuje też sterowniki na pendrive przed formatem.</span> · <a href="/programy/sterowniki/">Strona programu</a> · <a href="https://github.com/jkusa87-art/Drivers-by-Paker/releases/latest">Wydania</a></li>
+      <li><strong>Bateria i zasilanie by Paker</strong> <span class="description">Prąd ładowania i poboru, moc, napięcie, zdrowie, cykle i pojemność baterii laptopa, a bez baterii – pobór mocy, zużycie i koszt prądu. Pokazuje też baterie słuchawek, myszy i innych urządzeń bezprzewodowych. Działa też na Androidzie.</span> · <a href="/programy/bateria-i-zasilanie/">Strona programu</a> · <a href="https://github.com/jkusa87-art/Battery-Info-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/Battery-Info-by-Paker/">Otwórz wersję web</a></li>
+      <li><strong>Test Sprzętu by Paker</strong> <span class="description">Test sprzętu przed zakupem: pełna specyfikacja, zdrowie dysków i SMART, bateria, porty USB i monitory, test RAM i procesora. Odczyta też historię niebieskich ekranów i dziennik zdarzeń Windows. Czarna skrzynka zapisuje temperatury do chwili zawieszenia.</span> · <a href="/programy/test-sprzetu/">Strona programu</a> · <a href="https://github.com/jkusa87-art/HardCheck-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/hardcheck/">Otwórz wersję web</a></li>
+      <li><strong>Kalibracja pada by Paker</strong> <span class="description">Narzędzie w przeglądarce: test i kalibracja padów Xbox, PS3, PS4, PS5 i Switch – drift, martwa strefa, zakres drążków, triggery, wibracje.</span> · <a href="/programy/kalibracja-pada/">Strona programu</a> · <a href="https://github.com/jkusa87-art/Gamepad-Calibration-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/Gamepad-Calibration-by-Paker/">Otwórz wersję web</a></li>
+      <li><strong>Serwis Drukarek by Paker</strong> <span class="description">Wersja testowa – zapraszamy do testów! Pokazuje stan, tusz i liczniki drukarek Epson, Canon, HP, Brother i innych. Robi test dysz i czyści głowicę.</span> · <a href="/programy/serwis-drukarek/">Strona programu</a> · <a href="https://github.com/jkusa87-art/Printer-Service-by-Paker/releases/latest">Wydania</a></li>
+      <li><strong>Termo S0-40 by Paker</strong> <span class="description">Obsługa kamery termowizyjnej USB InfiRay S0-40 (QianLi Super Cam X): obraz na żywo, pomiary temperatury i zapis zdjęć. Android od 0.7: nowa instalacja Paker, nie aktualizacja v0.5. Poprzednia aplikacja i jej ustawienia pozostają; ustawienia nie są automatycznie przenoszone. W przeglądarce otworzysz zapisane pomiary, bez obrazu na żywo.</span> · <a href="/programy/termo-s0-40/">Strona programu</a> · <a href="https://github.com/jkusa87-art/termo-s0-40/releases/latest">Wydania</a> · <a href="https://github.com/jkusa87-art/termo-s0-40/releases/tag/v0.5">Starsza wersja Android v0.5</a> · <a href="https://pakersoft.com/termo/">Otwórz wersję web</a></li>
+      <li><strong>Monitor by Paker</strong> <span class="description">Monitor temperatur, obciążenia, zegarów, wentylatorów, napięć i baterii: lista czujników, wykres na żywo, alarmy przegrzania, historia z eksportem do CSV i widżet na pulpicie. Windows korzysta z LibreHardwareMonitor, Linux z /sys, Android pokazuje to, co udostępnia system.</span> · <a href="/programy/monitor/">Strona programu</a> · <a href="https://github.com/jkusa87-art/Monitor-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/Monitor-by-Paker/">Otwórz wersję web</a></li>
+      <li><strong>Schematy by Paker</strong> <span class="description">Przeglądarka schematów laptopów, datasheetów i płyt boardview (PDF, BRD, BDV, BVR, CAD, ASC, CST, FZ, TVW). Kliknij element na schemacie, a program pokaże go na płycie – i odwrotnie.</span> · <a href="/programy/schematy/">Strona programu</a> · <a href="https://github.com/jkusa87-art/Schematics-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/Schematics-by-Paker/">Otwórz wersję web</a></li>
     </ul>
     <h3>Sieć i internet</h3>
     <ul>
-      <li><strong>Skaner Wi-Fi by Paker</strong> <span class="description">Skaner sieci Wi-Fi: sygnał, kanały, zabezpieczenia, rekomendacja kanału i szukanie routera. Działa też na Androidzie i w przeglądarce.</span> · <a href="https://github.com/jkusa87-art/WiFi-Scanner-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/WiFi-Scanner-by-Paker/">Otwórz wersję web</a></li>
-      <li><strong>Skaner IP by Paker</strong> <span class="description">Skaner sieci lokalnej: urządzenia, nazwy, adresy MAC, porty, wykrywanie nowych urządzeń i Wake-on-LAN.</span> · <a href="https://github.com/jkusa87-art/IP-Scanner-by-Paker/releases/latest">Wydania</a></li>
-      <li><strong>Pomoc i Dostęp Zdalny by Paker</strong> <span class="description">Pomoc zdalna między komputerami, telefonami i telewizorami z Androidem: ID i hasło jednorazowe albo kod QR, zgoda drugiej osoby i trzy poziomy dostępu (podgląd, sterowanie, pełny dostęp). Czat, schowek, pliki, lista programów i zasłonięcie ekranu. Bez konta, połączenie szyfrowane. Stały dostęp do własnych komputerów i do Home Assistanta, także spoza domu. Wysyła pliki z telefonu na komputer i odwrotnie: „Udostępnij” albo przeciągnięcie na okno, bez chmury.</span> · <a href="https://github.com/jkusa87-art/Remote-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/Remote-by-Paker/">Otwórz wersję web</a></li>
-      <li><strong>Bezpieczna Przeglądarka by Paker</strong> <span class="description">Blokada reklam, ostrzeżenia przed oszustwami i fałszywymi stronami, strażnik Facebooka i komunikatorów, tryb rodzinny z hasłem rodzica. Bez konta.</span> · <a href="https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/latest">Wydania</a></li>
-      <li><strong>Bezpieczna Poczta by Paker</strong> <span class="description">Wszystkie skrzynki w jednym miejscu. Program ostrzega przed oszustwami i ocenia wiadomości tylko na tym urządzeniu.</span> · <a href="https://github.com/jkusa87-art/Mail-by-Paker/releases/latest">Wydania</a></li>
-      <li><strong>Telefon jako Pendrive, Kamera i Mikrofon by Paker</strong> <span class="description">Pamięć telefonu jako dysk w Windows, aparat jako kamera internetowa, a do tego mikrofon i głośnik. Przez Wi-Fi w tej samej sieci albo kabel USB, bez chmury i konta. Zainstaluj na komputerze i na telefonie. Do tego gładzik, klawiatura, pilot do prezentacji, wspólny schowek i skaner dokumentów oraz kodów. Telefon może też być drugim monitorem i padem do gier.</span> · <a href="https://github.com/jkusa87-art/Phone-Link-by-Paker/releases/latest">Wydania</a></li>
-      <li><strong>Bezpieczne Komunikatory by Paker</strong> <span class="description">Wersja testowa – zapraszamy do testów! WhatsApp, Messenger, Telegram, Discord, Gadu-Gadu, Instagram, Slack i Teams obok siebie. Kilka kont, liczniki, godziny ciszy i blokada PIN-em. Ostrzega przed oszustwami: dopłaty do paczek, prośby o BLIK i kody, fałszywe inwestycje i linki.</span> · <a href="https://github.com/jkusa87-art/Komunikatory-by-Paker/releases/latest">Wydania</a></li>
-      <li><strong>Speedtest by Paker</strong> <span class="description">Test prędkości internetu: pobieranie, wysyłanie, opóźnienie i drgania (jitter), do tego ping do wybranych serwerów, sprawdzanie DNS i adresu IP oraz historia wyników. Na komputerze także trasa (traceroute).</span> · <a href="https://github.com/jkusa87-art/Speedtest-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/Speedtest-by-Paker/">Otwórz wersję web</a></li>
-      <li><strong>Pobieranie i Torrent by Paker</strong> <span class="description">Menedżer pobierania: kilka połączeń naraz dla jednego pliku, wznawianie przerwanych pobierań, kolejka, limit prędkości, weryfikacja sumy SHA-256 i dodawanie wielu adresów naraz. Na Androidzie korzysta z systemowego menedżera pobierań. Torrenty (linki magnet i pliki .torrent) działają na Windows, Linuxie i Androidzie 9 lub nowszym. Na komputerze także logowanie do serwisów z plikami w oknie programu.</span> · <a href="https://github.com/jkusa87-art/Downloads-by-Paker/releases/latest">Wydania</a></li>
+      <li><strong>Skaner Wi-Fi by Paker</strong> <span class="description">Skaner sieci Wi-Fi: sygnał, kanały, zabezpieczenia, rekomendacja kanału i szukanie routera. Działa też na Androidzie i w przeglądarce.</span> · <a href="/programy/skaner-wi-fi/">Strona programu</a> · <a href="https://github.com/jkusa87-art/WiFi-Scanner-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/WiFi-Scanner-by-Paker/">Otwórz wersję web</a></li>
+      <li><strong>Skaner IP by Paker</strong> <span class="description">Skaner sieci lokalnej: urządzenia, nazwy, adresy MAC, porty, wykrywanie nowych urządzeń i Wake-on-LAN.</span> · <a href="/programy/skaner-ip/">Strona programu</a> · <a href="https://github.com/jkusa87-art/IP-Scanner-by-Paker/releases/latest">Wydania</a></li>
+      <li><strong>Pomoc i Dostęp Zdalny by Paker</strong> <span class="description">Pomoc zdalna między komputerami, telefonami i telewizorami z Androidem: ID i hasło jednorazowe albo kod QR, zgoda drugiej osoby i trzy poziomy dostępu (podgląd, sterowanie, pełny dostęp). Czat, schowek, pliki, lista programów i zasłonięcie ekranu. Bez konta, połączenie szyfrowane. Stały dostęp do własnych komputerów i do Home Assistanta, także spoza domu. Wysyła pliki z telefonu na komputer i odwrotnie: „Udostępnij” albo przeciągnięcie na okno, bez chmury.</span> · <a href="/programy/pomoc-i-dostep-zdalny/">Strona programu</a> · <a href="https://github.com/jkusa87-art/Remote-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/Remote-by-Paker/">Otwórz wersję web</a></li>
+      <li><strong>Bezpieczna Przeglądarka by Paker</strong> <span class="description">Blokada reklam, ostrzeżenia przed oszustwami i fałszywymi stronami, strażnik Facebooka i komunikatorów, tryb rodzinny z hasłem rodzica. Bez konta.</span> · <a href="/programy/bezpieczna-przegladarka/">Strona programu</a> · <a href="https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/latest">Wydania</a></li>
+      <li><strong>Bezpieczna Poczta by Paker</strong> <span class="description">Wszystkie skrzynki w jednym miejscu. Program ostrzega przed oszustwami i ocenia wiadomości tylko na tym urządzeniu.</span> · <a href="/programy/bezpieczna-poczta/">Strona programu</a> · <a href="https://github.com/jkusa87-art/Mail-by-Paker/releases/latest">Wydania</a></li>
+      <li><strong>Telefon jako Pendrive, Kamera i Mikrofon by Paker</strong> <span class="description">Pamięć telefonu jako dysk w Windows, aparat jako kamera internetowa, a do tego mikrofon i głośnik. Przez Wi-Fi w tej samej sieci albo kabel USB, bez chmury i konta. Zainstaluj na komputerze i na telefonie. Do tego gładzik, klawiatura, pilot do prezentacji, wspólny schowek i skaner dokumentów oraz kodów. Telefon może też być drugim monitorem i padem do gier.</span> · <a href="/programy/telefon-jako-pendrive-kamera-i-mikrofon/">Strona programu</a> · <a href="https://github.com/jkusa87-art/Phone-Link-by-Paker/releases/latest">Wydania</a></li>
+      <li><strong>Bezpieczne Komunikatory by Paker</strong> <span class="description">Wersja testowa – zapraszamy do testów! WhatsApp, Messenger, Telegram, Discord, Gadu-Gadu, Instagram, Slack i Teams obok siebie. Kilka kont, liczniki, godziny ciszy i blokada PIN-em. Ostrzega przed oszustwami: dopłaty do paczek, prośby o BLIK i kody, fałszywe inwestycje i linki.</span> · <a href="/programy/bezpieczne-komunikatory/">Strona programu</a> · <a href="https://github.com/jkusa87-art/Komunikatory-by-Paker/releases/latest">Wydania</a></li>
+      <li><strong>Speedtest by Paker</strong> <span class="description">Test prędkości internetu: pobieranie, wysyłanie, opóźnienie i drgania (jitter), do tego ping do wybranych serwerów, sprawdzanie DNS i adresu IP oraz historia wyników. Na komputerze także trasa (traceroute).</span> · <a href="/programy/speedtest/">Strona programu</a> · <a href="https://github.com/jkusa87-art/Speedtest-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/Speedtest-by-Paker/">Otwórz wersję web</a></li>
+      <li><strong>Pobieranie i Torrent by Paker</strong> <span class="description">Menedżer pobierania: kilka połączeń naraz dla jednego pliku, wznawianie przerwanych pobierań, kolejka, limit prędkości, weryfikacja sumy SHA-256 i dodawanie wielu adresów naraz. Na Androidzie korzysta z systemowego menedżera pobierań. Torrenty (linki magnet i pliki .torrent) działają na Windows, Linuxie i Androidzie 9 lub nowszym. Na komputerze także logowanie do serwisów z plikami w oknie programu.</span> · <a href="/programy/pobieranie-i-torrent/">Strona programu</a> · <a href="https://github.com/jkusa87-art/Downloads-by-Paker/releases/latest">Wydania</a></li>
     </ul>
     <h3>Bezpieczeństwo</h3>
     <ul>
-      <li><strong>Ochrona AI by Paker</strong> <span class="description">Wersja testowa – zapraszamy do testów! Szybki skan, kwarantanna i sprawdzanie podejrzanych wiadomości na Windows. Wiadomość sprawdzisz też w przeglądarce.</span> · <a href="https://pakersoft.com/ai-security/#windows">Otwórz wersję web</a></li>
-      <li><strong>Kopia telefonu by Paker</strong> <span class="description">Program na Windows kopiuje kablem zdjęcia, filmy, nagrania i dokumenty z Androida, a z iPhone’a zdjęcia i filmy, bez debugowania USB. Kopia i przywracanie SMS-ów, historii połączeń, kontaktów i czatów WhatsApp (format zgodny z SMS Backup &amp; Restore). Kopię zapiszesz na telefonie, w wybranym folderze albo na koncie Google (Dysk) i wczytasz na innym telefonie. Aplikacja na Androida i narzędzie w przeglądarce przez USB. Z kopii iPhone’a zapisuje kontakty, wiadomości i nagrania.</span> · <a href="https://github.com/jkusa87-art/phone-backup/releases/latest">Wydania</a> · <a href="https://pakersoft.com/phone-backup/">Otwórz wersję web</a></li>
-      <li><strong>Sprawdź IMEI i numer seryjny by Paker</strong> <span class="description">Sprawdza telefon po numerze IMEI: model, producent, zdjęcie, parametry, system i rynek, oraz komputer po numerze seryjnym: producent, kraj i data produkcji, odnośniki do gwarancji. Numer sam odczyta ze zdjęcia naklejki.</span> · <a href="https://github.com/jkusa87-art/IMEI-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/IMEI-by-Paker/">Otwórz wersję web</a></li>
+      <li><strong>Ochrona AI by Paker</strong> <span class="description">Wersja testowa – zapraszamy do testów! Szybki skan, kwarantanna i sprawdzanie podejrzanych wiadomości na Windows. Wiadomość sprawdzisz też w przeglądarce.</span> · <a href="/programy/ochrona-ai/">Strona programu</a> · <a href="https://pakersoft.com/ai-security/#windows">Otwórz wersję web</a></li>
+      <li><strong>Kopia telefonu by Paker</strong> <span class="description">Program na Windows kopiuje kablem zdjęcia, filmy, nagrania i dokumenty z Androida, a z iPhone’a zdjęcia i filmy, bez debugowania USB. Kopia i przywracanie SMS-ów, historii połączeń, kontaktów i czatów WhatsApp (format zgodny z SMS Backup &amp; Restore). Kopię zapiszesz na telefonie, w wybranym folderze albo na koncie Google (Dysk) i wczytasz na innym telefonie. Aplikacja na Androida i narzędzie w przeglądarce przez USB. Z kopii iPhone’a zapisuje kontakty, wiadomości i nagrania.</span> · <a href="/programy/kopia-telefonu/">Strona programu</a> · <a href="https://github.com/jkusa87-art/phone-backup/releases/latest">Wydania</a> · <a href="https://pakersoft.com/phone-backup/">Otwórz wersję web</a></li>
+      <li><strong>Sprawdź IMEI i numer seryjny by Paker</strong> <span class="description">Sprawdza telefon po numerze IMEI: model, producent, zdjęcie, parametry, system i rynek, oraz komputer po numerze seryjnym: producent, kraj i data produkcji, odnośniki do gwarancji. Numer sam odczyta ze zdjęcia naklejki.</span> · <a href="/programy/sprawdz-imei-i-numer-seryjny/">Strona programu</a> · <a href="https://github.com/jkusa87-art/IMEI-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/IMEI-by-Paker/">Otwórz wersję web</a></li>
     </ul>
     <h3>Multimedia</h3>
     <ul>
-      <li><strong>IPTV by Paker</strong> <span class="description">Odtwarzacz telewizji internetowej w stylu TiviMate: listy M3U i Xtream Codes, przewodnik TV (EPG) z podglądem, archiwum (catch-up), ulubione, wyszukiwanie i kontrola rodzicielska. Sterowanie pilotem na Android TV. Bez konta, program nie zawiera kanałów.</span> · <a href="https://github.com/jkusa87-art/IPTV-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/IPTV-by-Paker/">Otwórz wersję web</a></li>
-      <li><strong>Radio by Paker</strong> <span class="description">Tysiące stacji radiowych z Polski i ze świata, z logo i tytułem utworu, który właśnie leci. Kraje, gatunki, wyszukiwanie, ulubione. Lista stacji aktualizuje się sama. Bez konta.</span> · <a href="https://github.com/jkusa87-art/Radio-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/Radio-by-Paker/">Otwórz wersję web</a></li>
-      <li><strong>Programy na TV Samsung i LG</strong> <span class="description">Radio, IPTV i Całe Twoje Wideo (YouTube) na telewizory Samsung (Tizen) i LG (webOS) od 2018 roku. Pliki i instrukcja instalacji krok po kroku. Wersje testowe.</span> · <a href="https://pakersoft.com/tv-samsung-lg/">Otwórz wersję web</a></li>
-      <li><strong>Cała Twoja Muzyka by Paker</strong> <span class="description">Program otwiera się na YouTube Music i gra bez logowania, a pozostałe serwisy są pod ręką. Do tego odtwarzacz własnych plików z albumami, wykonawcami i korektorem.</span> · <a href="https://github.com/jkusa87-art/Music-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/muzyka/">Otwórz wersję web</a></li>
-      <li><strong>Całe Twoje Wideo by Paker</strong> <span class="description">YouTube oraz 12 innych serwisów, m.in. Netflix, HBO Max, Disney+, CDA, TVP VOD i Twitch, a do tego własne filmy. Windows: filmy i muzyka z dysku, napisy, DVD-Video i Audio CD. Android: filmy z pamięci telefonu. Linux i przeglądarka: serwisy online.</span> · <a href="https://github.com/jkusa87-art/Video-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/wideo/">Otwórz wersję web</a></li>
-      <li><strong>Audio i Płyty by Paker</strong> <span class="description">Zgrywanie płyt CD do MP3, FLAC i innych formatów z nazwami utworów (CD-Text, MusicBrainz), okładkami i sprawdzaniem w AccurateRip. Konwersja plików audio. Nagrywanie płyt z danymi, Audio CD i MP3 do auta, obrazy ISO, kopiowanie i czyszczenie płyt. Darmowy zamiennik CDex, ImgBurn i Nero. Projektant nadruków na płyty, naklejek i okładek CD/DVD. Edytor tagów z odtwarzaczem, test powierzchni starych płyt i ratowanie plików z porysowanych płyt. Płyty DVD-Video z filmów z telefonu do zwykłego odtwarzacza. Pendrive startowy z ISO (Windows, Linux).</span> · <a href="https://github.com/jkusa87-art/Audio-Discs-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/Audio-Discs-by-Paker/">Otwórz wersję web</a></li>
-      <li><strong>Przeglądarka i Edytor Zdjęć by Paker</strong> <span class="description">Darmowy zamiennik IrfanView: szybki podgląd zdjęć z folderu, także z iPhone&#x27;a (HEIC → JPG), powiększanie, obracanie, kadrowanie, zmiana rozmiaru, kolory i jasność, efekty, tekst i ramki, informacje EXIF, pokaz slajdów i konwersja wsadowa do JPG, PNG, WEBP, BMP i ICO. Bez konta, zdjęcia zostają na Twoim urządzeniu.</span> · <a href="https://github.com/jkusa87-art/Photo-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/Photo-by-Paker/">Otwórz wersję web</a></li>
-      <li><strong>Nagrywanie ekranu by Paker</strong> <span class="description">Darmowy zamiennik OBS, Bandicam i ShareX: nagrywanie całego ekranu, okna albo zaznaczonego obszaru z dźwiękiem systemu i mikrofonem, kamerka w rogu, rysowanie po ekranie, pauza, harmonogram, przycinanie i zapis do MP4, WebM i GIF. Bez konta, bez znaku wodnego i bez limitu czasu, nagrania zostają na Twoim urządzeniu. Android 1.0.1: jednorazowa instalacja obok 1.0.0, nie aktualizacja. Zachowaj starą aplikację i sprawdź kopie nagrań przed jej usunięciem.</span> · <a href="https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/Screen-Recorder-by-Paker/">Otwórz wersję web</a></li>
+      <li><strong>IPTV by Paker</strong> <span class="description">Odtwarzacz telewizji internetowej w stylu TiviMate: listy M3U i Xtream Codes, przewodnik TV (EPG) z podglądem, archiwum (catch-up), ulubione, wyszukiwanie i kontrola rodzicielska. Sterowanie pilotem na Android TV. Bez konta, program nie zawiera kanałów.</span> · <a href="/programy/iptv/">Strona programu</a> · <a href="https://github.com/jkusa87-art/IPTV-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/IPTV-by-Paker/">Otwórz wersję web</a></li>
+      <li><strong>Radio by Paker</strong> <span class="description">Tysiące stacji radiowych z Polski i ze świata, z logo i tytułem utworu, który właśnie leci. Kraje, gatunki, wyszukiwanie, ulubione. Lista stacji aktualizuje się sama. Bez konta.</span> · <a href="/programy/radio/">Strona programu</a> · <a href="https://github.com/jkusa87-art/Radio-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/Radio-by-Paker/">Otwórz wersję web</a></li>
+      <li><strong>Programy na TV Samsung i LG</strong> <span class="description">Radio, IPTV i Całe Twoje Wideo (YouTube) na telewizory Samsung (Tizen) i LG (webOS) od 2018 roku. Pliki i instrukcja instalacji krok po kroku. Wersje testowe.</span> · <a href="/programy/programy-na-tv-samsung-i-lg/">Strona programu</a> · <a href="https://pakersoft.com/tv-samsung-lg/">Otwórz wersję web</a></li>
+      <li><strong>Cała Twoja Muzyka by Paker</strong> <span class="description">Program otwiera się na YouTube Music i gra bez logowania, a pozostałe serwisy są pod ręką. Do tego odtwarzacz własnych plików z albumami, wykonawcami i korektorem.</span> · <a href="/programy/cala-twoja-muzyka/">Strona programu</a> · <a href="https://github.com/jkusa87-art/Music-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/muzyka/">Otwórz wersję web</a></li>
+      <li><strong>Całe Twoje Wideo by Paker</strong> <span class="description">YouTube oraz 12 innych serwisów, m.in. Netflix, HBO Max, Disney+, CDA, TVP VOD i Twitch, a do tego własne filmy. Windows: filmy i muzyka z dysku, napisy, DVD-Video i Audio CD. Android: filmy z pamięci telefonu. Linux i przeglądarka: serwisy online.</span> · <a href="/programy/cale-twoje-wideo/">Strona programu</a> · <a href="https://github.com/jkusa87-art/Video-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/wideo/">Otwórz wersję web</a></li>
+      <li><strong>Audio i Płyty by Paker</strong> <span class="description">Zgrywanie płyt CD do MP3, FLAC i innych formatów z nazwami utworów (CD-Text, MusicBrainz), okładkami i sprawdzaniem w AccurateRip. Konwersja plików audio. Nagrywanie płyt z danymi, Audio CD i MP3 do auta, obrazy ISO, kopiowanie i czyszczenie płyt. Darmowy zamiennik CDex, ImgBurn i Nero. Projektant nadruków na płyty, naklejek i okładek CD/DVD. Edytor tagów z odtwarzaczem, test powierzchni starych płyt i ratowanie plików z porysowanych płyt. Płyty DVD-Video z filmów z telefonu do zwykłego odtwarzacza. Pendrive startowy z ISO (Windows, Linux).</span> · <a href="/programy/audio-i-plyty/">Strona programu</a> · <a href="https://github.com/jkusa87-art/Audio-Discs-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/Audio-Discs-by-Paker/">Otwórz wersję web</a></li>
+      <li><strong>Przeglądarka i Edytor Zdjęć by Paker</strong> <span class="description">Darmowy zamiennik IrfanView: szybki podgląd zdjęć z folderu, także z iPhone&#x27;a (HEIC → JPG), powiększanie, obracanie, kadrowanie, zmiana rozmiaru, kolory i jasność, efekty, tekst i ramki, informacje EXIF, pokaz slajdów i konwersja wsadowa do JPG, PNG, WEBP, BMP i ICO. Bez konta, zdjęcia zostają na Twoim urządzeniu.</span> · <a href="/programy/przegladarka-i-edytor-zdjec/">Strona programu</a> · <a href="https://github.com/jkusa87-art/Photo-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/Photo-by-Paker/">Otwórz wersję web</a></li>
+      <li><strong>Nagrywanie ekranu by Paker</strong> <span class="description">Darmowy zamiennik OBS, Bandicam i ShareX: nagrywanie całego ekranu, okna albo zaznaczonego obszaru z dźwiękiem systemu i mikrofonem, kamerka w rogu, rysowanie po ekranie, pauza, harmonogram, przycinanie i zapis do MP4, WebM i GIF. Bez konta, bez znaku wodnego i bez limitu czasu, nagrania zostają na Twoim urządzeniu. Android 1.0.1: jednorazowa instalacja obok 1.0.0, nie aktualizacja. Zachowaj starą aplikację i sprawdź kopie nagrań przed jej usunięciem.</span> · <a href="/programy/nagrywanie-ekranu/">Strona programu</a> · <a href="https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/latest">Wydania</a> · <a href="https://pakersoft.com/Screen-Recorder-by-Paker/">Otwórz wersję web</a></li>
     </ul>
     <h3>Gry</h3>
     <ul>
@@ -325,555 +158,10 @@ footer strong{margin-right:auto}
     </ul>
   </section>
   <!-- CATALOG:END -->
-</div>
-  <article class="mgr" id="manager">
-    <img src="img/menedzer.png" data-anim="img/menedzer-anim.webp" data-i-alt="mgr" alt="Menedżer aplikacji Paker">
-    <div>
-      <h2 data-i="mgr">Menedżer aplikacji Paker</h2>
-      <p class="tag" data-i="mgrTag">Cała rodzina Paker w jednym miejscu</p>
-      <ul>
-        <li data-i="mgr1">Instalowanie programów Paker.</li>
-        <li data-i="mgr2">Sprawdzanie dostępności aktualizacji.</li>
-        <li data-i="mgr3">Uruchamianie zainstalowanych aplikacji.</li>
-      </ul>
-      <div class="get" id="mgr-get"><a class="btn primary" href="https://github.com/jkusa87-art/Paker-Menedzer/releases/latest" data-i="download">Pobierz</a></div>
-      <div class="links">
-        <a class="btn" href="https://github.com/jkusa87-art/Paker-Menedzer/releases/latest" data-i-title="allVersions">GitHub</a>
-      </div>
-    </div>
-  </article>
-<section id="about">
-  <h2 data-i="about">O projekcie</h2>
-    <p class="intro" data-i="intro">Tworzymy proste, darmowe programy na Windows, Androida i Linuxa – darmowe dla wszystkich, także dla firm, szkół i urzędów. Licencje i dostępność kodu źródłowego zależą od programu.</p>
-<div class="support">
-  <a href="release-status/"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span><strong data-i="releaseStatus">Dostępność wydań</strong><small data-i="releaseHint">Sprawdź, czy instalatory są dostępne</small></span></a>
-  <a href="feedback/index.html" id="support-feedback"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-1-2V6a2 2 0 0 1 2-2ZM8 9h8M8 13h5"/></svg><span><strong data-i="feedback">Centrum zgłoszeń</strong><small data-i="feedbackHint">Zgłoś błąd lub zaproponuj zmianę</small></span></a>
-</div>
-  <div class="choice" id="help" hidden>
-    <select id="product" data-i-label="apps"></select>
-        <a id="mgr-feedback" href="feedback/index.html#app=paker-menedzer" data-i="reportApp">Zgłoś uwagi</a>
-    <a id="policy" data-i="privacy" hidden></a>
+  <p><a class="link" href="/feedback/privacy.html">Polityka prywatności</a> · <a class="link" href="mailto:pakersoft@gmail.com">pakersoft@gmail.com</a></p>
   </div>
-</section>
-<section id="contact">
-  <h2 data-i="contact">Kontakt</h2>
-  <p class="intro" data-i="contactIntro">Coś nie działa, czegoś brakuje albo masz pomysł? Powiedz to głosem albo napisz. Czytamy i słuchamy każdej wiadomości.</p>
-  <div class="support">
-    <a href="feedback/index.html" id="contact-voice"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3ZM5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg><span><strong data-i="contactVoice">Nagraj wiadomość głosową</strong><small data-i="contactVoiceHint">Powiedz wprost, co poprawić</small></span></a>
-    <a href="mailto:pakersoft@gmail.com"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1ZM3.5 6.5 12 13l8.5-6.5"/></svg><span><strong data-i="contactMail">Napisz e-mail</strong><small>pakersoft@gmail.com</small></span></a>
-  </div>
-</section>
-<div id="dlnote" role="status" hidden><a href="ostrzezenie/" target="_blank" rel="noopener" data-i="dlNote"></a><button type="button" aria-label="×">×</button></div>
-<footer>
-  <strong>PakerSoft</strong>
-  <a href="#contact" data-i="contact">Kontakt</a>
-  <a href="release-status/" data-i="releaseStatus">Status wydań</a>
-  <a href="feedback/index.html" data-i="feedback">Centrum zgłoszeń</a>
-  <a href="#help" id="privacy-index" data-i="privacy" hidden></a>
-  <a href="https://github.com/jkusa87-art?tab=repositories">GitHub</a>
-</footer>
 </main>
-<script src="feedback/report.js"></script>
-<script>
-/* Karty programów powstają z apps.json – tej samej listy, z której korzysta Menedżer na Windows i na Androida.
-   Nowy program = nowy wpis w apps.json, następnie python scripts/generate_catalog.py.
-   Strona w 14 językach: język wybrany ręcznie, inaczej systemowy, a gdy go nie ma – angielski. */
-(function(){
-  /* Teksty strony w 14 językach. Kolejność w tablicach jak w CODES. */
-  var CODES=['pl','en','de','fr','es','it','pt','nl','cs','sk','uk','ru','tr','zh'];
-  var LANG_NAMES={pl:'Polski',en:'English',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',pt:'Português',nl:'Nederlands',cs:'Čeština',sk:'Slovenčina',uk:'Українська',ru:'Русский',tr:'Türkçe',zh:'中文'};
-  var UI={
-    apps:["Programy","Apps","Programme","Applications","Programas","Programmi","Aplicações","Apps","Programy","Programy","Програми","Программы","Uygulamalar","应用"],
-    manager:["Menedżer","Manager","Manager","Gestionnaire","Gestor","Gestore","Gestor","Beheerder","Správce","Správca","Менеджер","Менеджер","Yönetici","管理器"],
-    howTo:["Jak to działa","How it works","So funktioniert es","Comment ça marche","Cómo funciona","Come funziona","Como funciona","Zo werkt het","Jak to funguje","Ako to funguje","Як це працює","Как это работает","Nasıl çalışır","使用方法"],
-    about:["O projekcie","About","Über uns","À propos","Acerca de","Informazioni","Sobre","Over","O projektu","O projekte","Про проєкт","О проекте","Hakkında","关于"],
-    dark:["Tryb ciemny","Dark mode","Dunkelmodus","Mode sombre","Modo oscuro","Modalità scura","Modo escuro","Donkere modus","Tmavý režim","Tmavý režim","Темна тема","Тёмная тема","Koyu mod","深色模式"],
-    search:["Szukaj programu…","Search apps…","Programme suchen…","Rechercher…","Buscar programas…","Cerca programmi…","Pesquisar…","Apps zoeken…","Hledat…","Hľadať…","Пошук програм…","Поиск программ…","Uygulama ara…","搜索应用…"],
-    empty:["Brak wyników. Spróbuj innej nazwy.","No matches. Try another name.","Keine Treffer.","Aucun résultat.","Sin resultados.","Nessun risultato.","Sem resultados.","Geen resultaten.","Žádné výsledky.","Žiadne výsledky.","Нічого не знайдено.","Ничего не найдено.","Sonuç yok.","没有结果"],
-    browse:["Przeglądaj programy","Browse apps","Programme ansehen","Voir les applications","Ver programas","Sfoglia programmi","Ver aplicações","Apps bekijken","Procházet programy","Prehliadať programy","Переглянути програми","Все программы","Uygulamalara göz at","浏览应用"],
-    privacyShort:["Prywatność","Privacy","Datenschutz","Confidentialité","Privacidad","Privacy","Privacidade","Privacy","Soukromí","Súkromie","Приватність","Конфиденциальность","Gizlilik","隐私"],
-    everyone:["Dla każdego","For everyone","Für alle","Pour tous","Para todos","Per tutti","Para todos","Voor iedereen","Pro všechny","Pre všetkých","Для всіх","Для всех","Herkes için","适合所有人"],
-    schools:["Także dla firm i szkół","For businesses and schools too","Auch für Firmen und Schulen","Écoles et entreprises incluses","También empresas y escuelas","Anche per aziende e scuole","Também para empresas e escolas","Ook voor bedrijven en scholen","I pro firmy a školy","Aj pre firmy a školy","Також для компаній і шкіл","Также для компаний и школ","Şirketler ve okullar dahil","包括企业和学校"],
-    updates:["Aktualizacje","Updates","Updates","Mises à jour","Actualizaciones","Aggiornamenti","Atualizações","Updates","Aktualizace","Aktualizácie","Оновлення","Обновления","Güncellemeler","更新"],
-    web:["Bez instalacji","No installation","Ohne Installation","Sans installation","Sin instalación","Senza installazione","Sem instalação","Geen installatie","Bez instalace","Bez inštalácie","Без встановлення","Без установки","Kurulum gerekmez","无需安装"],
-    free:["100% darmowe · Bez subskrypcji · Także dla firm i szkół","100% free · No subscriptions · Businesses and schools included","Kostenlos · Ohne Abo","Gratuit · Sans abonnement","Gratis · Sin suscripción","Gratis · Senza abbonamento","Grátis · Sem assinatura","Gratis · Zonder abonnement","Zdarma · Bez předplatného","Zadarmo · Bez predplatného","Безкоштовно · Без підписки","Бесплатно · Без подписки","Ücretsiz · Abonelik yok","免费 · 无需订阅"],
-    lead:["Narzędzia PDF, pakiet biurowy, skaner i programy systemowe na Windows, Linux, Android i do przeglądarki.","PDF tools, office apps, a scanner and system utilities for Windows, Linux, Android and the web.","PDF, Office, Scanner und Systemtools für Windows, Linux, Android und das Web.","PDF, bureautique, scanner et utilitaires pour Windows, Linux, Android et le Web.","PDF, ofimática, escáner y utilidades para Windows, Linux, Android y la web.","PDF, ufficio, scanner e utilità per Windows, Linux, Android e web.","PDF, escritório, scanner e utilitários para Windows, Linux, Android e web.","PDF, kantoorsoftware, scanner en tools voor Windows, Linux, Android en het web.","PDF, kancelář, skener a nástroje pro Windows, Linux, Android a web.","PDF, kancelária, skener a nástroje pre Windows, Linux, Android a web.","PDF, офіс, сканер та утиліти для Windows, Linux, Android і браузера.","PDF, офис, сканер и утилиты для Windows, Linux, Android и браузера.","Windows, Linux, Android ve web için PDF, ofis, tarayıcı ve sistem araçları.","适用于 Windows、Linux、Android 和网页的 PDF、办公、扫描和系统工具。"],
-    reportApp:["Zgłoś uwagi","Feedback","Feedback","Commentaires","Comentarios","Feedback","Feedback","Feedback","Zpětná vazba","Spätná väzba","Відгук","Обратная связь","Geri bildirim","反馈"],
-    releaseStatus:["Dostępność wydań","Release status","Versionsstatus","État des versions","Estado de versiones","Stato delle versioni","Estado das versões","Releasestatus","Stav vydání","Stav vydaní","Стан випусків","Статус выпусков","Sürüm durumu","发布状态"],
-    releaseHint:["Sprawdź, czy instalatory są dostępne","Check installer availability","Verfügbarkeit der Installationsdateien prüfen","Vérifier la disponibilité des installateurs","Comprueba la disponibilidad de instaladores","Verifica la disponibilità degli installer","Verifique a disponibilidade dos instaladores","Controleer of installatiebestanden beschikbaar zijn","Ověřte dostupnost instalačních souborů","Overte dostupnosť inštalačných súborov","Перевірте доступність інсталяторів","Проверьте доступность установщиков","Kurulum dosyalarının erişilebilirliğini kontrol edin","检查安装程序是否可用"],
-    feedback:["Centrum zgłoszeń","Feedback center","Feedback","Centre de retours","Comentarios","Feedback","Comentários","Feedback","Zpětná vazba","Spätná väzba","Центр звернень","Центр обращений","Geri bildirim","反馈中心"],
-    installWarn:["Masz problem z instalacją albo programem? Zajrzyj tutaj", "Trouble installing or using a program? Look here", "Probleme bei der Installation oder mit einem Programm? Hier nachsehen", "Un problème d’installation ou d’utilisation ? Regardez ici", "¿Problemas al instalar o usar un programa? Mira aquí", "Problemi con l’installazione o con un programma? Guarda qui", "Problemas ao instalar ou usar um programa? Veja aqui", "Problemen bij het installeren of met een programma? Kijk hier", "Problém s instalací nebo programem? Podívejte se sem", "Problém s inštaláciou alebo programom? Pozrite sa sem", "Проблема зі встановленням або програмою? Загляньте сюди", "Проблема с установкой или программой? Загляните сюда", "Kurulumda veya programda sorun mu var? Buraya bakın", "安装或使用程序时遇到问题？请看这里"],
-    dlNote:["Pobieranie rozpoczęte. Podczas instalacji może pojawić się ostrzeżenie, że wydawca jest nieznany. Zobacz, co wtedy zrobić.", "Download started. During installation you may see a warning about an unknown publisher. See what to do then.", "Der Download läuft. Bei der Installation kann eine Warnung vor einem unbekannten Herausgeber erscheinen. So gehen Sie vor.", "Téléchargement lancé. L’installation peut afficher un avertissement d’éditeur inconnu. Voyez que faire.", "Descarga iniciada. Al instalar puede aparecer un aviso de editor desconocido. Mira qué hacer.", "Download avviato. Durante l’installazione può apparire un avviso di autore sconosciuto. Ecco cosa fare.", "Transferência iniciada. Ao instalar pode surgir um aviso de editor desconhecido. Veja o que fazer.", "Download gestart. Bij het installeren kan een waarschuwing over een onbekende uitgever verschijnen. Bekijk wat u dan doet.", "Stahování začalo. Při instalaci se může objevit varování o neznámém vydavateli. Podívejte se, co s tím.", "Sťahovanie sa začalo. Pri inštalácii sa môže objaviť varovanie o neznámom vydavateľovi. Pozrite sa, čo s tým.", "Завантаження почалося. Під час встановлення може з’явитися попередження про невідомого видавця. Дивіться, що робити.", "Загрузка началась. При установке может появиться предупреждение о неизвестном издателе. Смотрите, что делать.", "İndirme başladı. Kurulumda bilinmeyen yayımcı uyarısı çıkabilir. Ne yapacağınıza bakın.", "下载已开始。安装时可能出现未知发布者的警告，点此查看处理方法。"],
-    tvPage:["Na telewizor", "For TV", "Für den Fernseher", "Pour la télé", "Para la TV", "Per la TV", "Para a TV", "Voor tv", "Na televizi", "Na televízor", "Для телевізора", "Для телевизора", "TV için", "电视版"],
-    contact:["Kontakt", "Contact", "Kontakt", "Contact", "Contacto", "Contatti", "Contacto", "Contact", "Kontakt", "Kontakt", "Контакт", "Контакты", "İletişim", "联系我们"],
-    contactIntro:["Coś nie działa, czegoś brakuje albo masz pomysł? Powiedz to głosem albo napisz. Czytamy i słuchamy każdej wiadomości.", "Something not working, something missing, or an idea? Tell us by voice or write. We read and listen to every message.", "Etwas funktioniert nicht, etwas fehlt oder du hast eine Idee? Sprich es auf oder schreib uns. Wir lesen und hören jede Nachricht.", "Un problème, un manque ou une idée ? Dites-le de vive voix ou écrivez-nous. Nous lisons et écoutons chaque message.", "¿Algo no funciona, falta algo o tienes una idea? Dínoslo por voz o escríbenos. Leemos y escuchamos todos los mensajes.", "Qualcosa non funziona, manca qualcosa o hai un’idea? Dillo a voce o scrivici. Leggiamo e ascoltiamo ogni messaggio.", "Algo não funciona, falta algo ou tem uma ideia? Diga por voz ou escreva. Lemos e ouvimos todas as mensagens.", "Werkt iets niet, ontbreekt er iets of heb je een idee? Spreek het in of schrijf ons. We lezen en beluisteren elk bericht.", "Něco nefunguje, něco chybí nebo máte nápad? Řekněte to hlasem nebo napište. Čteme a posloucháme každou zprávu.", "Niečo nefunguje, niečo chýba alebo máte nápad? Povedzte to hlasom alebo napíšte. Čítame a počúvame každú správu.", "Щось не працює, чогось бракує або маєте ідею? Скажіть голосом або напишіть. Ми читаємо і слухаємо кожне повідомлення.", "Что-то не работает, чего-то не хватает или есть идея? Скажите голосом или напишите. Мы читаем и слушаем каждое сообщение.", "Çalışmayan veya eksik bir şey mi var, yoksa bir fikrin mi? Sesli anlat ya da yaz. Her mesajı okuyor ve dinliyoruz.", "有问题、缺少功能或有想法？可以语音告诉我们，也可以写信。每条消息我们都会看、会听。"],
-    contactVoice:["Nagraj wiadomość głosową", "Record a voice message", "Sprachnachricht aufnehmen", "Enregistrer un message vocal", "Grabar un mensaje de voz", "Registra un messaggio vocale", "Gravar mensagem de voz", "Spraakbericht opnemen", "Nahrát hlasovou zprávu", "Nahrať hlasovú správu", "Записати голосове повідомлення", "Записать голосовое сообщение", "Sesli mesaj kaydet", "录制语音消息"],
-    contactVoiceHint:["Powiedz wprost, co poprawić", "Just say what to improve", "Sag einfach, was besser werden soll", "Dites simplement ce qu’il faut améliorer", "Di sin rodeos qué mejorar", "Di’ semplicemente cosa migliorare", "Diga simplesmente o que melhorar", "Zeg gewoon wat beter kan", "Řekněte rovnou, co zlepšit", "Povedzte rovno, čo zlepšiť", "Просто скажіть, що покращити", "Просто скажите, что улучшить", "Neyi düzeltelim, açıkça söyle", "直接说出需要改进的地方"],
-    contactMail:["Napisz e-mail", "Send an email", "E-Mail schreiben", "Écrire un e-mail", "Enviar un correo", "Scrivi un’e-mail", "Enviar e-mail", "E-mail sturen", "Napsat e-mail", "Napísať e-mail", "Написати листа", "Написать письмо", "E-posta gönder", "发送邮件"],
-    feedbackHint:["Zgłoś błąd lub zaproponuj zmianę","Report a bug or suggest a change","Fehler melden oder Änderung vorschlagen","Signaler un bug ou proposer une idée","Informa de un error o sugiere un cambio","Segnala un errore o proponi una modifica","Comunique um erro ou sugira uma alteração","Meld een fout of stel een wijziging voor","Nahlaste chybu nebo navrhněte změnu","Nahláste chybu alebo navrhnite zmenu","Повідомте про помилку або запропонуйте зміни","Сообщите об ошибке или предложите изменение","Hata bildirin veya değişiklik önerin","报告错误或提出改进建议"],
-    securityPreview:["Drugi skaner i ochrona przed oszustwami · Beta","Second scanner and scam checker · Beta","Zweiter Scanner und Betrugsschutz · Beta","Second scanner et protection contre les arnaques · Bêta","Segundo escáner y protección contra estafas · Beta","Secondo scanner e protezione dalle truffe · Beta","Segundo scanner e proteção contra golpes · Beta","Tweede scanner en bescherming tegen oplichting · Bèta","Druhý skener a ochrana před podvody · Beta","Druhý skener a ochrana pred podvodmi · Beta","Другий сканер і захист від шахрайства · Бета","Второй сканер и защита от мошенников · Бета","İkinci tarayıcı ve dolandırıcılık koruması · Beta","第二扫描器和防诈骗 · 测试版"],
-    securityOpen:["Zobacz program","View app","Zum Programm","Voir le logiciel","Ver programa","Vedi programma","Ver programa","Bekijk programma","Zobrazit program","Zobraziť program","Переглянути програму","Открыть программу","Programı gör","查看程序"],
-    securityHint:["Szybki skan, kwarantanna i sprawdzanie podejrzanych wiadomości na Windows. Wiadomość sprawdzisz też w przeglądarce.","Quick scan, quarantine and suspicious message checks on Windows. You can also check a message in the browser.","Schnellscan, Quarantäne und Prüfung verdächtiger Nachrichten unter Windows. Nachrichten lassen sich auch im Browser prüfen.","Analyse rapide, quarantaine et vérification des messages suspects sous Windows. Vous pouvez aussi vérifier un message dans le navigateur.","Análisis rápido, cuarentena y comprobación de mensajes sospechosos en Windows. También puedes comprobar un mensaje en el navegador.","Scansione rapida, quarantena e controllo dei messaggi sospetti su Windows. Puoi controllare un messaggio anche nel browser.","Verificação rápida, quarentena e análise de mensagens suspeitas no Windows. Você também pode verificar uma mensagem no navegador.","Snelle scan, quarantaine en controle van verdachte berichten op Windows. Een bericht controleren kan ook in de browser.","Rychlá kontrola, karanténa a prověření podezřelých zpráv ve Windows. Zprávu zkontrolujete i v prohlížeči.","Rýchla kontrola, karanténa a preverenie podozrivých správ vo Windows. Správu skontrolujete aj v prehliadači.","Швидка перевірка, карантин і аналіз підозрілих повідомлень у Windows. Повідомлення можна перевірити й у браузері.","Быстрая проверка, карантин и анализ подозрительных сообщений в Windows. Сообщение можно проверить и в браузере.","Windows’ta hızlı tarama, karantina ve şüpheli mesaj denetimi. Mesajı tarayıcıda da denetleyebilirsiniz.","在 Windows 上快速扫描、隔离文件并检查可疑消息。您也可以在浏览器中检查消息。"],
-    demo:["Otwórz demo","Open demo","Demo öffnen","Ouvrir la démo","Abrir demo","Apri demo","Abrir demonstração","Demo openen","Otevřít ukázku","Otvoriť ukážku","Відкрити демо","Открыть демо","Demoyu aç","打开演示"],
-    title:['Paker – darmowe programy, które ułatwiają życie','Paker – free apps that make life easier','Paker – kostenlose Programme, die das Leben leichter machen','Paker – des logiciels gratuits qui facilitent la vie','Paker – programas gratuitos que facilitan la vida','Paker – programmi gratuiti che semplificano la vita','Paker – programas gratuitos que facilitam a vida','Paker – gratis programma’s die het leven makkelijker maken','Paker – bezplatné programy, které usnadňují život','Paker – bezplatné programy, ktoré uľahčujú život','Paker – безкоштовні програми, які полегшують життя','Paker – бесплатные программы, которые облегчают жизнь','Paker – hayatı kolaylaştıran ücretsiz programlar','Paker – 让生活更轻松的免费软件'],
-    sub:['Proste programy, które ułatwiają pracę.','Apps that make life easier.','Programme, die das Leben leichter machen.','Des logiciels qui facilitent la vie.','Programas que facilitan la vida.','Programmi che semplificano la vita.','Programas que facilitam a vida.','Programma’s die het leven makkelijker maken.','Programy, které usnadňují život.','Programy, ktoré uľahčujú život.','Програми, які полегшують життя.','Программы, которые облегчают жизнь.','Hayatı kolaylaştıran programlar.','让生活更轻松的软件。'],
-    intro:["Tworzymy proste, darmowe programy na Windows, Androida i Linuxa – darmowe dla wszystkich, także dla firm, szkół i urzędów. Licencje i dostępność kodu źródłowego zależą od programu.","We make simple, free apps for Windows, Android and Linux – free for everyone, including businesses, schools and public offices. Licenses and source code availability vary by program.","Wir entwickeln einfache, kostenlose Programme für Windows, Android und Linux – kostenlos für alle, auch für Firmen, Schulen und Behörden. Lizenzen und Verfügbarkeit des Quellcodes hängen vom Programm ab.","Nous créons des logiciels simples et gratuits pour Windows, Android et Linux – gratuits pour tous, y compris les entreprises, les écoles et les administrations. Les licences et la disponibilité du code source varient selon le logiciel.","Creamos programas sencillos y gratuitos para Windows, Android y Linux, gratis para todos, también para empresas, escuelas y administraciones. Las licencias y la disponibilidad del código fuente dependen del programa.","Creiamo programmi semplici e gratuiti per Windows, Android e Linux – gratis per tutti, anche per aziende, scuole ed enti pubblici. Le licenze e la disponibilità del codice sorgente variano in base al programma.","Criamos programas simples e gratuitos para Windows, Android e Linux – grátis para todos, inclusive empresas, escolas e órgãos públicos. As licenças e a disponibilidade do código-fonte variam conforme o programa.","We maken eenvoudige, gratis programma’s voor Windows, Android en Linux – gratis voor iedereen, ook voor bedrijven, scholen en overheden. Licenties en beschikbaarheid van de broncode verschillen per programma.","Tvoříme jednoduché bezplatné programy pro Windows, Android a Linux – zdarma pro všechny, i pro firmy, školy a úřady. Licence a dostupnost zdrojového kódu závisí na programu.","Tvoríme jednoduché bezplatné programy pre Windows, Android a Linux – zadarmo pre všetkých, aj pre firmy, školy a úrady. Licencie a dostupnosť zdrojového kódu závisia od programu.","Ми створюємо прості безкоштовні програми для Windows, Android і Linux – для всіх, зокрема для компаній, шкіл і установ. Ліцензії та доступність вихідного коду залежать від програми.","Мы создаём простые бесплатные программы для Windows, Android и Linux – для всех, в том числе для компаний, школ и учреждений. Лицензии и доступность исходного кода зависят от программы.","Windows, Android ve Linux için basit, ücretsiz programlar yapıyoruz – şirketler, okullar ve kamu kurumları dahil herkes için ücretsiz. Lisanslar ve kaynak kodunun erişilebilirliği programa göre değişir.","我们为 Windows、Android 和 Linux 制作简单的免费软件，供个人、企业、学校和政府机构免费使用。许可证及源代码的可用性因程序而异。"],
-    mgr:['Menedżer aplikacji Paker','Paker App Manager','Paker-App-Manager','Gestionnaire d’applis Paker','Gestor de aplicaciones Paker','Gestore app Paker','Gerenciador de apps Paker','Paker-appbeheer','Správce aplikací Paker','Správca aplikácií Paker','Менеджер застосунків Paker','Менеджер приложений Paker','Paker Uygulama Yöneticisi','Paker 应用管理器'],
-    mgrTag:['Cała rodzina Paker w jednym miejscu','The whole Paker family in one place','Die ganze Paker-Familie an einem Ort','Toute la famille Paker au même endroit','Toda la familia Paker en un solo lugar','Tutta la famiglia Paker in un unico posto','Toda a família Paker num só lugar','De hele Paker-familie op één plek','Celá rodina Paker na jednom místě','Celá rodina Paker na jednom mieste','Уся родина Paker в одному місці','Всё семейство Paker в одном месте','Tüm Paker ailesi tek yerde','整个 Paker 系列,一处搞定'],
-    mgr1:['instaluje programy z rodziny, których jeszcze nie masz – jednym kliknięciem,','installs the family programs you don’t have yet – in one click,','installiert die Programme der Familie, die Ihnen noch fehlen – mit einem Klick,','installe les logiciels de la famille que vous n’avez pas encore – en un clic,','instala los programas de la familia que aún no tienes, con un clic,','installa con un clic i programmi della famiglia che ancora non hai,','instala os programas da família que você ainda não tem – com um clique,','installeert de programma’s van de familie die je nog niet hebt – met één klik,','nainstaluje programy z rodiny, které ještě nemáte – jedním kliknutím,','nainštaluje programy z rodiny, ktoré ešte nemáte – jedným kliknutím,','встановлює програми родини, яких у вас ще немає, – одним кліком,','устанавливает программы семейства, которых у вас ещё нет, – одним щелчком,','aileden henüz sahip olmadığınız programları tek tıkla kurar,','一键安装您还没有的 Paker 系列软件,'],
-    mgr2:['przy każdym uruchomieniu sam aktualizuje je z GitHuba,','updates them from GitHub every time it starts,','aktualisiert sie bei jedem Start von GitHub,','les met à jour depuis GitHub à chaque démarrage,','los actualiza desde GitHub cada vez que se abre,','li aggiorna da GitHub a ogni avvio,','atualiza-os a partir do GitHub sempre que é aberto,','werkt ze bij elke start bij vanaf GitHub,','při každém spuštění je sám aktualizuje z GitHubu,','pri každom spustení ich sám aktualizuje z GitHubu,','під час кожного запуску сам оновлює їх із GitHub,','при каждом запуске сам обновляет их с GitHub,','her açılışta onları GitHub’dan günceller,','每次启动时自动从 GitHub 更新它们,'],
-    mgr3:['nowe programy pojawiają się w nim automatycznie.','new programs appear in it automatically.','neue Programme erscheinen darin automatisch.','les nouveaux logiciels y apparaissent automatiquement.','los programas nuevos aparecen en él automáticamente.','i nuovi programmi vi compaiono automaticamente.','novos programas aparecem nele automaticamente.','nieuwe programma’s verschijnen er automatisch in.','nové programy se v něm objevují automaticky.','nové programy sa v ňom objavujú automaticky.','нові програми з’являються в ньому автоматично.','новые программы появляются в нём автоматически.','yeni programlar içinde kendiliğinden görünür.','新软件会自动出现在其中。'],
-    download:['Pobierz','Download','Herunterladen','Télécharger','Descargar','Scarica','Baixar','Downloaden','Stáhnout','Stiahnuť','Завантажити','Скачать','İndir','下载'],
-    getOrOpen:['Pobierz lub otwórz','Download or open','Herunterladen oder öffnen','Télécharger ou ouvrir','Descargar o abrir','Scarica o apri','Baixar ou abrir','Downloaden of openen','Stáhnout nebo otevřít','Stiahnuť alebo otvoriť','Завантажити або відкрити','Скачать или открыть','İndir veya aç','下载或打开'],
-    downloadFor:['Pobierz dla {os}','Download for {os}','Für {os} herunterladen','Télécharger pour {os}','Descargar para {os}','Scarica per {os}','Baixar para {os}','Downloaden voor {os}','Stáhnout pro {os}','Stiahnuť pre {os}','Завантажити для {os}','Скачать для {os}','{os} için indir','下载 {os} 版'],
-    allVersions:['Wszystkie wersje','All versions','Alle Versionen','Toutes les versions','Todas las versiones','Tutte le versioni','Todas as versões','Alle versies','Všechny verze','Všetky verzie','Усі версії','Все версии','Tüm sürümler','所有版本'],
-    legacyAndroid:['Starszy Android {tag}','Legacy Android {tag}','Älteres Android {tag}','Ancien Android {tag}','Android anterior {tag}','Android precedente {tag}','Android anterior {tag}','Oudere Android {tag}','Starší Android {tag}','Starší Android {tag}','Попередній Android {tag}','Прежний Android {tag}','Eski Android {tag}','旧版 Android {tag}'],
-    allPlatforms:['Wszystkie systemy i wersje','All platforms and versions','Alle Systeme und Versionen','Tous les systèmes et versions','Todos los sistemas y versiones','Tutti i sistemi e le versioni','Todos os sistemas e versões','Alle systemen en versies','Všechny systémy a verze','Všetky systémy a verzie','Усі системи й версії','Все системы и версии','Tüm sistemler ve sürümler','所有系统和版本'],
-    cats:['Kategorie','Categories','Kategorien','Catégories','Categorías','Categorie','Categorias','Categorieën','Kategorie','Kategórie','Категорії','Категории','Kategoriler','分类'],
-    loading:['Wczytywanie listy programów…','Loading the program list…','Programmliste wird geladen…','Chargement de la liste des logiciels…','Cargando la lista de programas…','Caricamento dell’elenco dei programmi…','Carregando a lista de programas…','Programmalijst laden…','Načítání seznamu programů…','Načítava sa zoznam programov…','Завантаження списку програм…','Загрузка списка программ…','Program listesi yükleniyor…','正在加载软件列表…'],
-    play:['Graj','Play','Spielen','Jouer','Jugar','Gioca','Jogar','Spelen','Hrát','Hrať','Грати','Играть','Oyna','开始游戏'],
-    inBrowser:['W przeglądarce','In browser','Im Browser','Dans le navigateur','En el navegador','Nel browser','No navegador','In de browser','V prohlížeči','V prehliadači','У браузері','В браузере','Tarayıcıda','在浏览器中打开'],
-    browser:['przeglądarka','web','Web','web','web','web','web','web','prohlížeč','prehliadač','браузер','браузер','tarayıcı','网页版'],
-    gamePlat:['Komputer i telefon · w przeglądarce','Computer and phone · in the browser','Computer und Handy · im Browser','Ordinateur et téléphone · dans le navigateur','Ordenador y móvil · en el navegador','Computer e telefono · nel browser','Computador e celular · no navegador','Computer en telefoon · in de browser','Počítač a telefon · v prohlížeči','Počítač a telefón · v prehliadači','Комп’ютер і телефон · у браузері','Компьютер и телефон · в браузере','Bilgisayar ve telefon · tarayıcıda','电脑和手机 · 浏览器中运行'],
-    privacy:['Polityka prywatności','Privacy policy','Datenschutzerklärung','Politique de confidentialité','Política de privacidad','Informativa sulla privacy','Política de privacidade','Privacybeleid','Zásady ochrany soukromí','Zásady ochrany súkromia','Політика конфіденційності','Политика конфиденциальности','Gizlilik politikası','隐私政策'],
-    loadFail:['Nie udało się wczytać listy – zobacz programy na GitHubie','Could not load the list – see the apps on GitHub','Liste konnte nicht geladen werden – Programme auf GitHub ansehen','Impossible de charger la liste – voir les logiciels sur GitHub','No se pudo cargar la lista: mira los programas en GitHub','Impossibile caricare l’elenco – guarda i programmi su GitHub','Não foi possível carregar a lista – veja os programas no GitHub','Kan de lijst niet laden – bekijk de programma’s op GitHub','Seznam se nepodařilo načíst – podívejte se na programy na GitHubu','Zoznam sa nepodarilo načítať – pozrite si programy na GitHube','Не вдалося завантажити список – перегляньте програми на GitHub','Не удалось загрузить список – посмотрите программы на GitHub','Liste yüklenemedi – programları GitHub’da görün','无法加载列表——请在 GitHub 上查看软件'],
-    language:['Język','Language','Sprache','Langue','Idioma','Lingua','Idioma','Taal','Jazyk','Jazyk','Мова','Язык','Dil','语言']
-  };
-  /* Nazwy systemów w zdaniu „Pobierz dla …” – tylko polski je odmienia. */
-  var OS_PL={android:'Androida',linux:'Linuksa'};
-
-  /* Język: wybrany ręcznie, inaczej systemowy, a gdy go nie ma na liście – angielski. */
-  function pick(){
-    var saved=null; try{ saved=localStorage.getItem('lang'); }catch(e){}
-    if(saved && LANG_NAMES[saved]) return saved;
-    var list=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en'];
-    for(var i=0;i<list.length;i++){ var c=String(list[i]).toLowerCase().split(/[-_]/)[0]; if(LANG_NAMES[c]) return c; }
-    return 'en';
-  }
-  var lang=pick();
-  function t(key,vars){
-    var a=UI[key], s=a ? (a[CODES.indexOf(lang)]||a[1]) : key;
-    if(vars) s=s.replace(/\{(\w+)\}/g,function(m,k){ return k in vars ? vars[k] : m; });
-    return s;
-  }
-  /* Tekst z apps.json: {pl, en, de, …} – w języku strony, inaczej po angielsku. */
-  function tx(o){ if(!o) return ''; if(typeof o==='string') return o; return o[lang]||o.en||o.pl||''; }
-  function nameOf(app){ return tx(app.names) || (lang==='pl' ? app.name : app.nameEn||app.name); }
-  function translateStatic(){
-    document.documentElement.lang=lang;
-    search.placeholder=t('search');
-    UI.getManager=CODES.map((c,i)=>i===0?'Pobierz Menedżer Paker':UI.download[i]+' · '+UI.mgr[i]);
-    document.title=t('title');
-    document.querySelectorAll('[data-i]').forEach(function(e){ e.textContent=t(e.getAttribute('data-i')); });
-    document.querySelectorAll('[data-i-title]').forEach(function(e){ e.title=t(e.getAttribute('data-i-title')); });
-    document.querySelectorAll('[data-i-label]').forEach(function(e){ e.setAttribute('aria-label',t(e.getAttribute('data-i-label'))); });
-    document.querySelectorAll('[data-i-alt]').forEach(function(e){ e.alt=t(e.getAttribute('data-i-alt')); });
-  }
-  var GH='https://github.com/', SITE='https://pakersoft.com/', LEGACY_SITE='https://jkusa87-art.github.io/';
-  var NAMES={windows:'Windows',android:'Android',linux:'Linux','mac-arm':'macOS','mac-x86':'macOS'};
-  var TABS={biuro:'biurowe'};   // adresy zakładek zostają jak dotąd (#biurowe)
-
-  function detect(){
-    var ua=navigator.userAgent||'', p=((navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'').toLowerCase();
-    if(/android/i.test(ua)) return 'android';
-    if(/iphone|ipad|ipod/i.test(ua) || (p==='macintel' && navigator.maxTouchPoints>1)) return 'ios';
-    if(/win/.test(p) || /windows/i.test(ua)) return 'windows';
-    if(/mac/.test(p) || /mac os x/i.test(ua)) return 'mac';
-    if(/linux|cros|x11/.test(p) || /linux|cros/i.test(ua)) return 'linux';
-    return '';
-  }
-  function macArch(){
-    // Chrome/Edge podają architekturę wprost; w Safari po karcie graficznej
-    return new Promise(function(res){
-      var ch=navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues;
-      if(ch){ navigator.userAgentData.getHighEntropyValues(['architecture']).then(function(v){
-        res(v.architecture==='arm'?'mac-arm':v.architecture==='x86'?'mac-x86':gpu()); }, function(){ res(gpu()); }); }
-      else res(gpu());
-    });
-    function gpu(){
-      try{ var gl=document.createElement('canvas').getContext('webgl'), e=gl&&gl.getExtension('WEBGL_debug_renderer_info');
-        var r=e?gl.getParameter(e.UNMASKED_RENDERER_WEBGL):'';
-        if(/apple m\d|apple gpu/i.test(r)) return 'mac-arm';
-        if(/intel|amd|radeon|nvidia/i.test(r)) return 'mac-x86';
-      }catch(_){}
-      return 'mac';
-    }
-  }
-
-  function el(tag,cls,text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
-  function button(parent,href,text,primary){
-    var a=el('a','btn'+(primary?' primary':''),text); a.href=href; parent.appendChild(a); return a;
-  }
-  function cap(s){ return s ? s.charAt(0).toUpperCase()+s.slice(1) : ''; }
-  /* adresy z naszej domeny jako względne – strona działa też z kopii lokalnej */
-  function local(u){ if(!u) return u; var base=[SITE,LEGACY_SITE].find(function(host){return u.indexOf(host)===0;}); return base ? './'+u.slice(base.length) : u; }
-
-  /* Pliki do pobrania: Windows z „asset”, Android z „android.asset”, pozostałe z „downloads”. */
-  function filesOf(app){
-    var f={}, k;
-    for(k in (app.downloads||{})) f[k]={repo:app.repo, name:app.downloads[k]};
-    if(app.asset && app.repo) f.windows={repo:app.repo, name:app.asset};
-    var an=app.android;
-    if(an && (an.repo||app.repo)) f.android={repo:an.repo||app.repo, name:an.asset||null};
-    return f;
-  }
-
-  /* Odsyłacz do pliku wybranego systemu (z najnowszego wydania). */
-  var RELEASES={};   // jedno zapytanie do GitHuba na program, także po zmianie języka
-  function latest(repo){
-    return RELEASES[repo]=RELEASES[repo]||fetch('https://api.github.com/repos/'+repo+'/releases/latest',{cache:'no-cache'})
-      .then(function(r){ return r.ok?r.json():null; });
-  }
-  function downloadFor(os){ return t('downloadFor',{os:(lang==='pl'&&OS_PL[os])||NAMES[os]}); }
-  function download(a,os,file){
-    var base=GH+file.repo+'/releases/latest';
-    function set(url){ a.href=url; a.setAttribute('download',''); }
-    a.title=downloadFor(os);
-    a.href=base;
-    if(file.name && file.name.indexOf('{version}')<0){ set(base+'/download/'+file.name); return; }
-    // Nazwa wersjonowana: dokładny stabilny tag, jeden plik, zweryfikowany adres i digest.
-    latest(file.repo)
-      .then(function(j){
-        if(!j || j.draft!==false || j.prerelease!==false || !/^[vV]?\d+\.\d+(?:\.\d+){0,2}$/.test(j.tag_name)) return;
-        var want=file.name ? file.name.replace('{version}',j.tag_name.replace(/^[vV]/,'')) : null;
-        var as=(j.assets||[]).filter(function(x){
-          return (want ? x.name===want : /\.apk$/i.test(x.name)) &&
-            /^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,199}$/.test(x.name) &&
-            x.state==='uploaded' && Number.isSafeInteger(x.size) && x.size>0 &&
-            /^sha256:[0-9a-f]{64}$/i.test(x.digest||'') &&
-            x.browser_download_url===GH+file.repo+'/releases/download/'+j.tag_name+'/'+x.name;
-        });
-        if(as.length===1) set(as[0].browser_download_url);
-      })
-      .catch(function(){});
-  }
-
-  // Systemy: własne, proste znaki i krótka nazwa. Każdy znak to przycisk: pobiera plik dla tego systemu albo otwiera wersję w przeglądarce.
-  var PLAT=[
-    ['Windows',/windows/i,'M3 4h18v12H3zM9 20h6M12 16v4'],
-    ['Android',/android/i,'M7 2.5h10v19H7zM11 18.5h2'],
-    ['Linux',/linux|steamos/i,'M3 4h18v16H3zM7 9l3 3-3 3M12.5 15H17'],
-    ['macOS',/macos/i,'M5 5h14v10H5zM2 19h20'],
-    ['Web',/web|browser/i,'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18']
-  ];
-  function tile(row,p,tag,mine,label){
-    var ns='http://www.w3.org/2000/svg', a=el(tag,mine?'mine':''), svg=document.createElementNS(ns,'svg'), path=document.createElementNS(ns,'path');
-    svg.setAttribute('viewBox','0 0 24 24'); svg.setAttribute('aria-hidden','true'); path.setAttribute('d',p[2]); svg.appendChild(path);
-    a.appendChild(svg); a.appendChild(el('span','',label||p[0])); if(label) a.classList.add('two');
-    a.dataset.os=p[0].toLowerCase(); row.appendChild(a); return a;
-  }
-  function getBox(app,os,files,full){
-    var en=(app.platforms||{}).en||Object.keys(files).concat(app.web?['web']:[]).join(' ');
-    var box=el('div','get'), head=el('strong','',t(app.web?'getOrOpen':'download')), row=el('div','tiles');
-    if(full) head.title=full;
-    box.appendChild(head); box.appendChild(row);
-    row.setAttribute('role','group'); row.setAttribute('aria-label',head.textContent+(full?': '+full:''));
-    PLAT.forEach(function(p){
-      var key=p[0].toLowerCase(), a;
-      if(key==='web'){
-        if(!app.web) return;
-        a=tile(row,p,'a',!os||os==='ios'||!row.querySelector('.mine')); a.title=t('inBrowser');
-        a.href=local(app.sitePage?app.web.split('#')[0]:app.web); return;
-      }
-      if(key==='macos'){
-        if(!files['mac-arm']&&!files['mac-x86']) return;
-        // Safari nie zdradza procesora, więc na Macu zawsze wybiera użytkownik.
-        a=tile(row,p,'button',/^mac/.test(os)); a.type='button'; a.title=downloadFor('mac-arm'); a.setAttribute('aria-expanded','false');
-        var macs=el('div','macs'); macs.hidden=true; box.appendChild(macs);
-        [['mac-arm','Apple (M1, M2…)'],['mac-x86','Intel']].forEach(function(m){
-          if(files[m[0]]) download(macs.appendChild(el('a','',m[1])),m[0],files[m[0]]);
-        });
-        a.onclick=function(){ macs.hidden=!macs.hidden; a.setAttribute('aria-expanded',!macs.hidden); };
-        return;
-      }
-      if(!files[key] && !(app.sitePage && p[1].test(en))) return;   // bez gotowego pliku nie ma czego pobrać
-      a=tile(row,p,'a',os===key,key==='android'&&/^TVs/.test(en)?'Android TV':'');
-      // Windows XP–8.1 i 32-bitowy Windows 10 dostają wydanie na starsze systemy
-      var file=key==='windows'&&oldWindows()&&files['windows-old']||files[key];
-      if(file) download(a,key,file);
-      else { a.href=local(app.web); a.title=downloadFor(key); }   // plik i opis na stronie programu
-    });
-    return box;
-  }
-  function oldWindows(){ var u=navigator.userAgent||''; return /Windows NT [56]\./.test(u)||/Windows NT 10/.test(u)&&!/Win64|WOW64|ARM/i.test(u); }
-
-  function card(app,os){
-    var box=el('article','app'), isGame=!!app.game;
-    var name=nameOf(app), img=el('img'); img.src=local(app.icon)||'img/paker.png'; img.alt=name; img.loading='lazy';
-    if(app.anim) img.setAttribute('data-anim',local(app.anim));
-    box.appendChild(img);
-    box.appendChild(el('h2','',name));
-    box.dataset.terms=[name,tx(app.tagline),tx(app.about),tx(app.description),tx(app.platforms),tx(app.group)].join(' ');
-    var short=tx(app.description)||cap(tx(app.tagline));
-    var info=el('details'), summary=el('summary','',short);
-    info.appendChild(summary);
-    if(app.about) info.appendChild(el('p','',tx(app.about)));
-    if(app.group) box.appendChild(el('small','',tx(app.group)));
-    if(app.about && tx(app.about)!==short) box.appendChild(info);
-    else box.appendChild(el('p','',short));
-
-    var files=filesOf(app), web=app.web, pf=app.platforms ? tx(app.platforms) : '';
-    if(!pf && isGame) pf=t('gamePlat');
-    var links=el('div','links');
-    if(isGame){
-      box.appendChild(el('div','plat',pf));
-      button(links,local(web),t('play'),true);
-    } else {
-      box.appendChild(getBox(app,os,files,pf));
-      if(app.guide) button(links,local(app.guide)+'&lang='+lang,t('howTo'));
-      if(/^(radio|iptv|video)$/.test(app.id)) button(links,'./'+(app.id==='video'?'wideo':app.id)+'-tv/','Samsung · LG TV');   // osobna strona z instrukcją instalacji
-      if(app.repo){ var g=button(links,GH+app.repo+'/releases/latest','GitHub'); g.title=t('allPlatforms'); }
-      // „-Windows7.exe”: osobne wydanie 32-bitowe od Windows 7; przeglądarka ma swoje, od Windows XP
-      [['windows-portable','Portable'],['windows-old',/-Windows7\.exe$/.test((files['windows-old']||{}).name)?'Windows 7–8.1 · 32-bit':'Windows XP–8'],['windows-old-portable','Windows XP–8 Portable']].forEach(function(x){
-        if(files[x[0]]) download(button(links,'#',x[1]),'windows',files[x[0]]);
-      });
-      if(app.store) button(links,app.store,'Store').title='Microsoft Store';
-      // A pinned legacy release cannot become a replacement APK or an arbitrary external URL.
-      if(app.android && /^jkusa87-art\/[a-zA-Z0-9_.-]+$/i.test(app.repo||'') &&
-         /^v[0-9]+\.[0-9]+(?:\.[0-9]+){0,2}$/.test(app.legacyAndroidTag||'')){
-        button(links,GH+app.repo+'/releases/tag/'+app.legacyAndroidTag,t('legacyAndroid',{tag:app.legacyAndroidTag}));
-      }
-    }
-    box.appendChild(links);
-    return box;
-  }
-
-  const byId=id=>document.getElementById(id);
-  const theme=byId('theme'), menu=byId('menu'), search=byId('search');
-  theme.setAttribute('aria-pressed',document.documentElement.classList.contains('dark'));
-  theme.onclick=function(){
-    const dark=document.documentElement.classList.toggle('dark');
-    theme.setAttribute('aria-pressed',dark);
-    try { localStorage.setItem('theme',dark?'dark':'light'); } catch(e) {}
-  };
-  function toggleMenu(open){
-    byId('navigation').classList.toggle('open',open);
-    menu.setAttribute('aria-expanded',open);
-  }
-  /* pasek z zegarem w telefonie ma kolor górnej belki strony */
-  function barColor(){ const c=getComputedStyle(document.querySelector('header')).backgroundColor, n=c.match(/[\d.]+/g)||[]; if(n.length>=3) document.querySelector('meta[name=theme-color]').content='rgb('+n.slice(0,3).join(',')+')'; }
-  barColor(); new MutationObserver(()=>setTimeout(barColor,250)).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
-  menu.onclick=()=>toggleMenu(menu.getAttribute('aria-expanded')!=='true');
-  document.addEventListener('click',e=>{ if(!menu.contains(e.target)) toggleMenu(false); });
-  document.addEventListener('keydown',e=>{ if(e.key==='Escape') toggleMenu(false); });
-  function help(apps){
-    const select=byId('product'), previous=select.value;
-    select.replaceChildren(new Option(t('mgr'),'paker-menedzer'));
-    apps.slice().sort((a,b)=>nameOf(a).localeCompare(nameOf(b),lang)).forEach(a=>select.add(new Option(nameOf(a),a.id)));
-    if(previous) select.value=previous;
-    select.onchange=function(){
-      const item=apps.find(a=>a.id===select.value);
-      byId('mgr-feedback').href=feedbackLink(select.value);
-      byId('policy').hidden=!item?.privacy;
-      if(item?.privacy) byId('policy').href=item.privacy;
-      else byId('policy').removeAttribute('href');
-    };
-    select.onchange();
-    const privacy=byId('privacy-index');
-    privacy.hidden=!apps.some(a=>a.privacy);
-    privacy.onclick=byId('privacy-link').onclick=function(){
-      if(byId('policy').hidden) select.value=apps.find(a=>a.privacy)?.id||'paker-menedzer';
-      select.onchange();
-    };
-    byId('help').hidden=false;
-    byId('privacy-link').href='#help';
-  }
-  function normalize(value){
-    return value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l');
-  }
-
-  /* Kategorie przesuwa się palcem albo myszą, tak jak w programie Paker na telefonie: karty idą za palcem. */
-  var swipeStep=null, swipeOn=false;
-  function swipe(host,step){
-    swipeStep=step; if(swipeOn) return; swipeOn=true;
-    var id=null, x=0, y=0, dx=0, t0=0, side=0, move=false, target=null;
-    var calm=window.matchMedia('(prefers-reduced-motion: reduce)');
-    function put(p,v,anim){ p.style.transition=anim?'transform .22s ease-out':'none'; p.style.transform=v===null?'':'translateX('+v+'px)'; }
-    function clear(o){ [o.now,o.next].forEach(function(p){ p.removeAttribute('style'); }); o.next.classList.remove('beside'); host.classList.remove('swiping'); host.style.minHeight=''; }
-    function aim(d){
-      if(d===side) return;
-      if(target) clear(target);
-      side=d; target=swipeStep(d);
-      if(target){ host.style.minHeight=host.offsetHeight+'px'; host.classList.add('swiping'); target.next.classList.add('beside'); target.next.style.top=Math.max(0,-host.getBoundingClientRect().top+90)+'px'; }
-    }
-    host.addEventListener('pointerdown',function(e){
-      if(id!==null||e.button||e.target.closest('input,select,textarea')) return;
-      if(target){ clear(target); target=null; }
-      id=e.pointerId; x=e.clientX; y=e.clientY; dx=0; side=0; move=false; t0=Date.now();
-    });
-    window.addEventListener('pointermove',function(e){
-      if(e.pointerId!==id) return;
-      dx=e.clientX-x;
-      if(!move){
-        if(Math.abs(e.clientY-y)>12&&Math.abs(e.clientY-y)>Math.abs(dx)){ id=null; return; }
-        if(Math.abs(dx)<14||search.value.trim()) return;
-        move=true; host.setPointerCapture(e.pointerId); var sel=window.getSelection(); if(sel) sel.removeAllRanges(); document.body.classList.add('grab');
-      }
-      var now=host.querySelector('.apps:not(.off)'), w=host.clientWidth+16;
-      aim(dx<0?1:-1);
-      put(now,target?dx:dx/4,false);
-      if(target) put(target.next,dx+side*w,false);
-    });
-    function end(e){
-      if(e.pointerId!==id) return;
-      id=null; if(!move) return;
-      document.body.classList.remove('grab');
-      var o=target, w=host.clientWidth+16, now=host.querySelector('.apps:not(.off)');
-      var go=o&&e.type==='pointerup'&&(Math.abs(dx)>w*.28||(Math.abs(dx)>40&&Date.now()-t0<350));
-      put(now,go?-side*w:0,!calm.matches); if(o) put(o.next,go?0:side*w,!calm.matches);
-      setTimeout(function(){
-        if(o){ clear(o); if(target===o) target=null; } else now.removeAttribute('style');
-        if(go){ o.go(); var top=byId('tabs').getBoundingClientRect().top; if(top<70) window.scrollBy({top:top-80,behavior:'instant'}); }
-      },calm.matches?0:230);
-      /* przesunięcie to nie kliknięcie w przycisk pod palcem */
-      var stop=function(c){ c.preventDefault(); c.stopPropagation(); };
-      window.addEventListener('click',stop,true); setTimeout(function(){ window.removeEventListener('click',stop,true); },60);
-    }
-    window.addEventListener('pointerup',end); window.addEventListener('pointercancel',end);
-    host.addEventListener('dragstart',function(e){ e.preventDefault(); });
-  }
-
-  function render(data,os){
-    var tabs=document.getElementById('tabs'), host=document.getElementById('panels');
-    var preview=document.getElementById('security-preview');
-    tabs.textContent=''; host.textContent='';
-    var panels=[], links=[];
-    // New sections are optional; older clients keep the four legacy categories.
-    var sections=Array.isArray(data.sections)?data.sections:[], ids=new Set(sections.map(function(c){return c&&c.id;}));
-    var detailed=sections.length>0&&ids.size===sections.length&&sections.every(function(c){return c&&typeof c.id==='string'&&c.name&&c.name.en;})&&data.apps.every(function(a){return ids.has(a.section);});
-    var previewSection=detailed?'bezpieczenstwo':(data.apps.find(function(a){return a.section==='bezpieczenstwo';})||{}).category;
-    var showPreview=preview&&!data.apps.some(function(a){return /^(ai-)?security(-by-paker)?$/i.test(a.id);});
-    (detailed?sections:data.categories).forEach(function(c){
-      var apps=data.apps.filter(function(a){ return (detailed?a.section:a.category)===c.id; });
-      var includePreview=showPreview&&c.id===previewSection;
-      if(!apps.length&&!includePreview) return;
-      var id=TABS[c.id]||c.id, tab=el('a','',tx(c.name)); tab.href='#'+id; tabs.appendChild(tab); links.push(tab);
-      var panel=el('div','apps'); panel.id=id; host.appendChild(panel); panels.push(panel);
-      if(includePreview) panel.appendChild(preview);
-      apps.forEach(function(a){
-        var item=card(a,os);
-        item.dataset.app=a.id;
-        panel.appendChild(item);
-      });
-    });
-    if(showPreview&&!preview.parentNode) host.appendChild(preview);
-    help(data.apps);
-    byId('catalog').hidden=false;
-    const cards=Array.from(host.querySelectorAll('.app'));
-    const terms=cards.map(a=>normalize(a.dataset.terms||a.textContent));
-    function show(){
-      const query=normalize(search.value.trim());
-      let id=location.hash.slice(1);
-      if(!panels.some(p=>p.id===id)) id=panels[0]?.id;
-      host.classList.toggle('results',!!query);
-      panels.forEach(p=>p.classList.toggle('off',!query && p.id!==id));
-      links.forEach(a=>a.setAttribute('aria-current',!query && a.hash==='#'+id));
-      cards.forEach((card,i)=>card.hidden=!!query&&!terms[i].includes(query));
-      byId('empty').hidden=!query||cards.some(card=>!card.hidden);
-    }
-    function clearPromotion(){
-      const url=new URL(location.href);
-      if(!url.searchParams.has('app')) return;
-      url.searchParams.delete('app');
-      history.replaceState(null,'',url);
-      cards.forEach(c=>c.classList.remove('promoted'));
-    }
-    search.oninput=function(){ clearPromotion(); show(); };
-    swipe(host,function(d){
-      if(search.value.trim()) return null;
-      const i=links.findIndex(l=>l.getAttribute('aria-current')==='true')+d;
-      return links[i]?{now:panels[i-d],next:panels[i],go:()=>links[i].onclick(new Event('x',{cancelable:true}))}:null;
-    });
-    links.forEach(a=>a.onclick=function(e){
-      e.preventDefault();
-      search.value='';
-      clearPromotion();
-      history.replaceState(null,'',a.hash);
-      show();
-    });
-    window.onhashchange=function(){ clearPromotion(); show(); };
-    const advertised=new URLSearchParams(location.search).get('app');
-    const target=advertised && cards.find(c=>c.dataset.app===advertised);
-    if(target){
-      search.value='';
-      history.replaceState(null,'','#'+target.parentElement.id);
-      target.classList.add('promoted');
-      target.tabIndex=-1;
-    }
-    show();
-    if(target) requestAnimationFrame(function(){
-      if(!target.isConnected || !target.classList.contains('promoted')) return;
-      target.focus({preventScroll:true});
-      target.scrollIntoView({block:'center',behavior:'instant'});
-    });
-  }
-
-  /* Animacja ikon po najechaniu na kartę (i po dotknięciu na telefonie) */
-  function animate(){
-    document.querySelectorAll('img[data-anim]').forEach(function(img){
-      var still=img.getAttribute('src'), anim=img.getAttribute('data-anim'), host=img.closest('.app,.mgr')||img;
-      function on(){
-        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && img.getAttribute('src')===still)
-          img.src=anim+'?t='+Date.now();
-      }
-      function off(){ if(img.getAttribute('src')!==still) img.src=still; }
-      img.addEventListener('error',off);
-      host.addEventListener('mouseenter',on); host.addEventListener('mouseleave',off);
-      host.addEventListener('focusin',on); host.addEventListener('focusout',off);
-      host.addEventListener('touchstart',on,{passive:true});
-      host.addEventListener('touchend',off,{passive:true});
-      host.addEventListener('touchcancel',off,{passive:true});
-      img.removeAttribute('data-anim');
-    });
-  }
-
-  function feedbackLink(appId){ return window.PakerFeedback ? PakerFeedback.link(appId,lang) : "feedback/index.html"; }
-  function manager(os){
-    document.getElementById("mgr-feedback").href=feedbackLink("paker-menedzer");
-    var repo='jkusa87-art/Paker-Menedzer', files={windows:{repo:repo,name:oldWindows()?'Paker-Menedzer-Windows7.exe':'Paker-Menedzer-Windows.exe'}, android:{repo:repo,name:'Paker-Menedzer-Android.apk'}};
-    byId('mgr-get').replaceChildren.apply(byId('mgr-get'),Array.from(getBox({repo:repo},os,files,'Windows 10 / 11 · Android').childNodes));
-    var hero=byId('hero-download');
-    if(files[os]) download(hero,os,files[os]); else hero.querySelector('span').textContent=t('mgr');
-  }
-
-  var DATA=null, OS='', FAILED=false;
-  var STATIC_CATALOG=document.getElementById('panels').cloneNode(true);
-  function fail(){
-    var host=document.getElementById('panels'); host.textContent='';
-    var p=el('p'), a=el('a','',t('loadFail')); a.href='https://github.com/jkusa87-art?tab=repositories';
-    p.appendChild(a); host.appendChild(p);
-    Array.from(STATIC_CATALOG.childNodes).forEach(function(n){ host.appendChild(n.cloneNode(true)); });
-    translateStatic();
-  }
-  function refresh(){
-    translateStatic();
-    manager(OS);
-    document.getElementById('support-feedback').href=document.getElementById('contact-voice').href=feedbackLink(null);
-    if(DATA) render(DATA,OS); else if(FAILED) fail();
-    animate();
-  }
-  function start(os){
-    OS=os; refresh();
-    fetch('apps.json',{cache:'no-cache'})
-      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function(data){ DATA=data; refresh(); })
-      .catch(function(){ DATA=null; FAILED=true; refresh(); });
-  }
-  /* pobranie instalatora: od razu mówimy, że system może ostrzec przed nieznanym wydawcą (na samym instalatorze byłoby za późno) */
-  document.addEventListener('click',function(e){
-    var a=e.target.closest&&e.target.closest('a[href]'), box=document.getElementById('dlnote');
-    if(e.target.closest&&e.target.closest('#dlnote button')){ box.hidden=true; return; }
-    if(a&&/\.(exe|msi|apk)(\?|$)/i.test(a.href)) box.hidden=false;
-  });
-  var sel=document.getElementById('lang');
-  CODES.forEach(function(c){ var o=el('option','',LANG_NAMES[c]); o.value=c; sel.appendChild(o); });
-  sel.value=lang;
-  sel.addEventListener('change',function(){ lang=sel.value; try{ localStorage.setItem('lang',lang); }catch(e){} refresh(); });
-  var os=detect();
-  if(os==='mac') macArch().then(start); else start(os);
-})();
-</script>
-<script src="/wspolne/paker-pilot.js" defer></script>
+<footer></footer>
+<script src="/strona/teksty.js?v=919cdc6e"></script><script src="/strona/strona.js?v=1f4f98a4"></script><script src="/wspolne/paker-pilot.js" defer></script>
 </body>
 </html>
-

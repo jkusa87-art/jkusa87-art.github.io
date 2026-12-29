@@ -317,3 +317,10 @@ Każdy program na Androida i w przeglądarce ma się dać obsłużyć samym pilo
 - Zaznaczony element ma pomarańczową ramkę. Karta z własnymi przyciskami nie może ich zasłaniać przed pilotem.
 - Manifest: `LEANBACK_LAUNCHER`, `android:banner` (`scripts/baner_tv.py`), `touchscreen` i `leanback` z `required="false"`.
 - Koperta w kółku jest rysunkiem (SVG albo wektor), nie znakiem z czcionki, i leży dokładnie na środku.
+
+## Strona pakersoft.com (30.12.2026)
+- Strona główna pokazuje duże kafle: logo, nazwa i jedno zdanie (`tagline`). Pobieranie i opisy są na podstronie programu `programy/<adres>/`, a gry otwierają się od razu.
+- Podstrona ma stałe menu z boku i kolejno: Opis, Pobierz (wszystkie systemy, Microsoft Store, starsze Windowsy, GitHub), Jak to działa, Pomoc i uwagi, Podobne programy.
+- `pulpit/` to skróty do programów, które działają w przeglądarce.
+- Nowy program: wpis w `apps.json`, dłuższy opis w `scripts/opisy.txt` (po polsku i angielsku), potem `python scripts/generate_catalog.py`. Skrypt robi podstrony, pulpit, `strona/dane.js` i mapę strony dla Google. Plików w `programy/` nie poprawiamy ręcznie.
+- Raz nadanego adresu w `strona/adresy.json` nie zmieniamy, także po zmianie nazwy programu. Dawne odnośniki `/?app=<id>` prowadzą do podstrony.

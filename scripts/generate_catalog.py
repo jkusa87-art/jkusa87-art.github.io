@@ -86,6 +86,7 @@ def render(data):
         if not sections or len(section_ids) != len(sections) or any(a.get("section") not in section_ids for a in apps):
             raise ValueError("Invalid or incomplete detailed sections")
         cats, key = sections, "section"
+    slugs = json.loads((ROOT / "strona/adresy.json").read_text(encoding="utf-8"))
     lines = ['  <section class="fallback-catalog" aria-label="Katalog programów">', '    <h2>Programy i gry</h2>']
     for category in cats:
         entries = [a for a in apps if a[key] == category["id"]]
@@ -95,7 +96,8 @@ def render(data):
         for app in entries:
             name = html.escape(pl(app.get("names")) or app["name"])
             description = html.escape(pl(app.get("description")))
-            links = []
+            slug = slugs.get(app["id"], {}).get("slug")
+            links = [f'<a href="/programy/{slug}/">Strona programu</a>'] if slug else []
             repo = app.get("repo")
             if isinstance(repo, str) and re.fullmatch(r"jkusa87-art/[a-zA-Z0-9_.-]+", repo, flags=re.I):
                 links.append(f'<a href="https://github.com/{repo}/releases/latest">Wydania</a>')
@@ -146,7 +148,16 @@ def main():
     _, suffix = rest.split(END)
     data = json.loads((ROOT / "apps.json").read_text(encoding="utf-8"))
     sync_banner_links(data["apps"], args.check)
-    generated = prefix + START + "\n" + render(data) + "\n  " + END + suffix
+    import strona
+    files, versions = strona.build(data)
+    generated = strona.home(prefix + START + "\n" + render(data) + "\n  " + END + suffix, versions)
+    old = [p for p in files if not (ROOT / p).is_file() or (ROOT / p).read_text(encoding="utf-8") != files[p]]
+    extra = [p for p in (ROOT / "programy").glob("*/index.html") if p.relative_to(ROOT).as_posix() not in files]
+    if args.check and (old or extra):
+        raise SystemExit(f"Podstrony programów są nieaktualne {old[:5]} {[str(p) for p in extra]}. Uruchom python scripts/generate_catalog.py.")
+    for p in old:
+        (ROOT / p).parent.mkdir(parents=True, exist_ok=True)
+        (ROOT / p).write_text(files[p], encoding="utf-8")
     if args.check:
         if original != generated:
             raise SystemExit("Static catalog out of date. Run python scripts/generate_catalog.py.")

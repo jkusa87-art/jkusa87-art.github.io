@@ -97,7 +97,7 @@
     const last = n === D.guides[g].steps.length - 1, b = $('#play'); b.innerHTML = play ? I.stop : I.play; b.title = b.ariaLabel = T(play ? 'Wstrzymaj' : 'Odtwórz');
     if (play) run.t = setTimeout(() => { if (last) { play = false; run(); $('#dots').lastChild.className = 'done'; } else { n++; show(); } }, dur(D.guides[g].steps[n]));
   }
-  function pick(i) { g = i; D.guides[g].steps.forEach((s) => plan(s).forEach((x) => { new Image().src = src(E[x[1]]); })); n = 0; play = !still; [...$('#tabs').children].forEach((b, k) => b.setAttribute('aria-current', k === g)); $('#tabs').children[g].scrollIntoView({ inline: 'center', block: 'nearest' }); if ($('#read').hidden) show(); else read(); }
+  function pick(i) { g = i; D.guides[g].steps.forEach((s) => plan(s).forEach((x) => { new Image().src = src(E[x[1]]); })); n = 0; play = !still; [...$('#tabs').children].forEach((b, k) => b.setAttribute('aria-current', k === g)); { const n = $('#tabs'), b = n.children[g]; n.scrollLeft = b.offsetLeft - n.offsetLeft - (n.clientWidth - b.offsetWidth) / 2; } /* bez scrollIntoView: w ramce przewijało całą stronę programu */ if ($('#read').hidden) show(); else read(); }
   function read() {
     clearTimeout(run.t); const G = D.guides[g], ol = mk('ol'); G.steps.forEach((s) => { const l = mk('li', '', txt(s.t)), pics = mk('div', 'pics'); [...new Set(plan(s).map((x) => E[x[1]].s))].forEach((k) => { const i = mk('img'); i.loading = 'lazy'; i.alt = ''; i.src = base + k + '.webp'; pics.append(i); }); if (pics.firstChild) l.append(pics); ol.append(l); });
     const b = mk('button', '', '▶ ' + T('Obejrzyj')); b.onclick = () => { $('#read').hidden = true; $('#watch').hidden = false; play = !still; show(); };
