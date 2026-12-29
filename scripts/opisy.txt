@@ -7,7 +7,6 @@
 + Dodaje i usuwa pliki w otwartym archiwum, bez pakowania od nowa. | Adds and removes files in an open archive without repacking it yourself.
 + „Wypakuj tutaj” samo rozpoznaje, czy potrzebny jest dodatkowy folder. | “Extract here” works out whether an extra folder is needed.
 + Przesyła pliki między urządzeniami w sieci domowej. | Sends files between devices on your home network.
-! Wersje na Maca są testowe. | The Mac versions are test versions.
 ## pdf-reader
 + Otwiera nawet duże pliki, z miniaturami stron, spisem treści i kilkoma dokumentami w kartach. | Opens even large files, with page thumbnails, a table of contents and several documents in tabs.
 + Szuka tekstu i pokazuje listę wszystkich wyników. | Searches text and lists every match.
@@ -87,7 +86,7 @@
 + Stały dostęp do własnych komputerów i do Home Assistanta, także spoza domu. | Permanent access to your own computers and Home Assistant, even away from home.
 + Dociera do dekoderów i innych urządzeń w sieci drugiej osoby. Ma wbudowany terminal SSH i Telnet. | Reaches set-top boxes and other devices on the other person’s network. Has a built-in SSH and Telnet terminal.
 ! Bank, policja ani urząd nigdy nie proszą o zdalny dostęp do Twojego urządzenia. | A bank, the police or a government office never asks for remote access to your device.
-! Na Macu i w przeglądarce własny ekran możesz tylko pokazać, bez sterowania. | On a Mac and in the browser you can only show your own screen, not let others control it.
+! W przeglądarce własny ekran możesz tylko pokazać, bez sterowania. | In the browser you can only show your own screen, not let others control it.
 ## web-browser
 + Blokuje reklamy i śledzenie tym samym otwartym silnikiem, z którego korzysta Brave, z polskimi listami. | Blocks ads and trackers with the same open engine Brave uses, with Polish lists included.
 + Zatrzymuje fałszywe strony: podrobione OLX, Allegro, InPost, banki, urzędy i „pewne” inwestycje. | Stops fake pages: imitation shops, parcel firms, banks, offices and “guaranteed” investments.

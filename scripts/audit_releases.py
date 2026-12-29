@@ -13,7 +13,7 @@ REPO = re.compile(r"jkusa87-art/[a-zA-Z0-9][a-zA-Z0-9_.-]{0,99}", re.I)
 TAG = re.compile(r"[vV]?[0-9]+\.[0-9]+(?:\.[0-9]+){0,2}")
 ASSET = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_.-]{0,199}")
 DIGEST = re.compile(r"sha256:[0-9a-f]{64}", re.I)
-EXTENSIONS = {"Windows": ".exe", "windows": ".zip", "Android": ".apk", "linux": ".AppImage", "mac-arm": ".dmg", "mac-x86": ".dmg", "windows-portable": ".zip", "windows-old": ".exe", "windows-old-portable": ".zip"}
+EXTENSIONS = {"Windows": ".exe", "windows": ".zip", "Android": ".apk", "linux": ".AppImage", "windows-portable": ".zip", "windows-old": ".exe", "windows-old-portable": ".zip"}
 MANAGER_REPO = "jkusa87-art/Paker-Menedzer"
 SELF_TARGETS = (
     ("manager-self", "Windows", MANAGER_REPO, "Paker-Menedzer-Windows.exe"),
@@ -126,13 +126,7 @@ def distribution_platform(name):
         return "android"
     if n.endswith(".appimage"):
         return "linux"
-    if n.endswith(".dmg"):
-        if re.search(r"(?:applesilicon|arm64|aarch64)", n):
-            return "mac-arm"
-        if re.search(r"(?:intel|x86_64|x64)", n):
-            return "mac-x86"
-        return "mac"
-    return None
+    return None  # .dmg: wersji na Maca już nie robimy, stare pliki w wydaniach zostają
 
 
 def discover(catalog, repositories, fetch=latest):
@@ -162,7 +156,7 @@ def discover(catalog, repositories, fetch=latest):
                 continue
             if platforms is None:
                 return [{"repo": repo, "tag": tag, "status": "unregistered public installer"}]
-            if platform in platforms or (platform == "mac" and platforms & {"mac-arm", "mac-x86"}):
+            if platform in platforms:
                 continue
             findings.setdefault(platform, {"repo": repo, "tag": tag, "platform": platform,
                                             "asset": name, "status": "unregistered public platform"})

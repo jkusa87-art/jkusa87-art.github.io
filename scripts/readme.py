@@ -16,7 +16,7 @@ EXTRA = {
         about=dict(pl="Instaluje, aktualizuje i odinstalowuje programy z rodziny Paker jednym kliknięciem. Sam pilnuje nowych wersji. Działa na Windows i Androidzie, jest darmowy i nie wymaga konta.",
                    en="Installs, updates and removes programs from the Paker family with one click and keeps them up to date. Runs on Windows and Android, free and without an account."), icon="img/menedzer.png"),
 }
-SYSTEMS = [("windows", r"\.(exe|msi)$|windows|(?<!linux-)portable\.zip$", "Windows 10 i 11", "Windows 10 and 11"), ("android", r"\.apk$", "Android", "Android"), ("linux", r"\.(appimage|deb|rpm)$|linux", "Linux", "Linux"), ("mac", r"\.dmg$", "macOS", "macOS")]
+SYSTEMS = [("windows", r"\.(exe|msi)$|windows|(?<!linux-)portable\.zip$", "Windows 10 i 11", "Windows 10 and 11"), ("android", r"\.apk$", "Android", "Android"), ("linux", r"\.(appimage|deb|rpm)$|linux", "Linux", "Linux")]
 OLD = re.compile("old-windows|windows7", re.I)
 SHOW = ["paker", "pdf-reader", "pdf-editor", "office", "print-to-pdf", "photo", "video", "music", "radio", "iptv", "wifi-scanner", "remote", "cleaner-pro", "hardcheck", "qr", "notepad"]
 
@@ -32,7 +32,7 @@ def gh(path):
 def files(repo):
     """Najnowsze wydanie → [(system, nazwa, odnośnik)]; wersja instalatora z numerem w nazwie tylko wtedy, gdy nie ma stałej."""
     rel = gh(f"repos/{OWNER}/{repo}/releases/latest") or {}
-    out, names = [], [a["name"] for a in rel.get("assets", []) if not re.search(r"sha256|\.(txt|json|sig|msix|ipa|blockmap|yml|aab)$", a["name"], re.I)]
+    out, names = [], [a["name"] for a in rel.get("assets", []) if not re.search(r"sha256|\.(txt|json|sig|msix|ipa|dmg|blockmap|yml|aab)$", a["name"], re.I)]
     for key, rule, pl, en in SYSTEMS:
         mine = [n for n in names if re.search(rule, n, re.I) and not any(re.search(r, n, re.I) for k, r, *_ in SYSTEMS if k != key and SYSTEMS.index((k, r, *_)) < [s[0] for s in SYSTEMS].index(key))]
         fixed = [n for n in mine if not re.search(r"\d+\.\d+", n)]

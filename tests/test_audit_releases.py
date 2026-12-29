@@ -97,12 +97,12 @@ class AuditTests(unittest.TestCase):
         self.assertEqual((found[0]["platform"],found[0]["asset"],found[0]["status"]),
                          ("android","Paker-Android.apk","unregistered public platform"))
 
-    def test_discovery_mac_architectures(self):
-        c = {"format":1,"apps":[{"id":"one","repo":REPO,"downloads":{"mac-arm":"Paker-arm64.dmg"}}]}
+    def test_discovery_ignores_old_mac_files(self):
+        c = {"format":1,"apps":[{"id":"one","repo":REPO,"asset":"Paker-{version}.exe"}]}
         names = ["Paker-arm64.dmg","Paker-Intel.dmg","Paker.dmg"]
         assets = [{**ASSET,"name":n,"browser_download_url":f"https://github.com/{REPO}/releases/download/v1.0.1/{n}"} for n in names]
         found = discover(c,[REPO],lambda _:{**RELEASE,"assets":assets})
-        self.assertEqual([f["platform"] for f in found],["mac-x86"])
+        self.assertEqual(found,[])
 
     def test_discovery_new_platform_not_stable_or_valid(self):
         c = {"format":1,"apps":[{"id":"one","repo":REPO,"asset":"Paker-{version}.exe"}]}

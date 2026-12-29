@@ -8,7 +8,7 @@ Każdy program z rodziny Paker wygląda, instaluje się i zachowuje tak samo. Te
 2. **Nazwa.** Zawsze „<Nazwa> by Paker”, przetłumaczona na 14 języków w polu `names`. Wyjątek stały: po polsku „QR Skaner i Generator by Paker”.
 3. **Autor i wydawca.** Aplikacje własne wydaje PakerSoft; podpisem w programach, instalatorach i dokumentach jest **pakersoft.com**. Nie używamy w nich nazwy konta GitHub ani imienia i nazwiska. Nazwa konta zostaje tylko w adresach repozytoriów i stałych identyfikatorach technicznych (pakiet Android, MSIX, klucze). Publiczne opisy, metadane wydawcy, README i informacje o wydaniach koncentrują się na produkcie i marce by Paker, bez zbędnych nazw narzędzi użytych podczas prac. Nie składamy nieprawdziwych deklaracji autorstwa ani nie zmieniamy autentycznych metadanych historii Git. Zachowujemy istniejące informacje o współautorach, pochodzeniu kodu, bibliotekach, licencjach i wymaganych atrybucjach; nie zmieniamy historycznego autorstwa.
 4. **Autor commitów.** We wszystkich repozytoriach: `PakerSoft.com <PakerSoft@gmail.com>`. Nigdy adres prywatny, także w kodzie, dokumentach i linkach programu.
-5. **Platformy.** Każdy program powstaje na Windows i Androida; macOS tam, gdzie się da; Linux (AppImage) i wersja w przeglądarce jako dodatek, jeśli technologia na to pozwala.
+5. **Platformy.** Każdy program powstaje na Windows i Androida; Linux (AppImage) i wersja w przeglądarce jako dodatek, jeśli technologia na to pozwala. Na Maca, iPhone’a i iPada nie robimy osobnych programów: dla nich jest wersja w przeglądarce (decyzja z 30.12.2026, bo tych plików prawie nikt nie pobierał).
 6. **Bez konta i bez opłat.** Programy są darmowe, działają bez logowania, a dane zostają na urządzeniu użytkownika.
 7. **Ten sam wygląd.** Ta sama ikona, ta sama animacja, ten sam pasek banerowy na dole, ta sama ikona ustawień z trybem i językiem w każdym programie.
 
@@ -53,7 +53,7 @@ Wymagania techniczne:
 - Program, który działa w tle i zastępuje część systemu (np. Menu Start), domyślnie uruchamia się z Windows; wyłącznik jest w ustawieniach i program szanuje wybór użytkownika.
 - Okno ustawień ma widoczny przycisk „OK”, który je zamyka (działa też Enter i Esc).
 
-Android: pierwsze uruchomienie to ekran z animowaną ikoną, potem wybór języka (domyślnie język systemu). macOS: obraz `.dmg` z ikoną programu.
+Android: pierwsze uruchomienie to ekran z animowaną ikoną, potem wybór języka (domyślnie język systemu).
 
 ## 4. Języki
 
@@ -99,7 +99,7 @@ Trzy ustawienia: **Jak w systemie**, **Jasny**, **Ciemny**. Domyślnie, dopóki 
 
 Wszystkie programy, aplikacje i strony mają ten sam pasek okrągłych przycisków 36 px, 8 px od góry i 12 px od prawej krawędzi. Wspólny kod: `paker-theme.js` (+ `paker-theme.css` dla stron z restrykcyjnym CSP), w programach WinForms `FlagButtons.cs`.
 
-- **Programy (Android, Windows, Linux, macOS):** w prawym górnym rogu jest **tylko ikona ustawień** (koło zębate). Trybu i języka nie ma obok, wybiera się je w oknie ustawień: tryb (jak w systemie / jasny / ciemny), język (14 języków z flagami, pierwsza i domyślna pozycja to „Język systemu”), link do strony programu.
+- **Programy (Android, Windows, Linux):** w prawym górnym rogu jest **tylko ikona ustawień** (koło zębate). Trybu i języka nie ma obok, wybiera się je w oknie ustawień: tryb (jak w systemie / jasny / ciemny), język (14 języków z flagami, pierwsza i domyślna pozycja to „Język systemu”), link do strony programu.
 - **Położenie:** ikona jest na stałe w górnym pasku, na prawo od nazwy programu i w jednym poziomie z nią. Nie przesuwa się przy przewijaniu i nie zasłania treści. Na telefonie w pionie nazwa i ikona są w pierwszym wierszu, a wyszukiwarka i zakładki pod nimi, na całą szerokość.
 - **Jedne ustawienia, dwie zakładki.** Program z własnymi ustawieniami nie ma drugiej zębatki. Okno ma zakładki „Ustawienia” (tryb i język) oraz „Ustawienia programu”, a kliknięcie zmienia całą treść okna. W programach HTML: `window.PakerProgramSettings = { mount(pole, zamknij) { …; return sprzątanie } }`. WinForms: `SettingsForm.cs`, `PakerButton.cs` i `FlagButtons.cs` z programu Drukuj do PDF. Android natywnie: `PakerSettings.kt` albo `PakerSettings.cs` z `wspolne/`.
 - **Okno ustawień wygląda wszędzie tak samo:** trzy przyciski trybu „System”, „Jasny”, „Ciemny”, nagłówek „Język”, „Język systemu” (domyślnie) i 14 języków z flagami. Każdy przycisk ma 40 px (dp) wysokości i napis w jednym wierszu; napis nigdy się nie łamie ani nie jest ucięty.
@@ -184,7 +184,7 @@ Wpis w `apps.json` ma pola: `id`, `name`, `nameEn`, `names`, `tagline`, `descrip
 - Pliki w katalogu głównym: `README.md` (polski), `README.en.md` (angielski), `LICENSE.txt`, `PRIVACY.md`, `NOTICE.md` i `THIRD-PARTY-NOTICES.txt` (gdy są biblioteki obce), `wpis-do-apps.json`.
 - Układ folderów: `shared/` (kod wspólny), `desktop/`, `android/`, `web/`, `installer/`, `art/`.
 - Licencja jest dobierana i weryfikowana osobno dla każdego programu oraz wydania; nie cofamy dotychczas przyznanych praw. Szczegóły: [standard migracji PakerSoft](PAKERSOFT_STANDARD.md).
-- Pliki wydania o stałych nazwach: `<Nazwa>-Windows.exe`, `<Nazwa>-Android.apk`, `<Nazwa>-Linux.AppImage`, `<Nazwa>-macOS-AppleSilicon.dmg`.
+- Pliki wydania o stałych nazwach: `<Nazwa>-Windows.exe`, `<Nazwa>-Android.apk`, `<Nazwa>-Linux.AppImage`.
 - Ta sama wersja w programie, instalatorze, APK i wydaniu.
 - „O programie”: nazwa, wersja, podpis pakersoft.com, licencja, link do strony i repozytorium.
 - Commity: autor `PakerSoft.com <PakerSoft@gmail.com>`, opisy po polsku; prawdziwe informacje o autorstwie i współautorstwie pozostają zachowane.
@@ -201,7 +201,7 @@ Wpis w `apps.json` ma pola: `id`, `name`, `nameEn`, `names`, `tagline`, `descrip
 - [ ] Pasek w prawym górnym rogu: koło zębate, a w przeglądarce także gwiazdka – okrągłe 36 px, to samo miejsce
 - [ ] „Ostatnio otwierane” i podobne listy: 3 pozycje, reszta pod „Pokaż więcej”
 - [ ] Pasek banerowy na dole
-- [ ] Windows, Android (macOS, Linux tam, gdzie się da)
+- [ ] Windows, Android (Linux i przeglądarka tam, gdzie się da; bez osobnych wersji na Maca i iPhone’a)
 - [ ] Przycisk „Prześlij uwagi” otwiera Centrum zgłoszeń, a w kodzie nie ma linków do publicznych zgłoszeń ani prywatnego adresu
 - [ ] Okno mieści się bez przewijania całej strony (1100×720, 390×780)
 - [ ] Wydawca pakersoft.com, commity jako PakerSoft.com; zachowane licencje i atrybucje

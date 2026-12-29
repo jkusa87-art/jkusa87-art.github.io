@@ -144,8 +144,7 @@
     "windows7": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.13.0/IPTV-Windows7.exe",
     "windows": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.13.0/IPTV-Windows.exe",
     "android": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.13.0/IPTV-Android.apk",
-    "linux": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.13.0/IPTV-Linux.AppImage",
-    "mac": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.13.0/IPTV-macOS-AppleSilicon.dmg"
+    "linux": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.13.0/IPTV-Linux.AppImage"
    }
   },
   "keyboard": {
@@ -217,8 +216,7 @@
     "windows7": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.36/Paker-Windows7.exe",
     "windows": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.36/Paker-Windows.exe",
     "android": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.36/Paker-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.36/Paker-Linux.AppImage",
-    "mac": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.36/Paker-macOS-AppleSilicon.dmg"
+    "linux": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.36/Paker-Linux.AppImage"
    }
   },
   "partition-tools": {
@@ -233,8 +231,7 @@
     "windows7": "https://github.com/jkusa87-art/PDF-Editor-by-Paker/releases/download/v0.21.7/PDFEditor-Windows7.exe",
     "windows": "https://github.com/jkusa87-art/PDF-Editor-by-Paker/releases/download/v0.21.7/PDFEditor-Windows.exe",
     "android": "https://github.com/jkusa87-art/PDF-Editor-by-Paker/releases/download/v0.21.7/PDFEditor-Android.apk",
-    "linux": "https://github.com/jkusa87-art/PDF-Editor-by-Paker/releases/download/v0.21.7/PDFEditor-Linux.AppImage",
-    "mac": "https://github.com/jkusa87-art/PDF-Editor-by-Paker/releases/download/v0.21.7/PDFEditor-macOS-AppleSilicon.dmg"
+    "linux": "https://github.com/jkusa87-art/PDF-Editor-by-Paker/releases/download/v0.21.7/PDFEditor-Linux.AppImage"
    }
   },
   "pdf-reader": {
@@ -265,8 +262,7 @@
    "files": {
     "windows": "https://github.com/jkusa87-art/Photo-by-Paker/releases/download/v2.0.19/Photo-Windows.exe",
     "android": "https://github.com/jkusa87-art/Photo-by-Paker/releases/download/v2.0.19/Photo-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Photo-by-Paker/releases/download/v2.0.19/Photo-Linux.AppImage",
-    "mac": "https://github.com/jkusa87-art/Photo-by-Paker/releases/download/v2.0.19/Photo-macOS-AppleSilicon.dmg"
+    "linux": "https://github.com/jkusa87-art/Photo-by-Paker/releases/download/v2.0.19/Photo-Linux.AppImage"
    }
   },
   "print-to-pdf": {
@@ -297,8 +293,7 @@
     "windows7": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.49/Radio-Windows7.exe",
     "windows": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.49/Radio-Windows.exe",
     "android": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.49/Radio-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.49/Radio-Linux.AppImage",
-    "mac": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.49/Radio-macOS-AppleSilicon.dmg"
+    "linux": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.49/Radio-Linux.AppImage"
    }
   },
   "recorder": {
@@ -306,8 +301,7 @@
    "files": {
     "windows": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/download/v1.1.18/Recorder-Windows.exe",
     "android": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/download/v1.1.18/Recorder-Android-Paker.apk",
-    "linux": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/download/v1.1.18/Recorder-Linux.AppImage",
-    "mac": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/download/v1.1.18/Recorder-macOS-AppleSilicon.dmg"
+    "linux": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/download/v1.1.18/Recorder-Linux.AppImage"
    }
   },
   "remote": {
@@ -316,8 +310,7 @@
     "windows7": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.5/Remote-Windows7.exe",
     "windows": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.5/Remote-Windows.exe",
     "android": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.5/Remote-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.5/Remote-Linux.AppImage",
-    "mac": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.5/Remote-macOS-AppleSilicon.dmg"
+    "linux": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.5/Remote-Linux.AppImage"
    }
   },
   "scan": {
