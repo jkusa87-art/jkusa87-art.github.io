@@ -40,6 +40,7 @@ svg{width:20px;height:20px;flex:none;color:var(--accent)}
 .topbar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
 .bar,.brand,.bar nav,.actions,.links,.toolbar,.tabs,footer,.choice{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .bar{min-height:64px;gap:18px;padding:9px 0;flex-wrap:nowrap}
+.warnlink{margin:0 0 14px;font-size:13px}.warnlink a{color:var(--accent);text-decoration:underline}
 .brand{font-size:20px;letter-spacing:-.7px;font-weight:750;gap:7px}
 .brand svg{width:28px;height:28px}
 .bar nav{font-size:13px;font-weight:500;gap:20px}
@@ -183,6 +184,7 @@ footer strong{margin-right:auto}
   <label class="search"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg><input type="search" id="search" data-i-label="search"></label>
 </div>
 <p role="status" id="empty" hidden data-i="empty"></p>
+<p class="warnlink"><a href="ostrzezenie/" data-i="installWarn">Ostrzeżenie przy instalacji</a></p>
 <div id="panels">
   <article class="app preview" id="security-preview">
     <svg aria-hidden="true" viewBox="0 0 96 96">
@@ -395,6 +397,7 @@ footer strong{margin-right:auto}
     releaseStatus:["Dostępność wydań","Release status","Versionsstatus","État des versions","Estado de versiones","Stato delle versioni","Estado das versões","Releasestatus","Stav vydání","Stav vydaní","Стан випусків","Статус выпусков","Sürüm durumu","发布状态"],
     releaseHint:["Sprawdź, czy instalatory są dostępne","Check installer availability","Verfügbarkeit der Installationsdateien prüfen","Vérifier la disponibilité des installateurs","Comprueba la disponibilidad de instaladores","Verifica la disponibilità degli installer","Verifique a disponibilidade dos instaladores","Controleer of installatiebestanden beschikbaar zijn","Ověřte dostupnost instalačních souborů","Overte dostupnosť inštalačných súborov","Перевірте доступність інсталяторів","Проверьте доступность установщиков","Kurulum dosyalarının erişilebilirliğini kontrol edin","检查安装程序是否可用"],
     feedback:["Centrum zgłoszeń","Feedback center","Feedback","Centre de retours","Comentarios","Feedback","Comentários","Feedback","Zpětná vazba","Spätná väzba","Центр звернень","Центр обращений","Geri bildirim","反馈中心"],
+    installWarn:["Ostrzeżenie przy instalacji", "Warning during installation", "Warnung bei der Installation", "Avertissement à l’installation", "Aviso al instalar", "Avviso durante l’installazione", "Aviso durante a instalação", "Waarschuwing bij het installeren", "Varování při instalaci", "Varovanie pri inštalácii", "Попередження під час встановлення", "Предупреждение при установке", "Kurulum sırasında uyarı", "安装时的警告"],
     tvPage:["Na telewizor", "For TV", "Für den Fernseher", "Pour la télé", "Para la TV", "Per la TV", "Para a TV", "Voor tv", "Na televizi", "Na televízor", "Для телевізора", "Для телевизора", "TV için", "电视版"],
     contact:["Kontakt", "Contact", "Kontakt", "Contact", "Contacto", "Contatti", "Contacto", "Contact", "Kontakt", "Kontakt", "Контакт", "Контакты", "İletişim", "联系我们"],
     contactIntro:["Coś nie działa, czegoś brakuje albo masz pomysł? Powiedz to głosem albo napisz. Czytamy i słuchamy każdej wiadomości.", "Something not working, something missing, or an idea? Tell us by voice or write. We read and listen to every message.", "Etwas funktioniert nicht, etwas fehlt oder du hast eine Idee? Sprich es auf oder schreib uns. Wir lesen und hören jede Nachricht.", "Un problème, un manque ou une idée ? Dites-le de vive voix ou écrivez-nous. Nous lisons et écoutons chaque message.", "¿Algo no funciona, falta algo o tienes una idea? Dínoslo por voz o escríbenos. Leemos y escuchamos todos los mensajes.", "Qualcosa non funziona, manca qualcosa o hai un’idea? Dillo a voce o scrivici. Leggiamo e ascoltiamo ogni messaggio.", "Algo não funciona, falta algo ou tem uma ideia? Diga por voz ou escreva. Lemos e ouvimos todas as mensagens.", "Werkt iets niet, ontbreekt er iets of heb je een idee? Spreek het in of schrijf ons. We lezen en beluisteren elk bericht.", "Něco nefunguje, něco chybí nebo máte nápad? Řekněte to hlasem nebo napište. Čteme a posloucháme každou zprávu.", "Niečo nefunguje, niečo chýba alebo máte nápad? Povedzte to hlasom alebo napíšte. Čítame a počúvame každú správu.", "Щось не працює, чогось бракує або маєте ідею? Скажіть голосом або напишіть. Ми читаємо і слухаємо кожне повідомлення.", "Что-то не работает, чего-то не хватает или есть идея? Скажите голосом или напишите. Мы читаем и слушаем каждое сообщение.", "Çalışmayan veya eksik bir şey mi var, yoksa bir fikrin mi? Sesli anlat ya da yaz. Her mesajı okuyor ve dinliyoruz.", "有问题、缺少功能或有想法？可以语音告诉我们，也可以写信。每条消息我们都会看、会听。"],
@@ -612,7 +615,7 @@ footer strong{margin-right:auto}
     } else {
       box.appendChild(getBox(app,os,files,pf));
       if(app.guide) button(links,local(app.guide)+'&lang='+lang,t('howTo'));
-      if(app.id==='radio') button(links,'./radio-tv/','Samsung · LG TV');   // osobna strona z instrukcją instalacji
+      if(/^(radio|iptv)$/.test(app.id)) button(links,'./'+app.id+'-tv/','Samsung · LG TV');   // osobna strona z instrukcją instalacji
       if(app.repo){ var g=button(links,GH+app.repo+'/releases/latest','GitHub'); g.title=t('allPlatforms'); }
       // „-Windows7.exe”: osobne wydanie 32-bitowe od Windows 7; przeglądarka ma swoje, od Windows XP
       [['windows-portable','Portable'],['windows-old',/-Windows7\.exe$/.test((files['windows-old']||{}).name)?'Windows 7–8.1 · 32-bit':'Windows XP–8'],['windows-old-portable','Windows XP–8 Portable']].forEach(function(x){

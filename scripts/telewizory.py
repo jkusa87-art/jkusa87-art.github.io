@@ -1,8 +1,8 @@
-"""Strona pakersoft.com/radio-tv: Radio na telewizory Samsung i LG, pliki i instrukcja w 14 językach. python3 scripts/radio_tv.py
-Pliki Radio-LG.ipk i Radio-Samsung.wgt buduje repozytorium Radio-by-Paker (tv/build.js); numer wersji poprawia się w V."""
-import json
+"""Strony pakersoft.com/radio-tv i /iptv-tv: programy na telewizory Samsung i LG, pliki i instrukcja w 14 językach. python3 scripts/telewizory.py
+Pliki *-LG.ipk i *-Samsung.wgt budują repozytoria programów (tv/build.js); numery wersji poprawia się w APPS."""
+import json, re
 from pathlib import Path
-V = "1.9.41"
+APPS = {"radio-tv": ("Radio", "1.9.41", "radio"), "iptv-tv": ("IPTV", "2.12.1", "iptv")}  # folder: nazwa plików, wersja, ikona
 R = Path(__file__).resolve().parents[1]
 L = "pl en de fr es it pt nl cs sk uk ru tr zh".split()
 T = {
@@ -29,16 +29,33 @@ T = {
 "third": ["webOS Dev Manager i Apps2Samsung to niezależne programy o otwartym kodzie. Nie są nasze ani firm LG i Samsung.","webOS Dev Manager and Apps2Samsung are independent open-source programs. They are not made by us, LG or Samsung.","webOS Dev Manager und Apps2Samsung sind unabhängige Open-Source-Programme. Sie stammen weder von uns noch von LG oder Samsung.","webOS Dev Manager et Apps2Samsung sont des logiciels libres indépendants. Ils ne viennent ni de nous, ni de LG, ni de Samsung.","webOS Dev Manager y Apps2Samsung son programas independientes de código abierto. No son nuestros, ni de LG ni de Samsung.","webOS Dev Manager e Apps2Samsung sono programmi open source indipendenti. Non sono nostri, né di LG o Samsung.","O webOS Dev Manager e o Apps2Samsung são programas independentes de código aberto. Não são nossos, nem da LG ou da Samsung.","webOS Dev Manager en Apps2Samsung zijn onafhankelijke opensourceprogramma’s. Ze zijn niet van ons, LG of Samsung.","webOS Dev Manager a Apps2Samsung jsou nezávislé programy s otevřeným kódem. Nejsou naše ani od firem LG a Samsung.","webOS Dev Manager a Apps2Samsung sú nezávislé programy s otvoreným kódom. Nie sú naše ani od firiem LG a Samsung.","webOS Dev Manager і Apps2Samsung – незалежні програми з відкритим кодом. Вони не наші й не від LG чи Samsung.","webOS Dev Manager и Apps2Samsung – независимые программы с открытым кодом. Они не наши и не от LG или Samsung.","webOS Dev Manager ve Apps2Samsung bağımsız, açık kaynaklı programlardır. Bize, LG’ye veya Samsung’a ait değildir.","webOS Dev Manager 和 Apps2Samsung 是独立的开源程序，并非由我们、LG 或三星制作。"],
 "tell": ["Napisz, czy działa","Tell us if it works","Schreiben Sie uns","Dites-nous si ça marche","Cuéntanos si funciona","Dicci se funziona","Diga-nos se funciona","Laat weten of het werkt","Napište, jestli funguje","Napíšte, či funguje","Напишіть, чи працює","Напишите, работает ли","Çalışıp çalışmadığını yazın","告诉我们是否可用"],
 }
-for k, v in T.items(): assert len(v) == 14, (k, len(v))
+# to, co w IPTV jest inne niż w Radiu
+OWN = {
+"title": ["IPTV by Paker na telewizory Samsung i LG","IPTV by Paker for Samsung and LG TVs","IPTV by Paker für Samsung- und LG-Fernseher","IPTV by Paker pour téléviseurs Samsung et LG","IPTV by Paker para televisores Samsung y LG","IPTV by Paker per TV Samsung e LG","IPTV by Paker para televisores Samsung e LG","IPTV by Paker voor Samsung- en LG-tv’s","IPTV by Paker pro televizory Samsung a LG","IPTV by Paker pre televízory Samsung a LG","IPTV by Paker для телевізорів Samsung і LG","IPTV by Paker для телевизоров Samsung и LG","Samsung ve LG televizyonlar için IPTV by Paker","适用于三星和 LG 电视的 IPTV by Paker"],
+"u1": ["Program nie ma własnych kanałów. Po pierwszym uruchomieniu wybierz <b>Dodaj listę</b> i wpisz adres M3U albo dane Xtream Codes od swojego dostawcy.","The app has no channels of its own. On first start, choose <b>Add playlist</b> and enter the M3U address or Xtream Codes details from your provider.","Die App enthält keine eigenen Sender. Wählen Sie beim ersten Start <b>Liste hinzufügen</b> und geben Sie die M3U-Adresse oder die Xtream-Codes-Daten Ihres Anbieters ein.","L’application ne contient aucune chaîne. Au premier démarrage, ajoutez une liste : adresse M3U ou identifiants Xtream Codes de votre fournisseur.","La aplicación no incluye canales. En el primer inicio, añade una lista: la dirección M3U o los datos de Xtream Codes de tu proveedor.","L’app non contiene canali propri. Al primo avvio aggiungi una lista: l’indirizzo M3U o i dati Xtream Codes del tuo fornitore.","A aplicação não inclui canais. No primeiro arranque, adicione uma lista: o endereço M3U ou os dados Xtream Codes do seu fornecedor.","De app bevat geen eigen zenders. Voeg bij de eerste start een lijst toe: het M3U-adres of de Xtream Codes-gegevens van uw aanbieder.","Aplikace nemá vlastní kanály. Při prvním spuštění přidejte seznam: adresu M3U nebo údaje Xtream Codes od svého poskytovatele.","Aplikácia nemá vlastné kanály. Pri prvom spustení pridajte zoznam: adresu M3U alebo údaje Xtream Codes od svojho poskytovateľa.","Програма не має власних каналів. Під час першого запуску додайте список: адресу M3U або дані Xtream Codes від свого постачальника.","В программе нет своих каналов. При первом запуске добавьте список: адрес M3U или данные Xtream Codes от вашего провайдера.","Uygulamada hazır kanal yoktur. İlk açılışta bir liste ekleyin: sağlayıcınızın M3U adresi veya Xtream Codes bilgileri.","应用不自带任何频道。首次启动时请添加列表：运营商提供的 M3U 地址或 Xtream Codes 信息。"],
+"keys": ["Pilot: strzałki i OK wybierają kanał, drugie OK włącza pełny ekran, a przytrzymane OK otwiera menu. Klawisz zmiany kanału i cyfry też działają.","Remote: arrows and OK pick a channel, a second OK opens full screen, and holding OK opens the menu. The channel key and number keys work too.","Fernbedienung: Pfeiltasten und OK wählen den Sender, ein zweites OK öffnet das Vollbild, langes OK das Menü. Kanaltaste und Ziffern funktionieren auch.","Télécommande : flèches et OK choisissent la chaîne, un second OK passe en plein écran, OK maintenu ouvre le menu. La touche de chaîne et les chiffres fonctionnent aussi.","Mando: las flechas y OK eligen el canal, otro OK abre la pantalla completa y mantener OK abre el menú. También funcionan la tecla de canal y los números.","Telecomando: frecce e OK scelgono il canale, un secondo OK apre lo schermo intero, OK tenuto premuto apre il menu. Funzionano anche il tasto canale e i numeri.","Comando: as setas e OK escolhem o canal, um segundo OK abre o ecrã inteiro e manter OK abre o menu. A tecla de canal e os números também funcionam.","Afstandsbediening: pijlen en OK kiezen een zender, nogmaals OK opent volledig scherm en OK ingedrukt houden opent het menu. De kanaaltoets en cijfers werken ook.","Ovladač: šipky a OK vyberou kanál, druhé OK zapne celou obrazovku a podržené OK otevře nabídku. Fungují i tlačítko kanálů a číslice.","Ovládač: šípky a OK vyberú kanál, druhé OK zapne celú obrazovku a podržané OK otvorí ponuku. Fungujú aj tlačidlo kanálov a číslice.","Пульт: стрілки й OK вибирають канал, друге OK вмикає повний екран, а утримання OK відкриває меню. Кнопка каналів і цифри теж працюють.","Пульт: стрелки и OK выбирают канал, второе OK включает полный экран, а удержание OK открывает меню. Кнопка каналов и цифры тоже работают.","Kumanda: oklar ve OK kanalı seçer, ikinci OK tam ekranı açar, OK’a basılı tutmak menüyü açar. Kanal tuşu ve rakamlar da çalışır.","遥控器：方向键和 OK 选择频道，再按一次 OK 进入全屏，长按 OK 打开菜单。频道键和数字键也可使用。"],
+"miss": ["Na telewizorach Samsung i LG nie ma: nagrywania, portali Stalker (MAC) i list z pliku. Są w wersji na Androida i komputer.","Not available on Samsung and LG TVs: recording, Stalker portals (MAC) and playlists from a file. The Android and computer versions have them.","Auf Samsung- und LG-Fernsehern fehlen: Aufnahme, Stalker-Portale (MAC) und Listen aus einer Datei. Die Versionen für Android und Computer haben sie.","Absents sur les téléviseurs Samsung et LG : enregistrement, portails Stalker (MAC) et listes depuis un fichier. Ils existent dans les versions Android et ordinateur.","No disponible en televisores Samsung y LG: grabación, portales Stalker (MAC) y listas desde un archivo. Están en las versiones para Android y ordenador.","Non disponibili sui TV Samsung e LG: registrazione, portali Stalker (MAC) e liste da file. Ci sono nelle versioni per Android e computer.","Não disponível nos televisores Samsung e LG: gravação, portais Stalker (MAC) e listas de um ficheiro. Existem nas versões para Android e computador.","Niet beschikbaar op Samsung- en LG-tv’s: opnemen, Stalker-portals (MAC) en lijsten uit een bestand. De Android- en computerversies hebben die wel.","Na televizorech Samsung a LG chybí: nahrávání, portály Stalker (MAC) a seznamy ze souboru. Jsou ve verzi pro Android a počítač.","Na televízoroch Samsung a LG chýba: nahrávanie, portály Stalker (MAC) a zoznamy zo súboru. Sú vo verzii pre Android a počítač.","На телевізорах Samsung і LG немає: запису, порталів Stalker (MAC) і списків із файлу. Вони є у версіях для Android і комп’ютера.","На телевизорах Samsung и LG нет: записи, порталов Stalker (MAC) и списков из файла. Они есть в версиях для Android и компьютера.","Samsung ve LG televizyonlarda yoktur: kayıt, Stalker portalları (MAC) ve dosyadan listeler. Android ve bilgisayar sürümlerinde vardır.","三星和 LG 电视版不支持：录制、Stalker 门户 (MAC) 和本地文件列表。安卓版和电脑版支持。"],
+}
+def iptv():  # te same kroki, tylko z nazwą IPTV
+    out = {}
+    for k, v in T.items():
+        a = []
+        for x in v:
+            for p, r in ((r"Radio-(LG|Samsung)", r"IPTV-\1"), ("Radyo’yu", "IPTV’yi"), (r"\bA Rádio\b", "O IPTV"), (r"\ba Rádio\b", "o IPTV"), ("Rádia", "IPTV"), ("Rádio|Radio|Радіо|Радио|Radyo", "IPTV"), ("电台", "IPTV")): x = re.sub(p, r, x)
+            a.append(x)
+        out[k] = a
+    out.update(OWN); return out
+for k, v in list(T.items()) + list(OWN.items()): assert len(v) == 14, (k, len(v))
 A = lambda u, t, x="": f'<a href="{u}"{x}>{t}</a>'
-LINKS = {"LG": A("https://webostv.developer.lge.com/", "webostv.developer.lge.com"), "DM": A("https://github.com/webosbrew/dev-manager-desktop/releases/latest", "webOS Dev Manager"), "AS": A("https://github.com/Apps2Samsung/Apps2Samsung/releases/latest", "Apps2Samsung"), "ATV": A("../tv/", "pakersoft.com/tv"), "IPK": A("Radio-LG.ipk", "Radio-LG.ipk", " download"), "WGT": A("Radio-Samsung.wgt", "Radio-Samsung.wgt", " download")}
-import re
-pl = lambda k: re.sub(r"\{(\w+)\}", lambda m: LINKS[m[1]], T[k][0])
-p = lambda k, tag="p", c="": f'<{tag}{c} data-t="{k}">{pl(k)}</{tag}>'
-steps = lambda ks: "<ol>" + "".join(p(k, "li") for k in ks) + "</ol>"
-page = f'''<!doctype html>
+def build(D, T):
+    N, V, ICON = APPS[D]
+    LINKS = {"LG": A("https://webostv.developer.lge.com/", "webostv.developer.lge.com"), "DM": A("https://github.com/webosbrew/dev-manager-desktop/releases/latest", "webOS Dev Manager"), "AS": A("https://github.com/Apps2Samsung/Apps2Samsung/releases/latest", "Apps2Samsung"), "ATV": A("../tv/", "pakersoft.com/tv"), "IPK": A(f"{N}-LG.ipk", f"{N}-LG.ipk", " download"), "WGT": A(f"{N}-Samsung.wgt", f"{N}-Samsung.wgt", " download")}
+    pl = lambda k: re.sub(r"\{(\w+)\}", lambda m: LINKS[m[1]], T[k][0])
+    p = lambda k, tag="p", c="": f'<{tag}{c} data-t="{k}">{pl(k)}</{tag}>'
+    steps = lambda ks: "<ol>" + "".join(p(k, "li") for k in ks) + "</ol>"
+    page = f'''<!doctype html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{T["title"][0]}</title><meta name="description" content="{T["title"][0]}: pobieranie i instrukcja instalacji krok po kroku. Wersja testowa."><link rel="canonical" href="https://pakersoft.com/radio-tv/"><link rel="icon" href="../favicon.ico?v=4">
+<title>{T["title"][0]}</title><meta name="description" content="{T["title"][0]}: pobieranie i instrukcja instalacji krok po kroku. Wersja testowa."><link rel="canonical" href="https://pakersoft.com/{D}/"><link rel="icon" href="../favicon.ico?v=4">
 <script src="../wspolne/paker-theme.js"></script>
 <style>:root{{--bg:#f4f6fb;--panel:#fff;--line:#d5deec;--txt:#172033;--mut:#55627a;--acc:#9a3412}}:root[data-theme=dark]{{--bg:#0f1420;--panel:#171e2e;--line:#2a3550;--txt:#e7ecf6;--mut:#a5b1c9;--acc:#fdba74}}
 *{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 "Segoe UI",system-ui,Roboto,sans-serif;overflow-wrap:anywhere}}a{{color:var(--acc)}}
@@ -47,13 +64,13 @@ main{{width:min(1000px,100%);margin:auto;padding:20px 16px 40px}}h1{{font-size:c
 .badge{{display:inline-block;border:1px solid var(--acc);color:var(--acc);border-radius:20px;padding:3px 12px;font-size:14px;font-weight:600}}.shot{{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;margin:16px 0}}
 .two{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px}}section{{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 16px}}.two section{{margin:0}}.two{{margin-bottom:16px}}
 ol{{margin:0;padding-left:24px}}li{{margin:0 0 10px}}.btn{{display:inline-block;background:#f97316;color:#110b04;font-weight:700;text-decoration:none;border-radius:9px;padding:11px 18px;margin:0 0 14px}}.btn:hover{{background:#ea580c}}.note{{border-left:4px solid #d99a1c;padding:2px 0 2px 12px;margin:12px 0 0}}small,.mut{{color:var(--mut)}}:focus-visible{{outline:3px solid var(--acc);outline-offset:2px}}</style></head>
-<body><header><a href="../"><img src="../img/radio.png" alt=""></a><a href="../">PakerSoft</a><span class="sp"></span></header>
+<body><header><a href="../"><img src="../img/{ICON}.png" alt=""></a><a href="../">PakerSoft</a><span class="sp"></span></header>
 <main><span class="badge" data-t="badge">{pl("badge")}</span> <small>{V}</small>{p("title","h1")}{p("intro")}{p("atv")}
-<img class="shot" src="ekran.webp" width="1280" height="720" alt="Radio by Paker">
+<img class="shot" src="ekran.webp" width="1280" height="720" alt="{N} by Paker">
 {p("net","p",' class="mut"')}
-<div class="two"><section id="lg"><h2>LG (webOS)</h2><a class="btn" href="Radio-LG.ipk" download><span data-t="get">{pl("get")}</span> · LG</a>{steps(["l1","l2","l3","l4","l5"])}{p("l6","p",' class="note"')}</section>
-<section id="samsung"><h2>Samsung (Tizen)</h2><a class="btn" href="Radio-Samsung.wgt" download><span data-t="get">{pl("get")}</span> · Samsung</a>{steps(["s1","s2","s3","s4","s5"])}</section></div>
-<section>{p("use","h2")}{p("u1")}{p("u2")}{p("third","p",' class="mut"')}<a href="../feedback/index.html" data-t="tell">{pl("tell")}</a></section></main>
+<div class="two"><section id="lg"><h2>LG (webOS)</h2><a class="btn" href="{N}-LG.ipk" download><span data-t="get">{pl("get")}</span> · LG</a>{steps(["l1","l2","l3","l4","l5"])}{p("l6","p",' class="note"')}</section>
+<section id="samsung"><h2>Samsung (Tizen)</h2><a class="btn" href="{N}-Samsung.wgt" download><span data-t="get">{pl("get")}</span> · Samsung</a>{steps(["s1","s2","s3","s4","s5"])}</section></div>
+<section>{p("use","h2")}{p("u1")}{p("keys") + p("miss") if "keys" in T else ""}{p("u2")}{p("third","p",' class="mut"')}<a href="../feedback/index.html" data-t="tell">{pl("tell")}</a></section></main>
 <script>
 (function(){{var L={json.dumps(L)},T={json.dumps(T,ensure_ascii=False)},K={json.dumps(LINKS)};
 function get(k){{try{{return localStorage.getItem(k)||'';}}catch(e){{return '';}}}}
@@ -62,4 +79,6 @@ document.documentElement.lang=c;document.title=T.title[i];document.querySelector
 show();}})();
 </script><script src="/wspolne/paker-pilot.js" defer></script></body></html>
 '''
-(R / "radio-tv/index.html").write_text(page, "utf-8"); print("radio-tv", len(page))
+    (R / D / "index.html").write_text(page, "utf-8"); print(D, len(page))
+
+build("radio-tv", T); build("iptv-tv", iptv())

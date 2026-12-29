@@ -126,6 +126,8 @@
     $('#prev').title = $('#prev').ariaLabel = T('Poprzedni krok'); $('#next').title = $('#next').ariaLabel = T('Następny krok');
     $('#mode').innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h9"/></svg>'; $('#mode').append(mk('span', '', T('Czytaj'))); $('#mode').title = $('#mode').ariaLabel = T('Czytaj');
     D.guides.forEach((x, i) => { const b = mk('button', '', T(x.t)); b.onclick = () => pick(i); $('#tabs').append(b); });
+    /* ostrzeżenia Google i Windows przy instalacji: osobna strona, widać ją też w okienku programu */
+    { const b = mk('button', '', ['Ostrzeżenie przy instalacji', 'Warning during installation', 'Warnung bei der Installation', 'Avertissement à l’installation', 'Aviso al instalar', 'Avviso durante l’installazione', 'Aviso durante a instalação', 'Waarschuwing bij het installeren', 'Varování při instalaci', 'Varovanie pri inštalácii', 'Попередження під час встановлення', 'Предупреждение при установке', 'Kurulum sırasında uyarı', '安装时的警告'][li]); b.onclick = () => { location.href = '../ostrzezenie/' + (q.get('embed') ? '?embed=1&back=' + app + '&lang=' + D.langs[li] + '&theme=' + (q.get('theme') === 'dark' ? 'dark' : 'light') : ''); }; $('#tabs').append(b); }
     pick(Math.min(D.guides.length - 1, Math.max(0, Number(q.get('g')) | 0)));
     if (!q.get('embed')) { const s = document.createElement('script'); s.src = '../wspolne/paker-ads.js'; s.dataset.app = app; document.body.append(s); }
   }).catch(() => { location.replace('../'); });
