@@ -100,6 +100,8 @@ def main():
     text = json.dumps({"format": 1, "apps": new}, ensure_ascii=False, indent=1) + "\n"
     if not OUT.exists() or OUT.read_text("utf-8") != text:
         OUT.write_text(text, "utf-8")
+    # prosta lista dla install.sh (w powłoce dekodera nie ma czym czytać JSON): nazwa, adres, suma
+    (DIR / "pakiety.txt").write_text("".join(f"{a['id']} {a['url']} {a['sha256']}\n" for a in new), "utf-8")
     print(", ".join(f"{a['id']} {a['version']}" for a in new))
 
 

@@ -3369,20 +3369,20 @@
         "zh": "添加服务商提供的列表(M3U 地址或文件,或 Xtream Codes),像看电视一样换台:分组、带预览的电视指南、带信息栏的全屏、数字键和频道+/−。支持 Android TV、手机、Windows 和 Linux。电影、剧集和录制功能将在后续版本中推出。 电影和剧集现已可用,录制功能将在后续版本中推出。"
       },
       "platforms": {
-        "pl": "Windows · Android · Android TV · Linux · przeglądarka · Samsung TV · LG TV",
-        "en": "Windows · Android · Android TV · Linux · web · Samsung TV · LG TV",
-        "de": "Windows · Android · Android TV · Linux · Web · Samsung TV · LG TV",
-        "fr": "Windows · Android · Android TV · Linux · web · Samsung TV · LG TV",
-        "es": "Windows · Android · Android TV · Linux · web · Samsung TV · LG TV",
-        "it": "Windows · Android · Android TV · Linux · web · Samsung TV · LG TV",
-        "pt": "Windows · Android · Android TV · Linux · web · Samsung TV · LG TV",
-        "nl": "Windows · Android · Android TV · Linux · web · Samsung TV · LG TV",
-        "cs": "Windows · Android · Android TV · Linux · prohlížeč · Samsung TV · LG TV",
-        "sk": "Windows · Android · Android TV · Linux · prehliadač · Samsung TV · LG TV",
-        "uk": "Windows · Android · Android TV · Linux · браузер · Samsung TV · LG TV",
-        "ru": "Windows · Android · Android TV · Linux · браузер · Samsung TV · LG TV",
-        "tr": "Windows · Android · Android TV · Linux · tarayıcı · Samsung TV · LG TV",
-        "zh": "Windows · Android · Android TV · Linux · 网页版 · Samsung TV · LG TV"
+        "pl": "Windows · Android · Android TV · Linux · przeglądarka · Samsung TV · LG TV · Enigma2",
+        "en": "Windows · Android · Android TV · Linux · web · Samsung TV · LG TV · Enigma2",
+        "de": "Windows · Android · Android TV · Linux · Web · Samsung TV · LG TV · Enigma2",
+        "fr": "Windows · Android · Android TV · Linux · web · Samsung TV · LG TV · Enigma2",
+        "es": "Windows · Android · Android TV · Linux · web · Samsung TV · LG TV · Enigma2",
+        "it": "Windows · Android · Android TV · Linux · web · Samsung TV · LG TV · Enigma2",
+        "pt": "Windows · Android · Android TV · Linux · web · Samsung TV · LG TV · Enigma2",
+        "nl": "Windows · Android · Android TV · Linux · web · Samsung TV · LG TV · Enigma2",
+        "cs": "Windows · Android · Android TV · Linux · prohlížeč · Samsung TV · LG TV · Enigma2",
+        "sk": "Windows · Android · Android TV · Linux · prehliadač · Samsung TV · LG TV · Enigma2",
+        "uk": "Windows · Android · Android TV · Linux · браузер · Samsung TV · LG TV · Enigma2",
+        "ru": "Windows · Android · Android TV · Linux · браузер · Samsung TV · LG TV · Enigma2",
+        "tr": "Windows · Android · Android TV · Linux · tarayıcı · Samsung TV · LG TV · Enigma2",
+        "zh": "Windows · Android · Android TV · Linux · 网页版 · Samsung TV · LG TV · Enigma2"
       },
       "downloads": {
         "linux": "IPTV-Linux.AppImage",
@@ -3398,7 +3398,28 @@
         "https://pakersoft.com/img/iptv-original-f03.png",
         "https://pakersoft.com/img/iptv-original-f04.png",
         "https://pakersoft.com/img/iptv-original-f05.png"
-      ]
+      ],
+      "enigma2": {
+        "package": "enigma2-plugin-extensions-pakeriptv",
+        "folder": "PakerIPTV",
+        "file": "IPTV-Enigma2.ipk",
+        "description": {
+          "pl": "Telewizja z Twojej listy M3U: z adresu albo z pliku na pendrivie. Grupy, ulubione i szukanie, kanały zmieniasz strzałkami. Program nie zawiera kanałów.",
+          "en": "TV from your M3U list: from an address or a file on a USB stick. Groups, favourites and search, change channels with the arrows. No channels included.",
+          "de": "Fernsehen aus Ihrer M3U-Liste: per Adresse oder Datei auf dem USB-Stick. Gruppen, Favoriten, Suche, Umschalten mit den Pfeiltasten. Enthält keine Sender.",
+          "fr": "TV depuis votre liste M3U : adresse ou fichier sur clé USB. Groupes, favoris, recherche, zapping avec les flèches. Aucune chaîne fournie.",
+          "es": "TV desde tu lista M3U: por dirección o archivo en un USB. Grupos, favoritos y búsqueda; cambia de canal con las flechas. No incluye canales.",
+          "it": "TV dalla tua lista M3U: da indirizzo o file su chiavetta USB. Gruppi, preferiti, ricerca, cambio canale con le frecce. Non contiene canali.",
+          "pt": "TV da sua lista M3U: por endereço ou ficheiro numa pen USB. Grupos, favoritos e pesquisa; mude de canal com as setas. Não inclui canais.",
+          "nl": "Tv uit je M3U-lijst: via een adres of een bestand op USB. Groepen, favorieten en zoeken, zappen met de pijltjes. Bevat geen zenders.",
+          "cs": "Televize z vašeho seznamu M3U: z adresy nebo ze souboru na USB. Skupiny, oblíbené, hledání, přepínání šipkami. Neobsahuje kanály.",
+          "sk": "Televízia z vášho zoznamu M3U: z adresy alebo zo súboru na USB. Skupiny, obľúbené, hľadanie, prepínanie šípkami. Neobsahuje kanály.",
+          "uk": "ТБ з вашого списку M3U: з адреси або файлу на USB. Групи, улюблені, пошук, перемикання стрілками. Каналів програма не містить.",
+          "ru": "ТВ из вашего списка M3U: по адресу или из файла на USB. Группы, избранное, поиск, переключение стрелками. Каналов в программе нет.",
+          "tr": "M3U listenden TV: adresten veya USB’deki dosyadan. Gruplar, favoriler, arama; kanalı oklarla değiştir. Kanal içermez.",
+          "zh": "播放您的 M3U 列表：来自网址或 U 盘文件。支持分组、收藏和搜索，用方向键换台。程序不含频道。"
+        }
+      }
     },
     {
       "id": "radio",
@@ -3483,20 +3504,20 @@
         "zh": "选择国家、类型或输入电台名称即可收听。每个电台都显示台标，播放器显示正在播放的歌曲。收藏的电台会自动获取新地址。在 Android 上可后台播放并显示通知。支持 Windows、Android、Linux 和网页版。"
       },
       "platforms": {
-        "pl": "Windows · Android · Linux · przeglądarka · Samsung TV · LG TV",
-        "en": "Windows · Android · Linux · web · Samsung TV · LG TV",
-        "de": "Windows · Android · Linux · Web · Samsung TV · LG TV",
-        "fr": "Windows · Android · Linux · web · Samsung TV · LG TV",
-        "es": "Windows · Android · Linux · web · Samsung TV · LG TV",
-        "it": "Windows · Android · Linux · web · Samsung TV · LG TV",
-        "pt": "Windows · Android · Linux · web · Samsung TV · LG TV",
-        "nl": "Windows · Android · Linux · web · Samsung TV · LG TV",
-        "cs": "Windows · Android · Linux · prohlížeč · Samsung TV · LG TV",
-        "sk": "Windows · Android · Linux · prehliadač · Samsung TV · LG TV",
-        "uk": "Windows · Android · Linux · браузер · Samsung TV · LG TV",
-        "ru": "Windows · Android · Linux · браузер · Samsung TV · LG TV",
-        "tr": "Windows · Android · Linux · tarayıcı · Samsung TV · LG TV",
-        "zh": "Windows · Android · Linux · 网页版 · Samsung TV · LG TV"
+        "pl": "Windows · Android · Linux · przeglądarka · Samsung TV · LG TV · Enigma2",
+        "en": "Windows · Android · Linux · web · Samsung TV · LG TV · Enigma2",
+        "de": "Windows · Android · Linux · Web · Samsung TV · LG TV · Enigma2",
+        "fr": "Windows · Android · Linux · web · Samsung TV · LG TV · Enigma2",
+        "es": "Windows · Android · Linux · web · Samsung TV · LG TV · Enigma2",
+        "it": "Windows · Android · Linux · web · Samsung TV · LG TV · Enigma2",
+        "pt": "Windows · Android · Linux · web · Samsung TV · LG TV · Enigma2",
+        "nl": "Windows · Android · Linux · web · Samsung TV · LG TV · Enigma2",
+        "cs": "Windows · Android · Linux · prohlížeč · Samsung TV · LG TV · Enigma2",
+        "sk": "Windows · Android · Linux · prehliadač · Samsung TV · LG TV · Enigma2",
+        "uk": "Windows · Android · Linux · браузер · Samsung TV · LG TV · Enigma2",
+        "ru": "Windows · Android · Linux · браузер · Samsung TV · LG TV · Enigma2",
+        "tr": "Windows · Android · Linux · tarayıcı · Samsung TV · LG TV · Enigma2",
+        "zh": "Windows · Android · Linux · 网页版 · Samsung TV · LG TV · Enigma2"
       },
       "downloads": {
         "linux": "Radio-Linux.AppImage",
@@ -3512,7 +3533,28 @@
         "https://pakersoft.com/img/radio-original-f03.png",
         "https://pakersoft.com/img/radio-original-f04.png",
         "https://pakersoft.com/img/radio-original-f05.png"
-      ]
+      ],
+      "enigma2": {
+        "package": "enigma2-plugin-extensions-pakerradio",
+        "folder": "PakerRadio",
+        "file": "Radio-Enigma2.ipk",
+        "description": {
+          "pl": "Stacje radiowe z Twojego kraju i ze świata: wyszukiwanie, ulubione i własne listy M3U. Po wyjściu wraca poprzedni kanał.",
+          "en": "Radio stations from your country and the world: search, favourites and your own M3U lists. The previous channel returns when you exit.",
+          "de": "Radiosender aus Ihrem Land und der Welt: Suche, Favoriten und eigene M3U-Listen. Beim Beenden kehrt der vorige Sender zurück.",
+          "fr": "Radios de votre pays et du monde : recherche, favoris et vos listes M3U. La chaîne précédente revient à la sortie.",
+          "es": "Emisoras de tu país y del mundo: búsqueda, favoritos y tus listas M3U. Al salir vuelve el canal anterior.",
+          "it": "Stazioni del tuo Paese e del mondo: ricerca, preferiti e liste M3U personali. All’uscita torna il canale precedente.",
+          "pt": "Estações do seu país e do mundo: pesquisa, favoritos e listas M3U próprias. Ao sair volta o canal anterior.",
+          "nl": "Zenders uit je land en de wereld: zoeken, favorieten en eigen M3U-lijsten. Bij afsluiten keert de vorige zender terug.",
+          "cs": "Stanice z vaší země i ze světa: hledání, oblíbené a vlastní seznamy M3U. Po ukončení se vrátí předchozí kanál.",
+          "sk": "Stanice z vašej krajiny aj zo sveta: hľadanie, obľúbené a vlastné zoznamy M3U. Po ukončení sa vráti predchádzajúci kanál.",
+          "uk": "Станції вашої країни та світу: пошук, улюблені й власні списки M3U. Після виходу повертається попередній канал.",
+          "ru": "Станции вашей страны и мира: поиск, избранное и свои списки M3U. После выхода возвращается прежний канал.",
+          "tr": "Ülkenden ve dünyadan istasyonlar: arama, favoriler ve kendi M3U listelerin. Çıkınca önceki kanal geri gelir.",
+          "zh": "本国与世界各地电台：搜索、收藏和自己的 M3U 列表。退出后恢复之前的频道。"
+        }
+      }
     },
     {
       "id": "tv-samsung-lg",
@@ -3797,20 +3839,20 @@
         "zh": "Windows 本地播放器无需登录即可离线运行。用户可在 Windows 设置中选择文件关联。不保证播放受保护的光盘；CI 未测试实体 CD/DVD。桌面在线模式提供可开关的广告请求过滤功能，但不保证屏蔽所有 YouTube 广告。"
       },
       "platforms": {
-        "pl": "Windows · Android · Linux · przeglądarka · Samsung TV · LG TV",
-        "en": "Windows · Android · Linux · web · Samsung TV · LG TV",
-        "de": "Windows · Android · Linux · Browser · Samsung TV · LG TV",
-        "fr": "Windows · Android · Linux · navigateur · Samsung TV · LG TV",
-        "es": "Windows · Android · Linux · navegador · Samsung TV · LG TV",
-        "it": "Windows · Android · Linux · browser · Samsung TV · LG TV",
-        "pt": "Windows · Android · Linux · navegador · Samsung TV · LG TV",
-        "nl": "Windows · Android · Linux · browser · Samsung TV · LG TV",
-        "cs": "Windows · Android · Linux · prohlížeč · Samsung TV · LG TV",
-        "sk": "Windows · Android · Linux · prehliadač · Samsung TV · LG TV",
-        "uk": "Windows · Android · Linux · браузер · Samsung TV · LG TV",
-        "ru": "Windows · Android · Linux · браузер · Samsung TV · LG TV",
-        "tr": "Windows · Android · Linux · tarayıcı · Samsung TV · LG TV",
-        "zh": "Windows · Android · Linux · 浏览器 · Samsung TV · LG TV"
+        "pl": "Windows · Android · Linux · przeglądarka · Samsung TV · LG TV · Enigma2",
+        "en": "Windows · Android · Linux · web · Samsung TV · LG TV · Enigma2",
+        "de": "Windows · Android · Linux · Browser · Samsung TV · LG TV · Enigma2",
+        "fr": "Windows · Android · Linux · navigateur · Samsung TV · LG TV · Enigma2",
+        "es": "Windows · Android · Linux · navegador · Samsung TV · LG TV · Enigma2",
+        "it": "Windows · Android · Linux · browser · Samsung TV · LG TV · Enigma2",
+        "pt": "Windows · Android · Linux · navegador · Samsung TV · LG TV · Enigma2",
+        "nl": "Windows · Android · Linux · browser · Samsung TV · LG TV · Enigma2",
+        "cs": "Windows · Android · Linux · prohlížeč · Samsung TV · LG TV · Enigma2",
+        "sk": "Windows · Android · Linux · prehliadač · Samsung TV · LG TV · Enigma2",
+        "uk": "Windows · Android · Linux · браузер · Samsung TV · LG TV · Enigma2",
+        "ru": "Windows · Android · Linux · браузер · Samsung TV · LG TV · Enigma2",
+        "tr": "Windows · Android · Linux · tarayıcı · Samsung TV · LG TV · Enigma2",
+        "zh": "Windows · Android · Linux · 浏览器 · Samsung TV · LG TV · Enigma2"
       },
       "guide": "https://pakersoft.com/pomoc/?app=video",
       "repo": "jkusa87-art/Video-by-Paker",
@@ -3843,7 +3885,28 @@
         "https://pakersoft.com/img/video-original-f03.png",
         "https://pakersoft.com/img/video-original-f04.png",
         "https://pakersoft.com/img/video-original-f05.png"
-      ]
+      ],
+      "enigma2": {
+        "package": "enigma2-plugin-extensions-pakervideo",
+        "folder": "PakerVideo",
+        "file": "Video-Enigma2.ipk",
+        "description": {
+          "pl": "Filmy i muzyka z dysku, pendrive’a i zasobów sieciowych dekodera, ulubione i odtwarzanie adresu z internetu. Na dekoderze nie ma YouTube, Netflixa ani innych serwisów.",
+          "en": "Videos and music from disk, USB and the receiver’s network shares, favourites and playing an internet address. YouTube, Netflix and other services are not available on the receiver.",
+          "de": "Filme und Musik von Festplatte, USB und Netzwerkfreigaben, Favoriten und Wiedergabe einer Internetadresse. YouTube, Netflix und andere Dienste gibt es auf dem Receiver nicht.",
+          "fr": "Vidéos et musique du disque, de l’USB et des partages réseau, favoris et lecture d’une adresse Internet. YouTube, Netflix et les autres services ne sont pas disponibles sur le décodeur.",
+          "es": "Vídeos y música del disco, USB y carpetas de red, favoritos y reproducción de una dirección de internet. En el receptor no hay YouTube, Netflix ni otros servicios.",
+          "it": "Video e musica da disco, USB e cartelle di rete, preferiti e riproduzione di un indirizzo internet. Sul decoder non ci sono YouTube, Netflix e altri servizi.",
+          "pt": "Vídeos e música do disco, USB e pastas de rede, favoritos e reprodução de um endereço da internet. No recetor não há YouTube, Netflix nem outros serviços.",
+          "nl": "Video’s en muziek van schijf, USB en netwerkmappen, favorieten en een internetadres afspelen. YouTube, Netflix en andere diensten zijn er niet op de ontvanger.",
+          "cs": "Filmy a hudba z disku, USB a síťových složek, oblíbené a přehrání internetové adresy. YouTube, Netflix ani jiné služby na přijímači nejsou.",
+          "sk": "Filmy a hudba z disku, USB a sieťových priečinkov, obľúbené a prehranie internetovej adresy. YouTube, Netflix ani iné služby na prijímači nie sú.",
+          "uk": "Відео й музика з диска, USB і мережевих папок, улюблені та відтворення адреси з інтернету. YouTube, Netflix та інших сервісів на ресивері немає.",
+          "ru": "Видео и музыка с диска, USB и сетевых папок, избранное и воспроизведение адреса из интернета. YouTube, Netflix и других сервисов на ресивере нет.",
+          "tr": "Disk, USB ve ağ klasörlerinden video ve müzik, favoriler ve internet adresi oynatma. Alıcıda YouTube, Netflix ve diğer hizmetler yoktur.",
+          "zh": "播放硬盘、U 盘和网络共享中的视频与音乐，支持收藏和网络地址。接收机上没有 YouTube、Netflix 等服务。"
+        }
+      }
     },
     {
       "id": "audio-discs",
