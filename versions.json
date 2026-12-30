@@ -339,9 +339,9 @@
    }
   },
   "start-menu": {
-   "version": "0.9.0",
+   "version": "0.10.0",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Start-Menu-by-Paker/releases/download/v0.9.0/MenuStart-Windows.exe"
+    "windows": "https://github.com/jkusa87-art/Start-Menu-by-Paker/releases/download/v0.10.0/MenuStart-Windows.exe"
    }
   },
   "system-repair": {
@@ -351,9 +351,9 @@
    }
   },
   "taskbar": {
-   "version": "0.7.0",
+   "version": "0.10.0",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Taskbar-by-Paker/releases/download/v0.7.0/Taskbar-Windows.exe"
+    "windows": "https://github.com/jkusa87-art/Start-Menu-by-Paker/releases/download/v0.10.0/MenuStart-Windows.exe"
    }
   },
   "termo-s0-40": {
