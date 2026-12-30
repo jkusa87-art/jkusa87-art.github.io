@@ -109,6 +109,7 @@
 + Gładzik, klawiatura i pilot do prezentacji. | Touchpad, keyboard and presentation remote.
 + Drugi monitor albo pad do gier. | A second monitor or a gamepad.
 + Ekran telefonu w oknie na komputerze: sterujesz nim myszą i klawiaturą, kablem albo przez Wi-Fi. | The phone screen in a window on the computer: control it with mouse and keyboard, over a cable or Wi-Fi.
++ Powiadomienia z telefonu w rogu ekranu komputera, z ukrytymi kodami i treścią z banków. | Phone notifications in the corner of the computer screen, with codes and banking content hidden.
 + Wspólny schowek oraz skaner dokumentów i kodów. | A shared clipboard and a scanner for documents and codes.
 ! Program instalujesz na komputerze i na telefonie. Oba muszą być w tej samej sieci Wi-Fi albo połączone kablem. | Install it on both the computer and the phone. They must share a Wi-Fi network or a cable.
 ! Żeby inne programy widziały mikrofon telefonu, potrzebny jest darmowy VB-CABLE. | Other programs need the free VB-CABLE to see the phone’s microphone.
