@@ -49,7 +49,7 @@ function tabOf(id){ return id==='biuro'?'biurowe':id; }   // stary adres kategor
 var SYSTEMS=['windows','linux','android','tv','enigma2','web'];
 function systemName(s){ return {windows:'Windows',linux:'Linux',android:t('sysPhone'),tv:t('sysTv'),enigma2:t('sysEnigma'),web:t('sysWeb')}[s]; }
 /* ikona systemu; animacja rusza po najechaniu, zaznaczeniu pilotem albo klawiaturą i po wybraniu */
-function systemIcon(s,host){ var i=el('img'), still=here+'img/systemy/'+s+'.png', stop=function(){ if(i.src!==still) i.src=still; }, go=function(){ i.src=here+'img/systemy/'+s+'-anim.webp'; };
+function systemIcon(s,host){ var i=el('img'), still=here+'img/systemy/'+s+'.png?v=2', stop=function(){ if(i.src!==still) i.src=still; }, go=function(){ i.src=here+'img/systemy/'+s+'-anim.webp?v=2'; };
   i.src=still; i.alt='';
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){ host.addEventListener('mouseenter',go); host.addEventListener('mouseleave',stop); host.addEventListener('focus',go); host.addEventListener('blur',stop); i.addEventListener('error',stop); }
   return i; }

@@ -54,7 +54,7 @@ footer .wrap{display:flex;gap:8px 24px;flex-wrap:wrap}footer strong{margin-right
 /* zakładki według urządzenia */
 .systems{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:18px}
 .systems a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:104px;padding:14px 10px;border:2px solid var(--line);border-radius:14px;background:var(--card);font-weight:650;line-height:1.25;text-align:center}
-.systems .pic{display:grid;place-items:center;height:56px;width:100%}.systems .pic img{max-width:min(118px,100%);max-height:56px;transition:transform .2s}.systems a:hover .pic img,.systems a[aria-current=true] .pic img{transform:scale(1.06)}.systems a:hover{border-color:var(--brand)}
+.systems .pic{display:grid;place-items:center;height:62px;width:100%}.systems .pic img{max-width:min(118px,100%);max-height:62px;transition:transform .2s}.systems a:hover .pic img,.systems a[aria-current=true] .pic img{transform:scale(1.06)}.systems a:hover{border-color:var(--brand)}
 .systems a[aria-current=true]{border-color:var(--brand);background:var(--warm);color:var(--accent)}
 .systems+div .mgr{margin:0 0 26px;flex-wrap:wrap}.mgr .how{flex-basis:100%;margin:0}.how li{margin-bottom:10px}
 .cmd{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}.cmd code{flex:1;min-width:0;padding:12px 14px;border-radius:9px;background:var(--bg);border:1px solid var(--line);font-size:14px;overflow-wrap:anywhere}
@@ -107,5 +107,5 @@ body.desk{height:100dvh;display:flex;flex-direction:column;overflow:hidden;backg
 dialog{width:min(1000px,94vw);height:min(720px,88dvh);border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);padding:0}dialog::backdrop{background:#0007}
 dialog[open]{display:flex;flex-direction:column}dialog header{display:flex;align-items:center;justify-content:space-between;padding:12px 12px 0 22px}dialog h2{margin:0;font-size:21px}
 @media(max-width:1060px){.systems{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:620px){.systems{gap:8px}.systems a{min-height:84px;padding:10px 4px;font-size:13.5px;gap:6px}.systems .pic{height:44px}.systems .pic img{max-width:min(92px,100%);max-height:44px}
+@media(max-width:620px){.systems{gap:8px}.systems a{min-height:84px;padding:10px 4px;font-size:13.5px;gap:6px}.systems .pic{height:48px}.systems .pic img{max-width:min(92px,100%);max-height:48px}
  .groups .tile{min-height:104px;padding:14px 16px;gap:14px}.groups .tile img{width:68px;height:68px}.groups .tile strong{font-size:18px}.mgr .acts .btn{flex:1}}
