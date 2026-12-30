@@ -2,10 +2,10 @@
  "format": 1,
  "apps": {
   "audio-discs": {
-   "version": "1.7.18",
+   "version": "1.7.19",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Audio-Discs-by-Paker/releases/download/v1.7.18/Audio-Discs-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Audio-Discs-by-Paker/releases/download/v1.7.18/Audio-Discs-Android.apk"
+    "windows": "https://github.com/jkusa87-art/Audio-Discs-by-Paker/releases/download/v1.7.19/Audio-Discs-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Audio-Discs-by-Paker/releases/download/v1.7.19/Audio-Discs-Android.apk"
    }
   },
   "backup": {
@@ -116,12 +116,12 @@
    }
   },
   "imei": {
-   "version": "1.2.24",
+   "version": "1.3.0",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/IMEI-by-Paker/releases/download/v1.2.24/IMEI-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/IMEI-by-Paker/releases/download/v1.2.24/IMEI-Windows.exe",
-    "android": "https://github.com/jkusa87-art/IMEI-by-Paker/releases/download/v1.2.24/IMEI-Android.apk",
-    "linux": "https://github.com/jkusa87-art/IMEI-by-Paker/releases/download/v1.2.24/IMEI-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/IMEI-by-Paker/releases/download/v1.3.0/IMEI-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/IMEI-by-Paker/releases/download/v1.3.0/IMEI-Windows.exe",
+    "android": "https://github.com/jkusa87-art/IMEI-by-Paker/releases/download/v1.3.0/IMEI-Android.apk",
+    "linux": "https://github.com/jkusa87-art/IMEI-by-Paker/releases/download/v1.3.0/IMEI-Linux.AppImage"
    }
   },
   "invoices": {
@@ -139,12 +139,12 @@
    }
   },
   "iptv": {
-   "version": "2.15.0",
+   "version": "2.15.1",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.15.0/IPTV-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.15.0/IPTV-Windows.exe",
-    "android": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.15.0/IPTV-Android.apk",
-    "linux": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.15.0/IPTV-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.15.1/IPTV-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.15.1/IPTV-Windows.exe",
+    "android": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.15.1/IPTV-Android.apk",
+    "linux": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.15.1/IPTV-Linux.AppImage"
    }
   },
   "keyboard": {
@@ -185,11 +185,11 @@
    }
   },
   "music": {
-   "version": "0.5.18",
+   "version": "0.5.19",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Music-by-Paker/releases/download/v0.5.18/Music-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Music-by-Paker/releases/download/v0.5.18/Music-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Music-by-Paker/releases/download/v0.5.18/Music-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/Music-by-Paker/releases/download/v0.5.19/Music-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Music-by-Paker/releases/download/v0.5.19/Music-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Music-by-Paker/releases/download/v0.5.19/Music-Linux.AppImage"
    }
   },
   "notepad": {
@@ -202,12 +202,12 @@
    }
   },
   "office": {
-   "version": "0.65.52",
+   "version": "0.65.56",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.52/Office-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.52/Office-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.52/Office-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.52/Office-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.56/Office-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.56/Office-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.56/Office-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.56/Office-Linux.AppImage"
    }
   },
   "paker": {
@@ -251,18 +251,18 @@
    }
   },
   "phone-link": {
-   "version": "0.13.0",
+   "version": "0.13.1",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Phone-Link-by-Paker/releases/download/v0.13.0/Phone-Link-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Phone-Link-by-Paker/releases/download/v0.13.0/Phone-Link-Android.apk"
+    "windows": "https://github.com/jkusa87-art/Phone-Link-by-Paker/releases/download/v0.13.1/Phone-Link-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Phone-Link-by-Paker/releases/download/v0.13.1/Phone-Link-Android.apk"
    }
   },
   "photo": {
-   "version": "2.0.19",
+   "version": "2.0.20",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Photo-by-Paker/releases/download/v2.0.19/Photo-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Photo-by-Paker/releases/download/v2.0.19/Photo-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Photo-by-Paker/releases/download/v2.0.19/Photo-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/Photo-by-Paker/releases/download/v2.0.20/Photo-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Photo-by-Paker/releases/download/v2.0.20/Photo-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Photo-by-Paker/releases/download/v2.0.20/Photo-Linux.AppImage"
    }
   },
   "print-to-pdf": {
@@ -288,29 +288,29 @@
    }
   },
   "radio": {
-   "version": "1.9.52",
+   "version": "1.9.54",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.52/Radio-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.52/Radio-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.52/Radio-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.52/Radio-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.54/Radio-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.54/Radio-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.54/Radio-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.54/Radio-Linux.AppImage"
    }
   },
   "recorder": {
-   "version": "1.1.18",
+   "version": "1.1.19",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/download/v1.1.18/Recorder-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/download/v1.1.18/Recorder-Android-Paker.apk",
-    "linux": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/download/v1.1.18/Recorder-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/download/v1.1.19/Recorder-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/download/v1.1.19/Recorder-Android-Paker.apk",
+    "linux": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/download/v1.1.19/Recorder-Linux.AppImage"
    }
   },
   "remote": {
-   "version": "1.9.6",
+   "version": "1.9.7",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.6/Remote-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.6/Remote-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.6/Remote-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.6/Remote-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.7/Remote-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.7/Remote-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.7/Remote-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.7/Remote-Linux.AppImage"
    }
   },
   "scan": {
@@ -364,11 +364,11 @@
    }
   },
   "video": {
-   "version": "2.1.20",
+   "version": "2.1.21",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Video-by-Paker/releases/download/v2.1.20/Video-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Video-by-Paker/releases/download/v2.1.20/Video-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Video-by-Paker/releases/download/v2.1.20/Video-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/Video-by-Paker/releases/download/v2.1.21/Video-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Video-by-Paker/releases/download/v2.1.21/Video-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Video-by-Paker/releases/download/v2.1.21/Video-Linux.AppImage"
    }
   },
   "web-browser": {
