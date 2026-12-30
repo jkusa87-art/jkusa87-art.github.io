@@ -325,5 +325,6 @@
 "Records measurements and marks what differs from a good board.": "Registreert metingen en markeert wat verschilt van een goed board.",
 "Guides you through a repair step by step: what to measure and what the result means.": "Leidt u stap voor stap door een reparatie: wat u moet meten en wat het resultaat betekent.",
 "Searches your own library of schematics from a folder or GitHub.": "Doorzoekt uw eigen bibliotheek met schema's vanuit een map of GitHub.",
-"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "De ingebouwde catalogus heeft alleen open-licentie projecten. Versleutelde FZ- en XZZ-bestanden hebben uw eigen sleutel nodig."
+"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "De ingebouwde catalogus heeft alleen open-licentie projecten. Versleutelde FZ- en XZZ-bestanden hebben uw eigen sleutel nodig.",
+"From Android 15, the system itself hides some codes in notifications. You will see them only on the phone.": "Vanaf Android 15 verbergt het systeem zelf sommige codes in meldingen. U ziet ze alleen op de telefoon."
 }

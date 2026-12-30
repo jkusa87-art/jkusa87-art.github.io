@@ -325,5 +325,6 @@
 "Records measurements and marks what differs from a good board.": "记录测量和标记什么不同于一个良好的板.",
 "Guides you through a repair step by step: what to measure and what the result means.": "逐步指导您完成维修：测量什么以及结果意味着什么。",
 "Searches your own library of schematics from a folder or GitHub.": "从文件夹或 GitHub 搜索您自己的原理图库。",
-"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "内置目录只包含开放许可项目。加密的 FZ 和 XZZ 文件需要您自己的密钥。"
+"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "内置目录只包含开放许可项目。加密的 FZ 和 XZZ 文件需要您自己的密钥。",
+"From Android 15, the system itself hides some codes in notifications. You will see them only on the phone.": "从 Android 15 开始，通知中的部分验证码由系统自身隐藏，只能在手机上查看。"
 }

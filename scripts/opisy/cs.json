@@ -325,5 +325,6 @@
 "Records measurements and marks what differs from a good board.": "Zaznamenává měření a označuje, čím se liší od dobré desky.",
 "Guides you through a repair step by step: what to measure and what the result means.": "Provede vás opravou krok za krokem: co měřit a co výsledek znamená.",
 "Searches your own library of schematics from a folder or GitHub.": "Prohledá vaši vlastní knihovnu schémat ze složky nebo GitHub.",
-"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "Vestavěný katalog obsahuje pouze projekty s otevřenou licencí. Šifrované soubory FZ a XZZ potřebují vlastní klíč."
+"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "Vestavěný katalog obsahuje pouze projekty s otevřenou licencí. Šifrované soubory FZ a XZZ potřebují vlastní klíč.",
+"From Android 15, the system itself hides some codes in notifications. You will see them only on the phone.": "Od Androidu 15 některé kódy v oznámeních skrývá sám systém. Uvidíte je jen v telefonu."
 }

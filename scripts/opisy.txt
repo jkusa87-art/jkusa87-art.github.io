@@ -114,6 +114,7 @@
 ! Program instalujesz na komputerze i na telefonie. Oba muszą być w tej samej sieci Wi-Fi albo połączone kablem. | Install it on both the computer and the phone. They must share a Wi-Fi network or a cable.
 ! Żeby inne programy widziały mikrofon telefonu, potrzebny jest darmowy VB-CABLE. | Other programs need the free VB-CABLE to see the phone’s microphone.
 ! Okno z ekranem telefonu wymaga włączenia w telefonie debugowania USB. Aplikacje bankowe i chronione filmy mogą być w nim czarne. | The phone screen window needs USB debugging turned on in the phone. Banking apps and protected films may be black in it.
+! Od Androida 15 część kodów w powiadomieniach ukrywa sam system. Zobaczysz je tylko na telefonie. | From Android 15, the system itself hides some codes in notifications. You will see them only on the phone.
 ## messengers
 + WhatsApp, Messenger, Telegram, Discord, Gadu-Gadu, Instagram, Slack, Teams i inne w jednym oknie. | WhatsApp, Messenger, Telegram, Discord, Gadu-Gadu, Instagram, Slack, Teams and more in one window.
 + Od 1 do 4 rozmów obok siebie i kilka kont tego samego komunikatora. | One to four chats side by side and several accounts for the same service.

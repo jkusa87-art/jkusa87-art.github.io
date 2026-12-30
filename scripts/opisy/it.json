@@ -325,5 +325,6 @@
 "Records measurements and marks what differs from a good board.": "Registra le misure e segna ciò che differisce da una buona tavola.",
 "Guides you through a repair step by step: what to measure and what the result means.": "Ti guida passo dopo passo attraverso una riparazione: cosa misurare e cosa significa il risultato.",
 "Searches your own library of schematics from a folder or GitHub.": "Cerca la propria libreria di schemi da una cartella o GitHub.",
-"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "Il catalogo incorporato ha solo progetti con licenza aperta. I file crittografati FZ e XZZ richiedono la propria chiave."
+"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "Il catalogo incorporato ha solo progetti con licenza aperta. I file crittografati FZ e XZZ richiedono la propria chiave.",
+"From Android 15, the system itself hides some codes in notifications. You will see them only on the phone.": "Da Android 15 è il sistema stesso a nascondere alcuni codici nelle notifiche. Li vedrai solo sul telefono."
 }
