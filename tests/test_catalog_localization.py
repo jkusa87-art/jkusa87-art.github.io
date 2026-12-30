@@ -104,7 +104,8 @@ class LocalizedCatalogTests(unittest.TestCase):
         data = json.loads((root / "apps.json").read_text(encoding="utf-8"))
         allowed = {"backup", "speedtest", "monitor", "downloads", "cad", "notepad", "books", "termo-s0-40",
                    "audio-discs", "music", "video", "iptv", "tv-samsung-lg", "radio", "photo", "recorder",
-                   "security", "phone-backup", "imei"}
+                   "security", "phone-backup", "imei",
+                   "mail", "web-browser", "messengers", "phone-link"}
         self.assertEqual(allowed, {app["id"] for app in data["apps"] if app.get("animFrames")})
         for app in data["apps"]:
             if app["id"] not in allowed:

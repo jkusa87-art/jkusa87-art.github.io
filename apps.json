@@ -1519,8 +1519,8 @@
       "silentArgs": "/S",
       "uninstallKey": "PakerWebBrowser",
       "exe": "Web Browser by Paker.exe",
-      "icon": "https://pakersoft.com/img/web-browser.png",
-      "anim": "https://pakersoft.com/img/web-browser-anim.webp",
+      "icon": "https://pakersoft.com/img/web-browser-original-f01.png",
+      "anim": "https://pakersoft.com/img/web-browser-original-anim.webp",
       "page": "https://pakersoft.com/",
       "category": "narzedzia",
       "section": "siec",
@@ -1567,7 +1567,14 @@
         "package": "io.github.jkusa87art.webbrowser",
         "asset": "Web-Browser-Android.apk"
       },
-      "hue": 205
+      "hue": 205,
+      "animFrames": [
+        "https://pakersoft.com/img/web-browser-original-f01.png",
+        "https://pakersoft.com/img/web-browser-original-f02.png",
+        "https://pakersoft.com/img/web-browser-original-f03.png",
+        "https://pakersoft.com/img/web-browser-original-f04.png",
+        "https://pakersoft.com/img/web-browser-original-f05.png"
+      ]
     },
     {
       "id": "mail",
@@ -1627,8 +1634,8 @@
       "silentArgs": "/S",
       "uninstallKey": "PakerMail",
       "exe": "Mail by Paker.exe",
-      "icon": "https://pakersoft.com/img/mail.png",
-      "anim": "https://pakersoft.com/img/mail-anim.webp",
+      "icon": "https://pakersoft.com/img/mail-original-f01.png",
+      "anim": "https://pakersoft.com/img/mail-original-anim.webp",
       "page": "https://pakersoft.com/",
       "category": "narzedzia",
       "android": {
@@ -1672,7 +1679,14 @@
         "linux": "Mail-Linux.AppImage"
       },
       "privacy": "https://github.com/jkusa87-art/Mail-by-Paker/blob/main/PRIVACY.md",
-      "hue": 25
+      "hue": 25,
+      "animFrames": [
+        "https://pakersoft.com/img/mail-original-f01.png",
+        "https://pakersoft.com/img/mail-original-f02.png",
+        "https://pakersoft.com/img/mail-original-f03.png",
+        "https://pakersoft.com/img/mail-original-f04.png",
+        "https://pakersoft.com/img/mail-original-f05.png"
+      ]
     },
     {
       "id": "phone-link",
@@ -1732,8 +1746,8 @@
       "silentArgs": "/S",
       "uninstallKey": "PakerPhoneLink",
       "exe": "Phone as USB Drive by Paker.exe",
-      "icon": "https://pakersoft.com/img/phone-link.png",
-      "anim": "https://pakersoft.com/img/phone-link-anim.webp",
+      "icon": "https://pakersoft.com/img/phone-link-original-f01.png",
+      "anim": "https://pakersoft.com/img/phone-link-original-anim.webp",
       "page": "https://pakersoft.com/",
       "category": "narzedzia",
       "section": "siec",
@@ -1774,7 +1788,14 @@
         "zh": "Windows 10 / 11 · Android"
       },
       "privacy": "https://github.com/jkusa87-art/Phone-Link-by-Paker/blob/main/PRIVACY.md",
-      "hue": 215
+      "hue": 215,
+      "animFrames": [
+        "https://pakersoft.com/img/phone-link-original-f01.png",
+        "https://pakersoft.com/img/phone-link-original-f02.png",
+        "https://pakersoft.com/img/phone-link-original-f03.png",
+        "https://pakersoft.com/img/phone-link-original-f04.png",
+        "https://pakersoft.com/img/phone-link-original-f05.png"
+      ]
     },
     {
       "id": "messengers",
@@ -1834,8 +1855,8 @@
       "silentArgs": "/S",
       "uninstallKey": "PakerKomunikatory",
       "exe": "Komunikatory by Paker.exe",
-      "icon": "https://pakersoft.com/img/messengers.png?v=5",
-      "anim": "https://pakersoft.com/img/messengers-anim.webp?v=5",
+      "icon": "https://pakersoft.com/img/messengers-original-f01.png",
+      "anim": "https://pakersoft.com/img/messengers-original-anim.webp",
       "page": "https://pakersoft.com/",
       "category": "narzedzia",
       "section": "siec",
@@ -1875,7 +1896,14 @@
         "linux": "Komunikatory-Linux.AppImage"
       },
       "privacy": "https://github.com/jkusa87-art/Komunikatory-by-Paker/blob/main/PRIVACY.md",
-      "hue": 185
+      "hue": 185,
+      "animFrames": [
+        "https://pakersoft.com/img/messengers-original-f01.png",
+        "https://pakersoft.com/img/messengers-original-f02.png",
+        "https://pakersoft.com/img/messengers-original-f03.png",
+        "https://pakersoft.com/img/messengers-original-f04.png",
+        "https://pakersoft.com/img/messengers-original-f05.png"
+      ]
     },
     {
       "id": "keyboard",

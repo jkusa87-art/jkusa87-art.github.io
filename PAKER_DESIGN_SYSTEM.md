@@ -16,3 +16,5 @@ Mapowanie wizualne dostarczonych folderów: audio_i_plyty → TV Samsung/LG, cal
 Zdjęcia i nagrywanie ekranu: dwa zestawy właściciela, poprawne mapowanie wizualne, 5 klatek PNG 384 × 384 RGBA, animacja WebP lossless 5 × 200 ms, jeden przebieg. Pierwsza klatka jako ikona; zachowano poprzednie adresy grafik.
 
 Ochrona AI, Kopia telefonu oraz Sprawdź IMEI i numer seryjny (30.12.2026): trzy zestawy właściciela, nazwy folderów zgodne z zawartością, bez retuszu. 5 klatek PNG 384 × 384 RGBA, WebP lossless 5 × 200 ms, jeden przebieg; pierwsza klatka jako ikona, dawne adresy grafik też pokazują nowe ikony.
+
+Bezpieczna Poczta, Bezpieczna Przeglądarka, Bezpieczne Komunikatory, Telefon jako Pendrive, Kamera i Mikrofon oraz nowe wersje grafik Pobieranie i Torrent i Speedtest (30.12.2026): sześć zestawów właściciela, bez retuszu, w tym samym formacie co wyżej. Dawne adresy grafik też pokazują nowe ikony.
