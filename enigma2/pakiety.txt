@@ -1,4 +1,4 @@
-manager https://pakersoft.com/enigma2/Paker-Menedzer-Enigma2.ipk?v=0.1.2-8e300cd0 8e300cd0d7aec62a74e80c5bda967c39d10ff2a11a13b955fbabd8b9a4a20540
+manager https://pakersoft.com/enigma2/Paker-Menedzer-Enigma2.ipk?v=0.1.3-0cecb42a 0cecb42a2023efc642946af88190dd00c08aceaf0c046f6b45bbc3baab1e0d3c
 ip-scanner https://pakersoft.com/enigma2/IPScanner-Enigma2.ipk?v=0.2.1-d5c74cc2 d5c74cc25cd3e1b5df6a095e7af8273ad47fe8061c3029e78dd7782e3ed9913f
 remote https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.9/Remote-Enigma2.ipk 0142ce7b5d5010d12589ce6e2972370676bab648387b3f6899b977ae5b65fb9a
 iptv https://pakersoft.com/enigma2/IPTV-Enigma2.ipk?v=0.3.2-518f931a 518f931a5bfedbb60c01fb96a86baf336f9f218f0291e90c756d48b77f918cbd

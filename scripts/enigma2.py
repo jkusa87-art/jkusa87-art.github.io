@@ -47,6 +47,19 @@ def released(repo, asset):
     raise ValueError(f"{repo}: brak pliku {asset} w najnowszym wydaniu")
 
 
+PANEL = (0x18, 0x26, 0x36, 255)   # tło listy w menedżerze (shared/paker.py)
+
+
+def solid(image):
+    """Każdy punkt w pełni kryjący albo pusty. Część dekoderów (np. HiSilicon) przepisuje półprzezroczyste punkty wprost
+    na ekran i w tych miejscach prześwituje telewizja."""
+    from PIL import Image
+    mask = image.getchannel("A").point(lambda a: 255 if a >= 128 else 0)
+    out = Image.new("RGBA", image.size)
+    out.paste(Image.alpha_composite(Image.new("RGBA", image.size, PANEL), image), (0, 0), mask)
+    return out
+
+
 def icons(app):
     """SD, HD i Full HD: stare dekodery nie skalują obrazków na liście."""
     from PIL import Image
@@ -54,7 +67,7 @@ def icons(app):
     image, out = Image.open(path).convert("RGBA"), {}
     for size in (32, 56, 84):
         raw = io.BytesIO()
-        image.resize((size, size), Image.LANCZOS).save(raw, "PNG", optimize=True)
+        solid(image.resize((size, size), Image.LANCZOS)).save(raw, "PNG", optimize=True)
         out[str(size)] = base64.b64encode(raw.getvalue()).decode()
     return out
 
