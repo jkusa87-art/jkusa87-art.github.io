@@ -2880,7 +2880,7 @@
       "webOnly": true,
       "sitePage": true,
       "web": "https://pakersoft.com/ai-security/#windows",
-      "icon": "https://pakersoft.com/img/security.png",
+      "icon": "https://pakersoft.com/img/security-original-f01.png",
       "category": "narzedzia",
       "section": "bezpieczenstwo",
       "about": {
@@ -2915,8 +2915,15 @@
         "tr": "Windows · tarayıcı",
         "zh": "Windows · 网页版"
       },
-      "anim": "https://pakersoft.com/img/security-anim.webp",
-      "hue": 195
+      "anim": "https://pakersoft.com/img/security-original-anim.webp",
+      "hue": 195,
+      "animFrames": [
+        "https://pakersoft.com/img/security-original-f01.png",
+        "https://pakersoft.com/img/security-original-f02.png",
+        "https://pakersoft.com/img/security-original-f03.png",
+        "https://pakersoft.com/img/security-original-f04.png",
+        "https://pakersoft.com/img/security-original-f05.png"
+      ]
     },
     {
       "id": "phone-backup",
@@ -2977,7 +2984,7 @@
       "uninstallKey": "PakerPhoneBackup",
       "exe": "Phone Backup by Paker.exe",
       "web": "https://pakersoft.com/phone-backup/",
-      "icon": "https://jkusa87-art.github.io/img/phone-backup.png",
+      "icon": "https://pakersoft.com/img/phone-backup-original-f01.png",
       "category": "narzedzia",
       "android": {
         "package": "pl.paker.phonebackup",
@@ -2999,9 +3006,16 @@
         "tr": "Windows · Android · tarayıcı",
         "zh": "Windows · Android · 网页版"
       },
-      "anim": "https://jkusa87-art.github.io/img/phone-backup-anim.webp?v=2",
+      "anim": "https://pakersoft.com/img/phone-backup-original-anim.webp",
       "section": "bezpieczenstwo",
-      "hue": 205
+      "hue": 205,
+      "animFrames": [
+        "https://pakersoft.com/img/phone-backup-original-f01.png",
+        "https://pakersoft.com/img/phone-backup-original-f02.png",
+        "https://pakersoft.com/img/phone-backup-original-f03.png",
+        "https://pakersoft.com/img/phone-backup-original-f04.png",
+        "https://pakersoft.com/img/phone-backup-original-f05.png"
+      ]
     },
     {
       "id": "gamepad-calibration",
@@ -7759,8 +7773,8 @@
       "silentArgs": "/S",
       "uninstallKey": "PakerIMEI",
       "exe": "IMEI by Paker.exe",
-      "icon": "https://jkusa87-art.github.io/img/imei.png?v=2",
-      "anim": "https://jkusa87-art.github.io/img/imei-anim.webp?v=2",
+      "icon": "https://pakersoft.com/img/imei-original-f01.png",
+      "anim": "https://pakersoft.com/img/imei-original-anim.webp",
       "page": "https://pakersoft.com/IMEI-by-Paker/",
       "web": "https://pakersoft.com/IMEI-by-Paker/",
       "category": "narzedzia",
@@ -7769,7 +7783,14 @@
         "asset": "IMEI-Android.apk"
       },
       "section": "bezpieczenstwo",
-      "hue": 195
+      "hue": 195,
+      "animFrames": [
+        "https://pakersoft.com/img/imei-original-f01.png",
+        "https://pakersoft.com/img/imei-original-f02.png",
+        "https://pakersoft.com/img/imei-original-f03.png",
+        "https://pakersoft.com/img/imei-original-f04.png",
+        "https://pakersoft.com/img/imei-original-f05.png"
+      ]
     },
     {
       "id": "termo-s0-40",

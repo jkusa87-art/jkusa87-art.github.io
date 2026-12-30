@@ -14,3 +14,5 @@ Multimedia: Audio i Płyty, Cała Twoja Muzyka, Całe Twoje Wideo, IPTV, Program
 Mapowanie wizualne dostarczonych folderów: audio_i_plyty → TV Samsung/LG, cala_twoja_muzyka → Audio i Płyty, cale_twoje_wideo → Wideo, iptv → Radio, programy_na_tv_samsung_i_lg → IPTV, radio → Muzyka. Zweryfikowano wygląd ikon i podpisy banerów; nazwy folderów nie były zgodne z zawartością.
 
 Zdjęcia i nagrywanie ekranu: dwa zestawy właściciela, poprawne mapowanie wizualne, 5 klatek PNG 384 × 384 RGBA, animacja WebP lossless 5 × 200 ms, jeden przebieg. Pierwsza klatka jako ikona; zachowano poprzednie adresy grafik.
+
+Ochrona AI, Kopia telefonu oraz Sprawdź IMEI i numer seryjny (30.12.2026): trzy zestawy właściciela, nazwy folderów zgodne z zawartością, bez retuszu. 5 klatek PNG 384 × 384 RGBA, WebP lossless 5 × 200 ms, jeden przebieg; pierwsza klatka jako ikona, dawne adresy grafik też pokazują nowe ikony.
