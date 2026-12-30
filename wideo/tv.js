@@ -144,7 +144,7 @@ window.PakerVideoTv = function (C) {
     if (x.kind === 'mood') return `<div class="card mood" data-i="${i}" tabindex="0" style="--mc:${x.c}"><div class="th"><b>${esc(x.title)}</b></div></div>`;
     const pp = x.kind === 'video' ? C.posOf(x.id) : null;
     const badge = x.kind === 'video' ? (x.live ? `<i class="dur live">${esc(T('NA ŻYWO'))}</i>` : x.dur ? `<i class="dur">${esc(x.dur)}</i>` : '') : x.kind === 'playlist' ? `<i class="dur">${ICO.pl}${x.count != null ? ' ' + x.count : ''}</i>` : '';
-    return `<div class="card ${x.kind}" data-i="${i}" tabindex="0"><div class="th">${x.thumb ? `<img loading="lazy" src="${esc(x.thumb)}" alt="">` : ''}${badge}${pp ? `<i class="pg"><u style="width:${Math.min(100, Math.round(pp[0] / pp[1] * 100))}%"></u></i>` : ''}</div><b>${esc(x.title)}</b>${sub(x)}</div>`;
+    return `<div class="card ${x.kind}" data-i="${i}" tabindex="0"><div class="th">${x.thumb ? `<img loading="lazy" src="${esc(sharp(x.thumb))}" alt="">` : ''}${badge}${pp ? `<i class="pg"><u style="width:${Math.min(100, Math.round(pp[0] / pp[1] * 100))}%"></u></i>` : ''}</div><b>${esc(x.title)}</b>${sub(x)}</div>`;
   }
   /* muzyka: rzędy przewijane w bok, w każdym następne utwory grają z tego samego rzędu */
   function rows(g) {
@@ -207,6 +207,8 @@ window.PakerVideoTv = function (C) {
   let hideT, target = null, seekT, hideAt = 0;
   const P = () => C.player(), can = () => { const p = P(); return !!(p && p.getPlayerState); };
   const playing = () => { try { return can() && [1, 3].includes(P().getPlayerState()); } catch (e) { return false; } };
+  /* filmy zapamiętane wcześniej mają jeszcze adresy najmniejszych miniatur */
+  function sharp(u) { return String(u).replace(/(ytimg\.com\/vi\/[\w-]{11}\/)mqdefault(\w*)\.jpg/, '$1hqdefault$2.jpg'); }
   function watchHtml(a) {
     return `<div id="watch" class="tvw"><div id="pbox" class="pbox"><div id="player"></div></div><div id="tvq" tabindex="-1"></div>
       <div class="tvp"><div class="tvt"><h2 id="vt">${esc(a.title || '')}</h2><span id="vch">${esc(a.ch || '')}</span></div>
@@ -225,7 +227,8 @@ window.PakerVideoTv = function (C) {
   }
   /* Obraz ma stały rozmiar, a do ekranu dopasowuje go samo powiększenie. YouTube dobiera jakość do rozmiaru odtwarzacza,
      więc pasek sterowania nie zmienia już jakości w środku filmu, a słabszy telewizor nie dostaje pełnej rozdzielczości, z którą nie nadąża. */
-  const Q = [360, 480, 720, 1080]; let low = 720, stalls = [], lastSt = -1, calm = 0, mark = null;
+  /* Zaczynamy od pełnej jakości; to, że ten telewizor albo łącze nie nadąża, pamiętamy przez trzy dni i potem próbujemy znowu. */
+  const Q = [360, 480, 720, 1080], slow = store.get('tvlow', null); let low = slow && Q.includes(slow[0]) && Date.now() - slow[1] < 2592e5 ? slow[0] : 1080, stalls = [], lastSt = -1, calm = 0, mark = null;
   const quality = () => { const q = +store.get('tvq', 0); return Q.includes(q) ? q : low; };
   function fit() {
     const w = $('#watch.tvw'); if (!w) return;
@@ -242,7 +245,7 @@ window.PakerVideoTv = function (C) {
     if (st === 1) { if (!mark) mark = [t, now]; else if (t - mark[0] >= 2000) { if (now - mark[1] < (t - mark[0]) / 1000 * 0.4 * store.get('rate', 1)) bad = true; mark = [t, now]; } } else mark = null;
     if (!bad || t < calm) return; stalls = stalls.filter((x) => t - x < 90000).concat(t);
     const i = Q.indexOf(low); if (stalls.length < 3 || +store.get('tvq', 0) || i < 1) return;
-    low = Q[i - 1]; stalls = []; calm = t + 15000; fit(); C.toast(T('Niższa jakość, żeby film się nie zacinał.'));
+    low = Q[i - 1]; store.set('tvlow', [low, Date.now()]); stalls = []; calm = t + 15000; fit(); C.toast(T('Niższa jakość, żeby film się nie zacinał.'));
   }
   function toggle() { if (!can()) return; try { if (playing()) P().pauseVideo(); else P().playVideo(); } catch (e) { /* odtwarzacz niegotowy */ } setTimeout(tick, 150); }
   function poke() { hideAt = Date.now() + 5000; }

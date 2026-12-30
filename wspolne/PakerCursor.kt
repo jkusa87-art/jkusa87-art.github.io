@@ -1,6 +1,7 @@
 package pl.paker
 
 import android.app.Activity
+import android.content.res.Configuration
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
@@ -13,14 +14,27 @@ import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
+import android.webkit.WebView
 
 /**
  * Kulka na telewizorze: strzałki pilota ją przesuwają (dłużej = szybciej), OK klika, przytrzymane OK działa jak długie dotknięcie,
  * a brzeg ekranu i klawisze kanałów przewijają. Program dostaje zwykły dotyk, więc działa wszystko, co działa palcem.
  * Użycie: `cursor = PakerCursor(this)` po setContentView i `if (cursor.key(e)) return true` w dispatchKeyEvent.
+ * Okno z obcą stroną (WebView): twórz tylko, gdy `PakerCursor.tv(this)`, po otwarciu wywołaj `show()`, a klawisze podawaj przez `page(e, web)`.
  * @param center punkt, nad którym ma się przewijać (np. środek strony); null = środek ekranu.
+ * @param roll własne przewijanie (piksele, dodatnie = w górę), gdy strona nie przyjmuje kółka myszy; zob. `roll(web, px)`.
  */
-class PakerCursor(private val act: Activity, private val center: () -> FloatArray? = { null }) {
+class PakerCursor(private val act: Activity, private val center: () -> FloatArray? = { null }, private val roll: ((Float) -> Unit)? = null) {
+    companion object {
+        /** Telewizor albo inny ekran bez dotyku. Telefon, tablet i radio w samochodzie mają dotyk, więc kulki nie dostają. */
+        fun tv(a: Activity): Boolean {
+            val c = a.resources.configuration
+            return !a.packageManager.hasSystemFeature("android.hardware.touchscreen") || c.touchscreen == Configuration.TOUCHSCREEN_NOTOUCH || (c.uiMode and Configuration.UI_MODE_TYPE_MASK) == Configuration.UI_MODE_TYPE_TELEVISION
+        }
+        /** Przewija to, co leży na środku strony. */
+        fun roll(web: WebView, px: Float) = web.evaluateJavascript("(d=>{let e=document.elementFromPoint(innerWidth/2,innerHeight/2);while(e&&e!==document.body&&e!==document.documentElement){const s=getComputedStyle(e).overflowY;if((s==='auto'||s==='scroll')&&e.scrollHeight>e.clientHeight+1){const t=e.scrollTop;e.scrollBy({top:d,behavior:'instant'});if(e.scrollTop!==t)return}e=e.parentElement}scrollBy({top:d,behavior:'instant'})})(" + -px / web.resources.displayMetrics.density + ")", null)
+        private const val PLAY = "(()=>{const v=[...document.querySelectorAll('video')].sort((a,b)=>b.clientWidth*b.clientHeight-a.clientWidth*a.clientHeight)[0];if(!v)return false;v.paused?v.play():v.pause();return true})()"
+    }
     private val dp = act.resources.displayMetrics.density
     private val root get() = act.window.decorView
     private val held = LinkedHashSet<Int>()
@@ -53,6 +67,8 @@ class PakerCursor(private val act: Activity, private val center: () -> FloatArra
         val at = IntArray(2); (ball.parent as? View)?.getLocationInWindow(at); ball.translationX = x - at[0] - ball.layoutParams.width / 2f; ball.translationY = y - at[1] - ball.layoutParams.height / 2f
     }
     private fun wake() { if (rest) return; seen = SystemClock.uptimeMillis(); ball.animate().cancel(); ball.alpha = 1f; ball.visibility = View.VISIBLE; ball.bringToFront(); ball.removeCallbacks(hide); ball.postDelayed(hide, if (film) 4000 else 7000) }
+    /** Pokazuje kulkę od razu po otwarciu strony. */
+    fun show() = wake()
     private fun release() { held.clear(); if (down != 0L) touch(MotionEvent.ACTION_CANCEL) }
 
     fun key(e: KeyEvent): Boolean {
@@ -73,6 +89,14 @@ class PakerCursor(private val act: Activity, private val center: () -> FloatArra
             KeyEvent.KEYCODE_CHANNEL_DOWN, KeyEvent.KEYCODE_PAGE_DOWN -> { if (press) page(-1f); return true }
         }
         return false
+    }
+
+    /** Klawisz w oknie z obcą stroną; w filmie na pełnym ekranie, gdy kulka jest schowana, OK zatrzymuje i wznawia film. */
+    fun page(e: KeyEvent, web: WebView): Boolean {
+        if (key(e)) return true
+        if (!film || e.keyCode != KeyEvent.KEYCODE_DPAD_CENTER && e.keyCode != KeyEvent.KEYCODE_ENTER && e.keyCode != KeyEvent.KEYCODE_NUMPAD_ENTER) return false
+        if (e.action == KeyEvent.ACTION_DOWN && e.repeatCount == 0) web.evaluateJavascript(PLAY) { if (it != "true") wake() }
+        return true
     }
 
     private val loop = object : Choreographer.FrameCallback {
@@ -105,6 +129,7 @@ class PakerCursor(private val act: Activity, private val center: () -> FloatArra
     }
     private fun hover() { val e = event(MotionEvent.ACTION_HOVER_MOVE, x, y, InputDevice.SOURCE_MOUSE, SystemClock.uptimeMillis()); act.dispatchGenericMotionEvent(e); e.recycle() }
     private fun scroll(px: Float) {
+        if (roll != null) { roll.invoke(px); return }
         val c = center(); val e = event(MotionEvent.ACTION_SCROLL, c?.get(0) ?: x, c?.get(1) ?: (root.height / 2f), InputDevice.SOURCE_MOUSE, SystemClock.uptimeMillis(), px / (64 * dp)); act.dispatchGenericMotionEvent(e); e.recycle()
     }
 }

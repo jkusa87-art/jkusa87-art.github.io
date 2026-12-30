@@ -235,7 +235,7 @@
     if (!r.ok) throw new Error(API.errorCode(r.status, j));
     return j;
   }
-  const best = (th) => th && ((!tv && (th.standard || th.high)) || th.medium || th.high || th.default || {}).url || ''; // duże miniatury potrzebują większego obrazu
+  const best = (th) => th && (th.standard || th.high || th.medium || th.default || {}).url || ''; // duże miniatury potrzebują większego obrazu
   function dur(iso) {
     const m = /PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(iso || ''); if (!m) return '';
     const h = +m[1] || 0, mi = +m[2] || 0, s = +m[3] || 0;
