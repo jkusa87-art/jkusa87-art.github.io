@@ -1,9 +1,10 @@
 """Podstrony programów (programy/<adres>/), pulpit/, strona/dane.js i sitemap.xml z apps.json, scripts/opisy.txt i strona/adresy.json.
 
-Uruchamia to scripts/generate_catalog.py. Nowy program: wpis w apps.json i opis w scripts/opisy.txt; adres i barwę kafla skrypt dopisze sam (barwa z ikony wymaga biblioteki Pillow).
+Uruchamia to scripts/generate_catalog.py. Nowy program: wpis w apps.json i opis w scripts/opisy.txt; adres i barwę kafla skrypt dopisze sam (barwa z ikony wymaga biblioteki Pillow, a scripts/barwy.py pilnuje, żeby obok siebie nie stały podobne tła).
 Raz nadanego adresu w strona/adresy.json nie zmieniamy, bo prowadzą do niego odnośniki i Google."""
 import colorsys, hashlib, html, json, re
 from pathlib import Path
+import barwy
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://pakersoft.com/"
@@ -32,17 +33,26 @@ def hue(app):
     return best * 10 + 5
 
 
-def addresses(apps):
+def addresses(data, check=False):
+    apps = data["apps"]
     known = json.loads((ROOT / "strona/adresy.json").read_text("utf-8"))
     for app in apps:
         if app["id"] in known:
             continue
         item = {} if app.get("game") else {"slug": re.sub(r"[^a-z0-9]+", "-", re.sub(r" by Paker$", "", app["names"]["pl"]).lower().translate(str.maketrans("ąćęłńóśźż", "acelnoszz"))).strip("-")}
-        item["hue"] = hue(app)
+        item["icon"] = hue(app)   # barwa ikony; „hue” to barwa kafla
         known[app["id"]] = item
     slugs = [x["slug"] for x in known.values() if "slug" in x]
     if len(slugs) != len(set(slugs)):
         raise ValueError("Dwa programy mają ten sam adres w strona/adresy.json")
+    ids = [a["id"] for a in apps]
+    if check:
+        return known
+    hues = barwy.assign(data, {i: known[i]["hue"] for i in ids if "hue" in known[i]}, {i: known[i]["icon"] for i in ids})
+    for i in ids:
+        known[i]["hue"] = hues[i]
+    for item in known.values():
+        item.setdefault("hue", item["icon"])   # programy zdjęte z katalogu
     return known
 
 
@@ -108,9 +118,9 @@ def program(app, info, address, versions):
     return page("program", f"{name} – {tag}", short, f"programy/{address['slug']}/", body, versions, local(app["icon"]).lstrip("/"), attrs=f' data-app="{e(app["id"])}"', data=data)
 
 
-def build(data):
+def build(data, check=False):
     """→ {ścieżka: treść} wszystkich tworzonych plików."""
-    apps, known, info, out = data["apps"], addresses(data["apps"]), translated(details()), {}
+    apps, known, info, out = data["apps"], addresses(data, check), translated(details()), {}
     programs = [a for a in apps if not a.get("game")]
     unknown = set(info) - {a["id"] for a in programs}
     if unknown:

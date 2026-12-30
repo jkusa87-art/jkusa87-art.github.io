@@ -136,9 +136,8 @@ def sync_banner_links(apps, check):
         file.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def sync_hues(data, check):
+def sync_hues(data, known, check):
     """Barwa kafla: strona trzyma ją w strona/adresy.json, Menedżery czytają pole „hue” z apps.json."""
-    known = json.loads((ROOT / "strona/adresy.json").read_text(encoding="utf-8"))
     changed = [a["id"] for a in data["apps"] if a["id"] in known and a.get("hue") != known[a["id"]]["hue"]]
     if not changed:
         return
@@ -175,8 +174,8 @@ def main():
     sync_banner_links(data["apps"], args.check)
     validate_devices(data)
     import strona
-    files, versions = strona.build(data)
-    sync_hues(data, args.check)
+    files, versions = strona.build(data, args.check)
+    sync_hues(data, json.loads(files["strona/adresy.json"]), args.check)
     generated = strona.home(prefix + START + "\n" + render(data) + "\n  " + END + suffix, versions)
     old = [p for p in files if not (ROOT / p).is_file() or (ROOT / p).read_text(encoding="utf-8") != files[p]]
     extra = [p for p in (ROOT / "programy").glob("*/index.html") if p.relative_to(ROOT).as_posix() not in files]

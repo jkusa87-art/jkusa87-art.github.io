@@ -178,7 +178,8 @@ Wpis w `apps.json` ma pola: `id`, `name`, `nameEn`, `names`, `tagline`, `descrip
 - Nowy program na Androida, który ma sens na telewizorze albo w radiu, dopisujemy do `devices`. Zmiana działa od razu, bez nowej wersji Menedżera.
 - Program już zainstalowany jest na liście zawsze, żeby dostawał aktualizacje. Na dole jest „Pokaż wszystkie programy”, a w ustawieniach „Typ urządzenia”.
 - Radia i tanie przystawki często udają tablet. Gdy brakuje baterii albo czujnika ruchu, Menedżer pyta raz, co to za urządzenie.
-- Kafle w Menedżerach mają tę samą barwę co na stronie (`hue`, uzupełnia je `scripts/generate_catalog.py`).
+- Kafle w Menedżerach mają tę samą barwę co na stronie (`hue`, uzupełnia je `scripts/generate_catalog.py`). Barw nie wpisujemy ręcznie: `scripts/barwy.py` dobiera je tak, żeby obok siebie, nad sobą i po skosie nigdy nie stały podobne tła.
+- Układ kafli jest wspólny dla strony i Menedżerów: treść najwyżej 1280 px na środku, trzy programy obok siebie, w wąskim oknie dwa albo jeden; po lewej ikona, obok nazwa, „by Paker” mniejszą czcionką i krótki opis.
 
 ### Kategorie według przeznaczenia
 - Katalog `apps.json` zawiera uporządkowane `sections` oraz dokładnie jedną `section` każdej pozycji. Nazwy sekcji mają 14 języków. Sekcje: `biuro` (biuro i dokumenty), `pliki` (archiwa, menedżery plików, kopie zapasowe), `narzedzia` (system i narzędzia ogólne), `sprzet` (sprzęt i diagnostyka), `siec` (sieć i internet, komunikacja, pomoc zdalna), `bezpieczenstwo` (ochrona, weryfikacja urządzeń, kopia telefonu), `multimedia` (obraz, dźwięk, wideo), `rozrywka` (gry). Nie ma osobnej sekcji wersji testowych: program testowy jest w swojej sekcji i ma dopisek „(wersja testowa)” na końcu `tagline` we wszystkich 14 językach. Dopisek znika dopiero wtedy, gdy właściciel sam sprawdzi program i powie, że nie jest już testowy.
