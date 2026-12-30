@@ -139,12 +139,12 @@
    }
   },
   "iptv": {
-   "version": "2.14.0",
+   "version": "2.15.0",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.14.0/IPTV-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.14.0/IPTV-Windows.exe",
-    "android": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.14.0/IPTV-Android.apk",
-    "linux": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.14.0/IPTV-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.15.0/IPTV-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.15.0/IPTV-Windows.exe",
+    "android": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.15.0/IPTV-Android.apk",
+    "linux": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.15.0/IPTV-Linux.AppImage"
    }
   },
   "keyboard": {
@@ -288,12 +288,12 @@
    }
   },
   "radio": {
-   "version": "1.9.50",
+   "version": "1.9.51",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.50/Radio-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.50/Radio-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.50/Radio-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.50/Radio-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.51/Radio-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.51/Radio-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.51/Radio-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.51/Radio-Linux.AppImage"
    }
   },
   "recorder": {
