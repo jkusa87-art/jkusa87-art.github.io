@@ -324,3 +324,4 @@ Każdy program na Androida i w przeglądarce ma się dać obsłużyć samym pilo
 - `pulpit/` to skróty do programów, które działają w przeglądarce.
 - Nowy program: wpis w `apps.json`, dłuższy opis w `scripts/opisy.txt` (po polsku i angielsku), potem `python scripts/generate_catalog.py`. Skrypt robi podstrony, pulpit, `strona/dane.js` i mapę strony dla Google. Plików w `programy/` nie poprawiamy ręcznie.
 - Raz nadanego adresu w `strona/adresy.json` nie zmieniamy, także po zmianie nazwy programu. Dawne odnośniki `/?app=<id>` prowadzą do podstrony.
+- Pozostałe 12 języków dłuższych opisów robi robot `.github/workflows/tlumacz.yml` (`scripts/tlumacz.py`) po każdej zmianie `scripts/opisy.txt`: tłumaczy tylko nowe i zmienione zdania. Angielskie zdania piszemy krótko i jednoznacznie. Ostrzeżenia, od których zależą dane lub pieniądze, sprawdzamy ręcznie w `scripts/opisy/<język>.json`; robot nie nadpisuje poprawionych zdań.

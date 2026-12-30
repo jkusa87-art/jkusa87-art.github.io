@@ -32,7 +32,7 @@
 + Dodaje numery stron, znak wodny, nagłówek i stopkę, przycina strony i składa broszurę. | Adds page numbers, a watermark, a header and footer, crops pages and makes booklets.
 + Zmniejsza rozmiar pliku, zakłada hasło AES-256 albo je zdejmuje. | Reduces file size, adds an AES-256 password or removes one.
 + „Trwałe zamazanie” naprawdę usuwa dane spod czarnych prostokątów. | “Permanent redaction” really removes the data under black boxes.
-! Zwykły prostokąt tylko zasłania treść. Do ukrywania danych użyj „Trwałego zamazania” i sprawdź każdą stronę. | An ordinary rectangle only covers the content. To hide data, use “Permanent redaction” and check every page.
+! Zwykły prostokąt tylko zasłania treść. Do ukrywania danych użyj „Trwałego zamazania” i sprawdź każdą stronę. | An ordinary rectangle only hides the text, which stays in the file. To remove data for good, use “Permanent redaction” and look through every page.
 ! Edycja może unieważnić podpis cyfrowy w dokumencie. | Editing can invalidate a digital signature in the document.
 ## print-to-pdf
 + Dodaje drukarkę PDF widoczną w każdym programie, od Worda po przeglądarkę. | Adds a PDF printer that every program can see, from Word to your browser.
@@ -120,7 +120,7 @@
 + Blokada PIN-em, także po chwili bezczynności. | PIN lock, also after a period of inactivity.
 + Ostrzega przed oszustwami: dopłaty do paczek, prośby o BLIK, fałszywe inwestycje. | Warns about scams: parcel surcharges, payment-code requests, fake investments.
 ! Signal, Viber i Wiadomości Google otwierają się osobno. | Signal, Viber and Google Messages open separately.
-! PIN zasłania okno programu, ale nie szyfruje danych na dysku. | The PIN covers the app window but does not encrypt data on the drive.
+! PIN zasłania okno programu, ale nie szyfruje danych na dysku. | The PIN hides the app window but does not encrypt data on the drive.
 ## keyboard
 + Piszesz przesuwając palcem albo stukając, w 13 językach, także w dwóch naraz. | Type by swiping or tapping, in 13 languages, even two at once.
 + Poprawia błędy i uzupełnia polskie litery. Cofnięta poprawka już nie wraca. | Corrects mistakes and fills in accented letters. A correction you undo does not come back.
@@ -214,7 +214,7 @@
 + Obsługuje pady Xbox, PS3, PS4, PS5, Switch Pro i inne. | Supports Xbox, PS3, PS4, PS5, Switch Pro and other gamepads.
 + Zapisuje profil kalibracji do pliku. | Saves the calibration profile to a file.
 ! Zwykła kalibracja zapisuje profil w programie i nie zmienia ustawień systemu. | Normal calibration saves a profile in the app and does not change system settings.
-! Zapisu do pada DualShock 4 i DualSense nie używaj na podróbkach. | Do not use the DualShock 4 and DualSense write feature on copies.
+! Zapisu do pada DualShock 4 i DualSense nie używaj na podróbkach. | Do not save settings to counterfeit DualShock 4 and DualSense gamepads.
 ## printer-service
 + Pokazuje stan, tusz, toner i liczniki drukarek Epson, Canon, HP, Brother i innych. | Shows status, ink, toner and counters for Epson, Canon, HP, Brother and other printers.
 + Robi test dysz i czyści głowicę, delikatnie albo mocniej. | Runs a nozzle check and cleans the head, gently or more strongly.
@@ -280,7 +280,7 @@
 + Do 4K i 60 klatek, zapis do MP4, WebM lub GIF, z przycinaniem. | Up to 4K and 60 frames, saved to MP4, WebM or GIF, with trimming.
 + Zrzuty ekranu ze strzałkami i automatycznym zakrywaniem numerów i adresów. | Screenshots with arrows and automatic hiding of numbers and addresses.
 + Kopiuje tekst z dowolnego miejsca na ekranie. | Copies text from anywhere on the screen.
-! Przed wysłaniem zrzutu sprawdź, czy wszystkie dane zostały zakryte. | Before sending a screenshot, check that all private data is covered.
+! Przed wysłaniem zrzutu sprawdź, czy wszystkie dane zostały zakryte. | Before you send a screenshot, make sure no private data is visible.
 ## imei
 + Po numerze IMEI podaje model, producenta, zdjęcie i parametry telefonu. | From an IMEI it gives the phone’s model, maker, photo and specifications.
 + Po numerze seryjnym rozpoznaje laptopa Dell, Lenovo, HP, Apple, Acer, ASUS i innych. | From a serial number it recognises Dell, Lenovo, HP, Apple, Acer, ASUS and other laptops.
@@ -335,7 +335,7 @@
 + Sprawdza ping do wybranych serwerów, DNS i Twój adres IP. | Checks ping to chosen servers, DNS and your IP address.
 + Zapisuje historię wyników i eksportuje ją do CSV. | Keeps a history of results and exports it to CSV.
 + Na komputerze pokazuje też trasę połączenia. | On a computer it also shows the connection route.
-! Test potrafi zużyć ponad sto megabajtów, więc uważaj na internet z limitem. | A test can use over a hundred megabytes, so take care on a limited plan.
+! Test potrafi zużyć ponad sto megabajtów, więc uważaj na internet z limitem. | A test can use over a hundred megabytes, so take care if your mobile data is limited.
 ## books
 + Otwiera EPUB, PDF, FB2, komiksy CBZ i pliki tekstowe. | Opens EPUB, PDF, FB2, CBZ comics and text files.
 + Odtwarza audiobooki MP3 i M4B. | Plays MP3 and M4B audiobooks.
