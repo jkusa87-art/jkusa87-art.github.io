@@ -139,7 +139,7 @@ function program(D,V){
   if(app.store) get.append(row(['store','Microsoft Store','Windows 10 / 11',app.store]));
   kids.push(get);
   if(app.enigma2) kids.push(el('p','',t('eOne')),command(ENIGMA+' -s '+app.id));
-  if(app.id==='iptv'&&app.enigma2) kids.push(el('p','',t('iptvConfig')),el('p','',el('code','','/etc/enigma2/Iptv by Paker/playlists.txt')));
+  if(app.id==='iptv'&&app.enigma2) kids.push(el('p','',t('iptvConfig')),el('p','',el('code','','/etc/enigma2/pakeriptv/playlists.txt')));
   if(F.old.length){ var ol=el('div','get'); F.old.forEach(function(f){ ol.append(row(f)); }); kids.push(el('details','',[el('summary','',t('older')),el('div','',ol)])); }
   var more=el('div','list'); if(app.repo) more.append(link(GH+app.repo+'/releases','link',t('gh')));
   if(app.android&&/^jkusa87-art\/[\w.-]+$/i.test(app.repo||'')&&/^v\d+\.\d+(\.\d+){0,2}$/.test(app.legacyAndroidTag||'')) more.append(link(GH+app.repo+'/releases/tag/'+app.legacyAndroidTag,'link',t('legacyAndroid').replace('{tag}',app.legacyAndroidTag)));

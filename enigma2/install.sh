@@ -14,12 +14,13 @@ t=/tmp/paker-instalacja.$$
 mkdir "$t" || exit 1
 trap 'rm -rf "${t:?}"' 0
 trap 'exit 1' 1 2 15
-get() { wget -qO "$1" "$2" && [ -s "$1" ] || { command -v curl >/dev/null 2>&1 && curl -fsSL -o "$1" "$2"; }; }
+get() { wget -O "$1" "$2" && [ -s "$1" ] || { command -v curl >/dev/null 2>&1 && curl -fsSL -o "$1" "$2" && [ -s "$1" ]; }; }
 # On older images opkg can defer postinst. Ensure IPTV's editable file
 # exists after the package manager reports success, without replacing playlists.
 ensure_iptv_config() (
-	d='/etc/enigma2/Iptv by Paker'
-	old='/etc/Iptv by Paker/playlists.txt'
+	d='/etc/enigma2/pakeriptv'
+	old='/etc/enigma2/Iptv by Paker/playlists.txt'
+	[ -f "$old" ] || old='/etc/Iptv by Paker/playlists.txt'
 	f="$d/playlists.txt"
 	umask 077
 	mkdir -p "$d" || exit 1
@@ -47,7 +48,7 @@ for id in "$@"; do
 	line=$(grep "^$id " "$t/lista" | head -n 1)
 	url=$(echo "$line" | cut -d' ' -f2); sum=$(echo "$line" | cut -d' ' -f3); have=
 	if [ -z "$line" ]; then echo "Nieznany program / Unknown program: $id"; bad="$bad $id"; continue; fi
-	echo "== $id"
+	echo "== $id ($url)"
 	if ! get "$t/program.ipk" "$url"; then echo "Nie udalo sie pobrac. / Download failed."; bad="$bad $id"; continue; fi
 	if command -v sha256sum >/dev/null 2>&1; then have=$(sha256sum "$t/program.ipk" | cut -d' ' -f1)
 	else for p in python3 python; do command -v $p >/dev/null 2>&1 && have=$($p -c 'import hashlib,sys;print(hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest())' "$t/program.ipk") && break; done; fi
