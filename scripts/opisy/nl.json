@@ -99,6 +99,7 @@
 "Install it on both the computer and the phone. They must share a Wi-Fi network or a cable.": "Installeer het op zowel de computer als de telefoon. Ze moeten een wifinetwerk of een kabel delen.",
 "Other programs need the free VB-CABLE to see the phone’s microphone.": "Andere programma's hebben de gratis VB-CABLE nodig om de microfoon van de telefoon te zien.",
 "The phone screen window needs USB debugging turned on in the phone. Banking apps and protected films may be black in it.": "Voor het schermvenster van de telefoon moet USB-foutopsporing zijn ingeschakeld in de telefoon. Bank-apps en beschermde films kunnen er zwart in zijn.",
+"From Android 15, the system itself hides some codes in notifications. You will see them only on the phone.": "Vanaf Android 15 verbergt het systeem zelf sommige codes in meldingen. U ziet ze alleen op de telefoon.",
 "WhatsApp, Messenger, Telegram, Discord, Gadu-Gadu, Instagram, Slack, Teams and more in one window.": "WhatsApp, Messenger, Telegram, Discord, Gadu-Gadu, Instagram, Slack, Teams en meer in één venster.",
 "One to four chats side by side and several accounts for the same service.": "Een tot vier chats naast elkaar en meerdere accounts voor dezelfde dienst.",
 "Unread counters, quiet hours and hidden notification text.": "Ongelezen tellers, stille uren en verborgen meldingstekst.",
@@ -325,6 +326,5 @@
 "Records measurements and marks what differs from a good board.": "Registreert metingen en markeert wat verschilt van een goed board.",
 "Guides you through a repair step by step: what to measure and what the result means.": "Leidt u stap voor stap door een reparatie: wat u moet meten en wat het resultaat betekent.",
 "Searches your own library of schematics from a folder or GitHub.": "Doorzoekt uw eigen bibliotheek met schema's vanuit een map of GitHub.",
-"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "De ingebouwde catalogus heeft alleen open-licentie projecten. Versleutelde FZ- en XZZ-bestanden hebben uw eigen sleutel nodig.",
-"From Android 15, the system itself hides some codes in notifications. You will see them only on the phone.": "Vanaf Android 15 verbergt het systeem zelf sommige codes in meldingen. U ziet ze alleen op de telefoon."
+"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "De ingebouwde catalogus heeft alleen open-licentie projecten. Versleutelde FZ- en XZZ-bestanden hebben uw eigen sleutel nodig."
 }

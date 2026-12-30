@@ -99,6 +99,7 @@
 "Install it on both the computer and the phone. They must share a Wi-Fi network or a cable.": "Встановіть його як на комп'ютері, так і на телефоні. Вони повинні мати спільну мережу Wi-Fi або кабель.",
 "Other programs need the free VB-CABLE to see the phone’s microphone.": "Іншим програмам потрібен безкоштовний VB-CABLE, щоб побачити мікрофон телефону.",
 "The phone screen window needs USB debugging turned on in the phone. Banking apps and protected films may be black in it.": "Вікно екрана телефону потребує, щоб у телефоні було ввімкнено зневадження USB. Банківські програми і захищені фільми можуть бути в ньому чорними.",
+"From Android 15, the system itself hides some codes in notifications. You will see them only on the phone.": "Починаючи з Android 15, деякі коди в сповіщеннях приховує сама система. Ви побачите їх лише на телефоні.",
 "WhatsApp, Messenger, Telegram, Discord, Gadu-Gadu, Instagram, Slack, Teams and more in one window.": "WhatsApp, Messenger, Telegram, Discord, Gadu-Gadu, Instagram, Slack, Teams і багато іншого в одному вікні.",
 "One to four chats side by side and several accounts for the same service.": "Від одного до чотирьох балачок поруч і декілька облікових записів для однієї служби.",
 "Unread counters, quiet hours and hidden notification text.": "Лічильники непрочитаних повідомлень, тихі години і прихований текст сповіщення.",
@@ -325,6 +326,5 @@
 "Records measurements and marks what differs from a good board.": "Записує виміри і позначає те, що відрізняється від хорошої дошки.",
 "Guides you through a repair step by step: what to measure and what the result means.": "Проводить вас крок за кроком через процес відновлення: що слід виміряти і що означає результат.",
 "Searches your own library of schematics from a folder or GitHub.": "Пошук у вашій власній бібліотеці схем з теки або GitHub.",
-"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "У вбудованому каталогу є лише проекти з відкритою ліцензією. Зашифровані файли FZ і XZZ потребують вашого власного ключа.",
-"From Android 15, the system itself hides some codes in notifications. You will see them only on the phone.": "Починаючи з Android 15, деякі коди в сповіщеннях приховує сама система. Ви побачите їх лише на телефоні."
+"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "У вбудованому каталогу є лише проекти з відкритою ліцензією. Зашифровані файли FZ і XZZ потребують вашого власного ключа."
 }

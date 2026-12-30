@@ -99,6 +99,7 @@
 "Install it on both the computer and the phone. They must share a Wi-Fi network or a cable.": "在电脑和手机上安装它。它们必须共享 Wi-Fi 网络或电缆。",
 "Other programs need the free VB-CABLE to see the phone’s microphone.": "其他程序需要免费的VB-CABLE来查看手机的麦克风。",
 "The phone screen window needs USB debugging turned on in the phone. Banking apps and protected films may be black in it.": "手机屏幕窗口需要在手机中打开 USB 调试。银行应用程序和受保护的电影可能是黑色的。",
+"From Android 15, the system itself hides some codes in notifications. You will see them only on the phone.": "从 Android 15 开始，通知中的部分验证码由系统自身隐藏，只能在手机上查看。",
 "WhatsApp, Messenger, Telegram, Discord, Gadu-Gadu, Instagram, Slack, Teams and more in one window.": "在一个窗口中使用 WhatsApp、Messenger、Telegram、Discord、Gadu-Gadu、Instagram、Slack、Teams 等。",
 "One to four chats side by side and several accounts for the same service.": "一个到四个聊天并排和同一服务的多个帐户。",
 "Unread counters, quiet hours and hidden notification text.": "未读计数器，安静时间和隐藏的通知文本。",
@@ -325,6 +326,5 @@
 "Records measurements and marks what differs from a good board.": "记录测量和标记什么不同于一个良好的板.",
 "Guides you through a repair step by step: what to measure and what the result means.": "逐步指导您完成维修：测量什么以及结果意味着什么。",
 "Searches your own library of schematics from a folder or GitHub.": "从文件夹或 GitHub 搜索您自己的原理图库。",
-"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "内置目录只包含开放许可项目。加密的 FZ 和 XZZ 文件需要您自己的密钥。",
-"From Android 15, the system itself hides some codes in notifications. You will see them only on the phone.": "从 Android 15 开始，通知中的部分验证码由系统自身隐藏，只能在手机上查看。"
+"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "内置目录只包含开放许可项目。加密的 FZ 和 XZZ 文件需要您自己的密钥。"
 }

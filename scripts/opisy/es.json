@@ -99,6 +99,7 @@
 "Install it on both the computer and the phone. They must share a Wi-Fi network or a cable.": "Instálalo tanto en el ordenador como en el teléfono. Deben compartir una red Wi-Fi o un cable.",
 "Other programs need the free VB-CABLE to see the phone’s microphone.": "Otros programas necesitan el VB-CABLE gratuito para ver el micrófono del teléfono.",
 "The phone screen window needs USB debugging turned on in the phone. Banking apps and protected films may be black in it.": "La ventana de la pantalla del teléfono necesita la depuración USB activada en el teléfono. Las aplicaciones bancarias y las películas protegidas pueden ser negras en él.",
+"From Android 15, the system itself hides some codes in notifications. You will see them only on the phone.": "A partir de Android 15, el propio sistema oculta algunos códigos de las notificaciones. Solo los verás en el móvil.",
 "WhatsApp, Messenger, Telegram, Discord, Gadu-Gadu, Instagram, Slack, Teams and more in one window.": "WhatsApp, Messenger, Telegram, Discord, Gadu-Gadu, Instagram, Slack, Teams y más en una sola ventana.",
 "One to four chats side by side and several accounts for the same service.": "Uno a cuatro chats uno al lado del otro y varias cuentas para el mismo servicio.",
 "Unread counters, quiet hours and hidden notification text.": "Contadores no leídos, horas silenciosas y texto de notificación oculto.",
@@ -325,6 +326,5 @@
 "Records measurements and marks what differs from a good board.": "Registra las medidas y marca lo que difiere de una buena tabla.",
 "Guides you through a repair step by step: what to measure and what the result means.": "Le guía a través de una reparación paso a paso: qué medir y qué significa el resultado.",
 "Searches your own library of schematics from a folder or GitHub.": "Busca su propia biblioteca de esquemas desde una carpeta o GitHub.",
-"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "El catálogo incorporado solo tiene proyectos de licencia abierta. Los archivos cifrados FZ y XZZ necesitan su propia clave.",
-"From Android 15, the system itself hides some codes in notifications. You will see them only on the phone.": "A partir de Android 15, el propio sistema oculta algunos códigos de las notificaciones. Solo los verás en el móvil."
+"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "El catálogo incorporado solo tiene proyectos de licencia abierta. Los archivos cifrados FZ y XZZ necesitan su propia clave."
 }

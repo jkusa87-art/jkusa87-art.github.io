@@ -99,6 +99,7 @@
 "Install it on both the computer and the phone. They must share a Wi-Fi network or a cable.": "Nainštalujte ho do počítača aj do telefónu. Musia zdieľať Wi-Fi sieť alebo kábel.",
 "Other programs need the free VB-CABLE to see the phone’s microphone.": "Ostatné programy potrebujú voľný VB-kábel vidieť mikrofón telefónu.",
 "The phone screen window needs USB debugging turned on in the phone. Banking apps and protected films may be black in it.": "Okno obrazovky telefónu vyžaduje v telefóne zapnuté ladenie USB. Bankové aplikácie a chránené filmy v ňom môžu byť čierne.",
+"From Android 15, the system itself hides some codes in notifications. You will see them only on the phone.": "Od Androidu 15 niektoré kódy v upozorneniach skrýva sám systém. Uvidíte ich len v telefóne.",
 "WhatsApp, Messenger, Telegram, Discord, Gadu-Gadu, Instagram, Slack, Teams and more in one window.": "WhatsApp, Messenger, Telegram, Discord, Gadu-Gadu, Instagram, Slack, tímy a ďalšie v jednom okne.",
 "One to four chats side by side and several accounts for the same service.": "Jeden až štyri chaty vedľa seba a niekoľko účtov pre rovnakú službu.",
 "Unread counters, quiet hours and hidden notification text.": "Neprečítané čítačky, tiché hodiny a skrytý text oznámenia.",
@@ -325,6 +326,5 @@
 "Records measurements and marks what differs from a good board.": "Zaznamenáva merania a označuje, čím sa odlišuje dobrá doska.",
 "Guides you through a repair step by step: what to measure and what the result means.": "Prevedie vás opravou krok za krokom: čo zmerať a čo znamená výsledok.",
 "Searches your own library of schematics from a folder or GitHub.": "Prehľadáva vašu vlastnú knižnicu schém z priečinka alebo GitHub.",
-"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "Vstavaný katalóg má iba projekty s otvorenou licenciou. Šifrované súbory FZ a XZZ potrebujú vlastný kľúč.",
-"From Android 15, the system itself hides some codes in notifications. You will see them only on the phone.": "Od Androidu 15 niektoré kódy v upozorneniach skrýva sám systém. Uvidíte ich len v telefóne."
+"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "Vstavaný katalóg má iba projekty s otvorenou licenciou. Šifrované súbory FZ a XZZ potrebujú vlastný kľúč."
 }

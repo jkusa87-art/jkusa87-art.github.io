@@ -99,6 +99,7 @@
 "Install it on both the computer and the phone. They must share a Wi-Fi network or a cable.": "Hem bilgisayara hem de telefona yükle. Wi-Fi ağı veya kabloyu paylaşmaları gerekiyor.",
 "Other programs need the free VB-CABLE to see the phone’s microphone.": "Diğer programlar telefonun mikrofonunu görmek için ücretsiz VB-CABLE'a ihtiyaç duyarlar.",
 "The phone screen window needs USB debugging turned on in the phone. Banking apps and protected films may be black in it.": "Telefon ekran penceresinin telefonda USB hata ayıklama ayarlarının açık olması gerekiyor. Banka uygulamaları ve korunmuş filmler siyah olabilir.",
+"From Android 15, the system itself hides some codes in notifications. You will see them only on the phone.": "Android 15’ten itibaren bildirimlerdeki bazı kodları sistemin kendisi gizler. Bunları yalnızca telefonda görürsünüz.",
 "WhatsApp, Messenger, Telegram, Discord, Gadu-Gadu, Instagram, Slack, Teams and more in one window.": "WhatsApp, Messenger, Telegram, Discord, Gadu-Gadu, Instagram, Slack, Teams ve daha fazlası tek bir pencerede.",
 "One to four chats side by side and several accounts for the same service.": "Bir ile dört sohbetler yan yana ve aynı hizmet için birden fazla hesap.",
 "Unread counters, quiet hours and hidden notification text.": "Okunmamış sayılar, sessiz saatler ve gizli bildirim metni.",
@@ -325,6 +326,5 @@
 "Records measurements and marks what differs from a good board.": "Ölçümleri kaydeder ve iyi bir tahtadan neyin farklı olduğunu işaretler.",
 "Guides you through a repair step by step: what to measure and what the result means.": "Adım adım bir onarım sürecinde size rehberlik eder: neyi ölçmek ve sonucun ne anlama geldiğini.",
 "Searches your own library of schematics from a folder or GitHub.": "Bir klasörden veya GitHub' dan kendi şema kütüphanenizi arar.",
-"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "İçerik kataloğu sadece açık lisanslı projelere sahiptir. Şifrelenen FZ ve XZZ dosyaları için kendi anahtarınıza ihtiyacınız var.",
-"From Android 15, the system itself hides some codes in notifications. You will see them only on the phone.": "Android 15’ten itibaren bildirimlerdeki bazı kodları sistemin kendisi gizler. Bunları yalnızca telefonda görürsünüz."
+"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "İçerik kataloğu sadece açık lisanslı projelere sahiptir. Şifrelenen FZ ve XZZ dosyaları için kendi anahtarınıza ihtiyacınız var."
 }
