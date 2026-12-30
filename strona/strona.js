@@ -63,17 +63,17 @@ function managerCard(s){
   var M=GH+'jkusa87-art/Paker-Menedzer/releases/latest/download/Paker-Menedzer-', pic=el('img'), box=el('div','mgr'), text=t('mgrTag')+': '+[t('mgr1'),t('mgr2'),t('mgr3')].join(' '), name=t('mgr'), acts=[];
   pic.src=here+'img/menedzer.png'; pic.alt=''; box.id='manager';
   if(s==='windows') acts=[link(M+(oldWindows()?'Windows7.exe':'Windows.exe'),'btn primary',[ic('down'),t('download')])];
-  if(s==='linux') text=t('mgrNoLinux');
+  if(s==='linux'){ text=t('mgrLinux'); acts=[link(M+'Linux.AppImage','btn primary',[ic('down'),t('download')])]; }
   if(s==='android') acts=[link(M+'Android.apk','btn primary',[ic('down'),t('download')])];
   if(s==='tv'){ text=t('mgrTv'); acts=[link(M+'Android.apk','btn primary',[ic('down'),t('download')]),link(here+'tv/','btn',t('tvPage'))]; }
   if(s==='enigma2'){ text=t('mgrEnigma'); acts=[link(here+'enigma2/Paker-Menedzer-Enigma2.ipk','btn primary',[ic('down'),t('download')+' · IPK'])]; }
   if(s==='web'){ name=t('webFree'); text=t('webFree2'); acts=[link(here+'pulpit/','btn',t('desk'))]; }
   box.append(pic,el('div','',[el('h2','',name),el('p','',text)]));
   if(acts.length) box.append(el('div','acts',acts));
-  if(s==='enigma2'){
-    var cmd='wget -qO- https://pakersoft.com/enigma2/install.sh | sh', c=el('button','btn',t('copy'));
+  if(s==='enigma2'||s==='linux'){
+    var cmd='wget -qO- https://pakersoft.com/'+s+'/install.sh | sh', c=el('button','btn',t('copy'));
     c.onclick=function(){ navigator.clipboard.writeText(cmd).then(function(){ c.textContent=t('copied'); setTimeout(function(){ c.textContent=t('copy'); },2000); }); };
-    box.append(el('details','how',[el('summary','',t('howInstall')),el('ol','',[el('li','',[t('eStep1'),el('div','cmd',[el('code','',cmd),c])]),el('li','',t('eStep2')),el('li','',t('eStep3'))])]));
+    box.append(el('details','how',[el('summary','',t('howInstall')),el(s==='linux'?'ul':'ol','',[el('li','',[t(s==='linux'?'lStep1':'eStep1'),el('div','cmd',[el('code','',cmd),c])])].concat((s==='linux'?['lStep2']:['eStep2','eStep3']).map(function(k){ return el('li','',t(k)); })))]));
   }
   return box;
 }

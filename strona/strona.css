@@ -81,7 +81,7 @@ h3{font-size:19px;margin:26px 0 10px}.feats,.know{margin:0;padding:0;list-style:
 .get .ic{width:28px;height:28px}.get b{display:block;line-height:1.3}.get small{display:block;color:var(--muted);font-size:14px;line-height:1.35}
 details{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:10px}
 summary{padding:15px 18px;font-weight:650;list-style-position:inside}summary:hover{color:var(--accent)}
-details>div,details>ol{margin:0;padding:4px 18px 18px}details .get{margin:0}
+details>div,details>ul,details>ol{margin:0;padding:4px 18px 18px}details .get{margin:0}
 details li{margin:0 0 20px 20px;padding-left:4px}details li .shot{margin-top:10px;max-width:640px}
 iframe{display:block;width:100%;height:min(690px,82vh);border:1px solid var(--line);border-radius:14px;margin-bottom:20px;background:var(--card)}
 .link{color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-weight:600}

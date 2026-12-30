@@ -335,6 +335,11 @@ Każdy program na Androida i w przeglądarce ma się dać obsłużyć samym pilo
 - Raz nadanego adresu w `strona/adresy.json` nie zmieniamy, także po zmianie nazwy programu. Dawne odnośniki `/?app=<id>` prowadzą do podstrony.
 - Pozostałe 12 języków dłuższych opisów robi robot `.github/workflows/tlumacz.yml` (`scripts/tlumacz.py`) po każdej zmianie `scripts/opisy.txt`: tłumaczy tylko nowe i zmienione zdania. Angielskie zdania piszemy krótko i jednoznacznie. Ostrzeżenia, od których zależą dane lub pieniądze, sprawdzamy ręcznie w `scripts/opisy/<język>.json`; robot nie nadpisuje poprawionych zdań.
 
+## Menedżer na Linuxa (30.12.2026)
+- `Paker-Menedzer-Linux.AppImage` (kod: `PakerMenedzerLinux/` w Paker-Menedzer, Avalonia) wychodzi w tym samym wydaniu co Windows i Android. Pokazuje programy z `downloads.linux`, sprawdza SHA-256, zapisuje je w `~/.local/share/paker` i dodaje do menu, bez hasła administratora.
+- Wydanie programu na Linuxa ma mieć `SHA256SUMS.txt`; bez niego Menedżer pyta API GitHuba, które ma limit zapytań.
+- Instalacja jednym poleceniem: `linux/install.sh` na stronie.
+
 ## Dekodery Enigma2 (30.12.2026)
 - Osobny Menedżer aplikacji Paker działa na dekoderach (Zgemma i inne z OpenATV, OpenPLi, OpenViX, Egami, DreamOS). Kod: `PakerMenedzerEnigma2/` w repozytorium Paker-Menedzer, pliki: `enigma2/` na tej stronie.
 - Program na dekoder dopisuje się tylko w `apps.json`, w polu `enigma2` (`package`, `folder` oraz `asset` z wydania na GitHubie albo `file` z folderu `enigma2/`). `scripts/enigma2.py` robi z tego `enigma2/catalog.json` z wersją i sumą SHA-256; robot powtarza to co pół godziny.
