@@ -58,7 +58,7 @@ footer .wrap{display:flex;gap:8px 24px;flex-wrap:wrap}footer strong{margin-right
 .systems a[aria-current=true]{border-color:var(--brand);background:var(--warm);color:var(--accent)}
 .systems+div .mgr{margin:0 0 26px;flex-wrap:wrap}.mgr .how{flex-basis:100%;margin:0}.how li{margin-bottom:10px}
 .cmd{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}.cmd code{flex:1;min-width:0;padding:12px 14px;border-radius:9px;background:var(--bg);border:1px solid var(--line);font-size:14px;overflow-wrap:anywhere}
-.cols .cmd{margin:0 0 20px}.mgr .how p{margin:12px 0 0}
+.cols .cmd{margin:0 0 20px}.mgr .how p,.mgr .how h3{margin:12px 18px 0}.mgr .how .cmd{margin:8px 18px 0;padding:0}.mgr .how>:last-child{margin-bottom:18px}#dekoder .acts{margin:0 0 20px}
 .groups section{scroll-margin-top:84px}.groups section+section{margin-top:38px}.groups h2{margin:0 0 16px;font-size:24px}
 /* podstrona programu */
 .back{display:inline-flex;gap:8px;align-items:center;margin:20px 0 14px;font-weight:600;font-size:15px;color:var(--muted)}.back:hover{color:var(--accent)}

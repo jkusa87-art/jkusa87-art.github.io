@@ -19,7 +19,7 @@ function href(app){ var s=SITE_DATA.slug[app.id]; return s?here+'programy/'+s+'/
 function icon(app,host){ var i=el('img'); i.src=local(app.icon); i.alt=''; i.loading='lazy';
   if(app.anim&&host&&!matchMedia('(prefers-reduced-motion: reduce)').matches){ var still=i.src; host.addEventListener('mouseenter',function(){ i.src=local(app.anim)+'?t='+Date.now(); }); host.addEventListener('mouseleave',function(){ i.src=still; }); i.addEventListener('error',function(){ if(i.src!==still) i.src=still; }); }
   return i; }
-function tile(app){ var a=link(href(app),'tile'); a.style.setProperty('--h',SITE_DATA.hue[app.id]||25); a.append(icon(app,a),el('div','',[el('strong','',named(app)),el('span','tag',tx(app.tagline))])); return a; }
+function tile(app,enigma){ var a=link(href(app)+(enigma===true?'#dekoder':''),'tile'); a.style.setProperty('--h',SITE_DATA.hue[app.id]||25); a.append(icon(app,a),el('div','',[el('strong','',named(app)),el('span','tag',enigma===true&&app.enigma2.description?tx(app.enigma2.description).split(/[:：.。]/)[0]:tx(app.tagline))])); return a; }
 function os(){ var u=navigator.userAgent; return /android/i.test(u)?'android':/iphone|ipad/i.test(u)?'apple':/windows/i.test(u)?'windows':/mac os x/i.test(u)?'apple':/linux|cros/i.test(u)?'linux':''; }
 function files(app,ver){
   var o=[], d=app.downloads||{}, v=(ver.apps||ver)[app.id]||{}, u=function(repo,n,k){ if(n.indexOf('{version}')<0) return GH+repo+'/releases/latest/download/'+n; var want=n.replace('{version}',v.version||''), x=(v.files||{})[k]||''; return v.version&&x.indexOf(GH+repo+'/releases/download/')===0&&x.split('/').pop()===want?x:GH+repo+'/releases/latest'; };
@@ -99,7 +99,7 @@ function home(D){
     if(w){ var a=D.apps.filter(function(x){ return norm([tx(x.names),x.name,tx(x.tagline),tx(x.description),tx(x.about)].join(' ')).indexOf(w)>=0; }); if(a.length) out.push(el('div','tiles',a.map(tile))); }
     else D.sections.forEach(function(s){
       var a=D.apps.filter(function(x){ return x.section===s.id&&runs(D,x,cur); }); if(!a.length) return;
-      var g=el('section','',[el('h2','',tx(s.name)),el('div','tiles'+(s.id==='rozrywka'?' small':''),a.map(tile))]); g.id='grupa-'+s.id; out.push(g);
+      var g=el('section','',[el('h2','',tx(s.name)),el('div','tiles'+(s.id==='rozrywka'?' small':''),a.map(function(x){ return tile(x,cur==='enigma2'); }))]); g.id='grupa-'+s.id; out.push(g);
       var l=link('#'+tabOf(s.id),'',tx(s.name)); l.onclick=function(e){ e.preventDefault(); history.replaceState(null,'',l.hash); g.scrollIntoView(); }; tabs.append(l);
     });
     list.replaceChildren.apply(list,out); none.hidden=!!out.length; tabs.hidden=!!w||tabs.children.length<2;
@@ -137,13 +137,17 @@ function program(D,V){
   if(/^(radio|iptv|video)$/.test(app.id)) get.append(row(['web','Samsung · LG','TV',here+(app.id==='video'?'wideo':app.id)+'-tv/']));
   if(app.store) get.append(row(['store','Microsoft Store','Windows 10 / 11',app.store]));
   kids.push(get);
-  if(app.enigma2) kids.push(el('p','',t('eOne')),command(ENIGMA+' -s '+app.id));
-  if(app.id==='iptv'&&app.enigma2) kids.push(el('p','',t('iptvConfig')),el('p','',el('code','','/etc/enigma2/pakeriptv/playlists.txt')));
   if(F.old.length){ var ol=el('div','get'); F.old.forEach(function(f){ ol.append(row(f)); }); kids.push(el('details','',[el('summary','',t('older')),el('div','',ol)])); }
   var more=el('div','list'); if(app.repo) more.append(link(GH+app.repo+'/releases','link',t('gh')));
   if(app.android&&/^jkusa87-art\/[\w.-]+$/i.test(app.repo||'')&&/^v\d+\.\d+(\.\d+){0,2}$/.test(app.legacyAndroidTag||'')) more.append(link(GH+app.repo+'/releases/tag/'+app.legacyAndroidTag,'link',t('legacyAndroid').replace('{tag}',app.legacyAndroidTag)));
   if(F.now.length) more.append(link(here+'ostrzezenie/','link',t('installWarn')));
   kids.push(more); sec('pobierz',t('download'),kids);
+  /* dekoder: polecenie i plik IPK w jednym miejscu; tu prowadzą kafelki z zakładki „Dekoder Enigma2” */
+  if(app.enigma2){
+    var ipk=F.now.find(function(f){ return f[0]==='enigma2'; }), ek=[el('p','',app.enigma2.description?tx(app.enigma2.description):d),el('p','',t('eOne')),command(ENIGMA+' -s '+app.id),el('div','acts',[link(ipk[3],'btn',[ic('down'),t('download')+' · IPK'])])];
+    if(app.id==='iptv') ek.push(el('p','',t('iptvConfig')),command('/etc/enigma2/pakeriptv/playlists.txt'));
+    sec('dekoder',t('sysEnigma'),ek);
+  }
   /* pomoc */
   var fb=link(here+'feedback/index.html#app='+app.id+'&lang='+lang,'btn primary',t('reportApp')), hl=el('div','list',[fb]);
   if(app.privacy) hl.append(link(app.privacy,'link',t('privacy')));
@@ -159,6 +163,7 @@ function program(D,V){
     secs.forEach(function(s){ var on=s===cur; if(s[1].getAttribute('aria-current')!==String(on)){ s[1].setAttribute('aria-current',on); if(on&&innerWidth<=820) side.scrollTo({left:s[1].offsetLeft-40,behavior:'smooth'}); } }); }
   window.onwheel=window.ontouchmove=window.onkeydown=function(){ picked=null; };
   window.onscroll=spy; spy();
+  if(location.hash==='#dekoder'&&$('#dekoder')) $('#dekoder').scrollIntoView();
   /* instrukcje: ta sama treść i te same ekrany, co w pomoc/ */
   var token=program.now={}, base=here+'pomoc/';
   if(app.guide) fetch(base+app.id+'.json').then(function(r){return r.json();}).then(function(G){
