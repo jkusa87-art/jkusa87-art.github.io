@@ -142,6 +142,8 @@
 + Cztery style i pięć kolorów, pasek na dole albo na górze ekranu. Styl „Lekki” jest dla słabszych komputerów. | Four styles and five colours, at the bottom or top of the screen. The “Light” style suits weaker computers.
 + Kapsuła na środku pokazuje, co gra, z pauzą i następnym utworem. | A capsule in the middle shows what is playing, with pause and next track.
 + Pogoda, kalendarz i szybkie ustawienia: głośność, jasność, sieć, Bluetooth. | Weather, calendar and quick settings: volume, brightness, network, Bluetooth.
++ Sześć motywów, a na pasku może stać Wróżka albo Paker i tańczyć do muzyki. | Six themes. The Fairy or Paker can stand on the bar and dance to music.
++ Notatka i minutnik w panelu dnia. Minutnik odlicza też na pasku. | A note and a timer in the day panel. The timer also counts down on the bar.
 + Stan sprzętu: procesor, pamięć, dysk i bateria. | Hardware status: processor, memory, drive and battery.
 + Współpracuje z naszym Menu Start. | Works together with our Start Menu.
 ! Nie zmienia plików systemu. Po zamknięciu, także po awarii, wraca pasek Windows. | It does not change system files. The Windows taskbar returns when you close it, even after a crash.

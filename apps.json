@@ -2130,6 +2130,7 @@
         "tr": "Windows 10 ve 11 için daha güzel bir görev çubuğu: dört stil, beş renk, müzikli kapsül, hava durumu, takvim, hızlı ayarlar ve donanım durumu. 14 dil.",
         "zh": "适用于 Windows 10 和 11 的更美观的任务栏：四种样式、五种颜色、音乐胶囊、天气、日历、快速设置和硬件状态。支持 14 种语言。"
       },
+      "guide": "https://pakersoft.com/pomoc/?app=taskbar",
       "repo": "jkusa87-art/Taskbar-by-Paker",
       "asset": "Taskbar-Windows.exe",
       "silentArgs": "/S",
