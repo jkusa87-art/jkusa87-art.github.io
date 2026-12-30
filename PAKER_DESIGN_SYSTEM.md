@@ -18,3 +18,7 @@ Zdjęcia i nagrywanie ekranu: dwa zestawy właściciela, poprawne mapowanie wizu
 Ochrona AI, Kopia telefonu oraz Sprawdź IMEI i numer seryjny (30.12.2026): trzy zestawy właściciela, nazwy folderów zgodne z zawartością, bez retuszu. 5 klatek PNG 384 × 384 RGBA, WebP lossless 5 × 200 ms, jeden przebieg; pierwsza klatka jako ikona, dawne adresy grafik też pokazują nowe ikony.
 
 Bezpieczna Poczta, Bezpieczna Przeglądarka, Bezpieczne Komunikatory, Telefon jako Pendrive, Kamera i Mikrofon oraz nowe wersje grafik Pobieranie i Torrent i Speedtest (30.12.2026): sześć zestawów właściciela, bez retuszu, w tym samym formacie co wyżej. Dawne adresy grafik też pokazują nowe ikony.
+
+Poprawka multimediów (30.12.2026, zgłoszenie właściciela): klatki 2–5 sześciu zestawów multimedialnych były pomieszane między programami. Przypisano każdą klatkę do właściwego programu według obrazu, bez retuszu i bez zmiany numeru klatki; animacje WebP złożono ponownie (lossless 5 × 200 ms, jeden przebieg).
+
+Animacje w Menedżerach: programy bez `animFrames` mają pole `motion` i plik `img/ruch/<id>.png` (klatki istniejącej animacji WebP obok siebie). Tworzy je `python scripts/ruch.py`; uruchom po każdej zmianie animacji takiego programu.

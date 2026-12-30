@@ -377,7 +377,23 @@
       },
       "anim": "https://jkusa87-art.github.io/img/paker-anim.webp",
       "section": "pliki",
-      "hue": 55
+      "hue": 55,
+      "motion": {
+        "url": "https://pakersoft.com/img/ruch/paker.png",
+        "ms": [
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120
+        ]
+      }
     },
     {
       "id": "pdf-reader",
@@ -485,7 +501,23 @@
       },
       "anim": "https://jkusa87-art.github.io/img/pdf-reader-anim.webp",
       "section": "biuro",
-      "hue": 345
+      "hue": 345,
+      "motion": {
+        "url": "https://pakersoft.com/img/ruch/pdf-reader.png",
+        "ms": [
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120
+        ]
+      }
     },
     {
       "id": "office",
@@ -591,7 +623,24 @@
       },
       "anim": "https://jkusa87-art.github.io/img/office-anim.webp",
       "section": "biuro",
-      "hue": 215
+      "hue": 215,
+      "motion": {
+        "url": "https://pakersoft.com/img/ruch/office.png",
+        "ms": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ]
+      }
     },
     {
       "id": "pdf-editor",
@@ -698,7 +747,17 @@
         "windows-old": "PDFEditor-Windows7.exe"
       },
       "section": "biuro",
-      "hue": 135
+      "hue": 135,
+      "motion": {
+        "url": "https://pakersoft.com/img/ruch/pdf-editor.png",
+        "ms": [
+          300,
+          140,
+          140,
+          140,
+          700
+        ]
+      }
     },
     {
       "id": "print-to-pdf",
@@ -802,7 +861,23 @@
       "privacy": "https://github.com/jkusa87-art/Print-to-PDF-by-Paker/blob/main/PRIVACY.md",
       "anim": "https://jkusa87-art.github.io/img/print-to-pdf-anim.webp",
       "section": "biuro",
-      "hue": 25
+      "hue": 25,
+      "motion": {
+        "url": "https://pakersoft.com/img/ruch/print-to-pdf.png",
+        "ms": [
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120
+        ]
+      }
     },
     {
       "id": "wifi-scanner",
@@ -908,7 +983,25 @@
       },
       "anim": "https://jkusa87-art.github.io/img/wifi-scanner-anim.webp",
       "section": "siec",
-      "hue": 145
+      "hue": 145,
+      "motion": {
+        "url": "https://pakersoft.com/img/ruch/wifi-scanner.png",
+        "ms": [
+          260,
+          130,
+          130,
+          130,
+          130,
+          130,
+          130,
+          130,
+          130,
+          520,
+          130,
+          130,
+          130
+        ]
+      }
     },
     {
       "id": "disk-tools",
@@ -1009,7 +1102,20 @@
       },
       "anim": "https://jkusa87-art.github.io/img/disk-tools-anim.webp",
       "section": "sprzet",
-      "hue": 65
+      "hue": 65,
+      "motion": {
+        "url": "https://pakersoft.com/img/ruch/disk-tools.png",
+        "ms": [
+          140,
+          140,
+          140,
+          140,
+          140,
+          140,
+          140,
+          140
+        ]
+      }
     },
     {
       "id": "partition-tools",
@@ -1106,7 +1212,20 @@
       },
       "anim": "https://jkusa87-art.github.io/img/partition-tools-anim.webp",
       "section": "narzedzia",
-      "hue": 205
+      "hue": 205,
+      "motion": {
+        "url": "https://pakersoft.com/img/ruch/partition-tools.png",
+        "ms": [
+          140,
+          140,
+          140,
+          140,
+          140,
+          140,
+          140,
+          140
+        ]
+      }
     },
     {
       "id": "qr",
@@ -1212,7 +1331,18 @@
       },
       "anim": "https://jkusa87-art.github.io/img/qr-anim.webp",
       "section": "narzedzia",
-      "hue": 15
+      "hue": 15,
+      "motion": {
+        "url": "https://pakersoft.com/img/ruch/qr.png",
+        "ms": [
+          220,
+          220,
+          220,
+          220,
+          220,
+          220
+        ]
+      }
     },
     {
       "id": "ip-scanner",
@@ -1317,6 +1447,17 @@
         "package": "enigma2-plugin-extensions-paker-ipscanner",
         "folder": "PakerIPScanner",
         "file": "IPScanner-Enigma2.ipk"
+      },
+      "motion": {
+        "url": "https://pakersoft.com/img/ruch/ip-scanner.png",
+        "ms": [
+          500,
+          450,
+          450,
+          900,
+          450,
+          450
+        ]
       }
     },
     {
@@ -1445,6 +1586,35 @@
           "tr": "Alıcıya her yerden erişim: web paneli, SSH ve FTP, port yönlendirme gerekmez.",
           "zh": "随时随地访问接收机：网页面板、SSH 和 FTP，无需端口转发。"
         }
+      },
+      "motion": {
+        "url": "https://pakersoft.com/img/ruch/remote.png",
+        "ms": [
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60
+        ]
       }
     },
     {
@@ -2005,7 +2175,17 @@
         "zh": "Windows 10 / 11 · Android"
       },
       "privacy": "https://github.com/jkusa87-art/Keyboard-by-Paker/blob/main/PRIVACY.md",
-      "hue": 165
+      "hue": 165,
+      "motion": {
+        "url": "https://pakersoft.com/img/ruch/keyboard.png",
+        "ms": [
+          320,
+          260,
+          260,
+          260,
+          900
+        ]
+      }
     },
     {
       "id": "start-menu",
@@ -2104,7 +2284,17 @@
         "zh": "Windows 11"
       },
       "privacy": "https://github.com/jkusa87-art/Start-Menu-by-Paker/blob/main/PRIVACY.md",
-      "hue": 55
+      "hue": 55,
+      "motion": {
+        "url": "https://pakersoft.com/img/ruch/start-menu.png",
+        "ms": [
+          320,
+          220,
+          280,
+          280,
+          900
+        ]
+      }
     },
     {
       "id": "taskbar",
@@ -2203,7 +2393,17 @@
         "zh": "Windows 10 / 11"
       },
       "privacy": "https://github.com/jkusa87-art/Taskbar-by-Paker/blob/main/PRIVACY.md",
-      "hue": 235
+      "hue": 235,
+      "motion": {
+        "url": "https://pakersoft.com/img/ruch/taskbar.png",
+        "ms": [
+          320,
+          220,
+          280,
+          280,
+          900
+        ]
+      }
     },
     {
       "id": "cleaner-pro",
@@ -2300,7 +2500,16 @@
       },
       "anim": "https://jkusa87-art.github.io/img/cleaner-pro-anim.webp",
       "section": "narzedzia",
-      "hue": 115
+      "hue": 115,
+      "motion": {
+        "url": "https://pakersoft.com/img/ruch/cleaner-pro.png",
+        "ms": [
+          200,
+          200,
+          200,
+          200
+        ]
+      }
     },
     {
       "id": "system-repair",
@@ -2381,7 +2590,32 @@
         "zh": "Windows 10 / 11"
       },
       "section": "narzedzia",
-      "hue": 175
+      "hue": 175,
+      "motion": {
+        "url": "https://pakersoft.com/img/ruch/system-repair.png",
+        "ms": [
+          320,
+          55,
+          55,
+          55,
+          320,
+          55,
+          55,
+          55,
+          320,
+          55,
+          55,
+          55,
+          320,
+          55,
+          55,
+          55,
+          1100,
+          55,
+          55,
+          55
+        ]
+      }
     },
     {
       "id": "drivers",
@@ -2478,7 +2712,17 @@
       },
       "anim": "https://jkusa87-art.github.io/img/drivers-anim.webp?v=5",
       "section": "sprzet",
-      "hue": 25
+      "hue": 25,
+      "motion": {
+        "url": "https://pakersoft.com/img/ruch/drivers.png",
+        "ms": [
+          320,
+          220,
+          280,
+          280,
+          900
+        ]
+      }
     },
     {
       "id": "battery-info",
@@ -2583,7 +2827,18 @@
       },
       "anim": "https://jkusa87-art.github.io/img/battery-info-anim.webp",
       "section": "sprzet",
-      "hue": 135
+      "hue": 135,
+      "motion": {
+        "url": "https://pakersoft.com/img/ruch/battery-info.png",
+        "ms": [
+          450,
+          450,
+          450,
+          900,
+          450,
+          450
+        ]
+      }
     },
     {
       "id": "hardcheck",
@@ -2688,7 +2943,29 @@
       },
       "anim": "https://jkusa87-art.github.io/img/hardcheck-anim.webp",
       "section": "sprzet",
-      "hue": 345
+      "hue": 345,
+      "motion": {
+        "url": "https://pakersoft.com/img/ruch/hardcheck.png",
+        "ms": [
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          640
+        ]
+      }
     },
     {
       "id": "debloat-pro",
@@ -2769,7 +3046,32 @@
       "anim": "https://jkusa87-art.github.io/img/debloat-pro-anim.webp?v=2",
       "section": "narzedzia",
       "privacy": "https://github.com/jkusa87-art/debloat-pro/blob/main/PRIVACY.md",
-      "hue": 335
+      "hue": 335,
+      "motion": {
+        "url": "https://pakersoft.com/img/ruch/debloat-pro.png",
+        "ms": [
+          320,
+          55,
+          55,
+          55,
+          320,
+          55,
+          55,
+          55,
+          320,
+          55,
+          55,
+          55,
+          320,
+          55,
+          55,
+          55,
+          1100,
+          55,
+          55,
+          55
+        ]
+      }
     },
     {
       "id": "launcher",
@@ -2851,7 +3153,23 @@
         "zh": "仅限电视和电视盒：Android TV · Google TV"
       },
       "privacy": "https://github.com/jkusa87-art/Launcher-by-Paker/blob/main/PRIVACY.md",
-      "hue": 55
+      "hue": 55,
+      "motion": {
+        "url": "https://pakersoft.com/img/ruch/launcher.png",
+        "ms": [
+          170,
+          170,
+          170,
+          170,
+          170,
+          170,
+          170,
+          170,
+          170,
+          170,
+          170
+        ]
+      }
     },
     {
       "id": "security",
@@ -3127,7 +3445,32 @@
       },
       "anim": "https://jkusa87-art.github.io/img/gamepad-calibration-anim.webp?v=2",
       "section": "sprzet",
-      "hue": 225
+      "hue": 225,
+      "motion": {
+        "url": "https://pakersoft.com/img/ruch/gamepad-calibration.png",
+        "ms": [
+          320,
+          55,
+          55,
+          55,
+          320,
+          55,
+          55,
+          55,
+          320,
+          55,
+          55,
+          55,
+          320,
+          55,
+          55,
+          55,
+          1100,
+          55,
+          55,
+          55
+        ]
+      }
     },
     {
       "id": "printer-service",
@@ -3224,7 +3567,28 @@
         "zh": "Windows"
       },
       "privacy": "https://github.com/jkusa87-art/Printer-Service-by-Paker/blob/main/PRIVACY.md",
-      "hue": 65
+      "hue": 65,
+      "motion": {
+        "url": "https://pakersoft.com/img/ruch/printer-service.png",
+        "ms": [
+          500,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          260,
+          80,
+          80,
+          80,
+          80,
+          80,
+          700
+        ]
+      }
     },
     {
       "id": "scan",
@@ -3324,7 +3688,17 @@
       },
       "anim": "https://jkusa87-art.github.io/img/scan-anim.webp",
       "section": "biuro",
-      "hue": 175
+      "hue": 175,
+      "motion": {
+        "url": "https://pakersoft.com/img/ruch/scan.png",
+        "ms": [
+          600,
+          400,
+          400,
+          400,
+          900
+        ]
+      }
     },
     {
       "id": "iptv",
@@ -8238,7 +8612,17 @@
         "linux": "Clouds-Linux.AppImage"
       },
       "privacy": "https://github.com/jkusa87-art/Clouds-by-Paker/blob/main/PRIVACY.md",
-      "hue": 335
+      "hue": 335,
+      "motion": {
+        "url": "https://pakersoft.com/img/ruch/clouds.png",
+        "ms": [
+          320,
+          220,
+          280,
+          280,
+          900
+        ]
+      }
     },
     {
       "id": "file-recovery",
@@ -8340,7 +8724,18 @@
         "windows-old": "FileRecovery-Windows7.exe"
       },
       "privacy": "https://github.com/jkusa87-art/File-Recovery-by-Paker/blob/main/PRIVACY.md",
-      "hue": 195
+      "hue": 195,
+      "motion": {
+        "url": "https://pakersoft.com/img/ruch/file-recovery.png",
+        "ms": [
+          250,
+          250,
+          250,
+          250,
+          250,
+          250
+        ]
+      }
     },
     {
       "id": "file-manager-ai",
@@ -8445,7 +8840,17 @@
         "package": "io.github.jkusa87art.filemanager",
         "asset": "FileManager-Android.apk"
       },
-      "hue": 125
+      "hue": 125,
+      "motion": {
+        "url": "https://pakersoft.com/img/ruch/file-manager-ai.png",
+        "ms": [
+          320,
+          220,
+          280,
+          280,
+          900
+        ]
+      }
     },
     {
       "id": "speedtest",
@@ -8759,7 +9164,17 @@
         "linux": "Faktury-Linux.AppImage"
       },
       "privacy": "https://github.com/jkusa87-art/Invoices-by-Paker/blob/main/PRIVACY.md",
-      "hue": 345
+      "hue": 345,
+      "motion": {
+        "url": "https://pakersoft.com/img/ruch/invoices.png",
+        "ms": [
+          320,
+          220,
+          280,
+          280,
+          900
+        ]
+      }
     },
     {
       "id": "monitor",
@@ -9205,7 +9620,17 @@
       },
       "section": "sprzet",
       "anim": "https://pakersoft.com/img/schematics-anim.webp?v=5",
-      "hue": 25
+      "hue": 25,
+      "motion": {
+        "url": "https://pakersoft.com/img/ruch/schematics.png",
+        "ms": [
+          320,
+          220,
+          280,
+          280,
+          900
+        ]
+      }
     }
   ]
 }
