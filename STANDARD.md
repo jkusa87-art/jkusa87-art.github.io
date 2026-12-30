@@ -327,9 +327,16 @@ Każdy program na Androida i w przeglądarce ma się dać obsłużyć samym pilo
 - Koperta w kółku jest rysunkiem (SVG albo wektor), nie znakiem z czcionki, i leży dokładnie na środku.
 
 ## Strona pakersoft.com (30.12.2026)
+- Strona główna ma zakładki według urządzenia: Windows, Linux, telefon i tablet, TV i radio samochodowe, dekoder Enigma2, przeglądarka. W każdej jest menedżer dla tego urządzenia (w przeglądarce go nie ma) i tylko te programy, które na nim działają, podzielone na grupy z `sections`. O tym, co gdzie widać, decydują pola wpisu w `apps.json` (`asset`, `downloads.linux`, `android`, `devices`, `enigma2`, `web`).
 - Strona główna pokazuje duże kafle: logo, nazwa i jedno zdanie (`tagline`). Pobieranie i opisy są na podstronie programu `programy/<adres>/`, a gry otwierają się od razu.
 - Podstrona ma stałe menu z boku i kolejno: Opis, Pobierz (wszystkie systemy, Microsoft Store, starsze Windowsy, GitHub), Jak to działa, Pomoc i uwagi, Podobne programy.
 - `pulpit/` to skróty do programów, które działają w przeglądarce.
 - Nowy program: wpis w `apps.json`, dłuższy opis w `scripts/opisy.txt` (po polsku i angielsku), potem `python scripts/generate_catalog.py`. Skrypt robi podstrony, pulpit, `strona/dane.js` i mapę strony dla Google. Plików w `programy/` nie poprawiamy ręcznie.
 - Raz nadanego adresu w `strona/adresy.json` nie zmieniamy, także po zmianie nazwy programu. Dawne odnośniki `/?app=<id>` prowadzą do podstrony.
 - Pozostałe 12 języków dłuższych opisów robi robot `.github/workflows/tlumacz.yml` (`scripts/tlumacz.py`) po każdej zmianie `scripts/opisy.txt`: tłumaczy tylko nowe i zmienione zdania. Angielskie zdania piszemy krótko i jednoznacznie. Ostrzeżenia, od których zależą dane lub pieniądze, sprawdzamy ręcznie w `scripts/opisy/<język>.json`; robot nie nadpisuje poprawionych zdań.
+
+## Dekodery Enigma2 (30.12.2026)
+- Osobny Menedżer aplikacji Paker działa na dekoderach (Zgemma i inne z OpenATV, OpenPLi, OpenViX, Egami, DreamOS). Kod: `PakerMenedzerEnigma2/` w repozytorium Paker-Menedzer, pliki: `enigma2/` na tej stronie.
+- Program na dekoder dopisuje się tylko w `apps.json`, w polu `enigma2` (`package`, `folder` oraz `asset` z wydania na GitHubie albo `file` z folderu `enigma2/`). `scripts/enigma2.py` robi z tego `enigma2/catalog.json` z wersją i sumą SHA-256; robot powtarza to co pół godziny.
+- Wymagania dla wtyczek (jeden pakiet .ipk, Python 2.7 i 3, obsługa pilotem, 14 języków): `PakerMenedzerEnigma2/WYMAGANIA-WTYCZKI.md`.
+- Na dekoderze nie ma przeglądarki, więc zamiast paska banerowego jest adres pakersoft.com, a „Prześlij uwagi” pokazuje adres strony i e-mail.

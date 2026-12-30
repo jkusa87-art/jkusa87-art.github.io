@@ -1295,24 +1295,29 @@
         "zh": "找出网络中的设备:IP 和 MAC 地址、名称、厂商和开放端口。发现新设备,通过网络唤醒电脑(Wake-on-LAN),并可将结果导出到 Excel。请仅扫描您自己的网络。"
       },
       "platforms": {
-        "pl": "Windows 10 / 11",
-        "en": "Windows 10 / 11",
-        "de": "Windows 10 / 11",
-        "fr": "Windows 10 / 11",
-        "es": "Windows 10 / 11",
-        "it": "Windows 10 / 11",
-        "pt": "Windows 10 / 11",
-        "nl": "Windows 10 / 11",
-        "cs": "Windows 10 / 11",
-        "sk": "Windows 10 / 11",
-        "uk": "Windows 10 / 11",
-        "ru": "Windows 10 / 11",
-        "tr": "Windows 10 / 11",
-        "zh": "Windows 10 / 11"
+        "pl": "Windows 10 / 11 · Enigma2",
+        "en": "Windows 10 / 11 · Enigma2",
+        "de": "Windows 10 / 11 · Enigma2",
+        "fr": "Windows 10 / 11 · Enigma2",
+        "es": "Windows 10 / 11 · Enigma2",
+        "it": "Windows 10 / 11 · Enigma2",
+        "pt": "Windows 10 / 11 · Enigma2",
+        "nl": "Windows 10 / 11 · Enigma2",
+        "cs": "Windows 10 / 11 · Enigma2",
+        "sk": "Windows 10 / 11 · Enigma2",
+        "uk": "Windows 10 / 11 · Enigma2",
+        "ru": "Windows 10 / 11 · Enigma2",
+        "tr": "Windows 10 / 11 · Enigma2",
+        "zh": "Windows 10 / 11 · Enigma2"
       },
       "anim": "https://jkusa87-art.github.io/img/ip-scanner-anim.webp",
       "section": "siec",
-      "hue": 195
+      "hue": 195,
+      "enigma2": {
+        "package": "enigma2-plugin-extensions-paker-ipscanner",
+        "folder": "PakerIPScanner",
+        "file": "IPScanner-Enigma2.ipk"
+      }
     },
     {
       "id": "remote",
@@ -1397,20 +1402,20 @@
         "zh": "在电脑、手机和 Android 电视之间远程协助。使用 ID 和一次性密码或二维码,需对方同意,提供三种访问级别。支持聊天、文件、语音和视频通话。防诈骗保护:打开银行和支付网站时,协助者会失去画面和控制。手机与电脑互传文件：点“分享”或拖到窗口，无需云端。"
       },
       "platforms": {
-        "pl": "Windows · Android · Linux · przeglądarka",
-        "en": "Windows · Android · Linux · web",
-        "de": "Windows · Android · Linux · Web",
-        "fr": "Windows · Android · Linux · web",
-        "es": "Windows · Android · Linux · web",
-        "it": "Windows · Android · Linux · web",
-        "pt": "Windows · Android · Linux · web",
-        "nl": "Windows · Android · Linux · web",
-        "cs": "Windows · Android · Linux · prohlížeč",
-        "sk": "Windows · Android · Linux · prehliadač",
-        "uk": "Windows · Android · Linux · браузер",
-        "ru": "Windows · Android · Linux · браузер",
-        "tr": "Windows · Android · Linux · tarayıcı",
-        "zh": "Windows · Android · Linux · 网页版"
+        "pl": "Windows · Android · Linux · przeglądarka · Enigma2",
+        "en": "Windows · Android · Linux · web · Enigma2",
+        "de": "Windows · Android · Linux · Web · Enigma2",
+        "fr": "Windows · Android · Linux · web · Enigma2",
+        "es": "Windows · Android · Linux · web · Enigma2",
+        "it": "Windows · Android · Linux · web · Enigma2",
+        "pt": "Windows · Android · Linux · web · Enigma2",
+        "nl": "Windows · Android · Linux · web · Enigma2",
+        "cs": "Windows · Android · Linux · prohlížeč · Enigma2",
+        "sk": "Windows · Android · Linux · prehliadač · Enigma2",
+        "uk": "Windows · Android · Linux · браузер · Enigma2",
+        "ru": "Windows · Android · Linux · браузер · Enigma2",
+        "tr": "Windows · Android · Linux · tarayıcı · Enigma2",
+        "zh": "Windows · Android · Linux · 网页版 · Enigma2"
       },
       "downloads": {
         "linux": "Remote-Linux.AppImage",
@@ -1419,7 +1424,28 @@
       "guide": "https://pakersoft.com/pomoc/?app=remote",
       "privacy": "https://github.com/jkusa87-art/Remote-by-Paker/blob/main/PRIVACY.md",
       "section": "siec",
-      "hue": 195
+      "hue": 195,
+      "enigma2": {
+        "package": "enigma2-plugin-extensions-paker-remote",
+        "folder": "PakerRemote",
+        "asset": "Remote-Enigma2.ipk",
+        "description": {
+          "pl": "Dostęp do dekodera z dowolnego miejsca: panel WWW, SSH i FTP, bez przekierowania portów.",
+          "en": "Reach this receiver from anywhere: web panel, SSH and FTP, no port forwarding.",
+          "de": "Zugriff auf den Receiver von überall: Webpanel, SSH und FTP, ohne Portweiterleitung.",
+          "fr": "Accédez au décodeur de partout : interface web, SSH et FTP, sans redirection de ports.",
+          "es": "Accede al receptor desde cualquier lugar: panel web, SSH y FTP, sin abrir puertos.",
+          "it": "Accedi al decoder da ovunque: pannello web, SSH e FTP, senza inoltro delle porte.",
+          "pt": "Aceda ao recetor de qualquer lugar: painel web, SSH e FTP, sem redirecionar portas.",
+          "nl": "Overal toegang tot de ontvanger: webpaneel, SSH en FTP, zonder poortdoorschakeling.",
+          "cs": "Přístup k přijímači odkudkoli: webový panel, SSH a FTP, bez přesměrování portů.",
+          "sk": "Prístup k prijímaču odkiaľkoľvek: webový panel, SSH a FTP, bez presmerovania portov.",
+          "uk": "Доступ до ресивера звідусіль: вебпанель, SSH і FTP, без перенаправлення портів.",
+          "ru": "Доступ к ресиверу откуда угодно: веб-панель, SSH и FTP, без проброса портов.",
+          "tr": "Alıcıya her yerden erişim: web paneli, SSH ve FTP, port yönlendirme gerekmez.",
+          "zh": "随时随地访问接收机：网页面板、SSH 和 FTP，无需端口转发。"
+        }
+      }
     },
     {
       "id": "web-browser",
