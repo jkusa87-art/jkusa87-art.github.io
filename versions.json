@@ -251,10 +251,10 @@
    }
   },
   "phone-link": {
-   "version": "0.12.0",
+   "version": "0.13.0",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Phone-Link-by-Paker/releases/download/v0.12.0/Phone-Link-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Phone-Link-by-Paker/releases/download/v0.12.0/Phone-Link-Android.apk"
+    "windows": "https://github.com/jkusa87-art/Phone-Link-by-Paker/releases/download/v0.13.0/Phone-Link-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Phone-Link-by-Paker/releases/download/v0.13.0/Phone-Link-Android.apk"
    }
   },
   "photo": {
@@ -288,12 +288,12 @@
    }
   },
   "radio": {
-   "version": "1.9.51",
+   "version": "1.9.52",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.51/Radio-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.51/Radio-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.51/Radio-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.51/Radio-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.52/Radio-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.52/Radio-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.52/Radio-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.52/Radio-Linux.AppImage"
    }
   },
   "recorder": {
