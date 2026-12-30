@@ -344,7 +344,7 @@ Każdy program na Androida i w przeglądarce ma się dać obsłużyć samym pilo
 ## Dekodery Enigma2 (30.12.2026)
 - Osobny Menedżer aplikacji Paker działa na dekoderach (Zgemma i inne z OpenATV, OpenPLi, OpenViX, Egami, DreamOS). Kod: `PakerMenedzerEnigma2/` w repozytorium Paker-Menedzer, pliki: `enigma2/` na tej stronie.
 - Program na dekoder dopisuje się tylko w `apps.json`, w polu `enigma2` (`package`, `folder` oraz `asset` z wydania na GitHubie albo `file` z folderu `enigma2/`). `scripts/enigma2.py` robi z tego `enigma2/catalog.json` z wersją i sumą SHA-256; robot powtarza to co pół godziny.
-- Każdy program na dekoder ma od razu polecenie instalacji: `wget -qO- https://pakersoft.com/enigma2/install.sh | sh -s <id>` (kilka nazw po spacji albo `all`; bez nazwy instaluje się menedżer). Instalator bierze listę z `enigma2/pakiety.txt` i sprawdza SHA-256.
+- Każdy program na dekoder ma od razu polecenie instalacji: `wget -qO- https://pakersoft.com/enigma2/install.sh | sh -s <id>` (kilka nazw po spacji albo `all`; bez nazwy instaluje się menedżer). Na stronie przy menedżerze pokazujemy tylko polecenie samego menedżera; wariantu `all` nie pokazujemy, bo ludzie przez pomyłkę instalowali wszystko. Instalator bierze listę z `enigma2/pakiety.txt` i sprawdza SHA-256.
 - Radio, IPTV i Całe Twoje Wideo na dekodery mają wspólny kod: `PakerMenedzerEnigma2/media/`.
 - Wymagania dla wtyczek (jeden pakiet .ipk, Python 2.7 i 3, obsługa pilotem, 14 języków): `PakerMenedzerEnigma2/WYMAGANIA-WTYCZKI.md`.
 - Na dekoderze nie ma przeglądarki, więc zamiast paska banerowego jest adres pakersoft.com, a „Prześlij uwagi” pokazuje adres strony i e-mail.

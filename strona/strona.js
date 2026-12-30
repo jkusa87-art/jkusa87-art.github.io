@@ -79,7 +79,6 @@ function managerCard(s){
   if(s==='enigma2'){
     var install=el('details','how',[el('summary','',t('howInstall')),el('p','',t('eStep1')),
       el('h3','',t('eManagerOnly')),command(ENIGMA),
-      el('h3','',t('eManagerAll')),command(ENIGMA+' -s all'),
       el('p','',t('eSeparate')),el('p','',t('eStep2')),el('p','',t('eStep3'))]);
     install.open=true; box.append(install);
   } else if(s==='linux'){
