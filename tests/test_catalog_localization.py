@@ -1,12 +1,22 @@
 import copy
 import unittest
-from scripts.generate_catalog import LANGUAGES, validate_localization, render, safe_url
+from scripts.generate_catalog import LANGUAGES, validate_devices, validate_localization, render, safe_url
 
 
 def sample():
     text = {lang: f"Text {lang}" for lang in LANGUAGES}
     return {"categories": [{"id":"tools","name":text}],
             "apps": [{"id":"app","names":text.copy(),"tagline":text.copy(),"description":text.copy()}]}
+
+
+class DeviceListTests(unittest.TestCase):
+    def test_lists(self):
+        apps = [{"id": "a", "android": {"package": "x"}}, {"id": "b"}]
+        validate_devices({"apps": apps})
+        validate_devices({"apps": apps, "devices": {"tv": ["a"], "car": ["a"], "notPhone": ["a"]}})
+        for bad in ({"tv": ["b"]}, {"tv": ["brak"]}, {"car": ["a", "a"]}, {"zegarek": ["a"]}):
+            with self.assertRaises(ValueError):
+                validate_devices({"apps": apps, "devices": bad})
 
 
 class LocalizedCatalogTests(unittest.TestCase):

@@ -170,7 +170,15 @@ Na dole każdego programu, Menedżera i strony jest ten sam pasek banerowy z inn
 - Telefon trzymany bokiem: pasek zostaje, tylko niższy (32 px). Znika wyłącznie przy otwartej klawiaturze. Zawartość ekranu startowego mieści się w poziomie bez ucinania.
 - Wspólny kod paska: `paker-ads.js` oraz odpowiedniki w C# i Kotlinie, z tym samym wyglądem i wysokością.
 
-Wpis w `apps.json` ma pola: `id`, `name`, `nameEn`, `names`, `tagline`, `description`, `about`, `platforms` (wszystkie w 14 językach), `icon`, `anim`, `category`, `repo`, `asset`, `silentArgs`, `uninstallKey`, `exe`, `android`, `downloads`, `web`, `privacy`, `store`. Repozytorium programu trzyma swój wpis w `wpis-do-apps.json`.
+Wpis w `apps.json` ma pola: `id`, `name`, `nameEn`, `names`, `tagline`, `description`, `about`, `platforms` (wszystkie w 14 językach), `icon`, `anim`, `category`, `repo`, `asset`, `silentArgs`, `uninstallKey`, `exe`, `android`, `downloads`, `web`, `privacy`, `store`, `hue`. Repozytorium programu trzyma swój wpis w `wpis-do-apps.json`.
+
+### Telefon, telewizor i radio samochodowe
+
+- Menedżer na Androida rozpoznaje urządzenie. Telefon, tablet i Chromebook pokazują wszystkie programy; telewizor i radio samochodowe krótką listę z pola `devices` (`tv`, `car`) w `apps.json`, w podanej kolejności, i gry. `notPhone` to programy zrobione tylko na telewizor (Launcher), których na telefonie nie proponujemy.
+- Nowy program na Androida, który ma sens na telewizorze albo w radiu, dopisujemy do `devices`. Zmiana działa od razu, bez nowej wersji Menedżera.
+- Program już zainstalowany jest na liście zawsze, żeby dostawał aktualizacje. Na dole jest „Pokaż wszystkie programy”, a w ustawieniach „Typ urządzenia”.
+- Radia i tanie przystawki często udają tablet. Gdy brakuje baterii albo czujnika ruchu, Menedżer pyta raz, co to za urządzenie.
+- Kafle w Menedżerach mają tę samą barwę co na stronie (`hue`, uzupełnia je `scripts/generate_catalog.py`).
 
 ### Kategorie według przeznaczenia
 - Katalog `apps.json` zawiera uporządkowane `sections` oraz dokładnie jedną `section` każdej pozycji. Nazwy sekcji mają 14 języków. Sekcje: `biuro` (biuro i dokumenty), `pliki` (archiwa, menedżery plików, kopie zapasowe), `narzedzia` (system i narzędzia ogólne), `sprzet` (sprzęt i diagnostyka), `siec` (sieć i internet, komunikacja, pomoc zdalna), `bezpieczenstwo` (ochrona, weryfikacja urządzeń, kopia telefonu), `multimedia` (obraz, dźwięk, wideo), `rozrywka` (gry). Nie ma osobnej sekcji wersji testowych: program testowy jest w swojej sekcji i ma dopisek „(wersja testowa)” na końcu `tagline` we wszystkich 14 językach. Dopisek znika dopiero wtedy, gdy właściciel sam sprawdzi program i powie, że nie jest już testowy.

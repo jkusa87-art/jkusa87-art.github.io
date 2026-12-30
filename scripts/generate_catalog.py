@@ -136,6 +136,31 @@ def sync_banner_links(apps, check):
         file.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def sync_hues(data, check):
+    """Barwa kafla: strona trzyma ją w strona/adresy.json, Menedżery czytają pole „hue” z apps.json."""
+    known = json.loads((ROOT / "strona/adresy.json").read_text(encoding="utf-8"))
+    changed = [a["id"] for a in data["apps"] if a["id"] in known and a.get("hue") != known[a["id"]]["hue"]]
+    if not changed:
+        return
+    if check:
+        raise SystemExit(f"Run python scripts/generate_catalog.py to update hues {changed}")
+    for app in data["apps"]:
+        if app["id"] in known:
+            app["hue"] = known[app["id"]]["hue"]
+    (ROOT / "apps.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def validate_devices(data):
+    """Krótkie listy Menedżera na telewizorze i w radiu: tylko znane programy, które mają plik na Androida."""
+    apps = {a["id"]: a for a in data["apps"]}
+    for kind, ids in data.get("devices", {}).items():
+        if kind not in ("tv", "car", "notPhone"):
+            raise ValueError(f"Unknown device list {kind}")
+        bad = [i for i in ids if not apps.get(i, {}).get("android")]
+        if bad or len(ids) != len(set(ids)):
+            raise ValueError(f"Device list {kind}: unknown, repeated or without an Android package {bad}")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
@@ -148,8 +173,10 @@ def main():
     _, suffix = rest.split(END)
     data = json.loads((ROOT / "apps.json").read_text(encoding="utf-8"))
     sync_banner_links(data["apps"], args.check)
+    validate_devices(data)
     import strona
     files, versions = strona.build(data)
+    sync_hues(data, args.check)
     generated = strona.home(prefix + START + "\n" + render(data) + "\n  " + END + suffix, versions)
     old = [p for p in files if not (ROOT / p).is_file() or (ROOT / p).read_text(encoding="utf-8") != files[p]]
     extra = [p for p in (ROOT / "programy").glob("*/index.html") if p.relative_to(ROOT).as_posix() not in files]

@@ -232,6 +232,44 @@
       }
     }
   ],
+  "devices": {
+    "tv": [
+      "launcher",
+      "iptv",
+      "radio",
+      "video",
+      "music",
+      "web-browser",
+      "pdf-reader",
+      "office",
+      "paker",
+      "file-manager-ai",
+      "keyboard",
+      "monitor",
+      "remote",
+      "downloads",
+      "speedtest"
+    ],
+    "car": [
+      "radio",
+      "music",
+      "video",
+      "iptv",
+      "web-browser",
+      "pdf-reader",
+      "office",
+      "paker",
+      "file-manager-ai",
+      "keyboard",
+      "monitor",
+      "remote",
+      "downloads",
+      "speedtest"
+    ],
+    "notPhone": [
+      "launcher"
+    ]
+  },
   "apps": [
     {
       "id": "paker",
@@ -338,7 +376,8 @@
         "windows-old": "Paker-Windows7.exe"
       },
       "anim": "https://jkusa87-art.github.io/img/paker-anim.webp",
-      "section": "pliki"
+      "section": "pliki",
+      "hue": 25
     },
     {
       "id": "pdf-reader",
@@ -445,7 +484,8 @@
         "windows-old": "PDFReader-Windows7.exe"
       },
       "anim": "https://jkusa87-art.github.io/img/pdf-reader-anim.webp",
-      "section": "biuro"
+      "section": "biuro",
+      "hue": 5
     },
     {
       "id": "office",
@@ -550,7 +590,8 @@
         "windows-old": "Office-Windows7.exe"
       },
       "anim": "https://jkusa87-art.github.io/img/office-anim.webp",
-      "section": "biuro"
+      "section": "biuro",
+      "hue": 215
     },
     {
       "id": "pdf-editor",
@@ -656,7 +697,8 @@
         "linux": "PDFEditor-Linux.AppImage",
         "windows-old": "PDFEditor-Windows7.exe"
       },
-      "section": "biuro"
+      "section": "biuro",
+      "hue": 15
     },
     {
       "id": "print-to-pdf",
@@ -759,7 +801,8 @@
       "store": "https://apps.microsoft.com/detail/9NG607LMFVL6",
       "privacy": "https://github.com/jkusa87-art/Print-to-PDF-by-Paker/blob/main/PRIVACY.md",
       "anim": "https://jkusa87-art.github.io/img/print-to-pdf-anim.webp",
-      "section": "biuro"
+      "section": "biuro",
+      "hue": 5
     },
     {
       "id": "wifi-scanner",
@@ -864,7 +907,8 @@
         "windows-old": "WiFiScanner-Windows7.exe"
       },
       "anim": "https://jkusa87-art.github.io/img/wifi-scanner-anim.webp",
-      "section": "siec"
+      "section": "siec",
+      "hue": 195
     },
     {
       "id": "disk-tools",
@@ -964,7 +1008,8 @@
         "windows-old": "DiskTools-Windows7.exe"
       },
       "anim": "https://jkusa87-art.github.io/img/disk-tools-anim.webp",
-      "section": "sprzet"
+      "section": "sprzet",
+      "hue": 195
     },
     {
       "id": "partition-tools",
@@ -1060,7 +1105,8 @@
         "zh": "Windows"
       },
       "anim": "https://jkusa87-art.github.io/img/partition-tools-anim.webp",
-      "section": "narzedzia"
+      "section": "narzedzia",
+      "hue": 205
     },
     {
       "id": "qr",
@@ -1165,7 +1211,8 @@
         "windows-old": "QR-Windows7.exe"
       },
       "anim": "https://jkusa87-art.github.io/img/qr-anim.webp",
-      "section": "narzedzia"
+      "section": "narzedzia",
+      "hue": 15
     },
     {
       "id": "ip-scanner",
@@ -1264,7 +1311,8 @@
         "zh": "Windows 10 / 11"
       },
       "anim": "https://jkusa87-art.github.io/img/ip-scanner-anim.webp",
-      "section": "siec"
+      "section": "siec",
+      "hue": 195
     },
     {
       "id": "remote",
@@ -1370,7 +1418,8 @@
       },
       "guide": "https://pakersoft.com/pomoc/?app=remote",
       "privacy": "https://github.com/jkusa87-art/Remote-by-Paker/blob/main/PRIVACY.md",
-      "section": "siec"
+      "section": "siec",
+      "hue": 195
     },
     {
       "id": "web-browser",
@@ -1491,7 +1540,8 @@
       "android": {
         "package": "io.github.jkusa87art.webbrowser",
         "asset": "Web-Browser-Android.apk"
-      }
+      },
+      "hue": 205
     },
     {
       "id": "mail",
@@ -1595,7 +1645,8 @@
       "downloads": {
         "linux": "Mail-Linux.AppImage"
       },
-      "privacy": "https://github.com/jkusa87-art/Mail-by-Paker/blob/main/PRIVACY.md"
+      "privacy": "https://github.com/jkusa87-art/Mail-by-Paker/blob/main/PRIVACY.md",
+      "hue": 25
     },
     {
       "id": "phone-link",
@@ -1696,7 +1747,8 @@
         "tr": "Windows 10 / 11 · Android",
         "zh": "Windows 10 / 11 · Android"
       },
-      "privacy": "https://github.com/jkusa87-art/Phone-Link-by-Paker/blob/main/PRIVACY.md"
+      "privacy": "https://github.com/jkusa87-art/Phone-Link-by-Paker/blob/main/PRIVACY.md",
+      "hue": 215
     },
     {
       "id": "messengers",
@@ -1796,7 +1848,8 @@
       "downloads": {
         "linux": "Komunikatory-Linux.AppImage"
       },
-      "privacy": "https://github.com/jkusa87-art/Komunikatory-by-Paker/blob/main/PRIVACY.md"
+      "privacy": "https://github.com/jkusa87-art/Komunikatory-by-Paker/blob/main/PRIVACY.md",
+      "hue": 185
     },
     {
       "id": "keyboard",
@@ -1897,7 +1950,8 @@
         "tr": "Windows 10 / 11 · Android",
         "zh": "Windows 10 / 11 · Android"
       },
-      "privacy": "https://github.com/jkusa87-art/Keyboard-by-Paker/blob/main/PRIVACY.md"
+      "privacy": "https://github.com/jkusa87-art/Keyboard-by-Paker/blob/main/PRIVACY.md",
+      "hue": 215
     },
     {
       "id": "start-menu",
@@ -1995,7 +2049,8 @@
         "tr": "Windows 11",
         "zh": "Windows 11"
       },
-      "privacy": "https://github.com/jkusa87-art/Start-Menu-by-Paker/blob/main/PRIVACY.md"
+      "privacy": "https://github.com/jkusa87-art/Start-Menu-by-Paker/blob/main/PRIVACY.md",
+      "hue": 25
     },
     {
       "id": "taskbar",
@@ -2092,7 +2147,8 @@
         "tr": "Windows 10 / 11",
         "zh": "Windows 10 / 11"
       },
-      "privacy": "https://github.com/jkusa87-art/Taskbar-by-Paker/blob/main/PRIVACY.md"
+      "privacy": "https://github.com/jkusa87-art/Taskbar-by-Paker/blob/main/PRIVACY.md",
+      "hue": 205
     },
     {
       "id": "cleaner-pro",
@@ -2188,7 +2244,8 @@
         "zh": "Windows 10 / 11"
       },
       "anim": "https://jkusa87-art.github.io/img/cleaner-pro-anim.webp",
-      "section": "narzedzia"
+      "section": "narzedzia",
+      "hue": 25
     },
     {
       "id": "system-repair",
@@ -2268,7 +2325,8 @@
         "tr": "Windows 10 / 11",
         "zh": "Windows 10 / 11"
       },
-      "section": "narzedzia"
+      "section": "narzedzia",
+      "hue": 175
     },
     {
       "id": "drivers",
@@ -2364,7 +2422,8 @@
         "zh": "Windows"
       },
       "anim": "https://jkusa87-art.github.io/img/drivers-anim.webp?v=5",
-      "section": "sprzet"
+      "section": "sprzet",
+      "hue": 25
     },
     {
       "id": "battery-info",
@@ -2468,7 +2527,8 @@
         "zh": "Windows 10 / 11 · Android · Linux (从源码构建) · 网页版"
       },
       "anim": "https://jkusa87-art.github.io/img/battery-info-anim.webp",
-      "section": "sprzet"
+      "section": "sprzet",
+      "hue": 125
     },
     {
       "id": "hardcheck",
@@ -2572,7 +2632,8 @@
         "zh": "Windows 10 / 11 · 网页版 · Android"
       },
       "anim": "https://jkusa87-art.github.io/img/hardcheck-anim.webp",
-      "section": "sprzet"
+      "section": "sprzet",
+      "hue": 195
     },
     {
       "id": "debloat-pro",
@@ -2652,7 +2713,8 @@
       },
       "anim": "https://jkusa87-art.github.io/img/debloat-pro-anim.webp?v=2",
       "section": "narzedzia",
-      "privacy": "https://github.com/jkusa87-art/debloat-pro/blob/main/PRIVACY.md"
+      "privacy": "https://github.com/jkusa87-art/debloat-pro/blob/main/PRIVACY.md",
+      "hue": 15
     },
     {
       "id": "launcher",
@@ -2733,7 +2795,8 @@
         "tr": "yalnızca TV ve TV kutuları: Android TV · Google TV",
         "zh": "仅限电视和电视盒：Android TV · Google TV"
       },
-      "privacy": "https://github.com/jkusa87-art/Launcher-by-Paker/blob/main/PRIVACY.md"
+      "privacy": "https://github.com/jkusa87-art/Launcher-by-Paker/blob/main/PRIVACY.md",
+      "hue": 195
     },
     {
       "id": "security",
@@ -2825,7 +2888,8 @@
         "tr": "Windows · tarayıcı",
         "zh": "Windows · 网页版"
       },
-      "anim": "https://pakersoft.com/img/security-anim.webp"
+      "anim": "https://pakersoft.com/img/security-anim.webp",
+      "hue": 195
     },
     {
       "id": "phone-backup",
@@ -2909,7 +2973,8 @@
         "zh": "Windows · Android · 网页版"
       },
       "anim": "https://jkusa87-art.github.io/img/phone-backup-anim.webp?v=2",
-      "section": "bezpieczenstwo"
+      "section": "bezpieczenstwo",
+      "hue": 205
     },
     {
       "id": "gamepad-calibration",
@@ -2992,7 +3057,8 @@
         "zh": "Windows · 网页版"
       },
       "anim": "https://jkusa87-art.github.io/img/gamepad-calibration-anim.webp?v=2",
-      "section": "sprzet"
+      "section": "sprzet",
+      "hue": 195
     },
     {
       "id": "printer-service",
@@ -3088,7 +3154,8 @@
         "tr": "Windows",
         "zh": "Windows"
       },
-      "privacy": "https://github.com/jkusa87-art/Printer-Service-by-Paker/blob/main/PRIVACY.md"
+      "privacy": "https://github.com/jkusa87-art/Printer-Service-by-Paker/blob/main/PRIVACY.md",
+      "hue": 35
     },
     {
       "id": "scan",
@@ -3187,7 +3254,8 @@
         "zh": "Windows 10 / 11 · Linux"
       },
       "anim": "https://jkusa87-art.github.io/img/scan-anim.webp",
-      "section": "biuro"
+      "section": "biuro",
+      "hue": 195
     },
     {
       "id": "iptv",
@@ -3296,7 +3364,8 @@
       },
       "privacy": "https://github.com/jkusa87-art/IPTV-by-Paker/blob/main/PRIVACY.md",
       "web": "https://pakersoft.com/IPTV-by-Paker/",
-      "section": "multimedia"
+      "section": "multimedia",
+      "hue": 195
     },
     {
       "id": "radio",
@@ -3402,7 +3471,8 @@
       },
       "privacy": "https://github.com/jkusa87-art/Radio-by-Paker/blob/main/PRIVACY.md",
       "web": "https://pakersoft.com/Radio-by-Paker/",
-      "section": "multimedia"
+      "section": "multimedia",
+      "hue": 215
     },
     {
       "id": "tv-samsung-lg",
@@ -3476,7 +3546,8 @@
         "ru": "Samsung TV (Tizen) · LG TV (webOS)",
         "tr": "Samsung TV (Tizen) · LG TV (webOS)",
         "zh": "Samsung TV (Tizen) · LG TV (webOS)"
-      }
+      },
+      "hue": 15
     },
     {
       "id": "music",
@@ -3595,7 +3666,8 @@
       "android": {
         "package": "io.github.jkusa87art.music",
         "asset": "Music-Android.apk"
-      }
+      },
+      "hue": 25
     },
     {
       "id": "video",
@@ -3708,7 +3780,8 @@
         "Видео by Paker",
         "Відео by Paker",
         "视频 by Paker"
-      ]
+      ],
+      "hue": 25
     },
     {
       "id": "audio-discs",
@@ -3810,7 +3883,8 @@
         "package": "io.github.jkusa87art.audiodiscs",
         "asset": "Audio-Discs-Android.apk"
       },
-      "section": "multimedia"
+      "section": "multimedia",
+      "hue": 345
     },
     {
       "id": "photo",
@@ -3915,7 +3989,8 @@
       },
       "privacy": "https://github.com/jkusa87-art/Photo-by-Paker/blob/main/PRIVACY.md",
       "web": "https://pakersoft.com/Photo-by-Paker/",
-      "section": "multimedia"
+      "section": "multimedia",
+      "hue": 215
     },
     {
       "id": "recorder",
@@ -4020,7 +4095,8 @@
       },
       "privacy": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/blob/main/PRIVACY.md",
       "section": "multimedia",
-      "web": "https://pakersoft.com/Screen-Recorder-by-Paker/"
+      "web": "https://pakersoft.com/Screen-Recorder-by-Paker/",
+      "hue": 225
     },
     {
       "id": "pasjans",
@@ -4095,7 +4171,8 @@
         "zh": "纸牌游戏"
       },
       "anim": "https://jkusa87-art.github.io/gry/img/pasjans-anim.webp",
-      "section": "rozrywka"
+      "section": "rozrywka",
+      "hue": 15
     },
     {
       "id": "pajak",
@@ -4170,7 +4247,8 @@
         "zh": "纸牌游戏"
       },
       "anim": "https://jkusa87-art.github.io/gry/img/pajak-anim.webp",
-      "section": "rozrywka"
+      "section": "rozrywka",
+      "hue": 25
     },
     {
       "id": "freecell",
@@ -4245,7 +4323,8 @@
         "zh": "纸牌游戏"
       },
       "anim": "https://jkusa87-art.github.io/gry/img/freecell-anim.webp",
-      "section": "rozrywka"
+      "section": "rozrywka",
+      "hue": 15
     },
     {
       "id": "kierki",
@@ -4320,7 +4399,8 @@
         "zh": "纸牌游戏"
       },
       "anim": "https://jkusa87-art.github.io/gry/img/kierki-anim.webp",
-      "section": "rozrywka"
+      "section": "rozrywka",
+      "hue": 15
     },
     {
       "id": "piramida",
@@ -4395,7 +4475,8 @@
         "zh": "纸牌游戏"
       },
       "anim": "https://jkusa87-art.github.io/gry/img/piramida-anim.webp",
-      "section": "rozrywka"
+      "section": "rozrywka",
+      "hue": 25
     },
     {
       "id": "tripeaks",
@@ -4470,7 +4551,8 @@
         "zh": "纸牌游戏"
       },
       "anim": "https://jkusa87-art.github.io/gry/img/tripeaks-anim.webp",
-      "section": "rozrywka"
+      "section": "rozrywka",
+      "hue": 25
     },
     {
       "id": "oko",
@@ -4545,7 +4627,8 @@
         "zh": "纸牌游戏"
       },
       "section": "rozrywka",
-      "anim": "https://jkusa87-art.github.io/gry/img/oko-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/oko-anim.webp",
+      "hue": 15
     },
     {
       "id": "wojna",
@@ -4620,7 +4703,8 @@
         "zh": "纸牌游戏"
       },
       "section": "rozrywka",
-      "anim": "https://jkusa87-art.github.io/gry/img/wojna-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/wojna-anim.webp",
+      "hue": 15
     },
     {
       "id": "kolko",
@@ -4695,7 +4779,8 @@
         "zh": "棋类游戏"
       },
       "section": "rozrywka",
-      "anim": "https://jkusa87-art.github.io/gry/img/kolko-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/kolko-anim.webp",
+      "hue": 25
     },
     {
       "id": "czworki",
@@ -4770,7 +4855,8 @@
         "zh": "棋类游戏"
       },
       "section": "rozrywka",
-      "anim": "https://jkusa87-art.github.io/gry/img/czworki-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/czworki-anim.webp",
+      "hue": 25
     },
     {
       "id": "statki",
@@ -4845,7 +4931,8 @@
         "zh": "棋类游戏"
       },
       "section": "rozrywka",
-      "anim": "https://jkusa87-art.github.io/gry/img/statki-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/statki-anim.webp",
+      "hue": 195
     },
     {
       "id": "warcaby",
@@ -4920,7 +5007,8 @@
         "zh": "棋类游戏"
       },
       "section": "rozrywka",
-      "anim": "https://jkusa87-art.github.io/gry/img/warcaby-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/warcaby-anim.webp",
+      "hue": 25
     },
     {
       "id": "szachy",
@@ -4995,7 +5083,8 @@
         "zh": "棋类游戏"
       },
       "section": "rozrywka",
-      "anim": "https://jkusa87-art.github.io/gry/img/szachy-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/szachy-anim.webp",
+      "hue": 15
     },
     {
       "id": "saper",
@@ -5070,7 +5159,8 @@
         "zh": "益智解谜"
       },
       "anim": "https://jkusa87-art.github.io/gry/img/saper-anim.webp",
-      "section": "rozrywka"
+      "section": "rozrywka",
+      "hue": 25
     },
     {
       "id": "sudoku",
@@ -5145,7 +5235,8 @@
         "zh": "益智解谜"
       },
       "anim": "https://jkusa87-art.github.io/gry/img/sudoku-anim.webp",
-      "section": "rozrywka"
+      "section": "rozrywka",
+      "hue": 25
     },
     {
       "id": "mahjong",
@@ -5220,7 +5311,8 @@
         "zh": "益智解谜"
       },
       "anim": "https://jkusa87-art.github.io/gry/img/mahjong-anim.webp",
-      "section": "rozrywka"
+      "section": "rozrywka",
+      "hue": 15
     },
     {
       "id": "2048",
@@ -5295,7 +5387,8 @@
         "zh": "益智解谜"
       },
       "section": "rozrywka",
-      "anim": "https://jkusa87-art.github.io/gry/img/2048-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/2048-anim.webp",
+      "hue": 25
     },
     {
       "id": "hanoi",
@@ -5370,7 +5463,8 @@
         "zh": "益智解谜"
       },
       "section": "rozrywka",
-      "anim": "https://jkusa87-art.github.io/gry/img/hanoi-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/hanoi-anim.webp",
+      "hue": 25
     },
     {
       "id": "lights",
@@ -5445,7 +5539,8 @@
         "zh": "益智解谜"
       },
       "section": "rozrywka",
-      "anim": "https://jkusa87-art.github.io/gry/img/lights-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/lights-anim.webp",
+      "hue": 25
     },
     {
       "id": "nonogram",
@@ -5520,7 +5615,8 @@
         "zh": "益智解谜"
       },
       "section": "rozrywka",
-      "anim": "https://jkusa87-art.github.io/gry/img/nonogram-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/nonogram-anim.webp",
+      "hue": 15
     },
     {
       "id": "kakuro",
@@ -5595,7 +5691,8 @@
         "zh": "益智解谜"
       },
       "section": "rozrywka",
-      "anim": "https://jkusa87-art.github.io/gry/img/kakuro-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/kakuro-anim.webp",
+      "hue": 25
     },
     {
       "id": "memory",
@@ -5670,7 +5767,8 @@
         "zh": "益智解谜"
       },
       "section": "rozrywka",
-      "anim": "https://jkusa87-art.github.io/gry/img/memory-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/memory-anim.webp",
+      "hue": 25
     },
     {
       "id": "flow",
@@ -5745,7 +5843,8 @@
         "zh": "益智解谜"
       },
       "section": "rozrywka",
-      "anim": "https://jkusa87-art.github.io/gry/img/flow-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/flow-anim.webp",
+      "hue": 195
     },
     {
       "id": "mastermind",
@@ -5820,7 +5919,8 @@
         "zh": "益智解谜"
       },
       "section": "rozrywka",
-      "anim": "https://jkusa87-art.github.io/gry/img/mastermind-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/mastermind-anim.webp",
+      "hue": 205
     },
     {
       "id": "wisielec",
@@ -5895,7 +5995,8 @@
         "zh": "文字游戏"
       },
       "section": "rozrywka",
-      "anim": "https://jkusa87-art.github.io/gry/img/wisielec-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/wisielec-anim.webp",
+      "hue": 185
     },
     {
       "id": "wordle",
@@ -5970,7 +6071,8 @@
         "zh": "文字游戏"
       },
       "section": "rozrywka",
-      "anim": "https://jkusa87-art.github.io/gry/img/wordle-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/wordle-anim.webp",
+      "hue": 105
     },
     {
       "id": "krzyzowka",
@@ -6045,7 +6147,8 @@
         "zh": "文字游戏"
       },
       "section": "rozrywka",
-      "anim": "https://jkusa87-art.github.io/gry/img/krzyzowka-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/krzyzowka-anim.webp",
+      "hue": 25
     },
     {
       "id": "wyszukiwanie",
@@ -6120,7 +6223,8 @@
         "zh": "文字游戏"
       },
       "section": "rozrywka",
-      "anim": "https://jkusa87-art.github.io/gry/img/wyszukiwanie-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/wyszukiwanie-anim.webp",
+      "hue": 25
     },
     {
       "id": "waz",
@@ -6195,7 +6299,8 @@
         "zh": "街机游戏"
       },
       "section": "rozrywka",
-      "anim": "https://jkusa87-art.github.io/gry/img/waz-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/waz-anim.webp",
+      "hue": 15
     },
     {
       "id": "tetris",
@@ -6270,7 +6375,8 @@
         "zh": "街机游戏"
       },
       "section": "rozrywka",
-      "anim": "https://jkusa87-art.github.io/gry/img/tetris-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/tetris-anim.webp",
+      "hue": 195
     },
     {
       "id": "breakout",
@@ -6345,7 +6451,8 @@
         "zh": "街机游戏"
       },
       "section": "rozrywka",
-      "anim": "https://jkusa87-art.github.io/gry/img/breakout-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/breakout-anim.webp",
+      "hue": 195
     },
     {
       "id": "pong",
@@ -6420,7 +6527,8 @@
         "zh": "街机游戏"
       },
       "section": "rozrywka",
-      "anim": "https://jkusa87-art.github.io/gry/img/pong-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/pong-anim.webp",
+      "hue": 185
     },
     {
       "id": "invaders",
@@ -6495,7 +6603,8 @@
         "zh": "街机游戏"
       },
       "section": "rozrywka",
-      "anim": "https://jkusa87-art.github.io/gry/img/invaders-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/invaders-anim.webp",
+      "hue": 185
     },
     {
       "id": "flappy",
@@ -6570,7 +6679,8 @@
         "zh": "街机游戏"
       },
       "section": "rozrywka",
-      "anim": "https://jkusa87-art.github.io/gry/img/flappy-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/flappy-anim.webp",
+      "hue": 25
     },
     {
       "id": "doodle",
@@ -6645,7 +6755,8 @@
         "zh": "街机游戏"
       },
       "section": "rozrywka",
-      "anim": "https://jkusa87-art.github.io/gry/img/doodle-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/doodle-anim.webp",
+      "hue": 195
     },
     {
       "id": "tanki",
@@ -6720,7 +6831,8 @@
         "zh": "街机游戏"
       },
       "section": "rozrywka",
-      "anim": "https://jkusa87-art.github.io/gry/img/tanki-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/tanki-anim.webp",
+      "hue": 25
     },
     {
       "id": "labirynt",
@@ -6795,7 +6907,8 @@
         "zh": "街机游戏"
       },
       "section": "rozrywka",
-      "anim": "https://jkusa87-art.github.io/gry/img/labirynt-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/labirynt-anim.webp",
+      "hue": 25
     },
     {
       "id": "przygoda",
@@ -6870,7 +6983,8 @@
         "zh": "街机游戏"
       },
       "section": "rozrywka",
-      "anim": "https://jkusa87-art.github.io/gry/img/przygoda-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/przygoda-anim.webp",
+      "hue": 25
     },
     {
       "id": "galaktyka",
@@ -6945,7 +7059,8 @@
         "zh": "街机游戏"
       },
       "section": "rozrywka",
-      "anim": "https://jkusa87-art.github.io/gry/img/galaktyka-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/galaktyka-anim.webp",
+      "hue": 195
     },
     {
       "id": "wyscig",
@@ -7020,7 +7135,8 @@
         "zh": "街机游戏"
       },
       "section": "rozrywka",
-      "anim": "https://jkusa87-art.github.io/gry/img/wyscig-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/wyscig-anim.webp",
+      "hue": 25
     },
     {
       "id": "komando",
@@ -7095,7 +7211,8 @@
         "zh": "街机游戏"
       },
       "section": "rozrywka",
-      "anim": "https://jkusa87-art.github.io/gry/img/komando-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/komando-anim.webp",
+      "hue": 25
     },
     {
       "id": "lochy",
@@ -7170,7 +7287,8 @@
         "zh": "街机游戏"
       },
       "section": "rozrywka",
-      "anim": "https://jkusa87-art.github.io/gry/img/lochy-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/lochy-anim.webp",
+      "hue": 25
     },
     {
       "id": "bomby",
@@ -7245,7 +7363,8 @@
         "zh": "街机游戏"
       },
       "section": "rozrywka",
-      "anim": "https://jkusa87-art.github.io/gry/img/bomby-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/bomby-anim.webp",
+      "hue": 35
     },
     {
       "id": "wieze",
@@ -7320,7 +7439,8 @@
         "zh": "街机游戏"
       },
       "section": "rozrywka",
-      "anim": "https://jkusa87-art.github.io/gry/img/wieze-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/wieze-anim.webp",
+      "hue": 25
     },
     {
       "id": "miotla",
@@ -7395,7 +7515,8 @@
         "zh": "街机游戏"
       },
       "section": "rozrywka",
-      "anim": "https://jkusa87-art.github.io/gry/img/miotla-anim.webp"
+      "anim": "https://jkusa87-art.github.io/gry/img/miotla-anim.webp",
+      "hue": 285
     },
     {
       "id": "imei",
@@ -7500,7 +7621,8 @@
         "package": "io.github.jkusa87art.imei",
         "asset": "IMEI-Android.apk"
       },
-      "section": "bezpieczenstwo"
+      "section": "bezpieczenstwo",
+      "hue": 195
     },
     {
       "id": "termo-s0-40",
@@ -7592,7 +7714,8 @@
       ],
       "icon": "https://pakersoft.com/img/termo-s0-40-original-f01.png",
       "anim": "https://pakersoft.com/img/termo-s0-40-original-anim.webp",
-      "web": "https://pakersoft.com/termo/"
+      "web": "https://pakersoft.com/termo/",
+      "hue": 205
     },
     {
       "id": "notepad",
@@ -7704,7 +7827,8 @@
         "https://pakersoft.com/img/notepad-original-f04.png",
         "https://pakersoft.com/img/notepad-original-f05.png"
       ],
-      "anim": "https://pakersoft.com/img/notepad-original-anim.webp"
+      "anim": "https://pakersoft.com/img/notepad-original-anim.webp",
+      "hue": 165
     },
     {
       "id": "backup",
@@ -7816,7 +7940,8 @@
         "https://pakersoft.com/img/backup-original-f04.png",
         "https://pakersoft.com/img/backup-original-f05.png"
       ],
-      "anim": "https://pakersoft.com/img/backup-original-anim.webp"
+      "anim": "https://pakersoft.com/img/backup-original-anim.webp",
+      "hue": 25
     },
     {
       "id": "clouds",
@@ -7916,7 +8041,8 @@
       "downloads": {
         "linux": "Clouds-Linux.AppImage"
       },
-      "privacy": "https://github.com/jkusa87-art/Clouds-by-Paker/blob/main/PRIVACY.md"
+      "privacy": "https://github.com/jkusa87-art/Clouds-by-Paker/blob/main/PRIVACY.md",
+      "hue": 25
     },
     {
       "id": "file-recovery",
@@ -8017,7 +8143,8 @@
         "linux": "FileRecovery-Linux.AppImage",
         "windows-old": "FileRecovery-Windows7.exe"
       },
-      "privacy": "https://github.com/jkusa87-art/File-Recovery-by-Paker/blob/main/PRIVACY.md"
+      "privacy": "https://github.com/jkusa87-art/File-Recovery-by-Paker/blob/main/PRIVACY.md",
+      "hue": 195
     },
     {
       "id": "file-manager-ai",
@@ -8121,7 +8248,8 @@
       "android": {
         "package": "io.github.jkusa87art.filemanager",
         "asset": "FileManager-Android.apk"
-      }
+      },
+      "hue": 185
     },
     {
       "id": "speedtest",
@@ -8236,7 +8364,8 @@
         "https://pakersoft.com/img/speedtest-original-f04.png",
         "https://pakersoft.com/img/speedtest-original-f05.png"
       ],
-      "anim": "https://pakersoft.com/img/speedtest-original-anim.webp"
+      "anim": "https://pakersoft.com/img/speedtest-original-anim.webp",
+      "hue": 185
     },
     {
       "id": "books",
@@ -8348,7 +8477,8 @@
         "https://pakersoft.com/img/books-original-f04.png",
         "https://pakersoft.com/img/books-original-f05.png"
       ],
-      "anim": "https://pakersoft.com/img/books-original-anim.webp"
+      "anim": "https://pakersoft.com/img/books-original-anim.webp",
+      "hue": 25
     },
     {
       "id": "invoices",
@@ -8432,7 +8562,8 @@
       "downloads": {
         "linux": "Faktury-Linux.AppImage"
       },
-      "privacy": "https://github.com/jkusa87-art/Invoices-by-Paker/blob/main/PRIVACY.md"
+      "privacy": "https://github.com/jkusa87-art/Invoices-by-Paker/blob/main/PRIVACY.md",
+      "hue": 25
     },
     {
       "id": "monitor",
@@ -8547,7 +8678,8 @@
         "https://pakersoft.com/img/monitor-original-f04.png",
         "https://pakersoft.com/img/monitor-original-f05.png"
       ],
-      "anim": "https://pakersoft.com/img/monitor-original-anim.webp"
+      "anim": "https://pakersoft.com/img/monitor-original-anim.webp",
+      "hue": 195
     },
     {
       "id": "downloads",
@@ -8657,7 +8789,8 @@
         "https://pakersoft.com/img/downloads-original-f04.png",
         "https://pakersoft.com/img/downloads-original-f05.png"
       ],
-      "anim": "https://pakersoft.com/img/downloads-original-anim.webp"
+      "anim": "https://pakersoft.com/img/downloads-original-anim.webp",
+      "hue": 25
     },
     {
       "id": "cad",
@@ -8769,7 +8902,8 @@
         "https://pakersoft.com/img/cad-original-f04.png",
         "https://pakersoft.com/img/cad-original-f05.png"
       ],
-      "anim": "https://pakersoft.com/img/cad-original-anim.webp"
+      "anim": "https://pakersoft.com/img/cad-original-anim.webp",
+      "hue": 195
     },
     {
       "id": "schematics",
@@ -8874,7 +9008,8 @@
         "zh": "笔记本电脑原理图、数据手册和点位图查看器（PDF, BRD, BDV, BVR, CAD, ASC, CST, FZ, TVW）。在原理图中点击元件，程序会在电路板上显示它，反之亦然。"
       },
       "section": "sprzet",
-      "anim": "https://pakersoft.com/img/schematics-anim.webp?v=5"
+      "anim": "https://pakersoft.com/img/schematics-anim.webp?v=5",
+      "hue": 185
     }
   ]
 }
