@@ -3,7 +3,7 @@
 #   wget -qO- https://pakersoft.com/enigma2/install.sh | sh                  menedżer aplikacji
 #   wget -qO- https://pakersoft.com/enigma2/install.sh | sh -s radio iptv    wybrane programy
 #   wget -qO- https://pakersoft.com/enigma2/install.sh | sh -s all           wszystko
-# Nazwy: manager radio iptv video ip-scanner remote
+# Nazwy: manager radio iptv video ip-scanner wifi-scanner remote
 site=https://pakersoft.com/enigma2
 ext=/usr/lib/enigma2/python/Plugins/Extensions
 if [ ! -d $ext ]; then

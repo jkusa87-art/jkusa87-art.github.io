@@ -962,20 +962,20 @@
         "zh": "找到每一个网络:信号、信道、加密方式和最佳信道推荐。“查找路由器”模式带实时指示和声音。数据不会离开您的设备。"
       },
       "platforms": {
-        "pl": "Windows · Android · Linux · przeglądarka",
-        "en": "Windows · Android · Linux · web",
-        "de": "Windows · Android · Linux · Web",
-        "fr": "Windows · Android · Linux · web",
-        "es": "Windows · Android · Linux · web",
-        "it": "Windows · Android · Linux · web",
-        "pt": "Windows · Android · Linux · web",
-        "nl": "Windows · Android · Linux · web",
-        "cs": "Windows · Android · Linux · prohlížeč",
-        "sk": "Windows · Android · Linux · prehliadač",
-        "uk": "Windows · Android · Linux · браузер",
-        "ru": "Windows · Android · Linux · браузер",
-        "tr": "Windows · Android · Linux · tarayıcı",
-        "zh": "Windows · Android · Linux · 网页版"
+        "pl": "Windows · Android · Linux · przeglądarka · Enigma2",
+        "en": "Windows · Android · Linux · web · Enigma2",
+        "de": "Windows · Android · Linux · Web · Enigma2",
+        "fr": "Windows · Android · Linux · web · Enigma2",
+        "es": "Windows · Android · Linux · web · Enigma2",
+        "it": "Windows · Android · Linux · web · Enigma2",
+        "pt": "Windows · Android · Linux · web · Enigma2",
+        "nl": "Windows · Android · Linux · web · Enigma2",
+        "cs": "Windows · Android · Linux · prohlížeč · Enigma2",
+        "sk": "Windows · Android · Linux · prehliadač · Enigma2",
+        "uk": "Windows · Android · Linux · браузер · Enigma2",
+        "ru": "Windows · Android · Linux · браузер · Enigma2",
+        "tr": "Windows · Android · Linux · tarayıcı · Enigma2",
+        "zh": "Windows · Android · Linux · 网页版 · Enigma2"
       },
       "downloads": {
         "linux": "WiFiScanner-Linux.AppImage",
@@ -1001,6 +1001,27 @@
           130,
           130
         ]
+      },
+      "enigma2": {
+        "package": "enigma2-plugin-extensions-paker-wifiscanner",
+        "folder": "PakerWiFiScanner",
+        "file": "WiFiScanner-Enigma2.ipk",
+        "description": {
+          "pl": "Sieci Wi-Fi w pobliżu na ekranie telewizora: sygnał, kanały, zabezpieczenia, najlepszy kanał i szukanie routera. Dekoder musi mieć kartę albo adapter Wi-Fi.",
+          "en": "Nearby Wi-Fi networks on your TV: signal, channels, security, the best channel and router finder. The receiver needs a Wi-Fi card or adapter.",
+          "de": "WLAN-Netze in der Nähe auf dem Fernseher: Signal, Kanäle, Sicherheit, bester Kanal und Routersuche. Der Receiver braucht eine WLAN-Karte oder einen Adapter.",
+          "fr": "Réseaux Wi-Fi à proximité sur le téléviseur : signal, canaux, sécurité, meilleur canal et recherche du routeur. Le décodeur doit avoir une carte ou un adaptateur Wi-Fi.",
+          "es": "Redes Wi-Fi cercanas en el televisor: señal, canales, seguridad, mejor canal y búsqueda del router. El receptor necesita tarjeta o adaptador Wi-Fi.",
+          "it": "Reti Wi-Fi vicine sul televisore: segnale, canali, sicurezza, canale migliore e ricerca del router. Il decoder deve avere una scheda o un adattatore Wi-Fi.",
+          "pt": "Redes Wi-Fi próximas no televisor: sinal, canais, segurança, melhor canal e procura do router. O recetor precisa de placa ou adaptador Wi-Fi.",
+          "nl": "Wifinetwerken in de buurt op je tv: signaal, kanalen, beveiliging, beste kanaal en routerzoeker. De ontvanger heeft een wifikaart of -adapter nodig.",
+          "cs": "Wi-Fi sítě v okolí na televizoru: signál, kanály, zabezpečení, nejlepší kanál a hledání routeru. Přijímač potřebuje Wi-Fi kartu nebo adaptér.",
+          "sk": "Wi-Fi siete v okolí na televízore: signál, kanály, zabezpečenie, najlepší kanál a hľadanie routera. Prijímač potrebuje Wi-Fi kartu alebo adaptér.",
+          "uk": "Мережі Wi-Fi поблизу на телевізорі: сигнал, канали, захист, найкращий канал і пошук роутера. Ресивер повинен мати карту або адаптер Wi-Fi.",
+          "ru": "Сети Wi-Fi поблизости на телевизоре: сигнал, каналы, защита, лучший канал и поиск роутера. Ресиверу нужна карта или адаптер Wi-Fi.",
+          "tr": "Yakındaki Wi-Fi ağları televizyonda: sinyal, kanallar, güvenlik, en iyi kanal ve yönlendirici arama. Alıcıda Wi-Fi kartı veya adaptörü olmalıdır.",
+          "zh": "在电视上查看附近的 Wi-Fi 网络：信号、信道、安全性、最佳信道和查找路由器。接收机需要 Wi-Fi 网卡或适配器。"
+        }
       }
     },
     {

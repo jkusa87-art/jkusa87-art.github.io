@@ -79,6 +79,12 @@ def manager_app():
     return {"id": "manager", "names": pick("mgrName"), "description": pick("mgrEnigma"), "icon": "https://pakersoft.com/img/menedzer.png", "enigma2": MANAGER}
 
 
+def group(app):
+    """Dział i barwa kafelka, takie same jak na stronie i w menedżerze na telefon."""
+    names = {s["id"]: s["name"] for s in json.loads((ROOT / "apps.json").read_text("utf-8")).get("sections", [])}.get(app.get("section"))
+    return {**({"section": app["section"], "group": names} if names else {}), **({"hue": app["hue"]} if isinstance(app.get("hue"), int) else {})}
+
+
 def entry(app, old):
     e = app["enigma2"]
     url = released(app["repo"], e["asset"]) if "asset" in e else SITE + e["file"]
@@ -95,7 +101,7 @@ def entry(app, old):
         url += "?v=" + facts["version"] + "-" + facts["sha256"][:8]   # pamięć podręczna nie podsunie starego pliku
     pic = known.get("icons") if known.get("icon") == app["icon"] else None
     return {"id": app["id"], "package": e["package"], "folder": e["folder"], "names": app["names"], "desc": e.get("description") or app["description"],
-            "url": url, **facts, "icon": app["icon"], "icons": pic or icons(app)}
+            "url": url, **facts, **group(app), "icon": app["icon"], "icons": pic or icons(app)}
 
 
 def main():
