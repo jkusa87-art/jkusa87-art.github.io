@@ -78,7 +78,35 @@ done
 echo
 if [ -n "$ok" ]; then
 	echo "Zainstalowano:$ok"
-	echo "Uruchom ponownie interfejs dekodera (Restart GUI), potem Menu > Wtyczki."
-	echo "Installed:$ok. Restart the receiver's GUI, then Menu > Plugins."
+	echo "Installed:$ok"
 fi
-if [ -n "$bad" ]; then echo "Nie zainstalowano / Not installed:$bad"; exit 1; fi
+[ -z "$bad" ] || echo "Nie zainstalowano / Not installed:$bad"
+restart_gui() {
+	if command -v systemctl >/dev/null 2>&1 && systemctl cat enigma2 >/dev/null 2>&1; then systemctl restart enigma2
+	else killall -9 enigma2 2>/dev/null || kill -9 $(pidof enigma2) 2>/dev/null; fi
+}
+if [ -n "$ok" ]; then
+	# the script itself comes through stdin, so the answer is read from the terminal
+	odp=
+	if (: < /dev/tty) 2>/dev/null; then
+		echo
+		echo "=== RESTART GUI ==="
+		while :; do
+			printf 'Czy chcesz teraz zrestartowac GUI Enigma2? / Restart the GUI now? [t/n]: '
+			read -r odp < /dev/tty || { odp=; echo; break; }
+			case "$odp" in [TtYy]*|[Nn]*) break;; esac
+		done
+	fi
+	case "$odp" in
+		[TtYy]*)
+			echo "Restartowanie GUI... / Restarting the GUI..."
+			if restart_gui; then echo "GUI zrestartowane. / GUI restarted."
+			else echo "Nie udalo sie, zrestartuj GUI w menu dekodera. / Failed, restart the GUI from the receiver's menu."; fi
+			;;
+		*)
+			echo "Uruchom ponownie interfejs dekodera (Restart GUI), potem Menu > Wtyczki."
+			echo "Restart the receiver's GUI, then Menu > Plugins."
+			;;
+	esac
+fi
+[ -z "$bad" ]
