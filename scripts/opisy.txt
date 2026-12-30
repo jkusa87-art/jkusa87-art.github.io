@@ -214,7 +214,7 @@
 + Obsługuje pady Xbox, PS3, PS4, PS5, Switch Pro i inne. | Supports Xbox, PS3, PS4, PS5, Switch Pro and other gamepads.
 + Zapisuje profil kalibracji do pliku. | Saves the calibration profile to a file.
 ! Zwykła kalibracja zapisuje profil w programie i nie zmienia ustawień systemu. | Normal calibration saves a profile in the app and does not change system settings.
-! Zapisu do pada DualShock 4 i DualSense nie używaj na podróbkach. | Do not save settings to counterfeit DualShock 4 and DualSense gamepads.
+! Zapisu do pada DualShock 4 i DualSense nie używaj na podróbkach. | If your DualShock 4 or DualSense is a fake, do not save settings to the gamepad.
 ## printer-service
 + Pokazuje stan, tusz, toner i liczniki drukarek Epson, Canon, HP, Brother i innych. | Shows status, ink, toner and counters for Epson, Canon, HP, Brother and other printers.
 + Robi test dysz i czyści głowicę, delikatnie albo mocniej. | Runs a nozzle check and cleans the head, gently or more strongly.
