@@ -351,9 +351,9 @@
    }
   },
   "taskbar": {
-   "version": "0.4.0",
+   "version": "0.5.0",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Taskbar-by-Paker/releases/download/v0.4.0/Taskbar-Windows.exe"
+    "windows": "https://github.com/jkusa87-art/Taskbar-by-Paker/releases/download/v0.5.0/Taskbar-Windows.exe"
    }
   },
   "termo-s0-40": {
