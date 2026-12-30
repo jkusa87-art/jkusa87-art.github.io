@@ -202,12 +202,12 @@
    }
   },
   "office": {
-   "version": "0.65.58",
+   "version": "0.65.59",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.58/Office-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.58/Office-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.58/Office-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.58/Office-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.59/Office-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.59/Office-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.59/Office-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.59/Office-Linux.AppImage"
    }
   },
   "paker": {
