@@ -26,6 +26,9 @@ def main():
         m = re.match(r"v?(\d+\.\d+\.\d+)$", rel["tag_name"]); f = files(rel, (a.get("android") or {}).get("asset") or "", (a.get("downloads") or {}).get("windows-old") or "")
         return a["id"], {"version": m[1], "files": f} if m and f else old.get(a["id"])
     with ThreadPoolExecutor(6) as pool: new = {k: v for k, v in pool.map(one, apps) if v}
+    for a in apps:   # program połączony z innym: dawne wydania pytają pod starym id i dostają plik nowego (tylko Windows 0.10.0+ w Menu Start)
+        for i in a.get("replaces", []):
+            if a["id"] in new: new[i] = new[a["id"]]
     text = json.dumps({"format": 1, "apps": dict(sorted(new.items()))}, ensure_ascii=False, indent=1) + "\n"
     if not OUT.exists() or OUT.read_text("utf-8") != text: OUT.write_text(text, "utf-8"); print("zmiany")
     print(len(new), "programów")

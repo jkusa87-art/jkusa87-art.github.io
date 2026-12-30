@@ -132,22 +132,23 @@
 + Ostrzega przy wklejaniu podejrzanych wiadomości oraz wpisywaniu kodu BLIK i numeru karty. | Warns you when pasting suspicious messages or typing a payment code or card number.
 ! Dyktowanie bez internetu wymaga pobrania modelu mowy (672 MB) i mocniejszego urządzenia: telefonu z 6 GB lub komputera z 8 GB RAM. | Offline dictation needs a 672 MB speech model and a stronger device: a phone with 6 GB or a computer with 8 GB of RAM.
 ## start-menu
++ Instalator pyta, co podmienić: menu Start, pasek zadań czy oba. Wybór zmienisz później w ustawieniach. | The installer asks what to replace: the Start menu, the taskbar or both. You can change this later in the settings.
 + Dwie kolumny jak w Windows 7 albo rozwijane menu. | Two columns as in Windows 7, or a cascading menu.
 + Otwiera się klawiszem Windows i przyciskiem Start. | Opens with the Windows key and the Start button.
 + Szuka programów i ustawień bez internetu, także gdy pominiesz polskie znaki. | Searches programs and settings offline, even without accented letters.
 + Przypinasz programy, foldery i pliki, a kolejność zmieniasz myszą. | Pin programs, folders and files, and reorder them with the mouse.
 + Menu kołowe przy kursorze i menu okna: na wierzchu, przezroczystość, zwijanie. | A radial menu at the cursor and a window menu: always on top, transparency, roll-up.
-! Nie zmienia plików systemu. Po zamknięciu programu od razu wraca zwykłe menu Windows. | It does not change system files. Close it and the normal Windows menu is back at once.
-## taskbar
 + Cztery style i pięć kolorów, pasek na dole albo na górze ekranu. Styl „Lekki” jest dla słabszych komputerów. | Four styles and five colours, at the bottom or top of the screen. The “Light” style suits weaker computers.
 + Kapsuła na środku pokazuje, co gra, z pauzą i następnym utworem. | A capsule in the middle shows what is playing, with pause and next track.
 + Pogoda, kalendarz i szybkie ustawienia: głośność, jasność, sieć, Bluetooth. | Weather, calendar and quick settings: volume, brightness, network, Bluetooth.
 + Sześć motywów, a na pasku może stać Wróżka albo Paker i tańczyć do muzyki. | Six themes. The Fairy or Paker can stand on the bar and dance to music.
 + Notatka i minutnik w panelu dnia. Minutnik odlicza też na pasku. | A note and a timer in the day panel. The timer also counts down on the bar.
 + Stan sprzętu: procesor, pamięć, dysk i bateria. | Hardware status: processor, memory, drive and battery.
-+ Współpracuje z naszym Menu Start. | Works together with our Start Menu.
++ Menu i pasek mają wspólny motyw, kolor, tryb i język. | The menu and the taskbar share the theme, color, mode and language.
+! Nie zmienia plików systemu. Po zamknięciu programu od razu wraca zwykłe menu Windows. | It does not change system files. Close it and the normal Windows menu is back at once.
 ! Nie zmienia plików systemu. Po zamknięciu, także po awarii, wraca pasek Windows. | It does not change system files. The Windows taskbar returns when you close it, even after a crash.
 ! Działa na głównym ekranie. Na pozostałych zostaje pasek Windows. | It works on the main screen. Other screens keep the Windows taskbar.
+! Menu Start jest dla Windows 11, a pasek zadań dla Windows 10 i 11. | The Start menu is for Windows 11, the taskbar for Windows 10 and 11.
 ## cleaner-pro
 + Usuwa pliki tymczasowe i śmieci przeglądarek, Windows Update, Discorda, Teams, Spotify i Steama. | Removes temporary files and leftovers from browsers, Windows Update, Discord, Teams, Spotify and Steam.
 + Czyści martwe wpisy rejestru i zawsze robi najpierw kopię, którą przywrócisz jednym kliknięciem. | Cleans dead registry entries and always makes a backup first, restored in one click.

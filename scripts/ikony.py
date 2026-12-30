@@ -11,7 +11,7 @@ SIZES = (16, 20, 24, 32, 40, 48, 64, 128, 256)
 # id: repozytorium, nazwa i dwa wiersze na ekranie powitalnym, folder instalatora, pliki ikony (rozmiar), pliki .ico, animacja w programie
 APPS = {
     "drivers": ("Drivers-by-Paker", "Sterowniki", "znajdzie", "każdy sterownik", "desktop/installer", {"desktop/build/icon.png": 512, "desktop/renderer/frames/f0.png": 128}, ("desktop/build/icon.ico",), "desktop/renderer/frames/anim.webp"),
-    "start-menu": ("Start-Menu-by-Paker", "Start Menu", "everything opens", "the classic way", "installer", {"art/icon.png": 512, "art/start-menu.png": 384}, ("src/app.ico",), "art/start-menu-anim.webp"),
+    "start-menu": ("Start-Menu-by-Paker", "Start Menu & Taskbar", "a handier menu,", "a better taskbar", "installer", {"art/icon.png": 512, "art/start-menu.png": 384}, ("src/app.ico",), "art/start-menu-anim.webp"),
     "taskbar": ("Taskbar-by-Paker", "Taskbar", "makes your", "taskbar beautiful", "installer", {"art/icon.png": 512, "src/logo.png": 128}, ("src/app.ico",), "art/taskbar-anim.webp"),
     "schematics": ("Schematics-by-Paker", "Schematics", "schemat i płyta", "w jednym oknie", "desktop/installer", {p: 512 for p in ("shared/icon.png", "desktop/icon.png", "ikona-dla-strony.png", "android/app/src/main/res/drawable/ic_launcher.png")}, ("desktop/build/icon.ico",), ""),
     "invoices": ("Invoices-by-Paker", "Faktury", "faktury, klienci", "i KSeF", "installer", {"build/icon.png": 512, "installer/icon.png": 512, "app/ikona.png": 128}, ("build/icon.ico",), ""),

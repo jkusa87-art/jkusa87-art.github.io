@@ -328,5 +328,8 @@
 "Records measurements and marks what differs from a good board.": "Registreert metingen en markeert wat verschilt van een goed board.",
 "Guides you through a repair step by step: what to measure and what the result means.": "Leidt u stap voor stap door een reparatie: wat u moet meten en wat het resultaat betekent.",
 "Searches your own library of schematics from a folder or GitHub.": "Doorzoekt uw eigen bibliotheek met schema's vanuit een map of GitHub.",
-"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "De ingebouwde catalogus heeft alleen open-licentie projecten. Versleutelde FZ- en XZZ-bestanden hebben uw eigen sleutel nodig."
+"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "De ingebouwde catalogus heeft alleen open-licentie projecten. Versleutelde FZ- en XZZ-bestanden hebben uw eigen sleutel nodig.",
+"The installer asks what to replace: the Start menu, the taskbar or both. You can change this later in the settings.": "Het installatieprogramma vraagt wat er vervangen moet worden: het startmenu, de taakbalk of beide. Later wijzigt u dit in de instellingen.",
+"The menu and the taskbar share the theme, color, mode and language.": "Menu en taakbalk delen thema, kleur, modus en taal.",
+"The Start menu is for Windows 11, the taskbar for Windows 10 and 11.": "Het startmenu is voor Windows 11, de taakbalk voor Windows 10 en 11."
 }

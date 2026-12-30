@@ -328,5 +328,8 @@
 "Records measurements and marks what differs from a good board.": "Записує виміри і позначає те, що відрізняється від хорошої дошки.",
 "Guides you through a repair step by step: what to measure and what the result means.": "Проводить вас крок за кроком через процес відновлення: що слід виміряти і що означає результат.",
 "Searches your own library of schematics from a folder or GitHub.": "Пошук у вашій власній бібліотеці схем з теки або GitHub.",
-"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "У вбудованому каталогу є лише проекти з відкритою ліцензією. Зашифровані файли FZ і XZZ потребують вашого власного ключа."
+"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "У вбудованому каталогу є лише проекти з відкритою ліцензією. Зашифровані файли FZ і XZZ потребують вашого власного ключа.",
+"The installer asks what to replace: the Start menu, the taskbar or both. You can change this later in the settings.": "Інсталятор запитує, що замінити: меню «Пуск», панель завдань чи обидва. Вибір можна змінити пізніше в налаштуваннях.",
+"The menu and the taskbar share the theme, color, mode and language.": "Меню й панель мають спільну тему, колір, режим і мову.",
+"The Start menu is for Windows 11, the taskbar for Windows 10 and 11.": "Меню «Пуск» призначене для Windows 11, а панель завдань — для Windows 10 і 11."
 }

@@ -328,5 +328,8 @@
 "Records measurements and marks what differs from a good board.": "Zaznamenáva merania a označuje, čím sa odlišuje dobrá doska.",
 "Guides you through a repair step by step: what to measure and what the result means.": "Prevedie vás opravou krok za krokom: čo zmerať a čo znamená výsledok.",
 "Searches your own library of schematics from a folder or GitHub.": "Prehľadáva vašu vlastnú knižnicu schém z priečinka alebo GitHub.",
-"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "Vstavaný katalóg má iba projekty s otvorenou licenciou. Šifrované súbory FZ a XZZ potrebujú vlastný kľúč."
+"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "Vstavaný katalóg má iba projekty s otvorenou licenciou. Šifrované súbory FZ a XZZ potrebujú vlastný kľúč.",
+"The installer asks what to replace: the Start menu, the taskbar or both. You can change this later in the settings.": "Inštalátor sa opýta, čo nahradiť: ponuku Štart, panel úloh alebo oboje. Voľbu zmeníte neskôr v nastaveniach.",
+"The menu and the taskbar share the theme, color, mode and language.": "Ponuka a panel majú spoločný motív, farbu, režim a jazyk.",
+"The Start menu is for Windows 11, the taskbar for Windows 10 and 11.": "Ponuka Štart je pre Windows 11, panel úloh pre Windows 10 a 11."
 }

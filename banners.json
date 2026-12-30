@@ -817,30 +817,30 @@
       ]
     },
     {
-      "id": "taskbar",
-      "title": "Taskbar by Paker",
+      "id": "start-menu",
+      "title": "Start Menu and Taskbar by Paker",
       "titles": {
-        "pl": "Pasek Zadań by Paker",
-        "en": "Taskbar by Paker",
-        "de": "Taskleiste by Paker",
-        "fr": "Barre des tâches by Paker",
-        "es": "Barra de tareas by Paker",
-        "it": "Barra delle applicazioni by Paker",
-        "pt": "Barra de Tarefas by Paker",
-        "nl": "Taakbalk by Paker",
-        "cs": "Hlavní panel by Paker",
-        "sk": "Panel úloh by Paker",
-        "uk": "Панель завдань by Paker",
-        "ru": "Панель задач by Paker",
-        "tr": "Görev Çubuğu by Paker",
-        "zh": "任务栏 by Paker"
+        "pl": "Menu Start i Pasek Zadań by Paker",
+        "en": "Start Menu and Taskbar by Paker",
+        "de": "Startmenü und Taskleiste by Paker",
+        "fr": "Menu Démarrer et barre des tâches by Paker",
+        "es": "Menú Inicio y barra de tareas by Paker",
+        "it": "Menu Start e barra delle applicazioni by Paker",
+        "pt": "Menu Iniciar e Barra de Tarefas by Paker",
+        "nl": "Startmenu en taakbalk by Paker",
+        "cs": "Nabídka Start a hlavní panel by Paker",
+        "sk": "Ponuka Štart a panel úloh by Paker",
+        "uk": "Меню «Пуск» і панель завдань by Paker",
+        "ru": "Меню «Пуск» и панель задач by Paker",
+        "tr": "Başlat Menüsü ve Görev Çubuğu by Paker",
+        "zh": "开始菜单和任务栏 by Paker"
       },
       "text": {
         "pl": "",
         "en": ""
       },
-      "icon": "banner/taskbar.png",
-      "url": "https://pakersoft.com/?app=taskbar#narzedzia",
+      "icon": "banner/start-menu.png",
+      "url": "https://pakersoft.com/?app=start-menu#narzedzia",
       "platforms": [
         "windows"
       ]

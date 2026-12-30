@@ -328,5 +328,8 @@
 "Records measurements and marks what differs from a good board.": "Registra le misure e segna ciò che differisce da una buona tavola.",
 "Guides you through a repair step by step: what to measure and what the result means.": "Ti guida passo dopo passo attraverso una riparazione: cosa misurare e cosa significa il risultato.",
 "Searches your own library of schematics from a folder or GitHub.": "Cerca la propria libreria di schemi da una cartella o GitHub.",
-"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "Il catalogo incorporato ha solo progetti con licenza aperta. I file crittografati FZ e XZZ richiedono la propria chiave."
+"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "Il catalogo incorporato ha solo progetti con licenza aperta. I file crittografati FZ e XZZ richiedono la propria chiave.",
+"The installer asks what to replace: the Start menu, the taskbar or both. You can change this later in the settings.": "Il programma di installazione chiede che cosa sostituire: il menu Start, la barra delle applicazioni o entrambi. Puoi cambiare idea nelle impostazioni.",
+"The menu and the taskbar share the theme, color, mode and language.": "Menu e barra condividono tema, colore, modalità e lingua.",
+"The Start menu is for Windows 11, the taskbar for Windows 10 and 11.": "Il menu Start è per Windows 11, la barra delle applicazioni per Windows 10 e 11."
 }
