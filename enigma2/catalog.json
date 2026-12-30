@@ -178,10 +178,10 @@
     "tr": "Kendi listenden TV: M3U, Xtream Codes veya Stalker portalı. Gruplar, filmler ve diziler, TV rehberi, arşiv, kayıt ve PIN kilidi. Kanalları alıcının kendi listesine de ekleyebilirsin. Kanal içermez.",
     "zh": "播放您自己的列表：M3U、Xtream Codes 或 Stalker 门户。支持分组、电影和剧集、节目单、回看、录制和 PIN 锁，还可将频道加入接收机自带列表。程序不含频道。"
    },
-   "url": "https://pakersoft.com/enigma2/IPTV-Enigma2.ipk?v=0.3.3-94aed6b1",
-   "version": "0.3.3",
-   "size": 153452,
-   "sha256": "94aed6b1f77e99dabecfebe49df6f7860fe4958fa4d6bdba2c68174fc897748e",
+   "url": "https://pakersoft.com/enigma2/IPTV-Enigma2.ipk?v=0.3.4-030a72d6",
+   "version": "0.3.4",
+   "size": 158578,
+   "sha256": "030a72d6610cd1adae1bfcd851798cee279155a63405403e173fa6a35e9a6274",
    "icon": "https://pakersoft.com/img/iptv-original-f01.png",
    "icons": {
     "32": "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",
