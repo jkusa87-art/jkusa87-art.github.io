@@ -48,6 +48,11 @@ function tabOf(id){ return id==='biuro'?'biurowe':id; }   // stary adres kategor
 /* zakładki według urządzenia: każda ma swój menedżer i tylko te programy, które na nim działają */
 var SYSTEMS=['windows','linux','android','tv','enigma2','web'];
 function systemName(s){ return {windows:'Windows',linux:'Linux',android:t('sysPhone'),tv:t('sysTv'),enigma2:t('sysEnigma'),web:t('sysWeb')}[s]; }
+/* ikona systemu; animacja rusza po najechaniu, zaznaczeniu pilotem albo klawiaturą i po wybraniu */
+function systemIcon(s,host){ var i=el('img'), still=here+'img/systemy/'+s+'.png', stop=function(){ if(i.src!==still) i.src=still; }, go=function(){ i.src=here+'img/systemy/'+s+'-anim.webp'; };
+  i.src=still; i.alt='';
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){ host.addEventListener('mouseenter',go); host.addEventListener('mouseleave',stop); host.addEventListener('focus',go); host.addEventListener('blur',stop); i.addEventListener('error',stop); }
+  return i; }
 function runs(D,app,s){
   var v=D.devices||{}, has=function(k){ return (v[k]||[]).indexOf(app.id)>=0; };
   if(app.game) return s!=='enigma2';
@@ -105,7 +110,7 @@ function home(D){
     list.replaceChildren.apply(list,out); none.hidden=!!out.length; tabs.hidden=!!w||tabs.children.length<2;
     Array.from(sys.children).forEach(function(x){ x.setAttribute('aria-current',!w&&x.hash==='#'+cur); });
   }
-  SYSTEMS.forEach(function(s){ var a=link('#'+s,'',[ic(s),el('span','',systemName(s))]); a.onclick=function(e){ e.preventDefault(); inp.value=''; cur=s; store('system',s); history.replaceState(null,'',a.hash); show(); }; sys.append(a); });
+  SYSTEMS.forEach(function(s){ var a=link('#'+s,''); a.append(el('span','pic',systemIcon(s,a)),el('span','',systemName(s))); a.onclick=function(e){ e.preventDefault(); inp.value=''; cur=s; store('system',s); history.replaceState(null,'',a.hash); show(); }; sys.append(a); });
   inp.oninput=show;
   var priv=el('details','',[el('summary','',t('privacy')),el('div','privs',[link(here+'feedback/privacy.html','link','PakerSoft')].concat(D.apps.filter(function(a){return a.privacy;}).sort(function(a,b){return short(a).localeCompare(short(b),lang);}).map(function(a){ return link(a.privacy,'link',short(a)); })))]); priv.id='help';
   var info=el('div','info',[el('section','',[el('h2','',t('about')),el('p','',t('intro')),priv]),el('section','',[el('h2','',t('contact')),el('p','',t('contactIntro')),el('div','acts',[link(here+'feedback/index.html#lang='+lang,'btn',t('contactVoice')),link('mailto:pakersoft@gmail.com','btn','pakersoft@gmail.com')])])]); info.firstChild.id='about'; info.lastChild.id='contact';
