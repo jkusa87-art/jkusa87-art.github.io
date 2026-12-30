@@ -116,12 +116,12 @@
    }
   },
   "imei": {
-   "version": "1.3.0",
+   "version": "1.4.0",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/IMEI-by-Paker/releases/download/v1.3.0/IMEI-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/IMEI-by-Paker/releases/download/v1.3.0/IMEI-Windows.exe",
-    "android": "https://github.com/jkusa87-art/IMEI-by-Paker/releases/download/v1.3.0/IMEI-Android.apk",
-    "linux": "https://github.com/jkusa87-art/IMEI-by-Paker/releases/download/v1.3.0/IMEI-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/IMEI-by-Paker/releases/download/v1.4.0/IMEI-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/IMEI-by-Paker/releases/download/v1.4.0/IMEI-Windows.exe",
+    "android": "https://github.com/jkusa87-art/IMEI-by-Paker/releases/download/v1.4.0/IMEI-Android.apk",
+    "linux": "https://github.com/jkusa87-art/IMEI-by-Paker/releases/download/v1.4.0/IMEI-Linux.AppImage"
    }
   },
   "invoices": {
@@ -202,12 +202,12 @@
    }
   },
   "office": {
-   "version": "0.65.56",
+   "version": "0.65.57",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.56/Office-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.56/Office-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.56/Office-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.56/Office-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.57/Office-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.57/Office-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.57/Office-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.57/Office-Linux.AppImage"
    }
   },
   "paker": {
@@ -244,10 +244,10 @@
    }
   },
   "phone-backup": {
-   "version": "1.13.10",
+   "version": "1.13.11",
    "files": {
-    "windows": "https://github.com/jkusa87-art/phone-backup/releases/download/v1.13.10/PhoneBackup-Windows.exe",
-    "android": "https://github.com/jkusa87-art/phone-backup/releases/download/v1.13.10/PhoneBackup-Android.apk"
+    "windows": "https://github.com/jkusa87-art/phone-backup/releases/download/v1.13.11/PhoneBackup-Windows.exe",
+    "android": "https://github.com/jkusa87-art/phone-backup/releases/download/v1.13.11/PhoneBackup-Android.apk"
    }
   },
   "phone-link": {
@@ -288,12 +288,12 @@
    }
   },
   "radio": {
-   "version": "1.9.54",
+   "version": "1.9.55",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.54/Radio-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.54/Radio-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.54/Radio-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.54/Radio-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.55/Radio-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.55/Radio-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.55/Radio-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.55/Radio-Linux.AppImage"
    }
   },
   "recorder": {
