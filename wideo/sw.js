@@ -10,6 +10,8 @@ function refresh() {
     const c = await caches.open(NAME), r = await fetch(ROOT, { cache: 'no-cache', redirect: 'error' }); if (!r.ok) throw new Error('HTTP ' + r.status);
     const html = await r.clone().text(), urls = new Set(); if (!html.includes('id="app"')) throw new Error('page');
     for (const m of html.matchAll(/(?:src|href)="([^"]+)"/g)) { const u = new URL(m[1], ROOT); if (mine(u)) urls.add(u.href); }
+    // Grafiki używane dynamicznie przez aplikację, także offline.
+    for (const f of ['anim.webp', 'muzyka.png']) urls.add(new URL(f, ROOT).href);
     const got = await Promise.all([...urls].map(async (u) => { const x = await fetch(u, { cache: 'no-cache', redirect: 'error' }); if (!x.ok) throw new Error('HTTP ' + x.status); return [u, x]; }));
     await Promise.all(got.map(([u, x]) => c.put(u, x))); await c.put(ROOT, r);
     for (const k of await c.keys()) if (/[?&]v=/.test(k.url) && !urls.has(k.url)) await c.delete(k);
