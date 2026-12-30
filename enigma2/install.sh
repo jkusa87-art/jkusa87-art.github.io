@@ -18,13 +18,18 @@ get() { wget -qO "$1" "$2" && [ -s "$1" ] || { command -v curl >/dev/null 2>&1 &
 # On older images opkg can defer postinst. Ensure IPTV's editable file
 # exists after the package manager reports success, without replacing playlists.
 ensure_iptv_config() (
-	d='/etc/Iptv by Paker'
+	d='/etc/enigma2/Iptv by Paker'
+	old='/etc/Iptv by Paker/playlists.txt'
 	f="$d/playlists.txt"
 	umask 077
 	mkdir -p "$d" || exit 1
 	if [ ! -f "$f" ]; then
 		[ ! -e "$f" ] && [ ! -L "$f" ] || exit 1
-		(set -C; printf '%s\n' '# IPTV by Paker: one M3U URL per line, or paste a complete M3U playlist.' > "$f") || [ -f "$f" ] || exit 1
+		if [ -f "$old" ]; then
+			(set -C; cat "$old" > "$f") || exit 1
+		else
+			(set -C; printf '%s\n' '# IPTV by Paker: one M3U URL per line, or paste a complete M3U playlist.' > "$f") || [ -f "$f" ] || exit 1
+		fi
 	fi
 	[ -f "$f" ] || exit 1
 	printf 'Listy IPTV / IPTV playlists: %s\n' "$f"
