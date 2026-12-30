@@ -15,7 +15,22 @@ mkdir "$t" || exit 1
 trap 'rm -rf "${t:?}"' 0
 trap 'exit 1' 1 2 15
 get() { wget -qO "$1" "$2" && [ -s "$1" ] || { command -v curl >/dev/null 2>&1 && curl -fsSL -o "$1" "$2"; }; }
-if ! get "$t/lista" "$site/pakiety.txt"; then
+# On older images opkg can defer postinst. Ensure IPTV's editable file
+# exists after the package manager reports success, without replacing playlists.
+ensure_iptv_config() (
+	d='/etc/Iptv by Paker'
+	f="$d/playlists.txt"
+	umask 077
+	mkdir -p "$d" || exit 1
+	if [ ! -f "$f" ]; then
+		[ ! -e "$f" ] && [ ! -L "$f" ] || exit 1
+		(set -C; printf '%s\n' '# IPTV by Paker: one M3U URL per line, or paste a complete M3U playlist.' > "$f") || [ -f "$f" ] || exit 1
+	fi
+	[ -f "$f" ] || exit 1
+	printf 'Listy IPTV / IPTV playlists: %s\n' "$f"
+)
+# A fresh catalog avoids stale package versions in HTTP caches.
+if ! get "$t/lista" "$site/pakiety.txt?t=$(date +%s)"; then
 	echo "Brak polaczenia z pakersoft.com. Sprawdz internet i date w dekoderze."
 	echo "Cannot reach pakersoft.com. Check the internet connection and the receiver's date."
 	exit 1
@@ -33,7 +48,26 @@ for id in "$@"; do
 	else for p in python3 python; do command -v $p >/dev/null 2>&1 && have=$($p -c 'import hashlib,sys;print(hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest())' "$t/program.ipk") && break; done; fi
 	if [ "$have" != "$sum" ]; then echo "Plik jest uszkodzony, pomijam. / Damaged file, skipped."; bad="$bad $id"; continue; fi
 	if command -v opkg >/dev/null 2>&1; then opkg install --force-reinstall "$t/program.ipk"; else dpkg -i "$t/program.ipk"; fi
-	if [ $? -eq 0 ]; then ok="$ok $id"; else bad="$bad $id"; fi
+	if [ $? -ne 0 ]; then bad="$bad $id"; continue; fi
+	if [ "$id" = iptv ]; then
+		settings="$ext/PakerIPTV/settings.py"
+		version=$(sed -n "s/^VERSION = '\([^']*\)'$/\1/p" "$settings" 2>/dev/null)
+		case "$url" in
+			*'?v='*)
+				expected=${url##*'?v='}; expected=${expected%-*}
+				if [ "$version" != "$expected" ]; then
+					echo "Nie potwierdzono aktualizacji IPTV do $expected (wersja: ${version:-?}). / IPTV version mismatch."
+					bad="$bad $id"; continue
+				fi
+				;;
+		esac
+		[ -z "$version" ] || printf 'IPTV by Paker %s\n' "$version"
+		if ! ensure_iptv_config; then
+			echo "Nie udalo sie utworzyc pliku list IPTV. / Could not create the IPTV playlist file."
+			bad="$bad $id"; continue
+		fi
+	fi
+	ok="$ok $id"
 done
 echo
 if [ -n "$ok" ]; then
