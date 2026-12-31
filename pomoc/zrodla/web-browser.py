@@ -13,5 +13,6 @@ guides = [
  dict(t="Bezpieczne hasła", steps=[P("Otwórz w menu", "pass1", "pass1b"), P("Kliknij {Dodaj", "pass2"), P("{Sprawdź hasła}", "pass3", "pass3b"), P("Na stronie logowania", "pass4", "pass4b")]),
  dict(t="Prywatne przeglądanie", steps=[P("W menu", "priv1"), P("To nie jest", "priv1b")]),
  dict(t="Tryb rodzinny", steps=[P("W ustawieniach", "fam1", "fam1b"), P("Blokowane", "fam2")]),
+ dict(t="Programy i panel boczny", steps=[P("Kliknij {Programy}", "apps1", "apps1b"), P("Najedź", "apps2"), P("{Panel boczny}", "side1", "side1b"), P("Kliknij nazwę", "side2", "side2b")]),
 ]
 G.save(guides)
