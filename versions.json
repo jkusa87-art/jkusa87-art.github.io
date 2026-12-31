@@ -18,11 +18,11 @@
    }
   },
   "battery-info": {
-   "version": "0.8.0",
+   "version": "0.8.1",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Battery-Info-by-Paker/releases/download/v0.8.0/BatteryInfo-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Battery-Info-by-Paker/releases/download/v0.8.0/BatteryInfo-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Battery-Info-by-Paker/releases/download/v0.8.0/BatteryInfo-Android.apk"
+    "windows7": "https://github.com/jkusa87-art/Battery-Info-by-Paker/releases/download/v0.8.1/BatteryInfo-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Battery-Info-by-Paker/releases/download/v0.8.1/BatteryInfo-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Battery-Info-by-Paker/releases/download/v0.8.1/BatteryInfo-Android.apk"
    }
   },
   "books": {
@@ -193,30 +193,30 @@
    }
   },
   "notepad": {
-   "version": "0.3.15",
+   "version": "0.3.16",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Notepad-by-Paker/releases/download/v0.3.15/Notepad-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Notepad-by-Paker/releases/download/v0.3.15/Notepad-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Notepad-by-Paker/releases/download/v0.3.15/Notepad-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Notepad-by-Paker/releases/download/v0.3.15/Notepad-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Notepad-by-Paker/releases/download/v0.3.16/Notepad-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Notepad-by-Paker/releases/download/v0.3.16/Notepad-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Notepad-by-Paker/releases/download/v0.3.16/Notepad-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Notepad-by-Paker/releases/download/v0.3.16/Notepad-Linux.AppImage"
    }
   },
   "office": {
-   "version": "0.65.60",
+   "version": "0.65.61",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.60/Office-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.60/Office-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.60/Office-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.60/Office-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.61/Office-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.61/Office-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.61/Office-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.61/Office-Linux.AppImage"
    }
   },
   "paker": {
-   "version": "1.8.37",
+   "version": "1.8.38",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.37/Paker-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.37/Paker-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.37/Paker-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.37/Paker-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.38/Paker-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.38/Paker-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.38/Paker-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.38/Paker-Linux.AppImage"
    }
   },
   "parental-control": {
@@ -378,12 +378,12 @@
    }
   },
   "web-browser": {
-   "version": "0.21.0",
+   "version": "0.23.0",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.21.0/Web-Browser-Old-Windows.exe",
-    "windows": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.21.0/Web-Browser-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.21.0/Web-Browser-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.21.0/Web-Browser-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.23.0/Web-Browser-Old-Windows.exe",
+    "windows": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.23.0/Web-Browser-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.23.0/Web-Browser-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.23.0/Web-Browser-Linux.AppImage"
    }
   },
   "wifi-scanner": {
