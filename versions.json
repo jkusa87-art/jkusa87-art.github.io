@@ -378,12 +378,12 @@
    }
   },
   "web-browser": {
-   "version": "0.24.0",
+   "version": "0.25.0",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.24.0/Web-Browser-Old-Windows.exe",
-    "windows": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.24.0/Web-Browser-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.24.0/Web-Browser-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.24.0/Web-Browser-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.25.0/Web-Browser-Old-Windows.exe",
+    "windows": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.25.0/Web-Browser-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.25.0/Web-Browser-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.25.0/Web-Browser-Linux.AppImage"
    }
   },
   "wifi-scanner": {
