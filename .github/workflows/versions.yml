@@ -1,16 +1,40 @@
 # Najnowsze wersje programów do pytania „Aktualizuj / Pomiń” (versions.json).
+# Od razu po wydaniu: gałąź wydano-<Repozytorium>-vX.Y.Z (można ją wypchnąć razem z wydaj-vX.Y.Z). Robot czeka na wydanie, odświeża listę i kasuje gałąź.
+# Zapas: co 5 minut według planu, ale GitHub pomija większość takich uruchomień, więc samo to nie wystarcza.
 name: Najnowsze wersje
 on:
-  schedule: [{ cron: '7,37 * * * *' }]
+  schedule: [{ cron: '2-59/5 * * * *' }]
   workflow_dispatch:
-  push: { branches: [main], paths: ['scripts/versions.py', 'scripts/enigma2.py', '.github/workflows/versions.yml'] }
+  push:
+    branches: [main, 'wydano-*']
 permissions: { contents: write, pages: write }
-concurrency: { group: versions, cancel-in-progress: false }
 jobs:
-  versions:
+  czekaj:
+    if: startsWith(github.ref_name, 'wydano-')
     runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - name: Czekanie na wydanie
+        env: { GH_TOKEN: '${{ github.token }}', NAME: '${{ github.ref_name }}' }
+        run: |
+          set -euo pipefail
+          [[ "$NAME" =~ ^wydano-([A-Za-z0-9._-]+)-v([0-9]+\.[0-9]+\.[0-9]+)$ ]] || { echo '::error::Nazwa gałęzi: wydano-<Repozytorium>-vX.Y.Z'; exit 1; }
+          repo="$GITHUB_REPOSITORY_OWNER/${BASH_REMATCH[1]}"; v="${BASH_REMATCH[2]}"
+          for i in $(seq 1 180); do
+            now=$(gh api "repos/$repo/releases/latest" --jq .tag_name 2>/dev/null || true); now="${now#v}"
+            # nowsze wydanie też wystarczy
+            if [[ "$now" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && "$(printf '%s\n' "$v" "$now" | sort -V | tail -1)" == "$now" ]]; then echo "$repo $now"; exit 0; fi
+            sleep 30
+          done
+          echo "::error::$repo: nie doczekano się wydania $v"; exit 1
+  versions:
+    needs: czekaj
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    concurrency: { group: versions, cancel-in-progress: false }
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }
       - env: { GH_TOKEN: '${{ github.token }}' }
         run: python scripts/versions.py
       - run: pip install -q pillow && python scripts/enigma2.py   # lista programów na dekodery
@@ -23,3 +47,10 @@ jobs:
             git pull --rebase -q && git push && gh api -X POST repos/$GITHUB_REPOSITORY/pages/builds && exit 0; # zmiana od robota sama nie odświeża strony
             sleep 5
           done; exit 1
+  sprzatanie:
+    needs: [czekaj, versions]
+    if: ${{ !cancelled() && startsWith(github.ref_name, 'wydano-') }}
+    runs-on: ubuntu-latest
+    steps:
+      - env: { GH_TOKEN: '${{ github.token }}', NAME: '${{ github.ref_name }}' }
+        run: gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$NAME"
