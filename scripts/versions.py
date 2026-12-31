@@ -17,9 +17,12 @@ def files(rel, asset="", old=""):
     names = {a["name"]: a["browser_download_url"] for a in rel["assets"] if a.get("state", "uploaded") == "uploaded"}
     found = {"windows7": old if old in names else None, "windows": pick(names, r"-Windows\.exe$", r"^(?!.*(arm64|portable|x86|32|Windows7)).*\.exe$", r"(?<!-Windows7)\.exe$", r"\.msi$"), "android": asset if asset in names else pick(names, r"\.apk$"), "linux": pick(names, r"\.AppImage$", r"\.deb$")}
     return {k: names[v] for k, v in found.items() if v}
+# część innego programu z własnymi wydaniami: bez wpisu w katalogu, ale zainstalowane kopie nadal pytają o nową wersję
+PARTS = {"parental-control": "jkusa87-art/Parental-Control-by-Paker"}
 def main():
     old = json.loads(OUT.read_text("utf-8"))["apps"] if OUT.exists() else {}
     apps = [a for a in json.loads((ROOT / "apps.json").read_text("utf-8-sig"))["apps"] if a.get("repo", "").startswith("jkusa87-art/") and not a.get("game")]
+    apps += [{"id": i, "repo": r} for i, r in PARTS.items()]
     def one(a):
         try: rel = get(a["repo"])
         except Exception as e: print("bez zmian:", a["id"], e, file=sys.stderr); return a["id"], old.get(a["id"])

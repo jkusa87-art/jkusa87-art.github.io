@@ -207,7 +207,14 @@
 ## security
 + Szybki skan plików na Windows i kwarantanna podejrzanych. | Quick file scan on Windows and quarantine for suspicious files.
 + Sprawdza podejrzane wiadomości, także w przeglądarce. | Checks suspicious messages, also in the browser.
++ Osobne godziny i dzienny limit na każdy dzień tygodnia, z ostrzeżeniem 15, 5 i 1 minutę przed końcem. | Separate hours and a daily limit for each day of the week, with a warning 15, 5 and 1 minute before the end.
++ Po czasie wraca ekran logowania, a otwarte programy i niezapisana praca zostają. | When time is up, the sign-in screen returns, while open programs and unsaved work are kept.
++ Blokuje gry i programy albo daje im własny limit. Zmiana nazwy pliku zwykle nie pomaga. | Blocks games and programs or gives them their own limit. Renaming the file usually does not help.
++ Blokuje wybrane strony, czaty AI i treści 18+ tylko na koncie dziecka. | Blocks chosen websites, AI chats and 18+ content on the child's account only.
++ Raport pokazuje, jakich programów dziecko używało i jak długo, z ostatnich 30 dni. | The report shows which programs the child used and for how long over the last 30 days.
 ! Działa obok antywirusa i go nie zastępuje. | It works alongside your antivirus and does not replace it.
+! Dziecko potrzebuje własnego, zwykłego konta Windows, a konto rodzica hasła. | The child needs their own standard Windows account, and the parent account needs a password.
+! VPN może ominąć blokadę stron, a tryb awaryjny Windows całą kontrolę. | A VPN can bypass website blocking, and Windows safe mode bypasses all control.
 ## phone-backup
 + Kopiuje kablem zdjęcia, filmy, nagrania i dokumenty z Androida, a z iPhone’a zdjęcia i filmy. | Copies photos, videos, recordings and documents from Android by cable, and photos and videos from iPhone.
 + Kopiuje i przywraca SMS-y, historię połączeń, kontakty i czaty WhatsApp. | Backs up and restores texts, call history, contacts and WhatsApp chats.
@@ -384,11 +391,3 @@
 + Prowadzi przez naprawę krok po kroku: co zmierzyć i co oznacza wynik. | Guides you through a repair step by step: what to measure and what the result means.
 + Przeszukuje Twoją bibliotekę schematów z folderu lub GitHuba. | Searches your own library of schematics from a folder or GitHub.
 ! Wbudowany katalog ma tylko projekty na otwartych licencjach. Zaszyfrowane pliki FZ i XZZ wymagają własnego klucza. | The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.
-## parental-control
-+ Osobne godziny i dzienny limit na każdy dzień tygodnia, z ostrzeżeniem 15, 5 i 1 minutę przed końcem. | Separate hours and a daily limit for each day of the week, with a warning 15, 5 and 1 minute before the end.
-+ Po czasie wraca ekran logowania, a otwarte programy i niezapisana praca zostają. | When time is up, the sign-in screen returns, while open programs and unsaved work are kept.
-+ Blokuje gry i programy albo daje im własny limit. Zmiana nazwy pliku zwykle nie pomaga. | Blocks games and programs or gives them their own limit. Renaming the file usually does not help.
-+ Blokuje wybrane strony, czaty AI i treści 18+ tylko na koncie dziecka. | Blocks chosen websites, AI chats and 18+ content on the child's account only.
-+ Raport pokazuje, jakich programów dziecko używało i jak długo, z ostatnich 30 dni. | The report shows which programs the child used and for how long over the last 30 days.
-! Dziecko potrzebuje własnego, zwykłego konta Windows, a konto rodzica hasła. | The child needs their own standard Windows account, and the parent account needs a password.
-! VPN może ominąć blokadę stron, a tryb awaryjny Windows całą kontrolę. | A VPN can bypass website blocking, and Windows safe mode bypasses all control.
