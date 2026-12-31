@@ -337,5 +337,8 @@
 "Blocks chosen websites, AI chats and 18+ content on the child's account only.": "Bloque les sites Web choisis, les chats AI et le contenu 18+ sur le compte de l'enfant uniquement.",
 "The report shows which programs the child used and for how long over the last 30 days.": "Le rapport indique quels programmes l'enfant a utilisés et pendant combien de temps au cours des 30 derniers jours.",
 "The child needs their own standard Windows account, and the parent account needs a password.": "L'enfant a besoin de son propre compte Windows standard, et le compte parent a besoin d'un mot de passe.",
-"A VPN can bypass website blocking, and Windows safe mode bypasses all control.": "Un VPN peut contourner le blocage des sites Web, et le mode sans échec de Windows contourne tout contrôle."
+"A VPN can bypass website blocking, and Windows safe mode bypasses all control.": "Un VPN peut contourner le blocage des sites Web, et le mode sans échec de Windows contourne tout contrôle.",
+"Clipboard history on Win+V: recently copied texts and images, pasted with one click. You turn it on in the settings.": "Historique du presse-papiers avec Win+V : textes et images copiés récemment, collés en un clic. À activer dans les paramètres.",
+"A bar on every monitor or only on the main one. Panels open where you click.": "Une barre sur chaque écran ou seulement sur l’écran principal. Les panneaux s’ouvrent là où vous cliquez.",
+"Program icons next to the clock are only on the main screen.": "Les icônes des programmes près de l’horloge sont seulement sur l’écran principal."
 }

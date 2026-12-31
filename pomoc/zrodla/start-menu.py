@@ -19,6 +19,7 @@ guides = [
  dict(t="Programy i okna", steps=[P("Kliknij ikonę, aby", "p-prog"), P("Przytrzymaj Alt", "p-alttab"), P("Kliknij kreskę", "p-pulpit"), P("Strzałka przed", "p-ikony0", "p-ikony")]),
  dict(t="Twój dzień", steps=[P("Kliknij napis", "p-dzien0", "p-dzien"), P("Pogoda pojawi", "p-miasto"), P("Kliknij notatkę", "p-notatka0", "p-notatka"), P("Ustaw czas", "p-minutnik0", "p-minutnik"), P("Okienko jest za", "p-dzien")]),
  dict(t="Szybkie ustawienia", steps=[P("Kliknij ikony sieci", "p-szybkie0", "p-szybkie"), P("Kliknij kółko", "p-sprzet0", "p-sprzet")]),
+ dict(t="Skopiuj raz, wklej później", steps=[P("Włącz {Historia schowka", "p-schowek0"), P("Naciśnij Windows + V", "p-schowek")]),
  dict(t="Motywy i postacie", steps=[P("Kliknij pasek prawym", "p-motyw0", "p-motyw"), P("Na pasku może", "p-postac0", "p-postac"), P("W tym samym oknie", "p-wyglad")]),
  dict(t="Menu, pasek albo oba", steps=[P("W ustawieniach menu", "modul"), P("W ustawieniach paska", "p-modul")]),
  dict(t="Wróć do paska Windows", steps=[P("Kliknij {Wróć", "p-wroc")]),

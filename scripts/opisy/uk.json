@@ -337,5 +337,8 @@
 "Blocks chosen websites, AI chats and 18+ content on the child's account only.": "Блокує обрані веб-сайти, чати з штучним інтелектом і вміст 18+ тільки на обліковому записі дитини.",
 "The report shows which programs the child used and for how long over the last 30 days.": "У звіті буде показано, якими програмами користувалася дитина і протягом якого часу за останні 30 днів.",
 "The child needs their own standard Windows account, and the parent account needs a password.": "Для дочірнього облікового запису потрібен власний стандартний обліковий запис Windows, а для батьківського облікового запису потрібен пароль.",
-"A VPN can bypass website blocking, and Windows safe mode bypasses all control.": "VPN може обійти блокування веб-сайтів, а безпечний режим Windows обходить весь контроль."
+"A VPN can bypass website blocking, and Windows safe mode bypasses all control.": "VPN може обійти блокування веб-сайтів, а безпечний режим Windows обходить весь контроль.",
+"Clipboard history on Win+V: recently copied texts and images, pasted with one click. You turn it on in the settings.": "Журнал буфера обміну за Win+V: нещодавно скопійовані тексти й зображення, вставка одним клацанням. Вмикається в налаштуваннях.",
+"A bar on every monitor or only on the main one. Panels open where you click.": "Панель на кожному моніторі або лише на головному. Віконця відкриваються там, де ви клацнете.",
+"Program icons next to the clock are only on the main screen.": "Значки програм біля годинника є лише на головному екрані."
 }
