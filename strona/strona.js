@@ -36,10 +36,9 @@ function row(f,mine){ return link(f[3],mine?'mine':'',[ic(f[0]),el('span','',[el
 
 function frame(){
   root.lang=lang;
-  var menu=[['','apps','home'],['pulpit/','desk','desk'],['tv/','tvPage'],['#contact','contact']].map(function(x){ var a=link(here+x[0],'',t(x[1])); if((document.body.dataset.menu||page)===x[2]||x[1]===document.body.dataset.menu) a.setAttribute('aria-current','page'); return a; });
   var th=el('button','',ic('theme')); th.id='theme'; th.title=t('dark'); th.setAttribute('aria-label',t('dark')); th.onclick=function(){ var m=root.classList.toggle('dark')?'dark':'light'; store('theme',m); store('paker-theme',m); var f=$('iframe'); if(f) f.src=f.src.replace(/theme=\w+/,'theme='+mode()); };
   var s=el('select','',CODES.map(function(c,i){ var o=el('option','',NAMES[i]); o.value=c; return o; })); s.value=lang; s.setAttribute('aria-label',t('language')); s.onchange=function(){ lang=s.value; store('lang',lang); draw(); };
-  $('.top').replaceChildren(el('div','wrap',[link(here,'brand',[ic('box'),'PakerSoft']),el('nav','',menu),el('div','tools',[th,s])]));
+  $('.top').replaceChildren(el('div','wrap',[link(here,'brand',[ic('box'),'PakerSoft']),el('div','tools',[th,s])]));
   var f=$('footer'); if(f) f.replaceChildren(el('div','wrap',[el('strong','','PakerSoft'),link(here+'#manager','',t('mgr')),link(here+'ostrzezenie/','',t('installWarn')),link(here+'release-status/','',t('releaseStatus')),link(here+'feedback/index.html#lang='+lang,'',t('help')),link(here+'#help','',t('privacy')),link(GH+'jkusa87-art?tab=repositories','','GitHub')]));
 }
 /* programy w przeglądarce (wspolne/paker-theme.js) trzymają motyw pod nazwą „paker-theme”; bez własnego wyboru dostają ten ze strony */

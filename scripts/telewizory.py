@@ -128,7 +128,7 @@ def build(D, T):
     page = f'''<!doctype html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{T["title"][0]}</title><meta name="description" content="{T["title"][0]}: pobieranie i instrukcja instalacji krok po kroku. Wersja testowa."><link rel="canonical" href="https://pakersoft.com/{D}/">{HEAD}</head>
-<body data-page="doc" data-menu="tvPage">{TOP}
+<body data-page="doc">{TOP}
 <main><span class="badge" data-t="badge">{pl("badge")}</span> <small>{V}</small>{p("title","h1")}{p("intro")}{p("atv")}
 {SHOT}
 {p("net","p",' class="mut"')}
@@ -150,7 +150,7 @@ def razem():  # pakersoft.com/tv-samsung-lg: wszystkie trzy programy razem; tu p
     cards = "".join(f'<a class="k" href="../{d}/"><img src="../img/{i}.png" alt="" width="88" height="88">{s("n-" + i, "b")}{s("t-" + i, "span")}<i>Samsung · LG</i></a>' for i, d in order)
     page = f'''<!doctype html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{X["title"]["pl"]}</title><meta name="description" content="{X["desc"]["pl"]}"><link rel="canonical" href="https://pakersoft.com/tv-samsung-lg/">{HEAD}</head>
-<body data-page="doc" data-menu="tvPage">{TOP}<main>{s("title","h1")}{s("desc")}<div class="g">{cards}</div>{s("atv")}</main>
+<body data-page="doc">{TOP}<main>{s("title","h1")}{s("desc")}<div class="g">{cards}</div>{s("atv")}</main>
 <script>var T={json.dumps({k: [v.get(l, v["en"]) for l in L] for k, v in X.items()},ensure_ascii=False)},K={{}};{WORDS}</script>
 {FOOT}</body></html>
 '''
