@@ -32,7 +32,7 @@
 "iptv": {"slug": "iptv", "icon": 195, "hue": 175},
 "radio": {"slug": "radio", "icon": 215, "hue": 215},
 "tv-samsung-lg": {"slug": "programy-na-tv-samsung-i-lg", "icon": 15, "hue": 5},
-"music": {"slug": "cala-twoja-muzyka", "icon": 25, "hue": 105},
+"music": {"slug": "cala-twoja-muzyka", "icon": 25, "hue": 135},
 "video": {"slug": "cale-twoje-wideo", "icon": 25, "hue": 315},
 "audio-discs": {"slug": "audio-i-plyty", "icon": 345, "hue": 45},
 "photo": {"slug": "przegladarka-i-edytor-zdjec", "icon": 215, "hue": 355},
@@ -96,5 +96,6 @@
 "downloads": {"slug": "pobieranie-i-torrent", "icon": 25, "hue": 135},
 "cad": {"slug": "cad", "icon": 195, "hue": 205},
 "schematics": {"slug": "schematy", "icon": 185, "hue": 25},
-"parental-control": {"slug": "kontrola-rodzicielska", "icon": 25, "hue": 25}
+"parental-control": {"slug": "kontrola-rodzicielska", "icon": 25, "hue": 25},
+"car-launcher": {"slug": "launcher-do-samochodu", "icon": 185, "hue": 55}
 }
