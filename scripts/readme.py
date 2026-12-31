@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OWNER, SITE = "jkusa87-art", "https://pakersoft.com/"
 START, END = "<!-- PAKER:START -->", "<!-- PAKER:KONIEC -->"
-apps = {a["repo"].split("/")[1]: a for a in json.loads((ROOT / "apps.json").read_text("utf-8"))["apps"] if a.get("repo") and not a.get("game")}
+apps = {a["repo"].split("/")[1]: a for a in json.loads((ROOT / "apps.json").read_text("utf-8"))["apps"][::-1] if a.get("repo") and not a.get("game")}  # dwa programy w jednym repozytorium (launchery): liczy się pierwszy
 EXTRA = {
     "Paker-Menedzer": dict(id="menedzer", names=dict(pl="Menedżer aplikacji Paker", en="Paker App Manager"), tagline=dict(pl="wszystkie programy Paker w jednym miejscu", en="all Paker programs in one place"),
         about=dict(pl="Instaluje, aktualizuje i odinstalowuje programy z rodziny Paker jednym kliknięciem. Sam pilnuje nowych wersji. Działa na Windows i Androidzie, jest darmowy i nie wymaga konta.",

@@ -209,6 +209,14 @@
 + Tapety z krajobrazami albo własne zdjęcia i ochrona ekranu z zegarem. | Landscape wallpapers or your own photos, and a clock screensaver.
 ! Tylko na telewizory i przystawki z Android TV lub Google TV. Nie instaluj na telefonie. | Only for TVs and boxes with Android TV or Google TV. Do not install it on a phone.
 ! Fabryczny ekran zostaje w telewizorze, więc zawsze możesz do niego wrócić. | The factory home screen stays on the TV, so you can always go back.
+## car-launcher
++ Dwie aplikacje obok siebie jednym dotknięciem, np. mapy i radio. | Two apps side by side with one tap, for example maps and radio.
++ Własne zestawy: wybierasz, co jest po lewej, a co po prawej. | Your own pairs: choose what is on the left and what is on the right.
++ Przycisk Wznów otwiera ostatni zestaw. | The Resume button opens the last pair.
++ Po uruchomieniu auta może sam otworzyć aplikację w tle i ostatni zestaw. | When the car starts, it can open a background app and the last pair by itself.
++ Duże przyciski i wolny pas przy lewej krawędzi. | Large buttons and free space on the left edge.
+! Wymaga Androida 12L lub nowszego. | Requires Android 12L or newer.
+! Filmy oglądaj na postoju albo zostaw je pasażerowi. | Watch videos only when parked, or leave them to the passenger.
 ## security
 + Szybki skan plików na Windows i kwarantanna podejrzanych. | Quick file scan on Windows and quarantine for suspicious files.
 + Sprawdza podejrzane wiadomości, także w przeglądarce. | Checks suspicious messages, also in the browser.

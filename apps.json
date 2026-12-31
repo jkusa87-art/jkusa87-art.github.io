@@ -251,6 +251,7 @@
       "speedtest"
     ],
     "car": [
+      "car-launcher",
       "radio",
       "music",
       "video",
@@ -267,7 +268,8 @@
       "speedtest"
     ],
     "notPhone": [
-      "launcher"
+      "launcher",
+      "car-launcher"
     ]
   },
   "apps": [
@@ -3197,6 +3199,108 @@
       }
     },
     {
+      "id": "car-launcher",
+      "name": "Launcher do samochodu by Paker",
+      "nameEn": "Car Launcher by Paker",
+      "names": {
+        "pl": "Launcher do samochodu by Paker",
+        "en": "Car Launcher by Paker",
+        "de": "Auto-Launcher by Paker",
+        "fr": "Launcher auto by Paker",
+        "es": "Launcher para coche by Paker",
+        "it": "Launcher per auto by Paker",
+        "pt": "Launcher para carro by Paker",
+        "nl": "Auto-launcher by Paker",
+        "cs": "Launcher do auta by Paker",
+        "sk": "Launcher do auta by Paker",
+        "uk": "Лаунчер для авто by Paker",
+        "ru": "Лаунчер для авто by Paker",
+        "tr": "Araç Launcher by Paker",
+        "zh": "车载桌面 by Paker"
+      },
+      "tagline": {
+        "pl": "do radia z Androidem: dwie aplikacje obok siebie (wersja testowa)",
+        "en": "for Android car radios: two apps side by side (test version)",
+        "de": "für Android-Autoradios: zwei Apps nebeneinander (Testversion)",
+        "fr": "pour autoradios Android : deux applis côte à côte (version de test)",
+        "es": "para radios de coche Android: dos apps lado a lado (versión de prueba)",
+        "it": "per autoradio Android: due app affiancate (versione di prova)",
+        "pt": "para rádios Android: dois apps lado a lado (versão de teste)",
+        "nl": "voor Android-autoradio’s: twee apps naast elkaar (testversie)",
+        "cs": "pro autorádia s Androidem: dvě aplikace vedle sebe (testovací verze)",
+        "sk": "pre autorádiá s Androidom: dve aplikácie vedľa seba (testovacia verzia)",
+        "uk": "для автомагнітол з Android: дві програми поруч (тестова версія)",
+        "ru": "для автомагнитол с Android: два приложения рядом (тестовая версия)",
+        "tr": "Android araç radyoları için: yan yana iki uygulama (test sürümü)",
+        "zh": "适用于安卓车机：两个应用并排（测试版）"
+      },
+      "description": {
+        "pl": "Ekran główny do radia samochodowego z Androidem 12L lub nowszym. Jedno dotknięcie otwiera zestaw, np. Mapy Google po lewej i radio, wideo albo telewizję po prawej. Własne zestawy, wznawianie ostatniego i opcjonalny start razem z autem.",
+        "en": "A home screen for car radios with Android 12L or newer. One tap opens a pair, for example Google Maps on the left and radio, video or TV on the right. Your own pairs, resuming the last one and an optional start with the car.",
+        "de": "Startbildschirm für Autoradios mit Android 12L oder neuer. Ein Tipp öffnet ein Paar, z. B. Google Maps links und Radio, Video oder TV rechts. Eigene Paare, Fortsetzen des letzten und optionaler Start mit dem Auto.",
+        "fr": "Écran d’accueil pour autoradios sous Android 12L ou plus récent. Un appui ouvre une paire, par exemple Google Maps à gauche et radio, vidéo ou TV à droite. Vos paires, reprise de la dernière et démarrage facultatif avec la voiture.",
+        "es": "Pantalla de inicio para radios de coche con Android 12L o posterior. Un toque abre una pareja, por ejemplo Google Maps a la izquierda y radio, vídeo o TV a la derecha. Parejas propias, reanudar la última e inicio opcional con el coche.",
+        "it": "Schermata Home per autoradio con Android 12L o successivo. Un tocco apre una coppia, ad esempio Google Maps a sinistra e radio, video o TV a destra. Coppie personali, ripresa dell’ultima e avvio facoltativo con l’auto.",
+        "pt": "Tela inicial para rádios de carro com Android 12L ou mais recente. Um toque abre um par, por exemplo Google Maps à esquerda e rádio, vídeo ou TV à direita. Pares próprios, retomar o último e início opcional com o carro.",
+        "nl": "Startscherm voor autoradio’s met Android 12L of nieuwer. Eén tik opent een paar, bijvoorbeeld Google Maps links en radio, video of tv rechts. Eigen paren, het laatste hervatten en optioneel starten met de auto.",
+        "cs": "Domovská obrazovka pro autorádia s Androidem 12L nebo novějším. Jedno klepnutí otevře dvojici, např. Mapy Google vlevo a rádio, video nebo TV vpravo. Vlastní dvojice, pokračování v poslední a volitelný start s autem.",
+        "sk": "Domovská obrazovka pre autorádiá s Androidom 12L alebo novším. Jedno ťuknutie otvorí dvojicu, napr. Mapy Google vľavo a rádio, video alebo TV vpravo. Vlastné dvojice, pokračovanie v poslednej a voliteľný štart s autom.",
+        "uk": "Головний екран для автомагнітол з Android 12L або новішим. Один дотик відкриває пару, наприклад Google Maps ліворуч і радіо, відео чи ТБ праворуч. Власні пари, продовження останньої та необов’язковий запуск разом з авто.",
+        "ru": "Главный экран для автомагнитол с Android 12L или новее. Одно касание открывает пару, например Google Maps слева и радио, видео или ТВ справа. Свои пары, продолжение последней и необязательный запуск вместе с авто.",
+        "tr": "Android 12L veya üstü araç radyoları için ana ekran. Tek dokunuş bir ikili açar; örneğin solda Google Haritalar, sağda radyo, video veya TV. Kendi ikilileriniz, sonuncuyu sürdürme ve isteğe bağlı araçla başlatma.",
+        "zh": "适用于 Android 12L 或更高版本车机的主屏幕。轻点一下即可打开组合，例如左侧 Google 地图，右侧电台、视频或电视。可自定义组合、继续上次组合，并可选择随车启动。"
+      },
+      "keywords": {
+        "pl": "ekran główny radio samochodowe auto carlinkit podział ekranu dwie aplikacje mapy yanosik launcher",
+        "en": "car radio home screen launcher split screen two apps maps carlinkit android auto box"
+      },
+      "repo": "jkusa87-art/Launcher-by-Paker",
+      "icon": "https://pakersoft.com/img/car-launcher.png",
+      "anim": "https://pakersoft.com/img/car-launcher-anim.webp",
+      "page": "https://pakersoft.com/",
+      "category": "narzedzia",
+      "section": "narzedzia",
+      "android": {
+        "package": "io.github.jkusa87art.carlauncher",
+        "asset": "Car-Launcher-Android.apk"
+      },
+      "platforms": {
+        "pl": "radia samochodowe i przystawki: Android 12L lub nowszy",
+        "en": "car radios and boxes: Android 12L or newer",
+        "de": "Autoradios und Boxen: Android 12L oder neuer",
+        "fr": "autoradios et boîtiers : Android 12L ou plus récent",
+        "es": "radios de coche y dispositivos: Android 12L o posterior",
+        "it": "autoradio e box: Android 12L o successivo",
+        "pt": "rádios de carro e aparelhos: Android 12L ou mais recente",
+        "nl": "autoradio’s en boxen: Android 12L of nieuwer",
+        "cs": "autorádia a boxy: Android 12L nebo novější",
+        "sk": "autorádiá a boxy: Android 12L alebo novší",
+        "uk": "автомагнітоли й приставки: Android 12L або новіший",
+        "ru": "автомагнитолы и приставки: Android 12L или новее",
+        "tr": "araç radyoları ve kutular: Android 12L veya üstü",
+        "zh": "车机和盒子：Android 12L 或更高版本"
+      },
+      "privacy": "https://github.com/jkusa87-art/Launcher-by-Paker/blob/main/samochod/PRIVACY.md",
+      "hue": 55,
+      "motion": {
+        "url": "https://pakersoft.com/img/ruch/car-launcher.png",
+        "ms": [
+          170,
+          170,
+          170,
+          170,
+          170,
+          170,
+          170,
+          170,
+          170,
+          170,
+          170,
+          170
+        ]
+      }
+    },
+    {
       "id": "security",
       "name": "Ochrona AI i Kontrola rodzicielska by Paker",
       "nameEn": "AI Security and Parental Control by Paker",
@@ -4238,7 +4342,7 @@
         "package": "io.github.jkusa87art.music",
         "asset": "Music-Android.apk"
       },
-      "hue": 105,
+      "hue": 135,
       "animFrames": [
         "https://pakersoft.com/img/music-original-f01.png",
         "https://pakersoft.com/img/music-original-f02.png",
