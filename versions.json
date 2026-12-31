@@ -43,6 +43,12 @@
     "linux": "https://github.com/jkusa87-art/CAD-by-Paker/releases/download/v0.1.21/CAD-Linux.AppImage"
    }
   },
+  "car-launcher": {
+   "version": "0.4.0",
+   "files": {
+    "android": "https://github.com/jkusa87-art/Launcher-by-Paker/releases/download/v0.4.0/Car-Launcher-Android.apk"
+   }
+  },
   "cleaner-pro": {
    "version": "1.5.6",
    "files": {
