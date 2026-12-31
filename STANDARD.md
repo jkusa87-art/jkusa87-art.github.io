@@ -295,6 +295,7 @@ Gdy instaluje się nowa wersja, a program jest otwarty, sam się zamyka. Program
 
 - Electron: `wznowienie.js` (umowa), `zajete.js` (czy trwa polecenie okna; wczytać przed pierwszym `ipcMain.handle`), `praca.js` (stan okna przez `window.pakerZapiszPrace` i `window.pakerWroc`). Dokumenty z obrazami: wzór Photo-by-Paker i Scan-by-Paker.
 - C#: `PakerEditor/Wznowienie.cs` w PDF-Editor-by-Paker, bez dokumentów `Paker/Wznowienie.cs` w Paker. C++: `src/wznow.h` w System-Repair-by-Paker. Python: `desktop/wznowienie.py` w Printer-Service-by-Paker.
+- Program z uprawnieniami administratora (Electron): `administrator.js` przed `requestSingleInstanceLock`, a w `package.json` `requestedExecutionLevel: asInvoker`. Z `requireAdministrator` w pliku `.exe` piaskownica Chromium nie uruchamia okna: zostaje pusta ramka albo program znika. Sam tytuł okna w teście tego nie wykrywa; `wznowienie.ps1` wykrywa, bo odpowiada dopiero działające okno.
 - Instalator: `wznowienie.nsh` i `!insertmacro PakerZapiszPrace "<program>"` przed pierwszym `taskkill`. Po odmowie instalator kończy się kodem 5 i niczego nie zmienia. Przy instalacji bez administratora zaraz po makrze wraca `SetShellVarContext current`.
 - Test wydania: `tests/wznowienie.cjs` (zapis, odmowa, powrót) i `wznowienie.ps1` na Windows (instalator aktualizuje otwarty program, a odmowę szanuje).
 
