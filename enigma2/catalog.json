@@ -37,10 +37,10 @@
     "tr": "Alıcıdaki Paker programlarını kumandayla kurar, günceller ve kaldırır. Test sürümü.",
     "zh": "用遥控器在接收机上安装、更新和删除 Paker 程序。测试版。"
    },
-   "url": "https://pakersoft.com/enigma2/Paker-Menedzer-Enigma2.ipk?v=0.2.2-7c7ae1f7",
-   "version": "0.2.2",
-   "size": 283016,
-   "sha256": "7c7ae1f79f581384f86d83cbfbdd8816e5554e4ba2fb11063e27c6118c7e4b34",
+   "url": "https://pakersoft.com/enigma2/Paker-Menedzer-Enigma2.ipk?v=0.2.3-92d6fd72",
+   "version": "0.2.3",
+   "size": 396656,
+   "sha256": "92d6fd72b1bcbfe6a8406deea8a915dd35b1e5bd06a1d9ff703cbeda3d6bd180",
    "icon": "https://pakersoft.com/img/menedzer.png",
    "icons": {
     "32": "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",
@@ -84,10 +84,10 @@
     "tr": "Yakındaki Wi-Fi ağları televizyonda: sinyal, kanallar, güvenlik, en iyi kanal ve yönlendirici arama. Alıcıda Wi-Fi kartı veya adaptörü olmalıdır.",
     "zh": "在电视上查看附近的 Wi-Fi 网络：信号、信道、安全性、最佳信道和查找路由器。接收机需要 Wi-Fi 网卡或适配器。"
    },
-   "url": "https://pakersoft.com/enigma2/WiFiScanner-Enigma2.ipk?v=0.1.1-f604f31f",
-   "version": "0.1.1",
-   "size": 471368,
-   "sha256": "f604f31f1a5fee6d139067302d1176878414384e5d604c103d19287e4c8ce6b7",
+   "url": "https://pakersoft.com/enigma2/WiFiScanner-Enigma2.ipk?v=0.1.2-d667a312",
+   "version": "0.1.2",
+   "size": 589108,
+   "sha256": "d667a312d125949e5b7c64225236aa0718ec0a9482959fc2f80d5b68657938d8",
    "section": "siec",
    "group": {
     "pl": "Sieć i internet",
@@ -149,10 +149,10 @@
     "tr": "Yerel ağ tarayıcı: cihazlar, adlar, MAC adresleri, portlar, yeni cihaz uyarıları ve Wake-on-LAN.",
     "zh": "局域网扫描器:设备、名称、MAC 地址、端口、新设备提醒和网络唤醒(Wake-on-LAN)。"
    },
-   "url": "https://pakersoft.com/enigma2/IPScanner-Enigma2.ipk?v=0.3.0-a28725df",
-   "version": "0.3.0",
-   "size": 478628,
-   "sha256": "a28725dfc458df7c2ef4edc0e0b8d41130b845de0c824522e0c967140f45ee7e",
+   "url": "https://pakersoft.com/enigma2/IPScanner-Enigma2.ipk?v=0.3.1-a47ceb0b",
+   "version": "0.3.1",
+   "size": 596660,
+   "sha256": "a47ceb0b6703fcf0a3eb93e06bb32513d67f58357fb9097f59305c85054824fc",
    "section": "siec",
    "group": {
     "pl": "Sieć i internet",
@@ -279,10 +279,10 @@
     "tr": "Kendi listenden TV: M3U, Xtream Codes veya Stalker portalı. Gruplar, filmler ve diziler, TV rehberi, arşiv, kayıt ve PIN kilidi. Kanalları alıcının kendi listesine de ekleyebilirsin. Kanal içermez.",
     "zh": "播放您自己的列表：M3U、Xtream Codes 或 Stalker 门户。支持分组、电影和剧集、节目单、回看、录制和 PIN 锁，还可将频道加入接收机自带列表。程序不含频道。"
    },
-   "url": "https://pakersoft.com/enigma2/IPTV-Enigma2.ipk?v=0.4.0-ef22aa24",
-   "version": "0.4.0",
-   "size": 262956,
-   "sha256": "ef22aa242531ce79679cfc3b0c2db38711f3236cac0f27ccd54c38626eefb6aa",
+   "url": "https://pakersoft.com/enigma2/IPTV-Enigma2.ipk?v=0.4.1-1b3ae100",
+   "version": "0.4.1",
+   "size": 381430,
+   "sha256": "1b3ae1003df855fcb40e87b0bfd08ea578f730c814d3d02639a79dbd8046d67d",
    "section": "multimedia",
    "group": {
     "pl": "Multimedia",
@@ -344,10 +344,10 @@
     "tr": "Ülkenden ve dünyadan istasyonlar: bölgeler, türler, ülkeler ve arama. Şarkı adı, kaydedilen şarkılar, klasörlü favoriler, kayıt ve uyku zamanlayıcısı. Çıkınca önceki kanal geri gelir.",
     "zh": "本国与世界各地电台：按地区、类型、国家浏览和搜索。显示歌曲名，可保存歌曲、分文件夹收藏、录制和定时关闭。退出后恢复之前的频道。"
    },
-   "url": "https://pakersoft.com/enigma2/Radio-Enigma2.ipk?v=0.4.0-2a12e0cb",
-   "version": "0.4.0",
-   "size": 291708,
-   "sha256": "2a12e0cb3706bf836f75d641b4cbdbc367d0af71e631602326a023b09dc4592a",
+   "url": "https://pakersoft.com/enigma2/Radio-Enigma2.ipk?v=0.4.1-64617879",
+   "version": "0.4.1",
+   "size": 399840,
+   "sha256": "6461787914f4a0e7deb85fd5edded054ce3e87ef7ac72b261eac73023dccb165",
    "section": "multimedia",
    "group": {
     "pl": "Multimedia",
@@ -409,10 +409,10 @@
     "tr": "Disk, USB ve ağdan video ve müzik: kaldığın yerden devam, sıradaki dosya kendiliğinden, klasörlerde arama. Alıcıda YouTube, Netflix ve diğer hizmetler yoktur.",
     "zh": "播放硬盘、U 盘和网络中的视频与音乐：从停止处继续、自动播放下一个文件、文件夹内搜索。接收机上没有 YouTube、Netflix 等服务。"
    },
-   "url": "https://pakersoft.com/enigma2/Video-Enigma2.ipk?v=0.4.0-7eade7df",
-   "version": "0.4.0",
-   "size": 260872,
-   "sha256": "7eade7df2078d17fcf7d4e9f1575171998558d8e77dd5b02bb62461a91748250",
+   "url": "https://pakersoft.com/enigma2/Video-Enigma2.ipk?v=0.4.1-4d273a29",
+   "version": "0.4.1",
+   "size": 369988,
+   "sha256": "4d273a29bea27bb91d5d3f2664b08a676dff8982222b1f99c7262a59112aac29",
    "section": "multimedia",
    "group": {
     "pl": "Multimedia",
