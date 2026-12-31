@@ -19,7 +19,7 @@ function href(app){ var s=SITE_DATA.slug[app.id]; return s?here+'programy/'+s+'/
 function icon(app,host){ var i=el('img'); i.src=local(app.icon); i.alt=''; i.loading='lazy';
   if(app.anim&&host&&!matchMedia('(prefers-reduced-motion: reduce)').matches){ var still=i.src; host.addEventListener('mouseenter',function(){ i.src=local(app.anim)+'?t='+Date.now(); }); host.addEventListener('mouseleave',function(){ i.src=still; }); i.addEventListener('error',function(){ if(i.src!==still) i.src=still; }); }
   return i; }
-function tile(app,enigma){ var smart=enigma==='smart', a=link(smart?here+SMART[app.id]:href(app)+(enigma===true?'#dekoder':''),'tile'); a.style.setProperty('--h',SITE_DATA.hue[app.id]||25); a.append(icon(app,a),el('div','',[el('strong','',named(app)),el('span','tag',enigma===true&&app.enigma2.description?tx(app.enigma2.description).split(/[:：.。]/)[0]:smart?'LG webOS · Samsung Tizen':tx(app.tagline))])); return a; }
+function tile(app,sys){ var smart=sys==='lg-samsung', enigma=sys==='enigma2'&&!!app.enigma2, a=link(smart?here+SMART[app.id]:href(app)+(sys&&SITE_DATA.slug[app.id]?'?system='+sys:''),'tile'); a.style.setProperty('--h',SITE_DATA.hue[app.id]||25); a.append(icon(app,a),el('div','',[el('strong','',named(app)),el('span','tag',enigma&&app.enigma2.description?tx(app.enigma2.description).split(/[:：.。]/)[0]:smart?'LG webOS · Samsung Tizen':tx(app.tagline))])); return a; }
 function os(){ var u=navigator.userAgent; return /android/i.test(u)?'android':/iphone|ipad/i.test(u)?'apple':/windows/i.test(u)?'windows':/mac os x/i.test(u)?'apple':/linux|cros/i.test(u)?'linux':''; }
 function files(app,ver){
   var o=[], d=app.downloads||{}, v=(ver.apps||ver)[app.id]||{}, u=function(repo,n,k){ if(n.indexOf('{version}')<0) return GH+repo+'/releases/latest/download/'+n; var want=n.replace('{version}',v.version||''), x=(v.files||{})[k]||''; return v.version&&x.indexOf(GH+repo+'/releases/download/')===0&&x.split('/').pop()===want?x:GH+repo+'/releases/latest'; };
@@ -46,6 +46,8 @@ function mode(){ return root.classList.contains('dark')?'dark':'light'; }
 
 function tabOf(id){ return id==='biuro'?'biurowe':id; }   // stary adres kategorii
 /* zakładki według urządzenia: każda ma swój menedżer i tylko te programy, które na nim działają */
+/* grafika główna programu: ekran z zawartością, a nie pusty ekran startowy; nazwy z pomoc/ekrany/<id>/<język>/ekrany.json */
+var COVER={"backup":"zip1b","books":"add2","cad":"open1b","cleaner-pro":"clean1","clouds":"disk1","downloads":"tor2","disk-tools":"sur2","file-recovery":"find2","gamepad-calibration":"con2","imei":"tel2","invoices":"new6","ip-scanner":"scan2","iptv":"epg1","launcher":"au1","mail":"sus2","messengers":"add1b","music":"own3b","notepad":"lst2","office":"tab4","paker":"ex1","pdf-editor":"text1c","pdf-reader":"save1","phone-backup":"cp3","phone-link":"cam1b","photo":"adj1b","print-to-pdf":"poz","qr":"look3","scan":"multi2","schematics":"find1","speedtest":"spd2","taskbar":"dzien","termo-s0-40":"op2"};
 var SYSTEMS=['windows','linux','android','tv','lg-samsung','enigma2','web'];
 /* programy na telewizory bez Androida mają własne strony z plikami i instrukcją dla LG (webOS) i Samsunga (Tizen) */
 var SMART={radio:'radio-tv/',iptv:'iptv-tv/',video:'wideo-tv/'};
@@ -117,10 +119,10 @@ function home(D){
   function show(){
     var w=norm(inp.value.trim()), out=[];
     home.cur=cur; card.replaceChildren(managerCard(cur,D)); if(cur==='tv') card.append(codes(D)); card.hidden=!!w; tabs.replaceChildren();
-    if(w){ var a=D.apps.filter(function(x){ return norm([tx(x.names),x.name,tx(x.tagline),tx(x.description),tx(x.about)].join(' ')).indexOf(w)>=0; }); if(a.length) out.push(el('div','tiles',a.map(tile))); }
+    if(w){ var a=D.apps.filter(function(x){ return norm([tx(x.names),x.name,tx(x.tagline),tx(x.description),tx(x.about)].join(' ')).indexOf(w)>=0; }); if(a.length) out.push(el('div','tiles',a.map(function(x){ return tile(x,runs(D,x,cur)&&cur); }))); }
     else D.sections.forEach(function(s){
       var a=D.apps.filter(function(x){ return x.section===s.id&&runs(D,x,cur); }); if(!a.length) return;
-      var g=el('section','',[el('h2','',tx(s.name)),el('div','tiles'+(s.id==='rozrywka'?' small':''),a.map(function(x){ return tile(x,cur==='lg-samsung'?'smart':cur==='enigma2'); }))]); g.id='grupa-'+s.id; out.push(g);
+      var g=el('section','',[el('h2','',tx(s.name)),el('div','tiles'+(s.id==='rozrywka'?' small':''),a.map(function(x){ return tile(x,cur); }))]); g.id='grupa-'+s.id; out.push(g);
       var l=link('#'+tabOf(s.id),'',tx(s.name)); l.group=g; l.onclick=function(e){ e.preventDefault(); history.replaceState(null,'',l.hash); g.scrollIntoView(); mark(l); }; tabs.append(l);
     });
     list.replaceChildren.apply(list,out); none.hidden=!!out.length; tabs.hidden=!!w||tabs.children.length<2; mark();
@@ -139,41 +141,50 @@ function home(D){
 function program(D,V){
   var app=D.apps.find(function(a){return a.id===document.body.dataset.app;}); if(!app) return;
   var main=$('main'), F=files(app,V), me=os(), first=me==='windows'&&oldWindows()&&F.old.find(function(f){return /old/.test(f[4]);})||F.now.find(function(f){return f[0]===me;}), web=local(app.web), plain=tx(app.names)||app.name;
+  /* wejście z zakładki systemu (?system=linux): przyciski, pliki i opis instalacji tylko dla niego */
+  var S=q.get('system'), file={windows:'windows',linux:'linux',android:'android',tv:'android',enigma2:'enigma2'}[S];
+  if(SYSTEMS.indexOf(S)<0||S==='lg-samsung'||!runs(D,app,S)||S!=='web'&&!F.now.some(function(f){ return f[0]===file; })) S=null;
+  var mine=function(k){ return !S||k===file; };
+  if(S){ store('system',S); F.now=F.now.filter(function(f){ return mine(f[0]); }); if(S==='tv') F.now.forEach(function(f){ f[1]='Android TV'; }); if(S!=='windows') F.old=[];
+    first=S==='windows'&&oldWindows()&&F.old.find(function(f){ return /old/.test(f[4]); })||F.now[0]; if(S==='enigma2') web=''; if(S==='web') first=null; }
   document.title=plain+' – '+tx(app.tagline);
   var acts=el('div','acts'); 
-  if(first) acts.append(link(first[3],'btn primary',[ic('down'),t('download')+' · '+first[1]])); else if(F.now.length&&!(me==='apple'&&web)) acts.append(link('#pobierz','btn primary',[ic('down'),t('download')]));
+  if(first) acts.append(link(first[3],'btn primary',[ic('down'),t('download')+' · '+(S==='enigma2'?'IPK (Enigma2)':first[1])])); else if(F.now.length&&!(me==='apple'&&web)) acts.append(link('#pobierz','btn primary',[ic('down'),t('download')]));
+  if(S==='enigma2') acts.append(link('#dekoder','btn',t('howInstall')));
   var webName=app.id==='tv-samsung-lg'?t('howTo'):t('openWeb');
   if(web) acts.append(link(web,'btn'+(acts.firstChild?'':' primary'),[ic('web'),webName]));
   var top=el('div','head'); top.style.setProperty('--h',SITE_DATA.hue[app.id]||25);
-  top.append(icon(app,top),el('div','',[el('h1','',named(app)),el('p','',tx(app.tagline)),acts,el('small','',[F.version?t('ver')+' '+F.version:'',tx(app.platforms)].filter(Boolean).join(' · '))]));
+  top.append(icon(app,top),el('div','',[el('h1','',named(app)),el('p','',tx(app.tagline)),acts,el('small','',[F.version&&S!=='enigma2'?t('ver')+' '+F.version:'',S?systemName(S):tx(app.platforms)].filter(Boolean).join(' · '))]));
   var side=el('nav','side'), body=el('div'), secs=[];
   function sec(id,title,kids,at){ var s=el('section','',[el('h2','',title)].concat(kids)); s.id=id; var a=link('#'+id,'',title); if(at){ body.insertBefore(s,at); side.insertBefore(a,side.querySelector('[href="#'+at.id+'"]')); } else { body.append(s); side.append(a); } var pair=[s,a]; a.onclick=function(){ picked=pair; }; secs.push(pair); return s; }
   /* opis */
-  var d=tx(app.description), ab=tx(app.about), desc=sec('opis',t('desc'),[el('p','lead',d)].concat(ab&&ab!==d?[el('p','',ab)]:[]));
+  var d=tx(app.description), ab=tx(app.about), E2=S==='enigma2', desc=sec('opis',t('desc'),[el('p','lead',E2&&app.enigma2.description?tx(app.enigma2.description):d)].concat(ab&&ab!==d&&!E2?[el('p','',ab)]:[]));
   var I=window.PROGRAM_INFO&&(PROGRAM_INFO[lang]||PROGRAM_INFO.en);   // dłuższy opis z scripts/opisy.txt
-  if(I){ if(I.can.length) desc.append(el('h3','',t('can')),el('ul','feats',I.can.map(function(x){return el('li','',x);}))); if(I.know.length) desc.append(el('h3','',t('know')),el('ul','know',I.know.map(function(x){return el('li','',x);}))); }
+  if(I&&!E2){ if(I.can.length) desc.append(el('h3','',t('can')),el('ul','feats',I.can.map(function(x){return el('li','',x);}))); if(I.know.length) desc.append(el('h3','',t('know')),el('ul','know',I.know.map(function(x){return el('li','',x);}))); }
   /* pobieranie */
   var kids=[], get=el('div','get'); F.now.forEach(function(f){ get.append(row(f,f===first)); });
   if(web) get.append(row(['web',webName,app.id==='tv-samsung-lg'?'Samsung · LG':t('noInst'),web],!F.now.length||me==='apple'));
-  if(/^(radio|iptv|video)$/.test(app.id)) get.append(row(['web','Samsung · LG','TV',here+(app.id==='video'?'wideo':app.id)+'-tv/']));
-  if(app.store) get.append(row(['store','Microsoft Store','Windows 10 / 11',app.store]));
+  if(!S&&/^(radio|iptv|video)$/.test(app.id)) get.append(row(['web','Samsung · LG','TV',here+(app.id==='video'?'wideo':app.id)+'-tv/']));
+  if(app.store&&mine('windows')) get.append(row(['store','Microsoft Store','Windows 10 / 11',app.store]));
   kids.push(get);
   if(F.old.length){ var ol=el('div','get'); F.old.forEach(function(f){ ol.append(row(f)); }); kids.push(el('details','',[el('summary','',t('older')),el('div','',ol)])); }
   var more=el('div','list'); if(app.repo) more.append(link(GH+app.repo+'/releases','link',t('gh')));
-  if(app.android&&/^jkusa87-art\/[\w.-]+$/i.test(app.repo||'')&&/^v\d+\.\d+(\.\d+){0,2}$/.test(app.legacyAndroidTag||'')) more.append(link(GH+app.repo+'/releases/tag/'+app.legacyAndroidTag,'link',t('legacyAndroid').replace('{tag}',app.legacyAndroidTag)));
-  if(F.now.length) more.append(link(here+'ostrzezenie/','link',t('installWarn')));
-  kids.push(more); sec('pobierz',t('download'),kids);
+  if(mine('android')&&app.android&&/^jkusa87-art\/[\w.-]+$/i.test(app.repo||'')&&/^v\d+\.\d+(\.\d+){0,2}$/.test(app.legacyAndroidTag||'')) more.append(link(GH+app.repo+'/releases/tag/'+app.legacyAndroidTag,'link',t('legacyAndroid').replace('{tag}',app.legacyAndroidTag)));
+  if(F.now.length&&!E2) more.append(link(here+'ostrzezenie/','link',t('installWarn')));
+  if(S) more.append(link(location.pathname+'#pobierz','link',t('otherSys')));
+  kids.push(more); if(!E2) sec('pobierz',t('download'),kids);
   /* dekoder: polecenie i plik IPK w jednym miejscu; tu prowadzą kafelki z zakładki „Dekoder Enigma2” */
-  if(app.enigma2){
-    var ipk=F.now.find(function(f){ return f[0]==='enigma2'; }), ek=[el('p','',app.enigma2.description?tx(app.enigma2.description):d),el('p','',t('eOne')),command(ENIGMA+' -s '+app.id),el('div','acts',[link(ipk[3],'btn',[ic('down'),t('download')+' · IPK'])])];
+  if(app.enigma2&&mine('enigma2')){
+    var ipk=F.now.find(function(f){ return f[0]==='enigma2'; }), ek=[el('p','',app.enigma2.description?tx(app.enigma2.description):d),el('p','',t('eOne')),command(ENIGMA+' -s '+app.id),el('div','acts',[link(ipk[3],E2?'btn primary':'btn',[ic('down'),t('download')+' · IPK'])])];
     if(app.id==='iptv') ek.push(el('p','',t('iptvConfig')),command('/etc/enigma2/pakeriptv/playlists.txt'));
-    sec('dekoder',t('sysEnigma'),ek);
+    if(E2){ ek.shift(); ek.push(more); }
+    sec('dekoder',E2?t('download'):t('sysEnigma'),ek);
   }
   /* pomoc */
   var fb=link(here+'feedback/index.html#app='+app.id+'&lang='+lang,'btn primary',t('reportApp')), hl=el('div','list',[fb]);
   if(app.privacy) hl.append(link(app.privacy,'link',t('privacy')));
   var help=sec('pomoc',t('help'),[el('p','',t('feedbackHint')+'.'),hl]);
-  var sim=el('div','tiles small'); D.apps.filter(function(a){return a.section===app.section&&a!==app&&!a.game;}).slice(0,6).forEach(function(a){ sim.append(tile(a)); });
+  var sim=el('div','tiles small'); D.apps.filter(function(a){return a.section===app.section&&a!==app&&!a.game&&(!S||runs(D,a,S));}).slice(0,6).forEach(function(a){ sim.append(tile(a,S)); });
   if(sim.firstChild) sec('podobne',t('more'),[sim]);
   main.replaceChildren(link(here+(app.game?'':'#'+tabOf(app.section)),'back',[ic('back'),t('all')]),top,el('div','cols',[side,body]));
   var picked=null;   // po kliknięciu w menu zaznaczenie zostaje na wybranym punkcie
@@ -187,7 +198,7 @@ function program(D,V){
   if(location.hash==='#dekoder'&&$('#dekoder')) $('#dekoder').scrollIntoView();
   /* instrukcje: ta sama treść i te same ekrany, co w pomoc/ */
   var token=program.now={}, base=here+'pomoc/';
-  if(app.guide) fetch(base+app.id+'.json').then(function(r){return r.json();}).then(function(G){
+  if(app.guide&&!E2) fetch(base+app.id+'.json').then(function(r){return r.json();}).then(function(G){
     var li=Math.max(0,G.langs.indexOf(lang)), dir=base+'ekrany/'+app.id+'/'+G.langs[li]+'/';
     return (G.ekrany?fetch(dir+'ekrany.json?v='+G.ekrany).then(function(r){return r.json();}).catch(function(){return {};}):Promise.resolve({})).then(function(E){
       if(program.now!==token) return;
@@ -196,7 +207,9 @@ function program(D,V){
       var fr=el('iframe'); fr.loading='lazy'; fr.title=t('howTo'); fr.src=base+'?app='+app.id+'&lang='+lang+'&embed=1&theme='+mode();
       var parts=[fr,el('h3','',t('steps'))], cover;
       G.guides.forEach(function(g){ var o=el('ol'), used={}; g.steps.forEach(function(s){ var l=el('li','',txt(s.t)); ['L','R'].forEach(function(k){ var n=s[k]&&s[k].shot; if(n&&E[n]&&!used[E[n].s]){ used[E[n].s]=1; l.append(shot(n,true)); if(!cover||(E[cover].r<1&&E[n].r>=1)) cover=n; } }); o.append(l); }); parts.push(el('details','',[el('summary','',T(g.t)),o])); });
+      if(E[COVER[app.id]]) cover=COVER[app.id];
       if(cover) desc.append(shot(cover));
+      if(app.id==='iptv') desc.append(el('small','credit','Big Buck Bunny © Blender Foundation, CC BY 3.0'));
       sec('jak',t('howTo'),parts,help); spy();
       if(location.hash.length>1){ var h=document.getElementById(location.hash.slice(1)); if(h) h.scrollIntoView(); }
     });

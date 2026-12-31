@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Ekrany „IPTV”. Użycie: python3 pomoc/zrodla/ekrany/iptv.py <repozytorium IPTV-by-Paker> [pl,en…]  (najpierw ./sync.sh w repozytorium)
-Interfejs jest prawdziwy, przykładowe są tylko dane: dostawca, kanały, filmy i obraz (narysowany). Zegar stoi, żeby ekrany wychodziły zawsze takie same."""
-import datetime, json, pathlib, sys, urllib.parse
+Interfejs jest prawdziwy, przykładowe są tylko dane: dostawca, kanały, filmy a obraz to kadr z filmu Big Buck Bunny. Zegar stoi, żeby ekrany wychodziły zawsze takie same."""
+import base64, datetime, json, pathlib, sys, urllib.parse
 from aparat import main, LANGS
 APP = pathlib.Path(sys.argv[1]).resolve() / "web"
 TYPES = {".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".png": "image/png", ".webp": "image/webp"}
@@ -38,9 +38,9 @@ def svg(w, h, i, text, big):
     if big: s += f'<circle cx="{40 + i * 14 % 80}" cy="70" r="18" fill="#fff" opacity=".85"/><path d="M0 {h - 60}L45 {h - 120}L80 {h - 80}L120 {h - 135}L{w} {h - 70}V{h}H0Z" fill="#0006"/>' + "".join(f'<text x="12" y="{h - 34 + k * 20}" font-family="Inter,sans-serif" font-weight="700" font-size="17" fill="#fff">{t}</text>' for k, t in enumerate([text] if len(text) < 13 else text.rsplit(" ", 1)))
     else: s += f'<text x="{w / 2}" y="{h / 2 + 8}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="22" fill="#fff">{text}</text>'
     return "data:image/svg+xml," + urllib.parse.quote(s + "</svg>")
-SCENE = """(c)=>{const g=c.getContext('2d'),w=c.width,h=c.height;let l=g.createLinearGradient(0,0,0,h);l.addColorStop(0,'#24406e');l.addColorStop(.55,'#e58e6b');l.addColorStop(.75,'#f7cf9b');g.fillStyle=l;g.fillRect(0,0,w,h);
- g.fillStyle='#fff3d6';g.beginPath();g.arc(w*.68,h*.52,h*.07,0,7);g.fill();[['#7b6a8f',.62,.16,3],['#4d4a70',.72,.2,5],['#262c4a',.84,.17,8]].forEach(([k,y,a,n],q)=>{g.fillStyle=k;g.beginPath();g.moveTo(0,h);for(let x=0;x<=w;x+=4){const t=x/w*n+q*1.7,v=Math.abs((t%1)-.5)*2;g.lineTo(x,h*(y-a*v*(.55+.45*Math.sin(Math.floor(t)*2.3+q))))}g.lineTo(w,h);g.fill()});
- g.fillStyle='#141a30';for(let i=0;i<46;i++){const x=(i*97)%w,s=h*(.05+(i*37%10)/160),y=h*(.93+(i*13%7)/100);g.beginPath();g.moveTo(x-s*.35,y);g.lineTo(x,y-s*1.6);g.lineTo(x+s*.35,y);g.fill()}}"""
+# kadr z filmu Big Buck Bunny (© Blender Foundation, CC BY 3.0, peach.blender.org)
+FILM = base64.b64encode((pathlib.Path(__file__).parent / 'probki/film.jpg').read_bytes()).decode()
+SCENE = "(c)=>{c.toDataURL=()=>'data:image/jpeg;base64," + FILM + "'}"
 STUB = r"""
 (() => {
   const L = '%LANG%', TV = %TV%, st = (k, v) => localStorage.setItem('paker-iptv-' + k, JSON.stringify(v));
@@ -53,7 +53,9 @@ STUB = r"""
   const scene = %SCENE%;
   addEventListener('DOMContentLoaded', () => {
     const c = document.createElement('canvas'); c.width = 1280; c.height = 720; scene(c);
-    if (TV) { const s = document.createElement('style'); s.textContent = 'html{background:url(' + c.toDataURL() + ') center/cover!important}'; document.head.append(s); return; }
+    if (TV) { const s = document.createElement('style'); s.textContent = 'html{background:url(' + c.toDataURL() + ') center/cover!important}'; document.head.append(s);
+      // telewizor zmniejsza obraz do okienka podglądu, a nie pokazuje jego wycinka
+      setInterval(() => { const h = document.querySelector('#pvHost'), r = h && h.getBoundingClientRect(), small = r && r.width > 50 && r.width < innerWidth * .9; const b = small ? 'url(' + c.toDataURL() + ') ' + r.left + 'px ' + r.top + 'px/' + r.width + 'px ' + r.height + 'px no-repeat #0d1526' : 'url(' + c.toDataURL() + ') center/cover'; if (window.__b !== b) { window.__b = b; s.textContent = 'html{background:' + b + '!important}'; } }, 40); return; }
     const v = document.getElementById('vid'); v.poster = c.toDataURL(); v.play = () => Promise.resolve(); v.load = no;
     Object.defineProperties(v, { src: { set() {}, get: () => '' }, duration: { get: () => 6420 }, paused: { get: () => false }, currentTime: { get: () => window.__t || 2710, set(x) { window.__t = x; } },
       audioTracks: { get: () => [{ language: L, label: '', enabled: true }, { language: L === 'en' ? 'fr' : 'en', label: '', enabled: false }] }, textTracks: { get: () => [{ kind: 'subtitles', language: L, label: '', mode: 'disabled' }, { kind: 'subtitles', language: L === 'en' ? 'fr' : 'en', label: '', mode: 'disabled' }] } });

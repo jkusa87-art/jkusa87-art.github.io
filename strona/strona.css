@@ -79,6 +79,7 @@ footer .wrap{display:flex;gap:8px 24px;flex-wrap:wrap}footer strong{margin-right
 h3{font-size:19px;margin:26px 0 10px}.feats,.know{margin:0;padding:0;list-style:none;display:grid;gap:10px;max-width:74ch}
 .feats li,.know li{position:relative;padding-left:32px}.feats li::before{content:"";position:absolute;left:4px;top:.42em;width:15px;height:8px;border:solid var(--brand);border-width:0 0 3px 3px;transform:rotate(-45deg)}.know li::before{content:"!";position:absolute;left:0;top:.12em;width:21px;height:21px;border-radius:50%;background:var(--warm);color:var(--accent);font-weight:800;font-size:14px;line-height:21px;text-align:center}
 .shot{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;margin-top:22px;background:var(--card)}
+.credit{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
 .shot.tall{width:min(300px,100%)}
 .get{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0 0 16px}
 .get a{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--card);min-height:76px}
