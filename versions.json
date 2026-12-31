@@ -247,12 +247,12 @@
    }
   },
   "pdf-reader": {
-   "version": "0.11.31",
+   "version": "0.11.32",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/PDF-Reader-by-Paker/releases/download/v0.11.31/PDFReader-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/PDF-Reader-by-Paker/releases/download/v0.11.31/PDFReader-Windows.exe",
-    "android": "https://github.com/jkusa87-art/PDF-Reader-by-Paker/releases/download/v0.11.31/PDFReader-Android.apk",
-    "linux": "https://github.com/jkusa87-art/PDF-Reader-by-Paker/releases/download/v0.11.31/PDFReader-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/PDF-Reader-by-Paker/releases/download/v0.11.32/PDFReader-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/PDF-Reader-by-Paker/releases/download/v0.11.32/PDFReader-Windows.exe",
+    "android": "https://github.com/jkusa87-art/PDF-Reader-by-Paker/releases/download/v0.11.32/PDFReader-Android.apk",
+    "linux": "https://github.com/jkusa87-art/PDF-Reader-by-Paker/releases/download/v0.11.32/PDFReader-Linux.AppImage"
    }
   },
   "phone-backup": {
