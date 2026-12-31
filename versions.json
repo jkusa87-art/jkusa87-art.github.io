@@ -232,21 +232,21 @@
    }
   },
   "pdf-editor": {
-   "version": "0.22.0",
+   "version": "0.22.1",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/PDF-Editor-by-Paker/releases/download/v0.22.0/PDFEditor-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/PDF-Editor-by-Paker/releases/download/v0.22.0/PDFEditor-Windows.exe",
-    "android": "https://github.com/jkusa87-art/PDF-Editor-by-Paker/releases/download/v0.22.0/PDFEditor-Android.apk",
-    "linux": "https://github.com/jkusa87-art/PDF-Editor-by-Paker/releases/download/v0.22.0/PDFEditor-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/PDF-Editor-by-Paker/releases/download/v0.22.1/PDFEditor-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/PDF-Editor-by-Paker/releases/download/v0.22.1/PDFEditor-Windows.exe",
+    "android": "https://github.com/jkusa87-art/PDF-Editor-by-Paker/releases/download/v0.22.1/PDFEditor-Android.apk",
+    "linux": "https://github.com/jkusa87-art/PDF-Editor-by-Paker/releases/download/v0.22.1/PDFEditor-Linux.AppImage"
    }
   },
   "pdf-reader": {
-   "version": "0.11.30",
+   "version": "0.11.31",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/PDF-Reader-by-Paker/releases/download/v0.11.30/PDFReader-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/PDF-Reader-by-Paker/releases/download/v0.11.30/PDFReader-Windows.exe",
-    "android": "https://github.com/jkusa87-art/PDF-Reader-by-Paker/releases/download/v0.11.30/PDFReader-Android.apk",
-    "linux": "https://github.com/jkusa87-art/PDF-Reader-by-Paker/releases/download/v0.11.30/PDFReader-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/PDF-Reader-by-Paker/releases/download/v0.11.31/PDFReader-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/PDF-Reader-by-Paker/releases/download/v0.11.31/PDFReader-Windows.exe",
+    "android": "https://github.com/jkusa87-art/PDF-Reader-by-Paker/releases/download/v0.11.31/PDFReader-Android.apk",
+    "linux": "https://github.com/jkusa87-art/PDF-Reader-by-Paker/releases/download/v0.11.31/PDFReader-Linux.AppImage"
    }
   },
   "phone-backup": {
