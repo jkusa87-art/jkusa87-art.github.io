@@ -145,10 +145,11 @@
 + Notatka i minutnik w panelu dnia. Minutnik odlicza też na pasku. | A note and a timer in the day panel. The timer also counts down on the bar.
 + Stan sprzętu: procesor, pamięć, dysk i bateria. | Hardware status: processor, memory, drive and battery.
 + Historia schowka pod Win+V: ostatnio skopiowane teksty i obrazy, wklejane jednym kliknięciem. Włączasz ją w ustawieniach. | Clipboard history on Win+V: recently copied texts and images, pasted with one click. You turn it on in the settings.
++ Pasek na każdym monitorze albo tylko na głównym. Okienka otwierają się tam, gdzie klikniesz. | A bar on every monitor or only on the main one. Panels open where you click.
 + Menu i pasek mają wspólny motyw, kolor, tryb i język. | The menu and the taskbar share the theme, color, mode and language.
 ! Nie zmienia plików systemu. Po zamknięciu programu od razu wraca zwykłe menu Windows. | It does not change system files. Close it and the normal Windows menu is back at once.
 ! Nie zmienia plików systemu. Po zamknięciu, także po awarii, wraca pasek Windows. | It does not change system files. The Windows taskbar returns when you close it, even after a crash.
-! Działa na głównym ekranie. Na pozostałych zostaje pasek Windows. | It works on the main screen. Other screens keep the Windows taskbar.
+! Ikony programów przy zegarze są tylko na głównym ekranie. | Program icons next to the clock are only on the main screen.
 ! Menu Start jest dla Windows 11, a pasek zadań dla Windows 10 i 11. | The Start menu is for Windows 11, the taskbar for Windows 10 and 11.
 ## cleaner-pro
 + Usuwa pliki tymczasowe i śmieci przeglądarek, Windows Update, Discorda, Teams, Spotify i Steama. | Removes temporary files and leftovers from browsers, Windows Update, Discord, Teams, Spotify and Steam.
