@@ -63,11 +63,11 @@
    }
   },
   "disk-tools": {
-   "version": "0.2.34",
+   "version": "0.2.35",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Disk-Tools-by-Paker/releases/download/v0.2.34/DiskTools-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Disk-Tools-by-Paker/releases/download/v0.2.34/DiskTools-Windows.exe",
-    "linux": "https://github.com/jkusa87-art/Disk-Tools-by-Paker/releases/download/v0.2.34/DiskTools-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Disk-Tools-by-Paker/releases/download/v0.2.35/DiskTools-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Disk-Tools-by-Paker/releases/download/v0.2.35/DiskTools-Windows.exe",
+    "linux": "https://github.com/jkusa87-art/Disk-Tools-by-Paker/releases/download/v0.2.35/DiskTools-Linux.AppImage"
    }
   },
   "downloads": {
