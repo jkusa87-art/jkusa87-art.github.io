@@ -1,5 +1,5 @@
 # Aktualizacja otwartego programu na Windows: instalator prosi go o zapis pracy, program sam się zamyka; gdy odmówi, instalator niczego nie zabija.
-param([string]$Setup, [string]$Exe, [string]$InstallArgs = '/S')
+param([string]$Setup, [string]$Exe, [string]$InstallArgs = '/S', [switch]$Odinstaluj)
 $ErrorActionPreference = 'Stop'
 $name = [IO.Path]::GetFileNameWithoutExtension($Exe); $dir = Join-Path $env:ProgramData 'Paker\aktualizacja'; $ready = Join-Path $dir "$name.gotowy"
 $Setup = (Resolve-Path $Setup).Path
@@ -21,6 +21,11 @@ $fake = Join-Path $env:TEMP "$name.exe"; Copy-Item "$env:SystemRoot\System32\PIN
 $p = Start-Process $fake -ArgumentList '-n 200 127.0.0.1' -PassThru -WindowStyle Hidden; New-Item -ItemType Directory -Force $dir | Out-Null; Set-Content $ready '1'
 $job = Start-Job { param($d, $n) for ($i = 0; $i -lt 600; $i++) { $f = Get-ChildItem -LiteralPath $d -Filter "$n-*.zamknij"; if ($f) { $f | Remove-Item -Force; return }; Start-Sleep -Milliseconds 100 } } -ArgumentList $dir, $name
 $c = Install
-$left = Alive; Remove-Job $job -Force; Get-Process $name -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 1; Remove-Item $ready, $fake -Force -ErrorAction SilentlyContinue
+$left = Alive; Remove-Job $job -Force
+# brak odpowiedzi (program zajęty dłużej niż czeka instalator): też niczego nie zabija
+Set-Content $ready '1'; $c2 = Install; $left2 = Alive
+Get-Process $name -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 1; Remove-Item $ready, $fake -Force -ErrorAction SilentlyContinue
 if ($c -ne 5 -or $left -lt 1) { throw "odmowa nieuszanowana: kod $c, działa $left" }
-Write-Host 'PASS: aktualizacja otwartego programu i odmowa'
+if ($c2 -ne 5 -or $left2 -lt 1) { throw "program bez odpowiedzi zabity: kod $c2, działa $left2" }
+if ($Odinstaluj) { Start-Process (Join-Path (Split-Path $Exe) 'Odinstaluj.exe') -ArgumentList '/S' -Wait; for ($i = 0; $i -lt 40 -and (Test-Path $Exe); $i++) { Start-Sleep 1 }; if (Test-Path $Exe) { throw 'odinstalowanie' } }
+Write-Host 'PASS: aktualizacja otwartego programu, odmowa i brak odpowiedzi'
