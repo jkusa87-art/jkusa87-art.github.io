@@ -128,6 +128,8 @@
 "Hardware status: processor, memory, drive and battery.": "Stav hardvéru: procesor, pamäť, disk a batéria.",
 "Clipboard history on Win+V: recently copied texts and images, pasted with one click. You turn it on in the settings.": "História schránky pod Win+V: naposledy skopírované texty a obrázky, vložené jedným kliknutím. Zapnete ju v nastaveniach.",
 "A bar on every monitor or only on the main one. Panels open where you click.": "Bar na každom monitore alebo len na hlavnom monitore. Panely sa otvárajú tam, kde kliknete.",
+"Window borders, title bars and the Windows accent color in the theme’s color (Windows 11). You turn it on in the settings.": "Okraje okien, záhlavia a farba zvýraznenia Windows vo farbe motívu (Windows 11). Zapnete to v nastaveniach.",
+"The folder icon and Win+E can open File Manager by Paker.": "Ikona priečinka a Win+E môžu otvárať Správcu súborov by Paker.",
 "The menu and the taskbar share the theme, color, mode and language.": "Ponuka a panel majú spoločný motív, farbu, režim a jazyk.",
 "It does not change system files. Close it and the normal Windows menu is back at once.": "To nemení systémové súbory. Zatvorte ho a normálne menu systému Windows je späť naraz.",
 "It does not change system files. The Windows taskbar returns when you close it, even after a crash.": "To nemení systémové súbory. Panel úloh systému Windows sa vráti, keď ho zatvoríte, a to aj po zlyhaní.",
@@ -154,6 +156,7 @@
 "It does not update the BIOS.": "Neaktualizuje systém BIOS.",
 "Live charging and discharging current, power, voltage and level, with a chart.": "Živé nabíjanie a vybíjanie prúdu, výkonu, napätia a úrovne, s grafom.",
 "Battery health, cycle count, and current and original capacity.": "Zdravie batérie, počet cyklov a aktuálna a pôvodná kapacita.",
+"Warns you when the battery is worn and recommends a replacement.": "Upozorní, keď je batéria opotrebovaná, a odporučí výmenu.",
 "Records charging sessions, so you can compare chargers and cables.": "Zaznamenáva nabíjanie, takže môžete porovnať nabíjačky a káble.",
 "Alerts you at chosen levels, such as 80% and 20%.": "Upozorní vás na zvolené úrovne, ako je 80% a 20%.",
 "On a computer without a battery it shows power use and electricity cost.": "Na počítači bez batérie ukazuje spotrebu energie a náklady na elektrickú energiu.",
@@ -298,6 +301,7 @@
 "Copies and moves whole folders, with progress and a question when a file exists.": "Kopíruje a presúva celé priečinky, s priebehom a otázkou, keď súbor existuje.",
 "Renames many files at once, searches by name and content, packs to ZIP.": "Premenovanie mnohých súborov naraz, vyhľadávanie podľa názvu a obsahu, balenie do ZIP.",
 "Deleted files go to the Recycle Bin, and actions can be undone.": "Odstránené súbory sa presunú do koša a akcie je možné vrátiť späť.",
+"On Windows it takes its theme, color and mode from Taskbar by Paker, if you have it.": "Vo Windows preberá motív, farbu a režim z Taskbar by Paker, ak ho máte.",
 "The new two-pane window is for Windows and Linux for now.": "Nové okno s dvoma panelmi je zatiaľ pre Windows a Linux.",
 "Measures download, upload, latency and jitter.": "Meria sťahovanie, nahrávanie, latenciu a kolísanie.",
 "Checks ping to chosen servers, DNS and your IP address.": "Kontroluje ping na vybrané servery, DNS a vašu IP adresu.",
@@ -338,9 +342,5 @@
 "Records measurements and marks what differs from a good board.": "Zaznamenáva merania a označuje, čím sa odlišuje dobrá doska.",
 "Guides you through a repair step by step: what to measure and what the result means.": "Prevedie vás opravou krok za krokom: čo zmerať a čo znamená výsledok.",
 "Searches your own library of schematics from a folder or GitHub.": "Prehľadáva vašu vlastnú knižnicu schém z priečinka alebo GitHub.",
-"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "Vstavaný katalóg má iba projekty s otvorenou licenciou. Šifrované súbory FZ a XZZ potrebujú vlastný kľúč.",
-"Window borders, title bars and the Windows accent color in the theme’s color (Windows 11). You turn it on in the settings.": "Okraje okien, záhlavia a farba zvýraznenia Windows vo farbe motívu (Windows 11). Zapnete to v nastaveniach.",
-"The folder icon and Win+E can open File Manager by Paker.": "Ikona priečinka a Win+E môžu otvárať Správcu súborov by Paker.",
-"On Windows it takes its theme, color and mode from Taskbar by Paker, if you have it.": "Vo Windows preberá motív, farbu a režim z Taskbar by Paker, ak ho máte.",
-"Warns you when the battery is worn and recommends a replacement.": "Upozorní, keď je batéria opotrebovaná, a odporučí výmenu."
+"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "Vstavaný katalóg má iba projekty s otvorenou licenciou. Šifrované súbory FZ a XZZ potrebujú vlastný kľúč."
 }

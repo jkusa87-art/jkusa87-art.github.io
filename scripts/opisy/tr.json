@@ -128,6 +128,8 @@
 "Hardware status: processor, memory, drive and battery.": "Donanım durumu: işlemci, bellek, sürücü ve pil.",
 "Clipboard history on Win+V: recently copied texts and images, pasted with one click. You turn it on in the settings.": "Win+V ile pano geçmişi: son kopyalanan metinler ve resimler tek tıkla yapıştırılır. Ayarlardan açılır.",
 "A bar on every monitor or only on the main one. Panels open where you click.": "Her monitörde veya sadece ana monitörde bir bar. Paneller tıkladığın yerde açılır.",
+"Window borders, title bars and the Windows accent color in the theme’s color (Windows 11). You turn it on in the settings.": "Pencere kenarlıkları, başlık çubukları ve Windows vurgu rengi temanın renginde (Windows 11). Ayarlardan açılır.",
+"The folder icon and Win+E can open File Manager by Paker.": "Klasör simgesi ve Win+E, Dosya Yöneticisi by Paker’ı açabilir.",
 "The menu and the taskbar share the theme, color, mode and language.": "Menü ve çubuk aynı temayı, rengi, modu ve dili kullanır.",
 "It does not change system files. Close it and the normal Windows menu is back at once.": "Sistem dosyalarını değiştirmez. Onu kapatın ve normal Windows menüsünü hemen geri getirin.",
 "It does not change system files. The Windows taskbar returns when you close it, even after a crash.": "Sistem dosyalarını değiştirmez. Windows görev çubuğu, bir hatadan sonra bile kapadığınızda geri döner.",
@@ -154,6 +156,7 @@
 "It does not update the BIOS.": "BIOS'u güncellemez.",
 "Live charging and discharging current, power, voltage and level, with a chart.": "Canlı şarj ve boşaltma akım, güç, voltaj ve seviye, bir grafikle.",
 "Battery health, cycle count, and current and original capacity.": "Batarya sağlığı, döngü sayısı ve mevcut ve orijinal kapasite.",
+"Warns you when the battery is worn and recommends a replacement.": "Pil yıprandığında uyarır ve değiştirilmesini önerir.",
 "Records charging sessions, so you can compare chargers and cables.": "Şarj seanslarını kaydeder, böylece şarj cihazları ve kabloları karşılaştırabilirsin.",
 "Alerts you at chosen levels, such as 80% and 20%.": "%80 ve %20 gibi seçilmiş seviyelerde sizi uyarır.",
 "On a computer without a battery it shows power use and electricity cost.": "Batarya olmadan bir bilgisayarda güç kullanımı ve elektrik maliyetini gösterir.",
@@ -299,6 +302,7 @@
 "Copies and moves whole folders, with progress and a question when a file exists.": "Tüm dizinleri, ilerleme ve bir dosya mevcut olduğunda bir soru ile kopyalar ve taşır.",
 "Renames many files at once, searches by name and content, packs to ZIP.": "Birden çok dosyanın adını değiştirir, isim ve içerik ile arama yapar, ZIP'e paketler.",
 "Deleted files go to the Recycle Bin, and actions can be undone.": "Sililmiş dosyalar Geri Dönüşüm Kutusuna gider ve eylemler geri alınabilir.",
+"On Windows it takes its theme, color and mode from Taskbar by Paker, if you have it.": "Windows’ta tema, renk ve modu yüklüyse Taskbar by Paker’dan alır.",
 "The new two-pane window is for Windows and Linux for now.": "Yeni iki panelli pencere şu anda Windows ve Linux içindir.",
 "Measures download, upload, latency and jitter.": "İndirim, yükleme, gecikme ve jitter ölçümleri.",
 "Checks ping to chosen servers, DNS and your IP address.": "Seçilmiş sunucuların, DNS' nin ve IP adresinizin pingini kontrol eder.",
@@ -339,9 +343,5 @@
 "Records measurements and marks what differs from a good board.": "Ölçümleri kaydeder ve iyi bir tahtadan neyin farklı olduğunu işaretler.",
 "Guides you through a repair step by step: what to measure and what the result means.": "Adım adım bir onarım sürecinde size rehberlik eder: neyi ölçmek ve sonucun ne anlama geldiğini.",
 "Searches your own library of schematics from a folder or GitHub.": "Bir klasörden veya GitHub' dan kendi şema kütüphanenizi arar.",
-"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "İçerik kataloğu sadece açık lisanslı projelere sahiptir. Şifrelenen FZ ve XZZ dosyaları için kendi anahtarınıza ihtiyacınız var.",
-"Window borders, title bars and the Windows accent color in the theme’s color (Windows 11). You turn it on in the settings.": "Pencere kenarlıkları, başlık çubukları ve Windows vurgu rengi temanın renginde (Windows 11). Ayarlardan açılır.",
-"The folder icon and Win+E can open File Manager by Paker.": "Klasör simgesi ve Win+E, Dosya Yöneticisi by Paker’ı açabilir.",
-"On Windows it takes its theme, color and mode from Taskbar by Paker, if you have it.": "Windows’ta tema, renk ve modu yüklüyse Taskbar by Paker’dan alır.",
-"Warns you when the battery is worn and recommends a replacement.": "Pil yıprandığında uyarır ve değiştirilmesini önerir."
+"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "İçerik kataloğu sadece açık lisanslı projelere sahiptir. Şifrelenen FZ ve XZZ dosyaları için kendi anahtarınıza ihtiyacınız var."
 }

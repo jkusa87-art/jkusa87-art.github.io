@@ -128,6 +128,8 @@
 "Hardware status: processor, memory, drive and battery.": "硬件状态：处理器、内存、驱动器和电池。",
 "Clipboard history on Win+V: recently copied texts and images, pasted with one click. You turn it on in the settings.": "按 Win+V 查看剪贴板历史记录：最近复制的文本和图片，一键粘贴。可在设置中开启。",
 "A bar on every monitor or only on the main one. Panels open where you click.": "在每个显示器上或仅在主显示器上显示一个栏。面板会在您点击的地方打开。",
+"Window borders, title bars and the Windows accent color in the theme’s color (Windows 11). You turn it on in the settings.": "窗口边框、标题栏和 Windows 强调色使用主题颜色（Windows 11）。可在设置中开启。",
+"The folder icon and Win+E can open File Manager by Paker.": "文件夹图标和 Win+E 可以打开文件管理器 by Paker。",
 "The menu and the taskbar share the theme, color, mode and language.": "菜单和任务栏共用主题、颜色、模式和语言。",
 "It does not change system files. Close it and the normal Windows menu is back at once.": "它不会更改系统文件。关闭它，正常的Windows菜单立即返回。",
 "It does not change system files. The Windows taskbar returns when you close it, even after a crash.": "它不会更改系统文件。Windows 任务栏在您关闭它时返回，即使在崩溃后。",
@@ -154,6 +156,7 @@
 "It does not update the BIOS.": "它不会更新 BIOS。",
 "Live charging and discharging current, power, voltage and level, with a chart.": "实时充电和放电电流，功率，电压和电平，图表。",
 "Battery health, cycle count, and current and original capacity.": "电池健康状况、周期计数、电流和原始容量。",
+"Warns you when the battery is worn and recommends a replacement.": "电池老化时会发出提醒并建议更换。",
 "Records charging sessions, so you can compare chargers and cables.": "记录充电会话，以便您比较充电器和电缆。",
 "Alerts you at chosen levels, such as 80% and 20%.": "提醒您选择的水平，如 80% 和 20 %。",
 "On a computer without a battery it shows power use and electricity cost.": "在没有电池的计算机上，它显示功耗和电费用。",
@@ -299,6 +302,7 @@
 "Copies and moves whole folders, with progress and a question when a file exists.": "复制和移动整个文件夹，显示进度并在文件存在时提示。",
 "Renames many files at once, searches by name and content, packs to ZIP.": "一次重命名多个文件，按名称和内容搜索，打包到 ZIP。",
 "Deleted files go to the Recycle Bin, and actions can be undone.": "删除的文件进入回收站，并且可以撤销操作。",
+"On Windows it takes its theme, color and mode from Taskbar by Paker, if you have it.": "在 Windows 上，如果安装了 Taskbar by Paker，会采用它的主题、颜色和模式。",
 "The new two-pane window is for Windows and Linux for now.": "新的双窗格窗口目前适用于 Windows 和 Linux。",
 "Measures download, upload, latency and jitter.": "测量下载、上传、延迟和抖动。",
 "Checks ping to chosen servers, DNS and your IP address.": "检查 ping 到选定的服务器，DNS 和您的 IP 地址.",
@@ -339,9 +343,5 @@
 "Records measurements and marks what differs from a good board.": "记录测量和标记什么不同于一个良好的板.",
 "Guides you through a repair step by step: what to measure and what the result means.": "逐步指导您完成维修：测量什么以及结果意味着什么。",
 "Searches your own library of schematics from a folder or GitHub.": "从文件夹或 GitHub 搜索您自己的原理图库。",
-"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "内置目录只包含开放许可项目。加密的 FZ 和 XZZ 文件需要您自己的密钥。",
-"Window borders, title bars and the Windows accent color in the theme’s color (Windows 11). You turn it on in the settings.": "窗口边框、标题栏和 Windows 强调色使用主题颜色（Windows 11）。可在设置中开启。",
-"The folder icon and Win+E can open File Manager by Paker.": "文件夹图标和 Win+E 可以打开文件管理器 by Paker。",
-"On Windows it takes its theme, color and mode from Taskbar by Paker, if you have it.": "在 Windows 上，如果安装了 Taskbar by Paker，会采用它的主题、颜色和模式。",
-"Warns you when the battery is worn and recommends a replacement.": "电池老化时会发出提醒并建议更换。"
+"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "内置目录只包含开放许可项目。加密的 FZ 和 XZZ 文件需要您自己的密钥。"
 }

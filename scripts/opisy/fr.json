@@ -128,6 +128,8 @@
 "Hardware status: processor, memory, drive and battery.": "État du matériel: processeur, mémoire, lecteur et batterie.",
 "Clipboard history on Win+V: recently copied texts and images, pasted with one click. You turn it on in the settings.": "Historique du presse-papiers avec Win+V : textes et images copiés récemment, collés en un clic. À activer dans les paramètres.",
 "A bar on every monitor or only on the main one. Panels open where you click.": "Une barre sur chaque moniteur ou seulement sur le principal. Les panneaux s'ouvrent là où vous cliquez.",
+"Window borders, title bars and the Windows accent color in the theme’s color (Windows 11). You turn it on in the settings.": "Bordures, barres de titre et couleur d’accentuation de Windows aux couleurs du thème (Windows 11). À activer dans les paramètres.",
+"The folder icon and Win+E can open File Manager by Paker.": "L’icône de dossier et Win+E peuvent ouvrir le Gestionnaire de fichiers by Paker.",
 "The menu and the taskbar share the theme, color, mode and language.": "Le menu et la barre partagent le thème, la couleur, le mode et la langue.",
 "It does not change system files. Close it and the normal Windows menu is back at once.": "Il ne modifie pas les fichiers système. Fermez-le et le menu Windows normal est de retour tout de suite.",
 "It does not change system files. The Windows taskbar returns when you close it, even after a crash.": "Il ne modifie pas les fichiers système. La barre des tâches de Windows revient lorsque vous la fermez, même après un plantage.",
@@ -154,6 +156,7 @@
 "It does not update the BIOS.": "Il ne met pas à jour le BIOS.",
 "Live charging and discharging current, power, voltage and level, with a chart.": "Courant de charge et de décharge en direct, puissance, tension et niveau, avec un graphique.",
 "Battery health, cycle count, and current and original capacity.": "Santé de la batterie, nombre de cycles et capacité actuelle et d'origine.",
+"Warns you when the battery is worn and recommends a replacement.": "Vous prévient quand la batterie est usée et conseille son remplacement.",
 "Records charging sessions, so you can compare chargers and cables.": "Enregistre les sessions de charge, afin que vous puissiez comparer les chargeurs et les câbles.",
 "Alerts you at chosen levels, such as 80% and 20%.": "Vous alerte à des niveaux choisis, tels que 80% et 20%.",
 "On a computer without a battery it shows power use and electricity cost.": "Sur un ordinateur sans batterie, il affiche la consommation d'énergie et le coût de l'électricité.",
@@ -299,6 +302,7 @@
 "Copies and moves whole folders, with progress and a question when a file exists.": "Copie et déplace des dossiers entiers, avec progression et une question lorsqu'un fichier existe.",
 "Renames many files at once, searches by name and content, packs to ZIP.": "Renomme plusieurs fichiers à la fois, recherche par nom et contenu, packs à ZIP.",
 "Deleted files go to the Recycle Bin, and actions can be undone.": "Les fichiers supprimés vont dans la corbeille, et les actions peuvent être annulées.",
+"On Windows it takes its theme, color and mode from Taskbar by Paker, if you have it.": "Sous Windows, il reprend le thème, la couleur et le mode de Taskbar by Paker s’il est installé.",
 "The new two-pane window is for Windows and Linux for now.": "La nouvelle fenêtre à deux volets est pour Windows et Linux pour l'instant.",
 "Measures download, upload, latency and jitter.": "Mesure le téléchargement, le téléversement, la latence et la gigue.",
 "Checks ping to chosen servers, DNS and your IP address.": "Vérifie le ping vers les serveurs choisis, le DNS et votre adresse IP.",
@@ -339,9 +343,5 @@
 "Records measurements and marks what differs from a good board.": "Enregistre les mesures et marque ce qui diffère d'une bonne planche.",
 "Guides you through a repair step by step: what to measure and what the result means.": "Vous guide à travers une réparation étape par étape: ce qu'il faut mesurer et ce que le résultat signifie.",
 "Searches your own library of schematics from a folder or GitHub.": "Recherche dans votre propre bibliothèque de schémas à partir d'un dossier ou de GitHub.",
-"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "Le catalogue intégré ne contient que des projets sous licence ouverte. Les fichiers cryptés FZ et XZZ ont besoin de votre propre clé.",
-"Window borders, title bars and the Windows accent color in the theme’s color (Windows 11). You turn it on in the settings.": "Bordures, barres de titre et couleur d’accentuation de Windows aux couleurs du thème (Windows 11). À activer dans les paramètres.",
-"The folder icon and Win+E can open File Manager by Paker.": "L’icône de dossier et Win+E peuvent ouvrir le Gestionnaire de fichiers by Paker.",
-"On Windows it takes its theme, color and mode from Taskbar by Paker, if you have it.": "Sous Windows, il reprend le thème, la couleur et le mode de Taskbar by Paker s’il est installé.",
-"Warns you when the battery is worn and recommends a replacement.": "Vous prévient quand la batterie est usée et conseille son remplacement."
+"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "Le catalogue intégré ne contient que des projets sous licence ouverte. Les fichiers cryptés FZ et XZZ ont besoin de votre propre clé."
 }

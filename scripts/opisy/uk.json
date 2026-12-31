@@ -128,6 +128,8 @@
 "Hardware status: processor, memory, drive and battery.": "Стан обладнання: процесор, пам’ ять, пристрій і акумулятор.",
 "Clipboard history on Win+V: recently copied texts and images, pasted with one click. You turn it on in the settings.": "Журнал буфера обміну за Win+V: нещодавно скопійовані тексти й зображення, вставка одним клацанням. Вмикається в налаштуваннях.",
 "A bar on every monitor or only on the main one. Panels open where you click.": "Панель на кожному моніторі або тільки на головному. Панелі відкриваються там, де ви клацнете.",
+"Window borders, title bars and the Windows accent color in the theme’s color (Windows 11). You turn it on in the settings.": "Рамки, заголовки вікон і колір акценту Windows у кольорі теми (Windows 11). Вмикається в налаштуваннях.",
+"The folder icon and Win+E can open File Manager by Paker.": "Значок папки та Win+E можуть відкривати Файловий менеджер by Paker.",
 "The menu and the taskbar share the theme, color, mode and language.": "Меню й панель мають спільну тему, колір, режим і мову.",
 "It does not change system files. Close it and the normal Windows menu is back at once.": "Він не змінює системні файли. Закрийте його, і звичайне меню Windows відразу ж повернеться.",
 "It does not change system files. The Windows taskbar returns when you close it, even after a crash.": "Він не змінює системні файли. Смужка задач Windows повертається після її закриття, навіть після аварії.",
@@ -154,6 +156,7 @@
 "It does not update the BIOS.": "Він не оновлює BIOS.",
 "Live charging and discharging current, power, voltage and level, with a chart.": "Прямий заряд і розряд струму, потужності, напруги і рівня, з діаграмою.",
 "Battery health, cycle count, and current and original capacity.": "Здоров’ я акумулятора, кількість циклів, а також поточна і початкова ємність.",
+"Warns you when the battery is worn and recommends a replacement.": "Попереджає, коли батарея зношена, і радить її замінити.",
 "Records charging sessions, so you can compare chargers and cables.": "Записує сеанси зарядки, щоб ви могли порівняти зарядні пристрої і кабелі.",
 "Alerts you at chosen levels, such as 80% and 20%.": "Попереджає вас про вибрані рівні, наприклад, 80% і 20%.",
 "On a computer without a battery it shows power use and electricity cost.": "На комп’ ютері без акумулятора буде показано споживання енергії і вартість електроенергії.",
@@ -299,6 +302,7 @@
 "Copies and moves whole folders, with progress and a question when a file exists.": "Копіює і пересуває цілі теки з показом стану виконання і запитом, якщо файл існує.",
 "Renames many files at once, searches by name and content, packs to ZIP.": "Перейменування багатьох файлів одночасно, пошук за назвою і вмістом, пакування до ZIP.",
 "Deleted files go to the Recycle Bin, and actions can be undone.": "Вилучені файли переносяться до смітника, а дії можна скасувати.",
+"On Windows it takes its theme, color and mode from Taskbar by Paker, if you have it.": "У Windows бере тему, колір і режим із Taskbar by Paker, якщо він встановлений.",
 "The new two-pane window is for Windows and Linux for now.": "Нове вікно з двома панелями зараз доступне для Windows і Linux.",
 "Measures download, upload, latency and jitter.": "Вимірює звантаження, вивантаження, затримку і коливання.",
 "Checks ping to chosen servers, DNS and your IP address.": "Перевіряє ping на вибраних серверах, DNS і вашій IP- адресі.",
@@ -339,9 +343,5 @@
 "Records measurements and marks what differs from a good board.": "Записує виміри і позначає те, що відрізняється від хорошої дошки.",
 "Guides you through a repair step by step: what to measure and what the result means.": "Проводить вас крок за кроком через процес відновлення: що слід виміряти і що означає результат.",
 "Searches your own library of schematics from a folder or GitHub.": "Пошук у вашій власній бібліотеці схем з теки або GitHub.",
-"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "У вбудованому каталогу є лише проекти з відкритою ліцензією. Зашифровані файли FZ і XZZ потребують вашого власного ключа.",
-"Window borders, title bars and the Windows accent color in the theme’s color (Windows 11). You turn it on in the settings.": "Рамки, заголовки вікон і колір акценту Windows у кольорі теми (Windows 11). Вмикається в налаштуваннях.",
-"The folder icon and Win+E can open File Manager by Paker.": "Значок папки та Win+E можуть відкривати Файловий менеджер by Paker.",
-"On Windows it takes its theme, color and mode from Taskbar by Paker, if you have it.": "У Windows бере тему, колір і режим із Taskbar by Paker, якщо він встановлений.",
-"Warns you when the battery is worn and recommends a replacement.": "Попереджає, коли батарея зношена, і радить її замінити."
+"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "У вбудованому каталогу є лише проекти з відкритою ліцензією. Зашифровані файли FZ і XZZ потребують вашого власного ключа."
 }

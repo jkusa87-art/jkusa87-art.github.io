@@ -128,6 +128,8 @@
 "Hardware status: processor, memory, drive and battery.": "Hardwarestatus: processor, geheugen, schijf en batterij.",
 "Clipboard history on Win+V: recently copied texts and images, pasted with one click. You turn it on in the settings.": "Klembordgeschiedenis met Win+V: onlangs gekopieerde teksten en afbeeldingen, met één klik geplakt. Je schakelt het in bij de instellingen.",
 "A bar on every monitor or only on the main one. Panels open where you click.": "Een balk op elke monitor of alleen op de hoofdmonitor. Deelvensters worden geopend waar u klikt.",
+"Window borders, title bars and the Windows accent color in the theme’s color (Windows 11). You turn it on in the settings.": "Vensterranden, titelbalken en de accentkleur van Windows in de kleur van het thema (Windows 11). Je schakelt dit in bij de instellingen.",
+"The folder icon and Win+E can open File Manager by Paker.": "Het mappictogram en Win+E kunnen Bestandsbeheer by Paker openen.",
 "The menu and the taskbar share the theme, color, mode and language.": "Menu en taakbalk delen thema, kleur, modus en taal.",
 "It does not change system files. Close it and the normal Windows menu is back at once.": "Het verandert geen systeembestanden. Sluit het en het normale Windows-menu is meteen terug.",
 "It does not change system files. The Windows taskbar returns when you close it, even after a crash.": "Het verandert geen systeembestanden. De Windows-taakbalk keert terug wanneer u deze sluit, zelfs na een crash.",
@@ -154,6 +156,7 @@
 "It does not update the BIOS.": "Het BIOS wordt niet bijgewerkt.",
 "Live charging and discharging current, power, voltage and level, with a chart.": "Live laden en ontladen stroom, vermogen, spanning en niveau, met een grafiek.",
 "Battery health, cycle count, and current and original capacity.": "Batterijstatus, aantal cycli en huidige en oorspronkelijke capaciteit.",
+"Warns you when the battery is worn and recommends a replacement.": "Waarschuwt wanneer de accu versleten is en raadt vervanging aan.",
 "Records charging sessions, so you can compare chargers and cables.": "Registreert oplaadsessies, zodat u opladers en kabels kunt vergelijken.",
 "Alerts you at chosen levels, such as 80% and 20%.": "Waarschuwt u bij gekozen niveaus, zoals 80% en 20%.",
 "On a computer without a battery it shows power use and electricity cost.": "Op een computer zonder batterij toont het stroomverbruik en elektriciteitskosten.",
@@ -299,6 +302,7 @@
 "Copies and moves whole folders, with progress and a question when a file exists.": "Kopieert en verplaatst hele mappen, met voortgang en een vraag wanneer een bestand bestaat.",
 "Renames many files at once, searches by name and content, packs to ZIP.": "Hernoemt veel bestanden tegelijk, zoekt op naam en inhoud, verpakt naar ZIP.",
 "Deleted files go to the Recycle Bin, and actions can be undone.": "Verwijderde bestanden gaan naar de Prullenbak en acties kunnen ongedaan worden gemaakt.",
+"On Windows it takes its theme, color and mode from Taskbar by Paker, if you have it.": "Op Windows neemt het thema, kleur en modus over van Taskbar by Paker, als je dat hebt.",
 "The new two-pane window is for Windows and Linux for now.": "Het nieuwe venster met twee vensters is voorlopig voor Windows en Linux.",
 "Measures download, upload, latency and jitter.": "Meet download, upload, latentie en jitter.",
 "Checks ping to chosen servers, DNS and your IP address.": "Controleert ping naar gekozen servers, DNS en uw IP-adres.",
@@ -339,9 +343,5 @@
 "Records measurements and marks what differs from a good board.": "Registreert metingen en markeert wat verschilt van een goed board.",
 "Guides you through a repair step by step: what to measure and what the result means.": "Leidt u stap voor stap door een reparatie: wat u moet meten en wat het resultaat betekent.",
 "Searches your own library of schematics from a folder or GitHub.": "Doorzoekt uw eigen bibliotheek met schema's vanuit een map of GitHub.",
-"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "De ingebouwde catalogus heeft alleen open-licentie projecten. Versleutelde FZ- en XZZ-bestanden hebben uw eigen sleutel nodig.",
-"Window borders, title bars and the Windows accent color in the theme’s color (Windows 11). You turn it on in the settings.": "Vensterranden, titelbalken en de accentkleur van Windows in de kleur van het thema (Windows 11). Je schakelt dit in bij de instellingen.",
-"The folder icon and Win+E can open File Manager by Paker.": "Het mappictogram en Win+E kunnen Bestandsbeheer by Paker openen.",
-"On Windows it takes its theme, color and mode from Taskbar by Paker, if you have it.": "Op Windows neemt het thema, kleur en modus over van Taskbar by Paker, als je dat hebt.",
-"Warns you when the battery is worn and recommends a replacement.": "Waarschuwt wanneer de accu versleten is en raadt vervanging aan."
+"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "De ingebouwde catalogus heeft alleen open-licentie projecten. Versleutelde FZ- en XZZ-bestanden hebben uw eigen sleutel nodig."
 }
