@@ -330,5 +330,12 @@
 "Records measurements and marks what differs from a good board.": "Ölçümleri kaydeder ve iyi bir tahtadan neyin farklı olduğunu işaretler.",
 "Guides you through a repair step by step: what to measure and what the result means.": "Adım adım bir onarım sürecinde size rehberlik eder: neyi ölçmek ve sonucun ne anlama geldiğini.",
 "Searches your own library of schematics from a folder or GitHub.": "Bir klasörden veya GitHub' dan kendi şema kütüphanenizi arar.",
-"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "İçerik kataloğu sadece açık lisanslı projelere sahiptir. Şifrelenen FZ ve XZZ dosyaları için kendi anahtarınıza ihtiyacınız var."
+"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "İçerik kataloğu sadece açık lisanslı projelere sahiptir. Şifrelenen FZ ve XZZ dosyaları için kendi anahtarınıza ihtiyacınız var.",
+"Separate hours and a daily limit for each day of the week, with a warning 15, 5 and 1 minute before the end.": "Haftanın her günü için ayrı saatler ve günlük limit, sonuna 15, 5 ve 1 dakika kala uyarı ile.",
+"When time is up, the sign-in screen returns, while open programs and unsaved work are kept.": "Zaman dolduğunda, giriş ekranı geri dönerken, açık programlar ve kaydedilmemiş çalışmalar tutulur.",
+"Blocks games and programs or gives them their own limit. Renaming the file usually does not help.": "Oyunları ve programları engeller veya onlara kendi limitlerini verir. Dosyanın adını değiştirmek genellikle işe yaramaz.",
+"Blocks chosen websites, AI chats and 18+ content on the child's account only.": "Seçilmiş web sitelerini, AI sohbetlerini ve sadece çocuğun hesabındaki 18+ içeriği engeller.",
+"The report shows which programs the child used and for how long over the last 30 days.": "Raporda, çocuğun son 30 gün içinde hangi programları ve ne kadar süre kullandığı gösterilir.",
+"The child needs their own standard Windows account, and the parent account needs a password.": "Çocuk kendi standart Windows hesabına ihtiyaç duyar ve ebeveyn hesabı bir parolaya ihtiyaç duyar.",
+"A VPN can bypass website blocking, and Windows safe mode bypasses all control.": "Bir VPN web sitesi engellemeyi atlayabilir ve Windows güvenli modu tüm kontrolü atlayabilir."
 }

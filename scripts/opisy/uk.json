@@ -330,5 +330,12 @@
 "Records measurements and marks what differs from a good board.": "Записує виміри і позначає те, що відрізняється від хорошої дошки.",
 "Guides you through a repair step by step: what to measure and what the result means.": "Проводить вас крок за кроком через процес відновлення: що слід виміряти і що означає результат.",
 "Searches your own library of schematics from a folder or GitHub.": "Пошук у вашій власній бібліотеці схем з теки або GitHub.",
-"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "У вбудованому каталогу є лише проекти з відкритою ліцензією. Зашифровані файли FZ і XZZ потребують вашого власного ключа."
+"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "У вбудованому каталогу є лише проекти з відкритою ліцензією. Зашифровані файли FZ і XZZ потребують вашого власного ключа.",
+"Separate hours and a daily limit for each day of the week, with a warning 15, 5 and 1 minute before the end.": "Відокремлені години і щоденне обмеження для кожного дня тижня, з попередженням за 15, 5 і 1 хвилину до закінчення.",
+"When time is up, the sign-in screen returns, while open programs and unsaved work are kept.": "Після закінчення часу вікно реєстрації повертається, а відкриті програми і незбережені роботи зберігаються.",
+"Blocks games and programs or gives them their own limit. Renaming the file usually does not help.": "Блокує ігри і програми або встановлює для них власні обмеження. Перейменування файла зазвичай не допомагає.",
+"Blocks chosen websites, AI chats and 18+ content on the child's account only.": "Блокує обрані веб-сайти, чати з штучним інтелектом і вміст 18+ тільки на обліковому записі дитини.",
+"The report shows which programs the child used and for how long over the last 30 days.": "У звіті буде показано, якими програмами користувалася дитина і протягом якого часу за останні 30 днів.",
+"The child needs their own standard Windows account, and the parent account needs a password.": "Для дочірнього облікового запису потрібен власний стандартний обліковий запис Windows, а для батьківського облікового запису потрібен пароль.",
+"A VPN can bypass website blocking, and Windows safe mode bypasses all control.": "VPN може обійти блокування веб-сайтів, а безпечний режим Windows обходить весь контроль."
 }

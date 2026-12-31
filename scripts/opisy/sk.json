@@ -330,5 +330,11 @@
 "Records measurements and marks what differs from a good board.": "Zaznamenáva merania a označuje, čím sa odlišuje dobrá doska.",
 "Guides you through a repair step by step: what to measure and what the result means.": "Prevedie vás opravou krok za krokom: čo zmerať a čo znamená výsledok.",
 "Searches your own library of schematics from a folder or GitHub.": "Prehľadáva vašu vlastnú knižnicu schém z priečinka alebo GitHub.",
-"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "Vstavaný katalóg má iba projekty s otvorenou licenciou. Šifrované súbory FZ a XZZ potrebujú vlastný kľúč."
+"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "Vstavaný katalóg má iba projekty s otvorenou licenciou. Šifrované súbory FZ a XZZ potrebujú vlastný kľúč.",
+"Separate hours and a daily limit for each day of the week, with a warning 15, 5 and 1 minute before the end.": "Samostatné hodiny a denný limit pre každý deň v týždni, s varovaním 15, 5 a 1 minútu pred koncom.",
+"When time is up, the sign-in screen returns, while open programs and unsaved work are kept.": "Po uplynutí času sa vráti prihlasovacia obrazovka, zatiaľ čo otvorené programy a neuložená práca zostanú zachované.",
+"Blocks games and programs or gives them their own limit. Renaming the file usually does not help.": "Blokuje hry a programy alebo im dáva vlastný limit. Premenovanie súboru zvyčajne nepomôže.",
+"The report shows which programs the child used and for how long over the last 30 days.": "Správa zobrazuje, ktoré programy dieťa používalo a ako dlho za posledných 30 dní.",
+"The child needs their own standard Windows account, and the parent account needs a password.": "Dieťa potrebuje vlastné štandardné konto systému Windows a rodičovské konto potrebuje heslo.",
+"A VPN can bypass website blocking, and Windows safe mode bypasses all control.": "VPN dokáže obísť blokovanie webových stránok a núdzový režim systému Windows obchádza všetku kontrolu."
 }

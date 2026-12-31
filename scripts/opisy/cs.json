@@ -330,5 +330,12 @@
 "Records measurements and marks what differs from a good board.": "Zaznamenává měření a označuje, čím se liší od dobré desky.",
 "Guides you through a repair step by step: what to measure and what the result means.": "Provede vás opravou krok za krokem: co měřit a co výsledek znamená.",
 "Searches your own library of schematics from a folder or GitHub.": "Prohledá vaši vlastní knihovnu schémat ze složky nebo GitHub.",
-"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "Vestavěný katalog obsahuje pouze projekty s otevřenou licencí. Šifrované soubory FZ a XZZ potřebují vlastní klíč."
+"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "Vestavěný katalog obsahuje pouze projekty s otevřenou licencí. Šifrované soubory FZ a XZZ potřebují vlastní klíč.",
+"Separate hours and a daily limit for each day of the week, with a warning 15, 5 and 1 minute before the end.": "Samostatné hodiny a denní limit pro každý den v týdnu, s varováním 15, 5 a 1 minutu před koncem.",
+"When time is up, the sign-in screen returns, while open programs and unsaved work are kept.": "Po uplynutí časového limitu se vrátí přihlašovací obrazovka, ale otevřené programy a neuložená práce zůstanou zachované.",
+"Blocks games and programs or gives them their own limit. Renaming the file usually does not help.": "Blokuje hry a programy nebo jim dává vlastní limit. Přejmenování souboru obvykle nepomůže.",
+"Blocks chosen websites, AI chats and 18+ content on the child's account only.": "Blokuje vybrané webové stránky, chaty s umělou inteligencí a obsah 18+ pouze na dětském účtu.",
+"The report shows which programs the child used and for how long over the last 30 days.": "Zpráva ukazuje, které programy dítě používalo a jak dlouho během posledních 30 dnů.",
+"The child needs their own standard Windows account, and the parent account needs a password.": "Dítě potřebuje svůj vlastní standardní účet systému Windows a rodičovský účet potřebuje heslo.",
+"A VPN can bypass website blocking, and Windows safe mode bypasses all control.": "VPN může obejít blokování webových stránek a nouzový režim Windows obchází veškerou kontrolu."
 }
