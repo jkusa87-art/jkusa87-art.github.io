@@ -85,12 +85,12 @@
    }
   },
   "file-manager-ai": {
-   "version": "0.15.0",
+   "version": "0.16.0",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/File-Manager-AI-by-Paker/releases/download/v0.15.0/FileManager-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/File-Manager-AI-by-Paker/releases/download/v0.15.0/FileManager-Windows.exe",
-    "android": "https://github.com/jkusa87-art/File-Manager-AI-by-Paker/releases/download/v0.15.0/FileManager-Android.apk",
-    "linux": "https://github.com/jkusa87-art/File-Manager-AI-by-Paker/releases/download/v0.15.0/FileManager-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/File-Manager-AI-by-Paker/releases/download/v0.16.0/FileManager-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/File-Manager-AI-by-Paker/releases/download/v0.16.0/FileManager-Windows.exe",
+    "android": "https://github.com/jkusa87-art/File-Manager-AI-by-Paker/releases/download/v0.16.0/FileManager-Android.apk",
+    "linux": "https://github.com/jkusa87-art/File-Manager-AI-by-Paker/releases/download/v0.16.0/FileManager-Linux.AppImage"
    }
   },
   "file-recovery": {
@@ -202,12 +202,12 @@
    }
   },
   "office": {
-   "version": "0.65.59",
+   "version": "0.65.60",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.59/Office-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.59/Office-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.59/Office-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.59/Office-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.60/Office-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.60/Office-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.60/Office-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.60/Office-Linux.AppImage"
    }
   },
   "paker": {
@@ -345,9 +345,9 @@
    }
   },
   "start-menu": {
-   "version": "0.12.0",
+   "version": "0.13.0",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Start-Menu-by-Paker/releases/download/v0.12.0/MenuStart-Windows.exe"
+    "windows": "https://github.com/jkusa87-art/Start-Menu-by-Paker/releases/download/v0.13.0/MenuStart-Windows.exe"
    }
   },
   "system-repair": {
@@ -357,9 +357,9 @@
    }
   },
   "taskbar": {
-   "version": "0.12.0",
+   "version": "0.13.0",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Start-Menu-by-Paker/releases/download/v0.12.0/MenuStart-Windows.exe"
+    "windows": "https://github.com/jkusa87-art/Start-Menu-by-Paker/releases/download/v0.13.0/MenuStart-Windows.exe"
    }
   },
   "termo-s0-40": {
