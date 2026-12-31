@@ -161,11 +161,11 @@
    }
   },
   "mail": {
-   "version": "0.14.0",
+   "version": "0.14.1",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Mail-by-Paker/releases/download/v0.14.0/Mail-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Mail-by-Paker/releases/download/v0.14.0/Mail-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Mail-by-Paker/releases/download/v0.14.0/Mail-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/Mail-by-Paker/releases/download/v0.14.1/Mail-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Mail-by-Paker/releases/download/v0.14.1/Mail-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Mail-by-Paker/releases/download/v0.14.1/Mail-Linux.AppImage"
    }
   },
   "messengers": {
@@ -202,12 +202,12 @@
    }
   },
   "office": {
-   "version": "0.65.61",
+   "version": "0.65.62",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.61/Office-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.61/Office-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.61/Office-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.61/Office-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.62/Office-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.62/Office-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.62/Office-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.62/Office-Linux.AppImage"
    }
   },
   "paker": {
