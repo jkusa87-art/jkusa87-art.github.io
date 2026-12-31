@@ -94,11 +94,11 @@
    }
   },
   "file-recovery": {
-   "version": "0.9.1",
+   "version": "0.9.2",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/File-Recovery-by-Paker/releases/download/v0.9.1/FileRecovery-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/File-Recovery-by-Paker/releases/download/v0.9.1/FileRecovery-Windows.exe",
-    "linux": "https://github.com/jkusa87-art/File-Recovery-by-Paker/releases/download/v0.9.1/FileRecovery-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/File-Recovery-by-Paker/releases/download/v0.9.2/FileRecovery-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/File-Recovery-by-Paker/releases/download/v0.9.2/FileRecovery-Windows.exe",
+    "linux": "https://github.com/jkusa87-art/File-Recovery-by-Paker/releases/download/v0.9.2/FileRecovery-Linux.AppImage"
    }
   },
   "gamepad-calibration": {
