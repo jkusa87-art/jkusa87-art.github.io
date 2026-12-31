@@ -18,11 +18,11 @@
    }
   },
   "battery-info": {
-   "version": "0.7.7",
+   "version": "0.8.0",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Battery-Info-by-Paker/releases/download/v0.7.7/BatteryInfo-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Battery-Info-by-Paker/releases/download/v0.7.7/BatteryInfo-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Battery-Info-by-Paker/releases/download/v0.7.7/BatteryInfo-Android.apk"
+    "windows7": "https://github.com/jkusa87-art/Battery-Info-by-Paker/releases/download/v0.8.0/BatteryInfo-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Battery-Info-by-Paker/releases/download/v0.8.0/BatteryInfo-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Battery-Info-by-Paker/releases/download/v0.8.0/BatteryInfo-Android.apk"
    }
   },
   "books": {
@@ -85,12 +85,12 @@
    }
   },
   "file-manager-ai": {
-   "version": "0.16.0",
+   "version": "0.17.1",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/File-Manager-AI-by-Paker/releases/download/v0.16.0/FileManager-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/File-Manager-AI-by-Paker/releases/download/v0.16.0/FileManager-Windows.exe",
-    "android": "https://github.com/jkusa87-art/File-Manager-AI-by-Paker/releases/download/v0.16.0/FileManager-Android.apk",
-    "linux": "https://github.com/jkusa87-art/File-Manager-AI-by-Paker/releases/download/v0.16.0/FileManager-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/File-Manager-AI-by-Paker/releases/download/v0.17.1/FileManager-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/File-Manager-AI-by-Paker/releases/download/v0.17.1/FileManager-Windows.exe",
+    "android": "https://github.com/jkusa87-art/File-Manager-AI-by-Paker/releases/download/v0.17.1/FileManager-Android.apk",
+    "linux": "https://github.com/jkusa87-art/File-Manager-AI-by-Paker/releases/download/v0.17.1/FileManager-Linux.AppImage"
    }
   },
   "file-recovery": {
@@ -102,10 +102,10 @@
    }
   },
   "gamepad-calibration": {
-   "version": "0.4.24",
+   "version": "0.5.0",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Gamepad-Calibration-by-Paker/releases/download/v0.4.24/GamepadCalibration-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Gamepad-Calibration-by-Paker/releases/download/v0.4.24/GamepadCalibration-Windows.exe"
+    "windows7": "https://github.com/jkusa87-art/Gamepad-Calibration-by-Paker/releases/download/v0.5.0/GamepadCalibration-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Gamepad-Calibration-by-Paker/releases/download/v0.5.0/GamepadCalibration-Windows.exe"
    }
   },
   "hardcheck": {
@@ -169,10 +169,10 @@
    }
   },
   "messengers": {
-   "version": "0.5.3",
+   "version": "0.5.4",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Komunikatory-by-Paker/releases/download/v0.5.3/Komunikatory-Windows.exe",
-    "linux": "https://github.com/jkusa87-art/Komunikatory-by-Paker/releases/download/v0.5.3/Komunikatory-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/Komunikatory-by-Paker/releases/download/v0.5.4/Komunikatory-Windows.exe",
+    "linux": "https://github.com/jkusa87-art/Komunikatory-by-Paker/releases/download/v0.5.4/Komunikatory-Linux.AppImage"
    }
   },
   "monitor": {
@@ -257,10 +257,10 @@
    }
   },
   "phone-link": {
-   "version": "0.13.2",
+   "version": "0.15.0",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Phone-Link-by-Paker/releases/download/v0.13.2/Phone-Link-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Phone-Link-by-Paker/releases/download/v0.13.2/Phone-Link-Android.apk"
+    "windows": "https://github.com/jkusa87-art/Phone-Link-by-Paker/releases/download/v0.15.0/Phone-Link-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Phone-Link-by-Paker/releases/download/v0.15.0/Phone-Link-Android.apk"
    }
   },
   "photo": {
@@ -294,12 +294,12 @@
    }
   },
   "radio": {
-   "version": "1.9.57",
+   "version": "1.9.58",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.57/Radio-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.57/Radio-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.57/Radio-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.57/Radio-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.58/Radio-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.58/Radio-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.58/Radio-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.9.58/Radio-Linux.AppImage"
    }
   },
   "recorder": {
@@ -345,9 +345,9 @@
    }
   },
   "start-menu": {
-   "version": "0.13.0",
+   "version": "0.14.0",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Start-Menu-by-Paker/releases/download/v0.13.0/MenuStart-Windows.exe"
+    "windows": "https://github.com/jkusa87-art/Start-Menu-by-Paker/releases/download/v0.14.0/MenuStart-Windows.exe"
    }
   },
   "system-repair": {
@@ -357,9 +357,9 @@
    }
   },
   "taskbar": {
-   "version": "0.13.0",
+   "version": "0.14.0",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Start-Menu-by-Paker/releases/download/v0.13.0/MenuStart-Windows.exe"
+    "windows": "https://github.com/jkusa87-art/Start-Menu-by-Paker/releases/download/v0.14.0/MenuStart-Windows.exe"
    }
   },
   "termo-s0-40": {
@@ -378,12 +378,12 @@
    }
   },
   "web-browser": {
-   "version": "0.20.8",
+   "version": "0.21.0",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.20.8/Web-Browser-Old-Windows.exe",
-    "windows": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.20.8/Web-Browser-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.20.8/Web-Browser-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.20.8/Web-Browser-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.21.0/Web-Browser-Old-Windows.exe",
+    "windows": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.21.0/Web-Browser-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.21.0/Web-Browser-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.21.0/Web-Browser-Linux.AppImage"
    }
   },
   "wifi-scanner": {
