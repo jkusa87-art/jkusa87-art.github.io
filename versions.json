@@ -85,12 +85,12 @@
    }
   },
   "file-manager-ai": {
-   "version": "0.17.1",
+   "version": "0.17.2",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/File-Manager-AI-by-Paker/releases/download/v0.17.1/FileManager-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/File-Manager-AI-by-Paker/releases/download/v0.17.1/FileManager-Windows.exe",
-    "android": "https://github.com/jkusa87-art/File-Manager-AI-by-Paker/releases/download/v0.17.1/FileManager-Android.apk",
-    "linux": "https://github.com/jkusa87-art/File-Manager-AI-by-Paker/releases/download/v0.17.1/FileManager-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/File-Manager-AI-by-Paker/releases/download/v0.17.2/FileManager-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/File-Manager-AI-by-Paker/releases/download/v0.17.2/FileManager-Windows.exe",
+    "android": "https://github.com/jkusa87-art/File-Manager-AI-by-Paker/releases/download/v0.17.2/FileManager-Android.apk",
+    "linux": "https://github.com/jkusa87-art/File-Manager-AI-by-Paker/releases/download/v0.17.2/FileManager-Linux.AppImage"
    }
   },
   "file-recovery": {
