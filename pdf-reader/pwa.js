@@ -12,5 +12,3 @@ if ('launchQueue' in window) {
     window.__reader.openData({ name: f.name, data: new Uint8Array(await f.arrayBuffer()) });
   });
 }
-
-import('/strona/motyw-programu.js').catch(() => {});   // ten sam motyw co na stronie

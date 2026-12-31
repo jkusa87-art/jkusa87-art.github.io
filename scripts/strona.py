@@ -90,7 +90,7 @@ def page(kind, title, description, path, body, versions, image="img/paker.png", 
 <link rel="canonical" href="{SITE}{path}"><meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}"><meta property="og:url" content="{SITE}{path}"><meta property="og:image" content="{SITE}{image}">
 <link rel="icon" href="/favicon.ico?v=4" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=4"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap"><link rel="stylesheet" href="/strona/strona.css?v={versions['strona.css']}">
-<script>document.documentElement.classList.add('js');try{{var s=localStorage.getItem('theme');document.documentElement.classList.toggle('dark',s==='dark'||(!s&&matchMedia('(prefers-color-scheme: dark)').matches));}}catch(e){{}}</script>
+{script("motyw.js")}
 {script('dane.js')}{ld}
 </head><body data-page="{kind}"{attrs}>
 <header class="top"></header>

@@ -1,0 +1,20 @@
+/* Jasny motyw gier: tło, pasek, menu i okienka jak na pakersoft.com. Same plansze i karty zostają w ciemnym szkle. Działa tylko, gdy strona/motyw.js ustawi klasę „js” bez „dark”. */
+html.js:not(.dark){--bg:#f6f7fa;--card:#fff;--line:#e1e6ee;--muted:#4b5870}
+html.js:not(.dark) body{background:#f6f7fa;color:#101828}
+html.js:not(.dark) #bar{background:#fff;box-shadow:none}
+html.js:not(.dark) #info,html.js:not(.dark) .home,html.js:not(.dark) .catt{color:#9a3412}
+html.js:not(.dark) .catt{border-color:#e1e6ee}
+html.js:not(.dark) .foot,html.js:not(.dark) .msg,html.js:not(.dark) .gtext{color:#101828}
+html.js:not(.dark) .gtext.sm{color:#4b5870}
+html.js:not(.dark) .btn:not(.primary):not(.on){background:#fff;color:#101828;border-color:#d5dce7}
+html.js:not(.dark) .btn:not(.primary):not(.on):hover{background:#fff3e8;border-color:#f97316}
+html.js:not(.dark) #main,html.js:not(.dark) #main.themed{background-color:#f6f7fa;background-image:none!important}
+html.js:not(.dark) .tile{background:#fff;color:#101828;border-color:#e1e6ee;box-shadow:0 2px 8px #1018280f}
+html.js:not(.dark) .tile:hover,html.js:not(.dark) .tile:focus-visible{border-color:#f97316;box-shadow:0 8px 20px #10182822}
+html.js:not(.dark) .tile small{color:#4b5870}
+html.js:not(.dark) .tile .play,html.js:not(.dark) .btn.primary:not(:disabled),html.js:not(.dark) .btn.on{color:#160c03}
+html.js:not(.dark) .avsw{background:#eef1f6;border-color:#d5dce7}
+html.js:not(.dark) .box{background:#fff;color:#101828;box-shadow:0 20px 50px #10182840}
+html.js:not(.dark) .slot{border-color:#c2570caa;background:#fff;color:#9a3412;box-shadow:none}
+html.js:not(.dark) .seat:not(.turn){background:#fff;color:#101828}
+html.js:not(.dark) #modal{background:#10182899}
