@@ -112,7 +112,7 @@ function home(D){
   document.title=t('title');
   var norm=function(x){ return x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l'); };
   var hash=function(){ return location.hash.slice(1); }, known=function(x){ return SYSTEMS.indexOf(x)>=0?x:null; };
-  var cur=known(hash())||known(home.cur)||known(store('system'))||mySystem();
+  var cur=known(hash())||known(home.cur)||mySystem();   // bez pamiętania ostatniej zakładki: wejście na stronę zaczyna od systemu tego urządzenia
   /* menu z lewej zostaje na ekranie i pokazuje, przy której grupie jesteśmy */
   var held=0;
   function mark(l){ if(l) held=Date.now()+900; else if(Date.now()<held) return; else { var a=Array.from(tabs.children), end=innerHeight+scrollY>=root.scrollHeight-4; l=a[0]; a.forEach(function(x){ var g=x.group.getBoundingClientRect(); if(g.top<Math.min(260,innerHeight/3)||end&&g.top<innerHeight*.6) l=x; }); }
@@ -130,7 +130,7 @@ function home(D){
     list.replaceChildren.apply(list,out); none.hidden=!!out.length; tabs.hidden=!!w||tabs.children.length<2; mark();
     Array.from(sys.children).forEach(function(x){ x.setAttribute('aria-current',!w&&x.hash==='#'+cur); });
   }
-  SYSTEMS.forEach(function(s){ var a=link('#'+s,''); a.append(el('span','pic',systemIcon(s,a)),el('span','',systemName(s))); a.onclick=function(e){ e.preventDefault(); inp.value=''; cur=s; store('system',s); history.replaceState(null,'',a.hash); show(); }; sys.append(a); });
+  SYSTEMS.forEach(function(s){ var a=link('#'+s,''); a.append(el('span','pic',systemIcon(s,a)),el('span','',systemName(s))); a.onclick=function(e){ e.preventDefault(); inp.value=''; cur=s; history.replaceState(null,'',a.hash); show(); }; sys.append(a); });
   inp.oninput=show;
   var priv=el('details','',[el('summary','',t('privacy')),el('div','privs',[link(here+'feedback/privacy.html','link','PakerSoft')].concat(D.apps.filter(function(a){return a.privacy;}).sort(function(a,b){return short(a).localeCompare(short(b),lang);}).map(function(a){ return link(a.privacy,'link',short(a)); })))]); priv.id='help';
   var info=el('div','info',[el('section','',[el('h2','',t('about')),el('p','',t('intro')),priv]),el('section','',[el('h2','',t('contact')),el('p','',t('contactIntro')),el('div','acts',[link(here+'feedback/index.html#lang='+lang,'btn',t('contactVoice')),link('mailto:pakersoft@gmail.com','btn','pakersoft@gmail.com')])])]); info.firstChild.id='about'; info.lastChild.id='contact';
@@ -147,7 +147,7 @@ function program(D,V){
   var S=q.get('system'), file={windows:'windows',linux:'linux',android:'android',tv:'android',enigma2:'enigma2'}[S];
   if(SYSTEMS.indexOf(S)<0||S==='lg-samsung'||!runs(D,app,S)||S!=='web'&&!F.now.some(function(f){ return f[0]===file; })) S=null;
   var mine=function(k){ return !S||k===file; };
-  if(S){ store('system',S); F.now=F.now.filter(function(f){ return mine(f[0]); }); if(S==='tv') F.now.forEach(function(f){ f[1]='Android TV'; }); if(S!=='windows') F.old=[];
+  if(S){ F.now=F.now.filter(function(f){ return mine(f[0]); }); if(S==='tv') F.now.forEach(function(f){ f[1]='Android TV'; }); if(S!=='windows') F.old=[];
     first=S==='windows'&&oldWindows()&&F.old.find(function(f){ return /old/.test(f[4]); })||F.now[0]; if(S==='enigma2') web=''; if(S==='web') first=null; }
   document.title=plain+' – '+tx(app.tagline);
   var acts=el('div','acts'); 
