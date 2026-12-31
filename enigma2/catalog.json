@@ -149,10 +149,10 @@
     "tr": "Yerel ağ tarayıcı: cihazlar, adlar, MAC adresleri, portlar, yeni cihaz uyarıları ve Wake-on-LAN.",
     "zh": "局域网扫描器:设备、名称、MAC 地址、端口、新设备提醒和网络唤醒(Wake-on-LAN)。"
    },
-   "url": "https://pakersoft.com/enigma2/IPScanner-Enigma2.ipk?v=0.3.2-139791ac",
-   "version": "0.3.2",
-   "size": 665060,
-   "sha256": "139791ac0e904b9f9aa6bdbb1399a5ef68bd58206b15ddbc642f76323a5113c7",
+   "url": "https://pakersoft.com/enigma2/IPScanner-Enigma2.ipk?v=0.3.3-db8d3d86",
+   "version": "0.3.3",
+   "size": 676064,
+   "sha256": "db8d3d86167809074c94135f8444317c0167d283c1efe5449e4085cd69cdc4f6",
    "section": "siec",
    "group": {
     "pl": "Sieć i internet",
@@ -279,10 +279,10 @@
     "tr": "Kendi listenden TV: M3U, Xtream Codes veya Stalker portalı. Gruplar, filmler ve diziler, TV rehberi, arşiv, kayıt ve PIN kilidi. Kanalları alıcının kendi listesine de ekleyebilirsin. Kanal içermez.",
     "zh": "播放您自己的列表：M3U、Xtream Codes 或 Stalker 门户。支持分组、电影和剧集、节目单、回看、录制和 PIN 锁，还可将频道加入接收机自带列表。程序不含频道。"
    },
-   "url": "https://pakersoft.com/enigma2/IPTV-Enigma2.ipk?v=0.4.2-96e3abce",
-   "version": "0.4.2",
-   "size": 440466,
-   "sha256": "96e3abcee9dd2e459ed66a9c3de1f05d645e607bb8545c47d1b56d34eac08ed0",
+   "url": "https://pakersoft.com/enigma2/IPTV-Enigma2.ipk?v=0.4.3-a9d09431",
+   "version": "0.4.3",
+   "size": 452516,
+   "sha256": "a9d09431d7d52b069a7d221b8a59ddc95038fea0da5fd6ae9f6d33bbd0d17650",
    "section": "multimedia",
    "group": {
     "pl": "Multimedia",
@@ -344,10 +344,10 @@
     "tr": "Ülkenden ve dünyadan istasyonlar: bölgeler, türler, ülkeler ve arama. Şarkı adı, kaydedilen şarkılar, klasörlü favoriler, kayıt ve uyku zamanlayıcısı. Çıkınca önceki kanal geri gelir.",
     "zh": "本国与世界各地电台：按地区、类型、国家浏览和搜索。显示歌曲名，可保存歌曲、分文件夹收藏、录制和定时关闭。退出后恢复之前的频道。"
    },
-   "url": "https://pakersoft.com/enigma2/Radio-Enigma2.ipk?v=0.4.2-a0228362",
-   "version": "0.4.2",
-   "size": 465648,
-   "sha256": "a022836235c28588832f65dab4a0db14bf569a4d9ec471c7fa483bb85883a6b3",
+   "url": "https://pakersoft.com/enigma2/Radio-Enigma2.ipk?v=0.4.3-1f0ae572",
+   "version": "0.4.3",
+   "size": 476946,
+   "sha256": "1f0ae572d8745e7c8aad88417dd3dfb5854899357ea568d9b724b8fd69a1dc3b",
    "section": "multimedia",
    "group": {
     "pl": "Multimedia",
@@ -409,10 +409,10 @@
     "tr": "Disk, USB ve ağdan video ve müzik: kaldığın yerden devam, sıradaki dosya kendiliğinden, klasörlerde arama. Alıcıda YouTube, Netflix ve diğer hizmetler yoktur.",
     "zh": "播放硬盘、U 盘和网络中的视频与音乐：从停止处继续、自动播放下一个文件、文件夹内搜索。接收机上没有 YouTube、Netflix 等服务。"
    },
-   "url": "https://pakersoft.com/enigma2/Video-Enigma2.ipk?v=0.4.2-8164a66e",
-   "version": "0.4.2",
-   "size": 435714,
-   "sha256": "8164a66ed0088f0ee64721cb9cf21f0f45194838fe031de70b1bfec512737746",
+   "url": "https://pakersoft.com/enigma2/Video-Enigma2.ipk?v=0.4.3-40cd38f5",
+   "version": "0.4.3",
+   "size": 446522,
+   "sha256": "40cd38f5548a4b6ec87730da53ddaf867a982d0a2b9ce1088717c23d4b88be2f",
    "section": "multimedia",
    "group": {
     "pl": "Multimedia",
