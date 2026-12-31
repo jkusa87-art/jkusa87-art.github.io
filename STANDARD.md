@@ -272,7 +272,36 @@ Dotyczy wszystkich aplikacji z wpisem instalacyjnym w `apps.json`. Nie zastępuj
 - **Lista wersji (`versions.json`) odświeżana od razu.** Czytają ją pytanie „Aktualizuj / Pomiń” w programach, Menedżer na Linuxa, dekodery i strona. Razem z gałęzią `wydaj-vX.Y.Z` wypychamy w repozytorium strony (z najnowszego `main`) gałąź `wydano-<Repozytorium>-vX.Y.Z`, np. `git push origin origin/main:refs/heads/wydano-Radio-by-Paker-v1.10.0`. Robot czeka do 90 minut na wydanie, odświeża listę i sam kasuje gałąź. Plan co 5 minut to tylko zapas, bo GitHub pomija większość uruchomień.
 - Automatyczna promocja draftu następuje dopiero po przejściu wymaganych testów i kontroli zgodności z poprzednią stabilną wersją. W razie błędu naprawiamy przyczynę i ponawiamy sprawdzenia; do tego czasu zachowujemy poprzednie stabilne wydanie. Jeśli przeszkody nie da się usunąć, raportujemy konkretny blocker zamiast oznaczać niezweryfikowane wydanie jako stabilne.
 
+### Aktualizacja otwartego programu (31.12.2026)
+
+Gdy instaluje się nowa wersja, a program jest otwarty, sam się zamyka. Program z pracą użytkownika najpierw ją zapisuje, a po aktualizacji otwiera się z tym samym. Gdy coś trwa, odmawia i nikt go nie zabija.
+
+**Umowa plikowa** (folder `%ProgramData%\Paker\aktualizacja`, w testach zmienna `PAKER_WZNOWIENIE`):
+
+- `<program>.gotowy` zakłada działający program i kasuje go przy wyjściu. `<program>` to nazwa pliku `.exe` bez rozszerzenia.
+- `<program>-<cokolwiek>.zamknij` to prośba Menedżera albo instalatora. Program zapisuje pracę i kończy się najpóźniej po 20 s. Skasowana prośba przy działającym programie oznacza odmowę.
+- Prośby starsze niż uruchomienie programu albo niż 2 minuty są nieważne.
+
+**Zasady dla programu:**
+
+- Odmawia, gdy trwa nagrywanie, zapis, skanowanie, kopiowanie, operacja na dysku, płycie, drukarce lub sterowniku, gdy jest otwarte okno systemowe albo wypełniane okienko.
+- Wraca z tym samym: dokumenty i niezapisane zmiany, listy plików, wyniki, folder, zakładka. Pobieranie rusza od miejsca, w którym stanęło; pliku, którego nie da się wznowić, nie przerywamy.
+- Kopia pracy znika dopiero, gdy okno ją odtworzy. Niezapisane zmiany czekają bez terminu, a samo położenie wygasa.
+- Haseł nie zapisujemy: z wpisanym hasłem program odmawia. Odzyskiwanie plików nie zapisuje wyników po cichu, bo mogłoby nadpisać dane do odzyskania, więc z wynikami też odmawia. Partycje odmawiają, gdy w kolejce czekają zmiany.
+- Działa jedno okno programu (`requestSingleInstanceLock`) albo wszystkie okna uzgadniają zamknięcie między sobą (C#: znacznik `<prośba>.<numer procesu>`). Inaczej jedno okno zabrałoby znak gotowości pozostałym.
+- `app.exit` pomija `before-quit` i `will-quit`, więc sprzątanie (silniki, torrenty, procesy pomocnicze) wykonujemy przed zgodą na zamknięcie.
+
+**Kod** (kopiujemy bez zmian z `wspolne/aktualizacja/`):
+
+- Electron: `wznowienie.js` (umowa), `zajete.js` (czy trwa polecenie okna; wczytać przed pierwszym `ipcMain.handle`), `praca.js` (stan okna przez `window.pakerZapiszPrace` i `window.pakerWroc`). Dokumenty z obrazami: wzór Photo-by-Paker i Scan-by-Paker.
+- C#: `PakerEditor/Wznowienie.cs` w PDF-Editor-by-Paker, bez dokumentów `Paker/Wznowienie.cs` w Paker. C++: `src/wznow.h` w System-Repair-by-Paker. Python: `desktop/wznowienie.py` w Printer-Service-by-Paker.
+- Instalator: `wznowienie.nsh` i `!insertmacro PakerZapiszPrace "<program>"` przed pierwszym `taskkill`. Po odmowie instalator kończy się kodem 5 i niczego nie zmienia. Przy instalacji bez administratora zaraz po makrze wraca `SetShellVarContext current`.
+- Test wydania: `tests/wznowienie.cjs` (zapis, odmowa, powrót) i `wznowienie.ps1` na Windows (instalator aktualizuje otwarty program, a odmowę szanuje).
+
+**Menedżer** (`PakerMenedzer/AppClose.cs`): program bez tej obsługi, a z pracą użytkownika, jest na liście `Careful` i Menedżer go nie zamyka. Po wdrożeniu przenosimy go do `SavesSince` z numerem pierwszej wydanej wersji, która to umie. Najpierw wychodzi program, potem Menedżer. Na `Careful` została tylko Ochrona AI, której Menedżer nie instaluje.
+
 ### Kontrola przed wydaniem
+- [ ] Aktualizacja przy otwartym programie: praca wraca, a w czasie operacji program odmawia (`wznowienie.cjs`, `wznowienie.ps1`); numer wersji jest w `SavesSince` Menedżera.
 - [ ] Wszystkie zgłoszone platformy mają gotowe i zweryfikowane artefakty.
 - [ ] APK aktualizuje poprzednią wersję z tym samym podpisem; Windows zachowuje tożsamość instalacji.
 - [ ] Katalog i metadane zgadzają się z faktycznymi plikami oraz wersją.
