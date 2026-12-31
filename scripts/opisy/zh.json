@@ -339,5 +339,19 @@
 "Records measurements and marks what differs from a good board.": "记录测量和标记什么不同于一个良好的板.",
 "Guides you through a repair step by step: what to measure and what the result means.": "逐步指导您完成维修：测量什么以及结果意味着什么。",
 "Searches your own library of schematics from a folder or GitHub.": "从文件夹或 GitHub 搜索您自己的原理图库。",
+<<<<<<< HEAD
 "The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "内置目录只包含开放许可项目。加密的 FZ 和 XZZ 文件需要您自己的密钥。"
+=======
+"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "内置目录只包含开放许可项目。加密的 FZ 和 XZZ 文件需要您自己的密钥。",
+"Separate hours and a daily limit for each day of the week, with a warning 15, 5 and 1 minute before the end.": "单独的小时和每周的每一天的每日限制，与警告15,5和1分钟前结束。",
+"When time is up, the sign-in screen returns, while open programs and unsaved work are kept.": "时间到期后，登录屏幕将返回，而打开的程序和未保存的工作将保留。",
+"Blocks games and programs or gives them their own limit. Renaming the file usually does not help.": "阻止游戏和程序或给他们自己的限制。重命名文件通常没有帮助。",
+"Blocks chosen websites, AI chats and 18+ content on the child's account only.": "仅在孩子的帐户上阻止选定的网站、AI 聊天和 18+ 内容。",
+"The report shows which programs the child used and for how long over the last 30 days.": "该报告显示孩子在过去 30 天中使用了哪些程序以及使用时间长短。",
+"The child needs their own standard Windows account, and the parent account needs a password.": "孩子需要自己的标准 Windows 帐户，父母帐户需要密码。",
+"A VPN can bypass website blocking, and Windows safe mode bypasses all control.": "VPN 可以绕过网站封锁，Windows 安全模式绕过所有控制。",
+"Window borders, title bars and the Windows accent color in the theme’s color (Windows 11). You turn it on in the settings.": "窗口边框、标题栏和 Windows 强调色使用主题颜色（Windows 11）。可在设置中开启。",
+"The folder icon and Win+E can open File Manager by Paker.": "文件夹图标和 Win+E 可以打开文件管理器 by Paker。",
+"On Windows it takes its theme, color and mode from Taskbar by Paker, if you have it.": "在 Windows 上，如果安装了 Taskbar by Paker，会采用它的主题、颜色和模式。"
+>>>>>>> 927caeb1 (Menu Start i Pasek Zadań 0.13.0, Menedżer plików 0.16.0: instrukcja i opisy)
 }

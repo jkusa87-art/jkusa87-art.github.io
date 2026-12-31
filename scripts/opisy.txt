@@ -146,6 +146,8 @@
 + Stan sprzętu: procesor, pamięć, dysk i bateria. | Hardware status: processor, memory, drive and battery.
 + Historia schowka pod Win+V: ostatnio skopiowane teksty i obrazy, wklejane jednym kliknięciem. Włączasz ją w ustawieniach. | Clipboard history on Win+V: recently copied texts and images, pasted with one click. You turn it on in the settings.
 + Pasek na każdym monitorze albo tylko na głównym. Okienka otwierają się tam, gdzie klikniesz. | A bar on every monitor or only on the main one. Panels open where you click.
++ Ramki, belki okien i kolor wyróżnienia Windows w kolorze motywu (Windows 11). Włączasz to w ustawieniach. | Window borders, title bars and the Windows accent color in the theme’s color (Windows 11). You turn it on in the settings.
++ Ikona folderu i Win+E mogą otwierać Menedżera plików by Paker. | The folder icon and Win+E can open File Manager by Paker.
 + Menu i pasek mają wspólny motyw, kolor, tryb i język. | The menu and the taskbar share the theme, color, mode and language.
 ! Nie zmienia plików systemu. Po zamknięciu programu od razu wraca zwykłe menu Windows. | It does not change system files. Close it and the normal Windows menu is back at once.
 ! Nie zmienia plików systemu. Po zamknięciu, także po awarii, wraca pasek Windows. | It does not change system files. The Windows taskbar returns when you close it, even after a crash.
@@ -343,6 +345,7 @@
 + Kopiuje i przenosi całe foldery, z postępem i pytaniem przy istniejących plikach. | Copies and moves whole folders, with progress and a question when a file exists.
 + Zmienia wiele nazw naraz, szuka po nazwie i treści, pakuje do ZIP. | Renames many files at once, searches by name and content, packs to ZIP.
 + Usunięte pliki trafiają do Kosza, a operację można cofnąć. | Deleted files go to the Recycle Bin, and actions can be undone.
++ Na Windowsie bierze motyw, kolor i tryb z Paska Zadań by Paker, jeśli go masz. | On Windows it takes its theme, color and mode from Taskbar by Paker, if you have it.
 ! Nowe okno z dwoma panelami jest na razie na Windows i Linuksa. | The new two-pane window is for Windows and Linux for now.
 ## speedtest
 + Mierzy pobieranie, wysyłanie, opóźnienie i jego wahania. | Measures download, upload, latency and jitter.

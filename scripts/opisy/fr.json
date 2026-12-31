@@ -339,5 +339,19 @@
 "Records measurements and marks what differs from a good board.": "Enregistre les mesures et marque ce qui diffère d'une bonne planche.",
 "Guides you through a repair step by step: what to measure and what the result means.": "Vous guide à travers une réparation étape par étape: ce qu'il faut mesurer et ce que le résultat signifie.",
 "Searches your own library of schematics from a folder or GitHub.": "Recherche dans votre propre bibliothèque de schémas à partir d'un dossier ou de GitHub.",
+<<<<<<< HEAD
 "The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "Le catalogue intégré ne contient que des projets sous licence ouverte. Les fichiers cryptés FZ et XZZ ont besoin de votre propre clé."
+=======
+"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "Le catalogue intégré ne contient que des projets sous licence ouverte. Les fichiers cryptés FZ et XZZ ont besoin de votre propre clé.",
+"Separate hours and a daily limit for each day of the week, with a warning 15, 5 and 1 minute before the end.": "Des heures séparées et une limite quotidienne pour chaque jour de la semaine, avec un avertissement 15, 5 et 1 minute avant la fin.",
+"When time is up, the sign-in screen returns, while open programs and unsaved work are kept.": "Lorsque le temps est écoulé, l'écran de connexion revient, tandis que les programmes ouverts et le travail non enregistré sont conservés.",
+"Blocks games and programs or gives them their own limit. Renaming the file usually does not help.": "Bloque les jeux et les programmes ou leur donne leur propre limite. Renommer le fichier n'aide généralement pas.",
+"Blocks chosen websites, AI chats and 18+ content on the child's account only.": "Bloque les sites Web choisis, les chats AI et le contenu 18+ sur le compte de l'enfant uniquement.",
+"The report shows which programs the child used and for how long over the last 30 days.": "Le rapport indique quels programmes l'enfant a utilisés et pendant combien de temps au cours des 30 derniers jours.",
+"The child needs their own standard Windows account, and the parent account needs a password.": "L'enfant a besoin de son propre compte Windows standard, et le compte parent a besoin d'un mot de passe.",
+"A VPN can bypass website blocking, and Windows safe mode bypasses all control.": "Un VPN peut contourner le blocage des sites Web, et le mode sans échec de Windows contourne tout contrôle.",
+"Window borders, title bars and the Windows accent color in the theme’s color (Windows 11). You turn it on in the settings.": "Bordures, barres de titre et couleur d’accentuation de Windows aux couleurs du thème (Windows 11). À activer dans les paramètres.",
+"The folder icon and Win+E can open File Manager by Paker.": "L’icône de dossier et Win+E peuvent ouvrir le Gestionnaire de fichiers by Paker.",
+"On Windows it takes its theme, color and mode from Taskbar by Paker, if you have it.": "Sous Windows, il reprend le thème, la couleur et le mode de Taskbar by Paker s’il est installé."
+>>>>>>> 927caeb1 (Menu Start i Pasek Zadań 0.13.0, Menedżer plików 0.16.0: instrukcja i opisy)
 }
