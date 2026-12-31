@@ -219,6 +219,12 @@
     "linux": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.36/Paker-Linux.AppImage"
    }
   },
+  "parental-control": {
+   "version": "0.1.1",
+   "files": {
+    "windows": "https://github.com/jkusa87-art/Parental-Control-by-Paker/releases/download/v0.1.1/ParentalControl-Windows.exe"
+   }
+  },
   "partition-tools": {
    "version": "0.3.31",
    "files": {

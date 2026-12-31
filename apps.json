@@ -984,24 +984,6 @@
       "anim": "https://jkusa87-art.github.io/img/wifi-scanner-anim.webp",
       "section": "siec",
       "hue": 145,
-      "motion": {
-        "url": "https://pakersoft.com/img/ruch/wifi-scanner.png",
-        "ms": [
-          260,
-          130,
-          130,
-          130,
-          130,
-          130,
-          130,
-          130,
-          130,
-          520,
-          130,
-          130,
-          130
-        ]
-      },
       "enigma2": {
         "package": "enigma2-plugin-extensions-paker-wifiscanner",
         "folder": "PakerWiFiScanner",
@@ -1022,6 +1004,24 @@
           "tr": "Yakındaki Wi-Fi ağları televizyonda: sinyal, kanallar, güvenlik, en iyi kanal ve yönlendirici arama. Alıcıda Wi-Fi kartı veya adaptörü olmalıdır.",
           "zh": "在电视上查看附近的 Wi-Fi 网络：信号、信道、安全性、最佳信道和查找路由器。接收机需要 Wi-Fi 网卡或适配器。"
         }
+      },
+      "motion": {
+        "url": "https://pakersoft.com/img/ruch/wifi-scanner.png",
+        "ms": [
+          260,
+          130,
+          130,
+          130,
+          130,
+          130,
+          130,
+          130,
+          130,
+          520,
+          130,
+          130,
+          130
+        ]
       }
     },
     {
@@ -3199,6 +3199,111 @@
         "https://pakersoft.com/img/security-original-f04.png",
         "https://pakersoft.com/img/security-original-f05.png"
       ]
+    },
+    {
+      "id": "parental-control",
+      "name": "Kontrola rodzicielska by Paker",
+      "nameEn": "Parental Control by Paker",
+      "names": {
+        "pl": "Kontrola rodzicielska by Paker",
+        "en": "Parental Control by Paker",
+        "de": "Kindersicherung by Paker",
+        "fr": "Contrôle parental by Paker",
+        "es": "Control parental by Paker",
+        "it": "Controllo parentale by Paker",
+        "pt": "Controle parental by Paker",
+        "nl": "Ouderlijk toezicht by Paker",
+        "cs": "Rodičovská kontrola by Paker",
+        "sk": "Rodičovská kontrola by Paker",
+        "uk": "Батьківський контроль by Paker",
+        "ru": "Родительский контроль by Paker",
+        "tr": "Ebeveyn Denetimi by Paker",
+        "zh": "家长控制 by Paker"
+      },
+      "tagline": {
+        "pl": "limity czasu, gier i stron na komputerze dziecka (wersja testowa)",
+        "en": "time, game and website limits on the child's computer (test version)",
+        "de": "Limits für Zeit, Spiele und Websites am Kindercomputer (Testversion)",
+        "fr": "limites de temps, de jeux et de sites pour l’enfant (version de test)",
+        "es": "límites de tiempo, juegos y webs para el niño (versión de prueba)",
+        "it": "limiti di tempo, giochi e siti per il bambino (versione di prova)",
+        "pt": "limites de tempo, jogos e sites para a criança (versão de teste)",
+        "nl": "limieten voor tijd, games en sites op de kindcomputer (testversie)",
+        "cs": "limity času, her a webů na počítači dítěte (testovací verze)",
+        "sk": "limity času, hier a webov na počítači dieťaťa (testovacia verzia)",
+        "uk": "обмеження часу, ігор і сайтів для дитини (тестова версія)",
+        "ru": "ограничения времени, игр и сайтов для ребёнка (тестовая версия)",
+        "tr": "çocuğun bilgisayarı için süre, oyun ve site sınırları (test sürümü)",
+        "zh": "限制孩子电脑的时间、游戏和网站（测试版）"
+      },
+      "description": {
+        "pl": "Wersja testowa – zapraszamy do testów! Godziny i limit na każdy dzień, blokada gier, stron i czatów AI, filtr 18+, raport i PIN rodzica. Bez konta, dane zostają na komputerze.",
+        "en": "Test version – try it out! Hours and a limit for each day, game, website and AI chat blocks, an 18+ filter, a report and a parent PIN. No account, data stays on the computer.",
+        "de": "Testversion – probieren Sie sie aus! Uhrzeiten und Limit für jeden Tag, Sperren für Spiele, Websites und KI-Chats, 18+-Filter, Bericht und Eltern-PIN. Ohne Konto, Daten bleiben auf dem Computer.",
+        "fr": "Version de test – essayez-la ! Horaires et limite pour chaque jour, blocage des jeux, sites et chats IA, filtre 18+, rapport et PIN parental. Sans compte, les données restent sur l’ordinateur.",
+        "es": "Versión de prueba: ¡pruébala! Horario y límite para cada día, bloqueo de juegos, webs y chats de IA, filtro 18+, informe y PIN parental. Sin cuenta, los datos se quedan en el ordenador.",
+        "it": "Versione di prova: provala! Orari e limite per ogni giorno, blocco di giochi, siti e chat IA, filtro 18+, rapporto e PIN genitore. Senza account, i dati restano sul computer.",
+        "pt": "Versão de teste – experimente! Horários e limite para cada dia, bloqueio de jogos, sites e chats de IA, filtro 18+, relatório e PIN dos pais. Sem conta, os dados ficam no computador.",
+        "nl": "Testversie – probeer het uit! Uren en een limiet per dag, blokkades voor games, sites en AI-chats, 18+-filter, rapport en ouderpincode. Zonder account, gegevens blijven op de computer.",
+        "cs": "Testovací verze – vyzkoušejte ji! Hodiny a limit na každý den, blokování her, webů a AI chatů, filtr 18+, přehled a rodičovský PIN. Bez účtu, data zůstávají v počítači.",
+        "sk": "Testovacia verzia – vyskúšajte ju! Hodiny a limit na každý deň, blokovanie hier, webov a AI chatov, filter 18+, prehľad a rodičovský PIN. Bez účtu, údaje zostávajú v počítači.",
+        "uk": "Тестова версія – спробуйте! Години й ліміт на кожен день, блокування ігор, сайтів і ШІ-чатів, фільтр 18+, звіт і батьківський PIN. Без облікового запису, дані лишаються на комп’ютері.",
+        "ru": "Тестовая версия – попробуйте! Часы и лимит на каждый день, блокировка игр, сайтов и ИИ-чатов, фильтр 18+, отчёт и родительский PIN. Без учётной записи, данные остаются на компьютере.",
+        "tr": "Test sürümü – deneyin! Her gün için saatler ve sınır, oyun, site ve yapay zekâ sohbeti engeli, 18+ filtresi, rapor ve ebeveyn PIN’i. Hesap gerekmez, veriler bilgisayarda kalır.",
+        "zh": "测试版，欢迎试用！每天的时段和限额，阻止游戏、网站和 AI 聊天，18+ 过滤，报告和家长 PIN。无需账号，数据只保存在电脑上。"
+      },
+      "repo": "jkusa87-art/Parental-Control-by-Paker",
+      "asset": "ParentalControl-Windows.exe",
+      "silentArgs": "/S",
+      "uninstallKey": "PakerParentalControlApp",
+      "exe": "ParentalControl.exe",
+      "icon": "https://pakersoft.com/img/parental-control.png",
+      "anim": "https://pakersoft.com/img/parental-control-anim.webp",
+      "page": "https://pakersoft.com/",
+      "category": "narzedzia",
+      "platforms": {
+        "pl": "Windows 10 / 11",
+        "en": "Windows 10 / 11",
+        "de": "Windows 10 / 11",
+        "fr": "Windows 10 / 11",
+        "es": "Windows 10 / 11",
+        "it": "Windows 10 / 11",
+        "pt": "Windows 10 / 11",
+        "nl": "Windows 10 / 11",
+        "cs": "Windows 10 / 11",
+        "sk": "Windows 10 / 11",
+        "uk": "Windows 10 / 11",
+        "ru": "Windows 10 / 11",
+        "tr": "Windows 10 / 11",
+        "zh": "Windows 10 / 11"
+      },
+      "section": "bezpieczenstwo",
+      "hue": 25,
+      "motion": {
+        "url": "https://pakersoft.com/img/ruch/parental-control.png",
+        "ms": [
+          700,
+          55,
+          55,
+          55,
+          55,
+          55,
+          55,
+          55,
+          55,
+          55,
+          55,
+          55,
+          55,
+          55,
+          55,
+          55,
+          55,
+          55,
+          55,
+          55
+        ]
+      }
     },
     {
       "id": "phone-backup",
