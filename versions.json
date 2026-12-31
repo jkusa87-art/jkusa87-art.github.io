@@ -226,9 +226,9 @@
    }
   },
   "partition-tools": {
-   "version": "0.3.31",
+   "version": "0.3.32",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Partition-Tools-by-Paker/releases/download/v0.3.31/PartitionTools-Windows.exe"
+    "windows": "https://github.com/jkusa87-art/Partition-Tools-by-Paker/releases/download/v0.3.32/PartitionTools-Windows.exe"
    }
   },
   "pdf-editor": {
