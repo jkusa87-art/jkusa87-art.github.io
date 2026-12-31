@@ -165,7 +165,14 @@ assert.throws(() => api.emailDraft({kind:'unknown',app:'sample',platform:'Window
         self.assertIn("JADWIGA KUSA ELEKTROKOM", notice)
         self.assertIn('href="mailto:pakersoft@gmail.com"', notice)
         self.assertIn("connect-src 'none'", notice)
-        self.assertNotIn("<script", notice)
+        # Wspolny wyglad strony (motyw, jezyk) wymaga skryptow, ale tylko wlasnych, z /strona/, bez kodu w tresci.
+        import re
+        self.assertIn("script-src 'self';", notice)
+        scripts = re.findall(r"<script\b([^>]*)>(.*?)</script>", notice, re.S)
+        self.assertEqual(notice.count("<script"), len(scripts))
+        for attrs, body in scripts:
+            self.assertRegex(attrs, r'^ src="/strona/[a-z]+\.js\?v=[0-9a-f]+"$')
+            self.assertEqual("", body)
         self.assertNotIn("<form", notice)
 
 
