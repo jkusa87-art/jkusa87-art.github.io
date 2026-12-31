@@ -125,10 +125,10 @@
    }
   },
   "invoices": {
-   "version": "0.2.10",
+   "version": "0.2.11",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Invoices-by-Paker/releases/download/v0.2.10/Faktury-Windows.exe",
-    "linux": "https://github.com/jkusa87-art/Invoices-by-Paker/releases/download/v0.2.10/Faktury-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/Invoices-by-Paker/releases/download/v0.2.11/Faktury-Windows.exe",
+    "linux": "https://github.com/jkusa87-art/Invoices-by-Paker/releases/download/v0.2.11/Faktury-Linux.AppImage"
    }
   },
   "ip-scanner": {
@@ -264,11 +264,11 @@
    }
   },
   "photo": {
-   "version": "2.0.21",
+   "version": "2.0.22",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Photo-by-Paker/releases/download/v2.0.21/Photo-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Photo-by-Paker/releases/download/v2.0.21/Photo-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Photo-by-Paker/releases/download/v2.0.21/Photo-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/Photo-by-Paker/releases/download/v2.0.22/Photo-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Photo-by-Paker/releases/download/v2.0.22/Photo-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Photo-by-Paker/releases/download/v2.0.22/Photo-Linux.AppImage"
    }
   },
   "print-to-pdf": {
