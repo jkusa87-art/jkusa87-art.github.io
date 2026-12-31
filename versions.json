@@ -139,12 +139,12 @@
    }
   },
   "iptv": {
-   "version": "2.15.3",
+   "version": "2.15.4",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.15.3/IPTV-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.15.3/IPTV-Windows.exe",
-    "android": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.15.3/IPTV-Android.apk",
-    "linux": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.15.3/IPTV-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.15.4/IPTV-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.15.4/IPTV-Windows.exe",
+    "android": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.15.4/IPTV-Android.apk",
+    "linux": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.15.4/IPTV-Linux.AppImage"
    }
   },
   "keyboard": {
@@ -185,11 +185,11 @@
    }
   },
   "music": {
-   "version": "0.5.20",
+   "version": "0.5.21",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Music-by-Paker/releases/download/v0.5.20/Music-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Music-by-Paker/releases/download/v0.5.20/Music-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Music-by-Paker/releases/download/v0.5.20/Music-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/Music-by-Paker/releases/download/v0.5.21/Music-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Music-by-Paker/releases/download/v0.5.21/Music-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Music-by-Paker/releases/download/v0.5.21/Music-Linux.AppImage"
    }
   },
   "notepad": {
@@ -211,12 +211,12 @@
    }
   },
   "paker": {
-   "version": "1.8.36",
+   "version": "1.8.37",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.36/Paker-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.36/Paker-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.36/Paker-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.36/Paker-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.37/Paker-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.37/Paker-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.37/Paker-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.37/Paker-Linux.AppImage"
    }
   },
   "parental-control": {
@@ -311,12 +311,12 @@
    }
   },
   "remote": {
-   "version": "1.9.11",
+   "version": "1.9.12",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.11/Remote-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.11/Remote-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.11/Remote-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.11/Remote-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.12/Remote-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.12/Remote-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.12/Remote-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.12/Remote-Linux.AppImage"
    }
   },
   "scan": {
@@ -345,9 +345,9 @@
    }
   },
   "start-menu": {
-   "version": "0.11.0",
+   "version": "0.12.0",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Start-Menu-by-Paker/releases/download/v0.11.0/MenuStart-Windows.exe"
+    "windows": "https://github.com/jkusa87-art/Start-Menu-by-Paker/releases/download/v0.12.0/MenuStart-Windows.exe"
    }
   },
   "system-repair": {
@@ -357,9 +357,9 @@
    }
   },
   "taskbar": {
-   "version": "0.11.0",
+   "version": "0.12.0",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Start-Menu-by-Paker/releases/download/v0.11.0/MenuStart-Windows.exe"
+    "windows": "https://github.com/jkusa87-art/Start-Menu-by-Paker/releases/download/v0.12.0/MenuStart-Windows.exe"
    }
   },
   "termo-s0-40": {
@@ -370,11 +370,11 @@
    }
   },
   "video": {
-   "version": "2.1.22",
+   "version": "2.1.23",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Video-by-Paker/releases/download/v2.1.22/Video-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Video-by-Paker/releases/download/v2.1.22/Video-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Video-by-Paker/releases/download/v2.1.22/Video-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/Video-by-Paker/releases/download/v2.1.23/Video-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Video-by-Paker/releases/download/v2.1.23/Video-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Video-by-Paker/releases/download/v2.1.23/Video-Linux.AppImage"
    }
   },
   "web-browser": {
