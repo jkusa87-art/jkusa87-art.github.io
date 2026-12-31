@@ -4,7 +4,7 @@
 var NAMES=['Polski','English','Deutsch','Français','Español','Italiano','Português','Nederlands','Čeština','Slovenčina','Українська','Русский','Türkçe','中文'];
 var here=document.currentScript.src.replace(/strona\/strona\.js.*$/,''), GH='https://github.com/', page=document.body.dataset.page, q=new URLSearchParams(location.search);
 function store(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){ return null; } }
-var lang=[store('lang')].concat(navigator.languages||[navigator.language]).map(function(x){return String(x||'').slice(0,2).toLowerCase();}).find(function(x){return CODES.indexOf(x)>=0;})||'en';
+var lang=(page==='doc'?[q.get('lang'),new URLSearchParams(location.hash.slice(1)).get('lang'),store('lang'),store('paker-lang')]:[store('lang')]).concat(navigator.languages||[navigator.language]).map(function(x){return String(x||'').slice(0,2).toLowerCase();}).find(function(x){return CODES.indexOf(x)>=0;})||'en';
 var root=document.documentElement, $=function(s){return document.querySelector(s);};
 function t(k){ var a=UI[k]; return a[CODES.indexOf(lang)]||a[1]; }
 function tx(o){ return !o?'':typeof o==='string'?o:o[lang]||o.en||o.pl||''; }
@@ -36,12 +36,14 @@ function row(f,mine){ return link(f[3],mine?'mine':'',[ic(f[0]),el('span','',[el
 
 function frame(){
   root.lang=lang;
-  var menu=[['','apps','home'],['pulpit/','desk','desk'],['tv/','tvPage'],['#contact','contact']].map(function(x){ var a=link(here+x[0],'',t(x[1])); if(page===x[2]) a.setAttribute('aria-current','page'); return a; });
-  var th=el('button','',ic('theme')); th.id='theme'; th.title=t('dark'); th.setAttribute('aria-label',t('dark')); th.onclick=function(){ store('theme',root.classList.toggle('dark')?'dark':'light'); var f=$('iframe'); if(f) f.src=f.src.replace(/theme=\w+/,'theme='+mode()); };
+  var menu=[['','apps','home'],['pulpit/','desk','desk'],['tv/','tvPage'],['#contact','contact']].map(function(x){ var a=link(here+x[0],'',t(x[1])); if((document.body.dataset.menu||page)===x[2]||x[1]===document.body.dataset.menu) a.setAttribute('aria-current','page'); return a; });
+  var th=el('button','',ic('theme')); th.id='theme'; th.title=t('dark'); th.setAttribute('aria-label',t('dark')); th.onclick=function(){ var m=root.classList.toggle('dark')?'dark':'light'; store('theme',m); store('paker-theme',m); var f=$('iframe'); if(f) f.src=f.src.replace(/theme=\w+/,'theme='+mode()); };
   var s=el('select','',CODES.map(function(c,i){ var o=el('option','',NAMES[i]); o.value=c; return o; })); s.value=lang; s.setAttribute('aria-label',t('language')); s.onchange=function(){ lang=s.value; store('lang',lang); draw(); };
   $('.top').replaceChildren(el('div','wrap',[link(here,'brand',[ic('box'),'PakerSoft']),el('nav','',menu),el('div','tools',[th,s])]));
   var f=$('footer'); if(f) f.replaceChildren(el('div','wrap',[el('strong','','PakerSoft'),link(here+'#manager','',t('mgr')),link(here+'ostrzezenie/','',t('installWarn')),link(here+'release-status/','',t('releaseStatus')),link(here+'feedback/index.html#lang='+lang,'',t('help')),link(here+'#help','',t('privacy')),link(GH+'jkusa87-art?tab=repositories','','GitHub')]));
 }
+/* programy w przeglądarce (wspolne/paker-theme.js) trzymają motyw pod nazwą „paker-theme”; bez własnego wyboru dostają ten ze strony */
+if(store('theme')&&!store('paker-theme')) store('paker-theme',store('theme'));
 function mode(){ return root.classList.contains('dark')?'dark':'light'; }
 
 function tabOf(id){ return id==='biuro'?'biurowe':id; }   // stary adres kategorii
@@ -232,7 +234,9 @@ function desktop(D){
 document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href]'); if(!a||!/\.(exe|msi|apk)(\?|$)/i.test(a.href)) return; var n=$('#dlnote'); if(n) n.remove(); var x=el('button','','×'); x.setAttribute('aria-label',t('close')); n=el('div','',[link(here+'ostrzezenie/','',t('dlNote')),x]); n.id='dlnote'; n.setAttribute('role','status'); x.onclick=function(){ n.remove(); }; document.body.append(n); });
 
 var DATA;
-function draw(){ frame(); if(DATA) (page==='home'?home:page==='desk'?desktop:program)(DATA[0],DATA[1]); }
+/* podstrony informacyjne same tłumaczą treść (zdarzenie „jezyk”); te tylko po polsku i angielsku mają ukryty wybór #lang albo przyciski #pl i #en */
+function doc(){ document.dispatchEvent(new CustomEvent('jezyk',{detail:lang})); var two=lang==='pl'?'pl':'en', old=$('main #lang'), b=$('main button#'+two); if(old&&old.value!==two){ old.value=two; old.dispatchEvent(new Event('change')); } if(b) b.click(); }
+function draw(){ frame(); if(page==='doc') document.readyState==='loading'?document.addEventListener('DOMContentLoaded',doc,{once:true}):doc(); else if(DATA) (page==='home'?home:page==='desk'?desktop:program)(DATA[0],DATA[1]); }
 draw();
-Promise.all([fetch(here+'apps.json',{cache:'no-cache'}).then(function(r){return r.json();}),fetch(here+'versions.json',{cache:'no-cache'}).then(function(r){return r.json();}).catch(function(){return {};})]).then(function(x){ DATA=x; draw(); }).catch(function(){ root.classList.remove('js'); });   // bez danych zostaje zwykły opis z pliku
+if(page!=='doc') Promise.all([fetch(here+'apps.json',{cache:'no-cache'}).then(function(r){return r.json();}),fetch(here+'versions.json',{cache:'no-cache'}).then(function(r){return r.json();}).catch(function(){return {};})]).then(function(x){ DATA=x; draw(); }).catch(function(){ root.classList.remove('js'); });   // bez danych zostaje zwykły opis z pliku
 })();

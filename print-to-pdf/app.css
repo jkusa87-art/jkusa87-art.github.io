@@ -88,7 +88,8 @@ body.app footer { display: none; }
 /* PakerSoft: kontrast i czytelność sterowania */
 :root { --accent-ink:#110b04; }
 a, .drop-icon { color:#9a3412; }
-@media (prefers-color-scheme:dark) { a, .drop-icon { color:#fdba74; } }
+@media (prefers-color-scheme:dark) { :root:not([data-theme="light"]) :is(a, .drop-icon) { color:#fdba74; } }
+:root[data-theme="dark"] :is(a, .drop-icon) { color:#fdba74; }
 
 /* telefon: ikony języka, trybu i ustawień obok nazwy programu, bez pustego pasa nad nagłówkiem */
 @media (max-width: 560px) {

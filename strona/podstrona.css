@@ -1,0 +1,28 @@
+/* Wspólny wygląd podstron informacyjnych (body data-page="doc"): te same barwy, nagłówek i przyciski co na stronie głównej. Ładowany po strona.css. */
+/* czcionka z naszej strony, bo część podstron nie łączy się z niczym z zewnątrz */
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(inter/cyrillic.woff2) format('woff2');unicode-range:U+0,U+20,U+A0,U+301,U+400-45F,U+490-491,U+4B0-4B1,U+2116}
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(inter/latin-ext.woff2) format('woff2');unicode-range:U+0,U+20,U+A0,U+100-130,U+132-148,U+14A-151,U+154-1C3,U+1C5-254,U+256-27B,U+27E-284,U+286-290,U+292-2A4,U+2A6-2BA,U+2BC-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-301,U+303-304,U+306-309,U+30C,U+30F,U+31B,U+323,U+326,U+328,U+1D00,U+1D0D,U+1D1B,U+1D43,U+1D47-1D49,U+1D4D,U+1D4F-1D50,U+1D52,U+1D56-1D58,U+1D5B,U+1D62-1D65,U+1D9C,U+1DA0,U+1DBB,U+1DBF,U+1E00-1E9B,U+1E9D-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20AF,U+20B1-20B5,U+20B8-20BA,U+20BC-20BF,U+2113,U+2C7C,U+2C7F,U+A7FF}
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(inter/latin.woff2) format('woff2');unicode-range:U+0,U+20-7E,U+A0-AC,U+AE-FF,U+131,U+152-153,U+1D5-1D8,U+1DB-1DC,U+1DE-1DF,U+1FA-1FB,U+22A-22D,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-304,U+308-30A,U+323,U+327,U+1E08-1E09,U+1E2E-1E2F,U+1E4C-1E4F,U+1EA0-1EA1,U+1EA4-1EAD,U+1EB8-1EB9,U+1EBE-1EC7,U+1ECC-1ECD,U+1ED0-1ED9,U+2002,U+2009,U+200B,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+202F,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+FEFF}
+body[data-page=doc] main{width:min(1000px,92%);margin:auto;padding:28px 0 10px}
+body[data-page=doc].narrow main{width:min(780px,92%)}
+body[data-page=doc] main h1{font-size:clamp(28px,4vw,42px);line-height:1.15;letter-spacing:-.035em;margin:8px 0 14px;font-weight:800}
+body[data-page=doc] main h2{font-size:21px;margin:0 0 8px}
+body[data-page=doc] main p{margin:0 0 12px}
+body[data-page=doc] main a:not(.btn):not(.k):not(.button):not(.download){color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+body[data-page=doc] main section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:0 0 16px}
+body[data-page=doc] main ol{margin:0;padding-left:24px}body[data-page=doc] main li{margin:0 0 10px}
+body[data-page=doc] .btn{background:var(--brand);border-color:var(--brand);color:#160c03;font-weight:700;margin:0 0 14px}body[data-page=doc] .btn:hover{background:var(--hover)}
+.badge{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:20px;padding:3px 12px;font-size:14px;font-weight:600}
+.shot{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:16px;margin:16px 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px;margin-bottom:16px}body[data-page=doc] main .two section{margin:0}
+.note{border-left:4px solid var(--brand);padding:2px 0 2px 12px}.mut,main small{color:var(--muted)}.stop{border-left:5px solid #c8324a!important}
+/* kafle programów */
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin:20px 0}
+.k{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px 14px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-align:center}.k:hover{border-color:var(--brand)}
+.k img{object-fit:contain}.k b{font-size:18px;line-height:1.25}.k span{color:var(--muted)}.k i{font-style:normal;font-weight:700;background:var(--brand);color:#160c03;border-radius:9px;padding:9px 18px;margin-top:auto}
+/* okienko programu: bez nagłówka i stopki strony */
+.embed .top,.embed footer{display:none}.embed body[data-page=doc] main{padding:10px 12px;width:auto}
+body[data-page=doc] main section>:last-child,body[data-page=doc] main section>div>:last-child{margin-bottom:0}
+body[data-page=doc] main .primary,body[data-page=doc] main .download{background:var(--brand);border-color:var(--brand);color:#160c03;font-weight:700}body[data-page=doc] main .primary:hover,body[data-page=doc] main .download:hover{background:var(--hover)}
+body[data-page=doc] main .hero{padding:20px;background:none;border:0;padding-inline:0}body[data-page=doc] main .hero p{margin:0 0 14px}
+body[data-page=doc] main .intro{padding:0}

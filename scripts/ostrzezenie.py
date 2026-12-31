@@ -2,6 +2,7 @@
 Otwiera się też w okienku „Jak to działa” w programach (?embed=1&lang=pl&theme=dark&back=radio). Nie obiecujemy, że każde ostrzeżenie jest fałszywe."""
 import json
 from pathlib import Path
+from rama import FOOT, HEAD, TOP, WORDS
 R = Path(__file__).resolve().parents[1]
 L = "pl en de fr es it pt nl cs sk uk ru tr zh".split()
 T = {
@@ -29,23 +30,14 @@ def pl(k):
 p = lambda k, tag="p", c="": f'<{tag}{c} data-t="{k}">{pl(k)}</{tag}>'
 page = f'''<!doctype html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{T["title"][0]} – PakerSoft</title><meta name="description" content="Program się nie instaluje albo nie uruchamia? Skąd biorą się ostrzeżenia Google Play Protect i Windows SmartScreen podczas instalacji programów PakerSoft i co z nimi zrobić."><link rel="canonical" href="https://pakersoft.com/ostrzezenie/"><link rel="icon" href="../favicon.ico?v=4">
-<script>(function(){{var q=new URLSearchParams(location.search);if(q.get('embed')){{document.documentElement.classList.add('embed');document.documentElement.dataset.theme=q.get('theme')==='dark'?'dark':'light';}}else document.write('<script src="../wspolne/paker-theme.js"><\\/script>');}})();</script>
-<style>:root{{--bg:#f4f6fb;--panel:#fff;--line:#d5deec;--txt:#172033;--acc:#9a3412}}:root[data-theme=dark]{{--bg:#0f1420;--panel:#171e2e;--line:#2a3550;--txt:#e7ecf6;--acc:#fdba74}}
-*{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 "Segoe UI",system-ui,Roboto,sans-serif;overflow-wrap:anywhere}}a{{color:var(--acc)}}
-header{{display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line)}}header a{{color:inherit;text-decoration:none;font-weight:700}}.embed header{{display:none}}#back{{display:none}}.embed #back{{display:inline-block}}
-main{{width:min(760px,100%);margin:auto;padding:20px 16px 40px}}.embed main{{padding:10px 12px}}h1{{font-size:clamp(22px,4.5vw,34px);line-height:1.2;margin:0 0 14px}}h2{{margin:0 0 8px;font-size:19px}}p{{margin:0}}section{{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}}.stop{{border-left:5px solid #c8324a}}#back{{margin:0 0 10px}}:focus-visible{{outline:3px solid var(--acc);outline-offset:2px}}</style></head>
-<body><header><a href="../">PakerSoft</a><span style="flex:1"></span></header>
+<title>{T["title"][0]} – PakerSoft</title><meta name="description" content="Program się nie instaluje albo nie uruchamia? Skąd biorą się ostrzeżenia Google Play Protect i Windows SmartScreen podczas instalacji programów PakerSoft i co z nimi zrobić."><link rel="canonical" href="https://pakersoft.com/ostrzezenie/">{HEAD}<style>#back{{display:none}}.embed #back{{display:inline-block;margin:0 0 10px}}</style></head>
+<body data-page="doc" class="narrow" data-title=" – PakerSoft">{TOP}
 <main><a id="back" href="../pomoc/" data-t="back">{pl("back")}</a>{p("title","h1")}
 {p("warn","h2")}{p("why")}
 <section><h2>Android</h2>{p("and")}</section><section><h2>Windows</h2>{p("win")}</section><section class="stop">{p("stop")}</section>{p("src")}
 <section>{p("hA","h2")}{p("tA")}</section><section>{p("hW","h2")}{p("tW")}</section><section>{p("hH","h2")}{p("tH")}</section></main>
-<script>
-(function(){{var L={json.dumps(L)},T={json.dumps(T,ensure_ascii=False)},K={json.dumps(K)},q=new URLSearchParams(location.search);
-function get(k){{try{{return localStorage.getItem(k)||'';}}catch(e){{return '';}}}}
-var c=(q.get('embed')?[q.get('lang')||'']:[]).concat([get('paker-lang'),get('lang'),q.get('lang')||''],navigator.languages||[],['en']).map(function(x){{return x.slice(0,2).toLowerCase();}}).filter(function(x){{return L.indexOf(x)>=0;}})[0],i=L.indexOf(c);
-document.documentElement.lang=c;document.title=T.title[i]+' – PakerSoft';document.querySelectorAll('[data-t]').forEach(function(e){{e.innerHTML=T[e.dataset.t][i].replace(/\\{{(\\w+)\\}}/g,function(m,k){{return K[k];}});}});
-var b=q.get('back')||'';if(/^[a-z0-9-]{{1,40}}$/.test(b))document.getElementById('back').href='../pomoc/?app='+b+'&embed=1&lang='+c+'&theme='+(q.get('theme')==='dark'?'dark':'light');}})();
-</script><script src="/wspolne/paker-pilot.js" defer></script></body></html>
+<script>var T={json.dumps(T,ensure_ascii=False)},K={json.dumps(K)};{WORDS}
+document.addEventListener('jezyk',function(ev){{var q=new URLSearchParams(location.search),b=q.get('back')||'';if(/^[a-z0-9-]{{1,40}}$/.test(b))document.getElementById('back').href='../pomoc/?app='+b+'&embed=1&lang='+ev.detail+'&theme='+(q.get('theme')==='dark'?'dark':'light');}});</script>
+{FOOT}</body></html>
 '''
 (R / "ostrzezenie").mkdir(exist_ok=True); (R / "ostrzezenie/index.html").write_text(page, "utf-8"); print("ostrzezenie", len(page))

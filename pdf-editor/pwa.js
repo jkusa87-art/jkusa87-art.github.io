@@ -11,3 +11,5 @@ if ('launchQueue' in window) {
     window.__editor.openFiles(files);
   });
 }
+
+import('/strona/motyw-programu.js').catch(() => {});   // ten sam motyw co na stronie

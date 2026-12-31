@@ -129,7 +129,7 @@ def build(data, check=False):
     out["strona/adresy.json"] = "{\n" + ",\n".join(f"{json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}" for k, v in known.items()) + "\n}\n"
     out["strona/dane.js"] = "/* robi scripts/strona.py */\nvar SITE_DATA=" + json.dumps({"slug": {**{k: v["slug"] for k, v in known.items() if "slug" in v and k in ids}, **{i: known[a["id"]]["slug"] for a in programs for i in a.get("replaces", [])}}, "hue": {k: v["hue"] for k, v in known.items()}}, separators=(",", ":")) + ";\n"
     text = lambda f: out.get(f"strona/{f}") or (ROOT / "strona" / f).read_text("utf-8")
-    versions = {f: hashlib.sha256(text(f).encode()).hexdigest()[:8] for f in ("dane.js", "teksty.js", "strona.js", "strona.css")}
+    versions = {f: hashlib.sha256(text(f).encode()).hexdigest()[:8] for f in ("dane.js", "teksty.js", "strona.js", "strona.css", "motyw.js", "podstrona.css")}
     for app in programs:
         out[f"programy/{known[app['id']]['slug']}/index.html"] = program(app, info.get(app["id"]), known[app["id"]], versions)
         for i in app.get("replaces", []):   # dawny adres programu połączonego z tym
@@ -138,6 +138,9 @@ def build(data, check=False):
     out["programy/index.html"] = '<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>PakerSoft</title><link rel="canonical" href="https://pakersoft.com/"><meta http-equiv="refresh" content="0;url=/"><a href="/">PakerSoft</a>\n'
     web = "".join(f'<li><a href="{e(local(a["web"]))}">{e(a["names"]["pl"])}</a></li>' for a in apps if a.get("web"))
     out["pulpit/index.html"] = page("desk", "Pulpit Paker – programy i gry w przeglądarce", "Programy i gry Paker, które otworzysz od razu w przeglądarce, bez instalowania.", "pulpit/", f'<main><ul class="static">{web}</ul></main>', versions, attrs=' class="desk"')
+    for file in sorted(ROOT.glob("*/*.html")):   # podstrony informacyjne ze wspólną ramą (scripts/rama.py)
+        if "/strona/motyw.js" in (old := file.read_text("utf-8")):
+            out[file.relative_to(ROOT).as_posix()] = home(old, versions)
     sitemap = (ROOT / "sitemap.xml").read_text("utf-8")
     sitemap = re.sub(r"  <url>\s*<loc>https://pakersoft\.com/(programy/[^<]*|pulpit/)</loc>\s*</url>\n", "", sitemap)
     ours = "".join(f"  <url>\n    <loc>{SITE}{p}</loc>\n  </url>\n" for p in ["pulpit/"] + [f"programy/{known[a['id']]['slug']}/" for a in programs])

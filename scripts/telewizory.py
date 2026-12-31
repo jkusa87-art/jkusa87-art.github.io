@@ -2,6 +2,7 @@
 Pliki *-LG.ipk i *-Samsung.wgt budują repozytoria programów (tv/build.js); numery wersji poprawia się w APPS."""
 import json, re
 from pathlib import Path
+from rama import FOOT, HEAD, TOP, WORDS
 APPS = {"radio-tv": ("Radio", "1.9.52", "radio"), "iptv-tv": ("IPTV", "2.15.0", "iptv"), "wideo-tv": ("Wideo", "0.1.1", "video")}  # folder: nazwa plików, wersja, ikona
 R = Path(__file__).resolve().parents[1]
 L = "pl en de fr es it pt nl cs sk uk ru tr zh".split()
@@ -126,29 +127,16 @@ def build(D, T):
     SHOT = f'<img class="shot" src="ekran.webp?v=2" width="1280" height="720" alt="{N} by Paker">' + ("" if D == "radio-tv" else '<small class="mut">Big Buck Bunny, Blender Studio © Blender Foundation, CC BY</small>') if (R / D / "ekran.webp").exists() else ""
     page = f'''<!doctype html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{T["title"][0]}</title><meta name="description" content="{T["title"][0]}: pobieranie i instrukcja instalacji krok po kroku. Wersja testowa."><link rel="canonical" href="https://pakersoft.com/{D}/"><link rel="icon" href="../favicon.ico?v=4">
-<script src="../wspolne/paker-theme.js"></script>
-<style>:root{{--bg:#f4f6fb;--panel:#fff;--line:#d5deec;--txt:#172033;--mut:#55627a;--acc:#9a3412}}:root[data-theme=dark]{{--bg:#0f1420;--panel:#171e2e;--line:#2a3550;--txt:#e7ecf6;--mut:#a5b1c9;--acc:#fdba74}}
-*{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 "Segoe UI",system-ui,Roboto,sans-serif;overflow-wrap:anywhere}}a{{color:var(--acc)}}
-header{{display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line)}}header img{{width:36px;height:36px}}header a{{color:inherit;text-decoration:none;font-weight:700}}header .sp{{flex:1}}
-main{{width:min(1000px,100%);margin:auto;padding:20px 16px 40px}}h1{{font-size:clamp(24px,4.5vw,36px);line-height:1.2;margin:10px 0}}h2{{margin:0 0 8px;font-size:22px}}p{{margin:0 0 12px}}
-.badge{{display:inline-block;border:1px solid var(--acc);color:var(--acc);border-radius:20px;padding:3px 12px;font-size:14px;font-weight:600}}.shot{{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;margin:16px 0}}
-.two{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px}}section{{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 16px}}.two section{{margin:0}}.two{{margin-bottom:16px}}
-ol{{margin:0;padding-left:24px}}li{{margin:0 0 10px}}.btn{{display:inline-block;background:#f97316;color:#110b04;font-weight:700;text-decoration:none;border-radius:9px;padding:11px 18px;margin:0 0 14px}}.btn:hover{{background:#ea580c}}.note{{border-left:4px solid #d99a1c;padding:2px 0 2px 12px;margin:12px 0 0}}small,.mut{{color:var(--mut)}}:focus-visible{{outline:3px solid var(--acc);outline-offset:2px}}</style></head>
-<body><header><a href="../"><img src="../img/{ICON}.png" alt=""></a><a href="../">PakerSoft</a><span class="sp"></span></header>
+<title>{T["title"][0]}</title><meta name="description" content="{T["title"][0]}: pobieranie i instrukcja instalacji krok po kroku. Wersja testowa."><link rel="canonical" href="https://pakersoft.com/{D}/">{HEAD}</head>
+<body data-page="doc" data-menu="tvPage">{TOP}
 <main><span class="badge" data-t="badge">{pl("badge")}</span> <small>{V}</small>{p("title","h1")}{p("intro")}{p("atv")}
 {SHOT}
 {p("net","p",' class="mut"')}
 <div class="two"><section id="lg"><h2>LG (webOS)</h2><a class="btn" href="{N}-LG.ipk" download><span data-t="get">{pl("get")}</span> · LG</a>{steps(["l1","l2","l3","l4","l5"])}{p("l6","p",' class="note"')}</section>
 <section id="samsung"><h2>Samsung (Tizen)</h2><a class="btn" href="{N}-Samsung.wgt" download><span data-t="get">{pl("get")}</span> · Samsung</a>{steps(["s1","s2","s3","s4","s5"])}</section></div>
 <section>{p("use","h2")}{p("u1")}{p("phone") if "phone" in T else ""}{p("keys") + p("miss") if "keys" in T else ""}{p("u2")}{p("third","p",' class="mut"')}<a href="../feedback/index.html" data-t="tell">{pl("tell")}</a></section></main>
-<script>
-(function(){{var L={json.dumps(L)},T={json.dumps(T,ensure_ascii=False)},K={json.dumps(LINKS)};
-function get(k){{try{{return localStorage.getItem(k)||'';}}catch(e){{return '';}}}}
-function show(){{var c=[get('paker-lang'),get('lang'),new URLSearchParams(location.search).get('lang')||''].concat(navigator.languages||[navigator.language||'en'],['en']).map(function(x){{return x.slice(0,2).toLowerCase();}}).filter(function(x){{return L.indexOf(x)>=0;}})[0],i=L.indexOf(c);
-document.documentElement.lang=c;document.title=T.title[i];document.querySelectorAll('[data-t]').forEach(function(e){{e.innerHTML=T[e.dataset.t][i].replace(/\\{{(\\w+)\\}}/g,function(m,k){{return K[k];}});}});}}
-show();}})();
-</script><script src="/wspolne/paker-pilot.js" defer></script></body></html>
+<script>var T={json.dumps(T,ensure_ascii=False)},K={json.dumps(LINKS)};{WORDS}</script>
+{FOOT}</body></html>
 '''
     (R / D / "index.html").write_text(page, "utf-8"); print(D, len(page))
 
@@ -161,11 +149,10 @@ def razem():  # pakersoft.com/tv-samsung-lg: wszystkie trzy programy razem; tu p
     s = lambda k, tag="p": f'<{tag} data-t="{k}">{X[k]["pl"]}</{tag}>'
     cards = "".join(f'<a class="k" href="../{d}/"><img src="../img/{i}.png" alt="" width="88" height="88">{s("n-" + i, "b")}{s("t-" + i, "span")}<i>Samsung · LG</i></a>' for i, d in order)
     page = f'''<!doctype html>
-<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{X["title"]["pl"]}</title><meta name="description" content="{X["desc"]["pl"]}"><link rel="canonical" href="https://pakersoft.com/tv-samsung-lg/"><link rel="icon" href="../favicon.ico?v=4"><script src="../wspolne/paker-theme.js"></script>
-<style>:root{{--bg:#f4f6fb;--panel:#fff;--line:#d5deec;--txt:#172033;--mut:#55627a;--acc:#9a3412}}:root[data-theme=dark]{{--bg:#0f1420;--panel:#171e2e;--line:#2a3550;--txt:#e7ecf6;--mut:#a5b1c9;--acc:#fdba74}}*{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 "Segoe UI",system-ui,Roboto,sans-serif;overflow-wrap:anywhere}}a{{color:var(--acc)}}header{{display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line)}}header img{{width:36px;height:36px}}header a{{color:inherit;text-decoration:none;font-weight:700}}header .sp{{flex:1}}main{{width:min(1000px,100%);margin:auto;padding:20px 16px 40px}}h1{{font-size:clamp(24px,4.5vw,36px);line-height:1.2;margin:10px 0}}p{{margin:0 0 12px}}
-.g{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin:20px 0}}.k{{display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:inherit;text-decoration:none;text-align:center}}.k b{{font-size:20px;line-height:1.25}}.k span{{color:var(--mut);flex:1}}.k i{{font-style:normal;font-weight:700;background:#f97316;color:#110b04;border-radius:9px;padding:9px 18px}}.k:hover{{border-color:#f97316}}:focus-visible{{outline:3px solid var(--acc);outline-offset:2px}}</style></head>
-<body><header><a href="../"><img src="../img/tv-samsung-lg.png" alt=""></a><a href="../">PakerSoft</a><span class="sp"></span></header><main>{s("title","h1")}{s("desc")}<div class="g">{cards}</div>{s("atv")}</main>
-<script>(function(){{var T={json.dumps(X,ensure_ascii=False)};function get(k){{try{{return localStorage.getItem(k)||'';}}catch(e){{return '';}}}}var c=[get('paker-lang'),get('lang'),new URLSearchParams(location.search).get('lang')||''].concat(navigator.languages||[navigator.language||'en'],['en']).map(function(x){{return x.slice(0,2).toLowerCase();}}).filter(function(x){{return T.title[x];}})[0];document.documentElement.lang=c;document.title=T.title[c];document.querySelectorAll('[data-t]').forEach(function(e){{e.innerHTML=T[e.dataset.t][c];}});}})();</script><script src="/wspolne/paker-pilot.js" defer></script></body></html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{X["title"]["pl"]}</title><meta name="description" content="{X["desc"]["pl"]}"><link rel="canonical" href="https://pakersoft.com/tv-samsung-lg/">{HEAD}</head>
+<body data-page="doc" data-menu="tvPage">{TOP}<main>{s("title","h1")}{s("desc")}<div class="g">{cards}</div>{s("atv")}</main>
+<script>var T={json.dumps({k: [v.get(l, v["en"]) for l in L] for k, v in X.items()},ensure_ascii=False)},K={{}};{WORDS}</script>
+{FOOT}</body></html>
 '''
     (R / "tv-samsung-lg").mkdir(exist_ok=True); (R / "tv-samsung-lg/index.html").write_text(page, "utf-8"); print("tv-samsung-lg", len(page))
 razem()
