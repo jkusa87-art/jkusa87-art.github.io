@@ -178,6 +178,7 @@
 ## battery-info
 + Prąd ładowania i poboru, moc, napięcie i poziom na żywo, z wykresem. | Live charging and discharging current, power, voltage and level, with a chart.
 + Zdrowie baterii, liczba cykli oraz pojemność obecna i fabryczna. | Battery health, cycle count, and current and original capacity.
++ Ostrzega, gdy bateria jest zużyta, i zaleca jej wymianę. | Warns you when the battery is worn and recommends a replacement.
 + Zapisuje sesje ładowania, więc porównasz ładowarki i kable. | Records charging sessions, so you can compare chargers and cables.
 + Powiadamia przy wybranym poziomie, np. 80% i 20%. | Alerts you at chosen levels, such as 80% and 20%.
 + Na komputerze bez baterii pokazuje pobór mocy i koszt prądu. | On a computer without a battery it shows power use and electricity cost.

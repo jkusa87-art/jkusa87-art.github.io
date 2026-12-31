@@ -342,5 +342,6 @@
 "The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "内置目录只包含开放许可项目。加密的 FZ 和 XZZ 文件需要您自己的密钥。",
 "Window borders, title bars and the Windows accent color in the theme’s color (Windows 11). You turn it on in the settings.": "窗口边框、标题栏和 Windows 强调色使用主题颜色（Windows 11）。可在设置中开启。",
 "The folder icon and Win+E can open File Manager by Paker.": "文件夹图标和 Win+E 可以打开文件管理器 by Paker。",
-"On Windows it takes its theme, color and mode from Taskbar by Paker, if you have it.": "在 Windows 上，如果安装了 Taskbar by Paker，会采用它的主题、颜色和模式。"
+"On Windows it takes its theme, color and mode from Taskbar by Paker, if you have it.": "在 Windows 上，如果安装了 Taskbar by Paker，会采用它的主题、颜色和模式。",
+"Warns you when the battery is worn and recommends a replacement.": "电池老化时会发出提醒并建议更换。"
 }

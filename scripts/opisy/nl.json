@@ -342,5 +342,6 @@
 "The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "De ingebouwde catalogus heeft alleen open-licentie projecten. Versleutelde FZ- en XZZ-bestanden hebben uw eigen sleutel nodig.",
 "Window borders, title bars and the Windows accent color in the theme’s color (Windows 11). You turn it on in the settings.": "Vensterranden, titelbalken en de accentkleur van Windows in de kleur van het thema (Windows 11). Je schakelt dit in bij de instellingen.",
 "The folder icon and Win+E can open File Manager by Paker.": "Het mappictogram en Win+E kunnen Bestandsbeheer by Paker openen.",
-"On Windows it takes its theme, color and mode from Taskbar by Paker, if you have it.": "Op Windows neemt het thema, kleur en modus over van Taskbar by Paker, als je dat hebt."
+"On Windows it takes its theme, color and mode from Taskbar by Paker, if you have it.": "Op Windows neemt het thema, kleur en modus over van Taskbar by Paker, als je dat hebt.",
+"Warns you when the battery is worn and recommends a replacement.": "Waarschuwt wanneer de accu versleten is en raadt vervanging aan."
 }

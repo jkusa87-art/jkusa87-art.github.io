@@ -342,5 +342,6 @@
 "The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "Der eingebaute Katalog enthält nur Projekte mit offener Lizenz. Verschlüsselte FZ- und XZZ-Dateien benötigen einen eigenen Schlüssel.",
 "Window borders, title bars and the Windows accent color in the theme’s color (Windows 11). You turn it on in the settings.": "Fensterrahmen, Titelleisten und die Akzentfarbe von Windows in der Farbe des Designs (Windows 11). Sie schalten das in den Einstellungen ein.",
 "The folder icon and Win+E can open File Manager by Paker.": "Das Ordnersymbol und Win+E können den Dateimanager by Paker öffnen.",
-"On Windows it takes its theme, color and mode from Taskbar by Paker, if you have it.": "Unter Windows übernimmt er Design, Farbe und Modus von Taskbar by Paker, falls installiert."
+"On Windows it takes its theme, color and mode from Taskbar by Paker, if you have it.": "Unter Windows übernimmt er Design, Farbe und Modus von Taskbar by Paker, falls installiert.",
+"Warns you when the battery is worn and recommends a replacement.": "Warnt, wenn der Akku abgenutzt ist, und empfiehlt den Austausch."
 }

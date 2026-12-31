@@ -342,5 +342,6 @@
 "The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "Vestavěný katalog obsahuje pouze projekty s otevřenou licencí. Šifrované soubory FZ a XZZ potřebují vlastní klíč.",
 "Window borders, title bars and the Windows accent color in the theme’s color (Windows 11). You turn it on in the settings.": "Okraje oken, záhlaví a barva zvýraznění Windows v barvě motivu (Windows 11). Zapnete to v nastavení.",
 "The folder icon and Win+E can open File Manager by Paker.": "Ikona složky a Win+E mohou otevírat Správce souborů by Paker.",
-"On Windows it takes its theme, color and mode from Taskbar by Paker, if you have it.": "Ve Windows přebírá motiv, barvu a režim z Taskbar by Paker, pokud ho máte."
+"On Windows it takes its theme, color and mode from Taskbar by Paker, if you have it.": "Ve Windows přebírá motiv, barvu a režim z Taskbar by Paker, pokud ho máte.",
+"Warns you when the battery is worn and recommends a replacement.": "Upozorní, když je baterie opotřebená, a doporučí výměnu."
 }
