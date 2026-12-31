@@ -339,19 +339,8 @@
 "Records measurements and marks what differs from a good board.": "Registreert metingen en markeert wat verschilt van een goed board.",
 "Guides you through a repair step by step: what to measure and what the result means.": "Leidt u stap voor stap door een reparatie: wat u moet meten en wat het resultaat betekent.",
 "Searches your own library of schematics from a folder or GitHub.": "Doorzoekt uw eigen bibliotheek met schema's vanuit een map of GitHub.",
-<<<<<<< HEAD
-"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "De ingebouwde catalogus heeft alleen open-licentie projecten. Versleutelde FZ- en XZZ-bestanden hebben uw eigen sleutel nodig."
-=======
 "The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "De ingebouwde catalogus heeft alleen open-licentie projecten. Versleutelde FZ- en XZZ-bestanden hebben uw eigen sleutel nodig.",
-"Separate hours and a daily limit for each day of the week, with a warning 15, 5 and 1 minute before the end.": "Afzonderlijke uren en een dagelijkse limiet voor elke dag van de week, met een waarschuwing 15, 5 en 1 minuut voor het einde.",
-"When time is up, the sign-in screen returns, while open programs and unsaved work are kept.": "Wanneer de tijd is verstreken, wordt het aanmeldingsscherm weergegeven, terwijl geopende programma's en niet-opgeslagen werk behouden blijven.",
-"Blocks games and programs or gives them their own limit. Renaming the file usually does not help.": "Blokkeert games en programma's of geeft ze hun eigen limiet. Het hernoemen van het bestand helpt meestal niet.",
-"Blocks chosen websites, AI chats and 18+ content on the child's account only.": "Blokkeert geselecteerde websites, AI-chats en 18+-inhoud alleen op het account van het kind.",
-"The report shows which programs the child used and for how long over the last 30 days.": "Het rapport toont welke programma's het kind heeft gebruikt en hoe lang in de afgelopen 30 dagen.",
-"The child needs their own standard Windows account, and the parent account needs a password.": "Het kind heeft zijn eigen standaard Windows-account nodig en het ouderaccount heeft een wachtwoord nodig.",
-"A VPN can bypass website blocking, and Windows safe mode bypasses all control.": "Een VPN kan het blokkeren van websites omzeilen en de veilige modus van Windows omzeilt alle controle.",
 "Window borders, title bars and the Windows accent color in the theme’s color (Windows 11). You turn it on in the settings.": "Vensterranden, titelbalken en de accentkleur van Windows in de kleur van het thema (Windows 11). Je schakelt dit in bij de instellingen.",
 "The folder icon and Win+E can open File Manager by Paker.": "Het mappictogram en Win+E kunnen Bestandsbeheer by Paker openen.",
 "On Windows it takes its theme, color and mode from Taskbar by Paker, if you have it.": "Op Windows neemt het thema, kleur en modus over van Taskbar by Paker, als je dat hebt."
->>>>>>> 927caeb1 (Menu Start i Pasek Zadań 0.13.0, Menedżer plików 0.16.0: instrukcja i opisy)
 }
