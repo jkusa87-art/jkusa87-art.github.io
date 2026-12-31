@@ -250,10 +250,10 @@
    }
   },
   "phone-backup": {
-   "version": "1.13.11",
+   "version": "1.13.12",
    "files": {
-    "windows": "https://github.com/jkusa87-art/phone-backup/releases/download/v1.13.11/PhoneBackup-Windows.exe",
-    "android": "https://github.com/jkusa87-art/phone-backup/releases/download/v1.13.11/PhoneBackup-Android.apk"
+    "windows": "https://github.com/jkusa87-art/phone-backup/releases/download/v1.13.12/PhoneBackup-Windows.exe",
+    "android": "https://github.com/jkusa87-art/phone-backup/releases/download/v1.13.12/PhoneBackup-Android.apk"
    }
   },
   "phone-link": {
