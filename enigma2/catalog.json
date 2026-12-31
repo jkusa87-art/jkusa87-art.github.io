@@ -409,10 +409,10 @@
     "tr": "Disk, USB ve ağdan video ve müzik: kaldığın yerden devam, sıradaki dosya kendiliğinden, klasörlerde arama. Alıcıda YouTube, Netflix ve diğer hizmetler yoktur.",
     "zh": "播放硬盘、U 盘和网络中的视频与音乐：从停止处继续、自动播放下一个文件、文件夹内搜索。接收机上没有 YouTube、Netflix 等服务。"
    },
-   "url": "https://pakersoft.com/enigma2/Video-Enigma2.ipk?v=0.4.3-40cd38f5",
-   "version": "0.4.3",
-   "size": 446522,
-   "sha256": "40cd38f5548a4b6ec87730da53ddaf867a982d0a2b9ce1088717c23d4b88be2f",
+   "url": "https://pakersoft.com/enigma2/Video-Enigma2.ipk?v=0.4.4-7ee9c3f8",
+   "version": "0.4.4",
+   "size": 448406,
+   "sha256": "7ee9c3f86883017ee79dfe0007e8eb1518db747c8fe6f776af673eda93cb525c",
    "section": "multimedia",
    "group": {
     "pl": "Multimedia",
