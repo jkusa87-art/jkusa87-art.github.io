@@ -149,10 +149,10 @@
     "tr": "Yerel ağ tarayıcı: cihazlar, adlar, MAC adresleri, portlar, yeni cihaz uyarıları ve Wake-on-LAN.",
     "zh": "局域网扫描器:设备、名称、MAC 地址、端口、新设备提醒和网络唤醒(Wake-on-LAN)。"
    },
-   "url": "https://pakersoft.com/enigma2/IPScanner-Enigma2.ipk?v=0.3.4-5eadbf0a",
-   "version": "0.3.4",
-   "size": 678378,
-   "sha256": "5eadbf0ad896dfa68e21b12498e3a89cf96b34fc43f3b20c15503e74194849c8",
+   "url": "https://pakersoft.com/enigma2/IPScanner-Enigma2.ipk?v=0.3.5-8b13437d",
+   "version": "0.3.5",
+   "size": 678384,
+   "sha256": "8b13437d8a52c17590a84d8678695c1880118396e1de67ec0d4af0b28781a1fa",
    "section": "siec",
    "group": {
     "pl": "Sieć i internet",
