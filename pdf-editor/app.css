@@ -198,6 +198,18 @@ dialog input[type=password], dialog input[type=text], dialog select {
 .buttons { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
 .buttons button:not(.primary) { height: 40px; padding: 0 16px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); cursor: pointer; }
 .buttons button.danger { background: var(--pdf-red) !important; color: #fff; border-color: var(--pdf-red) !important; }
+/* Przyciski okienka są zawsze widoczne, także nad klawiaturą ekranową; przewija się tylko treść nad nimi. */
+dialog.dlg:has(> form > .buttons:last-child) { padding-bottom: 0; }
+dialog.dlg > form > .buttons:last-child { position: sticky; bottom: 0; z-index: 2; margin: 6px -22px 0; padding: 10px 22px 16px; background: var(--surface); }
+@media (max-width: 380px) {
+  dialog.dlg > form > .buttons:last-child { flex-wrap: wrap; gap: 6px; }
+  dialog.dlg > form > .buttons:last-child button { padding-inline: 12px; }
+}
+@media (max-height: 420px) {
+  dialog.dlg { max-height: calc(100dvh - 10px); padding: 10px 16px 8px; }
+  dialog.dlg h3 { margin-bottom: 6px; font-size: 15px; }
+  dialog.dlg > form > .buttons:last-child { margin: 2px -16px 0; padding: 6px 16px 8px; }
+}
 .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; font-size: 13px; color: var(--muted); }
 .field select { color: var(--text); }
 #propsTable { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -640,6 +652,34 @@ body.no-doc #toolbar #docTitle { display: none; }
 #toolsBack { margin-inline-end: auto; }
 @media (max-width: 420px) { .xgrid { grid-template-columns: 1fr 1fr; } .xtool { padding: 6px 8px; font-size: 13px; gap: 7px; } }
 @media (max-height: 420px) { .xgrid { grid-template-columns: repeat(4, 1fr); gap: 6px; } .xtool { min-height: 42px; font-size: 12.5px; padding: 4px 8px; } }
+
+/* wybór pliku i okno porównania */
+.xpick { display: flex; align-items: center; gap: 10px; min-width: 0; } .xpick button { flex: none; height: 38px; padding: 0 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); color: var(--text); cursor: pointer; }
+.xfile { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 13px; }
+dialog.cmp { width: calc(100vw - 16px); height: calc(100dvh - 16px); max-width: none; max-height: none; padding: 0; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--text); overflow: hidden; }
+dialog.cmp[open] { display: flex; flex-direction: column; }
+.cmp-bar { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-bottom: 1px solid var(--border); flex: none; }
+.cmp-bar b { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #cmpCount { color: var(--muted); font-size: 13px; margin-inline: 4px auto; white-space: nowrap; }
+.cmp-bar button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex: none; min-width: 36px; height: 36px; padding: 0 8px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); color: var(--text); cursor: pointer; } .cmp-bar button:disabled { opacity: .4; cursor: default; }
+.cmp-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 250px 1fr 1fr; }
+.cmp-body:has(> #cmpList[hidden]) { grid-template-columns: 1fr 1fr; }
+#cmpList { overflow: auto; padding: 8px; border-inline-end: 1px solid var(--border); }
+.cmp-item { display: block; width: 100%; margin-bottom: 6px; padding: 7px 9px; text-align: start; font-size: 13px; line-height: 1.35; overflow-wrap: anywhere; border: 1px solid var(--border); border-inline-start: 4px solid #e08a00; border-radius: 8px; background: var(--surface-2); color: var(--text); cursor: pointer; }
+.cmp-item.del { border-inline-start-color: #d33; } .cmp-item.add { border-inline-start-color: #1a9a45; } .cmp-item.on { background: var(--active); } .cmp-item small { display: block; color: var(--muted); } .cmp-item :is(del, ins) { display: block; }
+dialog.cmp del { background: rgba(221, 51, 51, .18); text-decoration-color: #d33; } dialog.cmp ins { background: rgba(26, 154, 69, .2); text-decoration: none; }
+#cmpNow { flex: none; padding: 6px 12px; min-height: 30px; max-height: 64px; overflow: auto; font-size: 13px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; } #cmpNote { flex: none; padding: 5px 12px; border-top: 1px solid var(--border); }
+.cmp-pane { position: relative; min-width: 0; min-height: 0; overflow: auto; background: var(--bg); outline: none; } .cmp-pane + .cmp-pane { border-inline-start: 1px solid var(--border); }
+.cmp-name { position: sticky; top: 0; left: 0; z-index: 3; height: 28px; padding: 0 10px; font-size: 12.5px; line-height: 28px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: var(--surface); border-bottom: 1px solid var(--border); }
+#cmpA .cmp-name { box-shadow: inset 0 3px #d33; } #cmpB .cmp-name { box-shadow: inset 0 3px #1a9a45; }
+.cmp-pages { width: calc(100% * var(--z, 1)); }
+.cmp-page { position: relative; margin: 8px; background: #fff; box-shadow: 0 1px 5px rgba(0, 0, 0, .25); } .cmp-page canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cmp-no { position: absolute; right: 6px; bottom: 4px; font-size: 11px; color: #777; }
+.cmp-mark { position: absolute; z-index: 1; padding: 0; border: 0; border-radius: 2px; cursor: pointer; mix-blend-mode: multiply; } .cmp-mark.del { background: rgba(235, 60, 60, .38); } .cmp-mark.add { background: rgba(40, 180, 90, .38); } .cmp-mark.pic { border: 2px solid #f08a00; background: rgba(240, 138, 0, .12); } .cmp-mark.on { outline: 2px solid #1d6fe0; outline-offset: 1px; }
+@media (min-width: 801px) { #cmpNow:not(:empty) { display: none; } .cmp:has(#cmpList[hidden]) #cmpNow { display: block; } }
+@media (max-width: 800px) { #cmpList { display: none; } .cmp-body, .cmp-body:has(> #cmpList[hidden]) { grid-template-columns: 1fr 1fr; } #cmpSave span { display: none; } }
+@media (max-width: 800px) and (orientation: portrait) { .cmp-body, .cmp-body:has(> #cmpList[hidden]) { grid-template: 1fr 1fr / 1fr; } .cmp-pane + .cmp-pane { border-inline-start: 0; border-top: 1px solid var(--border); } }
+@media (max-width: 480px) { dialog.cmp { width: 100vw; height: 100dvh; max-width: none; border: 0; border-radius: 0; } .cmp-bar { gap: 4px; padding: 6px 8px; } .cmp-bar b { font-size: 13px; } }
+@media (max-height: 420px) { #cmpNow { max-height: 30px; padding-block: 3px; } .cmp-bar { padding: 4px 8px; } }
 
 /* instrukcja „Jak to działa” */
 dialog.guide[open]{display:flex;flex-direction:column;gap:6px;width:min(960px,calc(100vw - 24px));max-width:none;height:min(700px,calc(100dvh - 24px));max-height:none;padding:10px 12px;box-sizing:border-box}

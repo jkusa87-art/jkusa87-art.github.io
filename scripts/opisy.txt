@@ -30,6 +30,8 @@
 + Dzieli plik co stronę, co kilka stron albo według zakresów, np. 1-3, 5, 8-10. | Splits a file by page, every few pages or by ranges such as 1-3, 5, 8-10.
 + Zamienia zdjęcia na PDF, a strony PDF na JPG lub PNG. | Turns photos into PDF, and PDF pages into JPG or PNG.
 + Dodaje numery stron, znak wodny, nagłówek i stopkę, przycina strony i składa broszurę. | Adds page numbers, a watermark, a header and footer, crops pages and makes booklets.
++ Zamienia PDF na Worda (.docx) z tekstem, listami, tabelami i obrazami do dalszej edycji. | Converts PDF to Word (.docx) with text, lists, tables and images you can edit.
++ Porównuje dwa pliki PDF i zaznacza, co dodano, usunięto i zmieniono. | Compares two PDF files and marks what was added, removed and changed.
 + Zmniejsza rozmiar pliku, zakłada hasło AES-256 albo je zdejmuje. | Reduces file size, adds an AES-256 password or removes one.
 + „Trwałe zamazanie” naprawdę usuwa dane spod czarnych prostokątów. | “Permanent redaction” really removes the data under black boxes.
 ! Zwykły prostokąt tylko zasłania treść. Do ukrywania danych użyj „Trwałego zamazania” i sprawdź każdą stronę. | An ordinary rectangle only hides the text, which stays in the file. To remove data for good, use “Permanent redaction” and look through every page.

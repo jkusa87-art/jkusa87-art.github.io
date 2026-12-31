@@ -6,7 +6,7 @@ import { lineH, baseTop, wrapLines, FONT_FILES, FM, fontKey, fontFile, isSrc, pa
 import { imageKind, loadLib } from "./pdfops.js";
 
 const $ = id => document.getElementById(id);
-const FAMILY = { sans: "PakerSans", serif: "PakerSerif", mono: "PakerMono", calibri: "PakerCalibri", cambria: "PakerCambria" };
+export const FAMILY = { sans: "PakerSans", serif: "PakerSerif", mono: "PakerMono", calibri: "PakerCalibri", cambria: "PakerCambria" };
 const DEFAULTS = { font: "sans", size: 14, color: "#000000", b: 0, i: 0 };
 
 // ───────── czcionki (do podglądu w oknie i do pliku PDF – te same pliki) ─────────
@@ -1270,6 +1270,8 @@ export function initEdit(api) {
   return {
     key, paste: () => pasteClip(12), refresh, hasSel: () => !!selId && !editing, deleteSel,
     editing: () => !!editing,
+    /** Samo rozpoznanie pisma na obrazie (zamiana na Worda, porównanie). */
+    recognize: async cv => (await (await getOcr()).recognize(cv, {}, { blocks: true })).data.blocks,
     resetPage: () => { selId = null; },
     fit,
     /** Po zmianie obrazu w tle (np. obrót) trzeba przebudować pola. */

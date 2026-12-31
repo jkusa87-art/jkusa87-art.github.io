@@ -15,5 +15,6 @@ guides = [
  dict(t="Numery i znak wodny", steps=[P("{numbersShort} dodaje", "numbers1", "numbers1b"), P("{watermarkShort} to", "watermark1", "watermark1b")]),
  dict(t="Wyślij mały i bezpieczny plik", steps=[P("Plik za duży", "compress1", "compress1b"), P("Przycisk {passwordShort}", "password1", "password1b")]),
  dict(t="Druk i inne narzędzia", steps=[P("Pod przyciskiem", "more1", "more1b")]),
+ dict(t="Zamień na Worda i porównaj", steps=[P("{xWord} zapisuje", "word1", "word1b"), P("{xCmp} pokazuje", "cmp1", "cmp1b", "cmp1c")]),
 ]
 G.save(guides)

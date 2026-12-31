@@ -1,11 +1,14 @@
 // PDF Editor by Paker – okno „Więcej narzędzi”: lista i opcje. Operacje na pliku są w pdfextra.js.
 import { t } from "./i18n.js";
 import * as extra from "./pdfextra.js";
+import { pdfToWord } from "./toword.js";
+import { runCompare } from "./compareview.js";
 
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 
 const ICON = {
+  cmp: "M4 3h6v18H4zM14 3h6v18h-6zM6 8h2M6 12h2M16 8h2M16 16h2", word: "M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M8.5 12l1.5 6 2-5 2 5 1.5-6",
   crop: "M7 2v15h15M2 7h15v15", size: "M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6", nup: "M3 4h18v16H3zM12 4v16M3 12h18",
   book: "M12 6c-3-2-6-2-9-1v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v13", head: "M5 3h14v18H5zM8 7h8M8 17h8",
   gray: "M12 3a9 9 0 1 0 0 18zM12 3a9 9 0 0 1 0 18", flat: "M4 14l8 4 8-4M4 10l8 4 8-4-8-4z", empty: "M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM9 12l6 6M15 12l-6 6",
@@ -18,6 +21,16 @@ const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; }
 /** a – funkcje programu: pages(), selected(), bake, replaceBuilt, setPages, renderPage, saveFiles, toast, busy, progress, openBuilt, baseName, editIO, textPng, addNew */
 export function initTools(a) {
   const TOOLS = [
+    { id: "cmp", name: "xCmp", desc: "xCmpD", fields: () => [
+      { id: "file", type: "file", label: "xCmpPick" },
+      { id: "role", type: "select", label: "xCmpRole", options: [["old", t("xCmpOld")], ["new", t("xCmpNew")]] },
+      { id: "look", type: "check", label: "xCmpLook", value: true }, { id: "nocase", type: "check", label: "xCmpCase", value: false }, { id: "scan", type: "check", label: "xScan", value: true }],
+      run: v => runCompare(a, v) },
+    { id: "word", name: "xWord", desc: "xWordD", fields: () => [{ id: "keep", type: "check", label: "xKeep", value: true }, { id: "scan", type: "check", label: "xScan", value: true }],
+      run: v => a.openBuilt(async pdf => {
+        const bytes = await pdfToWord(pdf, { OPS: a.OPS, ocr: v.scan ? a.ocr : null, keepPages: v.keep, title: a.baseName(), lang: a.lang(), progress: a.progress, toCanvas, measure: a.measure });
+        return bytes ? [{ name: a.baseName() + ".docx", bytes, mime: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" }] : a.toast(t("xNoText"), 6000);
+      }, extra.flatten) },
     { id: "crop", name: "xCrop", desc: "xCropD", scope: true, fields: () => [
       { id: "auto", type: "check", label: "xAuto", value: true },
       ...["top", "bottom", "left", "right"].map(id => ({ id, type: "number", label: "x" + id[0].toUpperCase() + id.slice(1), value: 10, min: 0, max: 500, half: true, off: v => v.auto })) ],
@@ -109,8 +122,8 @@ export function initTools(a) {
     }
     return files;
   }
-  async function toPng(img) {
-    const { width: w, height: h } = img;
+  async function toCanvas(img) {
+    const { width: w, height: h } = img || {};
     if (!w || !h || w < 8 || h < 8) return null;
     const c = el("canvas", { width: w, height: h }), g = c.getContext("2d");
     if (img.bitmap) g.drawImage(img.bitmap, 0, 0);
@@ -121,6 +134,10 @@ export function initTools(a) {
       else { const row = (w + 7) >> 3; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const v = s[y * row + (x >> 3)] & (128 >> (x & 7)) ? 255 : 0, j = (y * w + x) * 4; d[j] = d[j + 1] = d[j + 2] = v; d[j + 3] = 255; } }
       g.putImageData(out, 0, 0);
     } else return null;
+    return c;
+  }
+  async function toPng(img) {
+    const c = await toCanvas(img); if (!c) return null;
     const blob = await new Promise(r => c.toBlob(r, "image/png"));
     c.width = c.height = 0;
     return blob;
@@ -146,9 +163,15 @@ export function initTools(a) {
     const refresh = () => { for (const f of fields) if (f.off) f.input.disabled = f.off(values); };
     body.replaceChildren(...fields.map(f => {
       const allowed = f.options?.map(o => o[0]);
-      let v = f.fixed ?? saved[f.id] ?? f.value ?? allowed?.[0];
+      let v = f.type === "file" ? null : f.fixed ?? saved[f.id] ?? f.value ?? allowed?.[0];
       if (allowed && !allowed.includes(v)) v = allowed[0];
       values[f.id] = v;
+      if (f.type === "file") {
+        const name = el("span", { className: "xfile", textContent: values[f.id]?.name || t("xCmpNoFile") }), b = el("button", { type: "button", textContent: t("xCmpChoose") });
+        b.onclick = f.pick = async () => { const r = await a.pickFile(); if (current === x) { values[f.id] = r; name.textContent = r.name; } };
+        f.input = b; x.need = f;
+        return el("div", { className: "field" }, el("span", { textContent: t(f.label) }), el("div", { className: "xpick" }, b, name));
+      }
       if (f.type === "radio") return el("div", {}, ...f.options.map(([k, label]) => {
         const i = el("input", { type: "radio", name: "x_" + f.id, value: k, checked: k === v }); i.onchange = () => { values[f.id] = k; };
         return el("label", { className: "radio" }, i, el("span", { textContent: label }));
@@ -168,14 +191,17 @@ export function initTools(a) {
   }
   back.onclick = list;
   // Enter na liście narzędzi nie zatwierdza okna
-  dlg.addEventListener("submit", e => { if (!current && e.submitter?.value === "ok") e.preventDefault(); });
+  dlg.addEventListener("submit", e => { if (e.submitter?.value !== "ok") return;
+    if (!current) e.preventDefault(); else if (current.need && !values[current.need.id]) { e.preventDefault(); current.need.pick(); }
+  });
   return async function open() {
     if (!a.pages().length || dlg.open) return;
     list();
     dlg.returnValue = "cancel";
     const answer = await new Promise(r => { dlg.addEventListener("close", () => r(dlg.returnValue), { once: true }); dlg.showModal(); });
+    a.dropPick();
     if (answer !== "ok" || !current) return;
-    const x = current, { scope, ...keep } = values;
+    const x = current, { scope, file, ...keep } = values;
     try { localStorage.setItem(KEY, JSON.stringify({ ...load(), [x.id]: keep })); } catch { /* bez pamięci */ }
     const set = scope === "sel" ? a.selected() : null;
     a.busy(true);

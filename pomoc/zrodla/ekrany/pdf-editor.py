@@ -17,7 +17,7 @@ CSS = "@page{size:A4;margin:0}body{margin:0;font:19px Inter,'Noto Sans','Noto Sa
 bars = lambda n: "<i></i>" * n
 def html(i, k):
     w = lambda x: W[x][i]; pic = lambda a, b: f'<div class="b" style="background:linear-gradient(135deg,{a},{b})"></div>'
-    if k == "offer": s = [f'<h1>{w("t")}</h1><p>{w("n")}</p><p>{w("f")}</p><p>{w("p")}</p><p>{w("s")}</p>{bars(12)}'] + [f"<h1>{n}</h1>{x}" for n, x in ((2, pic("#7fb7be", "#1d4e89") + bars(12)), (3, bars(24)), (4, pic("#f3b562", "#b5532a") + bars(10)))]
+    if k in ("offer", "offer2"): s = [f'<h1>{w("t")}</h1><p>{w("n")}</p><p>{w("f")}</p><p>{w("p") if k == "offer" else w("p").replace("200", "350")}</p><p>{w("s")}</p>{bars(12)}'] + [f"<h1>{n}</h1>{x}" for n, x in ((2, pic("#7fb7be", "#1d4e89") + bars(12)), (3, bars(24)), (4, pic("#f3b562", "#b5532a") + bars(10)))]
     elif k == "add": s = [f'<h1>{w("a")}</h1>{pic("#a7d49b", "#0b3d2e")}{bars(12)}', f'<h1>{w("a")} 2</h1>{bars(20)}']
     else:  # skan: polski albo angielski, bo te języki czyta program
         j = 0 if i == 0 else 1; s = [f'<h1>{W["t"][j]}</h1><p>{W["n"][j]}</p><p>{W["f"][j]}</p><p>{W["p"][j]}</p>{pic("#c9ccd3", "#8b919e")}']
@@ -30,7 +30,7 @@ async def run(b, lang, s):
         f = APP / (u[12:].split("?")[0] or "index.html")
         await (r.fulfill(body=f.read_bytes(), content_type=TYPES.get(f.suffix, "application/octet-stream")) if f.is_file() else r.fulfill(status=404, body=""))
     d = await cx.new_page(); pdf = {}
-    for k in ("offer", "add"): await d.set_content(html(i, k)); pdf[k] = await d.pdf(prefer_css_page_size=True, print_background=True)
+    for k in ("offer", "add", "offer2"): await d.set_content(html(i, k)); pdf[k] = await d.pdf(prefer_css_page_size=True, print_background=True)
     await d.set_viewport_size(dict(width=794, height=1122)); await d.set_content(html(i, "scan")); scan = await d.screenshot(type="jpeg", quality=90); await d.close()
     await cx.route("**/*", serve)
     F = lambda n, x, t="application/pdf": dict(name=n, mimeType=t, buffer=x)
@@ -62,7 +62,11 @@ async def run(b, lang, s):
         await s.take(g, a + "1b", focus=[D], tap=[D + " .primary"]); await g.keyboard.press("Escape"); await g.wait_for_timeout(100)
     # więcej narzędzi
     await s.take(g, "more1", focus=[act("tools")], tap=[act("tools")], zoom=1.7); await g.click(act("tools")); await g.wait_for_selector("#dlgTools[open]"); await g.wait_for_timeout(200); await s.take(g, "more1b", focus=["#dlgTools"], zoom=1.5)
-    await g.keyboard.press("Escape")
+    # zamiana na Worda i porównanie
+    await s.take(g, "word1", focus=["#dlgTools [data-tool=word]"], tap=["#dlgTools [data-tool=word]"], zoom=1.7); await g.click("#dlgTools [data-tool=word]"); await s.take(g, "word1b", focus=["#dlgTools"], tap=["#toolsOk"]); await g.click("#toolsBack")
+    await s.take(g, "cmp1", focus=["#dlgTools [data-tool=cmp]"], tap=["#dlgTools [data-tool=cmp]"], zoom=1.7); await g.click("#dlgTools [data-tool=cmp]")
+    async with g.expect_file_chooser() as fc: await g.click("#toolsBody .xpick button")
+    await (await fc.value).set_files(F(W["t"][i] + " 2.pdf", pdf["offer2"])); await g.wait_for_timeout(300); await s.take(g, "cmp1b", focus=["#dlgTools"], tap=["#toolsOk"]); await g.click("#toolsOk"); await g.wait_for_selector("#dlgCompare[open]", timeout=60000); await g.wait_for_timeout(1500); await s.take(g, "cmp1c", zoom=1); await g.click("#cmpClose"); await g.wait_for_timeout(200)
     # trwałe zamazanie
     await s.take(g, "red1", focus=[mode("rect")], tap=[mode("rect")], zoom=1.7); await g.click(mode("rect")); await g.wait_for_selector("#propBar .sw"); await s.take(g, "red1b", focus=["#propBar"], tap=["#propBar .sw >> nth=2"], zoom=1.8); await g.click("#propBar .sw >> nth=2")
     z = await g.locator("#bigStage").bounding_box(); X = lambda f: z["x"] + z["width"] * f; Y = lambda f: z["y"] + z["height"] * f

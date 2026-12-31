@@ -707,8 +707,8 @@
         "zh": "免费 PDF 编辑器:旋转、删除和重排页面,合并、拆分、页码、水印、裁剪、小册子、密码。"
       },
       "keywords": {
-        "pl": "połącz scal złącz podziel rozdziel pdf edytuj zmień tekst usuń strony obróć zmniejsz kompresuj ocr skan znak wodny zaczernij ukryj dane podpis hasło",
-        "en": "merge combine join split pdf edit text delete pages rotate shrink compress ocr scan watermark redact hide data signature password"
+        "pl": "połącz scal złącz podziel rozdziel pdf edytuj zmień tekst usuń strony obróć zmniejsz kompresuj ocr skan znak wodny zaczernij ukryj dane podpis hasło word docx zamień na worda porównaj różnice",
+        "en": "merge combine join split pdf edit text delete pages rotate shrink compress ocr scan watermark redact hide data signature password word docx convert to word compare differences"
       },
       "guide": "https://pakersoft.com/pomoc/?app=pdf-editor",
       "repo": "jkusa87-art/PDF-Editor-by-Paker",

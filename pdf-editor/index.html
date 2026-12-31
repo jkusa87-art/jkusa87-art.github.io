@@ -331,6 +331,19 @@
   </form>
 </dialog>
 
+<dialog id="dlgCompare" class="cmp">
+  <div class="cmp-bar">
+    <b data-l="xCmp"></b><span id="cmpCount"></span>
+    <button type="button" id="cmpPrev" class="icon" data-t="xCmpPrev"><svg><use href="#i-prev"/></svg></button><button type="button" id="cmpNext" class="icon" data-t="xCmpNext"><svg><use href="#i-next"/></svg></button>
+    <button type="button" id="cmpOut" class="icon" data-t="zoomOut"><svg><use href="#i-minus"/></svg></button><button type="button" id="cmpIn" class="icon" data-t="zoomIn"><svg><use href="#i-plus"/></svg></button>
+    <button type="button" id="cmpSave" data-t="xCmpSave"><svg><use href="#i-save"/></svg><span data-l="xCmpSave"></span></button>
+    <button type="button" id="cmpClose" class="icon" data-t="close"><svg><use href="#i-close"/></svg></button>
+  </div>
+  <div id="cmpNow"></div>
+  <div class="cmp-body"><div id="cmpList"></div><div id="cmpA" class="cmp-pane" tabindex="0"></div><div id="cmpB" class="cmp-pane" tabindex="0"></div></div>
+  <div id="cmpNote" class="muted small" hidden></div>
+</dialog>
+
 <dialog id="dlgCompress" class="dlg">
   <form method="dialog">
     <h3 data-l="compressTitle"></h3>

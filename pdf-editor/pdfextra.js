@@ -8,7 +8,7 @@ const MM = 72 / 25.4;
 /** Rozmiary kartek w punktach (pionowo). */
 export const SHEETS = { a3: [841.89, 1190.55], a4: [595.28, 841.89], a5: [419.53, 595.28], letter: [612, 792], legal: [612, 1008] };
 
-function frame(page) {
+export function frame(page) {
   const b = page.getCropBox(), rot = ((page.getRotation().angle % 360) + 360) % 360;
   return { x: b.x, y: b.y, w: b.width, h: b.height, rot, vw: rot % 180 ? b.height : b.width, vh: rot % 180 ? b.width : b.height };
 }

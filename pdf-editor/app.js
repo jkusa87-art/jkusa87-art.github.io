@@ -423,7 +423,18 @@ function closeDocument(silent = false) {
   if (!silent) updateTitle();
 }
 
+let pickWait = null, pickEnd = 0; // plik wybierany dla narzędzia (porównanie), a nie do dołączenia
+function pickFile() {
+  return new Promise(resolve => {
+    pickWait = resolve;
+    if (host.connected) return host.send({ cmd: "open", add: true });
+    const i = document.createElement("input"); i.type = "file"; i.accept = "application/pdf,.pdf,image/*";
+    i.onchange = async () => { const [f] = await filesFromInput([...i.files]); if (f) resolve(f); };
+    i.click();
+  });
+}
 function openFileDialog(add = false) {
+  pickWait = null;
   if (host.connected) host.send({ cmd: "open", add });
   else (add ? $("addInput") : $("fileInput")).click();
 }
@@ -1275,6 +1286,24 @@ const toolsDialog = initTools({
   hasOverlays: () => pages.some(p => p.ov?.length),
   renderPage: renderPageCanvas, editIO: () => edit.editIO(), textPng: watermarkPng,
   setPages(list) { pushUndo(); pages = list; render(); },
+  pickFile, dropPick() { pickWait = null; }, buildDoc: () => buildDoc(), loadLib: ops.loadLib, saveCopy, pdfName: ops.pdfName, fileName: () => doc.name || baseName(),
+  /** Drugi plik do porównania: zdjęcie zamienia na PDF, o hasło pyta. */
+  async asPdf(f) {
+    let data = f.data;
+    if (!ops.isPdf(data)) { let kind = ops.imageKind(data); if (!kind) { data = await toPng(data); kind = "png"; } data = await ops.imageToPdf(data, kind, settings.imagePage); }
+    const r = await openPdfjs(data, f.name); if (!r) return null;
+    await r.pdf.loadingTask.destroy();
+    return { name: f.name, data, password: r.password };
+  },
+  openBytes: bytes => pdfjsLib.getDocument({ data: bytes.slice(), cMapUrl: BASE + "cmaps/", cMapPacked: true, standardFontDataUrl: BASE + "standard_fonts/", wasmUrl: BASE + "wasm/", iccUrl: BASE + "iccs/", isEvalSupported: false }).promise,
+  /** Szerokość tekstu (w wielkościach pisma) w czcionkach o wymiarach Ariala, Timesa i Couriera. */
+  async measure() {
+    const fam = { "Arial": "sans", "Times New Roman": "serif", "Courier New": "mono" }, c = document.createElement("canvas").getContext("2d");
+    for (const f of Object.values(fam)) for (const b of [0, 1]) for (const i of [0, 1]) await edit.ensureFace(f, b, i);
+    return (text, name, bold, ital) => { c.font = `${ital ? "italic " : ""}${bold ? 700 : 400} 100px ${edit.FAMILY[fam[name] || "sans"]}`; return c.measureText(text).width / 100; };
+  },
+  /** Tekst ze skanu: bloki Tesseracta. */
+  ocr: (canvas, i, n) => { $("loading").querySelector("span").textContent = t("ocrPage").replace("{i}", i).replace("{n}", n) + " " + t("ocrBusy"); return editor.recognize(canvas); },
   /** Zastępuje dokument nowym, złożonym przez fn (np. kilka stron na kartce). */
   async replaceBuilt(fn) {
     const d = await buildDoc();
@@ -1724,6 +1753,8 @@ host.on("load", async m => {
   }
   const f = { name: m.name, path: m.path || "", data };
   const add = !!m.add;
+  if (add && pickWait) { pickWait(f); pickWait = null; pickEnd = Date.now() + 3000; return; }
+  if (add && Date.now() < pickEnd) return; // zaznaczono kilka plików, a potrzebny jest jeden
   if (!incoming || incoming.add !== add) {
     incoming = { add, files: [] };
     setTimeout(() => { const b = incoming; incoming = null; openFiles(b.files, { add: b.add }); }, 150);
@@ -1817,3 +1848,5 @@ function setBarPos(pos) {
 $("btnBarPos").onclick = () => setBarPos(settings.barPos === "right" ? "top" : "right");
 $("setBarPos").onchange = e => setBarPos(e.target.value);
 applyBarPos();
+/* Okno programu: menu pod prawym przyciskiem (Wklej) tylko w polach tekstowych. */
+if (window.external && window.external.sendMessage) window.addEventListener('contextmenu', (e) => { const t = e.target; if (!(t && t.closest && t.closest('input,textarea,[contenteditable="true"]'))) e.preventDefault(); });

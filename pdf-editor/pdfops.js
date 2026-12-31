@@ -5,6 +5,7 @@ import {
 } from "./lib/pdf-lib.esm.min.js";
 
 export { PDFDocument };
+export const pdfName = s => PDFName.of(s);
 
 const INHERITABLE = ["Resources", "MediaBox", "CropBox", "Rotate"];
 const N = s => PDFName.of(s);
