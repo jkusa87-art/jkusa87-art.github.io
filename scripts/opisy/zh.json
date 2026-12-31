@@ -181,7 +181,14 @@
 "The factory home screen stays on the TV, so you can always go back.": "出厂主屏幕保留在电视上，因此您可以随时返回。",
 "Quick file scan on Windows and quarantine for suspicious files.": "在 Windows 上快速扫描文件并检疫可疑文件。",
 "Checks suspicious messages, also in the browser.": "检查可疑消息，也在浏览器中。",
+"Separate hours and a daily limit for each day of the week, with a warning 15, 5 and 1 minute before the end.": "单独的小时和每周的每一天的每日限制，与警告15,5和1分钟前结束。",
+"When time is up, the sign-in screen returns, while open programs and unsaved work are kept.": "时间到期后，登录屏幕将返回，而打开的程序和未保存的工作将保留。",
+"Blocks games and programs or gives them their own limit. Renaming the file usually does not help.": "阻止游戏和程序或给他们自己的限制。重命名文件通常没有帮助。",
+"Blocks chosen websites, AI chats and 18+ content on the child's account only.": "仅在孩子的帐户上阻止选定的网站、AI 聊天和 18+ 内容。",
+"The report shows which programs the child used and for how long over the last 30 days.": "该报告显示孩子在过去 30 天中使用了哪些程序以及使用时间长短。",
 "It works alongside your antivirus and does not replace it.": "它与您的防病毒软件一起工作，而不是取而代之。",
+"The child needs their own standard Windows account, and the parent account needs a password.": "孩子需要自己的标准 Windows 帐户，父母帐户需要密码。",
+"A VPN can bypass website blocking, and Windows safe mode bypasses all control.": "VPN 可以绕过网站封锁，Windows 安全模式绕过所有控制。",
 "Copies photos, videos, recordings and documents from Android by cable, and photos and videos from iPhone.": "通过电缆从 Android 复制照片、视频、录音和文档，并从 iPhone 复制照片和视频。",
 "Backs up and restores texts, call history, contacts and WhatsApp chats.": "备份和恢复文本，通话记录，联系人和WhatsApp聊天.",
 "The next backup only adds new and changed files.": "下一次备份仅添加新的和更改的文件。",
@@ -332,12 +339,5 @@
 "Records measurements and marks what differs from a good board.": "记录测量和标记什么不同于一个良好的板.",
 "Guides you through a repair step by step: what to measure and what the result means.": "逐步指导您完成维修：测量什么以及结果意味着什么。",
 "Searches your own library of schematics from a folder or GitHub.": "从文件夹或 GitHub 搜索您自己的原理图库。",
-"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "内置目录只包含开放许可项目。加密的 FZ 和 XZZ 文件需要您自己的密钥。",
-"Separate hours and a daily limit for each day of the week, with a warning 15, 5 and 1 minute before the end.": "单独的小时和每周的每一天的每日限制，与警告15,5和1分钟前结束。",
-"When time is up, the sign-in screen returns, while open programs and unsaved work are kept.": "时间到期后，登录屏幕将返回，而打开的程序和未保存的工作将保留。",
-"Blocks games and programs or gives them their own limit. Renaming the file usually does not help.": "阻止游戏和程序或给他们自己的限制。重命名文件通常没有帮助。",
-"Blocks chosen websites, AI chats and 18+ content on the child's account only.": "仅在孩子的帐户上阻止选定的网站、AI 聊天和 18+ 内容。",
-"The report shows which programs the child used and for how long over the last 30 days.": "该报告显示孩子在过去 30 天中使用了哪些程序以及使用时间长短。",
-"The child needs their own standard Windows account, and the parent account needs a password.": "孩子需要自己的标准 Windows 帐户，父母帐户需要密码。",
-"A VPN can bypass website blocking, and Windows safe mode bypasses all control.": "VPN 可以绕过网站封锁，Windows 安全模式绕过所有控制。"
+"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "内置目录只包含开放许可项目。加密的 FZ 和 XZZ 文件需要您自己的密钥。"
 }

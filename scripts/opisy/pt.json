@@ -181,7 +181,14 @@
 "The factory home screen stays on the TV, so you can always go back.": "A tela inicial de fábrica permanece na TV, para que você possa sempre voltar.",
 "Quick file scan on Windows and quarantine for suspicious files.": "Verificação rápida de arquivos no Windows e quarentena de arquivos suspeitos.",
 "Checks suspicious messages, also in the browser.": "Verifica mensagens suspeitas, também no navegador.",
+"Separate hours and a daily limit for each day of the week, with a warning 15, 5 and 1 minute before the end.": "Horas separadas e um limite diário para cada dia da semana, com um aviso 15, 5 e 1 minuto antes do fim.",
+"When time is up, the sign-in screen returns, while open programs and unsaved work are kept.": "Quando o tempo terminar, a tela de login retorna, enquanto os programas abertos e o trabalho não salvo são mantidos.",
+"Blocks games and programs or gives them their own limit. Renaming the file usually does not help.": "Bloqueia jogos e programas ou dá-lhes o seu próprio limite. Mudar o nome do arquivo geralmente não ajuda.",
+"Blocks chosen websites, AI chats and 18+ content on the child's account only.": "Bloqueia sites escolhidos, chats de IA e conteúdo 18+ somente na conta da criança.",
+"The report shows which programs the child used and for how long over the last 30 days.": "O relatório mostra quais programas a criança usou e por quanto tempo nos últimos 30 dias.",
 "It works alongside your antivirus and does not replace it.": "Ele funciona ao lado do seu antivírus e não o substitui.",
+"The child needs their own standard Windows account, and the parent account needs a password.": "A criança precisa de sua própria conta padrão do Windows e a conta dos pais precisa de uma senha.",
+"A VPN can bypass website blocking, and Windows safe mode bypasses all control.": "Uma VPN pode ignorar o bloqueio de sites, e o modo de segurança do Windows ignora todo o controle.",
 "Copies photos, videos, recordings and documents from Android by cable, and photos and videos from iPhone.": "Copia fotos, vídeos, gravações e documentos do Android por cabo, e fotos e vídeos do iPhone.",
 "Backs up and restores texts, call history, contacts and WhatsApp chats.": "Faz backup e restaura textos, histórico de chamadas, contatos e bate-papos do WhatsApp.",
 "The next backup only adds new and changed files.": "O próximo backup só adiciona arquivos novos e alterados.",
@@ -332,12 +339,5 @@
 "Records measurements and marks what differs from a good board.": "Registra medições e marca o que difere de uma boa placa.",
 "Guides you through a repair step by step: what to measure and what the result means.": "Guia você através de um reparo passo a passo: o que medir e o que o resultado significa.",
 "Searches your own library of schematics from a folder or GitHub.": "Pesquisa sua própria biblioteca de esquemas de uma pasta ou GitHub.",
-"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "O catálogo incorporado tem apenas projetos de licença aberta. Arquivos criptografados FZ e XZZ precisam de sua própria chave.",
-"Separate hours and a daily limit for each day of the week, with a warning 15, 5 and 1 minute before the end.": "Horas separadas e um limite diário para cada dia da semana, com um aviso 15, 5 e 1 minuto antes do fim.",
-"When time is up, the sign-in screen returns, while open programs and unsaved work are kept.": "Quando o tempo terminar, a tela de login retorna, enquanto os programas abertos e o trabalho não salvo são mantidos.",
-"Blocks games and programs or gives them their own limit. Renaming the file usually does not help.": "Bloqueia jogos e programas ou dá-lhes o seu próprio limite. Mudar o nome do arquivo geralmente não ajuda.",
-"Blocks chosen websites, AI chats and 18+ content on the child's account only.": "Bloqueia sites escolhidos, chats de IA e conteúdo 18+ somente na conta da criança.",
-"The report shows which programs the child used and for how long over the last 30 days.": "O relatório mostra quais programas a criança usou e por quanto tempo nos últimos 30 dias.",
-"The child needs their own standard Windows account, and the parent account needs a password.": "A criança precisa de sua própria conta padrão do Windows e a conta dos pais precisa de uma senha.",
-"A VPN can bypass website blocking, and Windows safe mode bypasses all control.": "Uma VPN pode ignorar o bloqueio de sites, e o modo de segurança do Windows ignora todo o controle."
+"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "O catálogo incorporado tem apenas projetos de licença aberta. Arquivos criptografados FZ e XZZ precisam de sua própria chave."
 }

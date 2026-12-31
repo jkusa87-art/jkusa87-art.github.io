@@ -181,7 +181,14 @@
 "The factory home screen stays on the TV, so you can always go back.": "L'écran d'accueil d'usine reste sur le téléviseur, vous pouvez donc toujours revenir en arrière.",
 "Quick file scan on Windows and quarantine for suspicious files.": "Analyse rapide des fichiers sous Windows et mise en quarantaine des fichiers suspects.",
 "Checks suspicious messages, also in the browser.": "Vérifie les messages suspects, également dans le navigateur.",
+"Separate hours and a daily limit for each day of the week, with a warning 15, 5 and 1 minute before the end.": "Des heures séparées et une limite quotidienne pour chaque jour de la semaine, avec un avertissement 15, 5 et 1 minute avant la fin.",
+"When time is up, the sign-in screen returns, while open programs and unsaved work are kept.": "Lorsque le temps est écoulé, l'écran de connexion revient, tandis que les programmes ouverts et le travail non enregistré sont conservés.",
+"Blocks games and programs or gives them their own limit. Renaming the file usually does not help.": "Bloque les jeux et les programmes ou leur donne leur propre limite. Renommer le fichier n'aide généralement pas.",
+"Blocks chosen websites, AI chats and 18+ content on the child's account only.": "Bloque les sites Web choisis, les chats AI et le contenu 18+ sur le compte de l'enfant uniquement.",
+"The report shows which programs the child used and for how long over the last 30 days.": "Le rapport indique quels programmes l'enfant a utilisés et pendant combien de temps au cours des 30 derniers jours.",
 "It works alongside your antivirus and does not replace it.": "Il fonctionne aux côtés de votre antivirus et ne le remplace pas.",
+"The child needs their own standard Windows account, and the parent account needs a password.": "L'enfant a besoin de son propre compte Windows standard, et le compte parent a besoin d'un mot de passe.",
+"A VPN can bypass website blocking, and Windows safe mode bypasses all control.": "Un VPN peut contourner le blocage des sites Web, et le mode sans échec de Windows contourne tout contrôle.",
 "Copies photos, videos, recordings and documents from Android by cable, and photos and videos from iPhone.": "Copie des photos, des vidéos, des enregistrements et des documents depuis Android par câble, et des photos et des vidéos depuis iPhone.",
 "Backs up and restores texts, call history, contacts and WhatsApp chats.": "Sauvegarde et restaure les textes, l'historique des appels, les contacts et les conversations WhatsApp.",
 "The next backup only adds new and changed files.": "La prochaine sauvegarde ajoute uniquement les fichiers nouveaux et modifiés.",
@@ -332,12 +339,5 @@
 "Records measurements and marks what differs from a good board.": "Enregistre les mesures et marque ce qui diffère d'une bonne planche.",
 "Guides you through a repair step by step: what to measure and what the result means.": "Vous guide à travers une réparation étape par étape: ce qu'il faut mesurer et ce que le résultat signifie.",
 "Searches your own library of schematics from a folder or GitHub.": "Recherche dans votre propre bibliothèque de schémas à partir d'un dossier ou de GitHub.",
-"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "Le catalogue intégré ne contient que des projets sous licence ouverte. Les fichiers cryptés FZ et XZZ ont besoin de votre propre clé.",
-"Separate hours and a daily limit for each day of the week, with a warning 15, 5 and 1 minute before the end.": "Des heures séparées et une limite quotidienne pour chaque jour de la semaine, avec un avertissement 15, 5 et 1 minute avant la fin.",
-"When time is up, the sign-in screen returns, while open programs and unsaved work are kept.": "Lorsque le temps est écoulé, l'écran de connexion revient, tandis que les programmes ouverts et le travail non enregistré sont conservés.",
-"Blocks games and programs or gives them their own limit. Renaming the file usually does not help.": "Bloque les jeux et les programmes ou leur donne leur propre limite. Renommer le fichier n'aide généralement pas.",
-"Blocks chosen websites, AI chats and 18+ content on the child's account only.": "Bloque les sites Web choisis, les chats AI et le contenu 18+ sur le compte de l'enfant uniquement.",
-"The report shows which programs the child used and for how long over the last 30 days.": "Le rapport indique quels programmes l'enfant a utilisés et pendant combien de temps au cours des 30 derniers jours.",
-"The child needs their own standard Windows account, and the parent account needs a password.": "L'enfant a besoin de son propre compte Windows standard, et le compte parent a besoin d'un mot de passe.",
-"A VPN can bypass website blocking, and Windows safe mode bypasses all control.": "Un VPN peut contourner le blocage des sites Web, et le mode sans échec de Windows contourne tout contrôle."
+"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "Le catalogue intégré ne contient que des projets sous licence ouverte. Les fichiers cryptés FZ et XZZ ont besoin de votre propre clé."
 }

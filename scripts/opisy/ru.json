@@ -181,7 +181,14 @@
 "The factory home screen stays on the TV, so you can always go back.": "Фабричный домашний экран остается на телевизоре, так что вы всегда можете вернуться.",
 "Quick file scan on Windows and quarantine for suspicious files.": "Быстрое сканирование файлов на Windows и карантин на подозрительные файлы.",
 "Checks suspicious messages, also in the browser.": "Проверяет подозрительные сообщения, также в браузере.",
+"Separate hours and a daily limit for each day of the week, with a warning 15, 5 and 1 minute before the end.": "Отдельные часы и ежедневный лимит для каждого дня недели с предупреждением за 15, 5 и 1 минуту до окончания.",
+"When time is up, the sign-in screen returns, while open programs and unsaved work are kept.": "Когда время заканчивается, экран входа возвращается, а открытые программы и несохраненная работа сохраняются.",
+"Blocks games and programs or gives them their own limit. Renaming the file usually does not help.": "Блокирует игры и программы или дает им свой собственный лимит. Переименование файла обычно не помогает.",
+"Blocks chosen websites, AI chats and 18+ content on the child's account only.": "Блокирует выбранные веб-сайты, AI чаты и 18+ контент только на учетной записи ребенка.",
+"The report shows which programs the child used and for how long over the last 30 days.": "Отчет показывает, какие программы использовал ребенок и как долго за последние 30 дней.",
 "It works alongside your antivirus and does not replace it.": "Он работает вместе с вашим антивирусом и не заменяет его.",
+"The child needs their own standard Windows account, and the parent account needs a password.": "Ребенок должен иметь собственную стандартную учетную запись Windows, а родительская учетная запись должна иметь пароль.",
+"A VPN can bypass website blocking, and Windows safe mode bypasses all control.": "VPN может обойти блокировку веб-сайтов, а безопасный режим Windows обходит весь контроль.",
 "Copies photos, videos, recordings and documents from Android by cable, and photos and videos from iPhone.": "Копирует фотографии, видео, записи и документы с Android по кабелю, а также фотографии и видео с iPhone.",
 "Backs up and restores texts, call history, contacts and WhatsApp chats.": "Резервное копирование и восстановление текстов, история звонков, контакты и чаты WhatsApp.",
 "The next backup only adds new and changed files.": "Следующая резервная копия добавляет только новые и измененные файлы.",
@@ -332,12 +339,5 @@
 "Records measurements and marks what differs from a good board.": "Записывает измерения и отмечает, что отличает хорошую доску.",
 "Guides you through a repair step by step: what to measure and what the result means.": "Пошаговое руководство по ремонту: что нужно измерить и что означает полученный результат.",
 "Searches your own library of schematics from a folder or GitHub.": "Поиск вашей собственной библиотеки схем из папки или GitHub.",
-"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "Встроенный каталог содержит только проекты с открытой лицензией. Зашифрованные файлы FZ и XZZ требуют вашего собственного ключа.",
-"Separate hours and a daily limit for each day of the week, with a warning 15, 5 and 1 minute before the end.": "Отдельные часы и ежедневный лимит для каждого дня недели с предупреждением за 15, 5 и 1 минуту до окончания.",
-"When time is up, the sign-in screen returns, while open programs and unsaved work are kept.": "Когда время заканчивается, экран входа возвращается, а открытые программы и несохраненная работа сохраняются.",
-"Blocks games and programs or gives them their own limit. Renaming the file usually does not help.": "Блокирует игры и программы или дает им свой собственный лимит. Переименование файла обычно не помогает.",
-"Blocks chosen websites, AI chats and 18+ content on the child's account only.": "Блокирует выбранные веб-сайты, AI чаты и 18+ контент только на учетной записи ребенка.",
-"The report shows which programs the child used and for how long over the last 30 days.": "Отчет показывает, какие программы использовал ребенок и как долго за последние 30 дней.",
-"The child needs their own standard Windows account, and the parent account needs a password.": "Ребенок должен иметь собственную стандартную учетную запись Windows, а родительская учетная запись должна иметь пароль.",
-"A VPN can bypass website blocking, and Windows safe mode bypasses all control.": "VPN может обойти блокировку веб-сайтов, а безопасный режим Windows обходит весь контроль."
+"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "Встроенный каталог содержит только проекты с открытой лицензией. Зашифрованные файлы FZ и XZZ требуют вашего собственного ключа."
 }
