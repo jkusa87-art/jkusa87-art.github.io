@@ -279,9 +279,9 @@
    }
   },
   "printer-service": {
-   "version": "0.17.2",
+   "version": "0.17.3",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Printer-Service-by-Paker/releases/download/v0.17.2/PrinterService-Windows.exe"
+    "windows": "https://github.com/jkusa87-art/Printer-Service-by-Paker/releases/download/v0.17.3/PrinterService-Windows.exe"
    }
   },
   "qr": {
