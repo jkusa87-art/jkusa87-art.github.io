@@ -2,19 +2,19 @@
  "format": 1,
  "apps": {
   "audio-discs": {
-   "version": "1.7.20",
+   "version": "1.7.21",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Audio-Discs-by-Paker/releases/download/v1.7.20/Audio-Discs-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Audio-Discs-by-Paker/releases/download/v1.7.20/Audio-Discs-Android.apk"
+    "windows": "https://github.com/jkusa87-art/Audio-Discs-by-Paker/releases/download/v1.7.21/Audio-Discs-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Audio-Discs-by-Paker/releases/download/v1.7.21/Audio-Discs-Android.apk"
    }
   },
   "backup": {
-   "version": "0.1.21",
+   "version": "0.1.22",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Backup-by-Paker/releases/download/v0.1.21/Backup-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Backup-by-Paker/releases/download/v0.1.21/Backup-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Backup-by-Paker/releases/download/v0.1.21/Backup-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Backup-by-Paker/releases/download/v0.1.21/Backup-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Backup-by-Paker/releases/download/v0.1.22/Backup-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Backup-by-Paker/releases/download/v0.1.22/Backup-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Backup-by-Paker/releases/download/v0.1.22/Backup-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Backup-by-Paker/releases/download/v0.1.22/Backup-Linux.AppImage"
    }
   },
   "battery-info": {
@@ -50,10 +50,10 @@
    }
   },
   "clouds": {
-   "version": "0.9.3",
+   "version": "0.9.4",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Clouds-by-Paker/releases/download/v0.9.3/Clouds-Windows.exe",
-    "linux": "https://github.com/jkusa87-art/Clouds-by-Paker/releases/download/v0.9.3/Clouds-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/Clouds-by-Paker/releases/download/v0.9.4/Clouds-Windows.exe",
+    "linux": "https://github.com/jkusa87-art/Clouds-by-Paker/releases/download/v0.9.4/Clouds-Linux.AppImage"
    }
   },
   "debloat-pro": {
@@ -71,17 +71,17 @@
    }
   },
   "downloads": {
-   "version": "0.7.7",
+   "version": "0.7.8",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Downloads-by-Paker/releases/download/v0.7.7/Downloads-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Downloads-by-Paker/releases/download/v0.7.7/Downloads-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Downloads-by-Paker/releases/download/v0.7.7/Downloads-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/Downloads-by-Paker/releases/download/v0.7.8/Downloads-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Downloads-by-Paker/releases/download/v0.7.8/Downloads-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Downloads-by-Paker/releases/download/v0.7.8/Downloads-Linux.AppImage"
    }
   },
   "drivers": {
-   "version": "0.3.15",
+   "version": "0.3.16",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Drivers-by-Paker/releases/download/v0.3.15/Drivers-Windows.exe"
+    "windows": "https://github.com/jkusa87-art/Drivers-by-Paker/releases/download/v0.3.16/Drivers-Windows.exe"
    }
   },
   "file-manager-ai": {
@@ -351,9 +351,9 @@
    }
   },
   "system-repair": {
-   "version": "0.4.2",
+   "version": "0.4.3",
    "files": {
-    "windows": "https://github.com/jkusa87-art/System-Repair-by-Paker/releases/download/v0.4.2/SystemRepair-Windows.exe"
+    "windows": "https://github.com/jkusa87-art/System-Repair-by-Paker/releases/download/v0.4.3/SystemRepair-Windows.exe"
    }
   },
   "taskbar": {
