@@ -126,6 +126,7 @@
 "Six themes. The Fairy or Paker can stand on the bar and dance to music.": "Шесть тем. Фея или Пакер могут стоять на баре и танцевать под музыку.",
 "A note and a timer in the day panel. The timer also counts down on the bar.": "Заметка и таймер в панели дня. Таймер также отсчитывает назад на баре.",
 "Hardware status: processor, memory, drive and battery.": "Состояние оборудования: процессор, память, диск и батарея.",
+"Clipboard history on Win+V: recently copied texts and images, pasted with one click. You turn it on in the settings.": "Журнал буфера обмена по Win+V: недавно скопированные тексты и изображения, вставка одним щелчком. Включается в настройках.",
 "The menu and the taskbar share the theme, color, mode and language.": "У меню и панели общие тема, цвет, режим и язык.",
 "It does not change system files. Close it and the normal Windows menu is back at once.": "Он не изменяет системные файлы. Закройте его и обычно меню Windows возвращается сразу.",
 "It does not change system files. The Windows taskbar returns when you close it, even after a crash.": "Он не изменяет системные файлы. Панель задач Windows возвращается при ее закрытии, даже после сбоя.",
@@ -337,8 +338,5 @@
 "Blocks chosen websites, AI chats and 18+ content on the child's account only.": "Блокирует выбранные веб-сайты, AI чаты и 18+ контент только на учетной записи ребенка.",
 "The report shows which programs the child used and for how long over the last 30 days.": "Отчет показывает, какие программы использовал ребенок и как долго за последние 30 дней.",
 "The child needs their own standard Windows account, and the parent account needs a password.": "Ребенок должен иметь собственную стандартную учетную запись Windows, а родительская учетная запись должна иметь пароль.",
-"A VPN can bypass website blocking, and Windows safe mode bypasses all control.": "VPN может обойти блокировку веб-сайтов, а безопасный режим Windows обходит весь контроль.",
-"Clipboard history on Win+V: recently copied texts and images, pasted with one click. You turn it on in the settings.": "Журнал буфера обмена по Win+V: недавно скопированные тексты и изображения, вставка одним щелчком. Включается в настройках.",
-"A bar on every monitor or only on the main one. Panels open where you click.": "Панель на каждом мониторе или только на главном. Окошки открываются там, где вы щёлкнете.",
-"Program icons next to the clock are only on the main screen.": "Значки программ у часов есть только на главном экране."
+"A VPN can bypass website blocking, and Windows safe mode bypasses all control.": "VPN может обойти блокировку веб-сайтов, а безопасный режим Windows обходит весь контроль."
 }

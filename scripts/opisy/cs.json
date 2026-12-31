@@ -126,6 +126,7 @@
 "Six themes. The Fairy or Paker can stand on the bar and dance to music.": "Šest témat. Víla nebo Paker může stát na baru a tančit na hudbu.",
 "A note and a timer in the day panel. The timer also counts down on the bar.": "Poznámka a časovač v denním panelu. Časovač také odpočítává na liště.",
 "Hardware status: processor, memory, drive and battery.": "Stav hardwaru: procesor, paměť, disk a baterie.",
+"Clipboard history on Win+V: recently copied texts and images, pasted with one click. You turn it on in the settings.": "Historie schránky pod Win+V: naposledy zkopírované texty a obrázky, vložené jedním kliknutím. Zapnete ji v nastavení.",
 "The menu and the taskbar share the theme, color, mode and language.": "Nabídka a panel mají společný motiv, barvu, režim a jazyk.",
 "It does not change system files. Close it and the normal Windows menu is back at once.": "To nemění systémové soubory. Zavřete ji a normální menu Windows je zpět hned.",
 "It does not change system files. The Windows taskbar returns when you close it, even after a crash.": "To nemění systémové soubory. Hlavní panel systému Windows se vrátí, když jej zavřete, a to i po havárii.",
@@ -337,8 +338,5 @@
 "Blocks chosen websites, AI chats and 18+ content on the child's account only.": "Blokuje vybrané webové stránky, chaty s umělou inteligencí a obsah 18+ pouze na dětském účtu.",
 "The report shows which programs the child used and for how long over the last 30 days.": "Zpráva ukazuje, které programy dítě používalo a jak dlouho během posledních 30 dnů.",
 "The child needs their own standard Windows account, and the parent account needs a password.": "Dítě potřebuje svůj vlastní standardní účet systému Windows a rodičovský účet potřebuje heslo.",
-"A VPN can bypass website blocking, and Windows safe mode bypasses all control.": "VPN může obejít blokování webových stránek a nouzový režim Windows obchází veškerou kontrolu.",
-"Clipboard history on Win+V: recently copied texts and images, pasted with one click. You turn it on in the settings.": "Historie schránky pod Win+V: naposledy zkopírované texty a obrázky, vložené jedním kliknutím. Zapnete ji v nastavení.",
-"A bar on every monitor or only on the main one. Panels open where you click.": "Panel na každém monitoru, nebo jen na hlavním. Okénka se otevírají tam, kde kliknete.",
-"Program icons next to the clock are only on the main screen.": "Ikony programů u hodin jsou jen na hlavní obrazovce."
+"A VPN can bypass website blocking, and Windows safe mode bypasses all control.": "VPN může obejít blokování webových stránek a nouzový režim Windows obchází veškerou kontrolu."
 }

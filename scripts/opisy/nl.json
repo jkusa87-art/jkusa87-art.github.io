@@ -126,6 +126,7 @@
 "Six themes. The Fairy or Paker can stand on the bar and dance to music.": "Zes thema's. De Fairy of Paker kan op de bar staan en dansen op muziek.",
 "A note and a timer in the day panel. The timer also counts down on the bar.": "Een notitie en een timer in het dagpaneel. De timer telt ook af op de balk.",
 "Hardware status: processor, memory, drive and battery.": "Hardwarestatus: processor, geheugen, schijf en batterij.",
+"Clipboard history on Win+V: recently copied texts and images, pasted with one click. You turn it on in the settings.": "Klembordgeschiedenis met Win+V: onlangs gekopieerde teksten en afbeeldingen, met één klik geplakt. Je schakelt het in bij de instellingen.",
 "The menu and the taskbar share the theme, color, mode and language.": "Menu en taakbalk delen thema, kleur, modus en taal.",
 "It does not change system files. Close it and the normal Windows menu is back at once.": "Het verandert geen systeembestanden. Sluit het en het normale Windows-menu is meteen terug.",
 "It does not change system files. The Windows taskbar returns when you close it, even after a crash.": "Het verandert geen systeembestanden. De Windows-taakbalk keert terug wanneer u deze sluit, zelfs na een crash.",
@@ -337,8 +338,5 @@
 "Blocks chosen websites, AI chats and 18+ content on the child's account only.": "Blokkeert geselecteerde websites, AI-chats en 18+-inhoud alleen op het account van het kind.",
 "The report shows which programs the child used and for how long over the last 30 days.": "Het rapport toont welke programma's het kind heeft gebruikt en hoe lang in de afgelopen 30 dagen.",
 "The child needs their own standard Windows account, and the parent account needs a password.": "Het kind heeft zijn eigen standaard Windows-account nodig en het ouderaccount heeft een wachtwoord nodig.",
-"A VPN can bypass website blocking, and Windows safe mode bypasses all control.": "Een VPN kan het blokkeren van websites omzeilen en de veilige modus van Windows omzeilt alle controle.",
-"Clipboard history on Win+V: recently copied texts and images, pasted with one click. You turn it on in the settings.": "Klembordgeschiedenis met Win+V: onlangs gekopieerde teksten en afbeeldingen, met één klik geplakt. Je schakelt het in bij de instellingen.",
-"A bar on every monitor or only on the main one. Panels open where you click.": "Een balk op elke monitor of alleen op de hoofdmonitor. Panelen openen waar je klikt.",
-"Program icons next to the clock are only on the main screen.": "Programmapictogrammen naast de klok staan alleen op het hoofdscherm."
+"A VPN can bypass website blocking, and Windows safe mode bypasses all control.": "Een VPN kan het blokkeren van websites omzeilen en de veilige modus van Windows omzeilt alle controle."
 }

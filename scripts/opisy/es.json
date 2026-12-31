@@ -126,6 +126,7 @@
 "Six themes. The Fairy or Paker can stand on the bar and dance to music.": "Seis temas. El Hada o Paker puede pararse en la barra y bailar al ritmo de la música.",
 "A note and a timer in the day panel. The timer also counts down on the bar.": "Una nota y un temporizador en el panel del día. El temporizador también cuenta hacia abajo en la barra.",
 "Hardware status: processor, memory, drive and battery.": "Estado del hardware: procesador, memoria, unidad y batería.",
+"Clipboard history on Win+V: recently copied texts and images, pasted with one click. You turn it on in the settings.": "Historial del portapapeles con Win+V: textos e imágenes copiados recientemente, pegados con un clic. Se activa en los ajustes.",
 "The menu and the taskbar share the theme, color, mode and language.": "El menú y la barra comparten tema, color, modo e idioma.",
 "It does not change system files. Close it and the normal Windows menu is back at once.": "No cambia los archivos del sistema. Ciérralo y el menú normal de Windows volverá de inmediato.",
 "It does not change system files. The Windows taskbar returns when you close it, even after a crash.": "No cambia los archivos del sistema. La barra de tareas de Windows vuelve al cerrarla, incluso después de un bloqueo.",
@@ -337,8 +338,5 @@
 "Blocks chosen websites, AI chats and 18+ content on the child's account only.": "Bloquea sitios web seleccionados, chats de IA y contenido para mayores de 18 años solo en la cuenta del niño.",
 "The report shows which programs the child used and for how long over the last 30 days.": "El informe muestra qué programas ha utilizado el niño y durante cuánto tiempo en los últimos 30 días.",
 "The child needs their own standard Windows account, and the parent account needs a password.": "El niño necesita su propia cuenta estándar de Windows, y la cuenta del padre necesita una contraseña.",
-"A VPN can bypass website blocking, and Windows safe mode bypasses all control.": "Una VPN puede evitar el bloqueo de sitios web, y el modo seguro de Windows evita todo control.",
-"Clipboard history on Win+V: recently copied texts and images, pasted with one click. You turn it on in the settings.": "Historial del portapapeles con Win+V: textos e imágenes copiados recientemente, pegados con un clic. Se activa en los ajustes.",
-"A bar on every monitor or only on the main one. Panels open where you click.": "Una barra en cada monitor o solo en el principal. Los paneles se abren donde haces clic.",
-"Program icons next to the clock are only on the main screen.": "Los iconos de programas junto al reloj están solo en la pantalla principal."
+"A VPN can bypass website blocking, and Windows safe mode bypasses all control.": "Una VPN puede evitar el bloqueo de sitios web, y el modo seguro de Windows evita todo control."
 }
