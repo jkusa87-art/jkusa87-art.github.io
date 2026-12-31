@@ -33,6 +33,10 @@ class AuditTests(unittest.TestCase):
         repo="jkusa87-art/New-by-Paker"
         release={**RELEASE,"assets":[{**ASSET,"browser_download_url":ASSET["browser_download_url"].replace(REPO,repo)}]}
         self.assertEqual(discover({"format":1,"apps":[]},[repo],lambda _:release)[0]["status"],"unregistered public installer")
+    def test_discovery_merged_programs(self):
+        repo = "jkusa87-art/Taskbar-by-Paker"; release = {**RELEASE, "assets": [{**RELEASE["assets"][0], "browser_download_url": RELEASE["assets"][0]["browser_download_url"].replace(REPO, repo)}]}
+        self.assertEqual(discover({"format":1,"apps":[{"id":"start-menu"}]},[repo],lambda _:release),[])
+        self.assertEqual(discover({"format":1,"apps":[]},[repo],lambda _:release)[0]["status"],"unregistered public installer")
     def test_discovery_no_prerelease(self):
         repo="jkusa87-art/New-by-Paker"
         self.assertEqual(discover({"format":1,"apps":[]},[repo],lambda _:{**RELEASE,"prerelease":True}),[])

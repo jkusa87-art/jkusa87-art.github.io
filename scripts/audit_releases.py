@@ -21,6 +21,12 @@ SELF_TARGETS = (
     ("manager-self", "Windows setup", MANAGER_REPO, "PakerMenedzer-Setup-{version}.exe"),
     ("manager-self", "SHA-256 manifest", MANAGER_REPO, "SHA256SUMS.txt"),
 )
+# Programy połączone z innymi: ich repozytoria mają własne wydania, ale celowo nie mają osobnej pozycji w katalogu.
+# repozytorium -> id pozycji, która je zastępuje (gdy ta pozycja zniknie z katalogu, audyt znów zgłosi repozytorium)
+MERGED = {
+    "jkusa87-art/taskbar-by-paker": "start-menu",
+    "jkusa87-art/parental-control-by-paker": "security",
+}
 MAX_ASSET_SIZE = 4 * 1024**3
 
 
@@ -133,8 +139,10 @@ def discover(catalog, repositories, fetch=latest):
     registered = {}
     for _, platform, repo, _ in targets(catalog):
         registered.setdefault(repo.casefold(), set()).add(platform.casefold())
+    ids = {app["id"].casefold() for app in catalog["apps"]}
+    merged = {repo for repo, ident in MERGED.items() if ident in ids}
     # Manager uses its separate self-update flow, not a catalog tile.
-    candidates = sorted({r for r in repositories if REPO.fullmatch(r) and r.casefold() != MANAGER_REPO.casefold()})
+    candidates = sorted({r for r in repositories if REPO.fullmatch(r) and r.casefold() != MANAGER_REPO.casefold() and r.casefold() not in merged})
     def check(repo):
         platforms = registered.get(repo.casefold())
         try:
