@@ -323,6 +323,10 @@
         "tr": "ZIP, RAR, 7z arşivleyici – WinRAR ve WinZip’e ücretsiz alternatif.",
         "zh": "ZIP、RAR、7z 压缩工具——WinRAR 和 WinZip 的免费替代品。"
       },
+      "keywords": {
+        "pl": "spakuj pakowanie rozpakuj wypakuj archiwum zip rar 7z kompresja hasło wyślij plik na telefon prześlij zmniejsz folder",
+        "en": "pack unpack extract compress archive zip rar 7z password send file to phone transfer"
+      },
       "guide": "https://pakersoft.com/pomoc/?app=paker",
       "repo": "jkusa87-art/Paker",
       "asset": "Paker-Windows.exe",
@@ -446,6 +450,10 @@
         "ru": "Бесплатный просмотрщик PDF: поиск, печать, формы, выделение и подписи.",
         "tr": "Ücretsiz PDF okuyucu: arama, yazdırma, formlar, vurgulama ve imza.",
         "zh": "免费 PDF 阅读器:搜索、打印、表单、高亮和签名。"
+      },
+      "keywords": {
+        "pl": "otwórz pdf czytaj czytanie przeglądarka pdf podpisz formularz wypełnij zakreśl drukuj na głos lektor",
+        "en": "open pdf read viewer sign form fill highlight print read aloud"
       },
       "guide": "https://pakersoft.com/pomoc/?app=pdf-reader",
       "repo": "jkusa87-art/PDF-Reader-by-Paker",
@@ -571,6 +579,10 @@
         "tr": "Ofis paketi: Belgeler, Tablolar ve Sunumlar. DOCX, XLSX, PPTX ile ODT, ODS, ODP açar ve kaydeder – PDF’e aktarma, parolalı dosyalar, kendi anahtarınızla isteğe bağlı yapay zekâ asistanı – ücretsiz, dosyalar cihazda işlenir.",
         "zh": "办公套件:文档、表格和演示。打开并保存 DOCX、XLSX、PPTX 及 ODT、ODS、ODP——导出 PDF、支持加密文件、可选使用自有密钥的 AI 助手——免费,文件在本地处理。"
       },
+      "keywords": {
+        "pl": "word excel powerpoint docx xlsx pptx dokument pismo arkusz tabela prezentacja slajdy napisz cv podanie umowa kalkulacja korespondencja seryjna dyktowanie",
+        "en": "word excel powerpoint docx xlsx pptx document letter spreadsheet table presentation slides write cv resume contract mail merge dictation"
+      },
       "guide": "https://pakersoft.com/pomoc/?app=office",
       "repo": "jkusa87-art/Office-by-Paker",
       "asset": "Office-Windows.exe",
@@ -694,6 +706,10 @@
         "tr": "Ücretsiz PDF düzenleyici: sayfa döndürme, silme ve sıralama, birleştirme, bölme, sayfa numarası, filigran, kırpma, kitapçık, parola.",
         "zh": "免费 PDF 编辑器:旋转、删除和重排页面,合并、拆分、页码、水印、裁剪、小册子、密码。"
       },
+      "keywords": {
+        "pl": "połącz scal złącz podziel rozdziel pdf edytuj zmień tekst usuń strony obróć zmniejsz kompresuj ocr skan znak wodny zaczernij ukryj dane podpis hasło",
+        "en": "merge combine join split pdf edit text delete pages rotate shrink compress ocr scan watermark redact hide data signature password"
+      },
       "guide": "https://pakersoft.com/pomoc/?app=pdf-editor",
       "repo": "jkusa87-art/PDF-Editor-by-Paker",
       "asset": "PDFEditor-Windows.exe",
@@ -810,6 +826,10 @@
         "ru": "Виртуальный PDF-принтер – объединяет распечатки, PDF-файлы и изображения в один документ.",
         "tr": "Sanal PDF yazıcı – çıktıları, PDF dosyalarını ve resimleri tek belgede birleştirir.",
         "zh": "虚拟 PDF 打印机——将打印内容、PDF 文件和图片合并为一个文档。"
+      },
+      "keywords": {
+        "pl": "zamień na pdf konwertuj do pdf zapisz jako pdf zdjęcia jpg na pdf word na pdf połącz scal wirtualna drukarka",
+        "en": "convert to pdf save as pdf images jpg to pdf word to pdf merge combine virtual printer"
       },
       "guide": "https://pakersoft.com/pomoc/?app=print-to-pdf",
       "repo": "jkusa87-art/Print-to-PDF-by-Paker",
@@ -930,6 +950,10 @@
         "ru": "Сканер Wi-Fi: сигнал, каналы, защита, рекомендуемый канал и поиск роутера. Также на Android и в браузере.",
         "tr": "Wi-Fi tarayıcı: sinyal, kanallar, güvenlik, kanal önerisi ve modem bulucu. Android’de ve tarayıcıda da.",
         "zh": "Wi-Fi 扫描器:信号、信道、加密方式、信道推荐和路由器查找。也支持 Android 和浏览器。"
+      },
+      "keywords": {
+        "pl": "zasięg wifi słaby internet sygnał kanał router sieć bezprzewodowa hasło wifi",
+        "en": "wifi coverage weak signal channel router wireless network"
       },
       "guide": "https://pakersoft.com/pomoc/?app=wifi-scanner",
       "repo": "jkusa87-art/WiFi-Scanner-by-Paker",
@@ -1076,6 +1100,10 @@
         "tr": "SMART, hız ve dosya boyutu testleri, SLC önbellek, yüzey taraması ve USB bellek ile kartlar için gerçek kapasite testi (sahteleri tespit eder).",
         "zh": "SMART、速度和文件大小测试、SLC 缓存、表面扫描以及 U 盘和存储卡真实容量测试(识别扩容假货)。"
       },
+      "keywords": {
+        "pl": "sprawdź dysk smart zdrowie dysku ssd hdd nvme prędkość test pendrive karta pamięci podróbka badsektory",
+        "en": "check disk health smart ssd hdd nvme speed benchmark usb stick memory card fake bad sectors"
+      },
       "guide": "https://pakersoft.com/pomoc/?app=disk-tools",
       "repo": "jkusa87-art/Disk-Tools-by-Paker",
       "asset": "DiskTools-Windows.exe",
@@ -1190,6 +1218,10 @@
         "tr": "Disk ve bölüm haritası; ayrıca oluşturma, silme, biçimlendirme, sürücü harfleri, yeniden boyutlandırma ve MBR/GPT dönüştürme. Değişiklikler siz uygulayana kadar kuyrukta bekler. Tüm diski veya seçilen bölümleri, hasarlı sürücüden bile kopyalar. Kopya bir diske geri yüklenebilir.",
         "zh": "磁盘和分区一览图,并可创建、删除、格式化分区、分配盘符、调整大小及 MBR/GPT 转换。更改会先进入队列,应用后才执行。可复制整个磁盘或所选分区，即使介质已损坏。备份可以恢复到磁盘。"
       },
+      "keywords": {
+        "pl": "partycja podziel dysk formatuj sformatuj zmień literę klonuj kopia dysku obraz dysku mbr gpt",
+        "en": "partition split disk format drive letter clone disk image mbr gpt"
+      },
       "guide": "https://pakersoft.com/pomoc/?app=partition-tools",
       "repo": "jkusa87-art/Partition-Tools-by-Paker",
       "asset": "PartitionTools-Windows.exe",
@@ -1299,6 +1331,10 @@
         "ru": "Сканер и генератор QR-кодов: считывание камерой, с изображения или с экрана и создание кодов (ссылка, Wi-Fi, контакт, SMS…) со своими цветами и логотипом. Также на Android и в браузере.",
         "tr": "QR kod tarayıcı ve oluşturucu: kamerayla, resimden veya ekrandan tarayın; kendi renkleriniz ve logonuzla kod (bağlantı, Wi-Fi, kişi, SMS…) oluşturun. Android’de ve tarayıcıda da.",
         "zh": "二维码扫描与生成:用摄像头、图片或屏幕扫描,并用自定义颜色和徽标生成二维码(链接、Wi-Fi、联系人、短信……)。也支持 Android 和浏览器。"
+      },
+      "keywords": {
+        "pl": "kod qr kody kreskowy zeskanuj wygeneruj wifi wizytówka link",
+        "en": "qr code barcode scan generate wifi business card link"
       },
       "guide": "https://pakersoft.com/pomoc/?app=qr",
       "repo": "jkusa87-art/QR-by-Paker",
@@ -1417,6 +1453,10 @@
         "tr": "Yerel ağ tarayıcı: cihazlar, adlar, MAC adresleri, portlar, yeni cihaz uyarıları ve Wake-on-LAN.",
         "zh": "局域网扫描器:设备、名称、MAC 地址、端口、新设备提醒和网络唤醒(Wake-on-LAN)。"
       },
+      "keywords": {
+        "pl": "urządzenia w sieci kto jest w mojej sieci adres ip mac porty kamera lan wake on lan",
+        "en": "devices on network who is on my wifi ip address mac ports camera lan wake on lan"
+      },
       "guide": "https://pakersoft.com/pomoc/?app=ip-scanner",
       "repo": "jkusa87-art/IP-Scanner-by-Paker",
       "asset": "IPScanner-Windows.exe",
@@ -1532,6 +1572,10 @@
         "ru": "Удалённая помощь между компьютерами, телефонами и Android TV: ID и одноразовый пароль или QR-код, согласие другого человека и три уровня доступа (просмотр, управление, полный доступ). Чат, буфер обмена, файлы, программы и затемнение экрана. Без учётной записи, зашифрованное соединение. Постоянный доступ к своим компьютерам и Home Assistant, даже вне дома. Отправляет файлы с телефона на компьютер и обратно: «Поделиться» или перетащить на окно, без облака.",
         "tr": "Bilgisayarlar, telefonlar ve Android TV’ler arasında uzaktan yardım: kimlik ve tek kullanımlık parola ya da QR kod, diğer kişinin onayı ve üç erişim düzeyi (izleme, kontrol, tam erişim). Sohbet, pano, dosyalar, programlar ve ekranı karartma. Hesapsız, şifreli bağlantı. Kendi bilgisayarlarınıza ve Home Assistant’a ev dışından da sürekli erişim. Telefondan bilgisayara ve geri dosya gönderir: Paylaş veya pencereye sürükle, bulut yok.",
         "zh": "在电脑、手机和 Android 电视之间远程协助:使用 ID 和一次性密码或二维码,需对方同意,提供三种访问级别(查看、控制、完全访问)。支持聊天、剪贴板、文件、程序列表和遮挡屏幕。无需账户,连接加密。可长期访问自己的电脑和 Home Assistant，外出时也可以。手机与电脑互传文件：点“分享”或拖到窗口，无需云端。"
+      },
+      "keywords": {
+        "pl": "pulpit zdalny zdalna pomoc teamviewer anydesk połącz się z komputerem sterowanie",
+        "en": "remote desktop remote help teamviewer anydesk connect to computer control"
       },
       "repo": "jkusa87-art/Remote-by-Paker",
       "asset": "Remote-Windows.exe",
@@ -1704,6 +1748,10 @@
         "tr": "Reklam engelleme, dolandırıcılık ve sahte site uyarıları, Facebook ve sohbetlerde koruma, ebeveyn parolalı aile modu. Hesap gerekmez.",
         "zh": "广告拦截、诈骗和虚假网站警告、Facebook 与聊天防护、带家长密码的家庭模式。无需账号。"
       },
+      "keywords": {
+        "pl": "przeglądarka internet strony blokada reklam adblock oszustwa chrome firefox",
+        "en": "browser internet web ad blocker adblock scams chrome firefox"
+      },
       "guide": "https://pakersoft.com/pomoc/?app=web-browser",
       "repo": "jkusa87-art/Web-Browser-by-Paker",
       "asset": "Web-Browser-Windows.exe",
@@ -1819,6 +1867,10 @@
         "tr": "Tüm posta kutuları tek yerde. Program dolandırıcılığa karşı uyarır ve iletileri yalnızca bu cihazda denetler.",
         "zh": "所有邮箱集中一处。程序会警告诈骗，并仅在此设备上检查邮件。"
       },
+      "keywords": {
+        "pl": "poczta email e-mail gmail outlook skrzynka wiadomości thunderbird phishing",
+        "en": "mail email e-mail gmail outlook inbox messages thunderbird phishing"
+      },
       "guide": "https://pakersoft.com/pomoc/?app=mail",
       "repo": "jkusa87-art/Mail-by-Paker",
       "asset": "Mail-Windows.exe",
@@ -1931,6 +1983,10 @@
         "tr": "Telefon belleği Windows’ta sürücü, kamerası web kamerası olur; ayrıca mikrofon ve hoparlör. Aynı ağda Wi-Fi veya USB kablosuyla, bulut ve hesap olmadan. Bilgisayara ve telefona yükleyin. Ayrıca dokunmatik yüzey, klavye, sunum kumandası, ortak pano ve belge ile kod tarayıcı. Telefon ayrıca ikinci monitör ve oyun kolu olabilir. Telefon ekranını bilgisayarda bir pencerede açıp fare ve klavyeyle de kullanabilirsiniz. Yeni telefon bildirimleri de bilgisayar ekranının köşesinde görünür.",
         "zh": "手机存储在 Windows 中变成磁盘，相机变成网络摄像头，还可用作麦克风和扬声器。通过同一网络的 Wi-Fi 或 USB 数据线连接，无需云端和账户。请在电脑和手机上都安装。还有触控板、键盘、演示遥控器、共享剪贴板以及文档和条码扫描。手机还可以作为第二显示器和游戏手柄。还可以在电脑窗口中打开手机屏幕，并用鼠标和键盘操作。手机的新通知也会显示在电脑屏幕的角落。"
       },
+      "keywords": {
+        "pl": "telefon jako kamera kamerka internetowa mikrofon pendrive pliki z telefonu powiadomienia pilot gładzik",
+        "en": "phone as webcam camera microphone usb drive files from phone notifications remote touchpad"
+      },
       "guide": "https://pakersoft.com/pomoc/?app=phone-link",
       "repo": "jkusa87-art/Phone-Link-by-Paker",
       "asset": "Phone-Link-Windows.exe",
@@ -2040,6 +2096,10 @@
         "tr": "Test sürümü – sizi denemeye davet ediyoruz! WhatsApp, Messenger, Telegram, Discord, Gadu-Gadu, Instagram, Slack ve Teams yan yana. Birden çok hesap, sayaçlar, sessiz saatler ve PIN kilidi. Dolandırıcılığa karşı uyarır: kargo ücreti, kod isteği, sahte yatırım ve bağlantılar.",
         "zh": "测试版，欢迎参与测试！WhatsApp、Messenger、Telegram、Discord、Gadu-Gadu、Instagram、Slack 和 Teams 并排显示。支持多账号、未读计数、免打扰时段和 PIN 锁。提醒诈骗：包裹补费、索要付款码、虚假投资和链接。"
       },
+      "keywords": {
+        "pl": "whatsapp messenger telegram discord komunikator czat rozmowy slack teams gadu-gadu",
+        "en": "whatsapp messenger telegram discord chat messages slack teams"
+      },
       "guide": "https://pakersoft.com/pomoc/?app=messengers",
       "repo": "jkusa87-art/Komunikatory-by-Paker",
       "asset": "Komunikatory-Windows.exe",
@@ -2147,6 +2207,10 @@
         "ru": "Экранная клавиатура для телефона, планшета и сенсорного ноутбука: пишите, проводите пальцем по буквам или диктуйте, даже без интернета. Исправляет ошибки, есть буфер обмена, сокращения и очень большие клавиши для пожилых. Предупреждает о мошенничестве при вставке. Введённый текст не покидает устройство.",
         "tr": "Telefon, tablet ve dokunmatik dizüstü için ekran klavyesi: yazın, harflerin üzerinde kaydırın veya internetsiz de dikte edin. Hataları düzeltir, işaretleri tamamlar; pano, kısaltmalar ve yaşlılar için çok büyük tuşlar içerir. Yapıştırırken dolandırıcılığa karşı uyarır. Yazdıklarınız cihazdan çıkmaz.",
         "zh": "适用于手机、平板和触屏笔记本的屏幕键盘：打字、在字母上滑行或听写，离线也能用。可纠错、补全重音符号，带剪贴板、快捷短语和适合长辈的特大按键。粘贴时提醒诈骗。输入内容不会离开设备。"
+      },
+      "keywords": {
+        "pl": "klawiatura dyktowanie pisanie głosem mowa na tekst mów duże klawisze senior",
+        "en": "keyboard dictation voice typing speech to text big keys senior"
       },
       "guide": "https://pakersoft.com/pomoc/?app=keyboard",
       "repo": "jkusa87-art/Keyboard-by-Paker",
@@ -2259,6 +2323,10 @@
         "ru": "Классическое меню «Пуск» и более красивая панель задач в одной программе. Установите оба или только одно. Поиск без интернета, шесть общих тем, музыка, погода, календарь и просмотр окон. 14 языков.",
         "tr": "Klasik bir Başlat menüsü ve daha güzel bir görev çubuğu tek programda. İkisini birden ya da yalnızca birini kurun. İnternetsiz arama, altı ortak tema, müzik, hava durumu, takvim ve pencere önizlemeleri. 14 dil.",
         "zh": "经典开始菜单和更美观的任务栏合二为一。可以两个都安装，也可以只装一个。离线搜索、六种共用主题、音乐、天气、日历和窗口预览。支持 14 种语言。"
+      },
+      "keywords": {
+        "pl": "menu start pasek zadań klasyczne menu windows 7 windows 10 wygląd motyw",
+        "en": "start menu taskbar classic menu windows 7 windows 10 look theme"
       },
       "guide": "https://pakersoft.com/pomoc/?app=start-menu",
       "repo": "jkusa87-art/Start-Menu-by-Paker",
@@ -2386,6 +2454,10 @@
         "tr": "Gereksiz dosya ve kayıt defteri temizleyici, başlangıç yöneticisi, kaldırıcı, tarayıcı eklentileri, reklam engelleme, bildirimler ve Windows sadeleştirme. Diğer programları da günceller.",
         "zh": "垃圾和注册表清理、启动项管理、卸载程序、浏览器扩展、广告拦截、通知管理和 Windows 精简。还可更新其他程序。"
       },
+      "keywords": {
+        "pl": "wyczyść komputer przyspiesz wolny komputer śmieci pliki tymczasowe miejsce na dysku odinstaluj autostart ccleaner",
+        "en": "clean computer speed up slow pc junk temporary files free space uninstall startup ccleaner"
+      },
       "guide": "https://pakersoft.com/pomoc/?app=cleaner-pro",
       "repo": "jkusa87-art/Cleaner-Pro-by-Paker",
       "asset": "CleanerPro-Windows.exe",
@@ -2491,6 +2563,10 @@
         "ru": "Диагностика загрузки, восстановление BCD, SFC, DISM и Windows Update, резервное копирование файлов пользователя и создание аварийного USB UEFI. Восстановление может изменить систему; выбранный носитель будет очищен.",
         "tr": "Önyükleme tanılama, BCD, SFC, DISM ve Windows Update onarımı, kullanıcı dosyalarının yedeklenmesi ve UEFI kurtarma USB'si oluşturma. Onarımlar sistemi değiştirebilir; seçilen sürücü silinir.",
         "zh": "启动诊断、BCD、SFC、DISM 和 Windows 更新修复、用户文件备份及 UEFI 救援 U 盘制作。修复可能更改系统；制作救援介质会清除所选驱动器的数据。"
+      },
+      "keywords": {
+        "pl": "napraw windows nie uruchamia się niebieski ekran rozruch bcd sfc dism pendrive ratunkowy",
+        "en": "repair fix windows not booting blue screen boot bcd sfc dism rescue usb"
       },
       "guide": "https://pakersoft.com/pomoc/?app=system-repair",
       "repo": "jkusa87-art/System-Repair-by-Paker",
@@ -2598,6 +2674,10 @@
         "tr": "Test sürümü – sizi denemeye davet ediyoruz! Eksik sürücüleri bulur ve tek tıkla yükler. Formattan önce sürücüleri USB belleğe de kaydeder.",
         "zh": "测试版，欢迎参与测试！查找缺失的驱动并一键安装，还可在重装前将驱动保存到U盘。"
       },
+      "keywords": {
+        "pl": "sterownik sterowniki brak dźwięku karta sieciowa graficzna zainstaluj po formacie",
+        "en": "driver drivers no sound network card graphics install after reinstall"
+      },
       "guide": "https://pakersoft.com/pomoc/?app=drivers",
       "repo": "jkusa87-art/Drivers-by-Paker",
       "asset": "Drivers-Windows.exe",
@@ -2704,6 +2784,10 @@
         "ru": "Ток заряда и разряда, мощность, напряжение, состояние, циклы и ёмкость батареи ноутбука; на ПК без батареи – потребление, энергия и стоимость. Показывает также батареи наушников, мышей и других беспроводных устройств. Также на Android.",
         "tr": "Dizüstü pilinizin şarj ve deşarj akımı, gücü, voltajı, sağlığı, döngüleri ve kapasitesi; pilsiz PC’de güç tüketimi, enerji kullanımı ve maliyet. Kulaklık, fare ve diğer kablosuz cihazların pilini de gösterir. Android’de de.",
         "zh": "笔记本电池的充放电电流、功率、电压、健康度、循环次数和容量;无电池的台式机则显示功耗、能耗和电费。还显示耳机、鼠标等无线设备的电量。也支持 Android。"
+      },
+      "keywords": {
+        "pl": "bateria laptop zużycie baterii cykle pojemność ładowanie pobór prądu koszt prądu waty",
+        "en": "battery laptop battery wear cycles capacity charging power draw electricity cost watts"
       },
       "guide": "https://pakersoft.com/pomoc/?app=battery-info",
       "repo": "jkusa87-art/Battery-Info-by-Paker",
@@ -2823,6 +2907,10 @@
         "ru": "Проверка железа перед покупкой: полная спецификация, состояние диска и SMART, батарея, USB-порты и мониторы, тесты ОЗУ и процессора. Также читает историю синих экранов и журнал событий Windows. Чёрный ящик записывает температуры до момента зависания.",
         "tr": "Satın almadan önce donanım kontrolü: tam özellikler, disk sağlığı ve SMART, pil, USB portları ve monitörler, RAM ve CPU testleri. Mavi ekran geçmişini ve Windows olay günlüğünü de okur. Kara kutu, donma anına kadar sıcaklıkları kaydeder.",
         "zh": "购买前硬件检查:完整配置、磁盘健康和 SMART、电池、USB 端口和显示器、内存和 CPU 测试。还可读取蓝屏历史和 Windows 事件日志。黑匣子会记录直到死机瞬间的温度。"
+      },
+      "keywords": {
+        "pl": "sprawdź komputer przed zakupem używany laptop specyfikacja podzespoły test ram procesor temperatura benchmark",
+        "en": "check computer before buying used laptop specs components test ram cpu temperature benchmark"
       },
       "guide": "https://pakersoft.com/pomoc/?app=hardcheck",
       "repo": "jkusa87-art/HardCheck-by-Paker",
@@ -2948,6 +3036,10 @@
         "tr": "Tarayıcı aracı: telefonu USB hata ayıklama ile tarar; önceden yüklü uygulamaları, reklamları ve izleyicileri kaldırır. Windows programında tam telefon yedeklemesi de bulunur ve Android TV’ler Wi-Fi üzerinden desteklenir.",
         "zh": "浏览器工具:通过 USB 调试扫描手机,移除预装应用、广告和追踪器。Windows 程序还内置完整的手机备份，并支持通过 Wi-Fi 连接 Android 电视。"
       },
+      "keywords": {
+        "pl": "odmul telefon usuń aplikacje reklamy w telefonie bloatware xiaomi samsung adb",
+        "en": "debloat phone remove apps phone ads bloatware xiaomi samsung adb"
+      },
       "repo": "jkusa87-art/debloat-pro",
       "asset": "DebloatPro-Windows.exe",
       "silentArgs": "/S",
@@ -3054,6 +3146,10 @@
         "tr": "Yalnızca Android TV veya Google TV’li televizyonlar ve kutular için; telefona veya tablete yüklemeyin. Reklamsız, hafif ana ekran: HDMI girişleri, uygulamalar, değişen duvar kâğıtları, PIN kilidi ve TV açılınca başlatma.",
         "zh": "仅适用于 Android TV 或 Google TV 电视和电视盒，请勿安装到手机或平板。无广告的轻量主屏幕：HDMI 输入、应用、自动更换壁纸、PIN 锁和开机启动。"
       },
+      "keywords": {
+        "pl": "ekran główny telewizora android tv google tv launcher",
+        "en": "tv home screen android tv google tv launcher"
+      },
       "guide": "https://pakersoft.com/pomoc/?app=launcher",
       "repo": "jkusa87-art/Launcher-by-Paker",
       "icon": "https://pakersoft.com/img/launcher.png",
@@ -3151,6 +3247,10 @@
         "ru": "Тестовая версия – приглашаем к тестированию! Быстрая проверка, карантин и анализ подозрительных сообщений в Windows. Сообщение можно проверить и в браузере. Родительский контроль ограничивает время, игры и сайты в записи ребёнка. В установщике можно выбрать одну часть или обе.",
         "tr": "Test sürümü – sizi denemeye davet ediyoruz! Windows’ta hızlı tarama, karantina ve şüpheli mesaj denetimi. Mesajı tarayıcıda da denetleyebilirsiniz. Ebeveyn denetimi çocuğun hesabında süre, oyun ve site sınırları koyar. Kurulumda bir bölümü veya ikisini birden seçersiniz.",
         "zh": "测试版，欢迎参与测试！在 Windows 上快速扫描、隔离文件并检查可疑消息。您也可以在浏览器中检查消息。家长控制可限制孩子账户的时间、游戏和网站。安装时可选择其中一部分或全部。"
+      },
+      "keywords": {
+        "pl": "antywirus wirus wirusy skanuj oszustwo kontrola rodzicielska dziecko limit czasu blokada gier stron",
+        "en": "antivirus virus malware scan scam parental control child time limit block games websites"
       },
       "webOnly": true,
       "sitePage": true,
@@ -3255,6 +3355,10 @@
         "tr": "Windows programı, USB hata ayıklama olmadan Android’den fotoğraf, video, kayıt ve belgeleri, iPhone’dan fotoğraf ve videoları kabloyla kopyalar. SMS, arama kaydı, kişiler ve WhatsApp sohbetlerini yedekleyin ve geri yükleyin (SMS Backup & Restore uyumlu biçim). Yedeği telefona, seçtiğiniz klasöre veya Google hesabınıza (Drive) kaydedin ve başka bir telefonda yükleyin. Android uygulaması ve USB ile tarayıcı aracı. iPhone yedeğinden kişileri, mesajları ve ses kayıtlarını kaydeder.",
         "zh": "Windows 程序无需 USB 调试，即可通过数据线复制 Android 的照片、视频、录音和文档，以及 iPhone 的照片和视频。备份和恢复短信、通话记录、联系人和 WhatsApp 聊天(与 SMS Backup & Restore 兼容的格式)。备份可保存在手机上、指定文件夹或 Google 账户(云端硬盘)中,并在另一部手机上加载。提供 Android 应用和通过 USB 使用的浏览器工具。可从 iPhone 备份中保存联系人、信息和语音备忘录。"
       },
+      "keywords": {
+        "pl": "kopia telefonu zgraj zdjęcia z telefonu sms kontakty whatsapp iphone przenieś na nowy telefon",
+        "en": "phone backup copy photos from phone sms contacts whatsapp iphone move to new phone"
+      },
       "guide": "https://pakersoft.com/pomoc/?app=phone-backup",
       "repo": "jkusa87-art/phone-backup",
       "asset": "PhoneBackup-Windows.exe",
@@ -3346,6 +3450,10 @@
         "ru": "Инструмент в браузере: проверка и калибровка геймпадов Xbox, PS3, PS4, PS5 и Switch – дрейф, мёртвая зона, диапазон стиков, триггеры, вибрация.",
         "tr": "Tarayıcı aracı: Xbox, PS3, PS4, PS5 ve Switch kumandalarını test edin ve kalibre edin – kayma, ölü bölge, analog aralığı, tetikler, titreşim.",
         "zh": "浏览器工具:测试和校准 Xbox、PS3、PS4、PS5 和 Switch 手柄——漂移、死区、摇杆范围、扳机和震动。"
+      },
+      "keywords": {
+        "pl": "pad kontroler drift gałka xbox ps4 ps5 switch test pada",
+        "en": "gamepad controller stick drift xbox ps4 ps5 switch test"
       },
       "web": "https://pakersoft.com/Gamepad-Calibration-by-Paker/",
       "icon": "https://jkusa87-art.github.io/img/gamepad-calibration.png",
@@ -3455,6 +3563,10 @@
         "ru": "Тестовая версия – приглашаем к тестированию! Показывает состояние, чернила и счётчики принтеров Epson, Canon, HP, Brother и других. Проверяет дюзы и чистит головку.",
         "tr": "Test sürümü – sizi denemeye davet ediyoruz! Epson, Canon, HP, Brother ve diğer yazıcıların durumunu, mürekkebini ve sayaçlarını gösterir. Püskürtme ucu testi ve kafa temizliği yapar.",
         "zh": "测试版，欢迎参与测试！显示爱普生、佳能、惠普、兄弟等打印机的状态、墨水和计数器，并可检查喷嘴、清洗打印头。"
+      },
+      "keywords": {
+        "pl": "drukarka tusz głowica dysze licznik czyszczenie nie drukuje pampers epson canon hp brother",
+        "en": "printer ink print head nozzles counter cleaning not printing epson canon hp brother"
       },
       "repo": "jkusa87-art/Printer-Service-by-Paker",
       "asset": "PrinterService-Windows.exe",
@@ -3574,6 +3686,10 @@
         "tr": "Basit bir belge tarayıcı: tarayıcı seçimi, alan seçimli önizleme, ayarlar, sabit kayıt klasörü ve taramalarla PDF dosyalarını tek PDF’te birleştirme.",
         "zh": "简易文档扫描程序:选择扫描仪、预览并框选区域、设置、固定保存文件夹,并可将扫描件和 PDF 文件合并为一个 PDF。"
       },
+      "keywords": {
+        "pl": "skaner skanowanie skanować skanuj dokument zeskanuj skan do pdf urządzenie wielofunkcyjne",
+        "en": "scanner scan document scan to pdf multifunction"
+      },
       "guide": "https://pakersoft.com/pomoc/?app=scan",
       "repo": "jkusa87-art/Scan-by-Paker",
       "asset": "Scan-Windows.exe",
@@ -3686,6 +3802,10 @@
         "ru": "Плеер интернет-телевидения в стиле TiviMate: списки M3U и Xtream Codes, телепрограмма (EPG) с предпросмотром, архив, избранное, поиск и родительский контроль. Управление пультом на Android TV. Без учётной записи; программа не содержит каналов.",
         "tr": "TiviMate tarzında bir internet TV oynatıcısı: M3U ve Xtream Codes listeleri, önizlemeli TV rehberi (EPG), geçmiş yayın, favoriler, arama ve ebeveyn denetimi. Android TV’de kumandayla kullanılır. Hesap gerekmez; program kanal içermez.",
         "zh": "TiviMate 风格的网络电视播放器:支持 M3U 和 Xtream Codes 列表、带预览的电视指南(EPG)、回看、收藏、搜索和家长控制。Android TV 上可用遥控器操作。无需账户,程序不包含任何频道。"
+      },
+      "keywords": {
+        "pl": "telewizja internetowa kanały m3u xtream epg tv",
+        "en": "internet tv channels m3u xtream epg"
       },
       "guide": "https://pakersoft.com/pomoc/?app=iptv",
       "repo": "jkusa87-art/IPTV-by-Paker",
@@ -3822,6 +3942,10 @@
         "tr": "Ülkenizden ve dünyadan binlerce radyo istasyonu, logosu ve şu an çalan şarkıyla. Ülkeler, türler, arama, favoriler. İstasyon listesi kendini günceller. Hesap gerekmez.",
         "zh": "收听本国和全球数千个电台，显示台标和正在播放的歌曲。国家、类型、搜索、收藏。电台列表自动更新。无需账户。"
       },
+      "keywords": {
+        "pl": "radio internetowe stacje muzyka fm",
+        "en": "internet radio stations music fm"
+      },
       "guide": "https://pakersoft.com/pomoc/?app=radio",
       "repo": "jkusa87-art/Radio-by-Paker",
       "asset": "Radio-Windows.exe",
@@ -3957,6 +4081,10 @@
         "tr": "2018 ve sonrası Samsung (Tizen) ve LG (webOS) televizyonlar için Radyo, IPTV ve YouTube videoları. Dosyalar ve adım adım anlatım. Test sürümleri.",
         "zh": "适用于 2018 年及以后的三星（Tizen）和 LG（webOS）电视的电台、IPTV 和视频（YouTube）。提供文件和分步说明。测试版。"
       },
+      "keywords": {
+        "pl": "telewizor samsung lg tizen webos",
+        "en": "samsung lg tv tizen webos"
+      },
       "webOnly": true,
       "web": "https://pakersoft.com/tv-samsung-lg/",
       "icon": "https://pakersoft.com/img/tv-samsung-lg-original-f01.png",
@@ -4039,6 +4167,10 @@
         "ru": "Программа открывается на YouTube Music и играет без входа, остальные сервисы рядом. Также проигрыватель ваших файлов с альбомами, исполнителями и эквалайзером.",
         "tr": "Program YouTube Music ile açılır ve oturum açmadan çalar; diğer servisler el altındadır. Ayrıca dosyalarınız için albüm, sanatçı ve ekolayzır destekli oynatıcı.",
         "zh": "程序启动即打开 YouTube Music，无需登录即可收听，其他服务触手可及。还可播放您自己的文件，支持专辑、艺人和均衡器。"
+      },
+      "keywords": {
+        "pl": "muzyka spotify youtube music tidal odtwarzacz mp3 flac piosenki albumy",
+        "en": "music spotify youtube music tidal player mp3 flac songs albums"
       },
       "guide": "https://pakersoft.com/pomoc/?app=music",
       "repo": "jkusa87-art/Music-by-Paker",
@@ -4166,6 +4298,10 @@
         "ru": "YouTube и ещё 12 сервисов, включая Netflix, HBO Max, Disney+ и Twitch, а также ваши видео. Windows: фильмы и музыка с диска, субтитры, DVD-Video и аудио CD. Android: видео из памяти телефона. Linux и браузер: онлайн-сервисы.",
         "tr": "YouTube ve Netflix, HBO Max, Disney+ ile Twitch dâhil 12 servis daha, ayrıca kendi videolarınız. Windows: diskteki film ve müzik, altyazılar, DVD-Video ve ses CD’si. Android: telefondaki videolar. Linux ve tarayıcı: çevrimiçi servisler.",
         "zh": "YouTube 以及 Netflix、HBO Max、Disney+、Twitch 等另外 12 个服务，还可播放您自己的视频。Windows：本地电影和音乐、字幕、DVD-Video 和音频 CD。Android：手机中的视频。Linux 和网页：在线服务。"
+      },
+      "keywords": {
+        "pl": "film filmy odtwarzacz wideo mp4 mkv youtube netflix cda napisy dvd vlc",
+        "en": "movie film video player mp4 mkv youtube netflix subtitles dvd vlc"
       },
       "icon": "https://pakersoft.com/img/video-original-f01.png",
       "anim": "https://pakersoft.com/img/video-original-anim.webp",
@@ -4309,6 +4445,10 @@
         "tr": "CD’leri parça adları (CD-Text, MusicBrainz), kapaklar ve AccurateRip doğrulamasıyla MP3, FLAC ve diğer biçimlere aktarın. Ses dosyalarını dönüştürün. Veri diskleri, ses CD’leri ve araç için MP3 yazın, ISO kalıpları, disk kopyalama ve silme. CDex, ImgBurn ve Nero’nun ücretsiz alternatifi. Disk baskısı, etiket ve CD/DVD kapağı tasarımcısı. Oynatıcılı etiket düzenleyici, eski diskler için yüzey testi ve çizik disklerden dosya kurtarma. Telefon videolarından her oynatıcıya uygun DVD-Video. ISO’dan önyüklenebilir USB (Windows, Linux).",
         "zh": "将 CD 抓取为 MP3、FLAC 等格式，带曲目名称（CD-Text、MusicBrainz）、封面和 AccurateRip 校验。转换音频文件。刻录数据光盘、音频 CD 和车载 MP3，ISO 映像，复制和擦除光盘。CDex、ImgBurn 和 Nero 的免费替代品。 光盘打印、贴纸和 CD/DVD 封面设计器。 带播放器的标签编辑器、旧光盘表面检测，以及从划伤光盘抢救文件。 用手机视频制作任何播放机都能播放的 DVD 视频光盘。 用 ISO 制作启动 U 盘（Windows、Linux）。"
       },
+      "keywords": {
+        "pl": "nagraj płytę wypal cd dvd zgraj płytę mp3 konwertuj dźwięk muzykę wyciągnij dźwięk z filmu iso bootowalny pendrive nero",
+        "en": "burn disc cd dvd rip cd mp3 convert audio music extract audio from video iso bootable usb nero"
+      },
       "guide": "https://pakersoft.com/pomoc/?app=audio-discs",
       "repo": "jkusa87-art/Audio-Discs-by-Paker",
       "asset": "Audio-Discs-Windows.exe",
@@ -4418,6 +4558,10 @@
         "ru": "Бесплатная замена IrfanView: быстрый просмотр фото в папке, масштаб, поворот, обрезка, изменение размера, цвета и яркость, эффекты, текст и рамки, данные EXIF, слайд-шоу и пакетное преобразование в JPG, PNG, WEBP, BMP и ICO. Без учётной записи, фото остаются на вашем устройстве.",
         "tr": "Ücretsiz IrfanView alternatifi: klasördeki fotoğrafları hızlı görüntüleme, yakınlaştırma, döndürme, kırpma, boyutlandırma, renk ve parlaklık, efektler, metin ve çerçeve, EXIF bilgisi, slayt gösterisi ve JPG, PNG, WEBP, BMP ve ICO’ya toplu dönüştürme. Hesap gerekmez, fotoğraflarınız cihazınızda kalır.",
         "zh": "免费的 IrfanView 替代品：快速浏览文件夹中的照片，缩放、旋转、裁剪、调整大小、颜色与亮度、效果、文字和边框、EXIF 信息、幻灯片放映，以及批量转换为 JPG、PNG、WEBP、BMP 和 ICO。无需账户，照片保存在您的设备上。"
+      },
+      "keywords": {
+        "pl": "zdjęcie zdjęcia obraz edytuj zdjęcie przytnij zmniejsz zdjęcie usuń tło heic jpg png webp kolaż do dowodu legitymacji retusz irfanview",
+        "en": "photo picture image edit crop resize shrink remove background heic jpg png webp collage passport photo retouch irfanview"
       },
       "guide": "https://pakersoft.com/pomoc/?app=photo",
       "repo": "jkusa87-art/Photo-by-Paker",
@@ -4531,6 +4675,10 @@
         "ru": "Бесплатная замена OBS, Bandicam и ShareX: запись всего экрана, окна или области с системным звуком и микрофоном, веб-камера в углу, рисование на экране, пауза, расписание, обрезка и сохранение в MP4, WebM и GIF. Без учётной записи, без водяного знака и без ограничения времени, записи остаются на вашем устройстве. Android 1.0.1: однократная отдельная установка рядом с 1.0.0, а не обновление. Сохраните старое приложение и проверьте резервные копии записей перед удалением.",
         "tr": "OBS, Bandicam ve ShareX’e ücretsiz alternatif: tüm ekranı, bir pencereyi veya alanı sistem sesi ve mikrofonla kaydedin, köşede kamera, ekrana çizim, duraklatma, zamanlama, kırpma ve MP4, WebM ve GIF olarak kaydetme. Hesap, filigran ve süre sınırı yok, kayıtlarınız cihazınızda kalır. Android 1.0.1: 1.0.0 yanında bir defalık ayrı kurulum, güncelleme değil. Eski uygulamayı saklayın ve kaldırmadan önce kayıt yedeklerini doğrulayın.",
         "zh": "OBS、Bandicam 和 ShareX 的免费替代品：录制整个屏幕、窗口或区域，包含系统声音和麦克风，角落显示摄像头，可在屏幕上绘图、暂停、定时录制、剪辑，并保存为 MP4、WebM 和 GIF。无需账户、无水印、无时长限制，录制文件保存在您的设备上。 Android 1.0.1：需要与 1.0.0 并行进行一次独立安装，而非直接更新。请保留旧应用，并在卸载前确认录制文件的备份。"
+      },
+      "keywords": {
+        "pl": "nagraj ekran nagrywanie ekranu zrzut ekranu screenshot kamerka gif obs bandicam",
+        "en": "record screen recording capture screenshot webcam gif obs bandicam"
       },
       "guide": "https://pakersoft.com/pomoc/?app=recorder",
       "repo": "jkusa87-art/Screen-Recorder-by-Paker",
@@ -8065,6 +8213,10 @@
         "tr": "Telefonu IMEI ile – model, üretici, resim, özellikler, sistem ve pazar – bilgisayarı seri numarasıyla – üretici, üretim ülkesi ve tarihi, garanti bağlantıları – sorgular. Numarayı etiket fotoğrafından okur.",
         "zh": "按 IMEI 查询手机:型号、制造商、图片、参数、系统和市场;按序列号查询电脑:制造商、生产国家和日期、保修链接。可从标签照片中识别号码。"
       },
+      "keywords": {
+        "pl": "imei numer seryjny sprawdź telefon gwarancja model laptopa blokada",
+        "en": "imei serial number check phone warranty laptop model blacklist"
+      },
       "about": {
         "pl": "Sprawdza telefon po numerze IMEI: model, producent, zdjęcie, parametry, system i rynek, oraz komputer po numerze seryjnym: producent, kraj i data produkcji, odnośniki do gwarancji. Numer sam odczyta ze zdjęcia naklejki.",
         "en": "Checks a phone by its IMEI – model, maker, picture, specs, system and market – and a computer by its serial number – maker, country and date of production, warranty links. It reads the number from a photo of the sticker.",
@@ -8177,6 +8329,10 @@
         "ru": "Поддержка USB-тепловизора InfiRay S0-40 (QianLi Super Cam X): изображение в реальном времени, измерение температуры и снимки. Android с 0.7: отдельная установка Paker, не обновление v0.5. Прежнее приложение и его настройки сохраняются; настройки не переносятся автоматически. Веб-версия открывает сохранённые измерения, без изображения в реальном времени.",
         "tr": "InfiRay S0-40 (QianLi Super Cam X) USB termal kamera desteği: canlı görüntü, sıcaklık ölçümü ve görüntü yakalama. Android 0.7 ve sonrası: ayrı Paker kurulumu, v0.5 güncellemesi değil. Eski uygulama ve ayarları korunur; ayarlar otomatik aktarılmaz. Web sürümü kayıtlı ölçümleri açar, canlı görüntü yoktur.",
         "zh": "支持 InfiRay S0-40（QianLi Super Cam X）USB 热像仪：实时画面、温度测量和图像保存。Android 自 0.7 起为独立的 Paker 安装，并非 v0.5 更新。旧应用及其设置保持不变；不会自动迁移设置。网页版可打开已保存的测量，不支持实时画面。"
+      },
+      "keywords": {
+        "pl": "termowizja kamera termowizyjna temperatura płyty",
+        "en": "thermal camera thermal imaging board temperature"
       },
       "guide": "https://pakersoft.com/pomoc/?app=termo-s0-40",
       "repo": "jkusa87-art/termo-s0-40",
@@ -8318,6 +8474,10 @@
         "tr": "Sekmeler, satır numaraları, bul ve değiştir (düzenli ifadeler dahil) ve kodlama algılama içeren hızlı metin düzenleyici. Android’de ve tarayıcıda da.",
         "zh": "带标签页、行号、查找替换（含正则表达式）和编码识别的快速文本编辑器。也支持 Android 和浏览器。"
       },
+      "keywords": {
+        "pl": "notatka notatki karteczki lista zakupów przypomnienie txt dyktafon nagranie na tekst transkrypcja",
+        "en": "note notes sticky shopping list reminder txt voice recorder transcription speech to text"
+      },
       "android": {
         "package": "io.github.jkusa87art.notepad",
         "asset": "Notepad-Android.apk"
@@ -8431,6 +8591,10 @@
         "tr": "Dosya ve klasör yedekleri: yalnızca değişiklikleri kopyalayan artımlı yedekleme, sağlama toplamı doğrulaması, geri yükleme ve günlük. Android’de ve tarayıcıda: seçilen dosyaların ZIP arşivi.",
         "zh": "文件和文件夹备份：仅复制更改的增量备份、校验和验证、还原与日志。Android 和浏览器中：所选文件的 ZIP 压缩包。"
       },
+      "keywords": {
+        "pl": "kopia zapasowa zabezpiecz pliki dokumenty kopia na dysk harmonogram przywróć",
+        "en": "backup protect files documents copy to drive schedule restore"
+      },
       "android": {
         "package": "io.github.jkusa87art.backup",
         "asset": "Backup-Android.apk"
@@ -8496,6 +8660,10 @@
         "ru": "Подключите свои облака и держите все файлы в одном окне. Программа соединяется с ними прямо с этого компьютера.",
         "tr": "Bulutlarınızı bağlayın, tüm dosyalarınız tek pencerede olsun. Program onlara doğrudan bu bilgisayardan bağlanır.",
         "zh": "连接您的网盘，在一个窗口中查看所有文件。程序直接从此电脑连接。"
+      },
+      "keywords": {
+        "pl": "chmura dysk google onedrive dropbox mega miejsce w chmurze",
+        "en": "cloud google drive onedrive dropbox mega storage"
       },
       "guide": "https://pakersoft.com/pomoc/?app=clouds",
       "repo": "jkusa87-art/Clouds-by-Paker",
@@ -8607,6 +8775,10 @@
         "ru": "Восстанавливает удалённые файлы с дисков, флешек и карт памяти (тестовая версия). Не устанавливайте программу на диск, с которого пропали файлы.",
         "tr": "Disklerden, USB belleklerden ve hafıza kartlarından silinen dosyaları kurtarır (test sürümü). Programı dosyalarınızın kaybolduğu diske kurmayın.",
         "zh": "从磁盘、U 盘和存储卡恢复已删除的文件（测试版）。请勿将程序安装到丢失文件的磁盘上。"
+      },
+      "keywords": {
+        "pl": "odzyskaj skasowane usunięte pliki zdjęcia pendrive karta pamięci po formacie recuva",
+        "en": "recover deleted files photos usb stick memory card after format undelete recuva"
       },
       "guide": "https://pakersoft.com/pomoc/?app=file-recovery",
       "repo": "jkusa87-art/File-Recovery-by-Paker",
@@ -8767,6 +8939,10 @@
         "tr": "İki panelli dosya yöneticisi. Dosya ve klasörleri paneller arasında sürükleyin, kopyalayın, taşıyın, yeniden adlandırın ve ZIP yapın. Sağ tık menüsü ve F2–F8 tuşları.",
         "zh": "双面板文件管理器。在面板之间拖动文件和文件夹，可复制、移动、重命名并打包为 ZIP。支持右键菜单和 F2–F8 快捷键。"
       },
+      "keywords": {
+        "pl": "menedżer plików total commander dwa panele kopiuj przenieś porządek duplikaty eksplorator",
+        "en": "file manager total commander dual pane copy move organize duplicates explorer"
+      },
       "anim": "https://pakersoft.com/img/file-manager-ai-anim.webp",
       "android": {
         "package": "io.github.jkusa87art.filemanager",
@@ -8886,6 +9062,10 @@
         "tr": "İnternet hız testi: indirme, yükleme, gecikme ve jitter; ayrıca seçilen sunuculara ping, DNS ve IP kontrolü ile sonuç geçmişi. Bilgisayarda traceroute da var.",
         "zh": "网速测试：下载、上传、延迟和抖动，另有对所选服务器的 ping、DNS 与 IP 检查以及结果历史。电脑版还支持路由追踪（traceroute）。"
       },
+      "keywords": {
+        "pl": "prędkość internetu szybkość łącza ping test wolny internet",
+        "en": "internet speed connection ping test slow internet"
+      },
       "android": {
         "package": "io.github.jkusa87art.speedtest",
         "asset": "Speedtest-Android.apk"
@@ -8999,6 +9179,10 @@
         "tr": "E-kitap okuyucu ve sesli kitap oynatıcı (MP3, M4B): EPUB, PDF, FB2, CBZ çizgi romanlar ve metin dosyaları; kitaplık, içindekiler, yer imleri, hatırlanan konum, yazı tipi ve tema seçimi ile. Android’de ve tarayıcıda da.",
         "zh": "电子书阅读器和有声书播放器（MP3、M4B）：支持 EPUB、PDF、FB2、CBZ 漫画和文本文件，带书库、目录、书签、记忆阅读位置以及字体和主题选择。也支持 Android 和浏览器。"
       },
+      "keywords": {
+        "pl": "ebook e-book epub mobi książka czytnik kindle audiobook",
+        "en": "ebook e-book epub mobi book reader kindle audiobook"
+      },
       "android": {
         "package": "io.github.jkusa87art.books",
         "asset": "Books-Android.apk"
@@ -9064,6 +9248,10 @@
         "ru": "Тестовая версия: работает только с тестовым KSeF, настоящие счета пока не выставляет. Для фирм в Польше, интерфейс на польском.",
         "tr": "Test sürümü: yalnızca KSeF test ortamına bağlanır, henüz gerçek fatura kesemez. Polonya’daki şirketler için, arayüz Lehçe.",
         "zh": "测试版：仅连接 KSeF 测试环境，暂不能开具真实发票。面向波兰企业，界面为波兰语。"
+      },
+      "keywords": {
+        "pl": "faktura faktury ksef vat proforma korekta firma koszty księgowość",
+        "en": "invoice invoices vat proforma correction business costs accounting ksef"
       },
       "guide": "https://pakersoft.com/pomoc/?app=invoices",
       "repo": "jkusa87-art/Invoices-by-Paker",
@@ -9210,6 +9398,10 @@
         "tr": "Sıcaklık, yük, saat hızı, fan, voltaj ve pil izleyicisi: sensör listesi, canlı grafik, aşırı ısınma alarmları, CSV dışa aktarmalı geçmiş ve masaüstü widget’ı. Windows LibreHardwareMonitor kullanır, Linux /sys okur, Android sistemin sunduğunu gösterir.",
         "zh": "温度、负载、频率、风扇、电压和电池监控：传感器列表、实时图表、过热警报、可导出 CSV 的历史记录和桌面小组件。Windows 使用 LibreHardwareMonitor，Linux 读取 /sys，Android 显示系统开放的数据。"
       },
+      "keywords": {
+        "pl": "temperatura procesora karty graficznej użycie ram obciążenie fps wentylator",
+        "en": "cpu gpu temperature ram usage load fps fan"
+      },
       "android": {
         "package": "io.github.jkusa87art.monitor",
         "asset": "Monitor-Android.apk"
@@ -9320,6 +9512,10 @@
         "ru": "Менеджер загрузок: несколько соединений на файл, докачка прерванных загрузок, очередь, ограничение скорости, проверка SHA-256 и добавление многих адресов сразу. В Android использует системный менеджер. Торренты (ссылки magnet и файлы .torrent) работают в Windows, Linux и Android 9 или новее. На компьютере также вход в файловые сервисы в окне программы.",
         "tr": "İndirme yöneticisi: dosya başına birden çok bağlantı, yarım kalan indirmeleri sürdürme, sıra, hız sınırı, SHA-256 doğrulaması ve birçok adresi birden ekleme. Android’de sistem indirme yöneticisini kullanır. Torrent (magnet bağlantıları ve .torrent dosyaları) Windows, Linux ve Android 9 veya üstünde çalışır. Bilgisayarda dosya hizmetlerine program içinden giriş de var.",
         "zh": "下载管理器：单个文件多连接、断点续传、队列、速度限制、SHA-256 校验，可一次添加多个地址。在 Android 上使用系统下载管理器。Torrent（magnet 链接和 .torrent 文件）可在 Windows、Linux 和 Android 9 或更高版本上使用。电脑版还可在程序窗口内登录网盘服务。"
+      },
+      "keywords": {
+        "pl": "pobierz torrent magnet pobieranie plików menedżer pobierania qbittorrent jdownloader",
+        "en": "download torrent magnet download manager qbittorrent jdownloader"
       },
       "android": {
         "package": "io.github.jkusa87art.downloads",
@@ -9433,6 +9629,10 @@
         "ru": "Просмотрщик 2D-чертежей: DXF, Gerber, файлы сверловки Excellon, HPGL/PLT и SVG. Масштабирование, слои, измерение расстояний и экспорт в PNG; несколько файлов сразу как наложенные слои (например, печатная плата).",
         "tr": "2B çizim görüntüleyici: DXF, Gerber, Excellon delik dosyaları, HPGL/PLT ve SVG. Yakınlaştırma, katmanlar, mesafe ölçümü ve PNG dışa aktarma; birden çok dosya üst üste katmanlar olarak (ör. bir PCB).",
         "zh": "二维图纸查看器：DXF、Gerber、Excellon 钻孔文件、HPGL/PLT 和 SVG。支持缩放、图层、距离测量和导出 PNG；可同时打开多个文件并叠加为图层（例如 PCB）。"
+      },
+      "keywords": {
+        "pl": "rysunek techniczny dwg dxf autocad projekt",
+        "en": "technical drawing dwg dxf autocad"
       },
       "android": {
         "package": "io.github.jkusa87art.cad",
@@ -9549,6 +9749,10 @@
         "ru": "Просмотрщик схем ноутбуков, даташитов и файлов boardview (PDF, BRD, BDV, BVR, CAD, ASC, CST, FZ, TVW). Нажмите элемент на схеме, и программа покажет его на плате – и наоборот.",
         "tr": "Dizüstü bilgisayar şemaları, veri sayfaları ve boardview dosyaları için görüntüleyici (PDF, BRD, BDV, BVR, CAD, ASC, CST, FZ, TVW). Şemada bir parçaya tıklayın, program onu kartta gösterir – ve tersi.",
         "zh": "笔记本电脑原理图、数据手册和点位图查看器（PDF, BRD, BDV, BVR, CAD, ASC, CST, FZ, TVW）。在原理图中点击元件，程序会在电路板上显示它，反之亦然。"
+      },
+      "keywords": {
+        "pl": "schemat płyta główna boardview brd naprawa laptopa serwis elektronika",
+        "en": "schematic motherboard boardview brd laptop repair service electronics"
       },
       "section": "sprzet",
       "anim": "https://pakersoft.com/img/schematics-anim.webp?v=5",

@@ -170,7 +170,7 @@ Na dole każdego programu, Menedżera i strony jest ten sam pasek banerowy z inn
 - Telefon trzymany bokiem: pasek zostaje, tylko niższy (32 px). Znika wyłącznie przy otwartej klawiaturze. Zawartość ekranu startowego mieści się w poziomie bez ucinania.
 - Wspólny kod paska: `paker-ads.js` oraz odpowiedniki w C# i Kotlinie, z tym samym wyglądem i wysokością.
 
-Wpis w `apps.json` ma pola: `id`, `name`, `nameEn`, `names`, `tagline`, `description`, `about`, `platforms` (wszystkie w 14 językach), `icon`, `anim`, `category`, `repo`, `asset`, `silentArgs`, `uninstallKey`, `exe`, `android`, `downloads`, `web`, `privacy`, `store`, `hue`. Repozytorium programu trzyma swój wpis w `wpis-do-apps.json`.
+Wpis w `apps.json` ma pola: `id`, `name`, `nameEn`, `names`, `tagline`, `description`, `about`, `platforms` (wszystkie w 14 językach), `icon`, `anim`, `category`, `repo`, `asset`, `silentArgs`, `uninstallKey`, `exe`, `android`, `downloads`, `web`, `privacy`, `store`, `hue`, `keywords` (po polsku i angielsku: słowa, którymi ludzie nazywają to, co chcą zrobić, np. „połącz pdf”; Menedżery po nich szukają, nigdzie ich nie pokazują). Repozytorium programu trzyma swój wpis w `wpis-do-apps.json`.
 
 ### Telefon, telewizor i radio samochodowe
 
