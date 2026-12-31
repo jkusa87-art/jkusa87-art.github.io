@@ -155,17 +155,17 @@
    }
   },
   "launcher": {
-   "version": "0.3.0",
+   "version": "0.4.0",
    "files": {
-    "android": "https://github.com/jkusa87-art/Launcher-by-Paker/releases/download/v0.3.0/Launcher-Android.apk"
+    "android": "https://github.com/jkusa87-art/Launcher-by-Paker/releases/download/v0.4.0/Launcher-Android.apk"
    }
   },
   "mail": {
-   "version": "0.13.1",
+   "version": "0.14.0",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Mail-by-Paker/releases/download/v0.13.1/Mail-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Mail-by-Paker/releases/download/v0.13.1/Mail-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Mail-by-Paker/releases/download/v0.13.1/Mail-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/Mail-by-Paker/releases/download/v0.14.0/Mail-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Mail-by-Paker/releases/download/v0.14.0/Mail-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Mail-by-Paker/releases/download/v0.14.0/Mail-Linux.AppImage"
    }
   },
   "messengers": {
@@ -294,12 +294,12 @@
    }
   },
   "radio": {
-   "version": "1.10.0",
+   "version": "1.10.1",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.10.0/Radio-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.10.0/Radio-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.10.0/Radio-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.10.0/Radio-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.10.1/Radio-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.10.1/Radio-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.10.1/Radio-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.10.1/Radio-Linux.AppImage"
    }
   },
   "recorder": {
