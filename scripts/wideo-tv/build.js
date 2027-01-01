@@ -51,12 +51,18 @@ const units = (t) => t.replace(/(-?[\d.]+)d?v(h|w)\b/g, (m, n, d) => +(n * (d ==
 
 fs.rmSync(app, { recursive: true, force: true }); fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(app, { recursive: true }); fs.mkdirSync(out);
 const JS = ['paker-theme.js', 'i18n.js', 'auth-policy.js', 'api-policy.js', 'tv.js', 'suggest.js', 'foryou.js', 'voice.js', 'app.js'];
-for (const f of JS) fs.writeFileSync(path.join(app, f), js(read(path.join(shared, f))));
+/* VIDAA (Hisense) otwiera wideo-tv/app jako zwykłą stronę z ?vidaa=1, a Google nie przyjmuje logowania kodem ze strony: tam nie pokazujemy konta ani subskrypcji */
+const ONLY = "window.PakerTvApp && window.PakerTvApp.name === 'vidaa'", PATCH = {
+  'tv.js': [["RAIL.splice(RAIL.findIndex((x) => x[0] === 'sites'), 1);", `for (const r of ${ONLY} ? ['sites', 'subs'] : ['sites']) RAIL.splice(RAIL.findIndex((x) => x[0] === r), 1);`], ["    $('#tvAcc').onclick = ", `    if (${ONLY}) $('#tvAcc').hidden = true;\n    $('#tvAcc').onclick = `]],
+  'app.js': [["    if (CFG.TV_CLIENT_ID && (tv || devicePost))", `    if (${ONLY}) { toast(T('Logowanie nie jest jeszcze włączone w tej wersji.')); return; }\n    if (CFG.TV_CLIENT_ID && (tv || devicePost))`]]
+};
+const patched = (f) => { let t = read(path.join(shared, f)); for (const [x, y] of PATCH[f] || []) { if (t.split(x).length !== 2) throw new Error(f + ': ' + x); t = t.replace(x, () => y); } return t; };
+for (const f of JS) fs.writeFileSync(path.join(app, f), js(patched(f)));
 fs.copyFileSync(path.join(shared, 'config.js'), path.join(app, 'config.js'));
 const ads = read(path.join(shared, 'paker-ads.js')), a = ads.indexOf('/* Klawiatura telewizora'), b = ads.indexOf('/* Paker – pytanie o nową wersję'); if (a < 0 || b < a) throw new Error('paker-ads.js: brak pilota');
 fs.writeFileSync(path.join(app, 'pilot.js'), js(ads.slice(a, b)));
 fs.writeFileSync(path.join(app, 'stare.js'), [read(path.join(mod, 'core-js-bundle/minified.js')), read(path.join(mod, 'abortcontroller-polyfill/dist/abortcontroller-polyfill-only.js')), src('dom.js')].join('\n;\n').replace(/\/\/# sourceMappingURL.*$/gm, ''));
-fs.writeFileSync(path.join(app, 'most.js'), src('most.js'));
+fs.writeFileSync(path.join(app, 'most.js'), src('vidaa.js') + src('most.js'));
 /* „2 dni temu”: Intl.RelativeTimeFormat jest dopiero od Chromium 71, więc gotowe wzory bierzemy z Node */
 const langs = Object.keys(require(path.join(shared, 'i18n.js')).NAMES), UNITS = ['year', 'month', 'week', 'day', 'hour', 'minute', 'second'], PL = [1, 2, 5, 11, 21, 22];
 const rel = (o) => Object.fromEntries(langs.map((l) => { const r = new Intl.RelativeTimeFormat(l, o); return [l, UNITS.map((u) => PL.map((n) => r.format(-n, u).replace(String(n), '#')).join('|'))]; })), day = (o) => Object.fromEntries(langs.map((l) => { const r = new Intl.RelativeTimeFormat(l, { numeric: 'auto', ...o }); return [l, [r.format(0, 'day'), r.format(-1, 'day')]]; }));

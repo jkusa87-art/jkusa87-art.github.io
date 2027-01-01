@@ -385,6 +385,10 @@ var __async = (__this, __arguments, generator) => {
   }, 0);
   const devicePost = !!(desktop && window.paker.postForm || android && window.PakerAndroid.postForm);
   function signIn() {
+    if (window.PakerTvApp && window.PakerTvApp.name === "vidaa") {
+      toast(T("Logowanie nie jest jeszcze włączone w tej wersji."));
+      return;
+    }
     if (CFG.TV_CLIENT_ID && (tv || devicePost)) {
       signInDevice();
       return;
@@ -479,7 +483,7 @@ var __async = (__this, __arguments, generator) => {
       return j;
     });
   }
-  const best = (th) => th && (!tv && (th.standard || th.high) || th.medium || th.high || th.default || {}).url || "";
+  const best = (th) => th && (th.standard || th.high || th.medium || th.default || {}).url || "";
   function dur(iso) {
     const m = /PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(iso || "");
     if (!m) return "";

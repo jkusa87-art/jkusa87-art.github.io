@@ -163,7 +163,7 @@ function program(D,V){
   /* pobieranie */
   var kids=[], get=el('div','get'); F.now.forEach(function(f){ get.append(row(f,f===first)); });
   if(web) get.append(row(['web',webName,app.id==='tv-samsung-lg'?'Samsung · LG':t('noInst'),web],!F.now.length||me==='apple'));
-  if(!S&&/^(radio|iptv|video)$/.test(app.id)) get.append(row(['web','Samsung · LG','TV',here+(app.id==='video'?'wideo':app.id)+'-tv/']));
+  if(!S&&/^(radio|iptv|video)$/.test(app.id)) get.append(row(['web','Samsung · LG','TV',here+(app.id==='video'?'wideo':app.id)+'-tv/']),row(['web','Hisense · VIDAA','TV',here+'vidaa/']));
   if(app.store&&mine('windows')) get.append(row(['store','Microsoft Store','Windows 10 / 11',app.store]));
   kids.push(get);
   if(F.old.length){ var ol=el('div','get'); F.old.forEach(function(f){ ol.append(row(f)); }); kids.push(el('details','',[el('summary','',t('older')),el('div','',ol)])); }
@@ -187,7 +187,7 @@ function program(D,V){
   if(sim.firstChild) sec('podobne',t('more'),[sim]);
   main.replaceChildren(link(here+(app.game?'':'#'+tabOf(app.section)),'back',[ic('back'),t('all')]),top,el('div','cols',[side,body]));
   var picked=null;   // po kliknięciu w menu zaznaczenie zostaje na wybranym punkcie
-  if(app.id==='tv-samsung-lg'){ var tv=el('div','get'); [['radio','radio-tv/'],['iptv','iptv-tv/'],['video','wideo-tv/']].forEach(function(x){ var a=D.apps.find(function(z){return z.id===x[0];}); if(a) tv.append(row(['web',short(a),'Samsung · LG',here+x[1]])); }); sec('jak',t('howTo'),[tv],help); }   // każda ma własną instrukcję instalacji
+  if(app.id==='tv-samsung-lg'){ var tv=el('div','get'); [['radio','radio-tv/'],['iptv','iptv-tv/'],['video','wideo-tv/']].forEach(function(x){ var a=D.apps.find(function(z){return z.id===x[0];}); if(a) tv.append(row(['web',short(a),'Samsung · LG',here+x[1]])); }); tv.append(row(['web','Hisense','VIDAA',here+'vidaa/'])); sec('jak',t('howTo'),[tv],help); }   // każda ma własną instrukcję instalacji
   function spy(){ var y=innerWidth<=820?150:120, cur=secs[0]; secs.slice().sort(function(a,b){return a[0].offsetTop-b[0].offsetTop;}).forEach(function(s){ if(s[0].getBoundingClientRect().top<=y) cur=s; });
     if(innerHeight+scrollY>=root.scrollHeight-4) cur=secs.slice().sort(function(a,b){return b[0].offsetTop-a[0].offsetTop;})[0];
     if(picked) cur=picked;

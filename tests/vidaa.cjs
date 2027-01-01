@@ -1,0 +1,37 @@
+// pakersoft.com/vidaa: menu, IPTV, Radio i Wideo z pilotem telewizora VIDAA (Wstecz = 8), ze zwykłymi ograniczeniami strony. NODE_PATH=…/playwright CHROME_BIN=… node tests/vidaa.cjs (SHOTS=folder)
+const assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs'),path=require('node:path'),{chromium}=require('playwright');
+const root=path.join(__dirname,'..');
+(async()=>{
+ const T={'.js':'text/javascript','.css':'text/css','.html':'text/html; charset=utf-8','.png':'image/png','.webp':'image/webp','.json':'application/json'};
+ const br=await chromium.launch({executablePath:process.env.CHROME_BIN,args:['--autoplay-policy=no-user-gesture-required']});
+ const mk=async(name)=>{const c=await br.newContext({viewport:{width:1280,height:720},locale:'pl-PL',ignoreHTTPSErrors:true,userAgent:'Mozilla/5.0 (Linux; Android 11; Hisense SmartTV; VIDAA U7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/88.0.4324.152 Safari/537.36'}),p=await c.newPage(),err=[];p.on('pageerror',e=>err.push(name+': '+e.message));
+  await c.route(/^https?:/,r=>{const u=new URL(r.request().url()),H={'access-control-allow-origin':'*'};
+   if(u.hostname==='pakersoft.com'){let f=path.join(root,decodeURIComponent(u.pathname));if(f.endsWith('/'))f+='index.html';if(!fs.existsSync(f))return r.fulfill({status:404});return r.fulfill({body:fs.readFileSync(f),contentType:T[path.extname(f)]||'text/plain'});}
+   if(u.hostname==='dobry.test'){if(u.pathname==='/l.m3u')return r.fulfill({headers:H,contentType:'text/plain',body:'#EXTM3U\n'+Array.from({length:6},(_,i)=>`#EXTINF:-1 group-title="G",Kanał ${i+1}\nhttps://dobry.test/${i+1}.m3u8`).join('\n')});return r.fulfill({headers:H,status:404});}
+   if(/radio-browser/.test(u.hostname))return r.fulfill({headers:H,json:Array.from({length:8},(_,i)=>({stationuuid:'s'+i,name:'Stacja '+i,url_resolved:(i%2?'http':'https')+'://r.test/'+i+'.mp3',countrycode:'PL',country:'Poland',codec:'MP3',bitrate:128,lastcheckok:1,votes:1,clickcount:1,tags:'pop'}))});
+   if(/youtube\/v3/.test(u.href)){const it=n=>({id:'abcdefghi0'+n,snippet:{title:'Film '+n,channelTitle:'K',channelId:'UC1',publishedAt:'2026-01-01T00:00:00Z',thumbnails:{}},contentDetails:{duration:'PT10M'},statistics:{viewCount:'5'}});return r.fulfill({headers:H,json:{items:[1,2,3,4,5,6].map(it)}});}
+   return r.abort();});
+  await p.addInitScript(()=>{window.__src=[];window.__closed=0;window.close=()=>{window.__closed++};const d=Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype,'src');Object.defineProperty(HTMLMediaElement.prototype,'src',{get:d.get,set(v){window.__src.push(v)}});HTMLMediaElement.prototype.play=function(){setTimeout(()=>this.dispatchEvent(new Event('playing')),10);return Promise.resolve()};});
+  const cdp=await c.newCDPSession(p),key=async k=>{for(const type of['rawKeyDown','keyUp'])await cdp.send('Input.dispatchKeyEvent',{type,windowsVirtualKeyCode:k,key:k===8?'Backspace':'Unidentified'});await p.waitForTimeout(350)};
+  return{c,p,err,key,press:async k=>{await p.keyboard.press(k);await p.waitForTimeout(250)},shot:async n=>process.env.SHOTS&&p.screenshot({path:(process.env.SHOTS||'')+'/'+n+'.png'})};};
+ 
+ { const {p,c,err,press,key,shot}=await mk('menu'); await p.goto('https://pakersoft.com/vidaa/');await p.waitForTimeout(800);await shot('menu');assert.equal(await p.locator('a.k').count(),3);
+   for(let i=0;i<12&&!(await p.evaluate(()=>document.activeElement.matches('a.k')));i++)await press('ArrowDown');assert.ok(await p.evaluate(()=>document.activeElement.matches('a.k')),'kafelek pilotem');
+   await p.locator('a.k').first().focus();await press('Enter');await p.waitForURL(/vidaa\/iptv/);await p.waitForTimeout(1500);await shot('iptv-start');assert.match(await p.locator('#empty').innerText(),/HTTPS/);
+   assert.equal(await p.evaluate(()=>PakerTvApp.name),'vidaa');for(let i=0;i<5&&/iptv/.test(p.url());i++)await key(8);assert.match(p.url(),/\/vidaa\/$/);assert.deepEqual(err,[]);await c.close(); }
+ { const {p,c,err,press,key,shot}=await mk('iptv'); await p.addInitScript(()=>{if(!localStorage.getItem('paker-iptv-lists')){localStorage.setItem('paker-iptv-lang','"pl"');localStorage.setItem('paker-iptv-freeEpgAsked','true');localStorage.setItem('paker-iptv-lists',JSON.stringify([{id:'L1',name:'T',type:'m3u',url:'https://dobry.test/l.m3u',on:true},{id:'L2',name:'HTTP',type:'m3u',url:'http://zly.test/l.m3u',on:true}]))}});
+   await p.goto('https://pakersoft.com/vidaa/iptv/');await p.waitForFunction(()=>/Kanał 1/.test(document.querySelector('#rows').textContent),null,{timeout:20000});await p.waitForTimeout(1500);await shot('iptv');
+   const ls=await p.evaluate(()=>JSON.parse(localStorage.getItem('paker-iptv-lists')));console.log(ls.map(l=>l.name+': '+(l.err||'ok')));assert.match(ls[1].err,/HTTPS/);
+   await press('ArrowDown');await press('Enter');await press('Enter');assert.ok(await p.evaluate(()=>document.documentElement.classList.contains('fsmode')));console.log(await p.evaluate(()=>window.__src));
+   for(let i=0;i<3&&await p.evaluate(()=>document.documentElement.classList.contains('fsmode'));i++)await key(8);assert.ok(!(await p.evaluate(()=>document.documentElement.classList.contains('fsmode'))));
+   for(let i=0;i<7&&!(await p.evaluate(()=>window.__closed));i++)await key(8);assert.equal(await p.evaluate(()=>window.__closed),1);await p.waitForURL(/vidaa\/$/);assert.deepEqual(err,[]);await c.close(); }
+ { const {p,c,err,press,key,shot}=await mk('radio'); await p.goto('https://pakersoft.com/vidaa/radio/?menu=1');await p.locator('#grid .st').nth(2).waitFor({timeout:15000});await p.waitForTimeout(500);await shot('radio');
+   assert.ok(!/Stacja 1\b/.test(await p.locator('#grid').innerText()),'bez http');for(let i=0;i<3;i++)await press('ArrowDown');await press('Enter');const s=await p.evaluate(()=>window.__src.filter(Boolean));console.log(s);assert.ok(s.length&&s.every(x=>/^https:/.test(x)));
+   await p.locator('#paker-settings').click();await p.waitForTimeout(300);await key(8);assert.equal(await p.locator('#paker-set').count(),0);await p.locator('#q').focus();await press('Enter');assert.ok(await p.evaluate(()=>PakerKlawiatura.active));await key(8);assert.ok(!(await p.evaluate(()=>PakerKlawiatura.active)));assert.match(p.url(),/radio/);
+   await p.goBack().catch(()=>{});await p.waitForURL(/vidaa\/$/,{timeout:5000});assert.deepEqual(err,[]);await c.close(); }
+ { const {p,c,err,press,key,shot}=await mk('wideo'); await p.goto('https://pakersoft.com/vidaa/wideo/');await p.locator('#grid .card').first().waitFor({timeout:15000});await p.waitForTimeout(500);await shot('wideo');assert.equal(await p.locator('[data-r=subs]').count(),0);assert.equal(await p.locator('[data-r=sites]').count(),0);
+   await p.evaluate(()=>document.querySelector('[data-r=tvset]').click());await p.waitForTimeout(400);await shot('wideo-ust');assert.ok(await p.locator('#tvAcc').isHidden());
+   await p.evaluate(()=>document.querySelector('[data-r=home]').click());await p.locator('#grid .card').first().waitFor();await p.waitForTimeout(500);await press('ArrowRight');await press('Enter');await p.locator('#watch').waitFor();await key(8);await p.locator('#grid .card').first().waitFor();
+   for(let i=0;i<5&&!(await p.evaluate(()=>window.__closed));i++)await key(8);await p.waitForURL(/vidaa\/$/,{timeout:5000});assert.deepEqual(err,[]);await c.close(); }
+ await br.close();console.log('PASS VIDAA');
+})().catch(e=>{console.error(e);process.exit(1)});

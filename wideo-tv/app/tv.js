@@ -54,7 +54,7 @@ window.PakerVideoTv = function(C) {
     ...C.localVideos ? [["local", ICO.pl, "Filmy z urządzenia"]] : [],
     ["tvset", ICO.gear, "Ustawienia"]
   ];
-  if (window.PakerTvApp) RAIL.splice(RAIL.findIndex((x) => x[0] === "sites"), 1);
+  if (window.PakerTvApp) for (const r of window.PakerTvApp && window.PakerTvApp.name === "vidaa" ? ["sites", "subs"] : ["sites"]) RAIL.splice(RAIL.findIndex((x) => x[0] === r), 1);
   const LIB = [["playlists", "Playlisty"], ["history", "Historia"], ["liked", "Polubione"]];
   const rail = document.createElement("nav");
   rail.id = "trail";
@@ -327,7 +327,7 @@ window.PakerVideoTv = function(C) {
     if (x.kind === "mood") return `<div class="card mood" data-i="${i}" tabindex="0" style="--mc:${x.c}"><div class="th"><b>${esc(x.title)}</b></div></div>`;
     const pp = x.kind === "video" ? C.posOf(x.id) : null;
     const badge = x.kind === "video" ? x.live ? `<i class="dur live">${esc(T("NA ŻYWO"))}</i>` : x.dur ? `<i class="dur">${esc(x.dur)}</i>` : "" : x.kind === "playlist" ? `<i class="dur">${ICO.pl}${x.count != null ? " " + x.count : ""}</i>` : "";
-    return `<div class="card ${x.kind}" data-i="${i}" tabindex="0"><div class="th">${x.thumb ? `<img loading="lazy" src="${esc(x.thumb)}" alt="">` : ""}${badge}${pp ? `<i class="pg"><u style="width:${Math.min(100, Math.round(pp[0] / pp[1] * 100))}%"></u></i>` : ""}</div><b>${esc(x.title)}</b>${sub(x)}</div>`;
+    return `<div class="card ${x.kind}" data-i="${i}" tabindex="0"><div class="th">${x.thumb ? `<img loading="lazy" src="${esc(sharp(x.thumb))}" alt="">` : ""}${badge}${pp ? `<i class="pg"><u style="width:${Math.min(100, Math.round(pp[0] / pp[1] * 100))}%"></u></i>` : ""}</div><b>${esc(x.title)}</b>${sub(x)}</div>`;
   }
   function rows(g) {
     const l = [];
@@ -463,6 +463,7 @@ window.PakerVideoTv = function(C) {
     });
     const l = $("#sLang");
     if (l) l.closest("label").hidden = false;
+    if (window.PakerTvApp && window.PakerTvApp.name === "vidaa") $("#tvAcc").hidden = true;
     $("#tvAcc").onclick = () => {
       if (on) {
         C.signOut();
@@ -485,6 +486,9 @@ window.PakerVideoTv = function(C) {
       return false;
     }
   };
+  function sharp(u) {
+    return String(u).replace(/(ytimg\.com\/vi\/[\w-]{11}\/)mqdefault(\w*)\.jpg/, "$1hqdefault$2.jpg");
+  }
   function watchHtml(a) {
     return `<div id="watch" class="tvw"><div id="pbox" class="pbox"><div id="player"></div></div><div id="tvq" tabindex="-1"></div>
       <div class="tvp"><div class="tvt"><h2 id="vt">${esc(a.title || "")}</h2><span id="vch">${esc(a.ch || "")}</span></div>
@@ -537,8 +541,8 @@ window.PakerVideoTv = function(C) {
     poke();
     C.renderNext();
   }
-  const Q = [360, 480, 720, 1080];
-  let low = 720, stalls = [], lastSt = -1, calm = 0, mark = null;
+  const Q = [360, 480, 720, 1080], slow = store.get("tvlow", null);
+  let low = slow && Q.includes(slow[0]) && Date.now() - slow[1] < 2592e5 ? slow[0] : 1080, stalls = [], lastSt = -1, calm = 0, mark = null;
   const quality = () => {
     const q = +store.get("tvq", 0);
     return Q.includes(q) ? q : low;
@@ -574,6 +578,7 @@ window.PakerVideoTv = function(C) {
     const i = Q.indexOf(low);
     if (stalls.length < 3 || +store.get("tvq", 0) || i < 1) return;
     low = Q[i - 1];
+    store.set("tvlow", [low, Date.now()]);
     stalls = [];
     calm = t + 15e3;
     fit();
