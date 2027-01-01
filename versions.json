@@ -208,12 +208,12 @@
    }
   },
   "office": {
-   "version": "0.65.78",
+   "version": "0.65.79",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.78/Office-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.78/Office-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.78/Office-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.78/Office-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.79/Office-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.79/Office-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.79/Office-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.79/Office-Linux.AppImage"
    }
   },
   "paker": {
@@ -300,12 +300,12 @@
    }
   },
   "radio": {
-   "version": "1.10.8",
+   "version": "1.11.0",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.10.8/Radio-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.10.8/Radio-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.10.8/Radio-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.10.8/Radio-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.11.0/Radio-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.11.0/Radio-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.11.0/Radio-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.11.0/Radio-Linux.AppImage"
    }
   },
   "recorder": {
