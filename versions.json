@@ -26,12 +26,12 @@
    }
   },
   "books": {
-   "version": "0.2.18",
+   "version": "0.2.19",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Books-by-Paker/releases/download/v0.2.18/Books-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Books-by-Paker/releases/download/v0.2.18/Books-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Books-by-Paker/releases/download/v0.2.18/Books-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Books-by-Paker/releases/download/v0.2.18/Books-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Books-by-Paker/releases/download/v0.2.19/Books-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Books-by-Paker/releases/download/v0.2.19/Books-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Books-by-Paker/releases/download/v0.2.19/Books-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Books-by-Paker/releases/download/v0.2.19/Books-Linux.AppImage"
    }
   },
   "cad": {
@@ -91,12 +91,12 @@
    }
   },
   "file-manager-ai": {
-   "version": "0.17.4",
+   "version": "0.17.5",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/File-Manager-AI-by-Paker/releases/download/v0.17.4/FileManager-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/File-Manager-AI-by-Paker/releases/download/v0.17.4/FileManager-Windows.exe",
-    "android": "https://github.com/jkusa87-art/File-Manager-AI-by-Paker/releases/download/v0.17.4/FileManager-Android.apk",
-    "linux": "https://github.com/jkusa87-art/File-Manager-AI-by-Paker/releases/download/v0.17.4/FileManager-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/File-Manager-AI-by-Paker/releases/download/v0.17.5/FileManager-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/File-Manager-AI-by-Paker/releases/download/v0.17.5/FileManager-Windows.exe",
+    "android": "https://github.com/jkusa87-art/File-Manager-AI-by-Paker/releases/download/v0.17.5/FileManager-Android.apk",
+    "linux": "https://github.com/jkusa87-art/File-Manager-AI-by-Paker/releases/download/v0.17.5/FileManager-Linux.AppImage"
    }
   },
   "file-recovery": {
@@ -122,12 +122,12 @@
    }
   },
   "imei": {
-   "version": "1.5.1",
+   "version": "1.5.2",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/IMEI-by-Paker/releases/download/v1.5.1/IMEI-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/IMEI-by-Paker/releases/download/v1.5.1/IMEI-Windows.exe",
-    "android": "https://github.com/jkusa87-art/IMEI-by-Paker/releases/download/v1.5.1/IMEI-Android.apk",
-    "linux": "https://github.com/jkusa87-art/IMEI-by-Paker/releases/download/v1.5.1/IMEI-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/IMEI-by-Paker/releases/download/v1.5.2/IMEI-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/IMEI-by-Paker/releases/download/v1.5.2/IMEI-Windows.exe",
+    "android": "https://github.com/jkusa87-art/IMEI-by-Paker/releases/download/v1.5.2/IMEI-Android.apk",
+    "linux": "https://github.com/jkusa87-art/IMEI-by-Paker/releases/download/v1.5.2/IMEI-Linux.AppImage"
    }
   },
   "invoices": {
