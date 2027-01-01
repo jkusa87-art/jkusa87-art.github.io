@@ -9,12 +9,12 @@
    }
   },
   "backup": {
-   "version": "0.1.24",
+   "version": "0.1.25",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Backup-by-Paker/releases/download/v0.1.24/Backup-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Backup-by-Paker/releases/download/v0.1.24/Backup-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Backup-by-Paker/releases/download/v0.1.24/Backup-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Backup-by-Paker/releases/download/v0.1.24/Backup-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Backup-by-Paker/releases/download/v0.1.25/Backup-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Backup-by-Paker/releases/download/v0.1.25/Backup-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Backup-by-Paker/releases/download/v0.1.25/Backup-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Backup-by-Paker/releases/download/v0.1.25/Backup-Linux.AppImage"
    }
   },
   "battery-info": {
@@ -85,9 +85,9 @@
    }
   },
   "drivers": {
-   "version": "0.3.16",
+   "version": "0.3.17",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Drivers-by-Paker/releases/download/v0.3.16/Drivers-Windows.exe"
+    "windows": "https://github.com/jkusa87-art/Drivers-by-Paker/releases/download/v0.3.17/Drivers-Windows.exe"
    }
   },
   "file-manager-ai": {
@@ -131,10 +131,10 @@
    }
   },
   "invoices": {
-   "version": "0.2.12",
+   "version": "0.2.13",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Invoices-by-Paker/releases/download/v0.2.12/Faktury-Windows.exe",
-    "linux": "https://github.com/jkusa87-art/Invoices-by-Paker/releases/download/v0.2.12/Faktury-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/Invoices-by-Paker/releases/download/v0.2.13/Faktury-Windows.exe",
+    "linux": "https://github.com/jkusa87-art/Invoices-by-Paker/releases/download/v0.2.13/Faktury-Linux.AppImage"
    }
   },
   "ip-scanner": {
@@ -154,10 +154,10 @@
    }
   },
   "keyboard": {
-   "version": "0.12.3",
+   "version": "0.12.4",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Keyboard-by-Paker/releases/download/v0.12.3/Keyboard-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Keyboard-by-Paker/releases/download/v0.12.3/Keyboard-Android.apk"
+    "windows": "https://github.com/jkusa87-art/Keyboard-by-Paker/releases/download/v0.12.4/Keyboard-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Keyboard-by-Paker/releases/download/v0.12.4/Keyboard-Android.apk"
    }
   },
   "launcher": {
@@ -182,12 +182,12 @@
    }
   },
   "monitor": {
-   "version": "0.2.17",
+   "version": "0.2.18",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.17/Monitor-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.17/Monitor-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.17/Monitor-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.17/Monitor-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.18/Monitor-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.18/Monitor-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.18/Monitor-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.18/Monitor-Linux.AppImage"
    }
   },
   "music": {
@@ -199,12 +199,12 @@
    }
   },
   "notepad": {
-   "version": "0.3.18",
+   "version": "0.3.19",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Notepad-by-Paker/releases/download/v0.3.18/Notepad-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Notepad-by-Paker/releases/download/v0.3.18/Notepad-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Notepad-by-Paker/releases/download/v0.3.18/Notepad-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Notepad-by-Paker/releases/download/v0.3.18/Notepad-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Notepad-by-Paker/releases/download/v0.3.19/Notepad-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Notepad-by-Paker/releases/download/v0.3.19/Notepad-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Notepad-by-Paker/releases/download/v0.3.19/Notepad-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Notepad-by-Paker/releases/download/v0.3.19/Notepad-Linux.AppImage"
    }
   },
   "office": {
@@ -217,18 +217,18 @@
    }
   },
   "paker": {
-   "version": "1.8.39",
+   "version": "1.8.40",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.39/Paker-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.39/Paker-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.39/Paker-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.39/Paker-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.40/Paker-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.40/Paker-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.40/Paker-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.40/Paker-Linux.AppImage"
    }
   },
   "parental-control": {
-   "version": "0.1.2",
+   "version": "0.1.3",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Parental-Control-by-Paker/releases/download/v0.1.2/ParentalControl-Windows.exe"
+    "windows": "https://github.com/jkusa87-art/Parental-Control-by-Paker/releases/download/v0.1.3/ParentalControl-Windows.exe"
    }
   },
   "partition-tools": {
@@ -300,12 +300,12 @@
    }
   },
   "radio": {
-   "version": "1.10.6",
+   "version": "1.10.7",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.10.6/Radio-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.10.6/Radio-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.10.6/Radio-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.10.6/Radio-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.10.7/Radio-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.10.7/Radio-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.10.7/Radio-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.10.7/Radio-Linux.AppImage"
    }
   },
   "recorder": {
@@ -342,12 +342,12 @@
    }
   },
   "speedtest": {
-   "version": "0.2.19",
+   "version": "0.2.20",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Speedtest-by-Paker/releases/download/v0.2.19/Speedtest-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Speedtest-by-Paker/releases/download/v0.2.19/Speedtest-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Speedtest-by-Paker/releases/download/v0.2.19/Speedtest-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Speedtest-by-Paker/releases/download/v0.2.19/Speedtest-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Speedtest-by-Paker/releases/download/v0.2.20/Speedtest-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Speedtest-by-Paker/releases/download/v0.2.20/Speedtest-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Speedtest-by-Paker/releases/download/v0.2.20/Speedtest-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Speedtest-by-Paker/releases/download/v0.2.20/Speedtest-Linux.AppImage"
    }
   },
   "start-menu": {
@@ -357,9 +357,9 @@
    }
   },
   "system-repair": {
-   "version": "0.4.3",
+   "version": "0.4.4",
    "files": {
-    "windows": "https://github.com/jkusa87-art/System-Repair-by-Paker/releases/download/v0.4.3/SystemRepair-Windows.exe"
+    "windows": "https://github.com/jkusa87-art/System-Repair-by-Paker/releases/download/v0.4.4/SystemRepair-Windows.exe"
    }
   },
   "taskbar": {
