@@ -69,7 +69,7 @@ const ONLY = "window.PakerTvApp && window.PakerTvApp.name === 'vidaa'", PATCH = 
 };
 const patched = (f) => { let t = read(path.join(shared, f)); for (const [x, y] of PATCH[f] || []) { if (t.split(x).length !== 2) throw new Error(f + ': ' + x); t = t.replace(x, () => y); } return t; };
 /* okno z kodem QR: wczytywane dopiero po wybraniu logowania */
-const TEL = require('./strona.js'), tel = [fs.readFileSync(path.join(mod, 'tweetnacl/nacl-fast.min.js'), 'utf8'), src('telefon.js'), src('qrcode.js'), src('subskrypcje.js').replace('__TEKSTY__', () => JSON.stringify(Object.fromEntries(Object.entries(TEL).map(([l, t]) => [l, { h: t.h, scan: t.scan, wait: t.wait, ready: t.ready, off: t.off, no: t.no }]))))].join('\n;\n');
+const TEL = require('./strona.js'), tel = [fs.readFileSync(path.join(mod, 'tweetnacl/nacl-fast.min.js'), 'utf8'), src('telefon.js'), read(path.join(root, 'wspolne/paker-qr.js')), src('subskrypcje.js').replace('__TEKSTY__', () => JSON.stringify(Object.fromEntries(Object.entries(TEL).map(([l, t]) => [l, { h: t.h, scan: t.scan, wait: t.wait, ready: t.ready, off: t.off, no: t.no }]))))].join('\n;\n');
 fs.writeFileSync(path.join(app, 'telefon.js'), tel); const telUrl = 'telefon.js?v=' + require('crypto').createHash('sha1').update(tel).digest('hex').slice(0, 8);
 for (const f of JS) fs.writeFileSync(path.join(app, f), js(patched(f).replace('__TELEFON__', telUrl)));
 fs.copyFileSync(path.join(shared, 'config.js'), path.join(app, 'config.js'));
@@ -84,6 +84,7 @@ fs.writeFileSync(path.join(app, 'czas.js'), `(function(){if(!window.Intl||Intl.R
 Intl.RelativeTimeFormat=function(l,o){l=String([].concat(l)[0]).slice(0,2);var D=o&&o.style==='short'?S:o&&o.style==='narrow'?N:L,d=D[l]||D.en,a=A[l]||A.en;this.format=function(v,u){u=u.replace(/s$/,'');var n=Math.abs(Math.round(v)),e=n%10,h=n%100,i=n===1?0:n===2?1:h>10&&h<15?3:e===1?4:e>1&&e<5?5:2;if(u==='day'&&o&&o.numeric==='auto'&&n<2)return a[n];return d[U.indexOf(u)].split('|')[i].replace('#',n);};};})();\n`);
 fs.writeFileSync(path.join(app, 'style.css'), units(css(read(path.join(shared, 'style.css'))) + '\n' + css(read(path.join(shared, 'tv.css')))) + '\n' + src('tv.css'));
 for (const f of ['icon.png', 'muzyka.png', 'anim.webp']) fs.copyFileSync(path.join(shared, f), path.join(app, f));
+fs.copyFileSync(path.join(__dirname, 'THIRD-PARTY-NOTICES.txt'), path.join(app, 'THIRD-PARTY-NOTICES.txt'));
 const v = (f) => f + '?v=' + require('crypto').createHash('sha1').update(fs.readFileSync(path.join(app, f))).digest('hex').slice(0, 8), tag = (f) => `<script src="${v(f)}"></script>`; // nowa zawartość = nowy adres, bo telewizory długo trzymają stare pliki
 fs.writeFileSync(path.join(app, 'index.html'), `<!doctype html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Całe Twoje Wideo by Paker</title><meta name="robots" content="noindex"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="icon" href="icon.png">

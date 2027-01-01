@@ -1,15 +1,13 @@
-IPTV by Paker – Copyright © 2026 PakerSoft (pakersoft.com)
+Całe Twoje Wideo by Paker (telewizory Samsung i LG / Samsung and LG TVs) – Copyright © 2026 PakerSoft (pakersoft.com)
 
-PL: IPTV by Paker jest darmowym, wolnym oprogramowaniem na licencji GNU GPL v3 (pełny tekst poniżej).
-Możesz go używać bezpłatnie w domu, w firmie, w szkole i w urzędzie. Program nie wyświetla reklam z zewnątrz i nie zbiera danych.
+PL: Całe Twoje Wideo by Paker jest darmowym, wolnym oprogramowaniem na licencji GNU GPL v3 (pełny tekst poniżej).
+Możesz go używać bezpłatnie w domu, w firmie, w szkole i w urzędzie.
 Nazwa i logo programu nie są objęte licencją GPL – przeróbki muszą używać własnej nazwy.
-Program nie zawiera żadnych kanałów ani list. Używaj go tylko z listami, do których masz prawo.
-EN: IPTV by Paker is free software licensed under the GNU GPL v3 (full text below).
+EN: All Your Video by Paker is free software licensed under the GNU GPL v3 (full text below).
 You may use it free of charge at home, at work, at school and in public offices.
 The program's name and logo are not covered by the GPL – modified versions must use a different name.
-The program contains no channels or playlists. Use it only with playlists you are entitled to.
-Kod źródłowy / Source code: https://github.com/jkusa87-art/IPTV-by-Paker
-Biblioteki / Libraries: hls.js (Apache-2.0), mpegts.js (Apache-2.0), AndroidX Media3 / ExoPlayer (Apache-2.0), OkHttp (Apache-2.0), Electron (MIT).
+Kod źródłowy / Source code: https://github.com/jkusa87-art/jkusa87-art.github.io/tree/main/scripts/wideo-tv
+Składniki / Components: https://pakersoft.com/wideo-tv/app/THIRD-PARTY-NOTICES.txt
 
                     GNU GENERAL PUBLIC LICENSE
                        Version 3, 29 June 2007

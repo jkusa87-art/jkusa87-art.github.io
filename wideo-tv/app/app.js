@@ -178,6 +178,7 @@ var __async = (__this, __arguments, generator) => {
     dots: ic('<circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/>', 1),
     back: ic('<path d="M20 12H5M11 5l-7 7 7 7"/>'),
     close: ic('<path d="M6 6l12 12M18 6L6 18"/>'),
+    note: ic('<path d="M9 18V5l11-2v13"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/>'),
     sleep: ic('<path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/>'),
     down: ic('<path d="M5 9l7 7 7-7"/>'),
     share: ic('<path d="M14 5l7 6-7 6v-4c-5 0-8 1.5-11 5 .8-5 4-9 11-9.500z"/>'),
@@ -398,7 +399,7 @@ var __async = (__this, __arguments, generator) => {
       return;
     }
     const s = document.createElement("script");
-    s.src = "telefon.js?v=00dde519";
+    s.src = "telefon.js?v=a6c5f2dc";
     s.onload = open;
     s.onerror = () => toast(T("Nie udało się połączyć z Google. Spróbuj ponownie."));
     document.head.appendChild(s);
@@ -1385,6 +1386,10 @@ var __async = (__this, __arguments, generator) => {
       layer = null;
       l.close();
     }
+    if (saver) {
+      if (name === "watch") replace = true;
+      else saverOff();
+    }
     saveSnap();
     document.body.classList.remove("land");
     if (landOn && name !== "watch") {
@@ -1555,6 +1560,7 @@ var __async = (__this, __arguments, generator) => {
     });
   }
   window.onPip = (on) => {
+    if (on) saverOff();
     document.body.classList.toggle("pip", !!on);
     setTimeout(() => {
       if (watching()) layoutWatch();
@@ -1587,6 +1593,14 @@ var __async = (__this, __arguments, generator) => {
       layer = null;
       l.close();
       if (l.after) l.after();
+      return;
+    }
+    if (saver) {
+      saverOff();
+      try {
+        history.replaceState({ v: view.name, a: view.arg, k: curKey, w: films, p: pushed }, "");
+      } catch (er) {
+      }
       return;
     }
     if (tv) {
@@ -2205,6 +2219,12 @@ var __async = (__this, __arguments, generator) => {
       carLayout();
       return;
     }
+    if (saver) {
+      const b = $("#pbox"), h = Math.max(200, Math.min(innerWidth, 356) * 9 / 16);
+      b.style.width = Math.min(innerWidth, 356) + "px";
+      b.style.height = Math.round(h) + "px";
+      return;
+    }
     if (cinema) {
       const b = $("#pbox");
       b.style.width = b.style.height = "";
@@ -2224,6 +2244,67 @@ var __async = (__this, __arguments, generator) => {
       w.style.setProperty("--pw", Math.floor(pw) + "px");
       return;
     }
+  }
+  let saver = null;
+  const canSaver = () => android && !tv && !car && typeof window.PakerAndroid.saver === "function";
+  function saverOn() {
+    if (saver || !canSaver() || view.name !== "watch") return;
+    saver = document.createElement("div");
+    saver.id = "saver";
+    saver.innerHTML = `<p>${T("Ekran zostaje włączony, ale przyciemniony: YouTube zatrzymuje film po jego zgaszeniu.")}</p><button type="button">${T("Przytrzymaj, aby wyjść")}</button>`;
+    document.body.appendChild(saver);
+    document.body.classList.remove("land");
+    document.body.classList.add("saver");
+    try {
+      history.pushState(Object.assign({}, history.state), "");
+    } catch (e) {
+    }
+    const b = saver.lastChild;
+    let t = 0;
+    const stop = () => {
+      clearTimeout(t);
+      b.classList.remove("on");
+    };
+    b.onpointerdown = () => {
+      stop();
+      b.classList.add("on");
+      t = setTimeout(() => history.back(), 800);
+    };
+    b.onpointerup = b.onpointerleave = b.onpointercancel = stop;
+    b.oncontextmenu = (e) => e.preventDefault();
+    b.onclick = (e) => {
+      if (e.detail === 0) history.back();
+    };
+    nativeCall("saver", true);
+    layoutWatch();
+  }
+  function saverOff() {
+    if (!saver) return;
+    saver.remove();
+    saver = null;
+    document.body.classList.remove("saver");
+    nativeCall("saver", false);
+    setTimeout(() => {
+      if (watching()) layoutWatch();
+    }, 0);
+  }
+  const ytmNote = () => android || coarse.matches ? `<small>${T("Może grać przy zgaszonym ekranie")}</small>` : "";
+  function openYtm() {
+    const run = () => {
+      store.set("ytm", true);
+      try {
+        if (player && player.pauseVideo) player.pauseVideo();
+      } catch (e) {
+      }
+      if (!nativeCall("openYouTubeMusic", curVideo.id)) openExt("https://music.youtube.com/watch?v=" + curVideo.id);
+    };
+    if (store.get("ytm", false)) {
+      run();
+      return;
+    }
+    const s = filmSheet(sheetHead("YouTube Music") + `<div class="fb"><p>${T("Przy zgaszonym ekranie większość podcastów i własne wgrane utwory grają za darmo. Zwykła muzyka wymaga YouTube Premium albo Music Premium.")}</p><button type="button" class="btn pri" data-go>${T("Otwórz YouTube Music")}</button></div>`, "ytm");
+    s.querySelector("[data-x]").onclick = () => closeLayer();
+    s.querySelector("[data-go]").onclick = () => closeLayer(run);
   }
   let car = null;
   const watching = () => view.name === "watch" || !!car;
@@ -2575,6 +2656,8 @@ var __async = (__this, __arguments, generator) => {
           <button class="btn sm" id="wCast">${ICO.cast}<span>${T("Prześlij na telewizor")}</span></button>
           <span class="morew"><button class="btn sm" id="wMore" aria-haspopup="true" aria-expanded="false">${ICO.dots}<span>${T("Więcej")}</span></button><span class="morep" id="wMoreP">
           <button class="btn sm" id="wCopy">${ICO.share}<span>${T("Udostępnij")}</span></button>
+          ${tv ? "" : `<button class="btn sm" id="wYtm">${ICO.note}<span>${T("Słuchaj w YouTube Music")}</span></button>`}
+          ${canSaver() ? `<button class="btn sm" id="wSaver">${ICO.sleep}<span>${T("Tryb oszczędny")}</span></button>` : ""}
           <button class="btn sm" id="wYt">${ICO.ext}<span>${T("Otwórz na YouTube")}</span></button>
           ${desktop || android ? `<button class="btn sm" id="wBr">${ICO.ext}<span>${T("Otwórz w Brave")}</span></button>` : ""}
           </span></span>
@@ -2604,6 +2687,8 @@ var __async = (__this, __arguments, generator) => {
       $("#wCast").onclick = openCast;
       if ($("#wPip")) $("#wPip").onclick = () => window.PakerAndroid.enterPip();
       $("#wSleep").onclick = openSleep;
+      if ($("#wYtm")) $("#wYtm").onclick = openYtm;
+      if ($("#wSaver")) $("#wSaver").onclick = saverOn;
       $("#wRate").onchange = (e) => {
         store.set("rate", +e.target.value);
         try {
@@ -2918,7 +3003,7 @@ var __async = (__this, __arguments, generator) => {
   const rateTxt = (r) => new Intl.NumberFormat(LANG, { minimumFractionDigits: 1 }).format(r);
   function openFilmSet(more) {
     const pip = android && window.PakerAndroid.enterPip, left = sleepEnd ? T("{n} min", { n: Math.max(1, Math.ceil((sleepEnd - Date.now()) / 6e4)) }) : T("Wyłączony");
-    const s = filmSheet(more ? mRow("loop", "loop", T("Odtwarzanie w pętli"), loop, 1) + mRow("amb", "amb", T("Oświetlenie kinowe"), store.get("amb", true), 1) + mRow("ap", "skipn", T("Autoodtwarzanie następnego z listy"), store.get("ap", true), 1) + mRow("sleep", "sleep", T("Timer snu"), left) + mRow("yt", "ext", T("Otwórz na YouTube")) + (android || desktop ? mRow("br", "ext", T("Otwórz w Brave")) : "") : mRow("rate", "speed", T("Szybkość odtwarzania"), rateTxt(store.get("rate", 1))) + mRow("cc", "cc", T("Napisy"), store.get("cc", false), 1) + (pip ? mRow("pip", "pip", T("Obraz w obrazie")) : "") + mRow("cast", "cast", T("Prześlij na telewizor")) + mRow("more", "gear", T("Więcej"), ""));
+    const s = filmSheet(more ? mRow("loop", "loop", T("Odtwarzanie w pętli"), loop, 1) + mRow("amb", "amb", T("Oświetlenie kinowe"), store.get("amb", true), 1) + mRow("ap", "skipn", T("Autoodtwarzanie następnego z listy"), store.get("ap", true), 1) + mRow("sleep", "sleep", T("Timer snu"), left) + mRow("yt", "ext", T("Otwórz na YouTube")) + (android || desktop ? mRow("br", "ext", T("Otwórz w Brave")) : "") : mRow("rate", "speed", T("Szybkość odtwarzania"), rateTxt(store.get("rate", 1))) + mRow("cc", "cc", T("Napisy"), store.get("cc", false), 1) + (pip ? mRow("pip", "pip", T("Obraz w obrazie")) : "") + (tv ? "" : mRow("ytm", "note", T("Słuchaj w YouTube Music") + ytmNote())) + (canSaver() ? mRow("saver", "sleep", T("Tryb oszczędny") + `<small>${T("Ciemny ekran i mały obraz")}</small>`) : "") + mRow("cast", "cast", T("Prześlij na telewizor")) + mRow("more", "gear", T("Więcej"), ""));
     const act = {
       rate: () => closeLayer(() => pickSheet([0.5, 0.75, 1, 1.25, 1.5, 1.75, 2].map((r) => [r, rateTxt(r)]), store.get("rate", 1), (r) => {
         const e = $("#wRate");
@@ -2928,6 +3013,8 @@ var __async = (__this, __arguments, generator) => {
       sleep: () => closeLayer(() => pickSheet([[0, T("Wyłączony")]].concat([15, 30, 60].map((n) => [n, T("{n} min", { n })])), sleepEnd ? -1 : 0, setSleep)),
       more: () => closeLayer(() => openFilmSet(true)),
       pip: () => closeLayer(() => window.PakerAndroid.enterPip()),
+      ytm: () => closeLayer(openYtm),
+      saver: () => closeLayer(saverOn),
       cast: () => closeLayer(openCast),
       yt: () => closeLayer(() => $("#wYt").click()),
       br: () => closeLayer(() => $("#wBr").click())
