@@ -208,12 +208,12 @@
    }
   },
   "office": {
-   "version": "0.65.71",
+   "version": "0.65.72",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.71/Office-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.71/Office-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.71/Office-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.71/Office-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.72/Office-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.72/Office-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.72/Office-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.72/Office-Linux.AppImage"
    }
   },
   "paker": {
@@ -263,10 +263,10 @@
    }
   },
   "phone-link": {
-   "version": "0.15.0",
+   "version": "0.15.1",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Phone-Link-by-Paker/releases/download/v0.15.0/Phone-Link-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Phone-Link-by-Paker/releases/download/v0.15.0/Phone-Link-Android.apk"
+    "windows": "https://github.com/jkusa87-art/Phone-Link-by-Paker/releases/download/v0.15.1/Phone-Link-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Phone-Link-by-Paker/releases/download/v0.15.1/Phone-Link-Android.apk"
    }
   },
   "photo": {
