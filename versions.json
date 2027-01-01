@@ -300,12 +300,12 @@
    }
   },
   "radio": {
-   "version": "1.11.0",
+   "version": "1.12.0",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.11.0/Radio-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.11.0/Radio-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.11.0/Radio-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.11.0/Radio-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.12.0/Radio-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.12.0/Radio-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.12.0/Radio-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.12.0/Radio-Linux.AppImage"
    }
   },
   "recorder": {
