@@ -1374,7 +1374,7 @@
               if (s >= 0) { if (seq[s - 1] && seq[s - 1].id === curVideo.id || s === 0 && a.id === curVideo.id) past.push(slim(curVideo)); const rest = seq.slice(s + 1); if (!ctx || !ctx.some((x) => x.id === d.video_id)) ctx = [seq[s]].concat(rest); }
               curVideo = s >= 0 ? Object.assign({}, seq[s], { list: null }) : { id: d.video_id, list: curVideo.list, title: d.title, ch: d.author }; if (s >= 0) renderNext(); if ($('#coms')) { $('#coms').hidden = true; $('#coms').innerHTML = ''; delete $('#coms').dataset.id; } if (layer && layer.film) closeLayer(); loop = false; details(); }
             else if (d && !curVideo.title) { curVideo.title = d.title; curVideo.ch = d.author; $('#vt').textContent = d.title; $('#vch').textContent = d.author; }
-            addHistory(curVideo); if (android && window.PakerAndroid.setNow) window.PakerAndroid.setNow(curVideo.title || '', curVideo.ch || '');
+            addHistory(curVideo); if (android && window.PakerAndroid.setNow) window.PakerAndroid.setNow(curVideo.title || '', curVideo.ch || '', curVideo.id || '');
           }
         },
         onError: (e) => {
