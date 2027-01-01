@@ -131,10 +131,10 @@
    }
   },
   "invoices": {
-   "version": "0.2.11",
+   "version": "0.2.12",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Invoices-by-Paker/releases/download/v0.2.11/Faktury-Windows.exe",
-    "linux": "https://github.com/jkusa87-art/Invoices-by-Paker/releases/download/v0.2.11/Faktury-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/Invoices-by-Paker/releases/download/v0.2.12/Faktury-Windows.exe",
+    "linux": "https://github.com/jkusa87-art/Invoices-by-Paker/releases/download/v0.2.12/Faktury-Linux.AppImage"
    }
   },
   "ip-scanner": {
