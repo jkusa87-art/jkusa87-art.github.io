@@ -275,6 +275,7 @@
 + Na start otwiera się YouTube Music i gra bez logowania. | It opens on YouTube Music and plays without signing in.
 + Odtwarza własne pliki: MP3, FLAC, M4A, OGG, Opus i WAV, z albumami, okładkami i tekstami. | Plays your own files: MP3, FLAC, M4A, OGG, Opus and WAV, with albums, covers and lyrics.
 + Korektor, timer snu, miniodtwarzacz i listy odtwarzania. | Equaliser, sleep timer, mini player and playlists.
++ W zakładce Audius jest muzyka niezależnych wykonawców, za darmo i bez konta. | The Audius tab has music by independent artists, free and without an account.
 + Włączenie muzyki w jednym serwisie zatrzymuje pozostałe. | Starting music in one service pauses the others.
 ! Na Androidzie część serwisów otwiera się w ich własnych aplikacjach. | On Android some services open in their own apps.
 ## video

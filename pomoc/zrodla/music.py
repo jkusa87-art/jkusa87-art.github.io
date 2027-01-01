@@ -9,5 +9,6 @@ guides = [
  dict(t="Dodaj własną muzykę", steps=[P("Otwórz {Utwory}", "own1"), P("Program sam", "own2", "own2b"), P("Kliknij utwór", "own3", "own3b")]),
  dict(t="Ułóż listę odtwarzania", steps=[P("Przy utworze", "lst1", "lst1b"), P("Gotowe listy", "lst2", "lst2b")]),
  dict(t="Dźwięk i wyłączanie na noc", steps=[P("{Korektor} zmienia", "eq1", "eq1b"), P("{Timer snu}", "slp1", "slp1b"), P("Na komputerze", "min1")]),
+ dict(t="Słuchaj niezależnych wykonawców z Audius", steps=[P("W zakładce Audius", "net1", "net1b"), P("Utwór z Audius", "net2")]),
 ]
 G.save(guides)
