@@ -3,6 +3,7 @@ Pliki *-LG.ipk i *-Samsung.wgt budują repozytoria programów (tv/build.js); num
 import json, re
 from pathlib import Path
 from rama import FOOT, HEAD, TOP, WORDS
+from telewizory_wybor import CSS, JS, Z, obraz
 from vidaa_instrukcja import IMG, steps as vsteps, texts
 APPS = {"radio-tv": ("Radio", "1.10.7", "radio"), "iptv-tv": ("IPTV", "2.17.2", "iptv"), "wideo-tv": ("Wideo", "0.1.1", "video")}  # folder: nazwa plików, wersja, ikona
 R = Path(__file__).resolve().parents[1]
@@ -155,12 +156,27 @@ def razem():  # pakersoft.com/tv-samsung-lg: wszystkie trzy programy razem; tu p
     X = {"title": me["names"], "desc": me["description"], "atv": {l: re.sub(r"\{ATV\}", '<a href="../tv/">pakersoft.com/tv</a> (Downloader: <b>9702075</b>)', x) for l, x in zip(L, T["atv"])}}
     for i, _ in order: X["n-" + i] = A_[i]["names"]; X["t-" + i] = A_[i]["tagline"] if i != "video" else dict(zip(L, ["YouTube na telewizorze", "YouTube on your TV", "YouTube auf dem Fernseher", "YouTube sur le téléviseur", "YouTube en el televisor", "YouTube sul televisore", "YouTube na televisão", "YouTube op de tv", "YouTube na televizoru", "YouTube na televízore", "YouTube на телевізорі", "YouTube на телевизоре", "Televizyonda YouTube", "电视上的 YouTube"]))
     s = lambda k, tag="p": f'<{tag} data-t="{k}">{X[k]["pl"]}</{tag}>'
-    cards = "".join(f'<a class="k" href="../{d}/"><img src="../img/{i}.png" alt="" width="88" height="88">{s("n-" + i, "b")}{s("t-" + i, "span")}<i>Samsung · LG · Hisense</i></a>' for i, d in order)
     ids = [i for i, _ in order]; VT, VL = texts(ids); X.update({k: dict(zip(L, v)) for k, v in VT.items()})
+    X.update({k: dict(zip(L, v)) for k, v in Z.items()}); X.update({k: dict(zip(L, T[k])) for k in ("get", "use", "net", "l1", "l2", "l3", "l4", "s1", "s2", "s3", "third", "tell")})
+    VL = dict(VL, LG=A("https://webostv.developer.lge.com/", "webostv.developer.lge.com"), DM=A("https://github.com/webosbrew/dev-manager-desktop/releases/latest", "webOS Dev Manager"), AS=A("https://github.com/Apps2Samsung/Apps2Samsung/releases/latest", "Apps2Samsung"))
+    fill = lambda h: re.sub(r"\{(\w+)\}", lambda m: VL[m[1]], h); ol = lambda ks: "<ol>" + "".join(s(k, "li") for k in ks) + "</ol>"
+    def cards(ext):  # programy jednego telewizora: plik do pobrania albo otwarcie w przeglądarce
+        o = ""
+        for i, d in order:
+            n = APPS[d][0]; u = f"../{d}/{n}-{ext}" if ext else {"radio": "/vidaa/radio/index.html?menu=1", "iptv": "/vidaa/iptv/index.html?menu=1", "video": "/wideo-tv/app/index.html?tv=1&amp;vidaa=1&amp;menu=1"}[i]
+            o += f'<div class="k"><img src="../img/{i}.png" alt="" width="88" height="88">{s("n-" + i, "b")}{s("t-" + i, "span")}<a class="btn" href="{u}"{" download" if ext else ""}>{s("get" if ext else "v-open", "span")}</a>' + (f'<small><a href="../{d}/">{s("use", "span")}</a></small>' if ext else "") + "</div>"
+        return f'<div class="g">{o}</div>'
+    tile = lambda i, n, sub: f'<a href="#{i}">{obraz(i)}<b>{n}</b>{sub}</a>'
+    tvs = tile("samsung", "Samsung", "<span>Tizen, 2018+</span>") + tile("lg", "LG", "<span>webOS, 2018+</span>") + tile("hisense", "Hisense", s("other", "span"))
+    ins = s("inst", "h3")
     page = f'''<!doctype html>
-<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{X["title"]["pl"]}</title><meta name="description" content="{X["desc"]["pl"]}"><link rel="canonical" href="https://pakersoft.com/tv-samsung-lg/">{HEAD}</head>
-<body data-page="doc">{TOP}<main>{s("title","h1")}{s("desc")}<div class="g">{cards}</div><section id="hisense"><h2>Hisense (VIDAA)</h2><a class="btn" href="/vidaa/"><span data-t="v-open">{VT["v-open"][0]}</span> · Hisense</a>{vsteps(ids, VT, VL)}</section>{s("atv")}</main>
-<script>var T={json.dumps({k: [v.get(l, v["en"]) for l in L] for k, v in X.items()},ensure_ascii=False)},K={json.dumps(VL)};{WORDS}{IMG}</script>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{X["title"]["pl"]}</title><meta name="description" content="{X["desc"]["pl"]}"><link rel="canonical" href="https://pakersoft.com/tv-samsung-lg/">{HEAD}{CSS}</head>
+<body data-page="doc">{TOP}<main>{s("title","h1")}{s("pick").replace("<p ", '<p class="pick" ')}<nav class="tvs">{tvs}</nav>
+<section class="tv" id="samsung"><h2>Samsung (Tizen)</h2>{cards("Samsung.wgt")}{ins}{s("net")}{fill(ol(["s1", "s2", "s3", "s4g", "s5g"]))}</section>
+<section class="tv" id="lg"><h2>LG (webOS)</h2>{cards("LG.ipk")}{ins}{s("net")}{fill(ol(["l1", "l2", "l3", "l4", "l5g"]))}{s("l6g").replace("<p ", '<p class="note" ')}</section>
+<section class="tv" id="hisense"><h2>Hisense (VIDAA)</h2>{cards("")}{vsteps(ids, VT, VL)}</section>
+{s("atv")}{s("third").replace("<p ", '<p class="mut" ')}<p><a href="../feedback/index.html" data-t="tell">{X["tell"]["pl"]}</a></p></main>
+<script>var T={json.dumps({k: [v.get(l, v["en"]) for l in L] for k, v in X.items()},ensure_ascii=False)},K={json.dumps(VL)};{WORDS}{IMG}{JS}</script>
 {FOOT}</body></html>
 '''
     (R / "tv-samsung-lg").mkdir(exist_ok=True); (R / "tv-samsung-lg/index.html").write_text(page, "utf-8"); print("tv-samsung-lg", len(page))
