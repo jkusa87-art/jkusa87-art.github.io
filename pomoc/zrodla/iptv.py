@@ -33,5 +33,9 @@ guides = [
  dict(t="Przenieś na inne urządzenie", steps=[
   step("W ustawieniach programu otwórz {Ogólne}", K("copy1"), play="L:copy1 L:copy1b"),
   step("Przenieś plik", okno("Drugie urządzenie", "copy2"))]),
+ dict(t="Z komputera na Hisense", steps=[
+  step("Telewizor Hisense nie", K("his1"), play="L:his1 L:his1b"),
+  step("Pojawi się adres", K("his2")),
+  step("Na telewizorze otworzy", V("his3"))]),
 ]
 G.save(guides)

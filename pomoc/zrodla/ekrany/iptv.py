@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Ekrany „IPTV”. Użycie: python3 pomoc/zrodla/ekrany/iptv.py <repozytorium IPTV-by-Paker> [pl,en…]  (najpierw ./sync.sh w repozytorium)
+"""Ekrany „IPTV”. Użycie: python3 pomoc/zrodla/ekrany/iptv.py <repozytorium IPTV-by-Paker> [pl,en…]  (najpierw w repozytorium: ./sync.sh i node tv/build.js --komputer)
 Interfejs jest prawdziwy, przykładowe są tylko dane: dostawca, kanały, filmy a obraz to kadr z filmu Big Buck Bunny. Zegar stoi, żeby ekrany wychodziły zawsze takie same."""
 import base64, datetime, json, pathlib, sys, urllib.parse
-from aparat import main, LANGS
+from aparat import app, main, LANGS
 APP = pathlib.Path(sys.argv[1]).resolve() / "web"
 TYPES = {".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".png": "image/png", ".webp": "image/webp"}
 NOW = datetime.datetime(2026, 12, 27, 20, 12, tzinfo=datetime.timezone(datetime.timedelta(hours=1)))
@@ -142,7 +142,15 @@ async def run(b, lang, s):
     await g.click("#dlg .btn.pri"); await g.wait_for_timeout(60); await g.fill("#pIn", "4827"); await g.click("#dlg .btn.pri"); await g.wait_for_timeout(100); await g.keyboard.press("Escape"); await g.keyboard.press("Escape"); await g.keyboard.press("Escape")
     n = await g.locator("#glist .gi").count() - 1; await g.locator(f"#glist .gi >> nth={n}").scroll_into_view_if_needed(); await group(g, n, "right"); await g.wait_for_selector(BOX); await calm(g); await s.take(g, "lock2", focus=[BOX], tap=["#dlg .mi"]); await g.click("#dlg .mi"); await g.wait_for_selector("#pIn"); await g.fill("#pIn", "4827"); await g.click("#dlg .btn.pri"); await g.wait_for_selector("#glist .gi svg")
     await g.click(nav("live")); await s.take(g, "lock3", focus=["#glist"], tap=[f"#glist .gi >> nth={n}"], zoom=1.6); await group(g, n); await g.wait_for_selector("#pIn"); await calm(g); await s.take(g, "lock3b", focus=[BOX])
+    # przekazywanie na telewizor Hisense, z przykładowym adresem i kodem
+    await g.keyboard.press("Escape"); await g.evaluate("()=>{let on=false;window.paker.tv=async(o)=>{if(o==='on')on=true;return{on,code:'482913',urls:on?['http://192.168.1.20:8099/482913']:[]}}}")
+    await settings(g); await s.take(g, "his1", focus=["#panel .ph"], tap=[await item(g, "Oglądaj na telewizorze Hisense")]); await g.click("#pBody [data-cel]"); await g.wait_for_selector("#pBody .pi.f:has(.sw)"); await calm(g); await s.take(g, "his1b", focus=["#panel .ph", "#pBody .pi.f"], tap=["#pBody .pi.f:has(.sw)"])
+    await g.click("#pBody .pi.f:has(.sw)"); await g.wait_for_selector(".tvurl"); await calm(g); await s.take(g, "his2", focus=["#panel .ph", ".tvurl"], tap=[])
     await cx.close()
+    # program podawany z komputera na telewizor (desktop/telewizor, robi go: node tv/build.js --komputer)
+    tv = APP.parent / "desktop/telewizor"; assert (tv / "index.html").is_file(), "najpierw: node tv/build.js --komputer"
+    g = await app(b, lang, tv, "localStorage.setItem('paker-theme','dark');localStorage.setItem('paker-iptv-lang',JSON.stringify('%L%'));localStorage.setItem('paker-iptv-freeEpgAsked','true');", 1280, 720)
+    await g.clock.set_fixed_time(NOW); await g.reload(); await g.wait_for_selector("#emptyAdd"); await g.wait_for_timeout(700); await s.take(g, "his3", focus=[".empty-content"], tap=["#emptyAdd"], zoom=1.4); await g.context.close()
     # telewizor i pilot
     cx, g = await ctx(True); await g.click("#emptyAdd"); await g.click("#lType [data-t=xt]")  # na telewizorze pola czekają na OK, więc wpisujemy wprost
     await g.evaluate("()=>{for(const [k,v] of [['lName','Paker TV'],['lSrv','https://tv.example.com:8080'],['lUser','anna'],['lPass','demo-demo']]){const e=document.getElementById(k);e.readOnly=false;e.value=v}}"); await g.click("#dlg [data-a=ok]"); await g.wait_for_selector("#rows .pg.now"); await group(g, 1); key = lambda k: g.evaluate("(k)=>{window.IPTV.key(k)}", k)
