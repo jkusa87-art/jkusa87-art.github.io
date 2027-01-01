@@ -95,6 +95,26 @@ Trzy ustawienia: **Jak w systemie**, **Jasny**, **Ciemny**. Domyślnie, dopóki 
 - Źródło systemu: Windows `AppsUseLightTheme`; Electron `nativeTheme.themeSource = 'system'`; strony `prefers-color-scheme`; Android `MODE_NIGHT_FOLLOW_SYSTEM`.
 - Ikona, animacja i pasek banerowy wyglądają dobrze w obu motywach (przezroczyste tło).
 
+## Wspólna paleta ekosystemu (01.01.2027)
+
+Strona, Menedżery, launchery i wszystkie programy to jeden ekosystem i mają te same kolory. Nowy program bierze je stąd, a zmiana koloru wchodzi wszędzie naraz.
+
+| Rola | Jasny | Ciemny |
+|---|---|---|
+| tło | `#F6F7FA` | `#0B101B` |
+| karta, okno | `#FFFFFF` | `#141B2A` |
+| linia | `#E1E6EE` | `#263147` |
+| tekst | `#101828` | `#F3F6FB` |
+| tekst drugorzędny | `#4B5870` | `#B3BFD3` |
+| wyróżnienie (pomarańcz Paker) | `#F97316` | `#F97316` |
+| napis na wyróżnieniu | `#101828` | `#101828` |
+| poświata tła: lewy górny / prawy dolny róg | `#FFD9B8` / `#B9D4F5` | `#4A2A18` / `#17335C` |
+
+- Źródło: `strona/strona.css`. To jest też motyw „Klasyczny” w launcherze.
+- Motywy dodatkowe: Wróżka, Paker, Ocean, Las i Zachód słońca. Kolory i wzory są w `Start-Menu-by-Paker/src/motywy.h` (Windows) i w `Launcher-by-Paker`, plik `Look.kt` (Android). Nazwy są te same w 14 językach.
+- Wspólne elementy: znak Start (trzy kwadraty w kolorze wyróżnienia, czwarty w kolorze tekstu), karty z rogiem 12–14 px w szklanym oknie z rogiem 20–24 px, pole szukania z ramką w kolorze wyróżnienia.
+- Jeszcze do wyrównania: Menu Start i Pasek Zadań na Windows mają w motywie Klasycznym pomarańcz `#E8730C` i tło `#181F30`.
+
 ## Pasek w prawym górnym rogu (jeden dla wszystkich programów)
 
 Wszystkie programy, aplikacje i strony mają ten sam pasek okrągłych przycisków 36 px, 8 px od góry i 12 px od prawej krawędzi. Wspólny kod: `paker-theme.js` (+ `paker-theme.css` dla stron z restrykcyjnym CSP), w programach WinForms `FlagButtons.cs`.
@@ -174,7 +194,7 @@ Wpis w `apps.json` ma pola: `id`, `name`, `nameEn`, `names`, `tagline`, `descrip
 
 ### Telefon, telewizor i radio samochodowe
 
-- Menedżer na Androida rozpoznaje urządzenie. Telefon, tablet i Chromebook pokazują wszystkie programy; telewizor i radio samochodowe krótką listę z pola `devices` (`tv`, `car`) w `apps.json`, w podanej kolejności, i gry. `notPhone` to programy zrobione tylko na telewizor (Launcher), których na telefonie nie proponujemy.
+- Menedżer na Androida rozpoznaje urządzenie. Telefon, tablet i Chromebook pokazują wszystkie programy; telewizor i radio samochodowe krótką listę z pola `devices` (`tv`, `car`) w `apps.json`, w podanej kolejności, i gry. `notPhone` to programy, których na telefonie nie proponujemy (od 01.01.2027 lista jest pusta: Launcher działa na każdym urządzeniu).
 - Nowy program na Androida, który ma sens na telewizorze albo w radiu, dopisujemy do `devices`. Zmiana działa od razu, bez nowej wersji Menedżera.
 - Program już zainstalowany jest na liście zawsze, żeby dostawał aktualizacje. Na dole jest „Pokaż wszystkie programy”, a w ustawieniach „Typ urządzenia”.
 - Radia i tanie przystawki często udają tablet. Gdy brakuje baterii albo czujnika ruchu, Menedżer pyta raz, co to za urządzenie.

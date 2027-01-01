@@ -202,21 +202,16 @@
 + Działa też z telewizorami z Androidem przez Wi-Fi. | Also works with Android TVs over Wi-Fi.
 ! Trzeba włączyć debugowanie USB w Opcjach programisty. W przeglądarce działa w Chrome, Edge i Operze na komputerze. | You need to turn on USB debugging in Developer options. The web version works in Chrome, Edge and Opera on a computer.
 ## launcher
-+ Prosty ekran główny telewizora bez reklam. | A simple TV home screen without ads.
-+ Po włączeniu telewizora od razu uruchamia wybraną aplikację albo wejście HDMI. | Starts a chosen app or HDMI input as soon as the TV turns on.
-+ Nazywasz wejścia HDMI po swojemu i układasz kafelki. | Name the HDMI inputs your way and arrange the tiles.
-+ Blokada PIN dla aplikacji, wejść i ustawień. | PIN lock for apps, inputs and settings.
-+ Tapety z krajobrazami albo własne zdjęcia i ochrona ekranu z zegarem. | Landscape wallpapers or your own photos, and a clock screensaver.
-! Tylko na telewizory i przystawki z Android TV lub Google TV. Nie instaluj na telefonie. | Only for TVs and boxes with Android TV or Google TV. Do not install it on a phone.
-! Fabryczny ekran zostaje w telewizorze, więc zawsze możesz do niego wrócić. | The factory home screen stays on the TV, so you can always go back.
-## car-launcher
-+ Dwie aplikacje obok siebie jednym dotknięciem, np. mapy i radio. | Two apps side by side with one tap, for example maps and radio.
-+ Własne zestawy: wybierasz, co jest po lewej, a co po prawej. | Your own pairs: choose what is on the left and what is on the right.
-+ Przycisk Wznów otwiera ostatni zestaw. | The Resume button opens the last pair.
-+ Po uruchomieniu auta może sam otworzyć aplikację w tle i ostatni zestaw. | When the car starts, it can open a background app and the last pair by itself.
-+ Duże przyciski i wolny pas przy lewej krawędzi. | Large buttons and free space on the left edge.
-! Wymaga Androida 12L lub nowszego. | Requires Android 12L or newer.
-! Filmy oglądaj na postoju albo zostaw je pasażerowi. | Watch videos only when parked, or leave them to the passenger.
++ Sam rozpoznaje telefon, telewizor i radio samochodowe i pokazuje właściwy ekran. Rodzaj urządzenia możesz też wybrać w ustawieniach. | Recognises a phone, a TV and a car radio by itself and shows the right screen. You can also choose the device in the settings.
++ Telefon: menu Start w układzie z Windows, z listą programów, skrótami i wyszukiwarką. | Phone: a Start menu laid out like in Windows, with a program list, shortcuts and search.
++ Telefon: foldery, widżety, przeciąganie ikon i kropki powiadomień. | Phone: folders, widgets, dragging icons and notification dots.
++ Telewizor: wejścia HDMI, własny układ kafelków i uruchamianie wybranej aplikacji po włączeniu. | TV: HDMI inputs, your own tile layout and starting a chosen app when the TV turns on.
++ Samochód: dwie aplikacje obok siebie jednym dotknięciem, np. mapy i radio. | Car: two apps side by side with one tap, for example maps and radio.
++ Sześć motywów wspólnych z Menu Start i Paskiem Zadań by Paker w Windows. | Six themes shared with Start Menu and Taskbar by Paker on Windows.
++ Blokada PIN, ukrywanie aplikacji, pogoda i zmieniające się zdjęcia krajobrazów. | PIN lock, hiding apps, weather and changing landscape photos.
+! Telefon i tablet wymagają Androida 9, telewizor Androida 6, a podział ekranu w aucie Androida 12L. | A phone or tablet needs Android 9, a TV Android 6, and the split screen in the car Android 12L.
+! Poprzedni ekran główny zostaje w urządzeniu, więc zawsze możesz do niego wrócić. | The previous home screen stays on the device, so you can always go back.
+! Masz osobny Launcher do samochodu? Sam zaproponuje nowy i przeniesie Twoje zestawy. | Have the separate Car Launcher? It will offer the new one and move your pairs.
 ## security
 + Szybki skan plików na Windows i kwarantanna podejrzanych. | Quick file scan on Windows and quarantine for suspicious files.
 + Sprawdza podejrzane wiadomości, także w przeglądarce. | Checks suspicious messages, also in the browser.

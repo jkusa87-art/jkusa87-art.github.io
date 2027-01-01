@@ -251,7 +251,7 @@
       "speedtest"
     ],
     "car": [
-      "car-launcher",
+      "launcher",
       "radio",
       "music",
       "video",
@@ -267,10 +267,7 @@
       "downloads",
       "speedtest"
     ],
-    "notPhone": [
-      "launcher",
-      "car-launcher"
-    ]
+    "notPhone": []
   },
   "apps": [
     {
@@ -3098,59 +3095,59 @@
     },
     {
       "id": "launcher",
-      "name": "Launcher na telewizor by Paker",
-      "nameEn": "TV Launcher by Paker",
+      "name": "Launcher by Paker",
+      "nameEn": "Launcher by Paker",
       "names": {
-        "pl": "Launcher na telewizor by Paker",
-        "en": "TV Launcher by Paker",
-        "de": "TV-Launcher by Paker",
-        "fr": "Launcher TV by Paker",
-        "es": "Launcher para TV by Paker",
-        "it": "Launcher per TV by Paker",
-        "pt": "Launcher para TV by Paker",
-        "nl": "Tv-launcher by Paker",
-        "cs": "TV launcher by Paker",
-        "sk": "TV launcher by Paker",
-        "uk": "ТВ-лаунчер by Paker",
-        "ru": "ТВ-лаунчер by Paker",
-        "tr": "TV Launcher by Paker",
-        "zh": "电视桌面 by Paker"
+        "pl": "Launcher by Paker",
+        "en": "Launcher by Paker",
+        "de": "Launcher by Paker",
+        "fr": "Launcher by Paker",
+        "es": "Launcher by Paker",
+        "it": "Launcher by Paker",
+        "pt": "Launcher by Paker",
+        "nl": "Launcher by Paker",
+        "cs": "Launcher by Paker",
+        "sk": "Launcher by Paker",
+        "uk": "Launcher by Paker",
+        "ru": "Launcher by Paker",
+        "tr": "Launcher by Paker",
+        "zh": "桌面 by Paker"
       },
       "tagline": {
-        "pl": "TYLKO NA TELEWIZOR, nie na telefon (wersja testowa)",
-        "en": "TVs ONLY, not for phones (test version)",
-        "de": "NUR FÜR FERNSEHER, nicht fürs Handy (Testversion)",
-        "fr": "TÉLÉVISEURS UNIQUEMENT, pas pour téléphone (version de test)",
-        "es": "SOLO PARA TELEVISORES, no para móviles (versión de prueba)",
-        "it": "SOLO PER TV, non per telefoni (versione di prova)",
-        "pt": "SÓ PARA TVs, não para celulares (versão de teste)",
-        "nl": "ALLEEN VOOR TV’S, niet voor telefoons (testversie)",
-        "cs": "JEN PRO TELEVIZE, ne pro telefony (testovací verze)",
-        "sk": "LEN PRE TELEVÍZORY, nie pre telefóny (testovacia verzia)",
-        "uk": "ЛИШЕ ДЛЯ ТЕЛЕВІЗОРІВ, не для телефонів (тестова версія)",
-        "ru": "ТОЛЬКО ДЛЯ ТЕЛЕВИЗОРОВ, не для телефонов (тестовая версия)",
-        "tr": "YALNIZCA TV İÇİN, telefon için değil (test sürümü)",
-        "zh": "仅限电视，不适用于手机（测试版）"
+        "pl": "ekran główny na telefon, telewizor i do samochodu (wersja testowa)",
+        "en": "a home screen for your phone, TV and car (test version)",
+        "de": "Startbildschirm für Handy, Fernseher und Auto (Testversion)",
+        "fr": "écran d’accueil pour téléphone, TV et voiture (version de test)",
+        "es": "pantalla de inicio para móvil, TV y coche (versión de prueba)",
+        "it": "schermata Home per telefono, TV e auto (versione di prova)",
+        "pt": "tela inicial para celular, TV e carro (versão de teste)",
+        "nl": "startscherm voor telefoon, tv en auto (testversie)",
+        "cs": "domovská obrazovka pro telefon, televizi a auto (testovací verze)",
+        "sk": "domovská obrazovka pre telefón, televízor a auto (testovacia verzia)",
+        "uk": "головний екран для телефона, телевізора й авто (тестова версія)",
+        "ru": "главный экран для телефона, телевизора и авто (тестовая версия)",
+        "tr": "telefon, TV ve araç için ana ekran (test sürümü)",
+        "zh": "手机、电视和汽车的主屏幕（测试版）"
       },
       "description": {
-        "pl": "Tylko na telewizory i przystawki z Android TV lub Google TV, nie instaluj na telefonie ani tablecie. Lekki ekran główny bez reklam: wejścia HDMI, aplikacje, zmieniające się tapety, blokada PIN i uruchamianie po włączeniu telewizora.",
-        "en": "Only for TVs and boxes with Android TV or Google TV; do not install it on a phone or tablet. A light home screen without ads: HDMI inputs, apps, changing wallpapers, a PIN lock and starting an app when the TV turns on.",
-        "de": "Nur für Fernseher und Boxen mit Android TV oder Google TV, nicht auf Handy oder Tablet installieren. Leichter Startbildschirm ohne Werbung: HDMI-Eingänge, Apps, wechselnde Hintergründe, PIN-Sperre und Start beim Einschalten.",
-        "fr": "Uniquement pour téléviseurs et boîtiers Android TV ou Google TV ; ne pas installer sur téléphone ou tablette. Un accueil léger sans pub : entrées HDMI, applis, fonds changeants, code PIN et lancement à l’allumage.",
-        "es": "Solo para televisores y dispositivos con Android TV o Google TV; no instalar en móvil ni tablet. Inicio ligero sin anuncios: entradas HDMI, apps, fondos cambiantes, bloqueo con PIN y apertura al encender el TV.",
-        "it": "Solo per TV e box con Android TV o Google TV: non installare su telefono o tablet. Home leggera senza pubblicità: ingressi HDMI, app, sfondi che cambiano, blocco PIN e avvio all’accensione.",
-        "pt": "Só para TVs e aparelhos com Android TV ou Google TV; não instale em celular ou tablet. Tela inicial leve sem anúncios: entradas HDMI, apps, papéis de parede que mudam, bloqueio por PIN e abertura ao ligar a TV.",
-        "nl": "Alleen voor tv’s en boxen met Android TV of Google TV; niet installeren op telefoon of tablet. Licht startscherm zonder reclame: HDMI-ingangen, apps, wisselende achtergronden, pincode en starten bij inschakelen.",
-        "cs": "Jen pro televize a boxy s Android TV nebo Google TV, neinstalujte na telefon ani tablet. Lehká domovská obrazovka bez reklam: vstupy HDMI, aplikace, měnící se tapety, zámek PINem a spuštění po zapnutí televize.",
-        "sk": "Len pre televízory a boxy s Android TV alebo Google TV, neinštalujte na telefón ani tablet. Ľahká domovská obrazovka bez reklám: vstupy HDMI, aplikácie, meniace sa tapety, zámok PIN-om a spustenie po zapnutí televízora.",
-        "uk": "Лише для телевізорів і приставок з Android TV або Google TV, не встановлюйте на телефон чи планшет. Легкий головний екран без реклами: входи HDMI, програми, змінні шпалери, PIN-код і запуск після ввімкнення ТВ.",
-        "ru": "Только для телевизоров и приставок с Android TV или Google TV, не устанавливайте на телефон или планшет. Лёгкий главный экран без рекламы: входы HDMI, приложения, сменяющиеся обои, PIN-код и запуск при включении ТВ.",
-        "tr": "Yalnızca Android TV veya Google TV’li televizyonlar ve kutular için; telefona veya tablete yüklemeyin. Reklamsız, hafif ana ekran: HDMI girişleri, uygulamalar, değişen duvar kâğıtları, PIN kilidi ve TV açılınca başlatma.",
-        "zh": "仅适用于 Android TV 或 Google TV 电视和电视盒，请勿安装到手机或平板。无广告的轻量主屏幕：HDMI 输入、应用、自动更换壁纸、PIN 锁和开机启动。"
+        "pl": "Jeden program, który sam rozpoznaje telefon, telewizor i radio samochodowe. Na telefonie ma menu Start jak w Windows, foldery, widżety i szukanie. Na telewizorze wejścia HDMI i aplikacje na pilota, a w aucie dwie aplikacje obok siebie. Sześć motywów wspólnych z Menu Start by Paker.",
+        "en": "One program that recognises a phone, a TV and a car radio by itself. On the phone it has a Start menu like in Windows, folders, widgets and search. On the TV: HDMI inputs and apps for the remote, in the car: two apps side by side. Six themes shared with Start Menu by Paker.",
+        "de": "Ein Programm, das Handy, Fernseher und Autoradio selbst erkennt. Auf dem Handy: Startmenü wie in Windows, Ordner, Widgets und Suche. Am Fernseher: HDMI-Eingänge und Apps für die Fernbedienung, im Auto: zwei Apps nebeneinander. Sechs Designs wie im Startmenü by Paker.",
+        "fr": "Un seul programme qui reconnaît le téléphone, la TV et l’autoradio. Sur le téléphone : menu Démarrer comme sous Windows, dossiers, widgets et recherche. Sur la TV : entrées HDMI et applis à la télécommande ; en voiture : deux applis côte à côte. Six thèmes communs avec le Menu Démarrer by Paker.",
+        "es": "Un solo programa que reconoce el móvil, el TV y la radio del coche. En el móvil: menú Inicio como en Windows, carpetas, widgets y búsqueda. En el TV: entradas HDMI y apps con el mando; en el coche: dos apps lado a lado. Seis temas comunes con Menú Inicio by Paker.",
+        "it": "Un solo programma che riconosce telefono, TV e autoradio. Sul telefono: menu Start come in Windows, cartelle, widget e ricerca. Sulla TV: ingressi HDMI e app con il telecomando; in auto: due app affiancate. Sei temi in comune con Menu Start by Paker.",
+        "pt": "Um só programa que reconhece o celular, a TV e o rádio do carro. No celular: menu Iniciar como no Windows, pastas, widgets e busca. Na TV: entradas HDMI e apps no controle; no carro: dois apps lado a lado. Seis temas em comum com o Menu Iniciar by Paker.",
+        "nl": "Eén programma dat telefoon, tv en autoradio zelf herkent. Op de telefoon: een startmenu zoals in Windows, mappen, widgets en zoeken. Op de tv: HDMI-ingangen en apps met de afstandsbediening; in de auto: twee apps naast elkaar. Zes thema’s, ook in Startmenu by Paker.",
+        "cs": "Jeden program, který sám pozná telefon, televizi i autorádio. Na telefonu má nabídku Start jako ve Windows, složky, widgety a hledání. Na televizi vstupy HDMI a aplikace na ovladač, v autě dvě aplikace vedle sebe. Šest motivů společných s Nabídkou Start by Paker.",
+        "sk": "Jeden program, ktorý sám rozpozná telefón, televízor aj autorádio. Na telefóne má ponuku Štart ako vo Windows, priečinky, widgety a hľadanie. Na televízore vstupy HDMI a aplikácie na ovládač, v aute dve aplikácie vedľa seba. Šesť motívov spoločných s Ponukou Štart by Paker.",
+        "uk": "Одна програма, що сама розпізнає телефон, телевізор і автомагнітолу. На телефоні: меню «Пуск» як у Windows, папки, віджети й пошук. На телевізорі: входи HDMI та програми для пульта, в авто: дві програми поруч. Шість тем, спільних із меню «Пуск» by Paker.",
+        "ru": "Одна программа, которая сама распознаёт телефон, телевизор и автомагнитолу. На телефоне: меню «Пуск» как в Windows, папки, виджеты и поиск. На телевизоре: входы HDMI и приложения для пульта, в авто: два приложения рядом. Шесть тем, общих с меню «Пуск» by Paker.",
+        "tr": "Telefonu, TV’yi ve araç radyosunu kendisi tanıyan tek program. Telefonda Windows’taki gibi Başlat menüsü, klasörler, widget’lar ve arama. TV’de HDMI girişleri ve kumandayla uygulamalar, araçta yan yana iki uygulama. Başlat Menüsü by Paker ile ortak altı tema.",
+        "zh": "一个程序即可自动识别手机、电视和车机。手机上有类似 Windows 的开始菜单、文件夹、小部件和搜索；电视上有 HDMI 输入和遥控器操作的应用；车上可并排显示两个应用。六种主题与开始菜单 by Paker 通用。"
       },
       "keywords": {
-        "pl": "ekran główny telewizora android tv google tv launcher",
-        "en": "tv home screen android tv google tv launcher"
+        "pl": "ekran główny telefonu pulpit android menu start foldery widżety telewizor android tv google tv radio samochodowe auto carlinkit podział ekranu dwie aplikacje launcher",
+        "en": "home screen phone android start menu folders widgets tv android tv google tv car radio carlinkit split screen two apps launcher"
       },
       "guide": "https://pakersoft.com/pomoc/?app=launcher",
       "repo": "jkusa87-art/Launcher-by-Paker",
@@ -3164,20 +3161,20 @@
         "asset": "Launcher-Android.apk"
       },
       "platforms": {
-        "pl": "tylko telewizory i przystawki: Android TV · Google TV",
-        "en": "TVs and TV boxes only: Android TV · Google TV",
-        "de": "nur Fernseher und TV-Boxen: Android TV · Google TV",
-        "fr": "téléviseurs et boîtiers TV uniquement : Android TV · Google TV",
-        "es": "solo televisores y dispositivos de TV: Android TV · Google TV",
-        "it": "solo TV e box TV: Android TV · Google TV",
-        "pt": "só TVs e aparelhos de TV: Android TV · Google TV",
-        "nl": "alleen tv’s en tv-boxen: Android TV · Google TV",
-        "cs": "jen televize a TV boxy: Android TV · Google TV",
-        "sk": "len televízory a TV boxy: Android TV · Google TV",
-        "uk": "лише телевізори й приставки: Android TV · Google TV",
-        "ru": "только телевизоры и приставки: Android TV · Google TV",
-        "tr": "yalnızca TV ve TV kutuları: Android TV · Google TV",
-        "zh": "仅限电视和电视盒：Android TV · Google TV"
+        "pl": "telefon i tablet: Android 9+ · Android TV · Google TV · radia samochodowe",
+        "en": "phone and tablet: Android 9+ · Android TV · Google TV · car radios",
+        "de": "Handy und Tablet: Android 9+ · Android TV · Google TV · Autoradios",
+        "fr": "téléphone et tablette: Android 9+ · Android TV · Google TV · autoradios",
+        "es": "móvil y tablet: Android 9+ · Android TV · Google TV · radios de coche",
+        "it": "telefono e tablet: Android 9+ · Android TV · Google TV · autoradio",
+        "pt": "celular e tablet: Android 9+ · Android TV · Google TV · rádios de carro",
+        "nl": "telefoon en tablet: Android 9+ · Android TV · Google TV · autoradio’s",
+        "cs": "telefon a tablet: Android 9+ · Android TV · Google TV · autorádia",
+        "sk": "telefón a tablet: Android 9+ · Android TV · Google TV · autorádiá",
+        "uk": "телефон і планшет: Android 9+ · Android TV · Google TV · автомагнітоли",
+        "ru": "телефон и планшет: Android 9+ · Android TV · Google TV · автомагнитолы",
+        "tr": "telefon ve tablet: Android 9+ · Android TV · Google TV · araç radyoları",
+        "zh": "手机和平板: Android 9+ · Android TV · Google TV · 车机"
       },
       "privacy": "https://github.com/jkusa87-art/Launcher-by-Paker/blob/main/PRIVACY.md",
       "hue": 265,
@@ -3196,109 +3193,10 @@
           170,
           170
         ]
-      }
-    },
-    {
-      "id": "car-launcher",
-      "name": "Launcher do samochodu by Paker",
-      "nameEn": "Car Launcher by Paker",
-      "names": {
-        "pl": "Launcher do samochodu by Paker",
-        "en": "Car Launcher by Paker",
-        "de": "Auto-Launcher by Paker",
-        "fr": "Launcher auto by Paker",
-        "es": "Launcher para coche by Paker",
-        "it": "Launcher per auto by Paker",
-        "pt": "Launcher para carro by Paker",
-        "nl": "Auto-launcher by Paker",
-        "cs": "Launcher do auta by Paker",
-        "sk": "Launcher do auta by Paker",
-        "uk": "Лаунчер для авто by Paker",
-        "ru": "Лаунчер для авто by Paker",
-        "tr": "Araç Launcher by Paker",
-        "zh": "车载桌面 by Paker"
       },
-      "tagline": {
-        "pl": "do radia z Androidem: dwie aplikacje obok siebie (wersja testowa)",
-        "en": "for Android car radios: two apps side by side (test version)",
-        "de": "für Android-Autoradios: zwei Apps nebeneinander (Testversion)",
-        "fr": "pour autoradios Android : deux applis côte à côte (version de test)",
-        "es": "para radios de coche Android: dos apps lado a lado (versión de prueba)",
-        "it": "per autoradio Android: due app affiancate (versione di prova)",
-        "pt": "para rádios Android: dois apps lado a lado (versão de teste)",
-        "nl": "voor Android-autoradio’s: twee apps naast elkaar (testversie)",
-        "cs": "pro autorádia s Androidem: dvě aplikace vedle sebe (testovací verze)",
-        "sk": "pre autorádiá s Androidom: dve aplikácie vedľa seba (testovacia verzia)",
-        "uk": "для автомагнітол з Android: дві програми поруч (тестова версія)",
-        "ru": "для автомагнитол с Android: два приложения рядом (тестовая версия)",
-        "tr": "Android araç radyoları için: yan yana iki uygulama (test sürümü)",
-        "zh": "适用于安卓车机：两个应用并排（测试版）"
-      },
-      "description": {
-        "pl": "Ekran główny do radia samochodowego z Androidem 12L lub nowszym. Jedno dotknięcie otwiera zestaw, np. Mapy Google po lewej i radio, wideo albo telewizję po prawej. Własne zestawy, wznawianie ostatniego i opcjonalny start razem z autem.",
-        "en": "A home screen for car radios with Android 12L or newer. One tap opens a pair, for example Google Maps on the left and radio, video or TV on the right. Your own pairs, resuming the last one and an optional start with the car.",
-        "de": "Startbildschirm für Autoradios mit Android 12L oder neuer. Ein Tipp öffnet ein Paar, z. B. Google Maps links und Radio, Video oder TV rechts. Eigene Paare, Fortsetzen des letzten und optionaler Start mit dem Auto.",
-        "fr": "Écran d’accueil pour autoradios sous Android 12L ou plus récent. Un appui ouvre une paire, par exemple Google Maps à gauche et radio, vidéo ou TV à droite. Vos paires, reprise de la dernière et démarrage facultatif avec la voiture.",
-        "es": "Pantalla de inicio para radios de coche con Android 12L o posterior. Un toque abre una pareja, por ejemplo Google Maps a la izquierda y radio, vídeo o TV a la derecha. Parejas propias, reanudar la última e inicio opcional con el coche.",
-        "it": "Schermata Home per autoradio con Android 12L o successivo. Un tocco apre una coppia, ad esempio Google Maps a sinistra e radio, video o TV a destra. Coppie personali, ripresa dell’ultima e avvio facoltativo con l’auto.",
-        "pt": "Tela inicial para rádios de carro com Android 12L ou mais recente. Um toque abre um par, por exemplo Google Maps à esquerda e rádio, vídeo ou TV à direita. Pares próprios, retomar o último e início opcional com o carro.",
-        "nl": "Startscherm voor autoradio’s met Android 12L of nieuwer. Eén tik opent een paar, bijvoorbeeld Google Maps links en radio, video of tv rechts. Eigen paren, het laatste hervatten en optioneel starten met de auto.",
-        "cs": "Domovská obrazovka pro autorádia s Androidem 12L nebo novějším. Jedno klepnutí otevře dvojici, např. Mapy Google vlevo a rádio, video nebo TV vpravo. Vlastní dvojice, pokračování v poslední a volitelný start s autem.",
-        "sk": "Domovská obrazovka pre autorádiá s Androidom 12L alebo novším. Jedno ťuknutie otvorí dvojicu, napr. Mapy Google vľavo a rádio, video alebo TV vpravo. Vlastné dvojice, pokračovanie v poslednej a voliteľný štart s autom.",
-        "uk": "Головний екран для автомагнітол з Android 12L або новішим. Один дотик відкриває пару, наприклад Google Maps ліворуч і радіо, відео чи ТБ праворуч. Власні пари, продовження останньої та необов’язковий запуск разом з авто.",
-        "ru": "Главный экран для автомагнитол с Android 12L или новее. Одно касание открывает пару, например Google Maps слева и радио, видео или ТВ справа. Свои пары, продолжение последней и необязательный запуск вместе с авто.",
-        "tr": "Android 12L veya üstü araç radyoları için ana ekran. Tek dokunuş bir ikili açar; örneğin solda Google Haritalar, sağda radyo, video veya TV. Kendi ikilileriniz, sonuncuyu sürdürme ve isteğe bağlı araçla başlatma.",
-        "zh": "适用于 Android 12L 或更高版本车机的主屏幕。轻点一下即可打开组合，例如左侧 Google 地图，右侧电台、视频或电视。可自定义组合、继续上次组合，并可选择随车启动。"
-      },
-      "keywords": {
-        "pl": "ekran główny radio samochodowe auto carlinkit podział ekranu dwie aplikacje mapy yanosik launcher",
-        "en": "car radio home screen launcher split screen two apps maps carlinkit android auto box"
-      },
-      "repo": "jkusa87-art/Launcher-by-Paker",
-      "icon": "https://pakersoft.com/img/car-launcher.png",
-      "anim": "https://pakersoft.com/img/car-launcher-anim.webp",
-      "page": "https://pakersoft.com/",
-      "category": "narzedzia",
-      "section": "narzedzia",
-      "android": {
-        "package": "io.github.jkusa87art.carlauncher",
-        "asset": "Car-Launcher-Android.apk"
-      },
-      "platforms": {
-        "pl": "radia samochodowe i przystawki: Android 12L lub nowszy",
-        "en": "car radios and boxes: Android 12L or newer",
-        "de": "Autoradios und Boxen: Android 12L oder neuer",
-        "fr": "autoradios et boîtiers : Android 12L ou plus récent",
-        "es": "radios de coche y dispositivos: Android 12L o posterior",
-        "it": "autoradio e box: Android 12L o successivo",
-        "pt": "rádios de carro e aparelhos: Android 12L ou mais recente",
-        "nl": "autoradio’s en boxen: Android 12L of nieuwer",
-        "cs": "autorádia a boxy: Android 12L nebo novější",
-        "sk": "autorádiá a boxy: Android 12L alebo novší",
-        "uk": "автомагнітоли й приставки: Android 12L або новіший",
-        "ru": "автомагнитолы и приставки: Android 12L или новее",
-        "tr": "araç radyoları ve kutular: Android 12L veya üstü",
-        "zh": "车机和盒子：Android 12L 或更高版本"
-      },
-      "privacy": "https://github.com/jkusa87-art/Launcher-by-Paker/blob/main/samochod/PRIVACY.md",
-      "hue": 55,
-      "motion": {
-        "url": "https://pakersoft.com/img/ruch/car-launcher.png",
-        "ms": [
-          170,
-          170,
-          170,
-          170,
-          170,
-          170,
-          170,
-          170,
-          170,
-          170,
-          170,
-          170
-        ]
-      }
+      "replaces": [
+        "car-launcher"
+      ]
     },
     {
       "id": "security",
