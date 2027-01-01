@@ -1,0 +1,29 @@
+# Robot podcastów: raz dziennie odświeża podcasty/<język>.json dla programu Cała Twoja Muzyka.
+# Klucz Podcast Index jest w sekretach PODCASTINDEX_KEY i PODCASTINDEX_SECRET. Gałąź robot-podcasty to próba: pobiera, ale nie zapisuje.
+name: Podcasty
+on:
+  schedule: [{ cron: '23 3 * * *' }]
+  workflow_dispatch:
+  push: { branches: [main, robot-podcasty], paths: ['scripts/podcasty.py', '.github/workflows/podcasty.yml'] }
+permissions: { contents: write, pages: write }
+concurrency: { group: podcasty, cancel-in-progress: false }
+jobs:
+  podcasty:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/podcasty.py --test
+      - env: { PODCASTINDEX_KEY: '${{ secrets.PODCASTINDEX_KEY }}', PODCASTINDEX_SECRET: '${{ secrets.PODCASTINDEX_SECRET }}' }
+        run: python3 scripts/podcasty.py
+      - run: ls -l podcasty; head -c 1500 podcasty/pl.json
+      - if: github.ref_name == 'main'
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          git add podcasty; git diff --cached --quiet && exit 0
+          git config user.name PakerSoft.com; git config user.email PakerSoft@gmail.com
+          git commit -qm "Podcasty na dziś"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -q && git push -q && gh api -X POST repos/$GITHUB_REPOSITORY/pages/builds && exit 0 # zmiana od robota sama nie odświeża strony
+            sleep 5
+          done; exit 1
