@@ -120,7 +120,9 @@ var __async = (__this, __arguments, generator) => {
   }
   const LANG = I.pick(saved, navigator.languages && navigator.languages.length ? navigator.languages : navigator.language);
   const T = I.translator(LANG);
-  const NAMES = music ? I.MUSIC_NAMES : I.APP_NAMES, NAME = NAMES[LANG] || NAMES.en;
+  const joint = android && typeof window.PakerAndroid.openMusic === "function" || desktop && typeof window.paker.openMusic === "function", webMusic = !android && !desktop && !tv && window === window.top;
+  const joined = joint || webMusic;
+  const NAMES = music ? I.MUSIC_NAMES : joined ? I.JOINT_NAMES : I.APP_NAMES, NAME = NAMES[LANG] || NAMES.en;
   document.documentElement.lang = LANG;
   document.title = NAME;
   if (android && window.PakerAndroid.setLang) try {
@@ -399,7 +401,7 @@ var __async = (__this, __arguments, generator) => {
       return;
     }
     const s = document.createElement("script");
-    s.src = "telefon.js?v=a6c5f2dc";
+    s.src = "telefon.js?v=d7c2219e";
     s.onload = open;
     s.onerror = () => toast(T("Nie udało się połączyć z Google. Spróbuj ponownie."));
     document.head.appendChild(s);
@@ -818,7 +820,7 @@ var __async = (__this, __arguments, generator) => {
       return out;
     });
   }
-  const SITES = music ? [
+  const MUSIC_SITES = [
     { id: "ytmusic", n: "YouTube Music", u: "https://music.youtube.com/", c: "#ff0033" },
     { id: "spotify", n: "Spotify", u: "https://open.spotify.com/", c: "#1db954", drm: 1 },
     { id: "tidal", n: "TIDAL", u: "https://tidal.com/", c: "#4b5563", drm: 1 },
@@ -827,7 +829,8 @@ var __async = (__this, __arguments, generator) => {
     { id: "apple", n: "Apple Music", u: "https://music.apple.com/", c: "#fa2d48", drm: 1 },
     { id: "amazon", n: "Amazon Music", u: "https://music.amazon.com/", c: "#25d1da", drm: 1 },
     { id: "bandcamp", n: "Bandcamp", u: "https://bandcamp.com/", c: "#1da0c3" }
-  ] : [
+  ];
+  const SITES = music ? MUSIC_SITES : [
     { id: "twitch", n: "Twitch", u: "https://www.twitch.tv/", c: "#9146ff" },
     { id: "vimeo", n: "Vimeo", u: "https://vimeo.com/", c: "#1ab7ea" },
     { id: "dailymotion", n: "Dailymotion", u: "https://www.dailymotion.com/", c: "#0066dc" },
@@ -856,7 +859,7 @@ var __async = (__this, __arguments, generator) => {
     disney: ic('<path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/><path d="M19 3v4m-2-2h4"/>'),
     prime: ic('<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M9 7v7l6-3.5z" fill="currentColor"/><path d="M5 20q7 4 14 0m-4-1 4 1-1 3"/>')
   });
-  const serviceUrl = (id) => id === "youtube" ? "https://www.youtube.com/" : SITES.find((x) => x.id === id).u;
+  const serviceUrl = (id) => id === "youtube" ? "https://www.youtube.com/" : SITES.concat(MUSIC_SITES).find((x) => x.id === id).u;
   const iconUrls = (u) => [new URL("/favicon.ico", u).href, "https://www.google.com/s2/favicons?sz=64&domain=" + new URL(u).hostname];
   function realIcon(box, u) {
     if (!box || box.dataset.real) return;
@@ -878,7 +881,8 @@ var __async = (__this, __arguments, generator) => {
     im.onerror = next;
     next();
   }
-  const serviceRows = () => '<button type="button" role="menuitem" tabindex="-1" data-service="youtube" aria-current="true"><span class="service-icon">' + SERVICE_ICONS.youtube + '</span><span class="service-name">YouTube</span>' + ICO.check + "</button>" + SITES.map((x) => '<button type="button" role="menuitem" tabindex="-1" data-service="' + x.id + '"><span class="service-icon">' + SERVICE_ICONS[x.id] + '</span><span class="service-name">' + esc(x.n) + "</span>" + (x.drm ? '<small class="service-drm">DRM</small>' : "") + ICO.ext + "</button>").join("");
+  const both = joined && !tv, musicRow = (x) => '<button type="button" role="menuitem" tabindex="-1" data-service="' + x.id + '"><span class="service-icon">' + ICO.note + '</span><span class="service-name">' + esc(x.n) + "</span></button>";
+  const serviceRows = () => '<button type="button" role="menuitem" tabindex="-1" data-service="youtube" aria-current="true"><span class="service-icon">' + SERVICE_ICONS.youtube + '</span><span class="service-name">YouTube</span>' + ICO.check + "</button>" + (both ? musicRow(MUSIC_SITES[0]) + '<h4 role="presentation">' + T("Wideo") + "</h4>" : "") + SITES.map((x) => '<button type="button" role="menuitem" tabindex="-1" data-service="' + x.id + '"><span class="service-icon">' + SERVICE_ICONS[x.id] + '</span><span class="service-name">' + esc(x.n) + "</span>" + (x.drm ? '<small class="service-drm">DRM</small>' : "") + ICO.ext + "</button>").join("") + (both ? '<h4 role="presentation">' + T("Muzyka") + "</h4>" + MUSIC_SITES.slice(1).map(musicRow).join("") : "");
   let TV = null;
   const NAV = [["home", "home", "Na czasie"], ["subs", "subs", "Subskrypcje"], ["playlists", "pl", "Playlisty"], ["liked", "like", "Polubione"], ["history", "hist", "Historia"], ["sites", "grid", "Serwisy"]];
   $("#app").innerHTML = `
@@ -897,7 +901,7 @@ var __async = (__this, __arguments, generator) => {
     <select id="lang" hidden aria-label="${T("Język")}">${Object.keys(I.NAMES).map((c) => `<option value="${c}"${c === LANG ? " selected" : ""}>${I.NAMES[c]}</option>`).join("")}</select>
   </header>
   <div class="body">
-    <nav id="nav" class="nav">${NAV.map(([id, ico, lbl]) => `${id === "playlists" || id === "sites" ? "<hr>" : ""}<button data-v="${id}" title="${T(lbl)}">${ICO[ico]}<span>${T(!tv && id === "home" ? "Główna" : lbl)}</span></button>`).join("")}${tv ? "" : `<button data-v="me" class="nme" title="${T("Ty")}"><i id="meIco">${ICO.user}</i><span>${T("Ty")}</span></button>`}${localPlayer ? `<hr><button id="openLocal" title="${esc(T("Filmy i muzyka z dysku"))}">${ICO.folder}<span>${T("Filmy i muzyka z dysku")}</span></button>` : ""}${deviceVideos ? `<hr><button data-local title="${esc(T("Filmy z urządzenia"))}">${ICO.folder}<span>${T("Filmy z urządzenia")}</span></button>` : ""}${tv ? "" : `<button id="howTo" type="button" title="${T("Jak to działa")}">${ICO.help}<span>${T("Jak to działa")}</span></button>`}</nav>
+    <nav id="nav" class="nav">${NAV.map(([id, ico, lbl]) => `${id === "playlists" || id === "sites" ? "<hr>" : ""}<button data-v="${id}" title="${T(lbl)}">${ICO[ico]}<span>${T(!tv && id === "home" ? "Główna" : lbl)}</span></button>`).join("")}${both ? `<button data-music class="nmz" title="${T("Muzyka")}">${ICO.note}<span>${T("Muzyka")}</span></button>` : ""}${tv ? "" : `<button data-v="me" class="nme" title="${T("Ty")}"><i id="meIco">${ICO.user}</i><span>${T("Ty")}</span></button>`}${localPlayer ? `<hr><button id="openLocal" title="${esc(T("Filmy i muzyka z dysku"))}">${ICO.folder}<span>${T("Filmy i muzyka z dysku")}</span></button>` : ""}${deviceVideos ? `<hr><button data-local title="${esc(T("Filmy z urządzenia"))}">${ICO.folder}<span>${T("Filmy z urządzenia")}</span></button>` : ""}${tv ? "" : `<button id="howTo" type="button" title="${T("Jak to działa")}">${ICO.help}<span>${T("Jak to działa")}</span></button>`}</nav>
     <main id="main"></main>
   </div>
   <div class="foot">${T("Filmy odtwarza oficjalny odtwarzacz YouTube.")} <a href="https://jkusa87-art.github.io/" target="_blank" rel="noopener">${T("Program z rodziny Paker")}</a> · ${T("YouTube jest znakiem towarowym Google LLC.")} <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">${T("Warunki YouTube")}</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">${T("Prywatność Google")}</a></div>`;
@@ -913,6 +917,54 @@ var __async = (__this, __arguments, generator) => {
     else if (android) window.PakerAndroid.openUrl(u);
     else window.open(u, "_blank", "noopener");
   }
+  const openMusic = (id) => {
+    try {
+      if (player && player.pauseVideo) player.pauseVideo();
+    } catch (e) {
+    }
+    if (webMusic) musicPage(id || "");
+    else if (desktop) window.paker.openMusic(id || "");
+    else nativeCall("openMusic", id || "");
+  };
+  let mz = null;
+  function musicPage(id) {
+    const s = MUSIC_SITES.find((x) => x.id === id);
+    if (s) {
+      window.open(s.u, "_blank", "noopener");
+      return;
+    }
+    if (layer) {
+      closeLayer(() => musicPage(id));
+      return;
+    }
+    if (!mz) {
+      mz = document.createElement("iframe");
+      mz.id = "mz";
+      mz.title = T("Muzyka");
+      mz.allow = "autoplay; fullscreen";
+      mz.src = "../muzyka/" + (id ? "#" + id : "");
+      document.body.appendChild(mz);
+    } else if (id) mz.contentWindow.postMessage({ paker: "open", id }, location.origin);
+    mz.hidden = false;
+    document.documentElement.classList.add("mzon");
+    openLayer(musicHide);
+    setTimeout(() => mz.focus(), 50);
+  }
+  function musicHide() {
+    if (!mz || mz.hidden) return;
+    mz.hidden = true;
+    document.documentElement.classList.remove("mzon");
+    document.title = NAME;
+    const b = $(".nmz");
+    if (b) b.focus();
+  }
+  if (webMusic) window.addEventListener("message", (e) => {
+    if (e.origin === location.origin && mz && e.source === mz.contentWindow && e.data && e.data.paker === "wideo") closeLayer();
+  });
+  document.addEventListener("click", (e) => {
+    const b = both && e.target.closest("[data-music]");
+    if (b) openMusic(b.dataset.music);
+  });
   document.addEventListener("click", (e) => {
     if (deviceVideos && e.target.closest("[data-local]")) nativeCall("openLocal");
   });
@@ -1525,6 +1577,10 @@ var __async = (__this, __arguments, generator) => {
         else $("#q").focus();
         return;
       }
+      if (both && MUSIC_SITES.some((x) => x.id === id)) {
+        openMusic(id);
+        return;
+      }
       const site = SITES.find((x) => x.id === id);
       if (site) openSite(site);
     });
@@ -1539,7 +1595,8 @@ var __async = (__this, __arguments, generator) => {
   if (typeof ResizeObserver === "function") new ResizeObserver(positionServices).observe(serviceSwitch.closest("header"));
   function renderSites() {
     main.innerHTML = `<div class="lh"><h2>${T("Serwisy")}</h2>${deviceVideos ? `<button class="btn" data-local>${ICO.folder}<span>${T("Filmy z urządzenia")}</span></button>` : ""}</div>
-      <div class="sites">${SITES.map((x, i) => `<div class="site" data-i="${i}" style="--sc:${x.c}"><button class="sgo" data-i="${i}"><b>${esc(x.n.slice(0, 1))}<img alt="" referrerpolicy="no-referrer" src="${esc(new URL("/favicon.ico", x.u).href)}"></b><span>${esc(x.n)}</span>${x.drm ? "<em>DRM</em>" : ""}</button><button class="sext" data-i="${i}" title="${T("Otwórz w przeglądarce")}">${ICO.ext}</button></div>`).join("")}</div>
+      ${both ? '<div class="sall">' : ""}<div class="sites">${SITES.map((x, i) => `<div class="site" data-i="${i}" style="--sc:${x.c}"><button class="sgo" data-i="${i}"><b>${esc(x.n.slice(0, 1))}<img alt="" referrerpolicy="no-referrer" src="${esc(new URL("/favicon.ico", x.u).href)}"></b><span>${esc(x.n)}</span>${x.drm ? "<em>DRM</em>" : ""}</button><button class="sext" data-i="${i}" title="${T("Otwórz w przeglądarce")}">${ICO.ext}</button></div>`).join("")}</div>
+      ${both ? `<div class="lh"><h2>${T("Muzyka")}</h2><button class="btn" data-music="mine">${ICO.folder}<span>${T("Muzyka z urządzenia")}</span></button></div><div class="sites">${MUSIC_SITES.map((x) => `<div class="site" style="--sc:${x.c}"><button class="sgo" data-music="${x.id}"><b>${esc(x.n.slice(0, 1))}<img alt="" data-u="${x.u}" referrerpolicy="no-referrer" src="${esc(new URL("/favicon.ico", x.u).href)}"></b><span>${esc(x.n)}</span></button></div>`).join("")}</div></div>` : ""}
       <p class="snote">${T("Serwisy otwierają się w osobnym oknie programu z własnym logowaniem. Serwisy z DRM mogą się nie odtwarzać w oknie programu – wtedy użyj przycisku ↗ albo oficjalnej aplikacji.")}</p>`;
     main.querySelectorAll(".sgo b img").forEach((im) => {
       im.onload = () => {
@@ -1547,12 +1604,12 @@ var __async = (__this, __arguments, generator) => {
         else im.parentNode.classList.add("hasimg");
       };
       im.onerror = () => {
-        const a = iconUrls(SITES[+im.closest(".site").dataset.i].u)[1];
+        const a = iconUrls(im.dataset.u || SITES[+im.closest(".site").dataset.i].u)[1];
         if (im.src !== a) im.src = a;
         else im.remove();
       };
     });
-    main.querySelectorAll(".sgo").forEach((b) => {
+    main.querySelectorAll(".sgo[data-i]").forEach((b) => {
       b.onclick = () => openSite(SITES[+b.dataset.i]);
     });
     main.querySelectorAll(".sext").forEach((b) => {
