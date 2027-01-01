@@ -217,12 +217,12 @@
    }
   },
   "paker": {
-   "version": "1.8.41",
+   "version": "1.8.42",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.41/Paker-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.41/Paker-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.41/Paker-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.41/Paker-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.42/Paker-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.42/Paker-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.42/Paker-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.42/Paker-Linux.AppImage"
    }
   },
   "parental-control": {
@@ -300,12 +300,12 @@
    }
   },
   "radio": {
-   "version": "1.10.7",
+   "version": "1.10.8",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.10.7/Radio-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.10.7/Radio-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.10.7/Radio-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.10.7/Radio-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.10.8/Radio-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.10.8/Radio-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.10.8/Radio-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.10.8/Radio-Linux.AppImage"
    }
   },
   "recorder": {
