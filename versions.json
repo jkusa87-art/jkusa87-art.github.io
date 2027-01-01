@@ -145,12 +145,12 @@
    }
   },
   "iptv": {
-   "version": "2.16.0",
+   "version": "2.17.0",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.16.0/IPTV-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.16.0/IPTV-Windows.exe",
-    "android": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.16.0/IPTV-Android.apk",
-    "linux": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.16.0/IPTV-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.17.0/IPTV-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.17.0/IPTV-Windows.exe",
+    "android": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.17.0/IPTV-Android.apk",
+    "linux": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.17.0/IPTV-Linux.AppImage"
    }
   },
   "keyboard": {
