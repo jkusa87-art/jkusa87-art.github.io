@@ -16,8 +16,9 @@ Każdy program z rodziny Paker wygląda, instaluje się i zachowuje tak samo. Te
 
 - **Nie kopiujemy cudzego kodu.** Z innych programów bierzemy tylko pomysły, a kod, teksty, ikony i układ piszemy po swojemu. Dotyczy to też kodu na wolnych licencjach (MIT, GPL i innych).
 - **Kolejność wyboru** przy nowej funkcji: 1) własny kod, 2) to, co ma już system (np. rozpoznawanie tekstu w Windows), 3) gotowa biblioteka, ale tylko gdy napisanie jej od nowa jest nierealne: silnik przeglądarki, FFmpeg, odtwarzacz VLC, PDF.js, 7-Zip, rozpoznawanie mowy, sterowniki.
-- **Małe rzeczy piszemy sami** i trzymamy w `wspolne/` w jednej wersji dla wszystkich programów. Kod QR: `wspolne/paker-qr.js` (tworzenie) i `wspolne/paker-qr-odczyt.js` (odczyt).
+- **Małe rzeczy piszemy sami** i trzymamy w `wspolne/` w jednej wersji dla wszystkich programów. Kod QR: `wspolne/paker-qr.js` (tworzenie) i `wspolne/paker-qr-odczyt.js` (odczyt). Zapis GIF: `wspolne/paker-gif.js`. Rozpakowywanie danych deflate/zlib: `wspolne/paker-inflate.js`.
 - **Samej inspiracji nie opisujemy** w README, opisach wydań, na stronie ani w programie.
+- **Zastępujemy wszędzie, gdzie się da, ale bez utraty funkcji.** Cudzą część wymieniamy na własną tylko wtedy, gdy program robi potem co najmniej to samo: te same funkcje, obsługiwany sprzęt, modele i formaty, nie gorsza dokładność i bezpieczeństwo. Jeśli cokolwiek by ubyło albo nie da się tego sprawdzić, część zostaje razem z licencją. Przed wydaniem porównujemy starą i nową wersję na tych samych danych. Z tego powodu bez zmian zostają: czytnik urządzeń w Battery-Info-by-Paker, przeliczanie temperatur w termo-s0-40 oraz silnik i bazy w Printer-Service-by-Paker.
 - **Dopóki używamy cudzej części, jej licencja zostaje.** Autor i licencja są w jednym pliku (`NOTICE.md` albo `THIRD-PARTY-NOTICES.txt`) dołączonym do programu; w oknach programu i w README wystarczy odnośnik „Składniki”. Wpis usuwamy dopiero razem z tą częścią, nigdy wcześniej: skasowanie samej informacji łamie licencję i grozi usunięciem programu z GitHuba lub sklepu. Jeśli licencja wymaga informacji w innym miejscu (np. podpis OpenStreetMap na mapie, pogoda, zdjęcia), pokazujemy ją tam.
 - Przy zastępowaniu cudzej części piszemy nową od zera według normy, dokumentacji albo własnych pomiarów, a nie przerabiając stary kod. Przeróbka nadal podlega starej licencji.
 
@@ -123,7 +124,7 @@ Strona, Menedżery, launchery i wszystkie programy to jeden ekosystem i mają te
 - Motywy dodatkowe: Wróżka, Paker, Ocean, Las i Zachód słońca. Kolory i wzory są w `Start-Menu-by-Paker/src/motywy.h` (Windows) i w `Launcher-by-Paker`, plik `Look.kt` (Android). Nazwy są te same w 14 językach.
 - Wspólne elementy: znak Start (trzy kwadraty w kolorze wyróżnienia, czwarty w kolorze tekstu), karty z rogiem 12–14 px w szklanym oknie z rogiem 20–24 px, pole szukania z ramką w kolorze wyróżnienia.
 - Napis w kolorze wyróżnienia na zwykłym tle: `#9A3412` (jasny) i `#FDBA74` (ciemny); sam pomarańcz jest za jasny na białe tło. Karta druga, pola i przyciski: `#EEF1F7` / `#1F283A`.
-- Przeniesienie starszego programu: `python scripts/paleta.py <folder repozytorium>`, potem obejrzeć oba tryby. Wyjątki, które zostają: kolory stanu (zielony, żółty, czerwony), wykresy, karteczki w Notatniku, obszar filmu i zdjęcia, wygląd „Całe Twoje Wideo” i kolor wybrany przez użytkownika w ustawieniach.
+- Przeniesienie starszego programu: `python scripts/paleta.py <folder repozytorium>`, potem obejrzeć oba tryby. Skrypt zmienia też wspólne okno ustawień (`paker-theme.js`, `PakerSettings.kt` i `.cs`), pasek z innymi programami i ich kopie w programie. Wyjątki, które zostają: kolory stanu (zielony, żółty, czerwony), wykresy, karteczki w Notatniku, obszar filmu i zdjęcia, wygląd „Całe Twoje Wideo” i kolor wybrany przez użytkownika w ustawieniach.
 
 ## Pasek w prawym górnym rogu (jeden dla wszystkich programów)
 

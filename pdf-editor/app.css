@@ -1,17 +1,17 @@
 /* PDF Editor by Paker – wygląd (wspólny styl z PDF Reader by Paker) */
 :root {
-  --accent: #d4140a;
-  --accent-2: #fa0f00;
-  --accent-ink: #fff;
+  --accent:#f97316;--acct:#9a3412;
+  --accent-2:#ea580c;
+  --accent-ink:#101828;
   --pdf-red: #fa0f00;
-  --bg: #e9edf3;
-  --surface: #ffffff;
-  --surface-2: #f4f6fa;
-  --border: #d5dbe5;
-  --text: #1d2330;
-  --muted: #687386;
-  --hover: rgba(250, 15, 0, .08);
-  --active: rgba(250, 15, 0, .16);
+  --bg:#f6f7fa;
+  --surface:#ffffff;
+  --surface-2:#eef1f7;
+  --border:#e1e6ee;
+  --text:#101828;
+  --muted:#4b5870;
+  --hover:rgba(249, 115, 22, .08);
+  --active:rgba(249, 115, 22, .16);
   --shadow: 0 6px 24px rgba(20, 30, 50, .16);
   --bar-h: 48px;
   --radius: 10px;
@@ -19,16 +19,16 @@
   color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --bg: #15181e;
-  --surface: #20242c;
-  --surface-2: #272c35;
-  --border: #353b47;
-  --text: #e8ecf3;
-  --muted: #98a2b3;
-  --hover: rgba(255, 90, 76, .12);
-  --active: rgba(255, 90, 76, .24);
+  --bg:#0b101b;
+  --surface:#141b2a;
+  --surface-2:#1f283a;
+  --border:#263147;
+  --text:#f3f6fb;
+  --muted:#b3bfd3;
+  --hover:rgba(249, 115, 22, .12);
+  --active:rgba(249, 115, 22, .24);
   --shadow: 0 8px 28px rgba(0, 0, 0, .5);
-  --accent: #ff4a3d;
+  --accent:#f97316;--acct:#fdba74;
   color-scheme: dark;
 }
 
@@ -46,7 +46,7 @@ body {
 button, input, select { font: inherit; color: inherit; }
 .muted { color: var(--muted); }
 .small { font-size: 12px; }
-a { color: var(--accent); }
+a { color:var(--acct); }
 
 :where(#toolbar > .group, #tools, .menu, #welcome, dialog, .pg .hov) svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
@@ -78,7 +78,7 @@ button.icon {
 }
 button.icon:hover { background: var(--hover); }
 button.icon:active { background: var(--active); }
-button.icon.on { background: var(--active); color: var(--accent); }
+button.icon.on { background: var(--active); color:var(--acct); }
 button:disabled { opacity: .4; pointer-events: none; }
 #dirtyDot { position: absolute; top: 6px; right: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--pdf-red); }
 body.no-doc .needs-doc { display: none !important; }
@@ -152,7 +152,7 @@ button.primary:hover { filter: brightness(1.08); }
 #recentList .rm { border: 0; background: none; color: var(--muted); cursor: pointer; padding: 6px; border-radius: 6px; opacity: .6; }
 #recentList .rm:hover { opacity: 1; background: var(--hover); }
 #recentList .rm svg { width: 14px; height: 14px; }
-button.link { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; color: var(--accent); cursor: pointer; padding: 6px; margin-top: 14px; }
+button.link { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; color:var(--acct); cursor: pointer; padding: 6px; margin-top: 14px; }
 button.link svg { width: 16px; height: 16px; }
 
 body.starting #welcome { display: none; }
@@ -160,7 +160,7 @@ body.starting #loading[hidden] { display: flex !important; }
 #loading { position: fixed; inset: 0; display: flex; flex-direction: column; gap: 12px; align-items: center; justify-content: center; background: color-mix(in srgb, var(--bg) 75%, transparent); z-index: 50; }
 .spinner { width: 38px; height: 38px; border: 4px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
-#dropOverlay { position: fixed; inset: 10px; border: 3px dashed var(--accent); border-radius: 18px; background: color-mix(in srgb, var(--accent) 12%, transparent); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 600; color: var(--accent); z-index: 60; pointer-events: none; }
+#dropOverlay { position: fixed; inset: 10px; border: 3px dashed var(--accent); border-radius: 18px; background: color-mix(in srgb, var(--accent) 12%, transparent); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 600; color:var(--acct); z-index: 60; pointer-events: none; }
 
 /* ── menu ── */
 .menu {
@@ -245,7 +245,7 @@ body.store .needs-updater { display: none !important; }
 /* ── ekran startowy: lista możliwości ── */
 .features { list-style: none; padding: 0; margin: 18px 0 4px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; text-align: left; font-size: 13px; }
 .features li { display: flex; align-items: center; gap: 8px; color: var(--text); }
-.features svg { width: 18px !important; height: 18px !important; color: var(--accent); }
+.features svg { width: 18px !important; height: 18px !important; color:var(--acct); }
 
 /* ── pasek zaznaczenia ── */
 #selBar {
@@ -300,7 +300,7 @@ button.tool { position: relative; }
 }
 @keyframes shimmer { to { background-position: -150% 0; } }
 .pg .cap { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 7px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.pg.sel .cap { color: var(--accent); font-weight: 700; }
+.pg.sel .cap { color:var(--acct); font-weight: 700; }
 .pg .dot { width: 8px; height: 8px; border-radius: 50%; display: none; }
 #grid.multi .pg .dot { display: inline-block; }
 .pg .hov {
@@ -312,11 +312,11 @@ button.tool { position: relative; }
 .pg:hover .hov { opacity: 1; pointer-events: auto; }
 body.dragging-pages .pg .hov, body.touch .pg .hov { display: none; }
 .pg .hov button { width: 30px; height: 30px; border: 0; border-radius: 7px; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--text); padding: 0; }
-.pg .hov button:hover { background: var(--hover); color: var(--accent); }
+.pg .hov button:hover { background: var(--hover); color:var(--acct); }
 .pg .hov svg { width: 17px !important; height: 17px !important; }
 .pg .chk {
   position: absolute; top: 4px; right: 4px; width: 24px; height: 24px; border-radius: 50%;
-  background: var(--accent); color: #fff; display: none; align-items: center; justify-content: center;
+  background: var(--accent); color:#101828; display: none; align-items: center; justify-content: center;
   box-shadow: 0 0 0 2px var(--surface);
 }
 .pg .chk svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
@@ -334,7 +334,7 @@ body.dragging-pages .pg .hov, body.touch .pg .hov { display: none; }
   width: 90px;
 }
 .ghost img { width: 100%; display: block; background: #fff; border-radius: 3px; box-shadow: 0 10px 28px rgba(0, 0, 0, .35); }
-.ghost b { position: absolute; top: -10px; right: -10px; min-width: 26px; height: 26px; padding: 0 7px; border-radius: 13px; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; box-shadow: 0 0 0 2px var(--surface); }
+.ghost b { position: absolute; top: -10px; right: -10px; min-width: 26px; height: 26px; padding: 0 7px; border-radius: 13px; background: var(--accent); color:#101828; display: flex; align-items: center; justify-content: center; font-size: 13px; box-shadow: 0 0 0 2px var(--surface); }
 body.dragging-pages, body.dragging-pages * { cursor: grabbing !important; }
 
 /* zakres miniatur */
@@ -450,7 +450,7 @@ body.pageview #tools { left: calc(50% + 84px); }
 }
 #modeBar button.mode { display: flex; align-items: center; gap: 6px; padding: 5px 10px; border: 0; background: none; border-radius: 9px; cursor: pointer; color: var(--text); font: inherit; font-size: 13px; }
 #modeBar button.mode:hover { background: var(--hover); }
-#modeBar button.mode.on { background: var(--active); color: var(--accent); font-weight: 600; }
+#modeBar button.mode.on { background: var(--active); color:var(--acct); font-weight: 600; }
 #modeBar svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 #propBar {
   position: absolute; z-index: 5; left: 50%; transform: translateX(-50%); bottom: 34px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; max-width: calc(100% - 20px);
@@ -461,7 +461,7 @@ body.pageview #tools { left: calc(50% + 84px); }
 #propBar input[type=number] { width: 62px; }
 #propBar input[type=color] { width: 32px; height: 28px; padding: 0; border: 1px solid var(--border); border-radius: 7px; background: none; cursor: pointer; }
 #propBar button { border: 1px solid var(--border); background: var(--bg); color: var(--text); border-radius: 7px; min-width: 30px; height: 30px; cursor: pointer; font: inherit; display: inline-flex; align-items: center; justify-content: center; padding: 0 6px; }
-#propBar button.on { background: var(--active); color: var(--accent); border-color: var(--accent); }
+#propBar button.on { background: var(--active); color:var(--acct); border-color: var(--accent); }
 #propBar button.sw { width: 26px; min-width: 26px; height: 26px; border-radius: 50%; }
 #propBar svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .ov { position: absolute; box-sizing: border-box; line-height: 1; }
@@ -475,7 +475,7 @@ body.pageview #tools { left: calc(50% + 84px); }
 .ov.ovtext.editing { cursor: text; outline: 2px solid var(--accent); background: rgba(255, 255, 255, .55); }
 .ov .rh { position: absolute; width: 14px; height: 14px; background: var(--accent); border: 2px solid #fff; border-radius: 50%; box-sizing: border-box; cursor: nwse-resize; z-index: 3; touch-action: none; }
 
-.pg.edited .cap .num::after { content: " ✎"; color: var(--accent); font-size: 11px; }
+.pg.edited .cap .num::after { content: " ✎"; color:var(--acct); font-size: 11px; }
 body.pageview:not(.no-doc) #bigView { padding: 112px 8px 30px; }
 #modeBar { top: 66px; }
 @media (max-width: 860px) {
@@ -508,7 +508,7 @@ body:not(.pageview) #zoomBar, body.no-doc #zoomBar { display: none; }
 .ov .rot::after { content: ""; position: absolute; left: 4px; top: 10px; width: 2px; height: 14px; background: var(--accent); }
 .ov.ovtext.sel { outline-offset: 2px; }
 
-#recentMore { display: block; margin: 4px auto 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 6px; cursor: pointer; }
+#recentMore { display: block; margin: 4px auto 0; border: 0; background: none; color:var(--acct); font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 6px; cursor: pointer; }
 #recentMore:hover { background: var(--hover); }
 
 /* ── paski narzędzi z prawej strony (przełącznik na końcu paska + ustawienia) ── */
@@ -642,7 +642,7 @@ body.no-doc #toolbar #docTitle { display: none; }
 .xgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
 .xtool { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 12px; text-align: start; font-size: 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); color: var(--text); cursor: pointer; }
 .xtool:hover { background: var(--hover); }
-.xicon { display: inline-flex; flex: none; color: var(--accent); }
+.xicon { display: inline-flex; flex: none; color:var(--acct); }
 .xform { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
 .xform > * { grid-column: 1 / -1; }
 .xform > .half { grid-column: auto; }

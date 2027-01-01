@@ -1,5 +1,5 @@
 # Robot podcastów: raz dziennie odświeża podcasty/<język>.json dla programu Cała Twoja Muzyka.
-# Klucz Podcast Index jest w sekretach PODCASTINDEX_KEY i PODCASTINDEX_SECRET. Gałąź robot-podcasty to próba: pobiera, ale nie zapisuje.
+# Klucz Podcast Index jest w sekretach Actions: PODCASTINDEX_KEY i PODCASTINDEX_SECRET. Gałąź robot-podcasty to próba: pobiera, ale nie zapisuje.
 name: Podcasty
 on:
   schedule: [{ cron: '23 3 * * *' }]

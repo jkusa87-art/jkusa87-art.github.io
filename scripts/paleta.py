@@ -1,7 +1,7 @@
 """Przenosi kolory programu na wspólną paletę Paker (STANDARD.md, „Wspólna paleta ekosystemu”).
 
 python scripts/paleta.py <folder repozytorium> [...]
-Zmienia własne style programu (zmienne CSS, kolory w Kotlinie, C# i Javie), pomija pliki wspólne, testy i cudze biblioteki.
+Zmienia własne style programu (zmienne CSS, kolory w Kotlinie, C# i Javie), okno ustawień (paker-theme, PakerSettings) dostaje te same kolory, pomija testy i cudze biblioteki.
 Napisy w kolorze wyróżnienia dostają czytelny odcień (--acct), a napisy na pomarańczowym tle kolor #101828.
 Potem uruchom sync.sh programu, obejrzyj jasny i ciemny wygląd i wydaj nową wersję."""
 import os,re,subprocess,sys
@@ -43,7 +43,7 @@ def css(s):
             if k in('hover','active') and re.match(r'rgba',val.strip()): return f'--{k}:rgba(249, 115, 22, {(".12" if dark else ".08") if k=="hover" else (".24" if dark else ".16")})'
             return q.group(0)
         nb=re.sub(r'--([\w-]+)\s*:\s*([^;}]+)',one,body)
-        if acc and acc in v and 'brand-ink' not in names: nb=re.sub(rf'(--{acc}:#f97316)',rf'\1;--acct:{P["acct"]}',nb,count=1)
+        if acc and acc in v and 'acct' not in v and 'brand-ink' not in names: nb=re.sub(rf'(--{acc}:#f97316)',rf'\1;--acct:{P["acct"]}',nb,count=1)
         return m.group(1)+'{'+nb+'}'
     s=re.sub(r'([^{}]*)\{([^{}]*--[^{}]*)\}',block,s)
     if not acc: return s,acc
@@ -71,12 +71,28 @@ def pomarancz(s,css):
     if css:
         s=re.sub(r'(outline(?:-color)?\s*:[^;}]*)#3b9eff',r'\1#f97316',s); s=re.sub(r'(--sel\s*:\s*rgba\()59, ?158, ?255',r'\g<1>249,115,22',s)
     return s
+WSPOLNE=r'(^|/)(paker-theme\.(js|css)|paker-ads\.(js|css)|PakerSettings\.(kt|cs))$'
+def wspolny(s,f): # okno ustawień i pasek są w każdym programie, więc też mają kolory z palety
+    s=re.sub(r'#f08a24',lambda m:'#F97316' if m[0].isupper() else '#f97316',s,flags=re.I)
+    if 'paker-theme' in f:
+        s=re.sub(r'(?<![-\w])color:#3b9eff','color:#c2560c;color:light-dark(#9a3412,#fdba74)',s)
+        s=s.replace('#3b9eff','#f97316').replace('rgba(59,158,255,','rgba(249,115,22,').replace("'#14213a'","'#101828'")
+        s=re.sub(r'background:Canvas;(?!background)color:CanvasText','background:Canvas;background:light-dark(#fff,#141b2a);color:CanvasText;color:light-dark(#101828,#f3f6fb)',s)
+    if 'PakerSettings' in f:
+        for a,b in {'#141414':'#141B2A','#F1F1F1':'#F3F6FB','#1A2233':'#101828','#B8B8B8':'#B3BFD3','#5D6B82':'#4B5870','#3A3A3A':'#263147','#D5DAE3':'#E1E6EE','#1C2B3D':'#3A2A20','#E3F0FF':'#FFF1E6','#3B9EFF':'#F97316'}.items(): s=s.replace(a,b)
+        s=s.replace('label(name, 15f, blue)','label(name, 15f, Color.parseColor(if (dark) "#FDBA74" else "#9A3412"))').replace('Label(name, 15, blue)','Label(name, 15, Color.ParseColor(dark ? "#FDBA74" : "#9A3412"))')
+        s=re.sub(r'\bblue\b','acc',s)
+    return s
 OWN=r'\.(css|html|kt|java|cs|js|cjs|mjs|xml|py|ps1|h|cpp)$'
 SKIP=r'vendor|node_modules|\.min\.|third|pdfjs|paker-theme|paker-ads|paker-pilot|paker-klaw|paker-wersja|PakerPilot|PakerKlaw|PakerSettings|(^|/)tests?/|flag|i18n|jsQR|(^|/)index\.js$|LICENSE'
 if __name__=='__main__':
     for d in sys.argv[1:]:
         for f in subprocess.run(['git','-C',d,'ls-files'],capture_output=True,text=True).stdout.split('\n'):
             p=os.path.join(d,f)
+            if re.search(WSPOLNE,f) and os.path.isfile(p):
+                s=open(p,encoding='utf8',newline='').read(); n=wspolny(s,f)
+                if n!=s: open(p,'w',encoding='utf8',newline='').write(n); print('zmiana',p)
+                continue
             if not re.search(OWN,f) or re.search(SKIP,f,re.I) or not os.path.isfile(p): continue
             s=open(p,encoding='utf8',newline='').read(); web=f.endswith(('.css','.html')); n=css(s)[0] if web else s
             n=pomarancz(reszta(n),web)
