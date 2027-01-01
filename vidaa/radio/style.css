@@ -1,12 +1,13 @@
 :root {
-  --bg: #0d1526;
-  --bg2: #13203a;
-  --card: #18263f;
-  --card2: #1f3050;
-  --line: rgba(255,255,255,.09);
-  --tx: #e8eef8;
-  --tx2: #9fb0c8;
-  --acc: #f08a24;
+  --bg:#0b101b;
+  --bg2:#141b2a;
+  --card:#141b2a;
+  --card2:#1f283a;
+  --line:#263147;
+  --tx:#f3f6fb;
+  --tx2:#b3bfd3;
+  --acc:#f97316;
+  --acct:#fdba74;
   --acc2: #ffb067;
   --ok: #3ccf8e;
   --shadow: 0 6px 20px rgba(0,0,0,.35);
@@ -20,14 +21,15 @@
     sans-serif;
 }
 html[data-theme=light] {
-  --bg: #f3f5f9;
-  --bg2: #ffffff;
-  --card: #ffffff;
-  --card2: #eef2f8;
-  --line: rgba(10,30,60,.10);
-  --tx: #14213a;
-  --tx2: #5d6b82;
-  --acc: #e07812;
+  --bg:#f6f7fa;
+  --bg2:#ffffff;
+  --card:#ffffff;
+  --card2:#eef1f7;
+  --line:#e1e6ee;
+  --tx:#101828;
+  --tx2:#4b5870;
+  --acc:#f97316;
+  --acct:#9a3412;
   --acc2: #c25f00;
   --shadow: 0 4px 14px rgba(20,40,80,.10);
 }
@@ -136,7 +138,7 @@ html.nogap .tab > * + * {
 }
 .tab.on {
   background: var(--acc);
-  color: #fff;
+  color: #101828;
 }
 .tab .dd {
   font-style: normal;
@@ -200,7 +202,7 @@ html.nogap .search > * + * {
 .search #qm svg {
   width: 19px;
   height: 19px;
-  color: var(--acc);
+  color: var(--acct);
 }
 .search #qm.on {
   background: var(--acc);
@@ -383,7 +385,7 @@ html.nogap .rc > * + * {
 .more {
   border: 0;
   background: none;
-  color: var(--acc);
+  color: var(--acct);
   cursor: pointer;
   font-weight: 600;
   padding: 4px 6px;
@@ -622,7 +624,7 @@ img.anim.big {
 .btn {
   border: 0;
   background: var(--acc);
-  color: #fff;
+  color: #101828;
   border-radius: 10px;
   padding: 8px 16px;
   cursor: pointer;
@@ -707,7 +709,7 @@ html.nogap .ctl > * + * {
   border-radius: 50%;
   border: 0;
   background: var(--acc);
-  color: #fff;
+  color: #101828;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -844,7 +846,7 @@ html.nogap .ci > * + * {
 }
 .ci.on {
   background: var(--acc);
-  color: #fff;
+  color: #101828;
 }
 .ci span:nth-child(2) {
   flex: 1;
@@ -890,7 +892,7 @@ html.nogap .tags > * + * {
 }
 .tg.on {
   background: var(--acc);
-  color: #fff;
+  color: #101828;
   border-color: var(--acc);
 }
 .about {
@@ -909,7 +911,7 @@ html.nogap .tags > * + * {
   font-size: 12px;
 }
 .about a {
-  color: var(--acc);
+  color: var(--acct);
 }
 #toast {
   position: fixed;
@@ -1238,7 +1240,7 @@ html.nogap .hi > * + * {
   font-size: 12px;
 }
 .ic.on {
-  color: var(--acc);
+  color: var(--acct);
 }
 .tools select {
   background: var(--card2);
@@ -1302,7 +1304,7 @@ html.nogap .tools .chk > * + * {
   right: 0;
   bottom: 0;
   left: 0;
-  background: #0d1526;
+  background: #0b101b;
 }
 #grid[hidden] {
   display: none;
@@ -1936,7 +1938,7 @@ html.nogap .dt > * + * {
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
-  color: var(--acc);
+  color: var(--acct);
 }
 .dt b {
   flex: 1;
@@ -2010,7 +2012,7 @@ html.nogap .chip.dirc > * + * {
 }
 .st .dirb.on,
 .st .dirb:hover {
-  color: var(--acc);
+  color: var(--acct);
 }
 #grid.fv .st {
   padding-right: 76px;

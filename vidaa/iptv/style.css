@@ -1,29 +1,31 @@
 :root {
-  --bg:#0d1526;
-  --bg2:#13203a;
-  --panel:#172744;
-  --panel2:#1e3154;
-  --line:#263b63;
-  --txt:#e8eef9;
-  --mut:#93a3c3;
-  --acc:#3b9eff;
+  --bg:#0b101b;
+  --bg2:#141b2a;
+  --panel:#141b2a;
+  --panel2:#1f283a;
+  --line:#263147;
+  --txt:#f3f6fb;
+  --mut:#b3bfd3;
+  --acc:#f97316;
+  --acct:var(--acctd,#fdba74);
   --ok:#34c98b;
   --bad:#f0586b;
-  --sel:rgba(59,158,255,.22);
+  --sel:rgba(249,115,22,.22);
   --fs:1;
   --ov:.85;
   --past:rgba(255,255,255,.04);
   --cell:rgba(255,255,255,.07);
 }
 :root[data-theme=light] {
-  --bg:#eef2f8;
+  --bg:#f6f7fa;
   --bg2:#e3e9f3;
   --panel:#ffffff;
-  --panel2:#f2f5fa;
-  --line:#d3dbe8;
-  --txt:#162036;
-  --mut:#5d6b86;
-  --sel:rgba(59,158,255,.18);
+  --panel2:#eef1f7;
+  --line:#e1e6ee;
+  --txt:#101828;
+  --mut:#4b5870;
+  --acct:var(--acctl,#9a3412);
+  --sel:rgba(249,115,22,.18);
   --past:rgba(0,0,0,.03);
   --cell:rgba(0,0,0,.05);
 }
@@ -63,7 +65,7 @@ textarea {
   color: inherit;
 }
 a {
-  color: var(--acc);
+  color: var(--acct);
 }
 #app {
   height: 100%;
@@ -171,7 +173,7 @@ html.nogap .ri > * + * {
   opacity: 1;
 }
 .ri.cur {
-  color: var(--acc);
+  color: var(--acct);
   opacity: 1;
 }
 .ri:focus {
@@ -179,7 +181,7 @@ html.nogap .ri > * + * {
 }
 .ri.sel {
   background: var(--acc);
-  color: #04101f;
+  color: #101828;
   opacity: 1;
 }
 #gcol {
@@ -240,11 +242,11 @@ html.nogap .gi > * + * {
 }
 .gi.cur {
   background: var(--panel2);
-  color: var(--acc);
+  color: var(--acct);
 }
 .gi.sel {
   background: var(--acc);
-  color: #04101f;
+  color: #101828;
 }
 .gi.sel small {
   color: inherit;
@@ -306,7 +308,7 @@ html.nopv #pv {
   margin: 6px 0 4px;
   font-size: 1.45rem;
   line-height: 1.2;
-  color: var(--acc);
+  color: var(--acct);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -382,7 +384,7 @@ html.nogap .itime > * + * {
   gap: 2px;
   padding-left: 10px;
   border-bottom: 1px solid var(--line);
-  color: var(--acc);
+  color: var(--acct);
   font-size: .9rem;
 }
 html.nogap #tl > * + * {
@@ -404,7 +406,7 @@ html.nogap #tl > * + * {
   position: absolute;
   top: .5rem;
   transform: translateX(2px);
-  color: var(--acc);
+  color: var(--acct);
   font-variant-numeric: tabular-nums;
 }
 .ibtn {
@@ -502,7 +504,7 @@ b.nl {
 }
 .row.sel .ch {
   background: var(--acc);
-  color: #04101f;
+  color: #101828;
   border-radius: 8px;
 }
 .row.sel .ch .num,
@@ -510,7 +512,7 @@ b.nl {
   color: inherit;
 }
 .row.playing .ch .cn {
-  color: var(--acc);
+  color: var(--acct);
 }
 .row.sel.playing .ch .cn {
   color: inherit;
@@ -560,7 +562,7 @@ b.nl {
 }
 .pg.sel {
   background: var(--acc);
-  color: #04101f;
+  color: #101828;
 }
 .pg:hover {
   outline: 1px solid var(--acc);
@@ -595,7 +597,7 @@ b.nl {
 }
 .pg[data-k].sel > span {
   background: var(--acc);
-  color: #04101f;
+  color: #101828;
 }
 .pg.nn[data-k]:hover > span::before,
 .pg.nn[data-k].sel > span::before {
@@ -680,7 +682,7 @@ html.tv .seg button:focus {
 .btn.pri {
   background: var(--acc);
   border-color: var(--acc);
-  color: #04101f;
+  color: #101828;
   font-weight: 600;
 }
 .btn.big {
@@ -768,7 +770,7 @@ html.nogap .on > * + * {
   margin-left: 8px;
 }
 .on b {
-  color: var(--acc);
+  color: var(--acct);
 }
 .oclk {
   font-variant-numeric: tabular-nums;
@@ -809,7 +811,7 @@ html.nogap .otime > * + * {
 .chip {
   display: inline-block;
   background: var(--acc);
-  color: #04101f;
+  color: #101828;
   border-radius: 6px;
   padding: 0 6px;
   font-size: .8rem;
@@ -830,7 +832,7 @@ html.nogap .otime > * + * {
 }
 #fsList h3 {
   margin: 4px 10px 10px;
-  color: var(--acc);
+  color: var(--acct);
 }
 .fl {
   display: flex;
@@ -859,13 +861,13 @@ html.nogap .fl > * + * {
 }
 .fl.sel {
   background: var(--acc);
-  color: #04101f;
+  color: #101828;
 }
 .fl.sel small {
   color: inherit;
 }
 .fl.playing b {
-  color: var(--acc);
+  color: var(--acct);
 }
 .fl.sel.playing b {
   color: inherit;
@@ -955,14 +957,14 @@ html.nogap .pi > * + * {
 }
 .pi.sel {
   background: var(--acc);
-  color: #04101f;
+  color: #101828;
 }
 .pi.sel small {
   color: inherit;
   opacity: .85;
 }
 .pi.head {
-  color: var(--acc);
+  color: var(--acct);
   font-size: .85rem;
   min-height: 0;
   padding: .9rem 1rem .2rem;
@@ -981,13 +983,13 @@ html.nogap .pi > * + * {
 .pi.tvurl span {
   font-size: 1.5rem;
   font-weight: 700;
-  color: var(--acc);
+  color: var(--acct);
   overflow-wrap: anywhere;
   -webkit-user-select: text;
   user-select: text;
 }
 .pi.accent {
-  color: var(--acc);
+  color: var(--acct);
 }
 .pi.sel.accent {
   color: #04101f;
@@ -1040,12 +1042,12 @@ html.nogap .pi > * + * {
 .ck.on {
   background: var(--acc);
   border-color: var(--acc);
-  color: #04101f;
+  color: #101828;
 }
 .pi.sel .ck.on {
   background: #04101f;
   border-color: #04101f;
-  color: var(--acc);
+  color: var(--acct);
 }
 .spin {
   width: 18px;
@@ -1060,7 +1062,7 @@ html.nogap .pi > * + * {
   width: 44px;
   height: 44px;
   border-width: 4px;
-  color: var(--acc);
+  color: var(--acct);
   margin: 14px;
 }
 @keyframes sp {
@@ -1162,7 +1164,7 @@ html.nogap .dbtns > * + * {
 }
 .seg button.on {
   background: var(--acc);
-  color: #04101f;
+  color: #101828;
   font-weight: 600;
 }
 .seg button:focus {
@@ -1193,12 +1195,12 @@ html.nogap .mi > * + * {
 }
 .mi:hover {
   background: var(--acc);
-  color: #04101f;
+  color: #101828;
   outline: none;
 }
 .mi:focus {
   background: var(--acc);
-  color: #04101f;
+  color: #101828;
   outline: none;
 }
 .mi span {
@@ -1276,7 +1278,7 @@ html.nogap #splash > * + * {
 .lb.sel,
 .lb:hover {
   background: var(--acc);
-  color: #04101f;
+  color: #101828;
   border-color: var(--acc);
 }
 @media (max-width: 900px) {
@@ -1365,7 +1367,7 @@ html.nogap #vbar > * + * {
 #vbar .btn.sel {
   outline: 2px solid var(--acc);
   background: var(--acc);
-  color: #04101f;
+  color: #101828;
 }
 #vgrid {
   flex: 1;
@@ -1388,7 +1390,7 @@ html.nogap #vbar > * + * {
 }
 .vc.sel {
   background: var(--acc);
-  color: #04101f;
+  color: #101828;
 }
 .vp {
   position: relative;
@@ -1489,7 +1491,7 @@ html.nogap .vdet > * + * {
 }
 .vep .mi b {
   min-width: 2rem;
-  color: var(--acc);
+  color: var(--acct);
 }
 .vep .mi:hover b {
   color: inherit;
@@ -1589,7 +1591,7 @@ html.nogap .obtn > * + * {
 .obtn.sel {
   background: var(--acc);
   border-color: var(--acc);
-  color: #04101f;
+  color: #101828;
   font-weight: 700;
 }
 .obtn.wide span {
@@ -1610,7 +1612,7 @@ html.nogap .obtn > * + * {
   width: 20px;
   flex: none;
   display: inline-flex;
-  color: var(--acc);
+  color: var(--acct);
 }
 .mi:hover .mk {
   color: inherit;
@@ -1635,7 +1637,7 @@ html.nogap .obtn > * + * {
   background: var(--acc);
 }
 .epres {
-  color: var(--acc);
+  color: var(--acct);
   font-weight: 600;
   margin-left: auto;
 }
@@ -1725,7 +1727,7 @@ html.nogap #rail .ri > * + * {
 }
 #rail .ri.sel {
   background: var(--acc);
-  color: #04101f;
+  color: #101828;
   box-shadow: none;
 }
 #rail .ri:focus {
@@ -2133,7 +2135,7 @@ html.nogap .tvgo > * + * {
   align-items: center;
   justify-content: center;
   background: var(--acc);
-  color: #04101f;
+  color: #101828;
   font-size: 1.1rem;
   overflow: hidden;
 }
@@ -2614,7 +2616,7 @@ html.tv.klon #dlg.srch .sres:not(:empty) {
   padding-bottom: 4px;
 }
 .sres .sh {
-  color: var(--acc);
+  color: var(--acct);
   font-size: .95rem;
 }
 .sres .sh small {
@@ -2670,7 +2672,7 @@ html.tv .vhd {
   background: var(--bg);
   font-weight: 700;
   font-size: 1.05rem;
-  color: var(--acc);
+  color: var(--acct);
 }
 html.tv:not(.vwide) #vtitle span {
   display: none;
@@ -2715,7 +2717,7 @@ html.nogap .pi .lcard .tags > * + * {
   color: var(--mut);
 }
 .tags em.ok {
-  color: var(--acc);
+  color: var(--acct);
   border-color: var(--acc);
 }
 .tags em.bad {
@@ -2764,7 +2766,7 @@ html.nogap .sfil > * + * {
 .sfil .on {
   background: var(--acc);
   border-color: var(--acc);
-  color: #04101f;
+  color: #101828;
 }
 .sfil .on b {
   color: inherit;
@@ -3073,7 +3075,7 @@ html.nogap .tvown > * + * {
 }
 #next .btn.sel {
   background: var(--acc);
-  color: #04101f;
+  color: #101828;
   outline: 3px solid #fff;
   outline-offset: 2px;
 }

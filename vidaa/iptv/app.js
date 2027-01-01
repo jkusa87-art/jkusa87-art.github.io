@@ -100,7 +100,7 @@ var __async = (__this, __arguments, generator) => {
     autoNext: true,
     numList: false,
     cookies: "",
-    accent: "blue",
+    accent: "orange",
     font: "m",
     alpha: 15,
     showNum: true,
@@ -131,6 +131,13 @@ var __async = (__this, __arguments, generator) => {
     pinLists: true,
     pinEpg: false
   }, store.get("settings", {}));
+  if (!store.get("kolory2027", 0)) {
+    store.set("kolory2027", 1);
+    if (S.accent === "blue") {
+      S.accent = "orange";
+      store.set("settings", S);
+    }
+  }
   const save = () => {
     store.set("settings", S);
     if (NAT) natList();
@@ -880,10 +887,15 @@ var __async = (__this, __arguments, generator) => {
   <div id="dlg" hidden></div>
   <div id="toast" hidden></div>
   <div id="splash" hidden></div>`;
-  const ACC = { blue: "#3b9eff", orange: "#f08a24", green: "#34c98b", purple: "#9b7bff", red: "#f0586b", teal: "#22c3c9" };
+  const ACC = { blue: "#3b9eff", orange: "#f97316", green: "#34c98b", purple: "#9b7bff", red: "#f0586b", teal: "#22c3c9" };
+  const NAPIS = { blue: ["#7dbcff", "#1556a5"], orange: ["#fdba74", "#9a3412"], green: ["#6ee0b1", "#0b6b48"], purple: ["#bfa9ff", "#5b34c9"], red: ["#ff97a5", "#a81f35"], teal: ["#6fe0e4", "#0b6468"] };
   function applyLook() {
     const r = document.documentElement.style;
-    r.setProperty("--acc", ACC[S.accent] || ACC.blue);
+    const k = ACC[S.accent] ? S.accent : "orange", n = parseInt(ACC[k].slice(1), 16);
+    r.setProperty("--acc", ACC[k]);
+    r.setProperty("--acctd", NAPIS[k][0]);
+    r.setProperty("--acctl", NAPIS[k][1]);
+    r.setProperty("--sel", `rgba(${n >> 16},${n >> 8 & 255},${n & 255},.2)`);
     r.setProperty("--fs", { s: ".9", m: "1", l: "1.15", xl: "1.3" }[S.font] || "1");
     r.setProperty("--ov", String(1 - Math.min(80, Math.max(0, S.alpha)) / 100));
     document.documentElement.classList.toggle("nopv", !S.showPreview);
@@ -2385,7 +2397,7 @@ var __async = (__this, __arguments, generator) => {
   }
   function subPage() {
     const j = (x) => JSON.stringify(x).replace(/</g, "\\u003c");
-    return `<!doctype html><html lang="${LANG}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(NAME)}</title><style>body{margin:auto;font:17px/1.45 system-ui,sans-serif;background:#0d1526;color:#eef3fb;padding:20px;max-width:520px}h1{font-size:1.25rem}label{display:block;margin:14px 0;color:#a9b8d0;font-size:.9rem}input{display:block;box-sizing:border-box;width:100%;margin-top:5px;padding:13px;font-size:16px;border-radius:10px;border:1px solid #33456b;background:#16213a;color:#fff}.go{width:100%;margin-top:10px;padding:13px;border-radius:10px;border:0;background:#4aa3ff;color:#04101f;font:inherit;font-weight:600}#m{margin-top:16px;font-weight:600}</style></head><body><h1>${esc(T("Dodaj napisy"))}</h1><p>${esc(P.cur && P.cur.ch.name || "")}</p>
+    return `<!doctype html><html lang="${LANG}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(NAME)}</title><style>body{margin:auto;font:17px/1.45 system-ui,sans-serif;background:#0b101b;color:#f3f6fb;padding:20px;max-width:520px}h1{font-size:1.25rem}label{display:block;margin:14px 0;color:#b3bfd3;font-size:.9rem}input{display:block;box-sizing:border-box;width:100%;margin-top:5px;padding:13px;font-size:16px;border-radius:10px;border:1px solid #263147;background:#1f283a;color:#fff}.go{width:100%;margin-top:10px;padding:13px;border-radius:10px;border:0;background:#f97316;color:#101828;font:inherit;font-weight:600}#m{margin-top:16px;font-weight:600}</style></head><body><h1>${esc(T("Dodaj napisy"))}</h1><p>${esc(P.cur && P.cur.ch.name || "")}</p>
 <label>${esc(T("Plik z napisami (.srt, .sub, .txt, .ass, .vtt lub .zip)"))}<input type="file" id="f"></label>${subOpt().key ? "" : `<label>${esc(T("Klucz OpenSubtitles"))}<input id="k" autocomplete="off" autocapitalize="off" spellcheck="false"></label>`}<button type="button" class="go" id="go">${esc(T("Wyślij do telewizora"))}</button><div id="m" role="status"></div>
 <script>var g=function(i){return document.getElementById(i)};g('go').onclick=function(){var f=g('f').files[0],k=g('k')?g('k').value.trim():'',go=function(d){fetch(location.pathname,{method:'POST',body:JSON.stringify({type:'sub',key:k,name:f?f.name:'',data:d})}).then(function(r){if(!r.ok)throw 0;g('m').textContent=${j(T("Wysłano. Dokończ na telewizorze."))}}).catch(function(){g('m').textContent=${j(T("Nie udało się wysłać. Sprawdź, czy kod na telewizorze jest nadal widoczny."))};g('go').disabled=false})};if(!f){if(!k){g('f').click();return}g('go').disabled=true;go('');return}if(f.size>2500000){g('m').textContent=${j(T("To nie są napisy albo plik jest uszkodzony."))};return}g('go').disabled=true;var r=new FileReader();r.onload=function(){go(String(r.result).split(',').pop())};r.readAsDataURL(f)}<\/script></body></html>`;
   }
@@ -3303,8 +3315,8 @@ var __async = (__this, __arguments, generator) => {
   function phonePage() {
     const f = (id, t, ph, x) => `<label>${esc(t)}<input id="${id}" placeholder="${esc(ph || "")}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" ${x || ""}></label>`;
     return `<!doctype html><html lang="${LANG}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(NAME)}</title><style>
-body{margin:0;font:17px/1.45 system-ui,sans-serif;background:#0d1526;color:#eef3fb;padding:20px;max-width:520px;margin:auto}h1{font-size:1.25rem}label{display:block;margin:14px 0;color:#a9b8d0;font-size:.9rem}input{display:block;box-sizing:border-box;width:100%;margin-top:5px;padding:13px;font-size:16px;border-radius:10px;border:1px solid #33456b;background:#16213a;color:#fff}
-.s{display:flex;gap:8px}.s button{flex:1}button{padding:13px;border-radius:10px;border:1px solid #33456b;background:#16213a;color:#fff;font:inherit}button.on,.go{background:#4aa3ff;color:#04101f;border-color:#4aa3ff;font-weight:600}.go{width:100%;margin-top:10px}[hidden]{display:none}#m{margin-top:16px;font-weight:600}p{color:#a9b8d0;font-size:.85rem}</style></head><body>
+body{margin:0;font:17px/1.45 system-ui,sans-serif;background:#0b101b;color:#f3f6fb;padding:20px;max-width:520px;margin:auto}h1{font-size:1.25rem}label{display:block;margin:14px 0;color:#b3bfd3;font-size:.9rem}input{display:block;box-sizing:border-box;width:100%;margin-top:5px;padding:13px;font-size:16px;border-radius:10px;border:1px solid #263147;background:#1f283a;color:#fff}
+.s{display:flex;gap:8px}.s button{flex:1}button{padding:13px;border-radius:10px;border:1px solid #263147;background:#1f283a;color:#fff;font:inherit}button.on,.go{background:#f97316;color:#101828;border-color:#f97316;font-weight:600}.go{width:100%;margin-top:10px}[hidden]{display:none}#m{margin-top:16px;font-weight:600}p{color:#b3bfd3;font-size:.85rem}</style></head><body>
 <h1>${esc(T("Dodaj listę"))}</h1><div class="s"><button type="button" id="a" class="on">${esc(T("Adres M3U"))}</button><button type="button" id="b">Xtream Codes</button><button type="button" id="c">Stalker</button></div>
 <div id="m3u">${f("url", T("Adres listy (URL)"), "http://…/playlist.m3u", 'inputmode="url"')}</div><div id="xt" hidden>${f("server", T("Adres serwera"), "http://serwer:8080", 'inputmode="url"')}${f("user", T("Nazwa użytkownika"))}${f("pass", T("Hasło"))}</div><div id="st" hidden>${f("port", T("Adres portalu"), "http://serwer:8080/c/", 'inputmode="url"')}${f("mac", T("Adres MAC"), "00:1A:79:12:34:56")}</div>
 ${f("name", T("Nazwa"), T("np. Moja telewizja"))}<button type="button" class="go" id="go">${esc(T("Wyślij do telewizora"))}</button><div id="m" role="status"></div><p>${esc(httpWarning)}</p>
@@ -3782,7 +3794,7 @@ g('go').onclick=function(){var o={type:t};['url','server','user','pass','port','
       { type: "lang" },
       { type: "theme" },
       android && A.setDevice ? act(T("Urządzenie") + ": " + ({ tv: T("Telewizor"), phone: T("Telefon lub tablet") }[A.device()] || T("Automatycznie") + " (" + (isTv ? T("Telewizor") : T("Telefon lub tablet")) + ")"), () => menu(T("Urządzenie"), [[T("Automatycznie"), () => A.setDevice("")], [T("Telewizor"), () => A.setDevice("tv")], [T("Telefon lub tablet"), () => A.setDevice("phone")]])) : null,
-      opt("accent", T("Kolor akcentu"), [["blue", T("Niebieski")], ["orange", T("Pomarańczowy")], ["green", T("Zielony")], ["teal", T("Turkusowy")], ["purple", T("Fioletowy")], ["red", T("Czerwony")]], null, applyLook),
+      opt("accent", T("Kolor akcentu"), [["orange", T("Pomarańczowy")], ["blue", T("Niebieski")], ["green", T("Zielony")], ["teal", T("Turkusowy")], ["purple", T("Fioletowy")], ["red", T("Czerwony")]], null, applyLook),
       opt("font", T("Rozmiar czcionki"), [["s", T("Mała")], ["m", T("Średnia")], ["l", T("Duża")], ["xl", T("Bardzo duża")]], null, () => {
         applyLook();
         renderRows();

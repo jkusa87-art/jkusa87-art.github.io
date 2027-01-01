@@ -20,6 +20,7 @@ for f in ls:
     if re.search(r'(package-lock\.json|Cargo\.lock)$',f): # tylko własny wpis
         n=re.sub(r'("version": ")'+re.escape(old)+'"',r'\g<1>'+new+'"',n,count=2) if f.endswith('json') else n
     elif f!='RELEASE.md' and not re.search(r'CHANGELOG|HISTORY|store-capture|audit|(^|/)docs/',f,re.I): n=re.sub(r'(?<![\d.])'+re.escape(old)+r'(?![\d]|\.\d)',new,n)
+    if f.endswith('.rc'): n=re.sub(r'(VERSION\s+)'+old.replace('.',',')+r'(?!\d)',lambda m:m[1]+new.replace('.',','),n) # FILEVERSION 0,1,2,0
     for c in codes:
         if f.endswith(('.gradle','.kts','AndroidManifest.xml')): n=re.sub(r'(versionCode.*?(?<![\d.]))'+c+r'(?![\d.])',lambda m:m[1]+str(int(c)+1),n)
         elif len(c)>=4 and re.search(r'^\.github|(^|/)tests?/',f): n=re.sub(r'(?<![\d.#a-fA-F])'+c+r'(?![\d.a-fA-F])',str(int(c)+1),n)

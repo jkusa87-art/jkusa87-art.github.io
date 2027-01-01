@@ -4,7 +4,7 @@ import json, re
 from pathlib import Path
 from rama import FOOT, HEAD, TOP, WORDS
 from vidaa_instrukcja import IMG, steps as vsteps, texts
-APPS = {"radio-tv": ("Radio", "1.9.52", "radio"), "iptv-tv": ("IPTV", "2.15.0", "iptv"), "wideo-tv": ("Wideo", "0.1.1", "video")}  # folder: nazwa plików, wersja, ikona
+APPS = {"radio-tv": ("Radio", "1.10.7", "radio"), "iptv-tv": ("IPTV", "2.17.2", "iptv"), "wideo-tv": ("Wideo", "0.1.1", "video")}  # folder: nazwa plików, wersja, ikona
 R = Path(__file__).resolve().parents[1]
 L = "pl en de fr es it pt nl cs sk uk ru tr zh".split()
 T = {
@@ -131,7 +131,7 @@ def build(D, T):
     LINKS.update(VL); pl = lambda k: re.sub(r"\{(\w+)\}", lambda m: LINKS[m[1]], T[k][0])
     p = lambda k, tag="p", c="": f'<{tag}{c} data-t="{k}">{pl(k)}</{tag}>'
     steps = lambda ks: "<ol>" + "".join(p(k, "li") for k in ks) + "</ol>"
-    SHOT = f'<img class="shot" src="ekran.webp?v=2" width="1280" height="720" alt="{N} by Paker">' + ("" if D == "radio-tv" else '<small class="mut">Big Buck Bunny, Blender Studio © Blender Foundation, CC BY</small>') if (R / D / "ekran.webp").exists() else ""
+    SHOT = f'<img class="shot" src="ekran.webp?v=3" width="1280" height="720" alt="{N} by Paker">' + ("" if D == "radio-tv" else '<small class="mut">Big Buck Bunny, Blender Studio © Blender Foundation, CC BY</small>') if (R / D / "ekran.webp").exists() else ""
     page = f'''<!doctype html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{T["title"][0]}</title><meta name="description" content="{T["title"][0]}: pobieranie i instrukcja instalacji krok po kroku. Wersja testowa."><link rel="canonical" href="https://pakersoft.com/{D}/">{HEAD}</head>
