@@ -238,12 +238,12 @@
    }
   },
   "pdf-editor": {
-   "version": "0.22.2",
+   "version": "0.22.3",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/PDF-Editor-by-Paker/releases/download/v0.22.2/PDFEditor-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/PDF-Editor-by-Paker/releases/download/v0.22.2/PDFEditor-Windows.exe",
-    "android": "https://github.com/jkusa87-art/PDF-Editor-by-Paker/releases/download/v0.22.2/PDFEditor-Android.apk",
-    "linux": "https://github.com/jkusa87-art/PDF-Editor-by-Paker/releases/download/v0.22.2/PDFEditor-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/PDF-Editor-by-Paker/releases/download/v0.22.3/PDFEditor-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/PDF-Editor-by-Paker/releases/download/v0.22.3/PDFEditor-Windows.exe",
+    "android": "https://github.com/jkusa87-art/PDF-Editor-by-Paker/releases/download/v0.22.3/PDFEditor-Android.apk",
+    "linux": "https://github.com/jkusa87-art/PDF-Editor-by-Paker/releases/download/v0.22.3/PDFEditor-Linux.AppImage"
    }
   },
   "pdf-reader": {
