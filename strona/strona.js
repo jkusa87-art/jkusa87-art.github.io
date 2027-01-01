@@ -69,7 +69,7 @@ function runs(D,app,s){
   if(s==='enigma2') return !!app.enigma2;
   return !!app.web&&app.id!=='tv-samsung-lg';
 }
-function mySystem(){ var u=navigator.userAgent, o=os(); return /tizen|web0s/i.test(u)?'lg-samsung':/android tv|google tv|bravia|\baft[a-z]|smart-?tv/i.test(u)?'tv':o==='apple'||!o?'web':o; }
+function mySystem(){ var u=navigator.userAgent, o=os(); return /tizen|web0s|vidaa/i.test(u)?'lg-samsung':/android tv|google tv|bravia|\baft[a-z]|smart-?tv/i.test(u)?'tv':o==='apple'||!o?'web':o; }
 function command(cmd){   // polecenie do terminala z przyciskiem „Kopiuj”
   var c=el('button','btn',t('copy'));
   c.onclick=function(){ navigator.clipboard.writeText(cmd).then(function(){ c.textContent=t('copied'); setTimeout(function(){ c.textContent=t('copy'); },2000); }); };
@@ -88,7 +88,7 @@ function managerCard(s,D){
   if(s==='linux'){ text=t('mgrLinux'); acts=[link(M+'Linux.AppImage','btn primary',[ic('down'),t('download')])]; }
   if(s==='android') acts=[link(M+'Android.apk','btn primary',[ic('down'),t('download')])];
   if(s==='tv'){ text=t('mgrTv'); acts=[link(M+'Android.apk','btn primary',[ic('down'),t('download')]),link(here+'tv/','btn',t('tvPage'))]; }
-  if(s==='lg-samsung'){ var smart=D.apps.find(function(a){ return a.id==='tv-samsung-lg'; }); pic.src=here+'img/tv-samsung-lg.png'; name=t('smartTitle')+' – LG webOS · Samsung Tizen'; text=tx(smart.description); }
+  if(s==='lg-samsung'){ var smart=D.apps.find(function(a){ return a.id==='tv-samsung-lg'; }); pic.src=here+'img/tv-samsung-lg.png'; name=t('smartTitle')+' – LG webOS · Samsung Tizen · Hisense VIDAA'; text=tx(smart.description); }
   if(s==='enigma2'){ text=t('mgrEnigma'); acts=[link(here+'enigma2/Paker-Menedzer-Enigma2.ipk','btn primary',[ic('down'),t('eManagerOnly')+' · IPK'])]; }
   if(s==='web'){ name=t('webFree'); text=t('webFree2'); acts=[link(here+'pulpit/','btn',t('desk'))]; }
   box.append(pic,el('div','',[el('h2','',name),el('p','',text)]));
@@ -162,7 +162,7 @@ function program(D,V){
   if(I&&!E2){ if(I.can.length) desc.append(el('h3','',t('can')),el('ul','feats',I.can.map(function(x){return el('li','',x);}))); if(I.know.length) desc.append(el('h3','',t('know')),el('ul','know',I.know.map(function(x){return el('li','',x);}))); }
   /* pobieranie */
   var kids=[], get=el('div','get'); F.now.forEach(function(f){ get.append(row(f,f===first)); });
-  if(web) get.append(row(['web',webName,app.id==='tv-samsung-lg'?'Samsung · LG':t('noInst'),web],!F.now.length||me==='apple'));
+  if(web) get.append(row(['web',webName,app.id==='tv-samsung-lg'?'Samsung · LG · Hisense':t('noInst'),web],!F.now.length||me==='apple'));
   if(!S&&/^(radio|iptv|video)$/.test(app.id)) get.append(row(['web','Samsung · LG','TV',here+(app.id==='video'?'wideo':app.id)+'-tv/']),row(['web','Hisense · VIDAA','TV',here+'vidaa/']));
   if(app.store&&mine('windows')) get.append(row(['store','Microsoft Store','Windows 10 / 11',app.store]));
   kids.push(get);
@@ -187,7 +187,7 @@ function program(D,V){
   if(sim.firstChild) sec('podobne',t('more'),[sim]);
   main.replaceChildren(link(here+(app.game?'':'#'+tabOf(app.section)),'back',[ic('back'),t('all')]),top,el('div','cols',[side,body]));
   var picked=null;   // po kliknięciu w menu zaznaczenie zostaje na wybranym punkcie
-  if(app.id==='tv-samsung-lg'){ var tv=el('div','get'); [['radio','radio-tv/'],['iptv','iptv-tv/'],['video','wideo-tv/']].forEach(function(x){ var a=D.apps.find(function(z){return z.id===x[0];}); if(a) tv.append(row(['web',short(a),'Samsung · LG',here+x[1]])); }); tv.append(row(['web','Hisense','VIDAA',here+'vidaa/'])); sec('jak',t('howTo'),[tv],help); }   // każda ma własną instrukcję instalacji
+  if(app.id==='tv-samsung-lg'){ var tv=el('div','get'); [['radio','radio-tv/'],['iptv','iptv-tv/'],['video','wideo-tv/']].forEach(function(x){ var a=D.apps.find(function(z){return z.id===x[0];}); if(a) tv.append(row(['web',short(a),'Samsung · LG · Hisense',here+x[1]])); }); tv.append(row(['web','Hisense','VIDAA',here+'vidaa/'])); sec('jak',t('howTo'),[tv],help); }   // każda ma własną instrukcję instalacji
   function spy(){ var y=innerWidth<=820?150:120, cur=secs[0]; secs.slice().sort(function(a,b){return a[0].offsetTop-b[0].offsetTop;}).forEach(function(s){ if(s[0].getBoundingClientRect().top<=y) cur=s; });
     if(innerHeight+scrollY>=root.scrollHeight-4) cur=secs.slice().sort(function(a,b){return b[0].offsetTop-a[0].offsetTop;})[0];
     if(picked) cur=picked;

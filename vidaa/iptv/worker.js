@@ -1,3 +1,4 @@
+(function(){var f=self.fetch;self.fetch=function(u,o){return f.call(self,typeof u==='string'?u.replace(/^http:/i,'https:'):u,o);};})();
 /**
  * core-js 3.44.0
  * © 2014-2025 Denis Pushkarev (zloirock.ru)

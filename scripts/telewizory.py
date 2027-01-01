@@ -3,6 +3,7 @@ Pliki *-LG.ipk i *-Samsung.wgt budują repozytoria programów (tv/build.js); num
 import json, re
 from pathlib import Path
 from rama import FOOT, HEAD, TOP, WORDS
+from vidaa_instrukcja import IMG, steps as vsteps, texts
 APPS = {"radio-tv": ("Radio", "1.9.52", "radio"), "iptv-tv": ("IPTV", "2.15.0", "iptv"), "wideo-tv": ("Wideo", "0.1.1", "video")}  # folder: nazwa plików, wersja, ikona
 R = Path(__file__).resolve().parents[1]
 L = "pl en de fr es it pt nl cs sk uk ru tr zh".split()
@@ -118,10 +119,16 @@ def wideo():  # te same kroki z nazwą Wideo
     out.update(VIDEO); return out
 for k, v in list(T.items()) + list(OWN.items()): assert len(v) == 14, (k, len(v))
 A = lambda u, t, x="": f'<a href="{u}"{x}>{t}</a>'
+LAST = [" i LG"," and LG"," und LG"," et LG"," y LG"," e LG"," e LG"," en LG"," a LG"," a LG"," і LG"," и LG"," ve LG","和 LG"]
+def HIS(a):  # „Samsung i LG” → „Samsung, LG i Hisense”
+    out = []
+    for x, w in zip(a, LAST):
+        x = x.replace("Samsung- ", "Samsung ").replace("Samsung-", "Samsung"); assert w in x, x; c = w.replace("LG", ""); out.append(x.replace(w, ("、LG" + c.strip() + "海信") if w[0] == "和" else ", LG" + c + "Hisense", 1).replace("Samsung, LG und Hisense-", "Samsung-, LG- und Hisense-").replace("Samsung, LG en Hisense-", "Samsung-, LG- en Hisense-").replace("LG和海信 ", "LG 和海信"))
+    return out
 def build(D, T):
-    N, V, ICON = APPS[D]
+    N, V, ICON = APPS[D]; T = dict(T); VT, VL = texts([ICON]); T.update(VT); T["title"] = HIS(T["title"])
     LINKS = {"LG": A("https://webostv.developer.lge.com/", "webostv.developer.lge.com"), "DM": A("https://github.com/webosbrew/dev-manager-desktop/releases/latest", "webOS Dev Manager"), "AS": A("https://github.com/Apps2Samsung/Apps2Samsung/releases/latest", "Apps2Samsung"), "ATV": A("../tv/", "pakersoft.com/tv"), "IPK": A(f"{N}-LG.ipk", f"{N}-LG.ipk", " download"), "WGT": A(f"{N}-Samsung.wgt", f"{N}-Samsung.wgt", " download")}
-    pl = lambda k: re.sub(r"\{(\w+)\}", lambda m: LINKS[m[1]], T[k][0])
+    LINKS.update(VL); pl = lambda k: re.sub(r"\{(\w+)\}", lambda m: LINKS[m[1]], T[k][0])
     p = lambda k, tag="p", c="": f'<{tag}{c} data-t="{k}">{pl(k)}</{tag}>'
     steps = lambda ks: "<ol>" + "".join(p(k, "li") for k in ks) + "</ol>"
     SHOT = f'<img class="shot" src="ekran.webp?v=2" width="1280" height="720" alt="{N} by Paker">' + ("" if D == "radio-tv" else '<small class="mut">Big Buck Bunny, Blender Studio © Blender Foundation, CC BY</small>') if (R / D / "ekran.webp").exists() else ""
@@ -134,8 +141,9 @@ def build(D, T):
 {p("net","p",' class="mut"')}
 <div class="two"><section id="lg"><h2>LG (webOS)</h2><a class="btn" href="{N}-LG.ipk" download><span data-t="get">{pl("get")}</span> · LG</a>{steps(["l1","l2","l3","l4","l5"])}{p("l6","p",' class="note"')}</section>
 <section id="samsung"><h2>Samsung (Tizen)</h2><a class="btn" href="{N}-Samsung.wgt" download><span data-t="get">{pl("get")}</span> · Samsung</a>{steps(["s1","s2","s3","s4","s5"])}</section></div>
+<section id="hisense"><h2>Hisense (VIDAA)</h2><a class="btn" href="/vidaa/"><span data-t="v-open">{pl("v-open")}</span> · Hisense</a>{vsteps([ICON], VT, VL, "xtream" if ICON == "iptv" else "menu")}</section>
 <section>{p("use","h2")}{p("u1")}{p("phone") if "phone" in T else ""}{p("keys") + p("miss") if "keys" in T else ""}{p("u2")}{p("third","p",' class="mut"')}<a href="../feedback/index.html" data-t="tell">{pl("tell")}</a></section></main>
-<script>var T={json.dumps(T,ensure_ascii=False)},K={json.dumps(LINKS)};{WORDS}</script>
+<script>var T={json.dumps(T,ensure_ascii=False)},K={json.dumps(LINKS)};{WORDS}{IMG}</script>
 {FOOT}</body></html>
 '''
     (R / D / "index.html").write_text(page, "utf-8"); print(D, len(page))
@@ -147,11 +155,12 @@ def razem():  # pakersoft.com/tv-samsung-lg: wszystkie trzy programy razem; tu p
     X = {"title": me["names"], "desc": me["description"], "atv": {l: re.sub(r"\{ATV\}", '<a href="../tv/">pakersoft.com/tv</a> (Downloader: <b>9702075</b>)', x) for l, x in zip(L, T["atv"])}}
     for i, _ in order: X["n-" + i] = A_[i]["names"]; X["t-" + i] = A_[i]["tagline"] if i != "video" else dict(zip(L, ["YouTube na telewizorze", "YouTube on your TV", "YouTube auf dem Fernseher", "YouTube sur le téléviseur", "YouTube en el televisor", "YouTube sul televisore", "YouTube na televisão", "YouTube op de tv", "YouTube na televizoru", "YouTube na televízore", "YouTube на телевізорі", "YouTube на телевизоре", "Televizyonda YouTube", "电视上的 YouTube"]))
     s = lambda k, tag="p": f'<{tag} data-t="{k}">{X[k]["pl"]}</{tag}>'
-    cards = "".join(f'<a class="k" href="../{d}/"><img src="../img/{i}.png" alt="" width="88" height="88">{s("n-" + i, "b")}{s("t-" + i, "span")}<i>Samsung · LG</i></a>' for i, d in order)
+    cards = "".join(f'<a class="k" href="../{d}/"><img src="../img/{i}.png" alt="" width="88" height="88">{s("n-" + i, "b")}{s("t-" + i, "span")}<i>Samsung · LG · Hisense</i></a>' for i, d in order)
+    ids = [i for i, _ in order]; VT, VL = texts(ids); X.update({k: dict(zip(L, v)) for k, v in VT.items()})
     page = f'''<!doctype html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{X["title"]["pl"]}</title><meta name="description" content="{X["desc"]["pl"]}"><link rel="canonical" href="https://pakersoft.com/tv-samsung-lg/">{HEAD}</head>
-<body data-page="doc">{TOP}<main>{s("title","h1")}{s("desc")}<div class="g">{cards}</div>{s("atv")}</main>
-<script>var T={json.dumps({k: [v.get(l, v["en"]) for l in L] for k, v in X.items()},ensure_ascii=False)},K={{}};{WORDS}</script>
+<body data-page="doc">{TOP}<main>{s("title","h1")}{s("desc")}<div class="g">{cards}</div><section id="hisense"><h2>Hisense (VIDAA)</h2><a class="btn" href="/vidaa/"><span data-t="v-open">{VT["v-open"][0]}</span> · Hisense</a>{vsteps(ids, VT, VL)}</section>{s("atv")}</main>
+<script>var T={json.dumps({k: [v.get(l, v["en"]) for l in L] for k, v in X.items()},ensure_ascii=False)},K={json.dumps(VL)};{WORDS}{IMG}</script>
 {FOOT}</body></html>
 '''
     (R / "tv-samsung-lg").mkdir(exist_ok=True); (R / "tv-samsung-lg/index.html").write_text(page, "utf-8"); print("tv-samsung-lg", len(page))
