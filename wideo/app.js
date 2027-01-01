@@ -100,6 +100,7 @@
     dots: ic('<circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/>', 1),
     back: ic('<path d="M20 12H5M11 5l-7 7 7 7"/>'),
     close: ic('<path d="M6 6l12 12M18 6L6 18"/>'),
+    note: ic('<path d="M9 18V5l11-2v13"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/>'),
     sleep: ic('<path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/>'),
     down: ic('<path d="M5 9l7 7 7-7"/>'),
     share: ic('<path d="M14 5l7 6-7 6v-4c-5 0-8 1.5-11 5 .8-5 4-9 11-9.500z"/>'),
@@ -737,6 +738,7 @@
   function go(name, arg, replace, key) {
     if (name === 'later' || name === 'queue') name = 'playlists'; // dawne listy, np. z historii przeglądarki
     if (layer) { const l = layer; layer = null; l.close(); }
+    if (saver) { if (name === 'watch') replace = true; else saverOff(); } // następny film z listy nie wychodzi z trybu oszczędnego
     saveSnap(); document.body.classList.remove('land'); if (landOn && name !== 'watch') { landOn = false; setMob(); }
     if (name !== 'watch') nativeCall('immersive', false);
     document.body.classList.toggle('watching', name === 'watch');
@@ -850,7 +852,7 @@
     main.querySelectorAll('.sgo').forEach((b) => { b.onclick = () => openSite(SITES[+b.dataset.i]); });
     main.querySelectorAll('.sext').forEach((b) => { b.onclick = () => openExt(SITES[+b.dataset.i].u); });
   }
-  window.onPip = (on) => { document.body.classList.toggle('pip', !!on); setTimeout(() => { if (watching()) layoutWatch(); }, 150); };
+  window.onPip = (on) => { if (on) saverOff(); document.body.classList.toggle('pip', !!on); setTimeout(() => { if (watching()) layoutWatch(); }, 150); };
   /* Wstecz na telewizorze ma zawsze trzy kroki: film -> lista, z której go włączono -> menu z lewej -> wyjście (false).
      Obejrzane po drodze filmy i odwiedzone wcześniej listy nie wracają. Okno na wierzchu zamyka się najpierw. */
   let lastList = null, leavingTv = false;
@@ -865,6 +867,7 @@
   window.siteBack = (how) => { if (view.name === 'watch' && (how === 'next' || how === 'prev')) { if (how === 'next') playNext(); else playPrev(); return; } if (!tv || view.name !== 'watch') return; if (how === 'ended' && store.get('ap', true) && nextOf(curVideo.id)) playNext(); else window.tvBack(); };
   window.addEventListener('popstate', (e) => {
     if (layer) { const l = layer; layer = null; l.close(); if (l.after) l.after(); return; }
+    if (saver) { saverOff(); try { history.replaceState({ v: view.name, a: view.arg, k: curKey, w: films, p: pushed }, ''); } catch (er) { /* bez historii */ } return; }
     if (tv) { // Wstecz jako historia przeglądarki (starszy program, klawisz Escape): te same kroki co tvBack
       if (leavingTv) return;
       if (window.tvBack() !== false) { try { history.pushState({ v: view.name, a: view.arg, k: curKey, w: films, p: pushed }, ''); } catch (er) { /* bez historii */ } return; }
@@ -1162,6 +1165,9 @@
   function layoutWatch() {
     const w = $('#watch'); if (!w) return;
     if (car) { carLayout(); return; }
+    if (saver) { // najmniejszy odtwarzacz dozwolony przez YouTube to 200 × 200; nic go nie zasłania
+      const b = $('#pbox'), h = Math.max(200, Math.min(innerWidth, 356) * 9 / 16); b.style.width = Math.min(innerWidth, 356) + 'px'; b.style.height = Math.round(h) + 'px'; return;
+    }
     if (cinema) { const b = $('#pbox'); b.style.width = b.style.height = ''; return; }
     if (!tv) { // telewizor: cały ekran w tv.css
       const b = $('#pbox'), pip = document.body.classList.contains('pip');
@@ -1175,6 +1181,35 @@
       b.style.width = Math.floor(pw) + 'px'; b.style.height = Math.floor(pw * 9 / 16) + 'px'; w.style.setProperty('--pw', Math.floor(pw) + 'px');
       return;
     }
+  }
+  /* ───── tryb oszczędny (telefon) ─────
+     YouTube nie pozwala grać przy zgaszonym ekranie, więc ekran świeci najsłabiej, jak się da, na czarno, a mały odtwarzacz zostaje widoczny.
+     Wyjście: przytrzymanie przycisku (żeby nie wyłączyć go przypadkiem) albo Wstecz. */
+  let saver = null;
+  const canSaver = () => android && !tv && !car && typeof window.PakerAndroid.saver === 'function';
+  function saverOn() {
+    if (saver || !canSaver() || view.name !== 'watch') return;
+    saver = document.createElement('div'); saver.id = 'saver';
+    saver.innerHTML = `<p>${T('Ekran zostaje włączony, ale przyciemniony: YouTube zatrzymuje film po jego zgaszeniu.')}</p><button type="button">${T('Przytrzymaj, aby wyjść')}</button>`;
+    document.body.appendChild(saver); document.body.classList.remove('land'); document.body.classList.add('saver');
+    try { history.pushState(Object.assign({}, history.state), ''); } catch (e) { /* bez historii */ }
+    const b = saver.lastChild; let t = 0; const stop = () => { clearTimeout(t); b.classList.remove('on'); };
+    b.onpointerdown = () => { stop(); b.classList.add('on'); t = setTimeout(() => history.back(), 800); };
+    b.onpointerup = b.onpointerleave = b.onpointercancel = stop; b.oncontextmenu = (e) => e.preventDefault();
+    b.onclick = (e) => { if (e.detail === 0) history.back(); }; // klawiatura i czytnik ekranu
+    nativeCall('saver', true); layoutWatch();
+  }
+  function saverOff() {
+    if (!saver) return;
+    saver.remove(); saver = null; document.body.classList.remove('saver'); nativeCall('saver', false); setTimeout(() => { if (watching()) layoutWatch(); }, 0);
+  }
+  /* Ten sam utwór w oficjalnej aplikacji YouTube Music; to ona decyduje, co gra przy zgaszonym ekranie. */
+  const ytmNote = () => (android || coarse.matches ? `<small>${T('Może grać przy zgaszonym ekranie')}</small>` : '');
+  function openYtm() {
+    const run = () => { store.set('ytm', true); try { if (player && player.pauseVideo) player.pauseVideo(); } catch (e) { /* nic */ } if (!nativeCall('openYouTubeMusic', curVideo.id)) openExt('https://music.youtube.com/watch?v=' + curVideo.id); };
+    if (store.get('ytm', false)) { run(); return; }
+    const s = filmSheet(sheetHead('YouTube Music') + `<div class="fb"><p>${T('Przy zgaszonym ekranie większość podcastów i własne wgrane utwory grają za darmo. Zwykła muzyka wymaga YouTube Premium albo Music Premium.')}</p><button type="button" class="btn pri" data-go>${T('Otwórz YouTube Music')}</button></div>`, 'ytm');
+    s.querySelector('[data-x]').onclick = () => closeLayer(); s.querySelector('[data-go]').onclick = () => closeLayer(run);
   }
   /* ───── samochód (szeroki, niski ekran dotykowy) ─────
      Film na cały ekran, przyciski pokazują się po dotknięciu i same znikają, lista następnych wysuwa się z prawej.
@@ -1299,6 +1334,8 @@
           <button class="btn sm" id="wCast">${ICO.cast}<span>${T('Prześlij na telewizor')}</span></button>
           <span class="morew"><button class="btn sm" id="wMore" aria-haspopup="true" aria-expanded="false">${ICO.dots}<span>${T('Więcej')}</span></button><span class="morep" id="wMoreP">
           <button class="btn sm" id="wCopy">${ICO.share}<span>${T('Udostępnij')}</span></button>
+          ${tv ? '' : `<button class="btn sm" id="wYtm">${ICO.note}<span>${T('Słuchaj w YouTube Music')}</span></button>`}
+          ${canSaver() ? `<button class="btn sm" id="wSaver">${ICO.sleep}<span>${T('Tryb oszczędny')}</span></button>` : ''}
           <button class="btn sm" id="wYt">${ICO.ext}<span>${T('Otwórz na YouTube')}</span></button>
           ${(desktop || android) ? `<button class="btn sm" id="wBr">${ICO.ext}<span>${T('Otwórz w Brave')}</span></button>` : ''}
           </span></span>
@@ -1315,6 +1352,8 @@
     $('#wCast').onclick = openCast;
     if ($('#wPip')) $('#wPip').onclick = () => window.PakerAndroid.enterPip();
     $('#wSleep').onclick = openSleep;
+    if ($('#wYtm')) $('#wYtm').onclick = openYtm;
+    if ($('#wSaver')) $('#wSaver').onclick = saverOn;
     $('#wRate').onchange = (e) => { store.set('rate', +e.target.value); try { player.setPlaybackRate(+e.target.value); } catch (er) { /* odtwarzacz niegotowy */ } };
     if ($('#wMore')) {
       const w = $('.morew'), open = (on) => { w.classList.toggle('open', on); $('#wMore').setAttribute('aria-expanded', String(on)); };
@@ -1445,11 +1484,11 @@
     const pip = android && window.PakerAndroid.enterPip, left = sleepEnd ? T('{n} min', { n: Math.max(1, Math.ceil((sleepEnd - Date.now()) / 6e4)) }) : T('Wyłączony');
     const s = filmSheet(more
       ? mRow('loop', 'loop', T('Odtwarzanie w pętli'), loop, 1) + mRow('amb', 'amb', T('Oświetlenie kinowe'), store.get('amb', true), 1) + mRow('ap', 'skipn', T('Autoodtwarzanie następnego z listy'), store.get('ap', true), 1) + mRow('sleep', 'sleep', T('Timer snu'), left) + mRow('yt', 'ext', T('Otwórz na YouTube')) + (android || desktop ? mRow('br', 'ext', T('Otwórz w Brave')) : '')
-      : mRow('rate', 'speed', T('Szybkość odtwarzania'), rateTxt(store.get('rate', 1))) + mRow('cc', 'cc', T('Napisy'), store.get('cc', false), 1) + (pip ? mRow('pip', 'pip', T('Obraz w obrazie')) : '') + mRow('cast', 'cast', T('Prześlij na telewizor')) + mRow('more', 'gear', T('Więcej'), ''));
+      : mRow('rate', 'speed', T('Szybkość odtwarzania'), rateTxt(store.get('rate', 1))) + mRow('cc', 'cc', T('Napisy'), store.get('cc', false), 1) + (pip ? mRow('pip', 'pip', T('Obraz w obrazie')) : '') + (tv ? '' : mRow('ytm', 'note', T('Słuchaj w YouTube Music') + ytmNote())) + (canSaver() ? mRow('saver', 'sleep', T('Tryb oszczędny') + `<small>${T('Ciemny ekran i mały obraz')}</small>`) : '') + mRow('cast', 'cast', T('Prześlij na telewizor')) + mRow('more', 'gear', T('Więcej'), ''));
     const act = {
       rate: () => closeLayer(() => pickSheet([0.5, 0.75, 1, 1.25, 1.5, 1.75, 2].map((r) => [r, rateTxt(r)]), store.get('rate', 1), (r) => { const e = $('#wRate'); e.value = String(r); e.onchange({ target: e }); })),
       sleep: () => closeLayer(() => pickSheet([[0, T('Wyłączony')]].concat([15, 30, 60].map((n) => [n, T('{n} min', { n })])), sleepEnd ? -1 : 0, setSleep)),
-      more: () => closeLayer(() => openFilmSet(true)), pip: () => closeLayer(() => window.PakerAndroid.enterPip()), cast: () => closeLayer(openCast), yt: () => closeLayer(() => $('#wYt').click()), br: () => closeLayer(() => $('#wBr').click()),
+      more: () => closeLayer(() => openFilmSet(true)), pip: () => closeLayer(() => window.PakerAndroid.enterPip()), ytm: () => closeLayer(openYtm), saver: () => closeLayer(saverOn), cast: () => closeLayer(openCast), yt: () => closeLayer(() => $('#wYt').click()), br: () => closeLayer(() => $('#wBr').click()),
     };
     const flip = { cc: setCc, loop: setLoop, amb: (on) => { store.set('amb', on); paintMob(); }, ap: (on) => store.set('ap', on) };
     s.querySelectorAll('[data-r]').forEach((b) => { const r = b.dataset.r; b.onclick = flip[r] ? () => { const on = b.getAttribute('aria-checked') !== 'true'; b.setAttribute('aria-checked', String(on)); flip[r](on); } : act[r]; });

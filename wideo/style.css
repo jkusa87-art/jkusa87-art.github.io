@@ -590,3 +590,14 @@ html.m.paker-bar body.watching:not(.land),html.m body.watching:not(.land){paddin
 .m.searching #sug .sgr>button:first-child{gap:26px;min-height:46px;padding:5px 6px 5px 16px;font-size:16.5px;font-weight:500}.m.searching #sug svg{width:23px;height:23px}.m.searching #sug .sgf{width:46px;color:var(--txt)}
 .voice.m.searching header>.sf .ib:not(.vopen){display:none}.voice.m.searching header>.sf .vopen{width:40px;padding:0;justify-content:center;border-radius:50%;background:var(--panel2);margin-left:6px}
 .m.searching header>.sf input:focus{border:0;outline:none;box-shadow:none}
+
+.sht.film button small{display:block;font-size:12px;font-weight:400;line-height:1.3;color:var(--mut);white-space:normal}.sht.film .fb>.btn{width:100%;justify-content:center;margin-top:6px}
+/* tryb oszczędny: czarny ekran (na OLED prawie bez poboru prądu), mały odtwarzacz i jeden przycisk pod nim */
+.saver,.saver #app,.saver main,.saver .watch,.saver .pcol{background:#000!important}
+.saver :is(header,.nav,.foot,.info,.mw,.side,.rail,#paker-ad,#paker-bar,#paker-fb,.toast){display:none!important}
+.saver main,.saver .watch{padding:0!important;gap:0;overflow:hidden}.saver .pcol{position:static;display:block}
+.saver .pbox{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);border-radius:0;box-shadow:none}
+#saver{position:fixed;left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom));z-index:5;display:flex;flex-direction:column;align-items:center;gap:16px;padding:0 24px;color:#8a8a8a;text-align:center;font-size:13px;line-height:1.4}
+#saver p{margin:0;max-width:320px}#saver button{min-height:48px;padding:0 22px;border:1px solid #444;border-radius:24px;background:#000;color:#aaa;font:inherit;font-size:15px;touch-action:none;user-select:none;-webkit-user-select:none}#saver button.on{border-color:#ff7a1a;color:#ff7a1a}
+@media (orientation:landscape){.saver .pbox{left:0;top:50%;transform:translate(0,-50%)}#saver{left:360px;bottom:auto;top:50%;transform:translateY(-50%)}}
+.m .sht.film.ytm{padding:8px 14px 14px}

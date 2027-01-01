@@ -33,6 +33,7 @@ jobs:
           python wideo/tests/tv-back-browser.py
           python wideo/tests/tv-search-browser.py
           python wideo/tests/phone-search-browser.py
+          python wideo/tests/saver-browser.py
           python wideo/tests/speed-browser.py
           python wideo/tests/foryou-browser.py
           python tests/test_klawiatura.py
