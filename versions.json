@@ -208,12 +208,12 @@
    }
   },
   "office": {
-   "version": "0.65.70",
+   "version": "0.65.71",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.70/Office-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.70/Office-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.70/Office-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.70/Office-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.71/Office-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.71/Office-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.71/Office-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.71/Office-Linux.AppImage"
    }
   },
   "paker": {
@@ -291,12 +291,12 @@
    }
   },
   "qr": {
-   "version": "1.1.32",
+   "version": "1.1.33",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.32/QR-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.32/QR-Windows.exe",
-    "android": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.32/QR-Android.apk",
-    "linux": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.32/QR-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.33/QR-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.33/QR-Windows.exe",
+    "android": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.33/QR-Android.apk",
+    "linux": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.33/QR-Linux.AppImage"
    }
   },
   "radio": {
