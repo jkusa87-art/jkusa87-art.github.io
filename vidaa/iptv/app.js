@@ -3502,6 +3502,11 @@ g('go').onclick=function(){var o={type:t};['url','server','user','pass','port','
     const p = pStack[pStack.length - 1];
     if (!document.hidden && p && p[0] === "general") renderPanel();
   });
+  let tvSt = { on: false, urls: [] };
+  if (D && D.tv && S.tvShare) D.tv("on").then((r) => {
+    tvSt = r;
+  }, () => {
+  });
   const PAGES = {
     root: () => ({ title: T("Ustawienia"), items: [
       act(T("Ogólne"), () => openPage("general")),
@@ -3524,7 +3529,32 @@ g('go').onclick=function(){var o={type:t};['url','server','user','pass','port','
         if (S.pin && !(yield askPin(true))) return;
         openPage("parent");
       }), T("Treści dla dorosłych") + ": " + (adultOn() ? T("Widoczne") : T("Ukryte")).toLowerCase()),
+      D && D.tv ? act(T("Oglądaj na telewizorze Hisense"), () => __async(null, null, function* () {
+        tvSt = yield D.tv("state");
+        openPage("tvshare");
+      }), T("Telewizor z przeglądarką (VIDAA) odbiera kanały z tego komputera")) : null,
       act(T("O aplikacji"), () => openPage("about"))
+    ] }),
+    tvshare: () => ({ title: T("Oglądaj na telewizorze Hisense"), items: [
+      tog("tvShare", T("Przekazuj kanały na telewizor"), T("Działa też z listami http i Xtream Codes, których przeglądarka telewizora sama nie otworzy."), () => __async(null, null, function* () {
+        tvSt = yield D.tv(S.tvShare ? "on" : "off");
+        if (S.tvShare && !tvSt.on) {
+          S.tvShare = false;
+          save();
+          toast(T("Nie udało się uruchomić przekazywania. Zamknij inne programy i spróbuj ponownie."), 5e3);
+        }
+        renderPanel();
+      })),
+      ...tvSt.on ? [
+        { type: "info", label: tvSt.urls.length ? T("Na telewizorze otwórz przeglądarkę i wpisz ten adres:") : T("Ten komputer nie jest połączony z siecią domową.") },
+        ...tvSt.urls.map((u) => ({ type: "info", label: u, cls: "tvurl" })),
+        { type: "info", label: T("Ostatnie sześć cyfr to kod dostępu. Nie podawaj go obcym.") },
+        { type: "info", label: T("Telewizor musi być w tej samej sieci domowej, a program na komputerze włączony. Gdy Windows zapyta o dostęp do sieci, zezwól dla sieci prywatnych.") },
+        act(T("Zmień kod"), () => __async(null, null, function* () {
+          tvSt = yield D.tv("code");
+          renderPanel();
+        }), T("Telewizory trzeba będzie połączyć jeszcze raz"))
+      ] : []
     ] }),
     general: () => ({ title: T("Ogólne"), items: [
       android || desktop ? tog("autostart", T("Uruchom aplikację po starcie systemu"), android ? T("Może nie działać na wszystkich urządzeniach") : "", () => {

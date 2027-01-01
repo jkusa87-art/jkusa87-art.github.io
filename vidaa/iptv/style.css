@@ -978,6 +978,14 @@ html.nogap .pi > * + * {
 .pi.bad span {
   color: var(--bad);
 }
+.pi.tvurl span {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--acc);
+  overflow-wrap: anywhere;
+  -webkit-user-select: text;
+  user-select: text;
+}
 .pi.accent {
   color: var(--acc);
 }

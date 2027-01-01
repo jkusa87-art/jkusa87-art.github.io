@@ -54,8 +54,8 @@ window.PakerVideoTv = function(C) {
     ...C.localVideos ? [["local", ICO.pl, "Filmy z urządzenia"]] : [],
     ["tvset", ICO.gear, "Ustawienia"]
   ];
-  if (window.PakerTvApp) for (const r of window.PakerTvApp && window.PakerTvApp.name === "vidaa" ? ["sites", "subs"] : ["sites"]) RAIL.splice(RAIL.findIndex((x) => x[0] === r), 1);
-  const LIB = [["playlists", "Playlisty"], ["history", "Historia"], ["liked", "Polubione"]];
+  if (window.PakerTvApp) RAIL.splice(RAIL.findIndex((x) => x[0] === "sites"), 1);
+  const LIB = [["playlists", "Playlisty"], ["history", "Historia"], ["liked", "Polubione"]].filter((x) => x[0] === "history" || !(window.PakerTvApp && window.PakerTvApp.name === "vidaa"));
   const rail = document.createElement("nav");
   rail.id = "trail";
   rail.setAttribute("aria-label", T("Menu"));
@@ -457,13 +457,12 @@ window.PakerVideoTv = function(C) {
   }
   function settings() {
     paintRail();
-    const on = C.signedIn(), p = C.profile();
+    const on = window.PakerTvApp && window.PakerTvApp.name === "vidaa" ? !!C.store.get("tvsubs", []).length : C.signedIn(), p = C.profile();
     main.innerHTML = `<div class="lh"><h2>${esc(T("Ustawienia"))}</h2></div><div class="tvset"><button id="tvAcc">${p && p.thumb ? `<img src="${esc(p.thumb)}" alt="" referrerpolicy="no-referrer">` : ICO.user}<span>${esc(on ? (p ? p.name + " – " : "") + T("Wyloguj się") : T("Zaloguj się"))}</span></button></div>`;
     C.openSettings($(".tvset"), () => {
     });
     const l = $("#sLang");
     if (l) l.closest("label").hidden = false;
-    if (window.PakerTvApp && window.PakerTvApp.name === "vidaa") $("#tvAcc").hidden = true;
     $("#tvAcc").onclick = () => {
       if (on) {
         C.signOut();

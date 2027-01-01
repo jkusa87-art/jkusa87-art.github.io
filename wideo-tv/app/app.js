@@ -384,9 +384,28 @@ var __async = (__this, __arguments, generator) => {
     watchExpiry();
   }, 0);
   const devicePost = !!(desktop && window.paker.postForm || android && window.PakerAndroid.postForm);
+  const tvSubs = () => window.PakerTvApp && window.PakerTvApp.name === "vidaa" ? store.get("tvsubs", []) : [];
+  function signInPhone() {
+    const open = () => window.PakerSubsZTelefonu({ modal, lang: LANG, done: (l) => {
+      store.set("tvsubs", l);
+      store.del("shelf");
+      subsCache = null;
+      toast(T("Gotowe"));
+      go("subs", null, true);
+    } });
+    if (window.PakerSubsZTelefonu) {
+      open();
+      return;
+    }
+    const s = document.createElement("script");
+    s.src = "telefon.js?v=00dde519";
+    s.onload = open;
+    s.onerror = () => toast(T("Nie udało się połączyć z Google. Spróbuj ponownie."));
+    document.head.appendChild(s);
+  }
   function signIn() {
     if (window.PakerTvApp && window.PakerTvApp.name === "vidaa") {
-      toast(T("Logowanie nie jest jeszcze włączone w tej wersji."));
+      signInPhone();
       return;
     }
     if (CFG.TV_CLIENT_ID && (tv || devicePost)) {
@@ -440,6 +459,7 @@ var __async = (__this, __arguments, generator) => {
     auth = null;
     profile = null;
     subsCache = null;
+    store.del("tvsubs");
     store.del("auth");
     store.del("tvr");
     store.del("shelf");
@@ -785,6 +805,7 @@ var __async = (__this, __arguments, generator) => {
   function allSubs() {
     return __async(this, null, function* () {
       if (subsCache) return subsCache;
+      if (tvSubs().length) return subsCache = tvSubs();
       let out = [], tok = "";
       for (let i = 0; i < 10; i++) {
         const j = yield api("subscriptions", { part: "snippet", mine: "true", maxResults: 50, order: "alphabetical", pageToken: tok });
@@ -1754,7 +1775,7 @@ var __async = (__this, __arguments, generator) => {
     return __async(this, null, function* () {
       main.innerHTML = `<div class="lh" id="lh"></div><div class="grid" id="grid"></div><div class="pager" id="pager"></div>`;
       renderHead();
-      if (src.needs === "login" && !signedIn()) {
+      if (src.needs === "login" && !signedIn() && !tvSubs().length) {
         empty(T("Zaloguj się na konto Google, aby zobaczyć swoje subskrypcje, playlisty i polubione filmy."), true);
         return;
       }

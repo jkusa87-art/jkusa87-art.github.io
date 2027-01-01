@@ -32,7 +32,8 @@ function files(app,ver){
   return {now:o,old:old,version:v.version};
 }
 function oldWindows(){ var u=navigator.userAgent||''; return /Windows NT [56]\./.test(u)||/Windows NT 10/.test(u)&&!/Win64|WOW64|ARM/i.test(u); }
-function row(f,mine){ return link(f[3],mine?'mine':'',[ic(f[0]),el('span','',[el('b','',f[1]),el('small','',f[2])])]); }
+var TVICO=here+'img/systemy/lg-samsung.png?v=3';
+function row(f,mine){ var pic=ic(f[0]); if(f[4]){ pic=el('img','rico'); pic.src=f[4]; pic.alt=''; pic.loading='lazy'; } return link(f[3],mine?'mine':'',[pic,el('span','',[el('b','',f[1]),el('small','',f[2])])]); }
 
 function frame(){
   root.lang=lang;
@@ -54,7 +55,7 @@ var SMART={radio:'radio-tv/',iptv:'iptv-tv/',video:'wideo-tv/'};
 var CODES_TV=[['','9702075'],['iptv','6846118'],['radio','6408992'],['video','6526891']];
 function systemName(s){ return {windows:'Windows',linux:'Linux',android:t('sysPhone'),tv:t('sysTv'),'lg-samsung':t('sysSmart'),enigma2:t('sysEnigma'),web:t('sysWeb')}[s]; }
 /* ikona systemu; animacja rusza po najechaniu, zaznaczeniu pilotem albo klawiaturą i po wybraniu */
-function systemIcon(s,host){ var i=el('img'), still=here+'img/systemy/'+s+'.png?v=2', stop=function(){ if(i.src!==still) i.src=still; }, go=function(){ i.src=here+'img/systemy/'+s+'-anim.webp?v=2'; };
+function systemIcon(s,host){ var i=el('img'), still=here+'img/systemy/'+s+'.png?v=3', stop=function(){ if(i.src!==still) i.src=still; }, go=function(){ i.src=here+'img/systemy/'+s+'-anim.webp?v=3'; };
   i.src=still; i.alt='';
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){ host.addEventListener('mouseenter',go); host.addEventListener('mouseleave',stop); host.addEventListener('focus',go); host.addEventListener('blur',stop); i.addEventListener('error',stop); }
   return i; }
@@ -162,8 +163,9 @@ function program(D,V){
   if(I&&!E2){ if(I.can.length) desc.append(el('h3','',t('can')),el('ul','feats',I.can.map(function(x){return el('li','',x);}))); if(I.know.length) desc.append(el('h3','',t('know')),el('ul','know',I.know.map(function(x){return el('li','',x);}))); }
   /* pobieranie */
   var kids=[], get=el('div','get'); F.now.forEach(function(f){ get.append(row(f,f===first)); });
-  if(web) get.append(row(['web',webName,app.id==='tv-samsung-lg'?'Samsung · LG · Hisense':t('noInst'),web],!F.now.length||me==='apple'));
-  if(!S&&/^(radio|iptv|video)$/.test(app.id)) get.append(row(['web','Samsung · LG','TV',here+(app.id==='video'?'wideo':app.id)+'-tv/']),row(['web','Hisense · VIDAA','TV',here+'vidaa/']));
+  if(app.id==='tv-samsung-lg') [['radio','radio-tv/'],['iptv','iptv-tv/'],['video','wideo-tv/']].forEach(function(x){ var a=D.apps.find(function(z){return z.id===x[0];}); if(a) get.append(row(['web',short(a),'Samsung · LG · Hisense',here+x[1],local(a.icon)])); });   // każda strona ma własne pliki i instrukcję
+  else if(web) get.append(row(['web',webName,t('noInst'),web],!F.now.length||me==='apple'));
+  if(!S&&/^(radio|iptv|video)$/.test(app.id)) get.append(row(['web','Samsung · LG','TV',here+(app.id==='video'?'wideo':app.id)+'-tv/',TVICO]),row(['web','Hisense · VIDAA','TV',here+'vidaa/',TVICO]));
   if(app.store&&mine('windows')) get.append(row(['store','Microsoft Store','Windows 10 / 11',app.store]));
   kids.push(get);
   if(F.old.length){ var ol=el('div','get'); F.old.forEach(function(f){ ol.append(row(f)); }); kids.push(el('details','',[el('summary','',t('older')),el('div','',ol)])); }
@@ -187,7 +189,6 @@ function program(D,V){
   if(sim.firstChild) sec('podobne',t('more'),[sim]);
   main.replaceChildren(link(here+(app.game?'':'#'+tabOf(app.section)),'back',[ic('back'),t('all')]),top,el('div','cols',[side,body]));
   var picked=null;   // po kliknięciu w menu zaznaczenie zostaje na wybranym punkcie
-  if(app.id==='tv-samsung-lg'){ var tv=el('div','get'); [['radio','radio-tv/'],['iptv','iptv-tv/'],['video','wideo-tv/']].forEach(function(x){ var a=D.apps.find(function(z){return z.id===x[0];}); if(a) tv.append(row(['web',short(a),'Samsung · LG · Hisense',here+x[1]])); }); tv.append(row(['web','Hisense','VIDAA',here+'vidaa/'])); sec('jak',t('howTo'),[tv],help); }   // każda ma własną instrukcję instalacji
   function spy(){ var y=innerWidth<=820?150:120, cur=secs[0]; secs.slice().sort(function(a,b){return a[0].offsetTop-b[0].offsetTop;}).forEach(function(s){ if(s[0].getBoundingClientRect().top<=y) cur=s; });
     if(innerHeight+scrollY>=root.scrollHeight-4) cur=secs.slice().sort(function(a,b){return b[0].offsetTop-a[0].offsetTop;})[0];
     if(picked) cur=picked;

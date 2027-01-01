@@ -5017,3 +5017,5 @@ html.nogap .tvtop button > * + * {
 /* Samsung i LG: ekran ma zawsze 960 × 540 punktów, powiększonych do telewizora */
 html,body{overflow:hidden!important;background:#0f0f0f}
 html.nogap .tvtabs>*+*{margin-left:6px}
+
+.telq svg{width:210px;height:210px;background:#fff;border-radius:10px}.telq{text-align:center}

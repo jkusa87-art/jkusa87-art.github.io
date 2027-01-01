@@ -51,13 +51,27 @@ const units = (t) => t.replace(/(-?[\d.]+)d?v(h|w)\b/g, (m, n, d) => +(n * (d ==
 
 fs.rmSync(app, { recursive: true, force: true }); fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(app, { recursive: true }); fs.mkdirSync(out);
 const JS = ['paker-theme.js', 'i18n.js', 'auth-policy.js', 'api-policy.js', 'tv.js', 'suggest.js', 'foryou.js', 'voice.js', 'app.js'];
-/* VIDAA (Hisense) otwiera wideo-tv/app jako zwykłą stronę z ?vidaa=1, a Google nie przyjmuje logowania kodem ze strony: tam nie pokazujemy konta ani subskrypcji */
+/* VIDAA (Hisense) otwiera wideo-tv/app jako zwykłą stronę z ?vidaa=1, a Google nie przyjmuje logowania kodem ze strony: loguje się telefon (wideo-tv/telefon) i przysyła samą listę kanałów */
 const ONLY = "window.PakerTvApp && window.PakerTvApp.name === 'vidaa'", PATCH = {
-  'tv.js': [["RAIL.splice(RAIL.findIndex((x) => x[0] === 'sites'), 1);", `for (const r of ${ONLY} ? ['sites', 'subs'] : ['sites']) RAIL.splice(RAIL.findIndex((x) => x[0] === r), 1);`], ["    $('#tvAcc').onclick = ", `    if (${ONLY}) $('#tvAcc').hidden = true;\n    $('#tvAcc').onclick = `]],
-  'app.js': [["    if (CFG.TV_CLIENT_ID && (tv || devicePost))", `    if (${ONLY}) { toast(T('Logowanie nie jest jeszcze włączone w tej wersji.')); return; }\n    if (CFG.TV_CLIENT_ID && (tv || devicePost))`]]
+  'tv.js': [["const LIB = [['playlists', 'Playlisty'], ['history', 'Historia'], ['liked', 'Polubione']];", `const LIB = [['playlists', 'Playlisty'], ['history', 'Historia'], ['liked', 'Polubione']].filter((x) => x[0] === 'history' || !(${ONLY}));`],
+    ["paintRail(); const on = C.signedIn(),", `paintRail(); const on = ${ONLY} ? !!C.store.get('tvsubs', []).length : C.signedIn(),`]],
+  'app.js': [["  function signIn() {\n", `  const tvSubs = () => (${ONLY} ? store.get('tvsubs', []) : []);
+  function signInPhone() {
+    const open = () => window.PakerSubsZTelefonu({ modal, lang: LANG, done: (l) => { store.set('tvsubs', l); store.del('shelf'); subsCache = null; toast(T('Gotowe')); go('subs', null, true); } });
+    if (window.PakerSubsZTelefonu) { open(); return; } const s = document.createElement('script'); s.src = '__TELEFON__'; s.onload = open; s.onerror = () => toast(T('Nie udało się połączyć z Google. Spróbuj ponownie.')); document.head.appendChild(s);
+  }
+  function signIn() {
+    if (${ONLY}) { signInPhone(); return; }
+`],
+    ["auth = null; profile = null; subsCache = null; store.del('auth'); store.del('tvr');", "auth = null; profile = null; subsCache = null; store.del('tvsubs'); store.del('auth'); store.del('tvr');"],
+    ["    if (subsCache) return subsCache;\n", "    if (subsCache) return subsCache;\n    if (tvSubs().length) return (subsCache = tvSubs());\n"],
+    ["if (src.needs === 'login' && !signedIn())", "if (src.needs === 'login' && !signedIn() && !tvSubs().length)"]]
 };
 const patched = (f) => { let t = read(path.join(shared, f)); for (const [x, y] of PATCH[f] || []) { if (t.split(x).length !== 2) throw new Error(f + ': ' + x); t = t.replace(x, () => y); } return t; };
-for (const f of JS) fs.writeFileSync(path.join(app, f), js(patched(f)));
+/* okno z kodem QR: wczytywane dopiero po wybraniu logowania */
+const TEL = require('./strona.js'), tel = [fs.readFileSync(path.join(mod, 'tweetnacl/nacl-fast.min.js'), 'utf8'), src('telefon.js'), src('qrcode.js'), src('subskrypcje.js').replace('__TEKSTY__', () => JSON.stringify(Object.fromEntries(Object.entries(TEL).map(([l, t]) => [l, { h: t.h, scan: t.scan, wait: t.wait, ready: t.ready, off: t.off, no: t.no }]))))].join('\n;\n');
+fs.writeFileSync(path.join(app, 'telefon.js'), tel); const telUrl = 'telefon.js?v=' + require('crypto').createHash('sha1').update(tel).digest('hex').slice(0, 8);
+for (const f of JS) fs.writeFileSync(path.join(app, f), js(patched(f).replace('__TELEFON__', telUrl)));
 fs.copyFileSync(path.join(shared, 'config.js'), path.join(app, 'config.js'));
 const ads = read(path.join(shared, 'paker-ads.js')), a = ads.indexOf('/* Klawiatura telewizora'), b = ads.indexOf('/* Paker – pytanie o nową wersję'); if (a < 0 || b < a) throw new Error('paker-ads.js: brak pilota');
 fs.writeFileSync(path.join(app, 'pilot.js'), js(ads.slice(a, b)));

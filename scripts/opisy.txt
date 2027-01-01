@@ -262,6 +262,7 @@
 + Wybór ścieżki dźwięku, ulubione, ostatnio oglądane i wyszukiwanie. | Audio track choice, favourites, recently watched and search.
 + Kontrola rodzicielska z PIN-em. | Parental control with a PIN.
 + Całość obsłużysz pilotem na Android TV. | Everything works with a remote on Android TV.
++ Komputer może przekazywać kanały na telewizor Hisense (VIDAA). | A computer can send channels to a Hisense (VIDAA) TV.
 ! Program nie zawiera kanałów. Odtwarza tylko listy, które sam dodasz. | The app contains no channels. It only plays the lists you add.
 ## radio
 + Tysiące stacji z Polski i ponad 200 krajów, według kraju, gatunku albo nazwy. | Thousands of stations from over 200 countries, by country, genre or name.

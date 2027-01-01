@@ -80,7 +80,7 @@ h3{font-size:19px;margin:26px 0 10px}.feats,.know{margin:0;padding:0;list-style:
 .shot.tall{width:min(300px,100%)}
 .get{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0 0 16px}
 .get a{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--card);min-height:76px}
-.get a:hover{border-color:var(--brand)}.get a.mine{background:var(--brand);border-color:var(--brand);color:#160c03}.get a.mine small{color:inherit}
+.get .rico{width:44px;height:44px;object-fit:contain;flex:none}.get a:hover{border-color:var(--brand)}.get a.mine{background:var(--brand);border-color:var(--brand);color:#160c03}.get a.mine small{color:inherit}
 .get .ic{width:28px;height:28px}.get b{display:block;line-height:1.3}.get small{display:block;color:var(--muted);font-size:14px;line-height:1.35}
 details{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:10px}
 summary{padding:15px 18px;font-weight:650;list-style-position:inside}summary:hover{color:var(--accent)}
