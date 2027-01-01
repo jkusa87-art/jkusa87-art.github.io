@@ -18,7 +18,7 @@ for f in ls:
     if s is None: continue
     n=s
     if re.search(r'(package-lock\.json|Cargo\.lock)$',f): # tylko własny wpis
-        n=re.sub(r'("version": ")'+re.escape(old)+'"',r'\g<1>'+new+'"',n,count=2) if f.endswith('json') else n
+        h=n.split('\n'); n='\n'.join([re.sub(r'("version": ")'+re.escape(old)+'"',r'\g<1>'+new+'"',x) for x in h[:12]]+h[12:]) if f.endswith('json') else n
     elif f!='RELEASE.md' and not re.search(r'CHANGELOG|HISTORY|store-capture|audit|(^|/)docs/',f,re.I): n=re.sub(r'(?<![\d.])'+re.escape(old)+r'(?![\d]|\.\d)',new,n)
     if f.endswith('.rc'): n=re.sub(r'(VERSION\s+)'+old.replace('.',',')+r'(?!\d)',lambda m:m[1]+new.replace('.',','),n) # FILEVERSION 0,1,2,0
     for c in codes:
