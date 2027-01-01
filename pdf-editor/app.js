@@ -341,7 +341,7 @@ async function addSource(file) {
 
 /** Otwiera pliki: add=false – nowy dokument, add=true – dołącza strony (w miejscu at albo za zaznaczeniem). */
 async function openFiles(files, { add = false, at = null } = {}) {
-  while (recoveryRunning) await new Promise(r => setTimeout(r, 50));
+  while (recoveryRunning || restoring) await new Promise(r => setTimeout(r, 50));
   try { return await openFilesInner(files, { add, at }); }
   finally { body.classList.remove("starting"); }
 }
@@ -1741,7 +1741,41 @@ host.on("updateNeedsPermission", () => { $("dlgUpdate").close(); toast(t("updPer
 host.on("recent", m => { hostInfo.recent = m.recent || []; renderRecent(); });
 
 // pliki od programu przychodzą pojedynczo – zbieramy je w jedną paczkę
-let incoming = null;
+let incoming = null, restoring = false;
+/* Aktualizacja otwartego programu (Wznowienie.cs): oddaj dokument ze zmianami (null = teraz nie można zamknąć) i otwórz go ponownie po uruchomieniu. */
+async function keepWork() {
+  if (document.activeElement?.isContentEditable) document.activeElement.blur(); // kończy pisanie w polu tekstowym
+  if (saving || redacting || busyDepth || restoring || editor.editing() || recoveryRunning || document.querySelector("dialog[open]")) return null;
+  if (!pages.length) return { docs: [] };
+  const d = { name: doc.name, path: doc.path, dirty, page: Math.max(0, curIndex()), recoveryId: doc.recoveryId, recoveryStored: !!doc.recoveryStored, recovered: !!doc.recovered };
+  if (dirty || !doc.path) {
+    saving = true; busy(true);
+    try { d.blob = await host.sendBlob(await finalBytes()); } finally { saving = false; busy(false); }
+  }
+  return { docs: [d], active: 0 };
+}
+host.on("wznowZapisz", async () => {
+  let state = null;
+  try { state = await keepWork(); } catch (e) { console.error(e); }
+  host.send({ cmd: "wznowStan", state });
+});
+host.on("wznow", async m => {
+  const d = m.docs[0];
+  restoring = true;
+  try {
+    if (d.url) {
+      const res = await fetch(d.url);
+      if (!res.ok) throw new Error(res.status);
+      await openFilesInner([{ name: d.name, path: d.path, data: new Uint8Array(await res.arrayBuffer()) }]);
+      if (!pages.length) return; // np. bez hasła: kopia czeka na następne uruchomienie
+      Object.assign(doc, { recoveryId: d.recoveryId || doc.recoveryId, recoveryStored: d.recoveryStored, recovered: d.recovered });
+      if (d.dirty) setDirty(true);
+      if (pages[d.page]) { selectOnly(pages[d.page].key); setCur(pages[d.page].key); }
+    } else toast(t("openFailed", { n: d.name }), 5000);
+    host.send({ cmd: "wznowGotowe", n: m.n, doc: 0 });
+  } catch (e) { console.error(e); toast(t("openFailed", { n: d.name }), 5000); }
+  finally { restoring = false; body.classList.remove("starting"); }
+});
 host.on("load", async m => {
   let data = m.data;
   if (!data && m.url) {

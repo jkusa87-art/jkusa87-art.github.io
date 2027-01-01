@@ -1,5 +1,5 @@
-:root { --bg: #edf2f7; --card: #fff; --ink: #142333; --line: #cbd5e1; --brand: #ed8a24; }
-:root[data-theme="dark"] { --bg: #172231; --card: #253345; --ink: #f1f5f9; --line: #3b4c61; }
+:root { --bg:#f6f7fa; --card:#ffffff; --ink:#101828; --line:#e1e6ee; --brand:#f97316;--acct:#9a3412; }
+:root[data-theme="dark"] { --bg:#0b101b; --card:#141b2a; --ink:#f3f6fb; --line:#263147; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html, body { margin: 0; }
@@ -18,7 +18,7 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 270px; 
 .wide { grid-column: 1 / -1; }
 main button, main select { min-width: 0; min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--card); color: var(--ink); font: inherit; cursor: pointer; }
 main button:disabled, main select:disabled { opacity: .45; cursor: default; }
-main button.primary, main button.on { background: var(--brand); border-color: var(--brand); color: #000; font-weight: 600; }
+main button.primary, main button.on { background: var(--brand); border-color: var(--brand); color:#101828; font-weight: 600; }
 main :focus-visible { outline: 3px solid var(--brand); outline-offset: 1px; }
 #status { margin: 0; padding: 8px 14px; min-height: 38px; font-size: 13px; font-variant-numeric: tabular-nums; white-space: pre-wrap; }
 #status.bad { color: #d0342c; font-weight: 600; } [data-theme="dark"] #status.bad { color: #ff8a80; }
