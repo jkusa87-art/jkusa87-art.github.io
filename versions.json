@@ -50,9 +50,9 @@
    }
   },
   "cleaner-pro": {
-   "version": "1.5.6",
+   "version": "1.5.7",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Cleaner-Pro-by-Paker/releases/download/v1.5.6/CleanerPro-Windows.exe"
+    "windows": "https://github.com/jkusa87-art/Cleaner-Pro-by-Paker/releases/download/v1.5.7/CleanerPro-Windows.exe"
    }
   },
   "clouds": {
@@ -69,11 +69,11 @@
    }
   },
   "disk-tools": {
-   "version": "0.2.35",
+   "version": "0.2.36",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Disk-Tools-by-Paker/releases/download/v0.2.35/DiskTools-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Disk-Tools-by-Paker/releases/download/v0.2.35/DiskTools-Windows.exe",
-    "linux": "https://github.com/jkusa87-art/Disk-Tools-by-Paker/releases/download/v0.2.35/DiskTools-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Disk-Tools-by-Paker/releases/download/v0.2.36/DiskTools-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Disk-Tools-by-Paker/releases/download/v0.2.36/DiskTools-Windows.exe",
+    "linux": "https://github.com/jkusa87-art/Disk-Tools-by-Paker/releases/download/v0.2.36/DiskTools-Linux.AppImage"
    }
   },
   "downloads": {
@@ -175,10 +175,10 @@
    }
   },
   "messengers": {
-   "version": "0.5.4",
+   "version": "0.5.5",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Komunikatory-by-Paker/releases/download/v0.5.4/Komunikatory-Windows.exe",
-    "linux": "https://github.com/jkusa87-art/Komunikatory-by-Paker/releases/download/v0.5.4/Komunikatory-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/Komunikatory-by-Paker/releases/download/v0.5.5/Komunikatory-Windows.exe",
+    "linux": "https://github.com/jkusa87-art/Komunikatory-by-Paker/releases/download/v0.5.5/Komunikatory-Linux.AppImage"
    }
   },
   "monitor": {
@@ -208,12 +208,12 @@
    }
   },
   "office": {
-   "version": "0.65.72",
+   "version": "0.65.73",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.72/Office-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.72/Office-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.72/Office-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.72/Office-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.73/Office-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.73/Office-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.73/Office-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Office-by-Paker/releases/download/v0.65.73/Office-Linux.AppImage"
    }
   },
   "paker": {
@@ -285,18 +285,18 @@
    }
   },
   "printer-service": {
-   "version": "0.17.3",
+   "version": "0.17.4",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Printer-Service-by-Paker/releases/download/v0.17.3/PrinterService-Windows.exe"
+    "windows": "https://github.com/jkusa87-art/Printer-Service-by-Paker/releases/download/v0.17.4/PrinterService-Windows.exe"
    }
   },
   "qr": {
-   "version": "1.1.34",
+   "version": "1.1.35",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.34/QR-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.34/QR-Windows.exe",
-    "android": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.34/QR-Android.apk",
-    "linux": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.34/QR-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.35/QR-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.35/QR-Windows.exe",
+    "android": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.35/QR-Android.apk",
+    "linux": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.35/QR-Linux.AppImage"
    }
   },
   "radio": {
@@ -317,28 +317,28 @@
    }
   },
   "remote": {
-   "version": "1.9.15",
+   "version": "1.9.16",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.15/Remote-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.15/Remote-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.15/Remote-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.15/Remote-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.16/Remote-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.16/Remote-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.16/Remote-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.16/Remote-Linux.AppImage"
    }
   },
   "scan": {
-   "version": "0.3.26",
+   "version": "0.3.27",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Scan-by-Paker/releases/download/v0.3.26/Scan-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Scan-by-Paker/releases/download/v0.3.26/Scan-Windows.exe"
+    "windows7": "https://github.com/jkusa87-art/Scan-by-Paker/releases/download/v0.3.27/Scan-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Scan-by-Paker/releases/download/v0.3.27/Scan-Windows.exe"
    }
   },
   "schematics": {
-   "version": "0.11.2",
+   "version": "0.11.3",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Schematics-by-Paker/releases/download/v0.11.2/Schematics-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Schematics-by-Paker/releases/download/v0.11.2/Schematics-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Schematics-by-Paker/releases/download/v0.11.2/Schematics-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Schematics-by-Paker/releases/download/v0.11.2/Schematics-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Schematics-by-Paker/releases/download/v0.11.3/Schematics-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Schematics-by-Paker/releases/download/v0.11.3/Schematics-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Schematics-by-Paker/releases/download/v0.11.3/Schematics-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Schematics-by-Paker/releases/download/v0.11.3/Schematics-Linux.AppImage"
    }
   },
   "speedtest": {
@@ -369,10 +369,10 @@
    }
   },
   "termo-s0-40": {
-   "version": "0.9.17",
+   "version": "0.9.18",
    "files": {
-    "windows": "https://github.com/jkusa87-art/termo-s0-40/releases/download/v0.9.17/Termo-Windows.exe",
-    "android": "https://github.com/jkusa87-art/termo-s0-40/releases/download/v0.9.17/TermoS040-Paker-0.9.17.apk"
+    "windows": "https://github.com/jkusa87-art/termo-s0-40/releases/download/v0.9.18/Termo-Windows.exe",
+    "android": "https://github.com/jkusa87-art/termo-s0-40/releases/download/v0.9.18/TermoS040-Paker-0.9.18.apk"
    }
   },
   "video": {
