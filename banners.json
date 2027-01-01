@@ -3,22 +3,22 @@
   "banners": [
     {
       "id": "paker",
-      "title": "Paker by Paker",
+      "title": "Paker",
       "titles": {
-        "pl": "Paker by Paker",
-        "en": "Paker by Paker",
-        "de": "Paker by Paker",
-        "fr": "Paker by Paker",
-        "es": "Paker by Paker",
-        "it": "Paker by Paker",
-        "pt": "Paker by Paker",
-        "nl": "Paker by Paker",
-        "cs": "Paker by Paker",
-        "sk": "Paker by Paker",
-        "uk": "Paker by Paker",
-        "ru": "Paker by Paker",
-        "tr": "Paker by Paker",
-        "zh": "Paker by Paker"
+        "pl": "Paker",
+        "en": "Paker",
+        "de": "Paker",
+        "fr": "Paker",
+        "es": "Paker",
+        "it": "Paker",
+        "pt": "Paker",
+        "nl": "Paker",
+        "cs": "Paker",
+        "sk": "Paker",
+        "uk": "Paker",
+        "ru": "Paker",
+        "tr": "Paker",
+        "zh": "Paker"
       },
       "text": {
         "pl": "",
