@@ -6,11 +6,20 @@ Każdy program z rodziny Paker wygląda, instaluje się i zachowuje tak samo. Te
 
 1. **Jedno źródło prawdy.** Nazwa, opis, ikona, animacja, platformy i linki programu są zapisane raz, w `apps.json` na tej stronie. Strona, Menedżer Paker na Windows i Menedżer na Androida czytają ten sam plik. Zmiana w jednym miejscu zmienia wszystko.
 2. **Nazwa.** Zawsze „<Nazwa> by Paker”, przetłumaczona na 14 języków w polu `names`. Wyjątek stały: po polsku „QR Skaner i Generator by Paker”.
-3. **Autor i wydawca.** Aplikacje własne wydaje PakerSoft; podpisem w programach, instalatorach i dokumentach jest **pakersoft.com**. Nie używamy w nich nazwy konta GitHub ani imienia i nazwiska. Nazwa konta zostaje tylko w adresach repozytoriów i stałych identyfikatorach technicznych (pakiet Android, MSIX, klucze). Publiczne opisy, metadane wydawcy, README i informacje o wydaniach koncentrują się na produkcie i marce by Paker, bez zbędnych nazw narzędzi użytych podczas prac. Nie składamy nieprawdziwych deklaracji autorstwa ani nie zmieniamy autentycznych metadanych historii Git. Zachowujemy istniejące informacje o współautorach, pochodzeniu kodu, bibliotekach, licencjach i wymaganych atrybucjach; nie zmieniamy historycznego autorstwa.
+3. **Autor i wydawca.** Aplikacje własne wydaje PakerSoft; podpisem w programach, instalatorach i dokumentach jest **pakersoft.com**. Nie używamy w nich nazwy konta GitHub ani imienia i nazwiska. Nazwa konta zostaje tylko w adresach repozytoriów i stałych identyfikatorach technicznych (pakiet Android, MSIX, klucze). Publiczne opisy, metadane wydawcy, README i informacje o wydaniach koncentrują się na produkcie i marce by Paker, bez zbędnych nazw narzędzi użytych podczas prac. Nie składamy nieprawdziwych deklaracji autorstwa ani nie zmieniamy autentycznych metadanych historii Git. Zachowujemy istniejące informacje o współautorach, pochodzeniu kodu, bibliotekach, licencjach i wymaganych atrybucjach; nie zmieniamy historycznego autorstwa. Szczegóły: „Własny kod i licencje” niżej.
 4. **Autor commitów.** We wszystkich repozytoriach: `PakerSoft.com <PakerSoft@gmail.com>`. Nigdy adres prywatny, także w kodzie, dokumentach i linkach programu.
 5. **Platformy.** Każdy program powstaje na Windows i Androida; Linux (AppImage) i wersja w przeglądarce jako dodatek, jeśli technologia na to pozwala. Na Maca, iPhone’a i iPada nie robimy osobnych programów: dla nich jest wersja w przeglądarce (decyzja z 30.12.2026, bo tych plików prawie nikt nie pobierał).
 6. **Bez konta i bez opłat.** Programy są darmowe, działają bez logowania, a dane zostają na urządzeniu użytkownika.
 7. **Ten sam wygląd.** Ta sama ikona, ta sama animacja, ten sam pasek banerowy na dole, ta sama ikona ustawień z trybem i językiem w każdym programie.
+
+## Własny kod i licencje (decyzja z 1.01.2027)
+
+- **Nie kopiujemy cudzego kodu.** Z innych programów bierzemy tylko pomysły, a kod, teksty, ikony i układ piszemy po swojemu. Dotyczy to też kodu na wolnych licencjach (MIT, GPL i innych).
+- **Kolejność wyboru** przy nowej funkcji: 1) własny kod, 2) to, co ma już system (np. rozpoznawanie tekstu w Windows), 3) gotowa biblioteka, ale tylko gdy napisanie jej od nowa jest nierealne: silnik przeglądarki, FFmpeg, odtwarzacz VLC, PDF.js, 7-Zip, rozpoznawanie mowy, sterowniki.
+- **Małe rzeczy piszemy sami** i trzymamy w `wspolne/` w jednej wersji dla wszystkich programów. Kod QR: `wspolne/paker-qr.js`.
+- **Samej inspiracji nie opisujemy** w README, opisach wydań, na stronie ani w programie.
+- **Dopóki używamy cudzej części, jej licencja zostaje.** Autor i licencja są w jednym pliku (`NOTICE.md` albo `THIRD-PARTY-NOTICES.txt`) dołączonym do programu; w oknach programu i w README wystarczy odnośnik „Składniki”. Wpis usuwamy dopiero razem z tą częścią, nigdy wcześniej: skasowanie samej informacji łamie licencję i grozi usunięciem programu z GitHuba lub sklepu. Jeśli licencja wymaga informacji w innym miejscu (np. podpis OpenStreetMap na mapie, pogoda, zdjęcia), pokazujemy ją tam.
+- Przy zastępowaniu cudzej części piszemy nową od zera według normy, dokumentacji albo własnych pomiarów, a nie przerabiając stary kod. Przeróbka nadal podlega starej licencji.
 
 ## 2. Ikona i animacja
 

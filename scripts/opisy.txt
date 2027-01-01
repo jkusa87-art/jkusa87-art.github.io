@@ -155,6 +155,10 @@
 ! Nie zmienia plików systemu. Po zamknięciu, także po awarii, wraca pasek Windows. | It does not change system files. The Windows taskbar returns when you close it, even after a crash.
 ! Ikony programów przy zegarze są tylko na głównym ekranie. | Program icons next to the clock are only on the main screen.
 ! Menu Start jest dla Windows 11, a pasek zadań dla Windows 10 i 11. | The Start menu is for Windows 11, the taskbar for Windows 10 and 11.
++ Narzędzia, włączane osobno: strefy okien, okno na wierzchu, tekst z ekranu, pipeta, wyciszanie mikrofonu i „Nie usypiaj”. | Tools, turned on separately: window zones, window on top, text from screen, color picker, microphone mute and “Keep awake”.
++ Strefy okien układają okna obok siebie: Win + Ctrl + Z albo przeciągnięcie okna z klawiszem Shift. | Window zones arrange windows side by side: Win + Ctrl + Z, or drag a window while holding Shift.
++ Tekst z ekranu (Win + Ctrl + G) kopiuje napisy ze zdjęcia, filmu albo okna. Działa bez internetu. | Text from screen (Win + Ctrl + G) copies text from a picture, a video or a window. It works offline.
+
 ## cleaner-pro
 + Usuwa pliki tymczasowe i śmieci przeglądarek, Windows Update, Discorda, Teams, Spotify i Steama. | Removes temporary files and leftovers from browsers, Windows Update, Discord, Teams, Spotify and Steam.
 + Czyści martwe wpisy rejestru i zawsze robi najpierw kopię, którą przywrócisz jednym kliknięciem. | Cleans dead registry entries and always makes a backup first, restored in one click.
