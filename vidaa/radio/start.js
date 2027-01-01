@@ -4,7 +4,7 @@
   'use strict';
   var tizen = window.tizen, lg = window.webOSSystem || window.PalmSystem, vidaa = window.PakerVidaa;
   window.PakerTv = true;
-  window.PakerTvApp = { name: vidaa ? 'vidaa' : tizen ? 'samsung' : 'lg', version: '1.10.8' };
+  window.PakerTvApp = { name: vidaa ? 'vidaa' : tizen ? 'samsung' : 'lg', version: '1.13.0' };
   if (!flexGap()) document.documentElement.classList.add('nogap');
   function flexGap() { // stare telewizory znają odstępy tylko w siatce, a nie w wierszach
     var a = document.createElement('div'); a.style.cssText = 'display:flex;flex-direction:column;row-gap:1px;position:absolute;visibility:hidden';

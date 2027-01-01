@@ -101,6 +101,8 @@ var __async = (__this, __arguments, generator) => {
   let volume = store.get("volume", 0.8);
   let size = store.get("size", 1);
   setSize(size);
+  let lay = 1;
+  setLay(store.get("lay", 1));
   let view = store.get("view", "") || (favs.length ? "fav" : "country");
   let tag = "", reorder = false;
   let q = "";
@@ -370,13 +372,15 @@ var __async = (__this, __arguments, generator) => {
   let hls = null, titleTimer = null, retried = false, weak = false, heard = false, tries = 0, sinceLost = 0, againT = 0, stallT = 0, playSeq = 0, titleSeq = 0, active = false;
   let allowHttp = C.httpEnabled(desktop || !!TV, android, store.get("allowHttpStreams", void 0));
   if (A && A.setHttpAllowed) A.setHttpAllowed(allowHttp);
+  let sleepGain = 1;
+  const loud = () => volume * sleepGain;
   function wire(el) {
     const on = (n, f) => el.addEventListener(n, () => {
       if (el === audio) f();
     });
     el.preload = "none";
     if (desktop) el.crossOrigin = "anonymous";
-    el.volume = volume;
+    el.volume = loud();
     on("playing", () => {
       okNow();
       if (ghost) {
@@ -544,8 +548,9 @@ var __async = (__this, __arguments, generator) => {
       return s.url;
     });
   }
-  function play(s) {
+  function play(s, keep) {
     return __async(this, null, function* () {
+      if (!keep) dodgeOff();
       const seq = ++playSeq;
       active = true;
       tsSeq++;
@@ -684,11 +689,16 @@ var __async = (__this, __arguments, generator) => {
         }
       }
       if (seq !== playSeq || !active) return;
+      if (dodge && (android || cur.id === dodge.to)) {
+        dodgeAd();
+        return;
+      }
       stop();
       toast(T("Stacja nie odpowiada. Spróbuj innej."));
     });
   }
   function stop() {
+    dodgeOff();
     active = false;
     playSeq++;
     calm();
@@ -729,7 +739,7 @@ var __async = (__this, __arguments, generator) => {
     store.set("volume", volume);
     if (castTo) K.volume(castTo.host, volume);
     if (android) A.setVolume(volume);
-    else if (audio) audio.volume = volume;
+    else if (audio) audio.volume = loud();
   }
   function step(d) {
     const has = (l) => !!cur && l.some((x) => x.id === cur.id);
@@ -830,6 +840,83 @@ var __async = (__this, __arguments, generator) => {
     titleTimer = null;
     if (D && D.icyStop) D.icyStop();
   }
+  function icecast(url, signal) {
+    return __async(this, null, function* () {
+      const r = yield fetch(new URL(url).origin + "/status-json.xsl", { cache: "no-store", credentials: "omit", signal });
+      return C.icecastTitle(yield r.json(), url);
+    });
+  }
+  const DODGE_MS = 18e4;
+  let dodge = null, dodgeBusy = false, dodgeT = 0, dodgeSeq = 0, dodgeLast = "";
+  function dodgeOff() {
+    dodgeSeq++;
+    clearTimeout(dodgeT);
+    if (android && (dodge || dodgeBusy) && A.dodgeOff) A.dodgeOff();
+    dodge = null;
+    dodgeBusy = false;
+  }
+  function peek(s) {
+    return __async(this, null, function* () {
+      if (D) return D.icyPeek ? C.tidyTitle((yield D.icyPeek(s.url, s.cc || "")) || "") : "";
+      if (!TV && !/^https:/i.test(s.url)) return "";
+      const c = new AbortController(), t = setTimeout(() => c.abort(), 6e3);
+      try {
+        return yield icecast(s.url, c.signal);
+      } finally {
+        clearTimeout(t);
+      }
+    });
+  }
+  function dodgeAd() {
+    return __async(this, null, function* () {
+      if (android) {
+        A.dodge();
+        return;
+      }
+      if (dodge) {
+        const s2 = dodge.from;
+        dodgeOff();
+        play(s2);
+        return;
+      }
+      if (dodgeBusy || !cur || !active) return;
+      const my = ++dodgeSeq, from = cur;
+      dodgeBusy = true;
+      renderPlayer();
+      const s = yield C.firstSong(C.dodgeList(playable(favs), cur.id, dodgeLast), peek, 12e3);
+      if (my !== dodgeSeq) return;
+      dodgeBusy = false;
+      if (!s) {
+        renderPlayer();
+        dodgeSay("none");
+        return;
+      }
+      dodge = { from, to: s.id };
+      dodgeLast = s.id;
+      dodgeT = setTimeout(() => {
+        if (dodge) dodgeAd();
+      }, DODGE_MS);
+      play(s, true);
+      dodgeSay("go");
+    });
+  }
+  function dodgeSay(m) {
+    if (m === "none") toast(T("Żadna ulubiona stacja nie podaje teraz piosenki."));
+    else if (m === "go" && dodge) toast(T("Za 3 minuty wrócę do {n}.", { n: dodge.from.name }));
+  }
+  const canDodge = () => !castTo && (!!dodge || (active || playing) && favs.some((x) => x.id !== cur.id && !x.gone && !x.hls) && (!android || !!A.dodge));
+  const dodgeText = () => dodge ? T("Wróć do {n}", { n: dodge.from.name }) : dodgeBusy ? T("Szukam piosenki…") : T("Ucieknij od reklam");
+  function dodgeState(j) {
+    let o;
+    try {
+      o = JSON.parse(j);
+    } catch (e) {
+      return "";
+    }
+    dodge = o.back ? { from: { name: o.back }, to: "" } : null;
+    dodgeBusy = !!o.busy;
+    return o.say || "";
+  }
   function watchTitle(url) {
     if (android) return;
     if (D && D.icyWatch) {
@@ -844,9 +931,7 @@ var __async = (__this, __arguments, generator) => {
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 1e4);
       try {
-        const u = new URL(url);
-        const r = yield fetch(u.origin + "/status-json.xsl", { cache: "no-store", credentials: "omit", signal: controller.signal });
-        const t = C.icecastTitle(yield r.json(), url);
+        const t = yield icecast(url, controller.signal);
         if (seq !== titleSeq) return;
         if (t) {
           fails = 0;
@@ -908,6 +993,16 @@ var __async = (__this, __arguments, generator) => {
       loadSongs();
       renderPlayer();
       if ($("#dlg .songs")) songsDlg();
+    },
+    onDodge(j) {
+      const m = dodgeState(j);
+      renderPlayer();
+      dodgeSay(m);
+    },
+    /* powrót z ekranu zgody */
+    onFloat(on) {
+      const f = $("#flo");
+      if (f) f.checked = on;
     },
     onCover(t, u) {
       setCover(C.tidyTitle(t), u);
@@ -1080,6 +1175,8 @@ var __async = (__this, __arguments, generator) => {
     left: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
     help: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 1 1 3.6 2.5c-.8.4-1.1.9-1.1 1.8M12 17v.2"/></svg>',
     tune: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>',
+    flee: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4h3l5 4V6L6 10zM15 9l6 6M21 9l-6 6"/></svg>',
+    back: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5L4 9l4 4M4 9h10a6 6 0 0 1 0 12h-3"/></svg>',
     right: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>'
   };
   const HUES = [8, 28, 45, 140, 170, 195, 215, 260, 290, 330];
@@ -1404,6 +1501,30 @@ var __async = (__this, __arguments, generator) => {
     c.toggle("big2", size === 2);
     c.toggle("big3", size === 3);
   }
+  function setLay(n) {
+    lay = n === 2 || n === 3 ? n : 1;
+    store.set("lay", lay);
+    const c = document.documentElement.classList;
+    c.toggle("lay2", lay === 2);
+    c.toggle("lay3", lay === 3);
+  }
+  function paint() {
+    const p = $("#player");
+    if (!p) return;
+    if (lay !== 3) {
+      p.classList.remove("art");
+      return;
+    }
+    const art = cur && coverNow() ? cover : "", id = cur ? cur.id : "";
+    p.classList.toggle("art", !!art);
+    if (art) p.style.setProperty("--art", 'url("' + art.replace(/["\\()\s]/g, (x) => "%" + x.charCodeAt(0).toString(16).padStart(2, "0")) + '")');
+    else if (cur) tints(logoUrl(cur), cur.name).then((c) => {
+      if (cur && cur.id === id) {
+        p.style.setProperty("--c1", c[0]);
+        p.style.setProperty("--c2", c[1]);
+      }
+    });
+  }
   function measure() {
     const g = $("#grid");
     if (!g) return;
@@ -1415,7 +1536,23 @@ var __async = (__this, __arguments, generator) => {
     const big = view === "fav" && matchMedia("(min-width: 900px) and (max-height: 760px), (pointer: coarse) and (min-width: 900px)").matches;
     const cw = onDirs() ? innerWidth < 600 ? 140 : big ? 280 : 230 : size > 1 ? innerWidth < 600 ? 300 : size === 3 && innerWidth > 900 ? 380 : 310 : innerWidth < 480 ? 300 : innerWidth < 600 && view !== "fav" ? 170 : big ? 300 : 230, ch = px(gs.getPropertyValue("--station-row")) || 72;
     const gx = px(gs.columnGap), gy = px(gs.rowGap);
-    const cols = Math.max(1, Math.floor((w + gx) / (cw + gx)));
+    document.documentElement.classList.toggle("lay2", lay === 2);
+    if (lay === 2 && !onDirs()) {
+      const want = [100, 128, 164][size - 1], name = [24, 32, 40][size - 1], c = Math.max(2, Math.round((w + gx) / (want + gx))), side = (w - gx * (c - 1)) / c;
+      const r = Math.max(1, Math.round((h + gy) / (side + name + gy))), row = Math.min(side + name + 14, (h - gy * (r - 1)) / r), sq = Math.floor(Math.min(side - 14, row - name - 14));
+      if (sq < 48) {
+        document.documentElement.classList.remove("lay2");
+        g.style.removeProperty("--sq");
+      } else {
+        g.style.setProperty("--cols", c);
+        g.style.setProperty("--rows", r);
+        g.style.setProperty("--station-row", Math.floor(row) + "px");
+        g.style.setProperty("--sq", sq + "px");
+        perPage = c * r;
+        return;
+      }
+    }
+    const cols = lay === 3 && !onDirs() ? 1 : Math.max(1, Math.floor((w + gx) / (cw + gx)));
     let rows = Math.max(1, Math.floor((h + gy) / (ch + gy)));
     if (rows === 1 && !onDirs() && innerWidth > innerHeight && innerHeight <= 480) {
       const low = Math.floor((h - gy) / 2);
@@ -1811,6 +1948,7 @@ var __async = (__this, __arguments, generator) => {
   }
   function renderPlayer() {
     tellSounding();
+    paint();
     const p = $("#player");
     if (!cur) {
       p.innerHTML = `<div class="idle">${ICO.play}<span>${T("Wybierz stację, aby słuchać.")}</span></div><div class="side"><button type="button" id="tl" class="ic" title="${esc(T("Narzędzia"))}">${ICO.tune}</button></div>`;
@@ -1827,6 +1965,7 @@ var __async = (__this, __arguments, generator) => {
         <button type="button" id="pl" class="main${buffering && !playing ? " wait" : ""}" title="${esc(playing || buffering ? T("Zatrzymaj") : T("Odtwórz"))}">${playing || buffering ? ICO.stop : ICO.play}</button>
         <button type="button" id="next" class="ic" title="${esc(T("Następna stacja"))}">${ICO.next}</button>
       </div>
+      ${canDodge() ? `<button type="button" id="ad" class="ad${dodge ? " on" : ""}${dodgeBusy ? " wait" : ""}" title="${esc(dodgeText())}" aria-label="${esc(dodgeText())}">${dodge ? ICO.back : ICO.flee}<span>${esc(dodgeText())}</span></button>` : ""}
       <div class="side">
         ${K ? `<button type="button" id="ct" class="ic${castTo ? " on" : ""}" title="${esc(castTo ? T("Odtwarzanie na:") + " " + castTo.name : T("Prześlij na urządzenie"))}">${ICO.cast}</button>` : ""}
         <button type="button" id="tl" class="ic${sleepAt ? " on" : ""}" title="${esc(T("Narzędzia"))}">${ICO.tune}</button>
@@ -1839,6 +1978,7 @@ var __async = (__this, __arguments, generator) => {
     if (K) $("#ct").onclick = castDlg;
     $("#pl").onclick = toggle;
     $("#prev").onclick = () => step(-1);
+    if ($("#ad")) $("#ad").onclick = dodgeAd;
     $("#next").onclick = () => step(1);
     $("#pf").onclick = () => toggleFav(cur);
     const big = !TV && p.querySelector(".logo.big");
@@ -2075,21 +2215,106 @@ var __async = (__this, __arguments, generator) => {
       };
     });
   }
+  const dayOf = (t) => {
+    const d = new Date(t);
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  };
+  const statOwn = !(A && A.stats), statOn = () => statOwn ? store.get("statOn", true) : A.statsOn();
+  function statGet() {
+    if (statOwn) return store.get("stat", {});
+    try {
+      return JSON.parse(A.stats() || "{}");
+    } catch (e) {
+      return {};
+    }
+  }
+  let statT = Date.now();
+  if (statOwn) setInterval(() => {
+    const sec = Math.min(60, Math.round((Date.now() - statT) / 1e3));
+    statT = Date.now();
+    if (playing && cur && statOn()) store.set("stat", C.statAdd(store.get("stat", {}), dayOf(Date.now()), cur, sec));
+  }, 15e3);
+  const span = (sec) => {
+    const m = Math.round(sec / 60), h = Math.floor(m / 60);
+    return sec && !m ? "< 1 " + T("min") : (h ? num.format(h) + " h" + (m % 60 ? " " : "") : "") + (!h || m % 60 ? m % 60 + " " + T("min") : "");
+  };
+  let statDays = 7;
+  function statsDlg() {
+    const r = C.statSum(statGet(), dayOf(Date.now()), statDays), top = Math.max(1, ...r.bars.map((b) => b.sec)), most = Math.max(1, ...r.list.map((x) => x.sec));
+    const label = (b) => {
+      const d2 = /* @__PURE__ */ new Date(b.from + "T12:00:00");
+      try {
+        return d2.toLocaleDateString(LANG, statDays === 7 ? { weekday: "short" } : statDays === 30 ? { day: "numeric", month: "numeric" } : { month: "short" });
+      } catch (e) {
+        return b.from.slice(5);
+      }
+    };
+    const d = openDialog(T("Statystyki słuchania"), `<div class="tools stats">
+      <div class="row">${[[7, "7 dni"], [30, "30 dni"], [365, "Rok"]].map((e) => `<button type="button" class="btn s${statDays === e[0] ? "" : " off"}" data-sd="${e[0]}" aria-pressed="${statDays === e[0]}">${T(e[1])}</button>`).join("")}</div>
+      ${r.sec ? `<p class="sum"><b>${esc(span(r.sec))}</b> <span>${T("słuchania w tym czasie")}</span></p>
+      <div class="bars" role="img" aria-label="${esc(r.bars.map((b) => label(b) + ": " + span(b.sec)).join(", "))}">${r.bars.map((b, i) => `<div title="${esc(label(b) + ": " + span(b.sec))}"><i style="height:calc((100% - 22px) * ${Math.round(b.sec / top * 1e3) / 1e3})" data-s="${b.sec}"></i><small>${statDays === 30 && i % 5 ? "" : esc(label(b))}</small></div>`).join("")}</div>
+      <h4>${T("Najczęściej słuchane stacje")}</h4>
+      ${r.list.slice(0, 15).map((x) => {
+      const s = byId(x.id) || { name: x.name, logo: x.logo, cc: "" };
+      return `<div class="hi">${logo(s, "sm")}<span class="hn"><b>${esc(x.name)}</b><u style="width:${Math.max(1, Math.round(x.sec / most * 100))}%"></u></span><span class="ht">${esc(span(x.sec))}</span></div>`;
+    }).join("")}` : `<p class="mut">${T("Jeszcze nic tu nie ma. Włącz stację i posłuchaj.")}</p>`}
+      <label class="chk big"><input type="checkbox" id="sto"${statOn() ? " checked" : ""}><span>${T("Zapisuj statystyki")}</span></label>
+      <p class="mut">${T("Statystyki są tylko na tym urządzeniu. Nigdzie ich nie wysyłamy.")}</p>
+      ${r.any ? `<div class="row"><button type="button" class="btn s off" id="stc">${T("Wyczyść statystyki")}</button></div>` : ""}</div>`, "tl");
+    d.querySelectorAll("[data-sd]").forEach((b) => {
+      b.onclick = () => {
+        statDays = +b.dataset.sd;
+        statsDlg();
+        const n = $(`[data-sd="${statDays}"]`);
+        if (n) n.focus();
+      };
+    });
+    $("#sto").onchange = (e) => {
+      if (statOwn) store.set("statOn", e.target.checked);
+      else A.statsSet(e.target.checked);
+    };
+    if ($("#stc")) $("#stc").onclick = () => {
+      if (!confirm(T("Wyczyścić wszystkie statystyki słuchania?"))) return;
+      if (statOwn) store.set("stat", {});
+      else A.statsClear();
+      statsDlg();
+      $("#sto").focus();
+    };
+  }
   let sleepAt = store.get("sleepAt", 0), sleepT = 0;
-  function setSleep(min) {
+  const SLEEP_FADE = 6e4;
+  let sleepF = 0;
+  function sleepLevel(g) {
+    sleepGain = g;
+    if (audio && !castTo) audio.volume = loud();
+  }
+  function sleepArm() {
     clearTimeout(sleepT);
+    clearTimeout(sleepF);
     sleepT = 0;
+    sleepLevel(1);
+    if (!sleepAt) return;
+    sleepT = setTimeout(sleepDone, sleepAt - Date.now());
+    if (android) return;
+    const tick = () => {
+      const g = Math.max(0, Math.min(1, (sleepAt - Date.now()) / SLEEP_FADE));
+      sleepLevel(g * g);
+      sleepF = setTimeout(tick, 500);
+    };
+    sleepF = setTimeout(tick, Math.max(0, sleepAt - SLEEP_FADE - Date.now()));
+  }
+  function setSleep(min) {
     if (android && A.sleepTimer) A.sleepTimer(min ? min * 6e4 : 0);
     sleepAt = min ? Date.now() + min * 6e4 : 0;
     store.set("sleepAt", sleepAt);
-    if (sleepAt) sleepT = setTimeout(sleepDone, sleepAt - Date.now());
+    sleepArm();
     renderPlayer();
   }
   function sleepDone() {
-    sleepT = 0;
     sleepAt = 0;
     store.set("sleepAt", 0);
     if (playing || buffering) stop();
+    sleepArm();
     toast(T("Radio wyłączone przez timer snu."));
     renderPlayer();
   }
@@ -2097,7 +2322,7 @@ var __async = (__this, __arguments, generator) => {
     if (sleepAt <= Date.now()) {
       sleepAt = 0;
       store.set("sleepAt", 0);
-    } else sleepT = setTimeout(sleepDone, sleepAt - Date.now());
+    } else sleepArm();
   }
   const FLANG = [["pl", "polish"], ["en", "english"], ["de", "german"], ["fr", "french"], ["es", "spanish"], ["it", "italian"], ["pt", "portuguese"], ["nl", "dutch"], ["cs", "czech"], ["sk", "slovak"], ["uk", "ukrainian"], ["ru", "russian"], ["tr", "turkish"], ["zh", "chinese"]];
   const hhmm = (t) => {
@@ -2311,14 +2536,14 @@ var __async = (__this, __arguments, generator) => {
       closeDialog();
       return;
     }
-    const art = coverNow() ? cover : "", on = playing || buffering, fav = favSet().has(cur.id), k = [cur.id, art, nowTitle, playing, buffering, weak, fav, kept(cur, nowTitle)].join("|");
+    const art = coverNow() ? cover : "", on = playing || buffering, fav = favSet().has(cur.id), k = [cur.id, art, nowTitle, playing, buffering, weak, fav, kept(cur, nowTitle), canDodge() && dodgeText()].join("|");
     if (k === fullKey) return;
     fullKey = k;
     const f = document.activeElement && box.contains(document.activeElement) ? document.activeElement.dataset.f : "", state = buffering && !playing ? T(weak ? "Słaby zasięg, łączę ponownie…" : "Łączenie…") : playing ? T("Na żywo") : "";
     const b = (n, i, t, c) => `<button type="button" class="${c || "ic"}" data-f="${n}" title="${esc(t)}" aria-label="${esc(t)}">${ICO[i]}</button>`;
     box.querySelector(".fbody").innerHTML = `${logo(art ? Object.assign({}, cur, { logo: art }) : cur, "huge")}<div class="ftx">${state ? `<i class="st8${playing ? " on" : ""}">${esc(state)}</i>` : ""}<h2>${esc(nowTitle || cur.name)}</h2><p>${esc(nowTitle ? cur.name : sub(cur))}</p>
       <div class="ctl">${b("prev", "prev", T("Poprzednia stacja"))}${b("pl", on ? "stop" : "play", T(on ? "Zatrzymaj" : "Odtwórz"), "main" + (buffering && !playing ? " wait" : ""))}${b("next", "next", T("Następna stacja"))}</div>
-      <div class="ctl">${b("fav", "star", T(fav ? "Usuń z ulubionych" : "Dodaj do ulubionych"), "ic fav" + (fav ? " on" : ""))}${b("song", "heart", keepTip(), "ic song" + (keepOn() ? " on" : ""))}${canSound ? b("snd", "eq", T("Dźwięk")) : ""}</div>${art ? `<small>${T("Okładka: MusicBrainz, Cover Art Archive")}</small>` : ""}</div>`;
+      <div class="ctl">${b("fav", "star", T(fav ? "Usuń z ulubionych" : "Dodaj do ulubionych"), "ic fav" + (fav ? " on" : ""))}${b("song", "heart", keepTip(), "ic song" + (keepOn() ? " on" : ""))}${canSound ? b("snd", "eq", T("Dźwięk")) : ""}</div>${canDodge() ? `<div class="ctl"><button type="button" class="ad${dodge ? " on" : ""}${dodgeBusy ? " wait" : ""}" data-f="ad">${dodge ? ICO.back : ICO.flee}<span>${esc(dodgeText())}</span></button></div>` : ""}${art ? `<small>${T("Okładka: MusicBrainz, Cover Art Archive")}</small>` : ""}</div>`;
     const does = { prev: () => step(-1), next: () => step(1), pl: toggle, fav: () => toggleFav(cur, true), song: () => {
       if (!canKeep()) {
         songsDlg();
@@ -2326,7 +2551,7 @@ var __async = (__this, __arguments, generator) => {
       }
       keepSong(cur, nowTitle);
       renderPlayer();
-    }, snd: soundDlg };
+    }, snd: soundDlg, ad: dodgeAd };
     box.querySelectorAll("[data-f]").forEach((x2) => {
       x2.onclick = does[x2.dataset.f];
     });
@@ -2504,15 +2729,27 @@ var __async = (__this, __arguments, generator) => {
       return d;
     });
   }
+  const floatState = () => {
+    try {
+      return A && A.floatState ? A.floatState() : "";
+    } catch (e) {
+      return "";
+    }
+  };
   function toolsDlg() {
     const left = sleepAt ? Math.max(1, Math.ceil((sleepAt - Date.now()) / 6e4)) : 0;
     const d = openDialog(T("Narzędzia"), `<div class="tools">
-      <div class="row"><button type="button" class="btn s" id="hw">${T("Jak to działa")}</button><button type="button" class="btn s" id="sgs">${T("Zapamiętane utwory")}${songs.length ? ` (${num.format(songs.length)})` : ""}</button>${canPilot ? `<button type="button" class="btn s" id="tp">${T("Telepilot")}</button>` : ""}</div>
+      <div class="row"><button type="button" class="btn s" id="hw">${T("Jak to działa")}</button><button type="button" class="btn s" id="sgs">${T("Zapamiętane utwory")}${songs.length ? ` (${num.format(songs.length)})` : ""}</button><button type="button" class="btn s" id="sts">${T("Statystyki słuchania")}</button>${canPilot ? `<button type="button" class="btn s" id="tp">${T("Telepilot")}</button>` : ""}</div>
       <h4>${T("Wielkość kafelków i napisów")}</h4>
       <div class="row">${[[1, "Zwykła"], [2, "Duża"], [3, "Bardzo duża"]].map((e) => `<button type="button" class="btn s${size === e[0] ? "" : " off"}" data-sz="${e[0]}" aria-pressed="${size === e[0]}">${T(e[1])}</button>`).join("")}</div>
+      <h4>${T("Układ stacji")}</h4>
+      <div class="row">${[[1, "Kafelki"], [2, "Kwadraty"], [3, "Samochodowy"]].map((e) => `<button type="button" class="btn s${lay === e[0] ? "" : " off"}" data-ly="${e[0]}" aria-pressed="${lay === e[0]}">${T(e[1])}</button>`).join("")}</div>
+      <p class="mut">${T("Samochodowy: duży obraz tego, co gra, a obok lista stacji.")}</p>
+      ${floatState() ? `<h4>${T("Radio nad mapą")}</h4><label class="chk big"><input type="checkbox" id="flo"${floatState() === "on" ? " checked" : ""}><span>${T("Mały pasek radia nad mapą i innymi aplikacjami")}</span></label><p class="mut">${T("Pojawia się, gdy radio gra, a na ekranie jest inna aplikacja. Dotknij kółka, aby je rozwinąć, albo przesuń je w inne miejsce.")}</p>` : ""}
+      ${A && A.widgetAdd && floatState() ? `<h4>${T("Widżet na ekranie głównym")}</h4><div class="row"><button type="button" class="btn s" id="wga">${T("Dodaj widżet")}</button></div><p class="mut">${T("Pokazuje stację i utwór, ma trzy przyciski i Twoje ulubione stacje.")}</p>` : ""}
       <h4>${T("Timer snu")}</h4>
       <div class="row">${[15, 30, 60, 90].map((m) => `<button type="button" class="btn s" data-sl="${m}">${m} ${T("min")}</button>`).join("")}${sleepAt ? `<button type="button" class="btn s off" data-sl="0">${T("Wyłącz timer")}</button>` : ""}</div>
-      ${sleepAt ? `<p class="mut">${T("Radio wyłączy się za")} ${left} ${T("min")}</p>` : ""}
+      ${sleepAt ? `<p class="mut">${T("Radio wyłączy się za")} ${left} ${T("min")}. ${T("W ostatniej minucie będzie coraz ciszej.")}</p>` : ""}
       <h4>${T("Budzik")}</h4>
       <div class="row"><input id="al" type="time" value="${alarm ? String(alarm.h).padStart(2, "0") + ":" + String(alarm.m).padStart(2, "0") : "07:00"}"><button type="button" class="btn s" id="as">${T("Ustaw budzik")}</button>${alarm ? `<button type="button" class="btn s off" id="ax">${T("Wyłącz budzik")}</button>` : ""}</div>
       <p class="mut">${alarm ? `${T("Budzik gra stację:")} ${esc(alarm.st.name)}` : T("Budzik włączy aktualną stację codziennie o wybranej godzinie.")}</p>
@@ -2551,6 +2788,28 @@ var __async = (__this, __arguments, generator) => {
       b.onclick = () => {
         setSleep(+b.dataset.sl);
         toolsDlg();
+      };
+    });
+    $("#sts").onclick = statsDlg;
+    if ($("#wga")) $("#wga").onclick = () => {
+      if (!A.widgetAdd()) toast(T("Przytrzymaj palec na ekranie głównym telefonu i wybierz Widżety."));
+    };
+    if ($("#flo")) $("#flo").onchange = (e) => {
+      const on = e.target.checked;
+      if (on && !A.floatAllowed()) toast(T("Włącz zgodę na wyświetlanie nad innymi aplikacjami."));
+      A.setFloat(on);
+    };
+    d.querySelectorAll("[data-ly]").forEach((b) => {
+      b.onclick = () => {
+        setLay(+b.dataset.ly);
+        $("#grid").style.removeProperty("--sq");
+        page = 0;
+        measure();
+        render();
+        renderPlayer();
+        toolsDlg();
+        const n = document.querySelector(`[data-ly="${lay}"]`);
+        if (n) n.focus();
       };
     });
     d.querySelectorAll("[data-sz]").forEach((b) => {
@@ -3193,6 +3452,7 @@ var __async = (__this, __arguments, generator) => {
         active = playing;
         nowTitle = C.tidyTitle(st.title || "");
         if (st.cover) setCover(nowTitle, st.cover);
+        if (A.dodgeState) dodgeState(A.dodgeState());
       }
     } catch (e) {
     }

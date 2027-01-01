@@ -190,6 +190,85 @@
     const artist = s.slice(0, i).trim(), title = s.slice(i + 3).trim();
     return artist.length < 2 || title.length < 2 ? null : { artist, title };
   }
+  const AD = /^(?:reklam.*|reclame.*|adverti.*|adverts?|werbung.*|werbe.*|publicite.*|publicidad.*|pubblicita.*|anuncios?|реклам.*|广告.*)$/u;
+  const TALK = /^(?:ads?|spoty?|spot reklamowy|promo|jingle|jingiel|news|wiadomosci|serwis|serwis informacyjny|fakty|nachrichten|verkehr|wetter|weather|traffic|pogoda|noticias|notizie|zpravy|spravy|новини|новости|live|na zywo|audycja)$/u;
+  function isSong(t, station2) {
+    const s = song(t);
+    if (!s || /https?:|www\.|[a-z0-9-]+\.(?:pl|com|fm|net|eu|de|org|cz|sk)(?![a-z])/i.test(t)) return false;
+    const all = fold(t).trim(), parts = [s.artist, s.title].map((x) => fold(x).trim()), name = tight(station2 || "");
+    if (!parts[0] || !parts[1] || !/[^\d ]/.test(all) || all.split(" ").some((w) => AD.test(w)) || parts.some((x) => TALK.test(x))) return false;
+    const p = parts.map((x) => x.replace(/ /g, ""));
+    return !name || !(p[0] === name || p[1] === name || name.length > 3 && p[0].includes(name));
+  }
+  function dodgeList(favs, now, last) {
+    const i = favs.findIndex((x) => x.id === last);
+    return favs.slice(i + 1).concat(favs.slice(0, i + 1)).filter((x) => x.id !== now && !x.gone && !x.hls).slice(0, 24);
+  }
+  function firstSong(list, peek, ms) {
+    return new Promise((done) => {
+      let at = 0, busy = 0, over = false;
+      const end = (s) => {
+        if (!over) {
+          over = true;
+          clearTimeout(t);
+          done(s);
+        }
+      }, t = setTimeout(() => end(null), ms);
+      const next = () => {
+        while (!over && busy < 4 && at < list.length) {
+          const s = list[at++];
+          busy++;
+          Promise.resolve().then(() => peek(s)).then((x) => isSong(x, s.name), () => false).then((ok) => {
+            busy--;
+            if (ok) end(s);
+            else next();
+          });
+        }
+        if (!busy && at >= list.length) end(null);
+      };
+      next();
+    });
+  }
+  const dayShift = (day, n) => new Date(Date.parse(day + "T00:00:00Z") + n * 864e5).toISOString().slice(0, 10);
+  function statAdd(o, day, s, sec) {
+    const d = Object.assign({}, o && o.d), n = Object.assign({}, o && o.n);
+    if (!(sec > 0) || !s || !s.id) return { d, n };
+    d[day] = Object.assign({}, d[day]);
+    d[day][s.id] = (d[day][s.id] || 0) + Math.round(sec);
+    n[s.id] = [s.name, s.logo || ""];
+    const from = dayShift(day, -365);
+    Object.keys(d).forEach((k) => {
+      if (k < from) delete d[k];
+    });
+    const used = new Set([].concat(...Object.values(d).map(Object.keys)));
+    Object.keys(n).forEach((k) => {
+      if (!used.has(k)) delete n[k];
+    });
+    return { d, n };
+  }
+  function statSum(o, today, days) {
+    const d = o && o.d || {}, n = o && o.n || {}, by = {}, bars = [];
+    let sec = 0;
+    if (days > 31) {
+      const y = +today.slice(0, 4), m = +today.slice(5, 7);
+      for (let i = 11; i >= 0; i--) {
+        const t = new Date(Date.UTC(y, m - 1 - i, 1)).toISOString().slice(0, 10);
+        bars.push({ from: t, sec: 0 });
+      }
+    } else for (let i = days - 1; i >= 0; i--) bars.push({ from: dayShift(today, -i), sec: 0 });
+    Object.keys(d).forEach((k) => {
+      if (k < bars[0].from || k > today) return;
+      let s = 0;
+      Object.keys(d[k]).forEach((id) => {
+        const v = +d[k][id] || 0;
+        by[id] = (by[id] || 0) + v;
+        s += v;
+      });
+      sec += s;
+      bars[bars.findIndex((b, i) => k >= b.from && (!bars[i + 1] || k < bars[i + 1].from))].sec += s;
+    });
+    return { sec, bars, any: Object.keys(d).length > 0, list: Object.keys(by).map((id) => ({ id, name: n[id] && n[id][0] || "?", logo: n[id] && n[id][1] || "", sec: by[id] })).sort((a, b) => b.sec - a.sec) };
+  }
   const lead = (a) => a.split(/\s+(?:feat\.?|ft\.?|featuring|vs\.?|x|&|i|and)\s+|\s*[,;/]\s*/i)[0].trim(), tight = (s) => fold(s).replace(/ /g, "");
   function coverQuery(artist, title) {
     const w = (s) => '"' + s.replace(/["\\]/g, " ").trim() + '"';
@@ -400,5 +479,5 @@
     }
     return false;
   }
-  return { logos, brandLogo, streamUrl, httpEnabled, SERVERS, LANG_CC, defaultCountry, station, stations, isHttps, query, spellings, spoken, REGIONS, regionRank, byRegion, regionOf, song, coverQuery, coverPick, withExtra, place, countriesIn, icyTitle, tidyTitle, icecastTitle, newer, GENRES: GENRES.map((g) => g[0]), genre, folders, joinFolders };
+  return { logos, brandLogo, streamUrl, httpEnabled, SERVERS, LANG_CC, defaultCountry, station, stations, isHttps, query, spellings, spoken, REGIONS, regionRank, byRegion, regionOf, song, isSong, dodgeList, firstSong, statAdd, statSum, coverQuery, coverPick, withExtra, place, countriesIn, icyTitle, tidyTitle, icecastTitle, newer, GENRES: GENRES.map((g) => g[0]), genre, folders, joinFolders };
 });
