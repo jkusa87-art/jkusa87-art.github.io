@@ -69,14 +69,14 @@
     };
   }
   window.PakerTv = true;
-  window.PakerTvApp = { name: vidaa ? 'vidaa' : tizen ? 'samsung' : 'lg', version: '2.16.0', av: avPlay(), exit: exit };
+  window.PakerTvApp = { name: vidaa ? 'vidaa' : tizen ? 'samsung' : 'lg', version: '2.17.0', av: avPlay(), exit: exit };
 
   /* ---------- pilot ---------- */
   if (tizen && tizen.tvinputdevice) ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'MediaPlay', 'MediaPause', 'MediaPlayPause', 'MediaStop', 'MediaRewind', 'MediaFastForward', 'ChannelUp', 'ChannelDown', 'ColorF0Red', 'ColorF1Green', 'ColorF2Yellow', 'ColorF3Blue', 'Info'].forEach(function (k) {
     try { tizen.tvinputdevice.registerKey(k); } catch (e) { /* pilot bez tego klawisza */ }
   });
   if (vidaa) vidaa.onBack(function () { if (window.IPTV && window.IPTV.key) window.IPTV.key('back'); else exit(); });
-  var KEYS = { 10009: 'back', 461: 'back', 27: 'back', 10252: 'pause', 415: 'pause', 19: 'pause', 413: 'pause', 417: 'pgdn', 412: 'pgup', 427: 'chup', 428: 'chdown', 33: 'chup', 34: 'chdown', 457: 'info', 403: 'menu', 404: 'search', 405: 'tracks', 406: 'info' };
+  var KEYS = { 10009: 'back', 461: 'back', 27: 'back', 10252: 'pause', 463: 'pause', 415: 'pause', 19: 'pause', 413: 'pause', 417: 'pgdn', 412: 'pgup', 427: 'chup', 428: 'chdown', 33: 'chup', 34: 'chdown', 457: 'info', 403: 'menu', 404: 'search', 405: 'tracks', 406: 'info' };
   window.addEventListener('keydown', function (e) {
     var k = KEYS[e.keyCode], a = document.activeElement, R = window.IPTV; if (!R || !R.key || !e.isTrusted) return;
     if (k) { e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat || /^(ch|pg)/.test(k)) R.key(k); return; }

@@ -1534,7 +1534,7 @@ var __async = (__this, __arguments, generator) => {
       this.destroy();
       this.watch(false);
       this.linked = false;
-      if (desktop && was) {
+      if ((desktop || this.pc) && was) {
         const cur = this.cur;
         setTimeout(() => {
           if (this.cur === cur) this.load(url);
@@ -1600,8 +1600,37 @@ var __async = (__this, __arguments, generator) => {
     /* Telewizor Samsung albo LG: najpierw odtwarzacz samego telewizora (zna najwięcej formatów), a gdy kanał w nim nie rusza – następny sposób. Działający sposób pamiętamy. */
     tvWays(url) {
       const hls = /\.m3u8?(\?|$)/i.test(url) || /\/hls\//i.test(url), prog = /\.(mp4|mkv|webm|mov|avi|mp3|aac)(\?|$)/i.test(url), w = TV.av ? ["av", "vid"] : ["vid"];
-      if (hls ? window.Hls && window.Hls.isSupported() : !prog && window.mpegts && window.mpegts.isSupported()) w.push("mse");
+      if (hls ? window.Hls && window.Hls.isSupported() : !prog && window.mpegts && window.mpegts.isSupported()) {
+        if (!hls && TV.name === "vidaa" && !$("#vid").canPlayType("video/mp2t")) w.unshift("mse");
+        else w.push("mse");
+      }
+      if (this.pc && window.mpegts && window.mpegts.isSupported()) w.push("pc");
       return w;
+    },
+    /* Program podawany z komputera (desktop/telewizor.js): gdy telewizor nie zna dźwięku lub obrazu, zamienia je komputer. */
+    get pc() {
+      return window.PakerKomputer && window.PakerKomputer.ffOpen || null;
+    },
+    tvPc(url, st) {
+      return __async(this, null, function* () {
+        const cur = this.cur, can = (c) => !!(window.MediaSource && window.MediaSource.isTypeSupported('video/mp4; codecs="' + c + '"'));
+        let q;
+        try {
+          q = yield this.pc({ url, start: Math.floor(st || 0), hevc: can("hvc1.1.6.L123.B0"), hevc10: can("hvc1.2.4.L123.B0") });
+        } catch (e) {
+          q = { error: "start" };
+        }
+        if (this.cur !== cur || cur.how !== "pc" || q.error === "stop") return;
+        if (q.error) {
+          this.fail(q.error, (/^HTTP (\d+)$/.exec(q.error) || [])[1]);
+          return;
+        }
+        cur.ff = { base: Math.floor(st || 0), dur: q.dur || 0 };
+        cur.info = q;
+        this.attachTs(q.url, !(cur.vod || cur.arch));
+        this.watch(true);
+        this.place();
+      });
     },
     tvLoad(url) {
       const cur = this.cur, v = $("#vid"), w = this.tvWays(url), st = cur.start;
@@ -1618,6 +1647,10 @@ var __async = (__this, __arguments, generator) => {
         if (how === "av") {
           TV.av.open(url, { ua: uaFor(cur.ch), start: st, live, buffer: S.buffer, aspect: S.aspect });
           this.watch(false);
+          return;
+        }
+        if (how === "pc") {
+          this.tvPc(url, st);
           return;
         }
         if (st) {
@@ -1751,7 +1784,19 @@ var __async = (__this, __arguments, generator) => {
         }
         if (ran === 5) {
           const noV = v.webkitVideoDecodedByteCount === 0, noA = v.webkitAudioDecodedByteCount === 0, k = this.ffKey();
-          if (ff) {
+          if (TV) {
+            const n = this.pc ? this.tvWays(cur.url).indexOf("pc") : -1;
+            if (n > 0 && noA && !noV && cur.how !== "pc") {
+              const at2 = cur.vod || cur.arch ? v.currentTime : 0;
+              clearInterval(this.wt);
+              cur.way = n;
+              cur.tried = n + 1;
+              cur.start = at2;
+              msg(T("Sprawdzam inny sposób odtwarzania…"));
+              this.load(cur.url);
+              this.place();
+            }
+          } else if (ff) {
             if (cur.info && (cur.info.audio || cur.info.video)) {
               const okV = !cur.info.video || cur.info.video === "h264", okA = /^(aac|mp3)$/.test(cur.info.audio);
               if (!cur.info.audio && okV) remFF(k, 2);
@@ -1935,6 +1980,11 @@ var __async = (__this, __arguments, generator) => {
       else if (this.av) TV.av.seek(sec);
       else if (this.cur && this.cur.ff) {
         this.cur.start = sec;
+        if (TV) {
+          this.load(this.cur.url);
+          this.place();
+          return;
+        }
         this.cur.ffTried = false;
         this.viaFF("");
       } else {

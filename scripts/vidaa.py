@@ -4,6 +4,7 @@ Z podanym folderem skrypt przenosi też świeżo zbudowane programy."""
 import json, re, shutil, sys
 from pathlib import Path
 from rama import FOOT, HEAD, TOP, WORDS
+import vidaa_test
 from vidaa_instrukcja import IMG, shot, steps, texts
 R = Path(__file__).resolve().parents[1]; L = "pl en de fr es it pt nl cs sk uk ru tr zh".split()
 T = {
@@ -25,7 +26,7 @@ X = dict(T)
 for i, _ in TILES:
     X["n-" + i] = [A_[i]["names"].get(l, A_[i]["names"]["en"]) for l in L]
     X["t-" + i] = T["v"] if i == "video" else [A_[i]["tagline"].get(l, A_[i]["tagline"]["en"]) for l in L]
-del X["v"]
+del X["v"]; X["check"] = vidaa_test.S["title"]
 IDS = ["iptv", "radio", "video"]; VT, K = texts(IDS); X.update(VT)
 pl = lambda k: re.sub(r"\{(\w+)\}", lambda m: K[m[1]], X[k][0])
 p = lambda k, tag="p": f'<{tag} data-t="{k}">{pl(k)}</{tag}>'
@@ -33,11 +34,12 @@ cards = "".join(f'<a class="k" href="{h.replace("&", "&amp;")}"><img src="/img/{
 page = f'''<!doctype html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{X["title"][0]}</title><meta name="description" content="Radio, IPTV i Całe Twoje Wideo na telewizory Hisense i inne z systemem VIDAA, prosto z przeglądarki telewizora. Wersje testowe."><link rel="canonical" href="https://pakersoft.com/vidaa/">{HEAD}
 <style>main a:focus{{outline:5px solid var(--brand);outline-offset:3px}}</style></head>
-<body data-page="doc">{TOP}<main>{p("badge").replace("<p ", '<span class="badge" ').replace("</p>", "</span>")}{p("title", "h1")}{p("intro")}<div class="g">{cards}</div>
+<body data-page="doc">{TOP}<main>{p("badge").replace("<p ", '<span class="badge" ').replace("</p>", "</span>")}{p("title", "h1")}{p("intro")}<div class="g">{cards}</div><p><a href="/vidaa/test/" data-t="check">{pl("check")}</a></p>
 <section>{p("how", "h2")}{steps(IDS, VT, K, "xtream")}<a href="../feedback/index.html" data-t="tell">{pl("tell")}</a></section></main>
 <script>var T={json.dumps(X, ensure_ascii=False)},K={json.dumps(K)};{WORDS}{IMG}</script>
 {FOOT}</body></html>
 '''
 (R / "vidaa/wideo").mkdir(parents=True, exist_ok=True); (R / "vidaa/index.html").write_text(page, "utf-8")
 (R / "vidaa/wideo/index.html").write_text(f'<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>Całe Twoje Wideo by Paker</title><meta name="robots" content="noindex"><script>location.replace("{VID}")</script></head><body></body></html>\n', "utf-8")
+(R / "vidaa/test/index.html").write_text(vidaa_test.page(), "utf-8")
 print("vidaa", len(page))

@@ -5,6 +5,7 @@
   var menu = /[?&]menu=1/.test(location.search), last = 0, back = null, MENU = location.hostname === 'pakersoft.com' ? '/vidaa/' : 'https://pakersoft.com/vidaa/'; // z komputera w domu też wraca do wyboru programów
   function exit() {
     if (menu) { location.replace(MENU); return; } // otwarty z naszej strony: wraca do wyboru programów
+    try { if (window.Hisense_Exit) window.Hisense_Exit(); } catch (e) { /* starszy telewizor */ }
     window.close(); // zainstalowany: tak telewizor zamyka program
     setTimeout(function () { location.replace(MENU); }, 600); // zwykła karta przeglądarki nie daje się zamknąć
   }
@@ -65,7 +66,7 @@
   function press(e) {
     var c = e.keyCode, bar = el('#tvBar');
     if (c === 10009 || c === 461 || vidaa && c === 8) { e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat && (!window.tvBack || window.tvBack() === false)) leave(); return; }
-    if (c === 10252 || c === 415 || c === 19 || c === 413) { e.preventDefault(); e.stopImmediatePropagation(); if (bar && !e.repeat) { el('#tvPlay').click(); if (!el('#watch').classList.contains('on')) key('ArrowDown'); } return; }
+    if (c === 10252 || c === 463 || c === 415 || c === 19 || c === 413) { e.preventDefault(); e.stopImmediatePropagation(); if (bar && !e.repeat) { el('#tvPlay').click(); if (!el('#watch').classList.contains('on')) key('ArrowDown'); } return; }
     if (c === 417 || c === 412) { e.preventDefault(); e.stopImmediatePropagation(); if (bar) { if (el('#watch').classList.contains('on')) bar.focus(); key(c === 417 ? 'ArrowRight' : 'ArrowLeft'); } }
   }
   window.addEventListener('keydown', press, true);

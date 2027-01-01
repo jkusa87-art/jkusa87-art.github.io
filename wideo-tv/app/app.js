@@ -2787,7 +2787,7 @@ var __async = (__this, __arguments, generator) => {
                 $("#vch").textContent = d.author;
               }
               addHistory(curVideo);
-              if (android && window.PakerAndroid.setNow) window.PakerAndroid.setNow(curVideo.title || "", curVideo.ch || "");
+              if (android && window.PakerAndroid.setNow) window.PakerAndroid.setNow(curVideo.title || "", curVideo.ch || "", curVideo.id || "");
             }
           },
           onError: (e) => {
