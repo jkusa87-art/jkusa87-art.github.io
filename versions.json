@@ -317,12 +317,12 @@
    }
   },
   "remote": {
-   "version": "1.9.12",
+   "version": "1.9.13",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.12/Remote-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.12/Remote-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.12/Remote-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.12/Remote-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.13/Remote-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.13/Remote-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.13/Remote-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.13/Remote-Linux.AppImage"
    }
   },
   "scan": {
