@@ -9,12 +9,12 @@
    }
   },
   "backup": {
-   "version": "0.1.23",
+   "version": "0.1.24",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Backup-by-Paker/releases/download/v0.1.23/Backup-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Backup-by-Paker/releases/download/v0.1.23/Backup-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Backup-by-Paker/releases/download/v0.1.23/Backup-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Backup-by-Paker/releases/download/v0.1.23/Backup-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Backup-by-Paker/releases/download/v0.1.24/Backup-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Backup-by-Paker/releases/download/v0.1.24/Backup-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Backup-by-Paker/releases/download/v0.1.24/Backup-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Backup-by-Paker/releases/download/v0.1.24/Backup-Linux.AppImage"
    }
   },
   "battery-info": {
