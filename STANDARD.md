@@ -146,6 +146,12 @@ Wszystkie programy, aplikacje i strony mają ten sam pasek okrągłych przycisk�
 - W nagłówku zostaje wolne miejsce na pasek, także na telefonie. Własny pas pod ikony (do 560 px) mają tylko strony bez nagłówka.
 - Nowy program dołącza `paker-theme.js` i nie rysuje własnych przełączników motywu ani języka.
 
+## Zakładki przesuwane palcem (01.01.2027)
+
+- Każdy program z zakładkami na górze przełącza je też ruchem palca: w lewo następna, w prawo poprzednia. Robi to `paker-ads.js` (źródło: `wspolne/paker-zakladki.js`), program nie pisze własnej obsługi.
+- Wystarczy pasek `role="tablist"` z przyciskami `role="tab"` i `aria-selected="true"` na zaznaczonym. Obszar z własnym ruchem w bok dostaje `data-bez-przesuwania`.
+- Ruch od krawędzi ekranu zostaje dla gestu Wstecz Androida. Test: `node tests/test_zakladki.cjs <folder web>`.
+
 ## Folder zapisu
 
 - Na komputerze każdy program domyślnie zapisuje w `Pulpit\Paker\<nazwa programu>`, na telefonie w `Pobrane/Paker/<nazwa programu>` (telefon nie ma pulpitu na pliki). Folder powstaje przy pierwszym zapisie.
