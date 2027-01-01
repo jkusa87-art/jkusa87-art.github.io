@@ -73,7 +73,7 @@ def geometry(p,lang,theme,w,h):
       const r=sel.map(box);
       const overlaps=[];for(let i=0;i<r.length;i++)for(let j=i+1;j<r.length;j++){let a=r[i],b=r[j];if(Math.min(a[2],b[2])-Math.max(a[0],b[0])>1&&Math.min(a[3],b[3])-Math.max(a[1],b[1])>1)overlaps.push([sel[i],sel[j],a,b]);}
       const outside=r.filter(x=>x[0]<-1||x[2]>innerWidth+1||x[3]>innerHeight+1||x[2]<=x[0]||x[3]<=x[1]);
-      const hits=(phone?['#serviceTrigger','#sOpen','#paker-settings','#nav [data-v=home]','#nav [data-v=sites]','#nav [data-v=subs]','#nav [data-v=playlists]','#nav [data-v=me]']:['#ham','#serviceTrigger','#q','#sf .ib','#acct button','#paker-settings']).map(s=>{const el=document.querySelector(s);const b=el.getBoundingClientRect();return [s,el.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)),b.width]});
+      const hits=(phone?['#serviceTrigger','#sOpen','#paker-settings','#nav [data-v=home]','#nav [data-v=sites]','#nav [data-v=subs]',(window.paker||window.PakerAndroid)?'#nav [data-v=playlists]':'#nav [data-music]','#nav [data-v=me]']:['#ham','#serviceTrigger','#q','#sf .ib','#acct button','#paker-settings']).map(s=>{const el=document.querySelector(s);const b=el.getBoundingClientRect();return [s,el.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)),b.width]});
       return {overlaps,outside,hits,theme:document.documentElement.dataset.theme,language:document.documentElement.lang};
     }""",phone)
     assert not data['overlaps'] and not data['outside'],(lang,theme,w,h,data)
@@ -83,11 +83,12 @@ def geometry(p,lang,theme,w,h):
     assert trigger.get_attribute('aria-expanded')=='false'
     trigger.click()
     menu=p.get_by_role('menu')
+    joined=p.evaluate('!window.paker&&!window.PakerAndroid'); MUSIC=8 if joined else 0 # w przeglądarce w menu jest też osiem serwisów muzycznych
     assert menu.is_visible()
     assert trigger.get_attribute('aria-expanded')=='true'
-    assert menu.get_by_role('menuitem').count()==13
+    assert menu.get_by_role('menuitem').count()==13+MUSIC
     assert menu.locator('[aria-current=true]').inner_text()=='YouTube'
-    assert menu.locator('.service-icon svg').count()==13
+    assert menu.locator('.service-icon svg').count()==13+MUSIC
     bounds=p.evaluate("""() => {
       let m=document.querySelector('#servicePanel').getBoundingClientRect(),s=document.querySelector(getComputedStyle(document.querySelector('#sf')).display==='none'?'#sOpen':'#sf').getBoundingClientRect(),
       h=document.querySelector('header').getBoundingClientRect(),b=document.querySelector('#paker-ad');
@@ -97,11 +98,11 @@ def geometry(p,lang,theme,w,h):
     assert a[0]>=0 and a[2]<=bounds['w']+1 and a[1]>=bounds['searchBottom'] and a[1]>=bounds['headerBottom'] and a[3]<=bounds['bannerTop']+1 and a[3]>a[1]+35,(lang,theme,w,h,bounds)
     # Keyboard, active item, closing with focus restored, and actual search hit.
     p.keyboard.press('End')
-    assert p.evaluate("document.activeElement.dataset.service")=='prime'
+    assert p.evaluate("document.activeElement.dataset.service")==('bandcamp' if joined else 'prime')
     p.keyboard.press('Home')
     assert p.evaluate("document.activeElement.dataset.service")=='youtube'
     p.keyboard.press('ArrowDown')
-    assert p.evaluate("document.activeElement.dataset.service")=='twitch'
+    assert p.evaluate("document.activeElement.dataset.service")==('ytmusic' if joined else 'twitch')
     p.keyboard.press('Escape')
     assert trigger.get_attribute('aria-expanded')=='false'
     assert p.evaluate("document.activeElement.id")=='serviceTrigger'
@@ -187,7 +188,7 @@ with sync_playwright() as pw:
         assert p.evaluate('window.__launches.at(-1)')==expected
         if phone: p.locator('#mBack').click()
         p.locator('#nav button[data-v=sites]').click()
-        assert p.locator('.sgo').count()==len(sites)
+        assert p.locator('.sgo').count()==len(sites)+(8 if mode=='web' else 0)
         p.locator('.sgo').first.click()
         expected=['site',sites[0][2],sites[0][0]] if mode in ['desktop','android'] else ['external',sites[0][2]] if mode.endswith('legacy') else ['web',sites[0][2],'_blank','noopener']
         assert p.evaluate('window.__launches.at(-1)')==expected
@@ -197,7 +198,7 @@ with sync_playwright() as pw:
     p=open_page(browser,'pl','dark',412,817)
     assert not ICONS['seen']
     p.locator('#serviceTrigger').click()
-    p.wait_for_function("document.querySelectorAll('#serviceMenu .service-icon img').length===13")
+    p.wait_for_function("document.querySelectorAll('#serviceMenu .service-icon img').length===21")
     assert p.locator('#serviceTrigger .service-icon img').count()==1
     assert any('google.com/s2/favicons' in u and 'netflix' in u for u in ICONS['seen'])
     if os.environ.get('SHOT'): p.screenshot(path=os.environ['SHOT'])

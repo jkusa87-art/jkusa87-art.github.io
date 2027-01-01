@@ -152,3 +152,6 @@ html.mini #player .now { min-width: 0; } html.mini #player .side .ic, html.mini 
 /* wąski ekran: tekst otwiera się dotknięciem okładki, a przyciski mieszczą się w jednym rzędzie */
 @media (max-width: 900px) { #player .ql { display: none; } }
 @media (max-width: 600px) { #player .nt { display: none; } #bar { gap: 4px; } #crumbs > b:first-child { display: none; } #bar .search { flex: 1 1 60px; min-width: 0; } #bar .search input { min-width: 0; width: 100%; } #bar > .ic { width: 38px; flex: none; } #pager { flex: none; } }
+
+/* razem z filmami jest o zakładkę więcej: pełne nazwy, a pasek przesuwa się w bok */
+@media (max-width: 600px) { #tabs { overflow-x: auto; } .tab { flex: 0 0 auto; padding: 6px 8px; } }

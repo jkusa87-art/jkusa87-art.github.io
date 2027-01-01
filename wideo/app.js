@@ -47,8 +47,10 @@
   try { saved = localStorage.getItem('paker-lang') || ''; } catch (e) { /* brak pamięci */ }
   const LANG = I.pick(saved, navigator.languages && navigator.languages.length ? navigator.languages : navigator.language);
   const T = I.translator(LANG);
-  const joint = (android && typeof window.PakerAndroid.openMusic === 'function') || (desktop && typeof window.paker.openMusic === 'function'); // filmy i muzyka w jednym programie (Android od 2.9.0, komputer od 2.9.1)
-  const NAMES = music ? I.MUSIC_NAMES : joint ? I.JOINT_NAMES : I.APP_NAMES, NAME = NAMES[LANG] || NAMES.en;
+  const joint = (android && typeof window.PakerAndroid.openMusic === 'function') || (desktop && typeof window.paker.openMusic === 'function'), // filmy i muzyka w jednym programie (Android od 2.9.0, komputer od 2.9.1)
+    webMusic = !android && !desktop && !tv && window === window.top; // w przeglądarce muzyka to strona /muzyka/ otwarta nad filmami: własna muzyka gra dalej, gdy oglądasz
+  const joined = joint || webMusic;
+  const NAMES = music ? I.MUSIC_NAMES : joined ? I.JOINT_NAMES : I.APP_NAMES, NAME = NAMES[LANG] || NAMES.en;
   document.documentElement.lang = LANG;
   document.title = NAME;
   if (android && window.PakerAndroid.setLang) try { window.PakerAndroid.setLang(LANG); } catch (e) { /* stary most */ }
@@ -467,7 +469,7 @@
     im.onload = () => { if (im.naturalWidth < 16) next(); else { box.replaceChildren(im); box.classList.add('hasimg'); } }; im.onerror = next; next();
   }
   /* wspólny program: YouTube Music zaraz pod YouTube, dalej serwisy wideo, a na końcu muzyczne */
-  const both = joint && !tv, musicRow = (x) => '<button type="button" role="menuitem" tabindex="-1" data-service="' + x.id + '"><span class="service-icon">' + ICO.note + '</span><span class="service-name">' + esc(x.n) + '</span></button>';
+  const both = joined && !tv, musicRow = (x) => '<button type="button" role="menuitem" tabindex="-1" data-service="' + x.id + '"><span class="service-icon">' + ICO.note + '</span><span class="service-name">' + esc(x.n) + '</span></button>';
   const serviceRows = () => '<button type="button" role="menuitem" tabindex="-1" data-service="youtube" aria-current="true">' +
     '<span class="service-icon">' + SERVICE_ICONS.youtube + '</span><span class="service-name">YouTube</span>' + ICO.check + '</button>' + (both ? musicRow(MUSIC_SITES[0]) + '<h4 role="presentation">' + T('Wideo') + '</h4>' : '') +
     SITES.map((x) => '<button type="button" role="menuitem" tabindex="-1" data-service="' + x.id + '">' +
@@ -505,7 +507,16 @@
     else window.open(u, '_blank', 'noopener');
   }
   /* muzyka: druga część programu; film zatrzymuje się, żeby nie grały dwie rzeczy naraz */
-  const openMusic = (id) => { try { if (player && player.pauseVideo) player.pauseVideo(); } catch (e) { /* bez filmu */ } if (desktop) window.paker.openMusic(id || ''); else nativeCall('openMusic', id || ''); };
+  const openMusic = (id) => { try { if (player && player.pauseVideo) player.pauseVideo(); } catch (e) { /* bez filmu */ } if (webMusic) musicPage(id || ''); else if (desktop) window.paker.openMusic(id || ''); else nativeCall('openMusic', id || ''); };
+  let mz = null;
+  function musicPage(id) {
+    const s = MUSIC_SITES.find((x) => x.id === id); if (s) { window.open(s.u, '_blank', 'noopener'); return; } // serwis w osobnej karcie, bo nie pozwala się osadzać
+    if (layer) { closeLayer(() => musicPage(id)); return; }
+    if (!mz) { mz = document.createElement('iframe'); mz.id = 'mz'; mz.title = T('Muzyka'); mz.allow = 'autoplay; fullscreen'; mz.src = '../muzyka/' + (id ? '#' + id : ''); document.body.appendChild(mz); } else if (id) mz.contentWindow.postMessage({ paker: 'open', id }, location.origin);
+    mz.hidden = false; document.documentElement.classList.add('mzon'); openLayer(musicHide); setTimeout(() => mz.focus(), 50);
+  }
+  function musicHide() { if (!mz || mz.hidden) return; mz.hidden = true; document.documentElement.classList.remove('mzon'); document.title = NAME; const b = $('.nmz'); if (b) b.focus(); }
+  if (webMusic) window.addEventListener('message', (e) => { if (e.origin === location.origin && mz && e.source === mz.contentWindow && e.data && e.data.paker === 'wideo') closeLayer(); });
   document.addEventListener('click', (e) => { const b = both && e.target.closest('[data-music]'); if (b) openMusic(b.dataset.music); });
   document.addEventListener('click', (e) => { if (deviceVideos && e.target.closest('[data-local]')) nativeCall('openLocal'); });
   document.addEventListener('click', (e) => {

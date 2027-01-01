@@ -1,10 +1,10 @@
 name: Video search regression
 on:
   pull_request:
-    paths: ['wideo/**', '.github/workflows/video-search.yml']
+    paths: ['wideo/**', 'muzyka/**', '.github/workflows/video-search.yml']
   push:
     branches: [main]
-    paths: ['wideo/**', '.github/workflows/video-search.yml']
+    paths: ['wideo/**', 'muzyka/**', '.github/workflows/video-search.yml']
 permissions:
   contents: read
 jobs:
@@ -36,4 +36,5 @@ jobs:
           python wideo/tests/saver-browser.py
           python wideo/tests/speed-browser.py
           python wideo/tests/foryou-browser.py
+          python wideo/tests/joint-browser.py
           python tests/test_klawiatura.py

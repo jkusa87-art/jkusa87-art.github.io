@@ -68,7 +68,7 @@
       lib: async () => { setTimeout(() => N.load()); return { folders: [], tracks: [], scanning: true, perm: N.allowed() }; },
       addFolder: async () => { N.ask(); return false; }, rescan: () => N.load(),
       openUrl: u => N.open(u), openService: async (id, how) => { if (how !== 'browser' && N.svcOpen(id)) return 'app'; N.open(URLS[id]); return 'browser'; },
-      svcPlace: r => { const d = devicePixelRatio || 1; r ? N.svcPlace(r.x * d, r.y * d, r.width * d, r.height * d) : N.svcPlace(0, 0, 0, 0); }, svcFocus: () => { if (N.svcFocus) N.svcFocus(); }, svcNav: async a => N.svcNav(a), clearService: async id => { N.svcClear(id); return true; },
+      svcPlace: r => { const d = devicePixelRatio || 1; r ? N.svcPlace(r.x * d, r.y * d, r.width * d, r.height * d) : N.svcPlace(0, 0, 0, 0); }, svcFocus: () => { if (N.svcFocus) N.svcFocus(); }, svcNav: async a => N.svcNav(a), clearService: async id => { N.svcClear(id); return true; }, video: N.video ? () => N.video() : null,
       lyrics: async id => { try { return await lyricsOf(await (await fetch('track/' + id)).blob()); } catch { return null; } },
       importList: () => importList(tracks), exportList: async (name, ids) => { N.save(safe(name), m3u(ids, tracks)); return false; } };
     return;
@@ -124,7 +124,10 @@
     } finally { scanning = false; for (const u of urls.values()) URL.revokeObjectURL(u); urls.clear(); emit('lib', view()); }
   }
   const saveDirs = async () => { try { await tx('kv', 1, s => s.put(dirs.filter(d => d.handle), 'dirs')); saved = true; } catch { saved = false; } };
-  const P = window.paker = { ...base, kind: 'web', canFolder: canDir, get remembers() { return canPick && !loose.length; }, coverUrl: c => arts.get(c) || '',
+  /* w przeglądarce muzyka otwiera się nad filmami (strona /wideo/) albo osobno; „Wideo” wraca do filmów */
+  const over = (() => { try { return window.parent !== window && window.parent.location.origin === location.origin; } catch { return false; } })(), back = () => { if (over) window.parent.postMessage({ paker: 'wideo' }, location.origin); else location.href = '../wideo/'; };
+  if (over) { window.addEventListener('message', e => { if (e.origin === location.origin && e.source === window.parent && e.data && e.data.paker === 'open' && /^[a-z]{3,12}$/.test(e.data.id)) emit('open', e.data.id); }); }
+  const P = window.paker = { ...base, kind: 'web', video: back, canFolder: canDir, get remembers() { return canPick && !loose.length; }, coverUrl: c => arts.get(c) || '',
     info: async () => ({ version: window.PAKER_VERSION || '', services, icons: {}, hasTray: false }), lib: async () => view(),
     async addFolder() {
       if (canPick) {
