@@ -47,7 +47,8 @@
   try { saved = localStorage.getItem('paker-lang') || ''; } catch (e) { /* brak pamięci */ }
   const LANG = I.pick(saved, navigator.languages && navigator.languages.length ? navigator.languages : navigator.language);
   const T = I.translator(LANG);
-  const NAMES = music ? I.MUSIC_NAMES : I.APP_NAMES, NAME = NAMES[LANG] || NAMES.en;
+  const joint = android && typeof window.PakerAndroid.openMusic === 'function'; // filmy i muzyka w jednym programie (Android od 2.9.0)
+  const NAMES = music ? I.MUSIC_NAMES : joint ? I.JOINT_NAMES : I.APP_NAMES, NAME = NAMES[LANG] || NAMES.en;
   document.documentElement.lang = LANG;
   document.title = NAME;
   if (android && window.PakerAndroid.setLang) try { window.PakerAndroid.setLang(LANG); } catch (e) { /* stary most */ }
@@ -415,7 +416,7 @@
 
   /* ====================== układ ====================== */
   /* serwisy otwierane w oknie programu (własna sesja z zapamiętanym logowaniem); drm = wymaga odtwarzacza z DRM */
-  const SITES = music ? [
+  const MUSIC_SITES = [
     { id: 'ytmusic', n: 'YouTube Music', u: 'https://music.youtube.com/', c: '#ff0033' },
     { id: 'spotify', n: 'Spotify', u: 'https://open.spotify.com/', c: '#1db954', drm: 1 },
     { id: 'tidal', n: 'TIDAL', u: 'https://tidal.com/', c: '#4b5563', drm: 1 },
@@ -424,7 +425,8 @@
     { id: 'apple', n: 'Apple Music', u: 'https://music.apple.com/', c: '#fa2d48', drm: 1 },
     { id: 'amazon', n: 'Amazon Music', u: 'https://music.amazon.com/', c: '#25d1da', drm: 1 },
     { id: 'bandcamp', n: 'Bandcamp', u: 'https://bandcamp.com/', c: '#1da0c3' },
-  ] : [
+  ];
+  const SITES = music ? MUSIC_SITES : [
     { id: 'twitch', n: 'Twitch', u: 'https://www.twitch.tv/', c: '#9146ff' },
     { id: 'vimeo', n: 'Vimeo', u: 'https://vimeo.com/', c: '#1ab7ea' },
     { id: 'dailymotion', n: 'Dailymotion', u: 'https://www.dailymotion.com/', c: '#0066dc' },
@@ -455,7 +457,7 @@
     disney: ic('<path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/><path d="M19 3v4m-2-2h4"/>'),
     prime: ic('<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M9 7v7l6-3.5z" fill="currentColor"/><path d="M5 20q7 4 14 0m-4-1 4 1-1 3"/>'),
   });
-  const serviceUrl = (id) => (id === 'youtube' ? 'https://www.youtube.com/' : SITES.find((x) => x.id === id).u);
+  const serviceUrl = (id) => (id === 'youtube' ? 'https://www.youtube.com/' : SITES.concat(MUSIC_SITES).find((x) => x.id === id).u);
   const iconUrls = (u) => [new URL('/favicon.ico', u).href, 'https://www.google.com/s2/favicons?sz=64&domain=' + new URL(u).hostname];
   /* oryginalna ikona serwisu: najpierw z jego strony, potem z usługi ikon Google; gdy się nie uda, zostaje rysunek */
   function realIcon(box, u) {
@@ -464,11 +466,14 @@
     const next = () => { if (n < urls.length) im.src = urls[n++]; };
     im.onload = () => { if (im.naturalWidth < 16) next(); else { box.replaceChildren(im); box.classList.add('hasimg'); } }; im.onerror = next; next();
   }
+  /* wspólny program: YouTube Music zaraz pod YouTube, dalej serwisy wideo, a na końcu muzyczne */
+  const both = joint && !tv, musicRow = (x) => '<button type="button" role="menuitem" tabindex="-1" data-service="' + x.id + '"><span class="service-icon">' + ICO.note + '</span><span class="service-name">' + esc(x.n) + '</span></button>';
   const serviceRows = () => '<button type="button" role="menuitem" tabindex="-1" data-service="youtube" aria-current="true">' +
-    '<span class="service-icon">' + SERVICE_ICONS.youtube + '</span><span class="service-name">YouTube</span>' + ICO.check + '</button>' +
+    '<span class="service-icon">' + SERVICE_ICONS.youtube + '</span><span class="service-name">YouTube</span>' + ICO.check + '</button>' + (both ? musicRow(MUSIC_SITES[0]) + '<h4 role="presentation">' + T('Wideo') + '</h4>' : '') +
     SITES.map((x) => '<button type="button" role="menuitem" tabindex="-1" data-service="' + x.id + '">' +
       '<span class="service-icon">' + SERVICE_ICONS[x.id] + '</span><span class="service-name">' + esc(x.n) + '</span>' +
-      (x.drm ? '<small class="service-drm">DRM</small>' : '') + ICO.ext + '</button>').join('');
+      (x.drm ? '<small class="service-drm">DRM</small>' : '') + ICO.ext + '</button>').join('') +
+    (both ? '<h4 role="presentation">' + T('Muzyka') + '</h4>' + MUSIC_SITES.slice(1).map(musicRow).join('') : '');
   let TV = null; // ekran telewizora (tv.js)
   const NAV = [['home', 'home', 'Na czasie'], ['subs', 'subs', 'Subskrypcje'], ['playlists', 'pl', 'Playlisty'], ['liked', 'like', 'Polubione'], ['history', 'hist', 'Historia'], ['sites', 'grid', 'Serwisy']];
   $('#app').innerHTML = `
@@ -487,7 +492,7 @@
     <select id="lang" hidden aria-label="${T('Język')}">${Object.keys(I.NAMES).map((c) => `<option value="${c}"${c === LANG ? ' selected' : ''}>${I.NAMES[c]}</option>`).join('')}</select>
   </header>
   <div class="body">
-    <nav id="nav" class="nav">${NAV.map(([id, ico, lbl]) => `${id === 'playlists' || id === 'sites' ? '<hr>' : ''}<button data-v="${id}" title="${T(lbl)}">${ICO[ico]}<span>${T(!tv && id === 'home' ? 'Główna' : lbl)}</span></button>`).join('')}${tv ? '' : `<button data-v="me" class="nme" title="${T('Ty')}"><i id="meIco">${ICO.user}</i><span>${T('Ty')}</span></button>`}${localPlayer ? `<hr><button id="openLocal" title="${esc(T('Filmy i muzyka z dysku'))}">${ICO.folder}<span>${T('Filmy i muzyka z dysku')}</span></button>` : ''}${deviceVideos ? `<hr><button data-local title="${esc(T('Filmy z urządzenia'))}">${ICO.folder}<span>${T('Filmy z urządzenia')}</span></button>` : ''}${tv ? '' : `<button id="howTo" type="button" title="${T('Jak to działa')}">${ICO.help}<span>${T('Jak to działa')}</span></button>`}</nav>
+    <nav id="nav" class="nav">${NAV.map(([id, ico, lbl]) => `${id === 'playlists' || id === 'sites' ? '<hr>' : ''}<button data-v="${id}" title="${T(lbl)}">${ICO[ico]}<span>${T(!tv && id === 'home' ? 'Główna' : lbl)}</span></button>`).join('')}${both ? `<button data-music class="nmz" title="${T('Muzyka')}">${ICO.note}<span>${T('Muzyka')}</span></button>` : ''}${tv ? '' : `<button data-v="me" class="nme" title="${T('Ty')}"><i id="meIco">${ICO.user}</i><span>${T('Ty')}</span></button>`}${localPlayer ? `<hr><button id="openLocal" title="${esc(T('Filmy i muzyka z dysku'))}">${ICO.folder}<span>${T('Filmy i muzyka z dysku')}</span></button>` : ''}${deviceVideos ? `<hr><button data-local title="${esc(T('Filmy z urządzenia'))}">${ICO.folder}<span>${T('Filmy z urządzenia')}</span></button>` : ''}${tv ? '' : `<button id="howTo" type="button" title="${T('Jak to działa')}">${ICO.help}<span>${T('Jak to działa')}</span></button>`}</nav>
     <main id="main"></main>
   </div>
   <div class="foot">${T('Filmy odtwarza oficjalny odtwarzacz YouTube.')} <a href="https://jkusa87-art.github.io/" target="_blank" rel="noopener">${T('Program z rodziny Paker')}</a> · ${T('YouTube jest znakiem towarowym Google LLC.')} <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">${T('Warunki YouTube')}</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">${T('Prywatność Google')}</a></div>`;
@@ -499,6 +504,9 @@
     else if (android) window.PakerAndroid.openUrl(u);
     else window.open(u, '_blank', 'noopener');
   }
+  /* muzyka: druga część programu; film zatrzymuje się, żeby nie grały dwie rzeczy naraz */
+  const openMusic = (id) => { try { if (player && player.pauseVideo) player.pauseVideo(); } catch (e) { /* bez filmu */ } nativeCall('openMusic', id || ''); };
+  document.addEventListener('click', (e) => { const b = both && e.target.closest('[data-music]'); if (b) openMusic(b.dataset.music); });
   document.addEventListener('click', (e) => { if (deviceVideos && e.target.closest('[data-local]')) nativeCall('openLocal'); });
   document.addEventListener('click', (e) => {
     const a = e.target.closest && e.target.closest('a[target=_blank]');
@@ -832,6 +840,7 @@
         else $('#q').focus();
         return;
       }
+      if (both && MUSIC_SITES.some((x) => x.id === id)) { openMusic(id); return; }
       const site = SITES.find((x) => x.id === id);
       if (site) openSite(site); // fixed HTTPS registry only, identical to the existing Serwisy page
     });
@@ -846,10 +855,11 @@
   if (typeof ResizeObserver === 'function') new ResizeObserver(positionServices).observe(serviceSwitch.closest('header'));
   function renderSites() {
     main.innerHTML = `<div class="lh"><h2>${T('Serwisy')}</h2>${deviceVideos ? `<button class="btn" data-local>${ICO.folder}<span>${T('Filmy z urządzenia')}</span></button>` : ''}</div>
-      <div class="sites">${SITES.map((x, i) => `<div class="site" data-i="${i}" style="--sc:${x.c}"><button class="sgo" data-i="${i}"><b>${esc(x.n.slice(0, 1))}<img alt="" referrerpolicy="no-referrer" src="${esc(new URL('/favicon.ico', x.u).href)}"></b><span>${esc(x.n)}</span>${x.drm ? '<em>DRM</em>' : ''}</button><button class="sext" data-i="${i}" title="${T('Otwórz w przeglądarce')}">${ICO.ext}</button></div>`).join('')}</div>
+      ${both ? '<div class="sall">' : ''}<div class="sites">${SITES.map((x, i) => `<div class="site" data-i="${i}" style="--sc:${x.c}"><button class="sgo" data-i="${i}"><b>${esc(x.n.slice(0, 1))}<img alt="" referrerpolicy="no-referrer" src="${esc(new URL('/favicon.ico', x.u).href)}"></b><span>${esc(x.n)}</span>${x.drm ? '<em>DRM</em>' : ''}</button><button class="sext" data-i="${i}" title="${T('Otwórz w przeglądarce')}">${ICO.ext}</button></div>`).join('')}</div>
+      ${both ? `<div class="lh"><h2>${T('Muzyka')}</h2><button class="btn" data-music="mine">${ICO.folder}<span>${T('Muzyka z urządzenia')}</span></button></div><div class="sites">${MUSIC_SITES.map((x) => `<div class="site" style="--sc:${x.c}"><button class="sgo" data-music="${x.id}"><b>${esc(x.n.slice(0, 1))}<img alt="" data-u="${x.u}" referrerpolicy="no-referrer" src="${esc(new URL('/favicon.ico', x.u).href)}"></b><span>${esc(x.n)}</span></button></div>`).join('')}</div></div>` : ''}
       <p class="snote">${T('Serwisy otwierają się w osobnym oknie programu z własnym logowaniem. Serwisy z DRM mogą się nie odtwarzać w oknie programu – wtedy użyj przycisku ↗ albo oficjalnej aplikacji.')}</p>`;
-    main.querySelectorAll('.sgo b img').forEach((im) => { im.onload = () => { if (im.naturalWidth < 16) im.remove(); else im.parentNode.classList.add('hasimg'); }; im.onerror = () => { const a = iconUrls(SITES[+im.closest('.site').dataset.i].u)[1]; if (im.src !== a) im.src = a; else im.remove(); }; });
-    main.querySelectorAll('.sgo').forEach((b) => { b.onclick = () => openSite(SITES[+b.dataset.i]); });
+    main.querySelectorAll('.sgo b img').forEach((im) => { im.onload = () => { if (im.naturalWidth < 16) im.remove(); else im.parentNode.classList.add('hasimg'); }; im.onerror = () => { const a = iconUrls(im.dataset.u || SITES[+im.closest('.site').dataset.i].u)[1]; if (im.src !== a) im.src = a; else im.remove(); }; });
+    main.querySelectorAll('.sgo[data-i]').forEach((b) => { b.onclick = () => openSite(SITES[+b.dataset.i]); });
     main.querySelectorAll('.sext').forEach((b) => { b.onclick = () => openExt(SITES[+b.dataset.i].u); });
   }
   window.onPip = (on) => { if (on) saverOff(); document.body.classList.toggle('pip', !!on); setTimeout(() => { if (watching()) layoutWatch(); }, 150); };

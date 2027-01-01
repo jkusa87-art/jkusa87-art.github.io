@@ -601,3 +601,10 @@ html.m.paker-bar body.watching:not(.land),html.m body.watching:not(.land){paddin
 #saver p{margin:0;max-width:320px}#saver button{min-height:48px;padding:0 22px;border:1px solid #444;border-radius:24px;background:#000;color:#aaa;font:inherit;font-size:15px;touch-action:none;user-select:none;-webkit-user-select:none}#saver button.on{border-color:#ff7a1a;color:#ff7a1a}
 @media (orientation:landscape){.saver .pbox{left:0;top:50%;transform:translate(0,-50%)}#saver{left:360px;bottom:auto;top:50%;transform:translateY(-50%)}}
 .m .sht.film.ytm{padding:8px 14px 14px}
+
+/* filmy i muzyka w jednym programie (Android) */
+#serviceMenu>h4{margin:8px 10px 2px;font-size:12px;font-weight:600;color:var(--mut)}
+.m .nav .nmz{display:flex;order:2;flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:2px;padding:5px 0;border-radius:8px;font-size:10px;font-weight:400;min-height:46px}
+.m .nav:has(.nmz) [data-v=playlists]{display:none}
+@media (max-height:480px) and (min-width:560px){.m .nav .nmz{flex-direction:row;gap:7px;min-height:34px;padding:2px 0;font-size:12px}}
+.sall{flex:1;min-height:0;overflow-y:auto}.sall .sites,.m .sall .sites{flex:none;overflow:visible;max-height:none}.sgo[data-music]{padding-right:8px}

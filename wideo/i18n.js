@@ -7,6 +7,7 @@
   const NAMES = {"pl": "Polski", "en": "English", "de": "Deutsch", "fr": "Français", "es": "Español", "it": "Italiano", "pt": "Português", "nl": "Nederlands", "cs": "Čeština", "sk": "Slovenčina", "uk": "Українська", "ru": "Русский", "tr": "Türkçe", "zh": "中文"};
   const APP_NAMES = {"pl": "Całe Twoje Wideo by Paker", "en": "All Your Video by Paker", "de": "Alle Ihre Videos by Paker", "fr": "Toutes vos vidéos by Paker", "es": "Todos tus vídeos by Paker", "it": "Tutti i tuoi video by Paker", "pt": "Todos os seus vídeos by Paker", "nl": "Al uw video’s by Paker", "cs": "Všechna vaše videa by Paker", "sk": "Všetky vaše videá by Paker", "uk": "Усі ваші відео by Paker", "ru": "Все ваши видео by Paker", "tr": "Tüm Videolarınız by Paker", "zh": "您的全部视频 by Paker"};
   const MUSIC_NAMES = {"pl": "Cała Twoja Muzyka by Paker", "en": "All Your Music by Paker", "de": "Ihre ganze Musik by Paker", "fr": "Toute votre musique by Paker", "es": "Toda tu música by Paker", "it": "Tutta la tua musica by Paker", "pt": "Toda a sua música by Paker", "nl": "Al uw muziek by Paker", "cs": "Všechna vaše hudba by Paker", "sk": "Všetka vaša hudba by Paker", "uk": "Уся ваша музика by Paker", "ru": "Вся ваша музыка by Paker", "tr": "Tüm Müziğiniz by Paker", "zh": "您的全部音乐 by Paker"};
+  const JOINT_NAMES = {"pl": "Całe Twoje Wideo i Muzyka by Paker", "en": "All Your Video and Music by Paker", "de": "Ihre ganzen Videos und Musik by Paker", "fr": "Toutes vos vidéos et votre musique by Paker", "es": "Todos tus vídeos y música by Paker", "it": "Tutti i tuoi video e musica by Paker", "pt": "Todos os seus vídeos e música by Paker", "nl": "Al uw video’s en muziek by Paker", "cs": "Všechna vaše videa a hudba by Paker", "sk": "Všetky vaše videá a hudba by Paker", "uk": "Усі ваші відео та музика by Paker", "ru": "Все ваши видео и музыка by Paker", "tr": "Tüm Videolarınız ve Müziğiniz by Paker", "zh": "您的全部视频和音乐 by Paker"};
   const CODES = ["en", "de", "fr", "es", "it", "pt", "nl", "cs", "sk", "uk", "ru", "tr", "zh"];
   const D = {
     "Muzyka z urządzenia": ["Music on this device", "Musik auf diesem Gerät", "Musique sur cet appareil", "Música de este dispositivo", "Musica su questo dispositivo", "Música neste dispositivo", "Muziek op dit apparaat", "Hudba v zařízení", "Hudba v zariadení", "Музика з пристрою", "Музыка с устройства", "Bu cihazdaki müzik", "本设备上的音乐"],
@@ -231,5 +232,5 @@
       return s;
     };
   }
-  return { NAMES, CODES, D, APP_NAMES, MUSIC_NAMES, pick, translator };
+  return { NAMES, CODES, D, APP_NAMES, MUSIC_NAMES, JOINT_NAMES, pick, translator };
 });
