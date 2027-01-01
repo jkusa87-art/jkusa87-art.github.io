@@ -3178,6 +3178,9 @@
       },
       "privacy": "https://github.com/jkusa87-art/Launcher-by-Paker/blob/main/PRIVACY.md",
       "hue": 265,
+      "replaces": [
+        "car-launcher"
+      ],
       "motion": {
         "url": "https://pakersoft.com/img/ruch/launcher.png",
         "ms": [
@@ -3189,14 +3192,9 @@
           170,
           170,
           170,
-          170,
-          170,
           170
         ]
-      },
-      "replaces": [
-        "car-launcher"
-      ]
+      }
     },
     {
       "id": "security",
