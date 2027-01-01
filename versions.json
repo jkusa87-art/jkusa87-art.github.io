@@ -44,9 +44,9 @@
    }
   },
   "car-launcher": {
-   "version": "0.5.0",
+   "version": "0.5.1",
    "files": {
-    "android": "https://github.com/jkusa87-art/Launcher-by-Paker/releases/download/v0.5.0/Launcher-Android.apk"
+    "android": "https://github.com/jkusa87-art/Launcher-by-Paker/releases/download/v0.5.1/Launcher-Android.apk"
    }
   },
   "cleaner-pro": {
@@ -161,9 +161,9 @@
    }
   },
   "launcher": {
-   "version": "0.5.0",
+   "version": "0.5.1",
    "files": {
-    "android": "https://github.com/jkusa87-art/Launcher-by-Paker/releases/download/v0.5.0/Launcher-Android.apk"
+    "android": "https://github.com/jkusa87-art/Launcher-by-Paker/releases/download/v0.5.1/Launcher-Android.apk"
    }
   },
   "mail": {
@@ -182,12 +182,12 @@
    }
   },
   "monitor": {
-   "version": "0.2.15",
+   "version": "0.2.16",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.15/Monitor-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.15/Monitor-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.15/Monitor-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.15/Monitor-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.16/Monitor-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.16/Monitor-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.16/Monitor-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.16/Monitor-Linux.AppImage"
    }
   },
   "music": {
