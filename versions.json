@@ -191,11 +191,11 @@
    }
   },
   "music": {
-   "version": "0.7.1",
+   "version": "0.7.2",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Music-by-Paker/releases/download/v0.7.1/Music-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Music-by-Paker/releases/download/v0.7.1/Music-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Music-by-Paker/releases/download/v0.7.1/Music-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/Music-by-Paker/releases/download/v0.7.2/Music-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Music-by-Paker/releases/download/v0.7.2/Music-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Music-by-Paker/releases/download/v0.7.2/Music-Linux.AppImage"
    }
   },
   "notepad": {
@@ -217,12 +217,12 @@
    }
   },
   "paker": {
-   "version": "1.8.40",
+   "version": "1.8.41",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.40/Paker-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.40/Paker-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.40/Paker-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.40/Paker-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.41/Paker-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.41/Paker-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.41/Paker-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Paker/releases/download/v1.8.41/Paker-Linux.AppImage"
    }
   },
   "parental-control": {
@@ -256,10 +256,10 @@
    }
   },
   "phone-backup": {
-   "version": "1.13.12",
+   "version": "1.13.13",
    "files": {
-    "windows": "https://github.com/jkusa87-art/phone-backup/releases/download/v1.13.12/PhoneBackup-Windows.exe",
-    "android": "https://github.com/jkusa87-art/phone-backup/releases/download/v1.13.12/PhoneBackup-Android.apk"
+    "windows": "https://github.com/jkusa87-art/phone-backup/releases/download/v1.13.13/PhoneBackup-Windows.exe",
+    "android": "https://github.com/jkusa87-art/phone-backup/releases/download/v1.13.13/PhoneBackup-Android.apk"
    }
   },
   "phone-link": {
@@ -351,9 +351,9 @@
    }
   },
   "start-menu": {
-   "version": "0.15.1",
+   "version": "0.15.2",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Start-Menu-by-Paker/releases/download/v0.15.1/MenuStart-Windows.exe"
+    "windows": "https://github.com/jkusa87-art/Start-Menu-by-Paker/releases/download/v0.15.2/MenuStart-Windows.exe"
    }
   },
   "system-repair": {
@@ -363,9 +363,9 @@
    }
   },
   "taskbar": {
-   "version": "0.15.1",
+   "version": "0.15.2",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Start-Menu-by-Paker/releases/download/v0.15.1/MenuStart-Windows.exe"
+    "windows": "https://github.com/jkusa87-art/Start-Menu-by-Paker/releases/download/v0.15.2/MenuStart-Windows.exe"
    }
   },
   "termo-s0-40": {
