@@ -1,4 +1,4 @@
-"""Nowy numer wersji: python scripts/wydawanie/numer.py <repo> <stara wersja>. Zmienia wersję w plikach, kod wersji Androida, sw.js i RELEASE.md (tekst o kolorach trzeba potem zmienić na właściwy).
+"""Nowy numer wersji: python scripts/wydawanie/numer.py <repo> <stara wersja>. Zmienia wersję w plikach, kod wersji Androida, sw.js i RELEASE.md (tekst o kolorach trzeba potem zmienić na właściwy)."""
 import re,subprocess,sys,os
 d=sys.argv[1]; os.chdir(d); ls=[f for f in subprocess.run(['git','ls-files'],capture_output=True,text=True).stdout.split('\n') if f and os.path.isfile(f)]
 def rd(f):
