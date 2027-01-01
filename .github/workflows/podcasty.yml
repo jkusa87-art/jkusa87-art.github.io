@@ -1,0 +1,27 @@
+# Katalog podcastów do „Cała Twoja Muzyka”: raz dziennie z Podcast Index na gałąź „podcasty” (zawsze jeden commit, więc repozytorium nie rośnie).
+# Potrzebne sekrety: PODCASTINDEX_KEY i PODCASTINDEX_SECRET. Bez nich robot nic nie robi.
+name: Katalog podcastów
+on:
+  schedule: [{ cron: '23 3 * * *' }]
+  workflow_dispatch:
+  push: { branches: [main], paths: ['scripts/podcasty.py', '.github/workflows/podcasty.yml'] }
+permissions: { contents: write }
+concurrency: { group: podcasty, cancel-in-progress: false }
+jobs:
+  katalog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env: { PODCASTINDEX_KEY: '${{ secrets.PODCASTINDEX_KEY }}', PODCASTINDEX_SECRET: '${{ secrets.PODCASTINDEX_SECRET }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tests/test_podcasty.py
+      - name: Katalog
+        run: |
+          set -euo pipefail
+          if [[ -z "$PODCASTINDEX_KEY" || -z "$PODCASTINDEX_SECRET" ]]; then echo '::warning::Brak sekretów PODCASTINDEX_KEY i PODCASTINDEX_SECRET, katalog nie powstał'; exit 0; fi
+          mkdir -p /tmp/stare; if git fetch -q --depth 1 origin podcasty; then git archive FETCH_HEAD | tar -x -C /tmp/stare; fi
+          python3 scripts/podcasty.py /tmp/nowe /tmp/stare
+          cd /tmp/nowe; git init -q -b podcasty; git config user.name PakerSoft.com; git config user.email PakerSoft@gmail.com
+          git add . && git commit -qm "Katalog podcastów"
+          git config http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "${{ github.token }}" | base64 -w0)"
+          git push -qf "https://github.com/$GITHUB_REPOSITORY.git" podcasty
