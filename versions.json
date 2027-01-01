@@ -35,12 +35,12 @@
    }
   },
   "cad": {
-   "version": "0.1.22",
+   "version": "0.1.23",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/CAD-by-Paker/releases/download/v0.1.22/CAD-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/CAD-by-Paker/releases/download/v0.1.22/CAD-Windows.exe",
-    "android": "https://github.com/jkusa87-art/CAD-by-Paker/releases/download/v0.1.22/CAD-Android.apk",
-    "linux": "https://github.com/jkusa87-art/CAD-by-Paker/releases/download/v0.1.22/CAD-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/CAD-by-Paker/releases/download/v0.1.23/CAD-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/CAD-by-Paker/releases/download/v0.1.23/CAD-Windows.exe",
+    "android": "https://github.com/jkusa87-art/CAD-by-Paker/releases/download/v0.1.23/CAD-Android.apk",
+    "linux": "https://github.com/jkusa87-art/CAD-by-Paker/releases/download/v0.1.23/CAD-Linux.AppImage"
    }
   },
   "car-launcher": {
