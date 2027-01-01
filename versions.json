@@ -278,10 +278,10 @@
    }
   },
   "print-to-pdf": {
-   "version": "0.10.22",
+   "version": "0.10.23",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Print-to-PDF-by-Paker/releases/download/v0.10.22/PakerPDF-Setup-0.10.22.exe",
-    "android": "https://github.com/jkusa87-art/Print-to-PDF-by-Paker/releases/download/v0.10.22/PrintToPDF-Android.apk"
+    "windows": "https://github.com/jkusa87-art/Print-to-PDF-by-Paker/releases/download/v0.10.23/PakerPDF-Setup-0.10.23.exe",
+    "android": "https://github.com/jkusa87-art/Print-to-PDF-by-Paker/releases/download/v0.10.23/PrintToPDF-Android.apk"
    }
   },
   "printer-service": {
