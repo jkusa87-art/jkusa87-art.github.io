@@ -56,10 +56,10 @@
    }
   },
   "clouds": {
-   "version": "0.9.4",
+   "version": "0.9.5",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Clouds-by-Paker/releases/download/v0.9.4/Clouds-Windows.exe",
-    "linux": "https://github.com/jkusa87-art/Clouds-by-Paker/releases/download/v0.9.4/Clouds-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/Clouds-by-Paker/releases/download/v0.9.5/Clouds-Windows.exe",
+    "linux": "https://github.com/jkusa87-art/Clouds-by-Paker/releases/download/v0.9.5/Clouds-Linux.AppImage"
    }
   },
   "debloat-pro": {
@@ -191,11 +191,11 @@
    }
   },
   "music": {
-   "version": "0.7.0",
+   "version": "0.7.1",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Music-by-Paker/releases/download/v0.7.0/Music-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Music-by-Paker/releases/download/v0.7.0/Music-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Music-by-Paker/releases/download/v0.7.0/Music-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/Music-by-Paker/releases/download/v0.7.1/Music-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Music-by-Paker/releases/download/v0.7.1/Music-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Music-by-Paker/releases/download/v0.7.1/Music-Linux.AppImage"
    }
   },
   "notepad": {
@@ -232,9 +232,9 @@
    }
   },
   "partition-tools": {
-   "version": "0.3.32",
+   "version": "0.3.33",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Partition-Tools-by-Paker/releases/download/v0.3.32/PartitionTools-Windows.exe"
+    "windows": "https://github.com/jkusa87-art/Partition-Tools-by-Paker/releases/download/v0.3.33/PartitionTools-Windows.exe"
    }
   },
   "pdf-editor": {
@@ -263,10 +263,10 @@
    }
   },
   "phone-link": {
-   "version": "0.15.1",
+   "version": "0.15.2",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Phone-Link-by-Paker/releases/download/v0.15.1/Phone-Link-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Phone-Link-by-Paker/releases/download/v0.15.1/Phone-Link-Android.apk"
+    "windows": "https://github.com/jkusa87-art/Phone-Link-by-Paker/releases/download/v0.15.2/Phone-Link-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Phone-Link-by-Paker/releases/download/v0.15.2/Phone-Link-Android.apk"
    }
   },
   "photo": {
