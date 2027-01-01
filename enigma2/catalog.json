@@ -214,10 +214,10 @@
     "tr": "Alıcıya her yerden erişim: web paneli, SSH ve FTP, port yönlendirme gerekmez.",
     "zh": "随时随地访问接收机：网页面板、SSH 和 FTP，无需端口转发。"
    },
-   "url": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.13/Remote-Enigma2.ipk",
-   "version": "1.9.13",
-   "size": 8299162,
-   "sha256": "951060ef8c4c1d205a397b3895081c35cbf3faa7887850f52d0cc6fb4cb3e1d4",
+   "url": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.14/Remote-Enigma2.ipk",
+   "version": "1.9.14",
+   "size": 8299082,
+   "sha256": "f3bd15c149274c56cbc838cf2733ad472a06d63731c2311941a9b697d64455a0",
    "section": "siec",
    "group": {
     "pl": "Sieć i internet",
