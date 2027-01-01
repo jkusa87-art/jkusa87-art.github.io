@@ -1309,9 +1309,6 @@ html.nogap .tools .chk > * + * {
 #grid[hidden] {
   display: none;
 }
-.leaflet-container {
-  font: inherit;
-}
 @media (max-width: 600px) {
   #mapw {
     margin: 6px 10px 8px;
@@ -1346,6 +1343,9 @@ html.nogap .tools .chk > * + * {
 }
 #mapw .mapsel:before {
   display: none;
+}
+#mapw .pm-dymek {
+  font-family: inherit;
 }
 .tagq {
   padding: 4px 16px 8px;

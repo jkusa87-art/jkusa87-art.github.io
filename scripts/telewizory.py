@@ -5,7 +5,7 @@ from pathlib import Path
 from rama import FOOT, HEAD, TOP, WORDS
 from telewizory_wybor import CSS, JS, Z, obraz
 from vidaa_instrukcja import IMG, steps as vsteps, texts
-APPS = {"radio-tv": ("Radio", "1.10.7", "radio"), "iptv-tv": ("IPTV", "2.17.2", "iptv"), "wideo-tv": ("Wideo", "0.1.1", "video")}  # folder: nazwa plików, wersja, ikona
+APPS = {"radio-tv": ("Radio", "1.10.8", "radio"), "iptv-tv": ("IPTV", "2.17.2", "iptv"), "wideo-tv": ("Wideo", "0.1.1", "video")}  # folder: nazwa plików, wersja, ikona
 R = Path(__file__).resolve().parents[1]
 L = "pl en de fr es it pt nl cs sk uk ru tr zh".split()
 T = {

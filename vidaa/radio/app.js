@@ -1155,7 +1155,7 @@ var __async = (__this, __arguments, generator) => {
   $("#pnx").title = T("Następna strona");
   function renderTabs() {
     const t = (id, ico, label, extra) => `<button type="button" class="tab${view === id || view === "search" && scope === id ? " on" : ""}" data-v="${id}">${ico}<span>${esc(label)}</span>${extra || ""}</button>`;
-    $("#tabs").innerHTML = t("fav", ICO.star, T("Ulubione")) + t("country", ICO.pin, regionName(cc), '<i class="dd">▾</i>') + t("world", ICO.globe, T("Świat")) + (window.L ? t("map", ICO.map, T("Mapa")) : "") + `<button type="button" class="tab${tag ? " on" : ""}" data-v="tag">${ICO.tag}<span>${esc(tagLabel(tag) || T("Gatunek"))}</span><i class="dd">▾</i></button><button type="button" class="tab" id="howTo" data-v="help" title="${esc(T("Jak to działa"))}">${ICO.help}<span>${T("Jak to działa")}</span></button>`;
+    $("#tabs").innerHTML = t("fav", ICO.star, T("Ulubione")) + t("country", ICO.pin, regionName(cc), '<i class="dd">▾</i>') + t("world", ICO.globe, T("Świat")) + (window.PakerMapa ? t("map", ICO.map, T("Mapa")) : "") + `<button type="button" class="tab${tag ? " on" : ""}" data-v="tag">${ICO.tag}<span>${esc(tagLabel(tag) || T("Gatunek"))}</span><i class="dd">▾</i></button><button type="button" class="tab" id="howTo" data-v="help" title="${esc(T("Jak to działa"))}">${ICO.help}<span>${T("Jak to działa")}</span></button>`;
     $('#tabs [data-v="country"]').title = T("Wybierz kraj");
   }
   $("#tabs").addEventListener("click", (e) => {
@@ -1178,39 +1178,39 @@ var __async = (__this, __arguments, generator) => {
     page = 0;
     load(false);
   }
-  let map = null, mapLayer = null, mapTiles = null, mapTheme = "", mapSeq = 0, mapTimer = 0;
+  let map = null, mapTheme = "", mapSeq = 0, mapTimer = 0;
   function mapStyle() {
     return document.documentElement.dataset.theme === "light" ? "Light" : "Dark";
   }
   function showMap() {
     if (!map) {
-      map = L.map("map", { worldCopyJump: true, zoomControl: true, attributionControl: true, minZoom: 2, maxZoom: 12 }).setView(mapCenter(), CEN[cc] ? 5 : 3);
-      mapLayer = L.layerGroup().addTo(map);
-      map.on("zoomend", mapPaint);
-      map.on("moveend", () => {
+      map = window.PakerMapa($("#map"), { srodek: mapCenter(), przybl: CEN[cc] ? 5 : 3, min: 2, max: 12, napisy: [T("Powiększ"), T("Pomniejsz")] });
+      map.po("przybl", mapPaint).po("ruch", () => {
         clearTimeout(mapTimer);
         mapTimer = setTimeout(mapLoad, 400);
       });
     }
     const st = mapStyle();
     if (st !== mapTheme) {
-      if (mapTiles) map.removeLayer(mapTiles);
       const u = (k) => "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_" + st + "_Gray_" + k + "/MapServer/tile/{z}/{y}/{x}";
-      mapTiles = L.layerGroup([L.tileLayer(u("Base"), { maxNativeZoom: 12, maxZoom: 12, attribution: "Tiles &copy; Esri, GeoNames" }), L.tileLayer(u("Reference"), { maxNativeZoom: 12, maxZoom: 12 })]).addTo(map);
+      map.podklad([{ adres: u("Base"), max: 12, podpis: "Tiles © Esri, GeoNames" }, { adres: u("Reference"), max: 12 }]);
       mapTheme = st;
     }
     setTimeout(() => {
-      map.invalidateSize();
+      map.odswiez();
       mapLoad();
     }, 50);
   }
   let dots = [], mapOn = false, dot = null, dotTip = null;
   const byPilot = () => !!TV || !!(window.PakerPilot && window.PakerPilot.active());
-  const spot = (d) => map.latLngToContainerPoint([d.lat, d.lng]);
+  const spot = (d) => map.punkt([d.lat, d.lng]), far = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), middle = () => {
+    const z = map.rozmiar();
+    return { x: z.x / 2, y: z.y / 2 };
+  };
   const sameSpot = () => {
     if (!dot) return [];
     const a = spot(dot);
-    return [].concat(...dots.filter((d) => a.distanceTo(spot(d)) < 9).map((d) => d.l));
+    return [].concat(...dots.filter((d) => far(a, spot(d)) < 9).map((d) => d.l));
   };
   const has1 = (d, id) => d.l.some((s) => s.id === id);
   function mapHead() {
@@ -1219,7 +1219,7 @@ var __async = (__this, __arguments, generator) => {
   function nearest(p) {
     let best = null, low = Infinity;
     dots.forEach((d) => {
-      const n = p.distanceTo(spot(d));
+      const n = far(p, spot(d));
       if (n < low) {
         low = n;
         best = d;
@@ -1229,35 +1229,35 @@ var __async = (__this, __arguments, generator) => {
   }
   function mapPaint() {
     if (dotTip) {
-      map.removeLayer(dotTip);
+      dotTip.usun();
       dotTip = null;
     }
     dots.forEach((d) => {
       const on = mapOn && d === dot, play1 = cur && has1(d, cur.id), r = Math.min(14, 5 + Math.sqrt(d.l.length));
-      d.mk.setStyle({ radius: on ? r + 6 : play1 ? r + 3 : r, weight: on ? 4 : 2, fillColor: on || play1 ? "#ff8a1f" : "#2f7bff" });
-      if (on) d.mk.bringToFront();
+      d.mk.styl({ r: on ? r + 6 : play1 ? r + 3 : r, grubosc: on ? 4 : 2, kolor: on || play1 ? "#ff8a1f" : "#2f7bff" });
+      if (on) d.mk.naWierzch();
     });
     if (!mapOn || !dot) return;
     const n = sameSpot().length;
-    dotTip = L.tooltip({ permanent: true, direction: spot(dot).y < 70 ? "bottom" : "top", offset: [0, spot(dot).y < 70 ? 14 : -14], className: "mapsel" }).setLatLng([dot.lat, dot.lng]).setContent(esc(n > 1 ? T("Stacje: {n}", { n }) + " · " + (dot.city || dot.s.name) : dot.s.name)).addTo(map);
+    dotTip = map.dymek([dot.lat, dot.lng], n > 1 ? T("Stacje: {n}", { n }) + " · " + (dot.city || dot.s.name) : dot.s.name, { pod: spot(dot).y < 70, odstep: 20, klasa: "mapsel" });
   }
   function mapPick(d) {
     dot = d;
     mapPaint();
     if (!d) return;
-    const p = spot(d), z = map.getSize(), mx = z.x * 0.15, my = z.y * 0.2;
-    if (p.x < mx || p.y < my || p.x > z.x - mx || p.y > z.y - my) map.panTo([d.lat, d.lng], { animate: true });
+    const p = spot(d), z = map.rozmiar(), mx = z.x * 0.15, my = z.y * 0.2;
+    if (p.x < mx || p.y < my || p.x > z.x - mx || p.y > z.y - my) map.pokaz([d.lat, d.lng]);
   }
   function mapEnter() {
     if (mapOn || !map || view !== "map") return;
     mapOn = true;
     window.PakerPilotHold = true;
     $("#mapw").classList.add("pilot");
-    const e = map.getContainer();
+    const e = map.dom;
     if (document.activeElement && document.activeElement !== e) document.activeElement.blur();
     mapHead();
-    const c = map.getSize().divideBy(2), playing1 = cur && dots.find((d) => has1(d, cur.id));
-    mapPick(playing1 && map.getBounds().contains([playing1.lat, playing1.lng]) ? playing1 : nearest(c));
+    const c = middle(), playing1 = cur && dots.find((d) => has1(d, cur.id));
+    mapPick(playing1 && map.widzi([playing1.lat, playing1.lng]) ? playing1 : nearest(c));
   }
   function mapLeave(focus) {
     if (!mapOn) return;
@@ -1273,7 +1273,7 @@ var __async = (__this, __arguments, generator) => {
     }
   }
   function mapMove(dx, dy) {
-    const z = map.getSize(), a = dot ? spot(dot) : z.divideBy(2);
+    const z = map.rozmiar(), a = dot ? spot(dot) : middle();
     let best = null, low = Infinity;
     dots.forEach((d) => {
       const p = spot(d), along = (p.x - a.x) * dx + (p.y - a.y) * dy, side = Math.abs((p.x - a.x) * dy) + Math.abs((p.y - a.y) * dx);
@@ -1285,7 +1285,7 @@ var __async = (__this, __arguments, generator) => {
       }
     });
     if (best && low < Math.max(z.x, z.y) * 0.9) mapPick(best);
-    else map.panBy([dx * z.x * 0.4, dy * z.y * 0.4]);
+    else map.pchnij(dx * z.x * 0.4, dy * z.y * 0.4);
   }
   function mapOk() {
     const l = sameSpot();
@@ -1310,14 +1310,13 @@ var __async = (__this, __arguments, generator) => {
     };
   }
   function mapZoom(n) {
-    if (dot) map.setZoomAround([dot.lat, dot.lng], map.getZoom() + n);
-    else map.setZoom(map.getZoom() + n);
+    map.przybliz(n, dot ? [dot.lat, dot.lng] : null);
   }
   window.addEventListener("keydown", (e) => {
     if (view !== "map" || !map || !$("#dlg").hidden || $("#paker-set, #paker-lang-pop, #paker-wersja")) return;
     const d = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key];
     if (!mapOn) {
-      if (e.key === "Enter" && !e.repeat && document.activeElement === map.getContainer()) {
+      if (e.key === "Enter" && !e.repeat && document.activeElement === map.dom) {
         e.preventDefault();
         e.stopImmediatePropagation();
         mapEnter();
@@ -1353,8 +1352,8 @@ var __async = (__this, __arguments, generator) => {
   function mapLoad() {
     return __async(this, null, function* () {
       if (view !== "map" || !map) return;
-      const b = map.getBounds(), c = b.getCenter(), seq = ++mapSeq, z = map.getZoom(), box = [b.getSouth(), b.getWest(), b.getNorth(), b.getEast()];
-      const m = Math.min(5e6, Math.max(2e4, c.distanceTo(b.getNorthEast()))), all = /* @__PURE__ */ new Map();
+      const b = map.granice(), c = b.srodek, seq = ++mapSeq, z = map.przybl(), box = [b.poludnie, b.zachod, b.polnoc, b.wschod];
+      const m = Math.min(5e6, Math.max(2e4, map.odleglosc(c, [b.polnoc, b.wschod]))), all = /* @__PURE__ */ new Map();
       const add = (l) => {
         if (seq !== mapSeq || view !== "map") return;
         let n = 0;
@@ -1366,7 +1365,7 @@ var __async = (__this, __arguments, generator) => {
         });
         if (n || !l.length) mapDots([...all.values()], box);
       };
-      yield Promise.all([mapAsk({ limit: TV ? 250 : 600, geo: { lat: c.lat, lng: c.lng, m } })].concat(z > 3 ? C.countriesIn(box, TV ? 3 : 5).map(mapCountry) : []).map((p) => p.then(add, () => {
+      yield Promise.all([mapAsk({ limit: TV ? 250 : 600, geo: { lat: c[0], lng: c[1], m } })].concat(z > 3 ? C.countriesIn(box, TV ? 3 : 5).map(mapCountry) : []).map((p) => p.then(add, () => {
       })));
     });
   }
@@ -1381,21 +1380,19 @@ var __async = (__this, __arguments, generator) => {
         d.city = d.city || p[2];
       } else by.set(k, { s, l: [s], lat: p[0], lng: p[1], city: p[2] });
     });
-    mapLayer.clearLayers();
+    map.czyscKropki();
     dots = [...by.values()].sort((x, y) => y.l.length - x.l.length);
     dots.forEach((d) => {
       d.l.sort((x, y) => (y.clicks || 0) - (x.clicks || 0));
       d.s = d.l[0];
-      d.mk = L.circleMarker([d.lat, d.lng], { radius: 6, weight: 2, color: "#fff", fillColor: "#2f7bff", fillOpacity: 0.9 }).addTo(mapLayer);
-      d.mk.bindTooltip(esc(d.l.length > 1 ? (d.city ? d.city + " · " : "") + T("Stacje: {n}", { n: d.l.length }) : d.s.name), { direction: "top" });
-      d.mk.on("click", () => {
+      d.mk = map.kropka([d.lat, d.lng], { napis: d.l.length > 1 ? (d.city ? d.city + " · " : "") + T("Stacje: {n}", { n: d.l.length }) : d.s.name, klik: () => {
         mapLeave(false);
         dot = d;
         mapOk();
-      });
+      } });
     });
-    const inside = was && map.getBounds().contains([was.lat, was.lng]);
-    dot = !was && !mapOn ? null : inside ? dots.find((d) => has1(d, was.s.id)) || nearest(spot(was)) : nearest(map.getSize().divideBy(2));
+    const inside = was && map.widzi([was.lat, was.lng]);
+    dot = !was && !mapOn ? null : inside ? dots.find((d) => has1(d, was.s.id)) || nearest(spot(was)) : nearest(middle());
     mapPaint();
   }
   let perPage = 12;
@@ -1442,7 +1439,7 @@ var __async = (__this, __arguments, generator) => {
     renderTabs();
     renderRecent();
     measure();
-    const onMap = view === "map" && window.L;
+    const onMap = view === "map" && window.PakerMapa;
     $("#mapw").hidden = !onMap;
     g.hidden = onMap;
     if (onMap) {
