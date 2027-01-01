@@ -376,11 +376,11 @@
    }
   },
   "video": {
-   "version": "2.1.23",
+   "version": "2.2.0",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Video-by-Paker/releases/download/v2.1.23/Video-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Video-by-Paker/releases/download/v2.1.23/Video-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Video-by-Paker/releases/download/v2.1.23/Video-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/Video-by-Paker/releases/download/v2.2.0/Video-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Video-by-Paker/releases/download/v2.2.0/Video-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Video-by-Paker/releases/download/v2.2.0/Video-Linux.AppImage"
    }
   },
   "web-browser": {
