@@ -9,12 +9,12 @@
    }
   },
   "backup": {
-   "version": "0.1.22",
+   "version": "0.1.23",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Backup-by-Paker/releases/download/v0.1.22/Backup-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Backup-by-Paker/releases/download/v0.1.22/Backup-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Backup-by-Paker/releases/download/v0.1.22/Backup-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Backup-by-Paker/releases/download/v0.1.22/Backup-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Backup-by-Paker/releases/download/v0.1.23/Backup-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Backup-by-Paker/releases/download/v0.1.23/Backup-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Backup-by-Paker/releases/download/v0.1.23/Backup-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Backup-by-Paker/releases/download/v0.1.23/Backup-Linux.AppImage"
    }
   },
   "battery-info": {
@@ -26,21 +26,21 @@
    }
   },
   "books": {
-   "version": "0.2.16",
+   "version": "0.2.17",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Books-by-Paker/releases/download/v0.2.16/Books-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Books-by-Paker/releases/download/v0.2.16/Books-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Books-by-Paker/releases/download/v0.2.16/Books-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Books-by-Paker/releases/download/v0.2.16/Books-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Books-by-Paker/releases/download/v0.2.17/Books-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Books-by-Paker/releases/download/v0.2.17/Books-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Books-by-Paker/releases/download/v0.2.17/Books-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Books-by-Paker/releases/download/v0.2.17/Books-Linux.AppImage"
    }
   },
   "cad": {
-   "version": "0.1.21",
+   "version": "0.1.22",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/CAD-by-Paker/releases/download/v0.1.21/CAD-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/CAD-by-Paker/releases/download/v0.1.21/CAD-Windows.exe",
-    "android": "https://github.com/jkusa87-art/CAD-by-Paker/releases/download/v0.1.21/CAD-Android.apk",
-    "linux": "https://github.com/jkusa87-art/CAD-by-Paker/releases/download/v0.1.21/CAD-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/CAD-by-Paker/releases/download/v0.1.22/CAD-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/CAD-by-Paker/releases/download/v0.1.22/CAD-Windows.exe",
+    "android": "https://github.com/jkusa87-art/CAD-by-Paker/releases/download/v0.1.22/CAD-Android.apk",
+    "linux": "https://github.com/jkusa87-art/CAD-by-Paker/releases/download/v0.1.22/CAD-Linux.AppImage"
    }
   },
   "car-launcher": {
@@ -77,11 +77,11 @@
    }
   },
   "downloads": {
-   "version": "0.7.9",
+   "version": "0.7.10",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Downloads-by-Paker/releases/download/v0.7.9/Downloads-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Downloads-by-Paker/releases/download/v0.7.9/Downloads-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Downloads-by-Paker/releases/download/v0.7.9/Downloads-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/Downloads-by-Paker/releases/download/v0.7.10/Downloads-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Downloads-by-Paker/releases/download/v0.7.10/Downloads-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Downloads-by-Paker/releases/download/v0.7.10/Downloads-Linux.AppImage"
    }
   },
   "drivers": {
@@ -191,20 +191,20 @@
    }
   },
   "music": {
-   "version": "0.6.0",
+   "version": "0.7.0",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Music-by-Paker/releases/download/v0.6.0/Music-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Music-by-Paker/releases/download/v0.6.0/Music-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Music-by-Paker/releases/download/v0.6.0/Music-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/Music-by-Paker/releases/download/v0.7.0/Music-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Music-by-Paker/releases/download/v0.7.0/Music-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Music-by-Paker/releases/download/v0.7.0/Music-Linux.AppImage"
    }
   },
   "notepad": {
-   "version": "0.3.16",
+   "version": "0.3.17",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Notepad-by-Paker/releases/download/v0.3.16/Notepad-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Notepad-by-Paker/releases/download/v0.3.16/Notepad-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Notepad-by-Paker/releases/download/v0.3.16/Notepad-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Notepad-by-Paker/releases/download/v0.3.16/Notepad-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Notepad-by-Paker/releases/download/v0.3.17/Notepad-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Notepad-by-Paker/releases/download/v0.3.17/Notepad-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Notepad-by-Paker/releases/download/v0.3.17/Notepad-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Notepad-by-Paker/releases/download/v0.3.17/Notepad-Linux.AppImage"
    }
   },
   "office": {
@@ -291,12 +291,12 @@
    }
   },
   "qr": {
-   "version": "1.1.33",
+   "version": "1.1.34",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.33/QR-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.33/QR-Windows.exe",
-    "android": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.33/QR-Android.apk",
-    "linux": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.33/QR-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.34/QR-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.34/QR-Windows.exe",
+    "android": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.34/QR-Android.apk",
+    "linux": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.34/QR-Linux.AppImage"
    }
   },
   "radio": {
@@ -317,12 +317,12 @@
    }
   },
   "remote": {
-   "version": "1.9.14",
+   "version": "1.9.15",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.14/Remote-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.14/Remote-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.14/Remote-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.14/Remote-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.15/Remote-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.15/Remote-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.15/Remote-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.15/Remote-Linux.AppImage"
    }
   },
   "scan": {
@@ -342,18 +342,18 @@
    }
   },
   "speedtest": {
-   "version": "0.2.17",
+   "version": "0.2.18",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Speedtest-by-Paker/releases/download/v0.2.17/Speedtest-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Speedtest-by-Paker/releases/download/v0.2.17/Speedtest-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Speedtest-by-Paker/releases/download/v0.2.17/Speedtest-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Speedtest-by-Paker/releases/download/v0.2.17/Speedtest-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Speedtest-by-Paker/releases/download/v0.2.18/Speedtest-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Speedtest-by-Paker/releases/download/v0.2.18/Speedtest-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Speedtest-by-Paker/releases/download/v0.2.18/Speedtest-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Speedtest-by-Paker/releases/download/v0.2.18/Speedtest-Linux.AppImage"
    }
   },
   "start-menu": {
-   "version": "0.15.0",
+   "version": "0.15.1",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Start-Menu-by-Paker/releases/download/v0.15.0/MenuStart-Windows.exe"
+    "windows": "https://github.com/jkusa87-art/Start-Menu-by-Paker/releases/download/v0.15.1/MenuStart-Windows.exe"
    }
   },
   "system-repair": {
@@ -363,9 +363,9 @@
    }
   },
   "taskbar": {
-   "version": "0.15.0",
+   "version": "0.15.1",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Start-Menu-by-Paker/releases/download/v0.15.0/MenuStart-Windows.exe"
+    "windows": "https://github.com/jkusa87-art/Start-Menu-by-Paker/releases/download/v0.15.1/MenuStart-Windows.exe"
    }
   },
   "termo-s0-40": {
