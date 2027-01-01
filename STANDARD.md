@@ -123,7 +123,7 @@ Strona, Menedżery, launchery i wszystkie programy to jeden ekosystem i mają te
 - Motywy dodatkowe: Wróżka, Paker, Ocean, Las i Zachód słońca. Kolory i wzory są w `Start-Menu-by-Paker/src/motywy.h` (Windows) i w `Launcher-by-Paker`, plik `Look.kt` (Android). Nazwy są te same w 14 językach.
 - Wspólne elementy: znak Start (trzy kwadraty w kolorze wyróżnienia, czwarty w kolorze tekstu), karty z rogiem 12–14 px w szklanym oknie z rogiem 20–24 px, pole szukania z ramką w kolorze wyróżnienia.
 - Napis w kolorze wyróżnienia na zwykłym tle: `#9A3412` (jasny) i `#FDBA74` (ciemny); sam pomarańcz jest za jasny na białe tło. Karta druga, pola i przyciski: `#EEF1F7` / `#1F283A`.
-- Przeniesienie starszego programu: `python scripts/paleta.py <folder repozytorium>`, potem obejrzeć oba tryby. Wyjątki, które zostają: kolory stanu (zielony, żółty, czerwony), wykresy, karteczki w Notatniku, obszar filmu i zdjęcia, wygląd „Całe Twoje Wideo” i kolor wybrany przez użytkownika w ustawieniach.
+- Przeniesienie starszego programu: `python scripts/paleta.py <folder repozytorium>`, potem obejrzeć oba tryby. Skrypt zmienia też wspólne okno ustawień (`paker-theme.js`, `PakerSettings.kt` i `.cs`), pasek z innymi programami i ich kopie w programie. Wyjątki, które zostają: kolory stanu (zielony, żółty, czerwony), wykresy, karteczki w Notatniku, obszar filmu i zdjęcia, wygląd „Całe Twoje Wideo” i kolor wybrany przez użytkownika w ustawieniach.
 
 ## Pasek w prawym górnym rogu (jeden dla wszystkich programów)
 
