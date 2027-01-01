@@ -47,7 +47,7 @@
   try { saved = localStorage.getItem('paker-lang') || ''; } catch (e) { /* brak pamięci */ }
   const LANG = I.pick(saved, navigator.languages && navigator.languages.length ? navigator.languages : navigator.language);
   const T = I.translator(LANG);
-  const joint = android && typeof window.PakerAndroid.openMusic === 'function'; // filmy i muzyka w jednym programie (Android od 2.9.0)
+  const joint = (android && typeof window.PakerAndroid.openMusic === 'function') || (desktop && typeof window.paker.openMusic === 'function'); // filmy i muzyka w jednym programie (Android od 2.9.0, komputer od 2.9.1)
   const NAMES = music ? I.MUSIC_NAMES : joint ? I.JOINT_NAMES : I.APP_NAMES, NAME = NAMES[LANG] || NAMES.en;
   document.documentElement.lang = LANG;
   document.title = NAME;
@@ -505,7 +505,7 @@
     else window.open(u, '_blank', 'noopener');
   }
   /* muzyka: druga część programu; film zatrzymuje się, żeby nie grały dwie rzeczy naraz */
-  const openMusic = (id) => { try { if (player && player.pauseVideo) player.pauseVideo(); } catch (e) { /* bez filmu */ } nativeCall('openMusic', id || ''); };
+  const openMusic = (id) => { try { if (player && player.pauseVideo) player.pauseVideo(); } catch (e) { /* bez filmu */ } if (desktop) window.paker.openMusic(id || ''); else nativeCall('openMusic', id || ''); };
   document.addEventListener('click', (e) => { const b = both && e.target.closest('[data-music]'); if (b) openMusic(b.dataset.music); });
   document.addEventListener('click', (e) => { if (deviceVideos && e.target.closest('[data-local]')) nativeCall('openLocal'); });
   document.addEventListener('click', (e) => {
