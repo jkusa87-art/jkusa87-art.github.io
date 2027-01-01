@@ -2,10 +2,10 @@
  "format": 1,
  "apps": {
   "audio-discs": {
-   "version": "1.7.21",
+   "version": "1.7.22",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Audio-Discs-by-Paker/releases/download/v1.7.21/Audio-Discs-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Audio-Discs-by-Paker/releases/download/v1.7.21/Audio-Discs-Android.apk"
+    "windows": "https://github.com/jkusa87-art/Audio-Discs-by-Paker/releases/download/v1.7.22/Audio-Discs-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Audio-Discs-by-Paker/releases/download/v1.7.22/Audio-Discs-Android.apk"
    }
   },
   "backup": {
@@ -108,10 +108,10 @@
    }
   },
   "gamepad-calibration": {
-   "version": "0.5.0",
+   "version": "0.5.1",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Gamepad-Calibration-by-Paker/releases/download/v0.5.0/GamepadCalibration-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Gamepad-Calibration-by-Paker/releases/download/v0.5.0/GamepadCalibration-Windows.exe"
+    "windows7": "https://github.com/jkusa87-art/Gamepad-Calibration-by-Paker/releases/download/v0.5.1/GamepadCalibration-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Gamepad-Calibration-by-Paker/releases/download/v0.5.1/GamepadCalibration-Windows.exe"
    }
   },
   "hardcheck": {
@@ -138,10 +138,10 @@
    }
   },
   "ip-scanner": {
-   "version": "0.3.16",
+   "version": "0.3.17",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/IP-Scanner-by-Paker/releases/download/v0.3.16/IPScanner-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/IP-Scanner-by-Paker/releases/download/v0.3.16/IPScanner-Windows.exe"
+    "windows7": "https://github.com/jkusa87-art/IP-Scanner-by-Paker/releases/download/v0.3.17/IPScanner-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/IP-Scanner-by-Paker/releases/download/v0.3.17/IPScanner-Windows.exe"
    }
   },
   "iptv": {
@@ -270,11 +270,11 @@
    }
   },
   "photo": {
-   "version": "2.0.22",
+   "version": "2.0.23",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Photo-by-Paker/releases/download/v2.0.22/Photo-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Photo-by-Paker/releases/download/v2.0.22/Photo-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Photo-by-Paker/releases/download/v2.0.22/Photo-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/Photo-by-Paker/releases/download/v2.0.23/Photo-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Photo-by-Paker/releases/download/v2.0.23/Photo-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Photo-by-Paker/releases/download/v2.0.23/Photo-Linux.AppImage"
    }
   },
   "print-to-pdf": {
@@ -309,11 +309,11 @@
    }
   },
   "recorder": {
-   "version": "1.1.20",
+   "version": "1.1.21",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/download/v1.1.20/Recorder-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/download/v1.1.20/Recorder-Android-Paker.apk",
-    "linux": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/download/v1.1.20/Recorder-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/download/v1.1.21/Recorder-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/download/v1.1.21/Recorder-Android-Paker.apk",
+    "linux": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/download/v1.1.21/Recorder-Linux.AppImage"
    }
   },
   "remote": {
@@ -393,12 +393,12 @@
    }
   },
   "wifi-scanner": {
-   "version": "1.1.32",
+   "version": "1.1.33",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/WiFi-Scanner-by-Paker/releases/download/v1.1.32/WiFiScanner-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/WiFi-Scanner-by-Paker/releases/download/v1.1.32/WiFiScanner-Windows.exe",
-    "android": "https://github.com/jkusa87-art/WiFi-Scanner-by-Paker/releases/download/v1.1.32/WiFiScanner-Android.apk",
-    "linux": "https://github.com/jkusa87-art/WiFi-Scanner-by-Paker/releases/download/v1.1.32/WiFiScanner-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/WiFi-Scanner-by-Paker/releases/download/v1.1.33/WiFiScanner-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/WiFi-Scanner-by-Paker/releases/download/v1.1.33/WiFiScanner-Windows.exe",
+    "android": "https://github.com/jkusa87-art/WiFi-Scanner-by-Paker/releases/download/v1.1.33/WiFiScanner-Android.apk",
+    "linux": "https://github.com/jkusa87-art/WiFi-Scanner-by-Paker/releases/download/v1.1.33/WiFiScanner-Linux.AppImage"
    }
   }
  }
