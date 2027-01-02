@@ -263,10 +263,10 @@
    }
   },
   "phone-link": {
-   "version": "0.15.4",
+   "version": "0.15.5",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Phone-Link-by-Paker/releases/download/v0.15.4/Phone-Link-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Phone-Link-by-Paker/releases/download/v0.15.4/Phone-Link-Android.apk"
+    "windows": "https://github.com/jkusa87-art/Phone-Link-by-Paker/releases/download/v0.15.5/Phone-Link-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Phone-Link-by-Paker/releases/download/v0.15.5/Phone-Link-Android.apk"
    }
   },
   "photo": {
