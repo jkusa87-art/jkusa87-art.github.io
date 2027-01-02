@@ -15,9 +15,10 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 
-/** Standardowe menu ustawień Paker: wygląd, język i odnośniki programu. Otwiera je jedyna ikona w prawym górnym rogu. lang = język programu, kolory = tło i wyróżnienie programu z własnymi motywami. */
-internal class PakerSettings(private val a: Activity, private val dark: Boolean, private val lang: String = "", private val kolory: Pair<Int, Int>? = null) {
-    private val d = a.resources.displayMetrics.density
+/** Standardowe menu ustawień Paker: wygląd, język i odnośniki programu. Otwiera je jedyna ikona w prawym górnym rogu. lang = język programu, kolory = tło i wyróżnienie programu z własnymi motywami, auto = większe menu na środku ekranu, do dotykania w samochodzie. */
+internal class PakerSettings(private val a: Activity, private val dark: Boolean, private val lang: String = "", private val kolory: Pair<Int, Int>? = null, private val auto: Boolean = false) {
+    private val zoom = if (auto) 1.5f else 1f
+    private val d = a.resources.displayMetrics.density * zoom
     private fun dp(v: Int) = (v * d).toInt()
     private val bg = kolory?.first ?: if (dark) Color.parseColor("#141B2A") else Color.WHITE
     private val ink = if (dark) Color.parseColor("#F3F6FB") else Color.parseColor("#101828")
@@ -28,7 +29,7 @@ internal class PakerSettings(private val a: Activity, private val dark: Boolean,
     private val dialog = Dialog(a)
 
     private fun box(fill: Int, line: Int, r: Int) = GradientDrawable().apply { cornerRadius = dp(r).toFloat(); setColor(fill); if (line != 0) setStroke(dp(1), line) }
-    private fun label(s: String, size: Float, color: Int, bold: Boolean = false) = TextView(a).apply { text = s; textSize = size; setTextColor(color); if (bold) typeface = Typeface.DEFAULT_BOLD }
+    private fun label(s: String, size: Float, color: Int, bold: Boolean = false) = TextView(a).apply { text = s; textSize = size * zoom; setTextColor(color); if (bold) typeface = Typeface.DEFAULT_BOLD }
 
     private val acct = if (kolory != null) ink else Color.parseColor(if (dark) "#FDBA74" else "#9A3412")
     /** Wybór trybu czeka, aż ktoś skończy przełączać: programy po zmianie tworzą ekran od nowa. */
@@ -99,7 +100,7 @@ internal class PakerSettings(private val a: Activity, private val dark: Boolean,
         dialog.setCanceledOnTouchOutside(true)
         dialog.window?.apply {
             setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT)); setDimAmount(0.25f); addFlags(android.view.WindowManager.LayoutParams.FLAG_DIM_BEHIND)
-            setGravity(Gravity.TOP or Gravity.END); attributes = attributes.apply { x = dp(8); y = dp(56) }
+            if (auto) setGravity(Gravity.CENTER) else { setGravity(Gravity.TOP or Gravity.END); attributes = attributes.apply { x = dp(8); y = dp(56) } }
             setLayout(minOf(a.resources.displayMetrics.widthPixels - dp(16), dp(320)), ViewGroup.LayoutParams.WRAP_CONTENT)
         }
         dialog.show()
