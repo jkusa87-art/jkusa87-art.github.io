@@ -3219,6 +3219,37 @@ html.lay3.big3 #player .np {
 .unlock .row {
   margin-top: 14px;
 }
+#lay-next {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  margin: 0;
+  flex: none;
+  box-sizing: border-box;
+  border: 2px solid rgba(127, 127, 127, .45);
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  opacity: .85;
+  cursor: pointer;
+}
+#lay-next:hover {
+  opacity: 1;
+  border-color: var(--paker-acc, #f97316);
+}
+#lay-next:focus-visible {
+  outline: 2px solid var(--paker-acc, #f97316);
+  outline-offset: 1px;
+}
+@media (max-width: 700px) and (min-height: 481px), (orientation: landscape) and (max-height: 480px) and (min-width: 560px) {
+  html.paker-bar body #app > header .brand {
+    flex-basis: calc(100% - var(--paker-bar-w, 80px) - 24px) !important;
+    max-width: calc(100% - var(--paker-bar-w, 80px) - 24px) !important;
+  }
+}
 
 /* Telewizor: ogląda się go z kilku metrów, więc wszystko jest większe (układ jak na ekranie 1280 × 720), a brzegi zostają wolne */
 body { overflow: hidden; }
