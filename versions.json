@@ -326,11 +326,11 @@
    }
   },
   "scan": {
-   "version": "0.4.0",
+   "version": "0.4.1",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Scan-by-Paker/releases/download/v0.4.0/Scan-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Scan-by-Paker/releases/download/v0.4.0/Scan-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Scan-by-Paker/releases/download/v0.4.0/Scan-Android.apk"
+    "windows7": "https://github.com/jkusa87-art/Scan-by-Paker/releases/download/v0.4.1/Scan-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Scan-by-Paker/releases/download/v0.4.1/Scan-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Scan-by-Paker/releases/download/v0.4.1/Scan-Android.apk"
    }
   },
   "schematics": {
