@@ -145,12 +145,12 @@
    }
   },
   "iptv": {
-   "version": "2.18.1",
+   "version": "2.18.2",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.18.1/IPTV-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.18.1/IPTV-Windows.exe",
-    "android": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.18.1/IPTV-Android.apk",
-    "linux": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.18.1/IPTV-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.18.2/IPTV-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.18.2/IPTV-Windows.exe",
+    "android": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.18.2/IPTV-Android.apk",
+    "linux": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.18.2/IPTV-Linux.AppImage"
    }
   },
   "keyboard": {
@@ -384,12 +384,12 @@
    }
   },
   "web-browser": {
-   "version": "0.25.1",
+   "version": "0.25.2",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.25.1/Web-Browser-Old-Windows.exe",
-    "windows": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.25.1/Web-Browser-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.25.1/Web-Browser-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.25.1/Web-Browser-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.25.2/Web-Browser-Old-Windows.exe",
+    "windows": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.25.2/Web-Browser-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.25.2/Web-Browser-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.25.2/Web-Browser-Linux.AppImage"
    }
   },
   "wifi-scanner": {
