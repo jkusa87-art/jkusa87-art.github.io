@@ -44,9 +44,9 @@
    }
   },
   "car-launcher": {
-   "version": "0.7.1",
+   "version": "0.8.0",
    "files": {
-    "android": "https://github.com/jkusa87-art/Launcher-by-Paker/releases/download/v0.7.1/Launcher-Android.apk"
+    "android": "https://github.com/jkusa87-art/Launcher-by-Paker/releases/download/v0.8.0/Launcher-Android.apk"
    }
   },
   "cleaner-pro": {
@@ -161,9 +161,9 @@
    }
   },
   "launcher": {
-   "version": "0.7.1",
+   "version": "0.8.0",
    "files": {
-    "android": "https://github.com/jkusa87-art/Launcher-by-Paker/releases/download/v0.7.1/Launcher-Android.apk"
+    "android": "https://github.com/jkusa87-art/Launcher-by-Paker/releases/download/v0.8.0/Launcher-Android.apk"
    }
   },
   "mail": {
@@ -385,12 +385,12 @@
    }
   },
   "web-browser": {
-   "version": "0.25.2",
+   "version": "0.25.3",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.25.2/Web-Browser-Old-Windows.exe",
-    "windows": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.25.2/Web-Browser-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.25.2/Web-Browser-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.25.2/Web-Browser-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.25.3/Web-Browser-Old-Windows.exe",
+    "windows": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.25.3/Web-Browser-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.25.3/Web-Browser-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Web-Browser-by-Paker/releases/download/v0.25.3/Web-Browser-Linux.AppImage"
    }
   },
   "wifi-scanner": {
