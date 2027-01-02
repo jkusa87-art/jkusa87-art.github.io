@@ -270,11 +270,11 @@
    }
   },
   "photo": {
-   "version": "2.0.27",
+   "version": "2.0.28",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Photo-by-Paker/releases/download/v2.0.27/Photo-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Photo-by-Paker/releases/download/v2.0.27/Photo-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Photo-by-Paker/releases/download/v2.0.27/Photo-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/Photo-by-Paker/releases/download/v2.0.28/Photo-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Photo-by-Paker/releases/download/v2.0.28/Photo-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Photo-by-Paker/releases/download/v2.0.28/Photo-Linux.AppImage"
    }
   },
   "print-to-pdf": {
@@ -326,10 +326,11 @@
    }
   },
   "scan": {
-   "version": "0.3.28",
+   "version": "0.4.0",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Scan-by-Paker/releases/download/v0.3.28/Scan-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Scan-by-Paker/releases/download/v0.3.28/Scan-Windows.exe"
+    "windows7": "https://github.com/jkusa87-art/Scan-by-Paker/releases/download/v0.4.0/Scan-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Scan-by-Paker/releases/download/v0.4.0/Scan-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Scan-by-Paker/releases/download/v0.4.0/Scan-Android.apk"
    }
   },
   "schematics": {
