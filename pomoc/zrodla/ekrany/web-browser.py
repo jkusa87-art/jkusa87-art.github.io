@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Ekrany „Safe Browser”. Użycie: python3 pomoc/zrodla/ekrany/web-browser.py <repozytorium Web-Browser-by-Paker> [pl,en…]
 Interfejs jest prawdziwy, przykładowe są tylko strony, zakładki, hasła i lista zakupów (nikt ich nie używa).
-W panelu bocznym działa prawdziwy Notatnik z pakersoft.com, więc skrypt potrzebuje internetu (curl)."""
+W panelu bocznym działa prawdziwy Notatnik z pakersoft.com, z folderu Notepad-by-Paker obok repozytorium (najpierw tam ./sync.sh) albo z internetu (curl)."""
 import asyncio, functools, json, pathlib, subprocess, sys
 from aparat import main, LANGS
 APP = pathlib.Path(sys.argv[1]).resolve() / "desktop" / "ui"
@@ -18,6 +18,8 @@ assert all(len(v) == 14 for v in W.values())
 SITE = "https://pakersoft.com/"
 @functools.lru_cache(None)
 def net(u):
+    p = u[len(SITE):].split("?")[0]; f = APP.parents[2] / (p.replace("Notepad-by-Paker", "Notepad-by-Paker/web", 1) + ("index.html" if p.endswith("/") else ""))
+    if p.startswith("Notepad-by-Paker") and f.is_file(): return dict(status=200, body=f.read_bytes(), content_type=TYPES.get(f.suffix, "text/plain"))
     x = subprocess.run(["curl", "-sL", "--max-time", "60", "-w", "%{stderr}%{http_code} %{content_type}", u], capture_output=True); c, _, t = x.stderr.decode().partition(" ")
     return dict(status=int(c or 0) or 502, body=x.stdout, content_type=t or "text/plain")
 STUB = r"""(()=>{localStorage.setItem('paker-lang','%L%');localStorage.setItem('paker-theme','light');localStorage.setItem('paker-notepad-lang','"%L%"');localStorage.setItem('paker-notepad-mode','"notes"');if(location.host!=='app')return;
