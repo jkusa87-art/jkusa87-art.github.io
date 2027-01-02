@@ -15,22 +15,22 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 
-/** Standardowe menu ustawień Paker: wygląd, język i odnośniki programu. Otwiera je jedyna ikona w prawym górnym rogu. lang = język programu. */
-internal class PakerSettings(private val a: Activity, private val dark: Boolean, private val lang: String = "") {
+/** Standardowe menu ustawień Paker: wygląd, język i odnośniki programu. Otwiera je jedyna ikona w prawym górnym rogu. lang = język programu, kolory = tło i wyróżnienie programu z własnymi motywami. */
+internal class PakerSettings(private val a: Activity, private val dark: Boolean, private val lang: String = "", private val kolory: Pair<Int, Int>? = null) {
     private val d = a.resources.displayMetrics.density
     private fun dp(v: Int) = (v * d).toInt()
-    private val bg = if (dark) Color.parseColor("#141B2A") else Color.WHITE
+    private val bg = kolory?.first ?: if (dark) Color.parseColor("#141B2A") else Color.WHITE
     private val ink = if (dark) Color.parseColor("#F3F6FB") else Color.parseColor("#101828")
     private val soft = if (dark) Color.parseColor("#B3BFD3") else Color.parseColor("#4B5870")
-    private val edge = if (dark) Color.parseColor("#263147") else Color.parseColor("#E1E6EE")
-    private val on = if (dark) Color.parseColor("#3A2A20") else Color.parseColor("#FFF1E6")
-    private val acc = Color.parseColor("#F97316")
+    private val edge = if (kolory != null) (ink and 0xFFFFFF) or 0x26000000 else if (dark) Color.parseColor("#263147") else Color.parseColor("#E1E6EE")
+    private val on = kolory?.let { (it.second and 0xFFFFFF) or 0x33000000 } ?: if (dark) Color.parseColor("#3A2A20") else Color.parseColor("#FFF1E6")
+    private val acc = kolory?.second ?: Color.parseColor("#F97316")
     private val dialog = Dialog(a)
 
     private fun box(fill: Int, line: Int, r: Int) = GradientDrawable().apply { cornerRadius = dp(r).toFloat(); setColor(fill); if (line != 0) setStroke(dp(1), line) }
     private fun label(s: String, size: Float, color: Int, bold: Boolean = false) = TextView(a).apply { text = s; textSize = size; setTextColor(color); if (bold) typeface = Typeface.DEFAULT_BOLD }
 
-    private val acct = Color.parseColor(if (dark) "#FDBA74" else "#9A3412")
+    private val acct = if (kolory != null) ink else Color.parseColor(if (dark) "#FDBA74" else "#9A3412")
     /** Wybór trybu czeka, aż ktoś skończy przełączać: programy po zmianie tworzą ekran od nowa. */
     private val later = android.os.Handler(android.os.Looper.getMainLooper())
 
@@ -67,7 +67,7 @@ internal class PakerSettings(private val a: Activity, private val dark: Boolean,
         addView(t); setOnClickListener { act(i, t) }
     }
 
-    /** themes: nazwy w kolejności jak w systemie, jasny, ciemny; language: null = język systemu. Menu wisi pod kołem zębatym w prawym górnym rogu. */
+    /** themes: nazwy w kolejności jak w systemie, jasny, ciemny, a pusta lista, gdy program ma jeden wygląd; language: null = język systemu. Menu wisi pod kołem zębatym w prawym górnym rogu. */
     fun show(title: String, close: String, themes: List<String>, theme: Int, languageTitle: String, system: String, languages: List<Pair<String, String>>, language: String?,
              links: List<Pair<String, () -> Unit>>, onTheme: (Int) -> Unit, onLanguage: (String?) -> Unit) {
         val col = LinearLayout(a).apply { orientation = LinearLayout.VERTICAL; contentDescription = title }
@@ -75,7 +75,7 @@ internal class PakerSettings(private val a: Activity, private val dark: Boolean,
         val modes = listOf("auto", "light", "dark"); val first = theme.coerceIn(0, 2); var now = first
         fun name(i: Int) = if (i == 0) AUTO[code()] ?: "Automatic" else themes[i].replaceFirstChar { it.uppercase() }
         /* Wygląd: jeden przycisk, każde dotknięcie to następny tryb. */
-        add(row(PakerIcons.theme(modes[now], dp(20), soft, false), LOOK[code()] ?: "Appearance", name(now)) { i, t ->
+        if (themes.isNotEmpty()) add(row(PakerIcons.theme(modes[now], dp(20), soft, false), LOOK[code()] ?: "Appearance", name(now)) { i, t ->
             now = (now + 1) % 3; i.setImageBitmap(PakerIcons.theme(modes[now], dp(20), soft, false)); t.text = name(now)
             later.removeCallbacksAndMessages(null); later.postDelayed({ if (now != first) dialog.dismiss() }, 1200)
         })
@@ -106,7 +106,7 @@ internal class PakerSettings(private val a: Activity, private val dark: Boolean,
     }
 
     /** Język, w którym program jest teraz pokazany (z ustawień okna), do dwóch wspólnych napisów. */
-    private fun code(): String = lang.ifEmpty { a.resources.configuration.locales[0].language }.take(2)
+    private fun code(): String = lang.ifEmpty { java.util.Locale.getDefault().language }.take(2)
 
     companion object {
         private val LOOK = mapOf("pl" to "Wygląd", "en" to "Appearance", "de" to "Design", "fr" to "Apparence", "es" to "Apariencia", "it" to "Aspetto", "pt" to "Aspeto", "nl" to "Weergave", "cs" to "Vzhled", "sk" to "Vzhľad", "uk" to "Вигляд", "ru" to "Оформление", "tr" to "Görünüm", "zh" to "外观")
