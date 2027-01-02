@@ -17,6 +17,7 @@ guides = [
  dict(t="Ustaw po swojemu", steps=[P("Kliknij prawym przyciskiem puste", "ustawienia", "ust"), P("W zakładce {Wygląd}", "wyglad1", "wyglad"), P("W {Ustawienia programu}", "ust1", "ust2"), P("Złap myszą górny róg menu", "menu")]),
  # od piątej: pasek (program otwiera instrukcję z &g=4)
  dict(t="Programy i okna", steps=[P("Kliknij ikonę, aby", "p-prog"), P("Przytrzymaj Alt", "p-alttab"), P("Kliknij kreskę", "p-pulpit"), P("Strzałka przed", "p-ikony0", "p-ikony"), P("Masz Menedżera plików", "p-pliki")]),
+ dict(t="Zestaw dwóch programów", steps=[P("Kliknij program na pasku", "p-prog"), P("Oba programy mają", "p-zestaw0", "p-zestaw")]),
  dict(t="Twój dzień", steps=[P("Kliknij napis", "p-dzien0", "p-dzien"), P("Pogoda pojawi", "p-miasto"), P("Kliknij notatkę", "p-notatka0", "p-notatka"), P("Ustaw czas", "p-minutnik0", "p-minutnik"), P("Okienko jest za", "p-dzien")]),
  dict(t="Szybkie ustawienia", steps=[P("Kliknij ikony sieci", "p-szybkie0", "p-szybkie"), P("Kliknij kółko", "p-sprzet0", "p-sprzet")]),
  dict(t="Skopiuj raz, wklej później", steps=[P("Włącz {Historia schowka", "p-schowek0"), P("Naciśnij Windows + V", "p-schowek")]),
