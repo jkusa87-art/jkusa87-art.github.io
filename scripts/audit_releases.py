@@ -26,6 +26,7 @@ SELF_TARGETS = (
 MERGED = {
     "jkusa87-art/taskbar-by-paker": "start-menu",
     "jkusa87-art/parental-control-by-paker": "security",
+    "jkusa87-art/music-by-paker": "video",
 }
 MAX_ASSET_SIZE = 4 * 1024**3
 

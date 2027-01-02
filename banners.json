@@ -414,36 +414,6 @@
       ]
     },
     {
-      "id": "music",
-      "title": "Cała Twoja Muzyka by Paker",
-      "titles": {
-        "pl": "Cała Twoja Muzyka by Paker",
-        "en": "All Your Music by Paker",
-        "de": "Ihre ganze Musik by Paker",
-        "fr": "Toute votre musique by Paker",
-        "es": "Toda tu música by Paker",
-        "it": "Tutta la tua musica by Paker",
-        "pt": "Toda a sua música by Paker",
-        "nl": "Al uw muziek by Paker",
-        "cs": "Všechna vaše hudba by Paker",
-        "sk": "Všetka vaša hudba by Paker",
-        "uk": "Уся ваша музика by Paker",
-        "ru": "Вся ваша музыка by Paker",
-        "tr": "Tüm Müziğiniz by Paker",
-        "zh": "您的全部音乐 by Paker"
-      },
-      "text": {
-        "pl": "",
-        "en": ""
-      },
-      "icon": "banner/music.png",
-      "url": "https://pakersoft.com/?app=music#multimedia",
-      "platforms": [
-        "windows",
-        "linux"
-      ]
-    },
-    {
       "id": "imei",
       "title": "Sprawdź IMEI i numer seryjny by Paker",
       "titles": {

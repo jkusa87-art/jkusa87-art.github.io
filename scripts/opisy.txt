@@ -270,14 +270,6 @@
 + Na telefonie gra w tle, ze sterowaniem z ekranu blokady i słuchawek. | On a phone it plays in the background, with controls on the lock screen and headphones.
 + Na komputerze działają klawisze multimedialne. | Media keys work on a computer.
 ! Tytuł utworu widać tylko wtedy, gdy stacja go podaje. | The song title appears only when the station provides it.
-## music
-+ YouTube Music, Spotify, TIDAL, Deezer, SoundCloud, Apple Music i inne w jednym programie. | YouTube Music, Spotify, TIDAL, Deezer, SoundCloud, Apple Music and more in one app.
-+ Na start otwiera się YouTube Music i gra bez logowania. | It opens on YouTube Music and plays without signing in.
-+ Odtwarza własne pliki: MP3, FLAC, M4A, OGG, Opus i WAV, z albumami, okładkami i tekstami. | Plays your own files: MP3, FLAC, M4A, OGG, Opus and WAV, with albums, covers and lyrics.
-+ Korektor, timer snu, miniodtwarzacz i listy odtwarzania. | Equaliser, sleep timer, mini player and playlists.
-+ W zakładce Audius jest muzyka niezależnych wykonawców, za darmo i bez konta. | The Audius tab has music by independent artists, free and without an account.
-+ Włączenie muzyki w jednym serwisie zatrzymuje pozostałe. | Starting music in one service pauses the others.
-! Na Androidzie część serwisów otwiera się w ich własnych aplikacjach. | On Android some services open in their own apps.
 ## video
 + YouTube z wyszukiwarką, kanałami i playlistami, a po zalogowaniu także z Twoimi subskrypcjami. | YouTube with search, channels and playlists, plus your subscriptions once you sign in.
 + Netflix, HBO Max, Disney+, Prime Video, CDA, TVP VOD, Twitch i inne serwisy pod ręką. | Netflix, HBO Max, Disney+, Prime Video, CDA, TVP VOD, Twitch and other services close at hand.

@@ -9,7 +9,7 @@ Dodatkowo właściciel przekazał Notatnik i Książki. Trzecie klatki były zam
 
 Termo S0-40: kolejny zestaw pięciu oryginalnych klatek przekazanych przez właściciela, w tej samej kolejności, 384 × 384 RGBA, animacja WebP lossless 5 × 200 ms. Łącznie 8 zatwierdzonych zestawów; pozostawiono pozostałe grafiki bez zmian.
 
-Multimedia: Audio i Płyty, Cała Twoja Muzyka, Całe Twoje Wideo i Muzyka, IPTV, Programy na TV Samsung i LG oraz Radio — sześć zestawów dostarczonych przez właściciela, pięć klatek 384 × 384 RGBA, WebP lossless 5 × 200 ms, jeden przebieg. Pierwsza klatka jest ikoną; `animFrames` wskazuje pięć klatek w kolejności. Zachowano dawne adresy grafik dla kompatybilności.
+Multimedia: Audio i Płyty, Całe Twoje Wideo i Muzyka, IPTV, Programy na TV Samsung i LG oraz Radio — sześć zestawów dostarczonych przez właściciela, pięć klatek 384 × 384 RGBA, WebP lossless 5 × 200 ms, jeden przebieg. Pierwsza klatka jest ikoną; `animFrames` wskazuje pięć klatek w kolejności. Zachowano dawne adresy grafik dla kompatybilności.
 
 Mapowanie wizualne dostarczonych folderów: audio_i_plyty → TV Samsung/LG, cala_twoja_muzyka → Audio i Płyty, cale_twoje_wideo → Wideo, iptv → Radio, programy_na_tv_samsung_i_lg → IPTV, radio → Muzyka. Zweryfikowano wygląd ikon i podpisy banerów; nazwy folderów nie były zgodne z zawartością.
 

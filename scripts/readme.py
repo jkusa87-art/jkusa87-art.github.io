@@ -18,7 +18,7 @@ EXTRA = {
 }
 SYSTEMS = [("windows", r"\.(exe|msi)$|windows|(?<!linux-)portable\.zip$", "Windows 10 i 11", "Windows 10 and 11"), ("android", r"\.apk$", "Android", "Android"), ("linux", r"\.(appimage|deb|rpm)$|linux", "Linux", "Linux")]
 OLD = re.compile("old-windows|windows7", re.I)
-SHOW = ["paker", "pdf-reader", "pdf-editor", "office", "print-to-pdf", "photo", "video", "music", "radio", "iptv", "wifi-scanner", "remote", "cleaner-pro", "hardcheck", "qr", "notepad"]
+SHOW = ["paker", "pdf-reader", "pdf-editor", "office", "print-to-pdf", "photo", "video", "radio", "iptv", "wifi-scanner", "remote", "cleaner-pro", "hardcheck", "qr", "notepad"]
 
 
 def gh(path):

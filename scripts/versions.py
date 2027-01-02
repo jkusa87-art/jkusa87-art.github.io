@@ -18,7 +18,7 @@ def files(rel, asset="", old=""):
     found = {"windows7": old if old in names else None, "windows": pick(names, r"-Windows\.exe$", r"^(?!.*(arm64|portable|x86|32|Windows7)).*\.exe$", r"(?<!-Windows7)\.exe$", r"\.msi$"), "android": asset if asset in names else pick(names, r"\.apk$"), "linux": pick(names, r"\.AppImage$", r"\.deb$")}
     return {k: names[v] for k, v in found.items() if v}
 # część innego programu z własnymi wydaniami: bez wpisu w katalogu, ale zainstalowane kopie nadal pytają o nową wersję
-PARTS = {"parental-control": "jkusa87-art/Parental-Control-by-Paker"}
+PARTS = {"parental-control": "jkusa87-art/Parental-Control-by-Paker", "music": "jkusa87-art/Music-by-Paker"}   # music: 0.7.3 oddaje listy programowi Całe Twoje Wideo i Muzyka
 def main():
     old = json.loads(OUT.read_text("utf-8"))["apps"] if OUT.exists() else {}
     apps = [a for a in json.loads((ROOT / "apps.json").read_text("utf-8-sig"))["apps"] if a.get("repo", "").startswith("jkusa87-art/") and not a.get("game")]
@@ -31,7 +31,7 @@ def main():
     with ThreadPoolExecutor(6) as pool: new = {k: v for k, v in pool.map(one, apps) if v}
     for a in apps:   # program połączony z innym: dawne wydania pytają pod starym id i dostają plik nowego (tylko Windows 0.10.0+ w Menu Start)
         for i in a.get("replaces", []):
-            if a["id"] in new: new[i] = new[a["id"]]
+            if a["id"] in new and i not in PARTS: new[i] = new[a["id"]]
     text = json.dumps({"format": 1, "apps": dict(sorted(new.items()))}, ensure_ascii=False, indent=1) + "\n"
     if not OUT.exists() or OUT.read_text("utf-8") != text: OUT.write_text(text, "utf-8"); print("zmiany")
     print(len(new), "programów")

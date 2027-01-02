@@ -238,7 +238,6 @@
       "iptv",
       "radio",
       "video",
-      "music",
       "web-browser",
       "pdf-reader",
       "office",
@@ -253,7 +252,6 @@
     "car": [
       "launcher",
       "radio",
-      "music",
       "video",
       "iptv",
       "web-browser",
@@ -4117,137 +4115,6 @@
       ]
     },
     {
-      "id": "music",
-      "name": "Cała Twoja Muzyka by Paker",
-      "nameEn": "All Your Music by Paker",
-      "names": {
-        "pl": "Cała Twoja Muzyka by Paker",
-        "en": "All Your Music by Paker",
-        "de": "Ihre ganze Musik by Paker",
-        "fr": "Toute votre musique by Paker",
-        "es": "Toda tu música by Paker",
-        "it": "Tutta la tua musica by Paker",
-        "pt": "Toda a sua música by Paker",
-        "nl": "Al uw muziek by Paker",
-        "cs": "Všechna vaše hudba by Paker",
-        "sk": "Všetka vaša hudba by Paker",
-        "uk": "Уся ваша музика by Paker",
-        "ru": "Вся ваша музыка by Paker",
-        "tr": "Tüm Müziğiniz by Paker",
-        "zh": "您的全部音乐 by Paker"
-      },
-      "tagline": {
-        "pl": "Spotify, YouTube Music, TIDAL i muzyka z dysku w jednym programie",
-        "en": "Spotify, YouTube Music, TIDAL and your own files in one app",
-        "de": "Spotify, YouTube Music, TIDAL und eigene Dateien in einem Programm",
-        "fr": "Spotify, YouTube Music, TIDAL et vos fichiers dans un seul programme",
-        "es": "Spotify, YouTube Music, TIDAL y tus archivos en un solo programa",
-        "it": "Spotify, YouTube Music, TIDAL e i tuoi file in un solo programma",
-        "pt": "Spotify, YouTube Music, TIDAL e os seus ficheiros num só programa",
-        "nl": "Spotify, YouTube Music, TIDAL en uw eigen bestanden in één programma",
-        "cs": "Spotify, YouTube Music, TIDAL a vaše soubory v jednom programu",
-        "sk": "Spotify, YouTube Music, TIDAL a vaše súbory v jednom programe",
-        "uk": "Spotify, YouTube Music, TIDAL і ваші файли в одній програмі",
-        "ru": "Spotify, YouTube Music, TIDAL и ваши файлы в одной программе",
-        "tr": "Spotify, YouTube Music, TIDAL ve kendi dosyalarınız tek programda",
-        "zh": "Spotify、YouTube Music、TIDAL 和您自己的文件，尽在一个程序"
-      },
-      "description": {
-        "pl": "Program otwiera się na YouTube Music i gra bez logowania, a pozostałe serwisy są pod ręką. Do tego odtwarzacz własnych plików z albumami, wykonawcami i korektorem.",
-        "en": "The program opens on YouTube Music and plays without signing in, with the other services close at hand. There is also a player for your own files, with albums, artists and an equaliser.",
-        "de": "Das Programm startet mit YouTube Music und spielt ohne Anmeldung, die anderen Dienste sind gleich daneben. Dazu ein Player für eigene Dateien, mit Alben, Interpreten und Equalizer.",
-        "fr": "Le programme s’ouvre sur YouTube Music et joue sans connexion, les autres services sont à portée de main. Et aussi un lecteur pour vos fichiers, avec albums, artistes et égaliseur.",
-        "es": "El programa se abre en YouTube Music y suena sin iniciar sesión, con los demás servicios a mano. Además, un reproductor para tus archivos, con álbumes, artistas y ecualizador.",
-        "it": "Il programma si apre su YouTube Music e suona senza accedere, con gli altri servizi a portata di mano. In più un lettore per i tuoi file, con album, artisti ed equalizzatore.",
-        "pt": "O programa abre no YouTube Music e toca sem iniciar sessão, com os outros serviços à mão. Inclui ainda um leitor para os seus ficheiros, com álbuns, artistas e equalizador.",
-        "nl": "Het programma opent met YouTube Music en speelt zonder aanmelden; de andere diensten zijn vlakbij. Daarnaast een speler voor uw eigen bestanden, met albums, artiesten en equalizer.",
-        "cs": "Program se otevře na YouTube Music a hraje bez přihlášení, ostatní služby jsou po ruce. K tomu přehrávač vašich souborů s alby, interprety a ekvalizérem.",
-        "sk": "Program sa otvorí na YouTube Music a hrá bez prihlásenia, ostatné služby sú poruke. K tomu prehrávač vašich súborov s albumami, interpretmi a ekvalizérom.",
-        "uk": "Програма відкривається на YouTube Music і грає без входу, інші сервіси поруч. Також програвач ваших файлів з альбомами, виконавцями та еквалайзером.",
-        "ru": "Программа открывается на YouTube Music и играет без входа, остальные сервисы рядом. Также проигрыватель ваших файлов с альбомами, исполнителями и эквалайзером.",
-        "tr": "Program YouTube Music ile açılır ve oturum açmadan çalar; diğer servisler el altındadır. Ayrıca dosyalarınız için albüm, sanatçı ve ekolayzır destekli oynatıcı.",
-        "zh": "程序启动即打开 YouTube Music，无需登录即可收听，其他服务触手可及。还可播放您自己的文件，支持专辑、艺人和均衡器。"
-      },
-      "keywords": {
-        "pl": "muzyka spotify youtube music tidal odtwarzacz mp3 flac piosenki albumy",
-        "en": "music spotify youtube music tidal player mp3 flac songs albums"
-      },
-      "guide": "https://pakersoft.com/pomoc/?app=music",
-      "repo": "jkusa87-art/Music-by-Paker",
-      "asset": "Music-Windows.exe",
-      "silentArgs": "/S",
-      "uninstallKey": "PakerMusic",
-      "exe": "Music by Paker.exe",
-      "icon": "https://pakersoft.com/img/music-original-f01.png",
-      "anim": "https://pakersoft.com/img/music-original-anim.webp",
-      "page": "https://pakersoft.com/",
-      "category": "multimedia",
-      "section": "multimedia",
-      "about": {
-        "pl": "YouTube Music, Spotify, TIDAL, Deezer, SoundCloud, Apple Music, Amazon Music, Qobuz, Bandcamp. Program otwiera się na YouTube Music i gra bez logowania, a pozostałe serwisy są pod ręką. Do tego odtwarzacz własnych plików z albumami, wykonawcami i korektorem. Logujesz się na stronie serwisu. Program nie odczytuje hasła.",
-        "en": "YouTube Music, Spotify, TIDAL, Deezer, SoundCloud, Apple Music, Amazon Music, Qobuz, Bandcamp. The program opens on YouTube Music and plays without signing in, with the other services close at hand. There is also a player for your own files, with albums, artists and an equaliser. You sign in on the service’s own page. The program does not read your password.",
-        "de": "YouTube Music, Spotify, TIDAL, Deezer, SoundCloud, Apple Music, Amazon Music, Qobuz, Bandcamp. Das Programm startet mit YouTube Music und spielt ohne Anmeldung, die anderen Dienste sind gleich daneben. Dazu ein Player für eigene Dateien, mit Alben, Interpreten und Equalizer. Sie melden sich auf der Seite des Dienstes an. Das Programm liest Ihr Passwort nicht.",
-        "fr": "YouTube Music, Spotify, TIDAL, Deezer, SoundCloud, Apple Music, Amazon Music, Qobuz, Bandcamp. Le programme s’ouvre sur YouTube Music et joue sans connexion, les autres services sont à portée de main. Et aussi un lecteur pour vos fichiers, avec albums, artistes et égaliseur. Vous vous connectez sur la page du service. Le programme ne lit pas votre mot de passe.",
-        "es": "YouTube Music, Spotify, TIDAL, Deezer, SoundCloud, Apple Music, Amazon Music, Qobuz, Bandcamp. El programa se abre en YouTube Music y suena sin iniciar sesión, con los demás servicios a mano. Además, un reproductor para tus archivos, con álbumes, artistas y ecualizador. Inicias sesión en la página del servicio. El programa no lee tu contraseña.",
-        "it": "YouTube Music, Spotify, TIDAL, Deezer, SoundCloud, Apple Music, Amazon Music, Qobuz, Bandcamp. Il programma si apre su YouTube Music e suona senza accedere, con gli altri servizi a portata di mano. In più un lettore per i tuoi file, con album, artisti ed equalizzatore. Accedi dalla pagina del servizio. Il programma non legge la password.",
-        "pt": "YouTube Music, Spotify, TIDAL, Deezer, SoundCloud, Apple Music, Amazon Music, Qobuz, Bandcamp. O programa abre no YouTube Music e toca sem iniciar sessão, com os outros serviços à mão. Inclui ainda um leitor para os seus ficheiros, com álbuns, artistas e equalizador. Inicia sessão na página do serviço. O programa não lê a palavra-passe.",
-        "nl": "YouTube Music, Spotify, TIDAL, Deezer, SoundCloud, Apple Music, Amazon Music, Qobuz, Bandcamp. Het programma opent met YouTube Music en speelt zonder aanmelden; de andere diensten zijn vlakbij. Daarnaast een speler voor uw eigen bestanden, met albums, artiesten en equalizer. U meldt zich aan op de pagina van de dienst. Het programma leest uw wachtwoord niet.",
-        "cs": "YouTube Music, Spotify, TIDAL, Deezer, SoundCloud, Apple Music, Amazon Music, Qobuz, Bandcamp. Program se otevře na YouTube Music a hraje bez přihlášení, ostatní služby jsou po ruce. K tomu přehrávač vašich souborů s alby, interprety a ekvalizérem. Přihlašujete se na stránce služby. Program heslo nečte.",
-        "sk": "YouTube Music, Spotify, TIDAL, Deezer, SoundCloud, Apple Music, Amazon Music, Qobuz, Bandcamp. Program sa otvorí na YouTube Music a hrá bez prihlásenia, ostatné služby sú poruke. K tomu prehrávač vašich súborov s albumami, interpretmi a ekvalizérom. Prihlasujete sa na stránke služby. Program heslo nečíta.",
-        "uk": "YouTube Music, Spotify, TIDAL, Deezer, SoundCloud, Apple Music, Amazon Music, Qobuz, Bandcamp. Програма відкривається на YouTube Music і грає без входу, інші сервіси поруч. Також програвач ваших файлів з альбомами, виконавцями та еквалайзером. Ви входите на сторінці сервісу. Програма не читає пароль.",
-        "ru": "YouTube Music, Spotify, TIDAL, Deezer, SoundCloud, Apple Music, Amazon Music, Qobuz, Bandcamp. Программа открывается на YouTube Music и играет без входа, остальные сервисы рядом. Также проигрыватель ваших файлов с альбомами, исполнителями и эквалайзером. Вы входите на странице сервиса. Программа не читает пароль.",
-        "tr": "YouTube Music, Spotify, TIDAL, Deezer, SoundCloud, Apple Music, Amazon Music, Qobuz, Bandcamp. Program YouTube Music ile açılır ve oturum açmadan çalar; diğer servisler el altındadır. Ayrıca dosyalarınız için albüm, sanatçı ve ekolayzır destekli oynatıcı. Servisin kendi sayfasında oturum açarsınız. Program parolanızı okumaz.",
-        "zh": "YouTube Music, Spotify, TIDAL, Deezer, SoundCloud, Apple Music, Amazon Music, Qobuz, Bandcamp。程序启动即打开 YouTube Music，无需登录即可收听，其他服务触手可及。还可播放您自己的文件，支持专辑、艺人和均衡器。您在服务自己的页面上登录。程序不会读取密码。"
-      },
-      "platforms": {
-        "pl": "Windows · Android · Linux · przeglądarka",
-        "en": "Windows · Android · Linux · web",
-        "de": "Windows · Android · Linux · Browser",
-        "fr": "Windows · Android · Linux · navigateur",
-        "es": "Windows · Android · Linux · navegador",
-        "it": "Windows · Android · Linux · browser",
-        "pt": "Windows · Android · Linux · navegador",
-        "nl": "Windows · Android · Linux · browser",
-        "cs": "Windows · Android · Linux · prohlížeč",
-        "sk": "Windows · Android · Linux · prehliadač",
-        "uk": "Windows · Android · Linux · браузер",
-        "ru": "Windows · Android · Linux · браузер",
-        "tr": "Windows · Android · Linux · tarayıcı",
-        "zh": "Windows · Android · Linux · 浏览器"
-      },
-      "downloads": {
-        "linux": "Music-Linux.AppImage"
-      },
-      "privacy": "https://github.com/jkusa87-art/Music-by-Paker/blob/main/PRIVACY.md",
-      "formerNames": [
-        "Hudba by Paker",
-        "Music by Paker",
-        "Musica by Paker",
-        "Musik by Paker",
-        "Musique by Paker",
-        "Muziek by Paker",
-        "Muzyka by Paker",
-        "Música by Paker",
-        "Müzik by Paker",
-        "Музика by Paker",
-        "Музыка by Paker",
-        "音乐 by Paker"
-      ],
-      "web": "https://pakersoft.com/muzyka/",
-      "android": {
-        "package": "io.github.jkusa87art.music",
-        "asset": "Music-Android.apk"
-      },
-      "hue": 135,
-      "animFrames": [
-        "https://pakersoft.com/img/music-original-f01.png",
-        "https://pakersoft.com/img/music-original-f02.png",
-        "https://pakersoft.com/img/music-original-f03.png",
-        "https://pakersoft.com/img/music-original-f04.png",
-        "https://pakersoft.com/img/music-original-f05.png"
-      ]
-    },
-    {
       "id": "video",
       "name": "Całe Twoje Wideo i Muzyka by Paker",
       "nameEn": "All Your Video and Music by Paker",
@@ -4377,7 +4244,7 @@
         "您的全部视频 by Paker",
         "视频 by Paker"
       ],
-      "hue": 315,
+      "hue": 105,
       "animFrames": [
         "https://pakersoft.com/img/video-original-f01.png",
         "https://pakersoft.com/img/video-original-f02.png",
@@ -4405,7 +4272,10 @@
           "tr": "Disk, USB ve ağdan video ve müzik: kaldığın yerden devam, sıradaki dosya kendiliğinden, klasörlerde arama, altyazı (.srt, .txt, .sub, .ass). YouTube, programın kurduğu ayrı ve ücretsiz bir eklentiyle çalışır. Müzik, hesap gerektirmeyen açık Audius hizmetinden de dinlenir.",
           "zh": "播放硬盘、U 盘和网络中的视频与音乐：从停止处继续、自动播放下一个文件、文件夹内搜索、字幕（.srt、.txt、.sub、.ass）。YouTube 通过程序自动安装的独立免费插件播放。还可收听开放服务 Audius 的音乐，无需账号。"
         }
-      }
+      },
+      "replaces": [
+        "music"
+      ]
     },
     {
       "id": "audio-discs",
@@ -4629,7 +4499,7 @@
       "privacy": "https://github.com/jkusa87-art/Photo-by-Paker/blob/main/PRIVACY.md",
       "web": "https://pakersoft.com/Photo-by-Paker/",
       "section": "multimedia",
-      "hue": 355,
+      "hue": 265,
       "animFrames": [
         "https://pakersoft.com/img/photo-original-f01.png",
         "https://pakersoft.com/img/photo-original-f02.png",
@@ -4746,7 +4616,7 @@
       "privacy": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/blob/main/PRIVACY.md",
       "section": "multimedia",
       "web": "https://pakersoft.com/Screen-Recorder-by-Paker/",
-      "hue": 245,
+      "hue": 335,
       "animFrames": [
         "https://pakersoft.com/img/recorder-original-f01.png",
         "https://pakersoft.com/img/recorder-original-f02.png",

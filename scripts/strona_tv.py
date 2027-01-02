@@ -4,7 +4,7 @@ from pathlib import Path
 from rama import FOOT, HEAD, TOP
 R = Path(__file__).resolve().parents[1]; d = json.loads((R / "apps.json").read_text("utf-8")); apps = {a["id"]: a for a in (d["apps"] if isinstance(d, dict) else d)}
 out = R / "tv" / "index.html"; old = re.search(r'data-kod="(\d*)"', out.read_text("utf-8")) if out.exists() else None; kod = sys.argv[1] if len(sys.argv) > 1 else old[1] if old else ""
-FIRST = ["video", "music", "iptv", "radio", "web-browser", "file-manager-ai", "paker", "photo"]
+FIRST = ["video", "iptv", "radio", "web-browser", "file-manager-ai", "paker", "photo"]
 ids = FIRST + [i for i, a in apps.items() if a.get("android") and i not in FIRST and "{" not in a["android"]["asset"]]
 KODY = {"iptv": "6846118", "radio": "6408992", "video": "6526891"}  # go.aftvnews.com: od razu plik APK z najnowszego wydania
 def tile(name, img, url, big="", code=""): return f'<a class="k{big}" href="{html.escape(url)}"><img src="{img}" alt="" width="72" height="72"><b>{html.escape(name)}</b>{f"""<span class="kod">{code}</span>""" if code else ""}</a>'
