@@ -1,0 +1,16 @@
+name: Wspólne menu ustawień
+# Raz w tygodniu sprawdza, czy wszystkie programy mają tę samą wersję menu z wspolne/. Tylko odczyt.
+on:
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sprawdz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/wspolne.py --sprawdz
+        env: { GH_TOKEN: '${{ github.token }}' }
