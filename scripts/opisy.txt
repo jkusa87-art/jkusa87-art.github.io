@@ -281,6 +281,8 @@
 ## video
 + YouTube z wyszukiwarką, kanałami i playlistami, a po zalogowaniu także z Twoimi subskrypcjami. | YouTube with search, channels and playlists, plus your subscriptions once you sign in.
 + Netflix, HBO Max, Disney+, Prime Video, CDA, TVP VOD, Twitch i inne serwisy pod ręką. | Netflix, HBO Max, Disney+, Prime Video, CDA, TVP VOD, Twitch and other services close at hand.
++ YouTube Music, Spotify, TIDAL i inne serwisy muzyczne, a do tego Audius, który nie wymaga konta. | YouTube Music, Spotify, TIDAL and other music services, plus Audius, which needs no account.
++ Własne utwory z listami, ulubionymi i korektorem grają dalej, gdy przeglądasz filmy. | Your own songs with playlists, favourites and an equaliser keep playing while you browse videos.
 + Na Windows odtwarza filmy i muzykę z dysku, napisy, DVD-Video i Audio CD. | On Windows it plays films and music from your drive, subtitles, DVD-Video and Audio CDs.
 + Na Androidzie odtwarza filmy z pamięci telefonu, także bez internetu. | On Android it plays videos from the phone’s storage, also offline.
 + Pamięta, gdzie skończyłeś oglądać. | Remembers where you stopped watching.

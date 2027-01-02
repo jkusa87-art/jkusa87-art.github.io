@@ -352,5 +352,7 @@
 "Records measurements and marks what differs from a good board.": "Zaznamenáva merania a označuje, čím sa odlišuje dobrá doska.",
 "Guides you through a repair step by step: what to measure and what the result means.": "Prevedie vás opravou krok za krokom: čo zmerať a čo znamená výsledok.",
 "Searches your own library of schematics from a folder or GitHub.": "Prehľadáva vašu vlastnú knižnicu schém z priečinka alebo GitHub.",
-"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "Vstavaný katalóg má iba projekty s otvorenou licenciou. Šifrované súbory FZ a XZZ potrebujú vlastný kľúč."
+"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "Vstavaný katalóg má iba projekty s otvorenou licenciou. Šifrované súbory FZ a XZZ potrebujú vlastný kľúč.",
+"YouTube Music, Spotify, TIDAL and other music services, plus Audius, which needs no account.": "YouTube Music, Spotify, TIDAL a ďalšie hudobné služby a k tomu Audius, ktorý nevyžaduje účet.",
+"Your own songs with playlists, favourites and an equaliser keep playing while you browse videos.": "Vlastné skladby so zoznamami, obľúbenými a ekvalizérom hrajú ďalej, keď prezeráte videá."
 }

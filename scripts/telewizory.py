@@ -5,7 +5,7 @@ from pathlib import Path
 from rama import FOOT, HEAD, TOP, WORDS
 from telewizory_wybor import CSS, JS, Z, obraz
 from vidaa_instrukcja import IMG, steps as vsteps, texts
-APPS = {"radio-tv": ("Radio", "1.13.0", "radio"), "iptv-tv": ("IPTV", "2.17.2", "iptv"), "wideo-tv": ("Wideo", "0.1.1", "video")}  # folder: nazwa plików, wersja, ikona
+APPS = {"radio-tv": ("Radio", "1.13.0", "radio"), "iptv-tv": ("IPTV", "2.17.2", "iptv"), "wideo-tv": ("Wideo", "0.2.0", "video")}  # folder: nazwa plików, wersja, ikona
 R = Path(__file__).resolve().parents[1]
 L = "pl en de fr es it pt nl cs sk uk ru tr zh".split()
 T = {
@@ -51,20 +51,20 @@ def iptv():  # te same kroki, tylko z nazwą IPTV
     out.update(OWN); return out
 VIDEO = {
 "title": [
-"Całe Twoje Wideo by Paker na telewizory Samsung i LG",
-"All Your Video by Paker for Samsung and LG TVs",
-"All Your Video by Paker für Samsung- und LG-Fernseher",
-"All Your Video by Paker pour téléviseurs Samsung et LG",
-"All Your Video by Paker para televisores Samsung y LG",
-"All Your Video by Paker per TV Samsung e LG",
-"All Your Video by Paker para televisores Samsung e LG",
-"All Your Video by Paker voor Samsung- en LG-tv’s",
-"All Your Video by Paker pro televizory Samsung a LG",
-"All Your Video by Paker pre televízory Samsung a LG",
-"All Your Video by Paker для телевізорів Samsung і LG",
-"All Your Video by Paker для телевизоров Samsung и LG",
-"Samsung ve LG televizyonlar için All Your Video by Paker",
-"适用于三星和 LG 电视的 All Your Video by Paker"
+"Całe Twoje Wideo i Muzyka by Paker na telewizory Samsung i LG",
+"All Your Video and Music by Paker for Samsung and LG TVs",
+"All Your Video and Music by Paker für Samsung- und LG-Fernseher",
+"All Your Video and Music by Paker pour téléviseurs Samsung et LG",
+"All Your Video and Music by Paker para televisores Samsung y LG",
+"All Your Video and Music by Paker per TV Samsung e LG",
+"All Your Video and Music by Paker para televisores Samsung e LG",
+"All Your Video and Music by Paker voor Samsung- en LG-tv’s",
+"All Your Video and Music by Paker pro televizory Samsung a LG",
+"All Your Video and Music by Paker pre televízory Samsung a LG",
+"All Your Video and Music by Paker для телевізорів Samsung і LG",
+"All Your Video and Music by Paker для телевизоров Samsung и LG",
+"Samsung ve LG televizyonlar için All Your Video and Music by Paker",
+"适用于三星和 LG 电视的 All Your Video and Music by Paker"
 ],
 "u1": [
 "YouTube na ekranie telewizora: szukanie, duże miniatury i film na całym ekranie. Aby zobaczyć subskrypcje i playlisty, wybierz <b>Ustawienia → Zaloguj się</b> i wpisz kod na telefonie.",

@@ -1,4 +1,4 @@
-/* Całe Twoje Wideo: program otwiera się od razu z kopii zapisanej na urządzeniu, a nowszą wersję pobiera w tle – widać ją przy następnym otwarciu.
+/* Całe Twoje Wideo i Muzyka: program otwiera się od razu z kopii zapisanej na urządzeniu, a nowszą wersję pobiera w tle – widać ją przy następnym otwarciu.
    Tylko pliki programu: filmy, listy, logowanie (auth.html) i inne adresy idą zwykłą drogą. */
 const NAME = 'wideo-1', ROOT = new URL('./', self.location).href, FILE = /\.(?:js|css|png|webp|webmanifest)$/;
 const mine = (u) => u.href.startsWith(ROOT) && FILE.test(u.pathname) && !/\/(?:tests\/|sw\.js$)/.test(u.pathname);

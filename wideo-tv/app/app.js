@@ -122,7 +122,7 @@ var __async = (__this, __arguments, generator) => {
   const T = I.translator(LANG);
   const joint = android && typeof window.PakerAndroid.openMusic === "function" || desktop && typeof window.paker.openMusic === "function", webMusic = !android && !desktop && !tv && window === window.top;
   const joined = joint || webMusic;
-  const NAMES = music ? I.MUSIC_NAMES : joined ? I.JOINT_NAMES : I.APP_NAMES, NAME = NAMES[LANG] || NAMES.en;
+  const NAMES = joined || tv && !android ? I.JOINT_NAMES : music ? I.MUSIC_NAMES : I.APP_NAMES, NAME = NAMES[LANG] || NAMES.en;
   document.documentElement.lang = LANG;
   document.title = NAME;
   if (android && window.PakerAndroid.setLang) try {

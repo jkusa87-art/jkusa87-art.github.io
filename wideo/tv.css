@@ -1,4 +1,4 @@
-/* Całe Twoje Wideo by Paker – telewizor (960×540 punktów na ekranie Full HD i 4K). Ciemne tło, duże miniatury, bez zbędnych przycisków. */
+/* Całe Twoje Wideo i Muzyka by Paker – telewizor (960×540 punktów na ekranie Full HD i 4K). Ciemne tło, duże miniatury, bez zbędnych przycisków. */
 html.tv,html.tv[data-theme]{--bg:#0f0f0f;--panel:#1b1b1b;--panel2:#272727;--line:#343434;--txt:#f1f1f1;--mut:#a5a5a5;--acc:#ff7a1a;color-scheme:dark!important}
 html.tv header,html.tv #nav,html.tv .foot,html.tv .pager,html.tv .snote,html.tv .bbar,html.tv #paker-ad,html.tv #paker-fb,html.tv #paker-bar{display:none!important}
 html.tv,html.tv body{height:100%!important;padding:0!important;margin:0!important}

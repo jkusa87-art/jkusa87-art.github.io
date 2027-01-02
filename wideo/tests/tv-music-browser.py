@@ -26,7 +26,7 @@ with sync_playwright() as pw:
     def open_(lang='pl',ctx=None):
         c=ctx or browser.new_context(viewport={'width':960,'height':540},device_scale_factor=2); p=c.new_page(); p.errs=[]; p.on('pageerror',lambda e:p.errs.append(str(e))); p.route('**/*',route)
         p.add_init_script(f"localStorage.setItem('paker-lang','{lang}');localStorage.setItem('paker-video-welcomed','true')"); p.goto(base+'?tv=1&muzyka=1'); p.locator('#grid .card').first.wait_for(); p.wait_for_timeout(400); return p
-    p=open_(); eq(p.evaluate(heads),['Popularna muzyka','Gatunki i nastroje']); eq(p.title(),'Cała Twoja Muzyka by Paker'); assert any('videoCategoryId=10' in u for u in asked)
+    p=open_(); eq(p.evaluate(heads),['Popularna muzyka','Gatunki i nastroje']); eq(p.title(),'Całe Twoje Wideo i Muzyka by Paker'); assert any('videoCategoryId=10' in u for u in asked)
     n=len(asked); eq(p.evaluate("document.activeElement.className"),'card video')
     p.keyboard.press('ArrowRight'); p.keyboard.press('ArrowRight'); eq(p.evaluate("document.activeElement.querySelector('b').textContent"),'Utwór 3')
     p.keyboard.press('Enter'); p.locator('#watch').wait_for(); p.wait_for_timeout(500)
@@ -45,7 +45,7 @@ with sync_playwright() as pw:
     p.keyboard.press('ArrowLeft'); p.wait_for_timeout(300)
     if SHOT: p.screenshot(path=f'{SHOT}/muzyka-menu.png')
     p.evaluate("[...document.querySelectorAll('#trail button')].find(b=>b.dataset.r==='sites').click()"); p.locator('.sgo').first.wait_for(); assert 'Spotify' in p.inner_text('.sites')
-    p.evaluate("[...document.querySelectorAll('#trail button')].find(b=>b.dataset.r==='film').click()"); p.wait_for_url(lambda u:'muzyka' not in u); p.locator('#grid .card').first.wait_for(); eq(p.title(),'Całe Twoje Wideo by Paker'); eq(p.evaluate("document.querySelectorAll('.tvrows').length"),0)
+    p.evaluate("[...document.querySelectorAll('#trail button')].find(b=>b.dataset.r==='film').click()"); p.wait_for_url(lambda u:'muzyka' not in u); p.locator('#grid .card').first.wait_for(); eq(p.title(),'Całe Twoje Wideo i Muzyka by Paker'); eq(p.evaluate("document.querySelectorAll('.tvrows').length"),0)
     p.evaluate("[...document.querySelectorAll('#trail button')].find(b=>b.dataset.r==='muz').click()"); p.wait_for_url('**muzyka=1'); eq(p.errs,[]); c.close()
     for l in ['en','de','fr','es','it','pt','nl','cs','sk','uk','ru','tr','zh']:
         p=open_(l); t=p.evaluate(heads); assert 'Popularna' not in t[0] and 'Gatunki' not in t[-1],(l,t); eq(p.evaluate("[...document.querySelectorAll('.mood b')].some(e=>e.scrollWidth>e.parentElement.clientWidth)"),False); eq(p.errs,[]); p.context.close()

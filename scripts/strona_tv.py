@@ -23,7 +23,7 @@ page = f'''<!doctype html>
 <h2>Wszystkie programy / All apps</h2>
 <p>Najwygodniej zainstalować Menedżer aplikacji: z niego zainstalujesz i zaktualizujesz całą resztę. / Install the App Manager first: it installs and updates all the others.</p>
 {tile("Menedżer aplikacji / App Manager", "/img/menedzer.png", "https://github.com/jkusa87-art/Paker-Menedzer/releases/latest/download/Paker-Menedzer-Android.apk", " big")}
-<p>Telewizor Samsung albo LG (bez Androida)? / Samsung or LG TV (not Android)? <a href="/radio-tv/">Radio</a> · <a href="/iptv-tv/">IPTV</a> · <a href="/wideo-tv/">Całe Twoje Wideo</a><br>Telewizor Hisense albo inny z systemem VIDAA? / Hisense or another VIDAA TV? <a href="/vidaa/">pakersoft.com/vidaa</a></p>
+<p>Telewizor Samsung albo LG (bez Androida)? / Samsung or LG TV (not Android)? <a href="/radio-tv/">Radio</a> · <a href="/iptv-tv/">IPTV</a> · <a href="/wideo-tv/">Całe Twoje Wideo i Muzyka</a><br>Telewizor Hisense albo inny z systemem VIDAA? / Hisense or another VIDAA TV? <a href="/vidaa/">pakersoft.com/vidaa</a></p>
 <h2>Albo od razu program / Or pick an app</h2>
 <div class="g">
 {chr(10).join(app(i) for i in ids)}

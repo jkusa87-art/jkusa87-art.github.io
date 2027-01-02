@@ -1,4 +1,4 @@
-/* Całe Twoje Wideo by Paker – ekran telewizora: menu ikon z lewej, duże miniatury, szukanie z klawiaturą liter i film na całym ekranie.
+/* Całe Twoje Wideo i Muzyka by Paker – ekran telewizora: menu ikon z lewej, duże miniatury, szukanie z klawiaturą liter i film na całym ekranie.
    Wszystko działa na strzałkach, OK i Wstecz. Program (app.js) podaje swoje funkcje w obiekcie C. */
 window.PakerVideoTv = function (C) {
   'use strict';

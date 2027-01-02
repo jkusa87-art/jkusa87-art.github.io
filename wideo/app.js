@@ -1,4 +1,4 @@
-/* Całe Twoje Wideo by Paker – YouTube i inne serwisy. GPL-3.0, (C) 2026 PakerSoft (pakersoft.com)
+/* Całe Twoje Wideo i Muzyka by Paker – YouTube i inne serwisy. GPL-3.0, (C) 2026 PakerSoft (pakersoft.com)
    Filmy odtwarza oficjalny odtwarzacz YouTube (IFrame Player API), listy pochodzą z YouTube Data API v3.
    Logowanie: konto Google (OAuth, tylko odczyt: subskrypcje, playlisty, polubione).
    Ten sam kod działa w przeglądarce, w programie na Windows (Electron) i na Androidzie (WebView). */
@@ -50,7 +50,7 @@
   const joint = (android && typeof window.PakerAndroid.openMusic === 'function') || (desktop && typeof window.paker.openMusic === 'function'), // filmy i muzyka w jednym programie (Android od 2.9.0, komputer od 2.9.1)
     webMusic = !android && !desktop && !tv && window === window.top; // w przeglądarce muzyka to strona /muzyka/ otwarta nad filmami: własna muzyka gra dalej, gdy oglądasz
   const joined = joint || webMusic;
-  const NAMES = music ? I.MUSIC_NAMES : joined ? I.JOINT_NAMES : I.APP_NAMES, NAME = NAMES[LANG] || NAMES.en;
+  const NAMES = joined || tv && !android ? I.JOINT_NAMES : music ? I.MUSIC_NAMES : I.APP_NAMES, NAME = NAMES[LANG] || NAMES.en;
   document.documentElement.lang = LANG;
   document.title = NAME;
   if (android && window.PakerAndroid.setLang) try { window.PakerAndroid.setLang(LANG); } catch (e) { /* stary most */ }

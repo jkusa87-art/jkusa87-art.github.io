@@ -1,4 +1,4 @@
-Całe Twoje Wideo by Paker (telewizory / TVs) – składniki / components
+Całe Twoje Wideo i Muzyka by Paker (telewizory / TVs) – składniki / components
 
 core-js 3.44.0 (stare.js) – https://github.com/zloirock/core-js
 

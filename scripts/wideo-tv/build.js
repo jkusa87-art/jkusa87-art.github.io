@@ -1,4 +1,4 @@
-/* Całe Twoje Wideo na telewizory Samsung i LG: node scripts/wideo-tv/build.js (wcześniej npm ci w tym folderze)
+/* Całe Twoje Wideo i Muzyka na telewizory Samsung i LG: node scripts/wideo-tv/build.js (wcześniej npm ci w tym folderze)
    Z plików wideo/ powstaje wideo-tv/app/ (to samo w składni starszych telewizorów), a z src/program.* powstają Wideo-Samsung.wgt i Wideo-LG.ipk.
    Po każdej zmianie w wideo/ trzeba zbudować to jeszcze raz; pakietów nie trzeba wtedy instalować od nowa. SITE=http://localhost:8000 – pakiety do prób. */
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
@@ -87,7 +87,7 @@ for (const f of ['icon.png', 'muzyka.png', 'anim.webp']) fs.copyFileSync(path.jo
 fs.copyFileSync(path.join(__dirname, 'THIRD-PARTY-NOTICES.txt'), path.join(app, 'THIRD-PARTY-NOTICES.txt'));
 const v = (f) => f + '?v=' + require('crypto').createHash('sha1').update(fs.readFileSync(path.join(app, f))).digest('hex').slice(0, 8), tag = (f) => `<script src="${v(f)}"></script>`; // nowa zawartość = nowy adres, bo telewizory długo trzymają stare pliki
 fs.writeFileSync(path.join(app, 'index.html'), `<!doctype html>
-<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Całe Twoje Wideo by Paker</title><meta name="robots" content="noindex"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="icon" href="icon.png">
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Całe Twoje Wideo i Muzyka by Paker</title><meta name="robots" content="noindex"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="icon" href="icon.png">
 ${tag('stare.js')}${tag('czas.js')}${tag('most.js')}<link rel="stylesheet" href="${v('style.css')}">${tag('paker-theme.js')}</head>
 <body><div id="app"></div>${['config.js', ...JS.slice(1, -1)].map(tag).join('')}${tag('app.js')}${tag('pilot.js')}</body></html>
 `);
@@ -99,7 +99,7 @@ for (const kind of ['samsung', 'lg']) {
 fs.writeFileSync(path.join(out, 'samsung/config.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets" id="https://pakersoft.com/Video-by-Paker" version="${version}" viewmodes="maximized">
   <tizen:application id="PakerVideo.WideoByPaker" package="PakerVideo" required_version="4.0"/>
-  <name>Całe Twoje Wideo by Paker</name>
+  <name>Całe Twoje Wideo i Muzyka by Paker</name>
   <author href="https://pakersoft.com" email="pakersoft@gmail.com">PakerSoft</author>
   <content src="index.html"/>
   <icon src="icon.png"/>
@@ -113,7 +113,7 @@ fs.writeFileSync(path.join(out, 'samsung/config.xml'), `<?xml version="1.0" enco
 </widget>
 `);
 for (const n of [80, 130]) fs.copyFileSync(path.join(__dirname, `img/icon${n}.png`), path.join(out, `lg/icon${n}.png`));
-fs.writeFileSync(path.join(out, 'lg/appinfo.json'), JSON.stringify({ id: 'com.pakersoft.video', version, vendor: 'PakerSoft', type: 'web', main: 'index.html', title: 'Całe Twoje Wideo by Paker', icon: 'icon80.png', largeIcon: 'icon130.png', bgColor: '#0f0f0f', resolution: '1920x1080', disableBackHistoryAPI: true, requiredACG: [] }, null, 2));
+fs.writeFileSync(path.join(out, 'lg/appinfo.json'), JSON.stringify({ id: 'com.pakersoft.video', version, vendor: 'PakerSoft', type: 'web', main: 'index.html', title: 'Całe Twoje Wideo i Muzyka by Paker', icon: 'icon80.png', largeIcon: 'icon130.png', bgColor: '#0f0f0f', resolution: '1920x1080', disableBackHistoryAPI: true, requiredACG: [] }, null, 2));
 const dst = process.env.SITE ? out : path.join(root, 'wideo-tv'); fs.rmSync(path.join(dst, 'Wideo-Samsung.wgt'), { force: true });
 execFileSync('zip', ['-qr9X', path.join(dst, 'Wideo-Samsung.wgt'), '.'], { cwd: path.join(out, 'samsung') });
 execFileSync(process.execPath, [path.join(mod, '@webos-tools/cli/bin/ares-package.js'), path.join(out, 'lg'), '-o', out, '--no-minify'], { stdio: 'inherit' });

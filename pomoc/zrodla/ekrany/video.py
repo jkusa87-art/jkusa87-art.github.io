@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ekrany „Całe Twoje Wideo”. Użycie: python3 pomoc/zrodla/ekrany/video.py <folder tej strony> [pl,en…]
+"""Ekrany „Całe Twoje Wideo i Muzyka”. Użycie: python3 pomoc/zrodla/ekrany/video.py <folder tej strony> [pl,en…]
 Interfejs jest prawdziwy; filmy, kanały i obrazki są wymyślone, a z serwisów nic się nie wczytuje (zamiast ich ikon są litery)."""
 import io, json, math, pathlib, random, sys, urllib.parse
 from PIL import Image, ImageDraw

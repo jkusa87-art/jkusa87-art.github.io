@@ -1,4 +1,4 @@
-/* Całe Twoje Wideo – „Dla Ciebie”. Wszystko liczy się na urządzeniu: z subskrypcji, polubionych i filmów oglądanych w tym programie.
+/* Całe Twoje Wideo i Muzyka – „Dla Ciebie”. Wszystko liczy się na urządzeniu: z subskrypcji, polubionych i filmów oglądanych w tym programie.
    YouTube nie udostępnia programom swoich poleceń ani historii konta, dlatego układamy własne. Bez dostępu do sieci i do strony (testy w Node). */
 (function (root, factory) { if (typeof module === 'object' && module.exports) module.exports = factory(); else root.PakerForYou = factory(); })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';

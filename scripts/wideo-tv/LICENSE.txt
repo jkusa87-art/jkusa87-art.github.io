@@ -1,9 +1,9 @@
-Całe Twoje Wideo by Paker (telewizory Samsung i LG / Samsung and LG TVs) – Copyright © 2026 PakerSoft (pakersoft.com)
+Całe Twoje Wideo i Muzyka by Paker (telewizory Samsung i LG / Samsung and LG TVs) – Copyright © 2026 PakerSoft (pakersoft.com)
 
-PL: Całe Twoje Wideo by Paker jest darmowym, wolnym oprogramowaniem na licencji GNU GPL v3 (pełny tekst poniżej).
+PL: Całe Twoje Wideo i Muzyka by Paker jest darmowym, wolnym oprogramowaniem na licencji GNU GPL v3 (pełny tekst poniżej).
 Możesz go używać bezpłatnie w domu, w firmie, w szkole i w urzędzie.
 Nazwa i logo programu nie są objęte licencją GPL – przeróbki muszą używać własnej nazwy.
-EN: All Your Video by Paker is free software licensed under the GNU GPL v3 (full text below).
+EN: All Your Video and Music by Paker is free software licensed under the GNU GPL v3 (full text below).
 You may use it free of charge at home, at work, at school and in public offices.
 The program's name and logo are not covered by the GPL – modified versions must use a different name.
 Kod źródłowy / Source code: https://github.com/jkusa87-art/jkusa87-art.github.io/tree/main/scripts/wideo-tv

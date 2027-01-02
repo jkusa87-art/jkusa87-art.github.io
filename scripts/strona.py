@@ -139,7 +139,7 @@ def build(data, check=False):
     web = "".join(f'<li><a href="{e(local(a["web"]))}">{e(a["names"]["pl"])}</a></li>' for a in apps if a.get("web"))
     out["pulpit/index.html"] = page("desk", "Pulpit Paker – programy i gry w przeglądarce", "Programy i gry Paker, które otworzysz od razu w przeglądarce, bez instalowania.", "pulpit/", f'<main><ul class="static">{web}</ul></main>', versions, attrs=' class="desk"')
     for file in sorted(ROOT.glob("*/*.html")):   # podstrony informacyjne ze wspólną ramą (scripts/rama.py)
-        if "/strona/motyw.js" in (old := file.read_text("utf-8")):
+        if file.relative_to(ROOT).as_posix() not in out and "/strona/motyw.js" in (old := file.read_text("utf-8")):
             out[file.relative_to(ROOT).as_posix()] = home(old, versions)
     sitemap = (ROOT / "sitemap.xml").read_text("utf-8")
     sitemap = re.sub(r"  <url>\s*<loc>https://pakersoft\.com/(programy/[^<]*|pulpit/)</loc>\s*</url>\n", "", sitemap)

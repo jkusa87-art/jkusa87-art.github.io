@@ -21,7 +21,7 @@
     e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat) step();
   }, true);
 })();
-/* Całe Twoje Wideo by Paker na telewizorach Samsung (Tizen) i LG (webOS): pilot, stały układ 960 × 540 powiększony do ekranu i rozmowa z programem w telewizorze.
+/* Całe Twoje Wideo i Muzyka by Paker na telewizorach Samsung (Tizen) i LG (webOS): pilot, stały układ 960 × 540 powiększony do ekranu i rozmowa z programem w telewizorze.
    Strona działa w ramce programu z telewizora (src/program.js). GPL-3.0, (C) 2026 PakerSoft (pakersoft.com) */
 (function () {
   'use strict';
