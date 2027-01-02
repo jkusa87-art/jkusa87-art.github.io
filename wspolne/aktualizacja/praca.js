@@ -17,12 +17,12 @@ module.exports = function ({ app, window, idle, may = () => true, end = () => {}
     fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, JSON.stringify({ at: Date.now(), work }));
     await end(); return true;
   }
-  /* po utworzeniu okna: oddaje mu zapamiętany stan; plik znika, gdy okno go przyjmie */
+  /* po utworzeniu okna: oddaje mu zapamiętany stan; plik znika, gdy okno go przyjmie. Na wolnym komputerze okno wystawia pakerWroc dopiero po chwili, więc czekamy na nie do 30 s */
   function restore() {
     let k; try { k = JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return; } // zwykłe uruchomienie
     const done = () => fs.rmSync(file, { force: true }), w = window();
     if (!(Date.now() - k.at < 7 * 86400000)) return done();
-    w.webContents.once('did-finish-load', () => w.webContents.executeJavaScript(`window.pakerWroc ? window.pakerWroc(${JSON.stringify(k.work)}) : null`).catch(() => {}).then(done));
+    w.webContents.once('did-finish-load', () => w.webContents.executeJavaScript(`(async () => { for (let i = 0; i < 300 && !window.pakerWroc; i++) await new Promise((r) => setTimeout(r, 100)); return window.pakerWroc ? window.pakerWroc(${JSON.stringify(k.work)}) : null; })()`).catch(() => {}).then(done));
   }
   return { save, restore };
 };
