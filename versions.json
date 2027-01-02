@@ -122,12 +122,12 @@
    }
   },
   "imei": {
-   "version": "1.5.5",
+   "version": "1.5.6",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/IMEI-by-Paker/releases/download/v1.5.5/IMEI-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/IMEI-by-Paker/releases/download/v1.5.5/IMEI-Windows.exe",
-    "android": "https://github.com/jkusa87-art/IMEI-by-Paker/releases/download/v1.5.5/IMEI-Android.apk",
-    "linux": "https://github.com/jkusa87-art/IMEI-by-Paker/releases/download/v1.5.5/IMEI-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/IMEI-by-Paker/releases/download/v1.5.6/IMEI-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/IMEI-by-Paker/releases/download/v1.5.6/IMEI-Windows.exe",
+    "android": "https://github.com/jkusa87-art/IMEI-by-Paker/releases/download/v1.5.6/IMEI-Android.apk",
+    "linux": "https://github.com/jkusa87-art/IMEI-by-Paker/releases/download/v1.5.6/IMEI-Linux.AppImage"
    }
   },
   "invoices": {
