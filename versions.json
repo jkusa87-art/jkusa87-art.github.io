@@ -291,12 +291,12 @@
    }
   },
   "qr": {
-   "version": "1.1.35",
+   "version": "1.1.36",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.35/QR-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.35/QR-Windows.exe",
-    "android": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.35/QR-Android.apk",
-    "linux": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.35/QR-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.36/QR-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.36/QR-Windows.exe",
+    "android": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.36/QR-Android.apk",
+    "linux": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.36/QR-Linux.AppImage"
    }
   },
   "radio": {
