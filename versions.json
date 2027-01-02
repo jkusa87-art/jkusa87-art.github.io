@@ -44,9 +44,9 @@
    }
   },
   "car-launcher": {
-   "version": "0.6.1",
+   "version": "0.7.0",
    "files": {
-    "android": "https://github.com/jkusa87-art/Launcher-by-Paker/releases/download/v0.6.1/Launcher-Android.apk"
+    "android": "https://github.com/jkusa87-art/Launcher-by-Paker/releases/download/v0.7.0/Launcher-Android.apk"
    }
   },
   "cleaner-pro": {
@@ -161,9 +161,9 @@
    }
   },
   "launcher": {
-   "version": "0.6.1",
+   "version": "0.7.0",
    "files": {
-    "android": "https://github.com/jkusa87-art/Launcher-by-Paker/releases/download/v0.6.1/Launcher-Android.apk"
+    "android": "https://github.com/jkusa87-art/Launcher-by-Paker/releases/download/v0.7.0/Launcher-Android.apk"
    }
   },
   "mail": {
@@ -300,12 +300,12 @@
    }
   },
   "radio": {
-   "version": "1.13.1",
+   "version": "1.13.2",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.13.1/Radio-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.13.1/Radio-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.13.1/Radio-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.13.1/Radio-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.13.2/Radio-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.13.2/Radio-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.13.2/Radio-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.13.2/Radio-Linux.AppImage"
    }
   },
   "recorder": {
