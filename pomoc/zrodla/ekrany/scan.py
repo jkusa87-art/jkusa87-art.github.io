@@ -2,7 +2,7 @@
 """Ekrany „Prosty Skaner Dokumentów”. Użycie: python3 pomoc/zrodla/ekrany/scan.py <repozytorium Scan-by-Paker> [pl,en…]
 Interfejs jest prawdziwy, przykładowy jest tylko skaner i kartki."""
 import base64, json, pathlib, sys
-from aparat import main
+from aparat import main, app, calm as cisza
 APP = pathlib.Path(sys.argv[1]).resolve() / "src"
 TYPES = {".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".png": "image/png"}
 LINE = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. "
@@ -13,6 +13,23 @@ const S={language:'%L%',lang:'%L%',theme:'light',folder:'C:\\Paker\\Scan',recent
 window.api={getSettings:async()=>({...S}),setSettings:async(o)=>({...Object.assign(S,o)}),chooseFolder:async()=>null,openFolder(){},listScanners:async()=>({ok:true,list:window.__empty?[]:[{id:'1',name:'Canon LiDE 300'}]}),
 scan:async(o)=>{const p=o.dpi===75;if(!p)n++;return{ok:true,dataUrl:SH[p?0:n%2],width:1654,height:2339,dpi:o.dpi}},savePages:async(p,d)=>({ok:true,name:d.name,folder:S.folder,saved:[d.name+'.pdf'],files:[d.name+'.pdf'],recentFolders:[S.folder]}),
 pickFolder:async()=>null,defaultName:async()=>'Scan 2026-12-25',pickFiles:async()=>[{kind:'pdf',name:'Contract.pdf',pageCount:120,dataUrl:null}],reveal(){}}})()"""
+# telefon: zamiast aparatu obraz kartki albo przykładowego dowodu na biurku
+KAMERA = r"""navigator.mediaDevices.getUserMedia=async()=>{const c=document.createElement('canvas'),x=c.getContext('2d');c.width=1200;c.height=1600;const im=new Image();im.src=%SH%[0];await im.decode();
+const wood=()=>{x.fillStyle='#8a6a48';x.fillRect(0,0,1200,1600);for(let y=0;y<1600;y+=14){x.fillStyle=`rgba(60,36,16,${.05+.05*Math.sin(y/37)})`;x.fillRect(0,y,1200,8)}};
+const card=(b)=>{x.fillStyle='#dbe6ee';x.fillRect(-430,-271,860,542);x.fillStyle='#33507e';if(b){x.fillRect(-430,-200,860,90);x.fillStyle='#223';x.font='600 42px monospace';for(let i=0;i<3;i++)x.fillText('ID<<0000000<<<<<<<<<<<<<<<'.slice(0,30),-390,120+i*56)}else{x.font='700 46px sans-serif';x.fillText('SPECIMEN',-390,-195);x.fillStyle='#9fb0bd';x.fillRect(-390,-150,240,320);x.fillStyle='#d8ab8c';x.beginPath();x.arc(-270,-40,62,0,7);x.fill();x.fillStyle='#3a466e';x.beginPath();x.arc(-270,160,105,Math.PI,0);x.fill();x.fillStyle='#223';x.font='600 38px sans-serif';['SPECIMEN','ANNA','ID 0000000'].forEach((t,i)=>x.fillText(t,-90,-80+i*100))}};
+const draw=()=>{wood();x.save();x.translate(600,790);x.rotate(.028);x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=26;x.shadowOffsetY=10;const id=window.__dowod;if(id){x.fillStyle='#dbe6ee';x.fillRect(-430,-271,860,542);x.shadowColor='transparent';card(id===2)}else x.drawImage(im,-470,-664,940,1329);x.restore()};draw();setInterval(draw,80);return c.captureStream(12)};delete window.ImageCapture;"""
+async def telefon(b, lang, s):
+    g = await app(b, lang, APP.parent / "telefon", KAMERA.replace("%SH%", json.dumps(SHEETS)), w=360, h=720); g.set_default_timeout(20000)
+    await g.wait_for_selector(".start .anim"); await cisza(g, 500); await s.take(g, "t-scan1", focus=[], tap=[".acts .pri"], zoom=1)
+    await g.click(".acts .pri"); await g.wait_for_selector(".cam .hint.ok"); await cisza(g); await s.take(g, "t-scan2", tap=[".shot"], zoom=1); await g.click(".shot"); await g.wait_for_selector(".rog"); await cisza(g, 400)
+    await s.take(g, "t-scan3", tap=[".rog .bar .pri"], zoom=1); await g.click(".rog .bar .pri"); await g.wait_for_selector(".dok1 .str img"); await cisza(g, 600)
+    await s.take(g, "t-scan4", tap=[".dod"], zoom=1); await s.take(g, "t-scan5", tap=[".dol .pri"], zoom=1); await g.evaluate("()=>PakerWstecz()"); await g.wait_for_selector(".start .dok")
+    await g.evaluate("()=>{window.__dowod=1}"); await g.wait_for_timeout(500); await s.take(g, "t-id1", tap=[".acts .btn >> nth=1"], zoom=1); await g.click(".acts .btn >> nth=1"); await g.wait_for_selector(".cam .hint.ok"); await cisza(g); await s.take(g, "t-id2", tap=[".shot"], zoom=1)
+    for n in (1, 2):
+        await g.evaluate("n=>{window.__dowod=n}", n); await g.wait_for_timeout(500); await g.wait_for_selector(".cam .hint.ok"); await g.click(".shot"); await g.wait_for_selector(".rog"); await g.click(".rog .bar .pri"); await g.wait_for_selector(".hold", state="detached")
+    await g.wait_for_selector("#znak"); await cisza(g, 500); await g.locator("#znak").scroll_into_view_if_needed(); await s.take(g, "t-id3", tap=["#znak"], zoom=1)
+    await g.fill("#znak", ZNAK[lang]); await g.wait_for_timeout(700); await g.evaluate("()=>document.querySelector('.a4').scrollIntoView({block:'end'})"); await cisza(g, 300); await s.take(g, "t-id4", focus=[".a4"], zoom=1); await g.context.close()
+ZNAK = dict(pl="Kopia dla wypożyczalni", en="Copy for the rental shop", de="Kopie für den Verleih", fr="Copie pour le loueur", es="Copia para el alquiler", it="Copia per il noleggio", pt="Cópia para o aluguer", nl="Kopie voor de verhuur", cs="Kopie pro půjčovnu", sk="Kópia pre požičovňu", uk="Копія для прокату", ru="Копия для проката", tr="Kiralama için kopya", zh="仅供租赁使用")
 SHEETS = None
 async def run(b, lang, s):
     global SHEETS
@@ -38,4 +55,5 @@ async def run(b, lang, s):
     await s.take(g, "fix1", focus=["#btnRotR"], tap=["#btnRotL", "#btnRotR"], zoom=1.7); await s.take(g, "fix2", focus=["#btnRescan"], tap=["#btnRescan"], zoom=1.6); await s.take(g, "fix3", focus=["#btnDelPage"], tap=["#btnDelPage"], zoom=1.6)
     await s.take(g, "add1", focus=["#btnAddFiles"], tap=["#btnAddFiles"], zoom=1.6); await g.click("#btnAddFiles"); await calm(); await s.take(g, "add2", focus=["#pages"], zoom=1.5); await s.take(g, "add2b", focus=["#btnSave"], tap=["#btnSave"], zoom=1.6)
     await g.evaluate("()=>{window.__empty=true}"); await g.click("#btnRefresh"); await calm(); await s.take(g, "find1", focus=["#scannerMsg", "#btnRefresh"], tap=["#btnRefresh"], zoom=1.7); await cx.close()
+    await telefon(b, lang, s)
 main("scan", run)

@@ -254,6 +254,9 @@
 + Ustawiasz rozdzielczość i kolor, a skany trafiają zawsze do tego samego folderu. | Set resolution and colour, and scans always go to the same folder.
 + Zapisuje do PDF, JPG i PNG. | Saves to PDF, JPG and PNG.
 + Łączy kilka skanów i istniejących plików w jeden PDF. | Merges several scans and existing files into one PDF.
++ W telefonie z Androidem skanerem jest aparat: program sam znajduje rogi kartki, prostuje ją i usuwa cienie. | On an Android phone the camera is the scanner: it finds the page corners, straightens the page and removes shadows.
++ Przód i tył dowodu ułoży na jednej kartce A4, z napisem w poprzek, dla kogo jest kopia. | Puts the front and back of an ID card on one A4 page, with text across it saying who the copy is for.
+! Wersja na Androida jest testowa: sprawdzona na emulatorze, nie na różnych telefonach. | The Android version is a test version: checked on an emulator, not on a range of phones.
 ## iptv
 + Dodajesz listę od swojego dostawcy: adres lub plik M3U, Xtream Codes albo Stalker. | Add a list from your provider: an M3U address or file, Xtream Codes or Stalker.
 + Przewodnik TV z osią czasu i podglądem, a miniony program obejrzysz z archiwum. | A TV guide with a timeline and preview, and past programmes from the archive.

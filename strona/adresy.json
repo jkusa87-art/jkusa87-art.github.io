@@ -94,7 +94,7 @@
 "invoices": {"slug": "faktury", "icon": 25, "hue": 345},
 "monitor": {"slug": "monitor", "icon": 195, "hue": 285},
 "downloads": {"slug": "pobieranie-i-torrent", "icon": 25, "hue": 135},
-"cad": {"slug": "cad", "icon": 195, "hue": 205},
+"cad": {"slug": "cad", "icon": 195, "hue": 215},
 "schematics": {"slug": "schematy", "icon": 185, "hue": 25},
 "parental-control": {"slug": "kontrola-rodzicielska", "icon": 25, "hue": 25},
 "car-launcher": {"slug": "launcher-do-samochodu", "icon": 185, "hue": 55}
