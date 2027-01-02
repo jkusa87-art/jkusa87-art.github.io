@@ -61,7 +61,7 @@ Wymagania techniczne:
 - Zmiana nazwy programu dotyczy tylko nazwy widocznej (14 języków). Plik programu, folder instalacji, klucz odinstalowania, nazwy plików wydania i identyfikator aplikacji zostają. Dawne nazwy trafiają do `formerNames` w `apps.json` (Menedżer podpisuje wtedy skrót na nowo), a instalator usuwa skróty pod starą nazwą.
 - Menedżer Paker przy uruchomieniu usuwa utworzone przez siebie skróty, których program już nie istnieje.
 - Program, który działa w tle i zastępuje część systemu (np. Menu Start), domyślnie uruchamia się z Windows; wyłącznik jest w ustawieniach i program szanuje wybór użytkownika.
-- Okno ustawień ma widoczny przycisk „OK”, który je zamyka (działa też Enter i Esc).
+- Osobne okno z opcjami programu ma widoczny przycisk „OK”, który je zamyka (działa też Enter i Esc). Menu pod kołem zębatym go nie potrzebuje.
 
 Android: pierwsze uruchomienie to ekran z animowaną ikoną, potem wybór języka (domyślnie język systemu).
 
@@ -130,10 +130,19 @@ Strona, Menedżery, launchery i wszystkie programy to jeden ekosystem i mają te
 
 Wszystkie programy, aplikacje i strony mają ten sam pasek okrągłych przycisków 36 px, 8 px od góry i 12 px od prawej krawędzi. Wspólny kod: `paker-theme.js` (+ `paker-theme.css` dla stron z restrykcyjnym CSP), w programach WinForms `FlagButtons.cs`.
 
-- **Programy (Android, Windows, Linux):** w prawym górnym rogu jest **tylko ikona ustawień** (koło zębate). Trybu i języka nie ma obok, wybiera się je w oknie ustawień: tryb (jak w systemie / jasny / ciemny), język (14 języków z flagami, pierwsza i domyślna pozycja to „Język systemu”), link do strony programu.
+- **Programy (Android, Windows, Linux):** w prawym górnym rogu jest **tylko ikona ustawień** (koło zębate). Trybu i języka nie ma obok, są w menu pod kołem.
 - **Położenie:** ikona jest na stałe w górnym pasku, na prawo od nazwy programu i w jednym poziomie z nią. Nie przesuwa się przy przewijaniu i nie zasłania treści. Na telefonie w pionie nazwa i ikona są w pierwszym wierszu, a wyszukiwarka i zakładki pod nimi, na całą szerokość.
-- **Jedne ustawienia, dwie zakładki.** Program z własnymi ustawieniami nie ma drugiej zębatki. Okno ma zakładki „Ustawienia” (tryb i język) oraz „Ustawienia programu”, a kliknięcie zmienia całą treść okna. W programach HTML: `window.PakerProgramSettings = { mount(pole, zamknij) { …; return sprzątanie } }`. WinForms: `SettingsForm.cs`, `PakerButton.cs` i `FlagButtons.cs` z programu Drukuj do PDF. Android natywnie: `PakerSettings.kt` albo `PakerSettings.cs` z `wspolne/`.
-- **Okno ustawień wygląda wszędzie tak samo:** trzy przyciski trybu „System”, „Jasny”, „Ciemny”, nagłówek „Język”, „Język systemu” (domyślnie) i 14 języków z flagami. Każdy przycisk ma 40 px (dp) wysokości i napis w jednym wierszu; napis nigdy się nie łamie ani nie jest ucięty.
+- **Menu pod kołem zębatym (od 02.01.2027)** to małe menu, a nie duże okno. Ma 310 px szerokości, wiersze po 48 px i zawsze tę samą kolejność:
+  1. **Wygląd:** jeden przycisk, każde kliknięcie to następny tryb: Automatyczny, Jasny, Ciemny. Nazwa trybu jest zawsze widoczna, a menu zostaje otwarte.
+  2. **Język:** po prawej widać obecny wybór (domyślnie „Systemu”). Lista z flagami rozwija się dopiero po kliknięciu. Program w jednym języku nie ma tego wiersza.
+  3. **Folder zapisu:** tylko w programach, które coś zapisują.
+  4. **Ustawienia programu:** tylko gdy program ma własne opcje. Otwierają się w tym samym oknie, ze strzałką wstecz.
+  5. **Jak to działa:** zawsze, gdy program ma instrukcję (poza telewizorem). Przycisk instrukcji na ekranie programu może zostać.
+  6. **Strona programu.**
+- **Wszystkie ustawienia programu są pod kołem**, nie w osobnym menu ani pod drugą zębatką. Wyjątek: IPTV ma też własne menu po lewej.
+- **Jeden plik dla wszystkich:** `wspolne/paker-theme.js` (i `paker-theme.css` dla programów ze ścisłym CSP). Kopii w programach nie zmieniamy ręcznie: `python scripts/wspolne.py <folder repozytorium>` wkłada aktualną, a `python scripts/wspolne.py --sprawdz` pokazuje programy z inną wersją. Test: `python tests/test_ustawienia.py`.
+- Podłączenie w HTML: `window.PakerProgramSettings = { mount(pole, zamknij) { …; return sprzątanie } }` albo `window.PakerMoreSettings = funkcja`; instrukcja: `window.PakerGuide = funkcja`, przycisk o id `howTo` albo `data-pomoc="<id>"`. Inny kolor wyróżnienia: `data-kolor="#…"`. Android natywnie: `PakerSettings.kt` albo `PakerSettings.cs` z `wspolne/`.
+- Napis w menu nigdy się nie łamie ani nie jest ucięty, w żadnym z 14 języków. Menu zamyka kliknięcie obok, Esc, przycisk Wstecz i ponowne kliknięcie koła.
 - **Ciemny motyw obejmuje wszystko:** także menu, okno ustawień i dolny pasek z innymi programami Paker. Kolory napisów na pasku wynikają z jego tła, nigdy nie są wpisane na stałe.
 - **Okienka** (udostępnianie, wybór, edycja) zamyka znak X w prawym górnym rogu, klawisz Esc i kliknięcie poza okienkiem.
 - **Bez zbędnego menu „⋮”:** gdy wszystkie czynności są już przyciskami na ekranie, menu się nie pokazuje.
@@ -241,7 +250,7 @@ Wpis w `apps.json` ma pola: `id`, `name`, `nameEn`, `names`, `tagline`, `descrip
 - [ ] Instalator: animacja, wybór języka, 14 języków, `English` pierwszy w `MUI_LANGUAGE`
 - [ ] Odinstalowanie usuwa skróty z pulpitu i menu Start (`skroty.nsh`), obce skróty zostają
 - [ ] Pasek i przycisk uwag otwierają pakersoft.com w przeglądarce; CSP dopuszcza pakersoft.com
-- [ ] Okno ustawień zamyka przycisk „OK”
+- [ ] Menu ustawień: aktualna wersja wspólnego pliku, wszystkie opcje programu pod kołem zębatym, „Jak to działa” otwiera instrukcję
 - [ ] Program startuje w języku systemu, a gdy go nie ma na liście, po angielsku
 - [ ] Nazwa aplikacji jest lokalizowana w interfejsie, katalogu, instalatorze, systemie i ofertach sklepów (jeżeli są dostępne); angielski jako fallback, stabilne identyfikatory instalacji
 - [ ] Pasek w prawym górnym rogu: koło zębate, a w przeglądarce także gwiazdka – okrągłe 36 px, to samo miejsce

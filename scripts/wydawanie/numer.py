@@ -19,7 +19,7 @@ for f in ls:
     n=s
     if re.search(r'(package-lock\.json|Cargo\.lock)$',f): # tylko własny wpis
         h=n.split('\n'); n='\n'.join([re.sub(r'("version": ")'+re.escape(old)+'"',r'\g<1>'+new+'"',x) for x in h[:12]]+h[12:]) if f.endswith('json') else n
-    elif f!='RELEASE.md' and not re.search(r'CHANGELOG|HISTORY|store-capture|audit|(^|/)docs/',f,re.I): n=re.sub(r'(?<![\d.])'+re.escape(old)+r'(?![\d]|\.\d)',new,n)
+    elif f!='RELEASE.md' and not re.search(r'CHANGELOG|HISTORY|store-capture|audit|(^|/)docs/',f,re.I): n='\n'.join(x if re.search(r'^\s*(implementation|api|classpath|androidTestImplementation|testImplementation|id)\b|PackageReference',x) else re.sub(r'(?<![\d.])'+re.escape(old)+r'(?![\d]|\.\d)',new,x) for x in n.split('\n')) # biblioteka z tym samym numerem zostaje
     if f.endswith('.rc'): n=re.sub(r'(VERSION\s+)'+old.replace('.',',')+r'(?!\d)',lambda m:m[1]+new.replace('.',','),n) # FILEVERSION 0,1,2,0
     for c in codes:
         if f.endswith(('.gradle','.kts','AndroidManifest.xml')): n=re.sub(r'(versionCode.*?(?<![\d.]))'+c+r'(?![\d.])',lambda m:m[1]+str(int(c)+1),n)
