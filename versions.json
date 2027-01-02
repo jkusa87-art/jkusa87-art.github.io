@@ -77,11 +77,11 @@
    }
   },
   "downloads": {
-   "version": "0.7.12",
+   "version": "0.7.13",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Downloads-by-Paker/releases/download/v0.7.12/Downloads-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Downloads-by-Paker/releases/download/v0.7.12/Downloads-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Downloads-by-Paker/releases/download/v0.7.12/Downloads-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/Downloads-by-Paker/releases/download/v0.7.13/Downloads-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Downloads-by-Paker/releases/download/v0.7.13/Downloads-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Downloads-by-Paker/releases/download/v0.7.13/Downloads-Linux.AppImage"
    }
   },
   "drivers": {
