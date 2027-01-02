@@ -246,6 +246,8 @@
 "On Android some services open in their own apps.": "Android'de bazı hizmetler kendi uygulamalarında açılır.",
 "YouTube with search, channels and playlists, plus your subscriptions once you sign in.": "YouTube arama, kanal ve müzik listeleri ile, artı üyeliğiniz bir kez giriş yaptıktan sonra.",
 "Netflix, HBO Max, Disney+, Prime Video, CDA, TVP VOD, Twitch and other services close at hand.": "Netflix, HBO Max, Disney+, Prime Video, CDA, TVP VOD, Twitch ve diğer hizmetler elinizde.",
+"YouTube Music, Spotify, TIDAL and other music services, plus Audius, which needs no account.": "YouTube Music, Spotify, TIDAL ve diğer müzik servisleri, ayrıca hesap gerektirmeyen Audius.",
+"Your own songs with playlists, favourites and an equaliser keep playing while you browse videos.": "Listeler, favoriler ve ekolayzırla kendi şarkılarınız, siz videolara göz atarken çalmaya devam eder.",
 "On Windows it plays films and music from your drive, subtitles, DVD-Video and Audio CDs.": "Windows'ta sürücünüzden filmler ve müzikler, altyazı, DVD-Video ve Ses CD'leri oynatır.",
 "On Android it plays videos from the phone’s storage, also offline.": "Android'de, telefonun depolama alanından videoları oynatır, aynı zamanda çevrimdışı.",
 "Remembers where you stopped watching.": "İzlemeyi bıraktığın yeri hatırlar.",
@@ -353,7 +355,5 @@
 "Records measurements and marks what differs from a good board.": "Ölçümleri kaydeder ve iyi bir tahtadan neyin farklı olduğunu işaretler.",
 "Guides you through a repair step by step: what to measure and what the result means.": "Adım adım bir onarım sürecinde size rehberlik eder: neyi ölçmek ve sonucun ne anlama geldiğini.",
 "Searches your own library of schematics from a folder or GitHub.": "Bir klasörden veya GitHub' dan kendi şema kütüphanenizi arar.",
-"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "İçerik kataloğu sadece açık lisanslı projelere sahiptir. Şifrelenen FZ ve XZZ dosyaları için kendi anahtarınıza ihtiyacınız var.",
-"YouTube Music, Spotify, TIDAL and other music services, plus Audius, which needs no account.": "YouTube Music, Spotify, TIDAL ve diğer müzik servisleri, ayrıca hesap gerektirmeyen Audius.",
-"Your own songs with playlists, favourites and an equaliser keep playing while you browse videos.": "Listeler, favoriler ve ekolayzırla kendi şarkılarınız, siz videolara göz atarken çalmaya devam eder."
+"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "İçerik kataloğu sadece açık lisanslı projelere sahiptir. Şifrelenen FZ ve XZZ dosyaları için kendi anahtarınıza ihtiyacınız var."
 }

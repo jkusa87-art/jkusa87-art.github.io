@@ -246,6 +246,8 @@
 "On Android some services open in their own apps.": "Sur Android, certains services s'ouvrent dans leurs propres applications.",
 "YouTube with search, channels and playlists, plus your subscriptions once you sign in.": "YouTube avec recherche, chaînes et playlists, ainsi que vos abonnements une fois connecté.",
 "Netflix, HBO Max, Disney+, Prime Video, CDA, TVP VOD, Twitch and other services close at hand.": "Netflix, HBO Max, Disney+, Prime Video, CDA, TVP VOD, Twitch et autres services à portée de main.",
+"YouTube Music, Spotify, TIDAL and other music services, plus Audius, which needs no account.": "YouTube Music, Spotify, TIDAL et d’autres services musicaux, ainsi qu’Audius, qui ne demande pas de compte.",
+"Your own songs with playlists, favourites and an equaliser keep playing while you browse videos.": "Vos propres titres, avec playlists, favoris et égaliseur, continuent pendant que vous parcourez les vidéos.",
 "On Windows it plays films and music from your drive, subtitles, DVD-Video and Audio CDs.": "Sur Windows, il joue des films et de la musique à partir de votre lecteur, des sous-titres, des DVD-Vidéo et des CD audio.",
 "On Android it plays videos from the phone’s storage, also offline.": "Sur Android, il lit les vidéos à partir du stockage du téléphone, également hors ligne.",
 "Remembers where you stopped watching.": "Se souvient où vous avez arrêté de regarder.",
@@ -353,7 +355,5 @@
 "Records measurements and marks what differs from a good board.": "Enregistre les mesures et marque ce qui diffère d'une bonne planche.",
 "Guides you through a repair step by step: what to measure and what the result means.": "Vous guide à travers une réparation étape par étape: ce qu'il faut mesurer et ce que le résultat signifie.",
 "Searches your own library of schematics from a folder or GitHub.": "Recherche dans votre propre bibliothèque de schémas à partir d'un dossier ou de GitHub.",
-"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "Le catalogue intégré ne contient que des projets sous licence ouverte. Les fichiers cryptés FZ et XZZ ont besoin de votre propre clé.",
-"YouTube Music, Spotify, TIDAL and other music services, plus Audius, which needs no account.": "YouTube Music, Spotify, TIDAL et d’autres services musicaux, ainsi qu’Audius, qui ne demande pas de compte.",
-"Your own songs with playlists, favourites and an equaliser keep playing while you browse videos.": "Vos propres titres, avec playlists, favoris et égaliseur, continuent pendant que vous parcourez les vidéos."
+"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "Le catalogue intégré ne contient que des projets sous licence ouverte. Les fichiers cryptés FZ et XZZ ont besoin de votre propre clé."
 }

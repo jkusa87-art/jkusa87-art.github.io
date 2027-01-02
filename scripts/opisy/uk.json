@@ -246,6 +246,8 @@
 "On Android some services open in their own apps.": "На Android деякі сервіси відкриваються у своїх власних додатках.",
 "YouTube with search, channels and playlists, plus your subscriptions once you sign in.": "YouTube з пошуком, каналами і списками відтворення, плюс ваші підписки після входу.",
 "Netflix, HBO Max, Disney+, Prime Video, CDA, TVP VOD, Twitch and other services close at hand.": "Netflix, HBO Max, Disney+, Prime Video, CDA, TVP VOD, Twitch та інші сервіси під рукою.",
+"YouTube Music, Spotify, TIDAL and other music services, plus Audius, which needs no account.": "YouTube Music, Spotify, TIDAL та інші музичні сервіси, а також Audius, який не потребує облікового запису.",
+"Your own songs with playlists, favourites and an equaliser keep playing while you browse videos.": "Власні пісні зі списками, улюбленими та еквалайзером грають далі, поки ви переглядаєте відео.",
 "On Windows it plays films and music from your drive, subtitles, DVD-Video and Audio CDs.": "У Windows він відтворює фільми і музику з вашого пристрою, субтитри, DVD- відео і аудіо- КД.",
 "On Android it plays videos from the phone’s storage, also offline.": "На Android він відтворює відео з пам'яті телефону, також офлайн.",
 "Remembers where you stopped watching.": "Пам'ятає, де ти зупинився.",
@@ -353,7 +355,5 @@
 "Records measurements and marks what differs from a good board.": "Записує виміри і позначає те, що відрізняється від хорошої дошки.",
 "Guides you through a repair step by step: what to measure and what the result means.": "Проводить вас крок за кроком через процес відновлення: що слід виміряти і що означає результат.",
 "Searches your own library of schematics from a folder or GitHub.": "Пошук у вашій власній бібліотеці схем з теки або GitHub.",
-"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "У вбудованому каталогу є лише проекти з відкритою ліцензією. Зашифровані файли FZ і XZZ потребують вашого власного ключа.",
-"YouTube Music, Spotify, TIDAL and other music services, plus Audius, which needs no account.": "YouTube Music, Spotify, TIDAL та інші музичні сервіси, а також Audius, який не потребує облікового запису.",
-"Your own songs with playlists, favourites and an equaliser keep playing while you browse videos.": "Власні пісні зі списками, улюбленими та еквалайзером грають далі, поки ви переглядаєте відео."
+"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "У вбудованому каталогу є лише проекти з відкритою ліцензією. Зашифровані файли FZ і XZZ потребують вашого власного ключа."
 }

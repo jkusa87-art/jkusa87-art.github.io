@@ -243,6 +243,8 @@
 "On Android some services open in their own apps.": "在 Android 上，有些服务在自己的应用中打开。",
 "YouTube with search, channels and playlists, plus your subscriptions once you sign in.": "YouTube，包括搜索、频道和播放列表，以及您登录后的订阅。",
 "Netflix, HBO Max, Disney+, Prime Video, CDA, TVP VOD, Twitch and other services close at hand.": "Netflix、HBO Max、Disney+、Prime Video、CDA、TVP VOD、Twitch 和其他服务就在手边。",
+"YouTube Music, Spotify, TIDAL and other music services, plus Audius, which needs no account.": "YouTube Music、Spotify、TIDAL 等音乐服务，以及无需账号的 Audius。",
+"Your own songs with playlists, favourites and an equaliser keep playing while you browse videos.": "您自己的歌曲支持播放列表、收藏和均衡器，浏览视频时会继续播放。",
 "On Windows it plays films and music from your drive, subtitles, DVD-Video and Audio CDs.": "在Windows上，它播放电影和音乐从您的驱动器，字幕，DVD-视频和音频CD。",
 "On Android it plays videos from the phone’s storage, also offline.": "在Android上，它播放视频从手机的存储，也离线.",
 "Remembers where you stopped watching.": "记住您停止观看的位置。",
@@ -350,7 +352,5 @@
 "Records measurements and marks what differs from a good board.": "记录测量和标记什么不同于一个良好的板.",
 "Guides you through a repair step by step: what to measure and what the result means.": "逐步指导您完成维修：测量什么以及结果意味着什么。",
 "Searches your own library of schematics from a folder or GitHub.": "从文件夹或 GitHub 搜索您自己的原理图库。",
-"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "内置目录只包含开放许可项目。加密的 FZ 和 XZZ 文件需要您自己的密钥。",
-"YouTube Music, Spotify, TIDAL and other music services, plus Audius, which needs no account.": "YouTube Music、Spotify、TIDAL 等音乐服务，以及无需账号的 Audius。",
-"Your own songs with playlists, favourites and an equaliser keep playing while you browse videos.": "您自己的歌曲支持播放列表、收藏和均衡器，浏览视频时会继续播放。"
+"The built-in catalogue has only open-licence projects. Encrypted FZ and XZZ files need your own key.": "内置目录只包含开放许可项目。加密的 FZ 和 XZZ 文件需要您自己的密钥。"
 }
