@@ -291,12 +291,12 @@
    }
   },
   "qr": {
-   "version": "1.1.36",
+   "version": "1.1.37",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.36/QR-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.36/QR-Windows.exe",
-    "android": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.36/QR-Android.apk",
-    "linux": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.36/QR-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.37/QR-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.37/QR-Windows.exe",
+    "android": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.37/QR-Android.apk",
+    "linux": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.37/QR-Linux.AppImage"
    }
   },
   "radio": {
@@ -317,12 +317,12 @@
    }
   },
   "remote": {
-   "version": "1.9.16",
+   "version": "1.9.17",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.16/Remote-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.16/Remote-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.16/Remote-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.16/Remote-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.17/Remote-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.17/Remote-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.17/Remote-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.17/Remote-Linux.AppImage"
    }
   },
   "scan": {
