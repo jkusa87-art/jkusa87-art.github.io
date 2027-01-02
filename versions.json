@@ -115,10 +115,10 @@
    }
   },
   "hardcheck": {
-   "version": "0.1.38",
+   "version": "0.1.39",
    "files": {
-    "windows": "https://github.com/jkusa87-art/HardCheck-by-Paker/releases/download/v0.1.38/HardCheck-Windows.exe",
-    "android": "https://github.com/jkusa87-art/HardCheck-by-Paker/releases/download/v0.1.38/HardCheck-Android.apk"
+    "windows": "https://github.com/jkusa87-art/HardCheck-by-Paker/releases/download/v0.1.39/HardCheck-Windows.exe",
+    "android": "https://github.com/jkusa87-art/HardCheck-by-Paker/releases/download/v0.1.39/HardCheck-Android.apk"
    }
   },
   "imei": {
@@ -145,12 +145,12 @@
    }
   },
   "iptv": {
-   "version": "2.18.0",
+   "version": "2.18.1",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.18.0/IPTV-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.18.0/IPTV-Windows.exe",
-    "android": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.18.0/IPTV-Android.apk",
-    "linux": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.18.0/IPTV-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.18.1/IPTV-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.18.1/IPTV-Windows.exe",
+    "android": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.18.1/IPTV-Android.apk",
+    "linux": "https://github.com/jkusa87-art/IPTV-by-Paker/releases/download/v2.18.1/IPTV-Linux.AppImage"
    }
   },
   "keyboard": {
