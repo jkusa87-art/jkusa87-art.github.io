@@ -60,14 +60,22 @@ async def calm(g, t=200):
     await g.evaluate("()=>{document.activeElement&&document.activeElement.blur();const t=document.querySelector('.toast');if(t)t.hidden=true}"); await g.mouse.move(2, g.viewport_size["height"] - 3); await g.wait_for_timeout(t)
 
 def main(id, run, par=2):
-    from playwright.async_api import async_playwright
+    from playwright.async_api import async_playwright, Browser
+    nowy = Browser.new_context  # ekrany są z programu, nie ze strony: w rogu sama zębatka, bez gwiazdki ulubionych i flagi
+    async def jak_program(self, *a, **k): c = await nowy(self, *a, **k); await c.add_init_script("Object.defineProperty(navigator,'standalone',{value:true})"); return c
+    Browser.new_context = jak_program
     langs = sys.argv[2].split(",") if len(sys.argv) > 2 else LANGS
     async def go():
         async with async_playwright() as p:
             b = await p.chromium.launch(args=["--disable-features=WebRtcHideLocalIpsWithMdns"]); sem = asyncio.Semaphore(par)
             async def one(l):
                 async with sem:
-                    s = Shots(id, l); await run(b, l, s); s.save(); print(id, l, len(s.meta), "ekranów,", len(list(s.dir.glob("*.webp"))), "obrazów", flush=True)
+                    s = Shots(id, l)
+                    try: await run(b, l, s)
+                    except Exception:
+                        if DEBUG: [await g.screenshot(path=f"/tmp/blad-{id}-{n}.png") for n, g in enumerate(g for c in b.contexts for g in c.pages)]
+                        raise
+                    s.save(); print(id, l, len(s.meta), "ekranów,", len(list(s.dir.glob("*.webp"))), "obrazów", flush=True)
             r = await asyncio.gather(*[one(l) for l in langs], return_exceptions=True)
             await b.close()
             bad = [f"{l}: {e!r}"[:600] for l, e in zip(langs, r) if isinstance(e, Exception)]

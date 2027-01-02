@@ -20,7 +20,7 @@ STUB = r"""localStorage.setItem('paker-notepad-lang','"%L%"');localStorage.setIt
 const S=()=>({notes:N,pins,sync:{on:false,at:0,err:''}});window.__n=(o)=>{N.push(Object.assign({title:'',body:'',list:false,items:[],color:'blue',top:false,due:0,rep:'',dom:0,c:T-9e5,u:T-9e5},o));fn(S())};
 N.push({id:id(1),title:W.guest,body:W.pass,list:false,items:[],color:'green',top:false,due:0,rep:'',dom:0,c:T-9e6,u:T-9e6});
 window.paker={notes:{all:async()=>S(),put:async l=>{for(const n of l){const k=N.findIndex(x=>x.id===n.id);if(k<0)N.push(n);else N[k]=n}},pin:async(i,on)=>{pins=Object.assign({},pins,{[i]:on});return pins},onTop(){},show(){},snooze(){},background(){},options:async()=>({startup:true,tray:true}),sync:async()=>({on:false}),onChange(f){fn=f},onOpen(){}},
-voice:{state:async()=>({ready:true}),begin:async()=>{},append:async()=>{},end:async()=>{},length:async()=>63,url:async()=>'',remove:async()=>{},sweep:async()=>{},save(){},run(){},onEvent(f){ve=f}},
+voice:{engine:true,state:async()=>({ready:true}),begin:async()=>{},append:async()=>{},end:async()=>{},length:async()=>63,url:async()=>'',remove:async()=>{},sweep:async()=>{},save(){},run(){},onEvent(f){ve=f}},
 open:async()=>[{name:W.file+'.txt',token:'t',data:btoa(unescape(encodeURIComponent(W.text)))}],write:async()=>true,saveAs:async()=>({name:W.file+'.txt',token:'t'})};
 const A=()=>({connect(){},disconnect(){}});navigator.mediaDevices.getUserMedia=async()=>({getTracks:()=>[{stop(){}}]});window.AudioContext=function(){return{state:'running',destination:{},createMediaStreamSource:A,createScriptProcessor:A,resume:async()=>{},close(){}}}})();"""
 async def run(b, lang, s):
