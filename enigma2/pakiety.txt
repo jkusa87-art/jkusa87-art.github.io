@@ -1,7 +1,7 @@
 manager https://pakersoft.com/enigma2/Paker-Menedzer-Enigma2.ipk?v=0.2.4-d3928808 d3928808154e14779f14a66adf4fb86aa6e6dfe34d274975b5d3785d3d1f964c
 wifi-scanner https://pakersoft.com/enigma2/WiFiScanner-Enigma2.ipk?v=0.1.3-19e69ea4 19e69ea49d55e2b889331a534d0d9e1fc71729130e43bd2ae90147ce56dda8ac
 ip-scanner https://pakersoft.com/enigma2/IPScanner-Enigma2.ipk?v=0.3.5-8b13437d 8b13437d8a52c17590a84d8678695c1880118396e1de67ec0d4af0b28781a1fa
-remote https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.17/Remote-Enigma2.ipk a2bfc997cba1cc40a2a4e9cfa82a8a6ab9cc79f28fbebbe8afd8621c2ef2be2b
+remote https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.18/Remote-Enigma2.ipk 6e795f67f10b6c2b50fe8c9e8b5e6cb9a0cc1187bce6e546301172ef4b578e6c
 iptv https://pakersoft.com/enigma2/IPTV-Enigma2.ipk?v=0.4.4-1a6e8605 1a6e8605019799698de5c58b87aa1f5e2198df20330369052ea86e4f6cc97c02
 radio https://pakersoft.com/enigma2/Radio-Enigma2.ipk?v=0.4.4-bb42b730 bb42b73045808392f9a8db8d97457197f4f4b02e22021b347f20db45447794e6
 video https://pakersoft.com/enigma2/Video-Enigma2.ipk?v=0.6.1-6f8554ce 6f8554ce6f3a635fbe0ed158a802b97e1196fa1f5512843da68a691fa5baeb33

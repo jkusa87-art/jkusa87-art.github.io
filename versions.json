@@ -108,10 +108,10 @@
    }
   },
   "gamepad-calibration": {
-   "version": "0.5.1",
+   "version": "0.5.2",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Gamepad-Calibration-by-Paker/releases/download/v0.5.1/GamepadCalibration-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Gamepad-Calibration-by-Paker/releases/download/v0.5.1/GamepadCalibration-Windows.exe"
+    "windows7": "https://github.com/jkusa87-art/Gamepad-Calibration-by-Paker/releases/download/v0.5.2/GamepadCalibration-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Gamepad-Calibration-by-Paker/releases/download/v0.5.2/GamepadCalibration-Windows.exe"
    }
   },
   "hardcheck": {
@@ -167,11 +167,11 @@
    }
   },
   "mail": {
-   "version": "0.14.3",
+   "version": "0.14.4",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Mail-by-Paker/releases/download/v0.14.3/Mail-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Mail-by-Paker/releases/download/v0.14.3/Mail-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Mail-by-Paker/releases/download/v0.14.3/Mail-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/Mail-by-Paker/releases/download/v0.14.4/Mail-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Mail-by-Paker/releases/download/v0.14.4/Mail-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Mail-by-Paker/releases/download/v0.14.4/Mail-Linux.AppImage"
    }
   },
   "messengers": {
@@ -182,12 +182,12 @@
    }
   },
   "monitor": {
-   "version": "0.2.18",
+   "version": "0.2.19",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.18/Monitor-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.18/Monitor-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.18/Monitor-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.18/Monitor-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.19/Monitor-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.19/Monitor-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.19/Monitor-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.19/Monitor-Linux.AppImage"
    }
   },
   "music": {
@@ -317,12 +317,12 @@
    }
   },
   "remote": {
-   "version": "1.9.17",
+   "version": "1.9.18",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.17/Remote-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.17/Remote-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.17/Remote-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.17/Remote-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.18/Remote-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.18/Remote-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.18/Remote-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Remote-by-Paker/releases/download/v1.9.18/Remote-Linux.AppImage"
    }
   },
   "scan": {
