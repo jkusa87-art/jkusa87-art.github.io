@@ -1,0 +1,12 @@
+diff --git a/shared/app.js b/shared/app.js
+index 9ce516a..3b13167 100644
+--- a/shared/app.js
++++ b/shared/app.js
+@@ -823,6 +823,7 @@
+   }
+ 
+   /* ====================== instrukcja „Jak to działa” (wspólna: pakersoft.com/pomoc) ====================== */
++  window.PakerGuide = () => guide(); // pozycja w menu ustawień
+   function guide() {
+     const title = T('Jak to działa');
+     if (!navigator.onLine) { toast(T('Do obejrzenia instrukcji potrzebny jest internet.')); return; }
