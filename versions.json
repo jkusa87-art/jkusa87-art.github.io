@@ -44,9 +44,9 @@
    }
   },
   "car-launcher": {
-   "version": "0.6.0",
+   "version": "0.6.1",
    "files": {
-    "android": "https://github.com/jkusa87-art/Launcher-by-Paker/releases/download/v0.6.0/Launcher-Android.apk"
+    "android": "https://github.com/jkusa87-art/Launcher-by-Paker/releases/download/v0.6.1/Launcher-Android.apk"
    }
   },
   "cleaner-pro": {
@@ -161,9 +161,9 @@
    }
   },
   "launcher": {
-   "version": "0.6.0",
+   "version": "0.6.1",
    "files": {
-    "android": "https://github.com/jkusa87-art/Launcher-by-Paker/releases/download/v0.6.0/Launcher-Android.apk"
+    "android": "https://github.com/jkusa87-art/Launcher-by-Paker/releases/download/v0.6.1/Launcher-Android.apk"
    }
   },
   "mail": {
