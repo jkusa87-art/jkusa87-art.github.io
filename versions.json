@@ -2,10 +2,10 @@
  "format": 1,
  "apps": {
   "audio-discs": {
-   "version": "1.7.23",
+   "version": "1.7.24",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Audio-Discs-by-Paker/releases/download/v1.7.23/Audio-Discs-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Audio-Discs-by-Paker/releases/download/v1.7.23/Audio-Discs-Android.apk"
+    "windows": "https://github.com/jkusa87-art/Audio-Discs-by-Paker/releases/download/v1.7.24/Audio-Discs-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Audio-Discs-by-Paker/releases/download/v1.7.24/Audio-Discs-Android.apk"
    }
   },
   "backup": {
@@ -26,21 +26,21 @@
    }
   },
   "books": {
-   "version": "0.2.20",
+   "version": "0.2.21",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Books-by-Paker/releases/download/v0.2.20/Books-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Books-by-Paker/releases/download/v0.2.20/Books-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Books-by-Paker/releases/download/v0.2.20/Books-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Books-by-Paker/releases/download/v0.2.20/Books-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Books-by-Paker/releases/download/v0.2.21/Books-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Books-by-Paker/releases/download/v0.2.21/Books-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Books-by-Paker/releases/download/v0.2.21/Books-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Books-by-Paker/releases/download/v0.2.21/Books-Linux.AppImage"
    }
   },
   "cad": {
-   "version": "0.1.24",
+   "version": "0.1.25",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/CAD-by-Paker/releases/download/v0.1.24/CAD-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/CAD-by-Paker/releases/download/v0.1.24/CAD-Windows.exe",
-    "android": "https://github.com/jkusa87-art/CAD-by-Paker/releases/download/v0.1.24/CAD-Android.apk",
-    "linux": "https://github.com/jkusa87-art/CAD-by-Paker/releases/download/v0.1.24/CAD-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/CAD-by-Paker/releases/download/v0.1.25/CAD-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/CAD-by-Paker/releases/download/v0.1.25/CAD-Windows.exe",
+    "android": "https://github.com/jkusa87-art/CAD-by-Paker/releases/download/v0.1.25/CAD-Android.apk",
+    "linux": "https://github.com/jkusa87-art/CAD-by-Paker/releases/download/v0.1.25/CAD-Linux.AppImage"
    }
   },
   "car-launcher": {
@@ -115,10 +115,10 @@
    }
   },
   "hardcheck": {
-   "version": "0.1.39",
+   "version": "0.1.40",
    "files": {
-    "windows": "https://github.com/jkusa87-art/HardCheck-by-Paker/releases/download/v0.1.39/HardCheck-Windows.exe",
-    "android": "https://github.com/jkusa87-art/HardCheck-by-Paker/releases/download/v0.1.39/HardCheck-Android.apk"
+    "windows": "https://github.com/jkusa87-art/HardCheck-by-Paker/releases/download/v0.1.40/HardCheck-Windows.exe",
+    "android": "https://github.com/jkusa87-art/HardCheck-by-Paker/releases/download/v0.1.40/HardCheck-Android.apk"
    }
   },
   "imei": {
@@ -154,10 +154,10 @@
    }
   },
   "keyboard": {
-   "version": "0.12.5",
+   "version": "0.12.6",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Keyboard-by-Paker/releases/download/v0.12.5/Keyboard-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Keyboard-by-Paker/releases/download/v0.12.5/Keyboard-Android.apk"
+    "windows": "https://github.com/jkusa87-art/Keyboard-by-Paker/releases/download/v0.12.6/Keyboard-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Keyboard-by-Paker/releases/download/v0.12.6/Keyboard-Android.apk"
    }
   },
   "launcher": {
@@ -167,11 +167,11 @@
    }
   },
   "mail": {
-   "version": "0.14.4",
+   "version": "0.14.5",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Mail-by-Paker/releases/download/v0.14.4/Mail-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Mail-by-Paker/releases/download/v0.14.4/Mail-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Mail-by-Paker/releases/download/v0.14.4/Mail-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/Mail-by-Paker/releases/download/v0.14.5/Mail-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Mail-by-Paker/releases/download/v0.14.5/Mail-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Mail-by-Paker/releases/download/v0.14.5/Mail-Linux.AppImage"
    }
   },
   "messengers": {
@@ -182,12 +182,12 @@
    }
   },
   "monitor": {
-   "version": "0.2.19",
+   "version": "0.2.20",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.19/Monitor-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.19/Monitor-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.19/Monitor-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.19/Monitor-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.20/Monitor-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.20/Monitor-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.20/Monitor-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Monitor-by-Paker/releases/download/v0.2.20/Monitor-Linux.AppImage"
    }
   },
   "music": {
@@ -291,12 +291,12 @@
    }
   },
   "qr": {
-   "version": "1.1.38",
+   "version": "1.1.39",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.38/QR-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.38/QR-Windows.exe",
-    "android": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.38/QR-Android.apk",
-    "linux": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.38/QR-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.39/QR-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.39/QR-Windows.exe",
+    "android": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.39/QR-Android.apk",
+    "linux": "https://github.com/jkusa87-art/QR-by-Paker/releases/download/v1.1.39/QR-Linux.AppImage"
    }
   },
   "radio": {
@@ -334,12 +334,12 @@
    }
   },
   "schematics": {
-   "version": "0.11.4",
+   "version": "0.11.5",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Schematics-by-Paker/releases/download/v0.11.4/Schematics-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Schematics-by-Paker/releases/download/v0.11.4/Schematics-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Schematics-by-Paker/releases/download/v0.11.4/Schematics-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Schematics-by-Paker/releases/download/v0.11.4/Schematics-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Schematics-by-Paker/releases/download/v0.11.5/Schematics-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Schematics-by-Paker/releases/download/v0.11.5/Schematics-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Schematics-by-Paker/releases/download/v0.11.5/Schematics-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Schematics-by-Paker/releases/download/v0.11.5/Schematics-Linux.AppImage"
    }
   },
   "speedtest": {
