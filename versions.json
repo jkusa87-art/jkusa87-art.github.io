@@ -199,12 +199,12 @@
    }
   },
   "notepad": {
-   "version": "0.3.20",
+   "version": "0.3.21",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Notepad-by-Paker/releases/download/v0.3.20/Notepad-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Notepad-by-Paker/releases/download/v0.3.20/Notepad-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Notepad-by-Paker/releases/download/v0.3.20/Notepad-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Notepad-by-Paker/releases/download/v0.3.20/Notepad-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Notepad-by-Paker/releases/download/v0.3.21/Notepad-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Notepad-by-Paker/releases/download/v0.3.21/Notepad-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Notepad-by-Paker/releases/download/v0.3.21/Notepad-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Notepad-by-Paker/releases/download/v0.3.21/Notepad-Linux.AppImage"
    }
   },
   "office": {
