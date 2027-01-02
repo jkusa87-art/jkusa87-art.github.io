@@ -109,7 +109,7 @@ dialog{width:min(1000px,94vw);height:min(720px,88dvh);border:1px solid var(--lin
 dialog[open]{display:flex;flex-direction:column}dialog header{display:flex;align-items:center;justify-content:space-between;padding:12px 12px 0 22px}dialog h2{margin:0;font-size:21px}
 .tvpick{margin:0 0 30px}.tvs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,22px)}
 .tvs a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:clamp(12px,2.2vw,26px) clamp(6px,1.6vw,20px);border:2px solid var(--line);border-radius:18px;background:var(--card);text-align:center}.tvs a:hover{border-color:var(--brand)}
-.tvs img{width:100%;max-width:230px;height:auto}.tvs strong{font-size:clamp(16px,2.4vw,24px)}.tvs span{color:var(--muted);font-size:clamp(13px,1.5vw,16px)}
+.tvs img{width:100%;max-width:246px;height:auto}.tvs strong{font-size:clamp(16px,2.4vw,24px)}.tvs span{color:var(--muted);font-size:clamp(13px,1.5vw,16px)}
 @media(max-width:1060px){.systems{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:821px) and (max-width:1200px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.systems{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.systems a:last-child{grid-column:1/-1}.systems a{min-height:84px;padding:10px 4px;font-size:13.5px;gap:6px}.systems .pic{height:48px}.systems .pic img{max-width:min(92px,100%);max-height:48px}

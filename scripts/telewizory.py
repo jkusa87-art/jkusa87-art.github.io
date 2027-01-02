@@ -179,6 +179,5 @@ def razem():  # pakersoft.com/tv-samsung-lg: wszystkie trzy programy razem; tu p
 <script>var T={json.dumps({k: [v.get(l, v["en"]) for l in L] for k, v in X.items()},ensure_ascii=False)},K={json.dumps(VL)};{WORDS}{IMG}{JS}</script>
 {FOOT}</body></html>
 '''
-    for i in ("samsung", "lg", "hisense"): (R / f"img/systemy/tv-{i}.svg").write_text(obraz(i).replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" '), "utf-8")  # te same obrazki na stronie głównej (tvChoice w strona/strona.js)
     (R / "tv-samsung-lg").mkdir(exist_ok=True); (R / "tv-samsung-lg/index.html").write_text(page, "utf-8"); print("tv-samsung-lg", len(page))
 razem()

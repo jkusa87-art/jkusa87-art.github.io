@@ -85,7 +85,7 @@ function codes(D){   // kody do programu Downloader na telewizorze z Androidem
 /* telewizory bez Androida: najpierw wybór telewizora, a jego programy i instrukcja są na tv-samsung-lg/ (scripts/telewizory.py) */
 function tvChoice(){
   return el('section','tvpick',[el('h2','',t('pickTv')),el('nav','tvs',[['samsung','Samsung','Tizen'],['lg','LG','webOS'],['hisense','Hisense','VIDAA']].map(function(x){
-    var a=link(here+'tv-samsung-lg/#'+x[0],''), i=el('img'); i.src=here+'img/systemy/tv-'+x[0]+'.svg?v=1'; i.alt=''; a.append(i,el('strong','',x[1]),el('span','',x[2])); return a; }))]);
+    var a=link(here+'tv-samsung-lg/#'+x[0],''), i=el('img'); i.src=here+'img/systemy/tv-'+x[0]+(matchMedia('(prefers-reduced-motion: reduce)').matches?'.png':'-anim.webp')+'?v=1'; i.alt=''; i.width=246; i.height=168; a.append(i,el('strong','',x[1]),el('span','',x[2])); return a; }))]);
 }
 function managerCard(s,D){
   var M=GH+'jkusa87-art/Paker-Menedzer/releases/latest/download/Paker-Menedzer-', pic=el('img'), box=el('div','mgr'), text=t('mgrTag')+': '+[t('mgr1'),t('mgr2'),t('mgr3')].join(' '), name=t('mgr'), acts=[];
@@ -167,7 +167,7 @@ function program(D,V){
   if(I&&!E2){ if(I.can.length) desc.append(el('h3','',t('can')),el('ul','feats',I.can.map(function(x){return el('li','',x);}))); if(I.know.length) desc.append(el('h3','',t('know')),el('ul','know',I.know.map(function(x){return el('li','',x);}))); }
   /* pobieranie */
   var kids=[], get=el('div','get'); F.now.forEach(function(f){ get.append(row(f,f===first)); });
-  if(app.id==='tv-samsung-lg') [['samsung','Samsung','Tizen'],['lg','LG','webOS'],['hisense','Hisense','VIDAA']].forEach(function(x){ get.append(row(['web',x[1],x[2],here+'tv-samsung-lg/#'+x[0],here+'img/systemy/tv-'+x[0]+'.svg?v=1'])); });   // najpierw telewizor, w środku programy i instrukcja
+  if(app.id==='tv-samsung-lg') [['samsung','Samsung','Tizen'],['lg','LG','webOS'],['hisense','Hisense','VIDAA']].forEach(function(x){ get.append(row(['web',x[1],x[2],here+'tv-samsung-lg/#'+x[0],here+'img/systemy/tv-'+x[0]+'.png?v=1'])); });   // najpierw telewizor, w środku programy i instrukcja
   else if(web) get.append(row(['web',webName,t('noInst'),web],!F.now.length||me==='apple'));
   if(!S&&/^(radio|iptv|video)$/.test(app.id)) get.append(row(['web','Samsung · LG','TV',here+(app.id==='video'?'wideo':app.id)+'-tv/',TVICO]),row(['web','Hisense · VIDAA','TV',here+'vidaa/',TVICO]));
   if(app.store&&mine('windows')) get.append(row(['store','Microsoft Store','Windows 10 / 11',app.store]));
