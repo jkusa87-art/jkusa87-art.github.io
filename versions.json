@@ -247,12 +247,12 @@
    }
   },
   "pdf-reader": {
-   "version": "0.11.33",
+   "version": "0.11.34",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/PDF-Reader-by-Paker/releases/download/v0.11.33/PDFReader-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/PDF-Reader-by-Paker/releases/download/v0.11.33/PDFReader-Windows.exe",
-    "android": "https://github.com/jkusa87-art/PDF-Reader-by-Paker/releases/download/v0.11.33/PDFReader-Android.apk",
-    "linux": "https://github.com/jkusa87-art/PDF-Reader-by-Paker/releases/download/v0.11.33/PDFReader-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/PDF-Reader-by-Paker/releases/download/v0.11.34/PDFReader-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/PDF-Reader-by-Paker/releases/download/v0.11.34/PDFReader-Windows.exe",
+    "android": "https://github.com/jkusa87-art/PDF-Reader-by-Paker/releases/download/v0.11.34/PDFReader-Android.apk",
+    "linux": "https://github.com/jkusa87-art/PDF-Reader-by-Paker/releases/download/v0.11.34/PDFReader-Linux.AppImage"
    }
   },
   "phone-backup": {
@@ -300,12 +300,12 @@
    }
   },
   "radio": {
-   "version": "1.13.2",
+   "version": "1.13.3",
    "files": {
-    "windows7": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.13.2/Radio-Windows7.exe",
-    "windows": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.13.2/Radio-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.13.2/Radio-Android.apk",
-    "linux": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.13.2/Radio-Linux.AppImage"
+    "windows7": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.13.3/Radio-Windows7.exe",
+    "windows": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.13.3/Radio-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.13.3/Radio-Android.apk",
+    "linux": "https://github.com/jkusa87-art/Radio-by-Paker/releases/download/v1.13.3/Radio-Linux.AppImage"
    }
   },
   "recorder": {
