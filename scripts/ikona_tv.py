@@ -1,15 +1,14 @@
 """Ikona „telewizory bez Androida” (img/systemy/lg-samsung.png i -anim.webp): python3 scripts/ikona_tv.py
-Obudowa zostaje z obecnej ikony, a ekran rysujemy od nowa z napisami webOS, Tizen i VIDAA."""
+Obudowa zostaje z obecnej ikony, a ekran rysujemy od nowa ze znakiem odtwarzania; nazwy systemów są dopiero na telewizorach do wyboru (ikony_tv_systemy.py)."""
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFilter
 D = Path(__file__).resolve().parents[1] / "img/systemy"; S = 6; X0, Y0, X1, Y1 = 17, 18, 229, 137; W, H = (X1 - X0) * S, (Y1 - Y0) * S
-FONT = "/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf"
 def screen(beam):
     top, bot = (52, 74, 92), (11, 25, 38); im = Image.new("RGBA", (W, H)); d = ImageDraw.Draw(im)
     for y in range(H): d.line([(0, y), (W, y)], fill=tuple(round(top[i] + (bot[i] - top[i]) * min(1, y / H * 1.15)) for i in range(3)) + (255,))
     shade = Image.new("RGBA", (W, H)); ImageDraw.Draw(shade).polygon([(W * .58, 0), (W, 0), (W, H), (W * .27, H)], fill=(6, 18, 30, 120)); im.alpha_composite(shade)
-    text = Image.new("RGBA", (W, H)); t = ImageDraw.Draw(text); f = ImageFont.truetype(FONT, 37 * S)
-    for s, y in (("webOS", 21), ("Tizen", 58), ("VIDAA", 97)): t.text((W / 2, y * S), s, font=f, fill=(165, 245, 255, 255), anchor="mm")
+    text = Image.new("RGBA", (W, H)); t = ImageDraw.Draw(text)
+    cx, cy, r = W / 2, H / 2, 27 * S; t.polygon([(cx - r * .72, cy - r), (cx + r, cy), (cx - r * .72, cy + r)], fill=(165, 245, 255, 255)); t.line([(cx - r * .72, cy - r), (cx + r, cy), (cx - r * .72, cy + r), (cx - r * .72, cy - r), (cx + r, cy)], fill=(165, 245, 255, 255), width=7 * S, joint="curve")
     mask = text.getchannel("A")
     for r, a in ((7 * S, .75), (2.5 * S, .9)):
         g = Image.new("RGBA", (W, H), (30, 180, 235, 0)); g.putalpha(mask.filter(ImageFilter.GaussianBlur(r)).point(lambda v: round(v * a))); im.alpha_composite(g)

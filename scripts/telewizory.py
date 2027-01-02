@@ -167,7 +167,7 @@ def razem():  # pakersoft.com/tv-samsung-lg: wszystkie trzy programy razem; tu p
             o += f'<div class="k"><img src="../img/{i}.png" alt="" width="88" height="88">{s("n-" + i, "b")}{s("t-" + i, "span")}<a class="btn" href="{u}"{" download" if ext else ""}>{s("get" if ext else "v-open", "span")}</a>' + (f'<small><a href="../{d}/">{s("use", "span")}</a></small>' if ext else "") + "</div>"
         return f'<div class="g">{o}</div>'
     tile = lambda i, n, sub: f'<a href="#{i}">{obraz(i)}<b>{n}</b>{sub}</a>'
-    tvs = tile("samsung", "Samsung", "<span>Tizen, 2018+</span>") + tile("lg", "LG", "<span>webOS, 2018+</span>") + tile("hisense", "Hisense", s("other", "span"))
+    tvs = tile("samsung", "Samsung", "<span>2018+</span>") + tile("lg", "LG", "<span>2018+</span>") + tile("hisense", "Hisense", s("other", "span"))
     ins = s("inst", "h3")
     page = f'''<!doctype html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{X["title"]["pl"]}</title><meta name="description" content="{X["desc"]["pl"]}"><link rel="canonical" href="https://pakersoft.com/tv-samsung-lg/">{HEAD}{CSS}</head>
