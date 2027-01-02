@@ -309,11 +309,11 @@
    }
   },
   "recorder": {
-   "version": "1.1.23",
+   "version": "1.1.24",
    "files": {
-    "windows": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/download/v1.1.23/Recorder-Windows.exe",
-    "android": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/download/v1.1.23/Recorder-Android-Paker.apk",
-    "linux": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/download/v1.1.23/Recorder-Linux.AppImage"
+    "windows": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/download/v1.1.24/Recorder-Windows.exe",
+    "android": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/download/v1.1.24/Recorder-Android-Paker.apk",
+    "linux": "https://github.com/jkusa87-art/Screen-Recorder-by-Paker/releases/download/v1.1.24/Recorder-Linux.AppImage"
    }
   },
   "remote": {
